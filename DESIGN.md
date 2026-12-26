@@ -1,142 +1,211 @@
-# Polski — design notes
+# How it works, and why
 
 ## What it is for
 
-A grinding tool for the *system* of Polish rather than for vocabulary:
+The learner this was built for wrote: *“I just feel really helpless not having the
+conjugations available to me.”* Courses hide most of the endings until late, and
+hardly any of them says what a prefix does. So:
 
-- **Rules, at a realistic mix.** Every case trigger, verb class, prefix and
-  suffix is a rule; rules come up by how common they are, and a beginner
-  is not kept away from the hard ones — hints carry the difficulty instead.
-- **Forms early.** Course books for English speakers hide most endings
-  until late. Here the full tables are one keypress away from the start
-  (F1), and the feedback always names the form ("*domu* — genitive of
-  *dom*").
-- **Meaning from parts.** Polish builds most words from a root plus
-  prefixes and suffixes. Words are shown split into their parts with a
-  gloss under each part, so *pod|pis|ać* reads as "under-write → sign" even
-  when the learner has never seen the word, and families (*pisać, napisać,
-  podpis, przepis, opis, długopis…*) can be explored as a whole.
-- **Hints that help without giving it away.** The rule, then the pattern
-  on a *different* model word, then options; only "show" gives the answer.
-- **Small words.** The everyday expressions and particles that make
-  speech sound like speech, with literal meanings.
+- **Nothing is held back.** A rule is a rule, however late a textbook would bring it.
+  Hints carry the difficulty, not a syllabus.
+- **Meaning from parts.** Polish builds most of its words. Every word on the site
+  comes apart into prefix, root, suffix and ending, with a word or two under each
+  piece, and where the meaning has moved, the steps are told: *zawrzeć umowę*, “to
+  conclude a contract”, was once to shut a gate.
+- **The table is always in reach**, on another word than the one that is asked.
+- **Help takes off some of the difficulty, never all of it.** Only “Answer” gives the
+  answer.
+- **Nothing moves on by itself.**
+- **Be right or be silent.** A learner believes what the page says. A gap in the
+  knowledge of the site is better than an invention, and a mistake it does not notice
+  is better than a correct sentence it calls wrong. Guesses are marked as guesses.
+- **What English leaves open is accepted.** “Did you eat?” does not say who is asked.
+  Whatever answer fits the translation is right; where the card is after one form in
+  particular, the others are “right as well” and cost nothing.
 
-Static files only: free to host, nothing to patch, works offline from disk.
+## The look
+
+Polish words are put together from a small set of parts, over and over, like the
+patterns on Bolesławiec stoneware, which are stamped with small sponges. So the
+sixteen prefixes are sixteen stamps, and the band across the top fills in as you learn
+them. Colour means structure and nothing else: cobalt for the prefix, green for the
+suffix, rust for the ending, ink for the root. There is no red for wrong and no green
+for right. Polish is always set in Brygada, a Polish typeface, English in Signika;
+Finnish is upright and bold. What Claude says stands beside a dotted line and is signed.
+
+No emoji, no streaks, no badges, no tiny capitals.
 
 ## Files
 
-```
-public/
-  index.html          the page; script order matters
-  css/style.css       all styles (light + dark via prefers-color-scheme)
-  css/fonts.css       self-hosted fonts (fonts/, OFL licensed)
-  js/core.js          PL: content registry, lexicon, Polish form helpers
-  js/compile.js       PL.compile(): data → exercises; options for choices
-  data/*.js           the content (see CONTENT.md)
-  js/srs.js           SRS: scheduler, progress, localStorage
-  js/input.js         Input: Polish letters (buttons, Alt+letter)
-  js/card.js          Card: one exercise card, hints, checking, feedback
-  js/views.js         Views: progress, reference, tables, popups
-  js/app.js           App: tabs, routing, the practice loop
-tools/check-content.js  content checker (Node, no packages)
-```
-
-Every file is a classic script defining one global (`PL`, `SRS`, `Input`,
-`Card`, `Views`, `App`), so the page runs from `file://` without a server
-or bundler.
-
-## Content model
+Every file is a classic script that defines one global or adds to `PL`, so the page runs
+from disk. **The order in `index.html` matters.** Each file begins with a comment on what it
+does, what it depends on and what it adds; that comment is the documentation, this is only
+the map.
 
 ```
-module  → group → rule → items
-                   ↑
-lexicon (words with full tables) · nests (word families) · phrases
+public/js/
+  core.js        PL: registers content; tables of nouns, adjectives, verbs
+  morph.js       takes a form apart: prze|pis|ywa|ł|a|by|m
+  conjugate.js   full tables for verbs that have none of their own
+  compile.js     PL.compile(): data → exercises
+  options.js     wrong answers worth thinking about
+  dictionary.js  9,600 words that open when they are met
+  derive.js      cuts words into pieces; understands words that are in no list
+  nearly.js      what was meant by a word that does not exist
+  analyze.js     the reader: PL.analyze(text)
+  sense.js         which meaning of a word is meant here; set expressions
+  joints.js        words that hold a sentence together (który, swój, żeby …)
+  why.js           why a word has this form here; turns a sentence into a card
+  proof.js       the proofreader: PL.proof(PL.analyze(text))
+  typical.js       patterns of typical mistakes
+  wording.js       mistakes of wording: the wrong verb, the wrong “with”
+  swap.js        the same sentence with another prefix on its verb
+  compare.js     the learner's answer beside ours
+  mixups.js      what a wrong answer says about the one who gave it
+
+  srs.js         scheduler and progress              → SRS
+  stamps.js      the sixteen pictures                → Stamps
+  input.js       ą ć ę on any keyboard               → Input
+  ui.js          how words are drawn; speech         → UI, Speech
+  practice.js, whole.js, table.js, apart.js, swapview.js, rules.js, settings.js, talk.js, app.js
+  claude.js, tutor.js, ask.js     Claude, see TUTOR.md
+
+public/data/     the content, see CONTENT.md; dictionary.js is generated
+tools/           checks and builders, see CLAUDE.md
 ```
 
-- A **rule** is the unit of progress (e.g. "genitive after negation",
-  "*wy-* = out", "*-arnia* = shop").
-- The **lexicon** has every form of every word. All answers are checked
-  against it, and it feeds the tables, the "which form is this?" cards and
-  the wrong-answer diagnosis.
-- **Items** are generated at load time by `PL.compile()`:
+Everything from `core.js` to `mixups.js` has no page in it: the tests and tools load the
+same files in Node (`tools/load.js`).
 
-| Card | Made from | Asks | Kind |
-|---|---|---|---|
-| fill in | sentence `{blank}` | type the right form of the cue word | production |
-| build | family member + its base | *pisać* + "to sign" → *podpisać* | production |
-| make it imperfective | family member with `ipf` | *wyjść* → *wychodzić* | production |
-| what does it mean | family member | pick the meaning of *przepis* | recognition |
-| … here | family example sentence | meaning of the word in context | recognition |
-| which case / form | case & verb sentences | name the case or form of the highlighted word | recognition |
-| dictionary form | sentences | *poszłam* → *pójść* | production |
-| find the base word | members whose base is disguised | *rączka* ← *ręka* | production |
-| what does it mean | phrase | pick the meaning of *Nie ma za co* | recognition |
-| choose the reply / word | dialogues, gap sentences | pick the reply or particle that fits | recognition |
-| what do you say | phrase with a situation | type the phrase | production |
+## From content to exercises
 
-## Scheduling (`srs.js`)
+```
+module → group → rule → exercises
+                  ↑
+lexicon (words with all forms) · families · phrases · dictionary
+```
 
-Progress is per rule. Time is counted in cards answered ("positions"),
-not days, so it works for one long session as well as for daily practice.
+A **rule** is the unit of progress: “after a denied verb: the genitive”, “*wy-*: out”.
+Sentences are fresh examples of it. `PL.compile()` runs once when the page opens and
+makes about 11,500 exercises out of some 3,600 sentences and 1,900 family words:
 
-Each answer is graded:
+| Card | Made from | Asks for |
+|---|---|---|
+| `cloze` | a sentence with a `{gap}` | the right form, typed; or one of four, if the rule is about choosing |
+| `build` | a family word and its base | *pisać* + “to sign” → *podpisać* |
+| `stamp` | the same, if a prefix does it | which of the sixteen prefixes |
+| `decode` | a family word, alone or in a sentence | what it means |
+| `why`, `sense` | sentences from the case and verb rules | what this ending is doing here |
+| `lemma` | sentences | the dictionary form |
+| `meaning`, `say`, `respond` | phrases and small dialogues | what it means, what you would say, what one answers |
+| `read` | signs | what you may or must do |
 
-| Result | When | Streak | Next time |
-|---|---|---|---|
-| clean | right first time, no hints | +1 | interval × ease (min. 4 cards) |
-| hint | right after the rule or table hint | +½ | interval × 1.3 (min. 3) |
-| choice | right after switching to options | — | 3 cards |
-| wrong | a wrong attempt, or "show" | reset | 2 cards |
+Wrong choices are made fresh each time (`options.js`): the same word in another form, a
+word of the same family, a meaning from the same family. Two meanings that overlap are
+never offered together.
 
-Level comes from the streak: learning → familiar (3) → mastered (6).
+## What an answer is worth
 
-Choosing the next card:
+| Result | When | What happens to the rule |
+|---|---|---|
+| clean | right the first time, no help | one step up |
+| hint | right after the rule, a table or a translation | half a step |
+| choice | right after picking from four | stays |
+| wrong | a wrong attempt, or the answer was shown | one level down, not back to nothing |
+| other | a whole sentence, said in other words | the rule stays as it was |
 
-1. **Rule.** Due rules are weighted by how overdue they are, how often
-   they were missed, and how common they are. New rules come in while
-   fewer than N rules are still at "learning" (N = 5 / 10 / 20 for the
-   fewer / normal / more setting), with probability 20–55 % per card when
-   reviews are waiting. New rules favour the section with the smallest
-   share of started rules, and come roughly in teaching order.
-2. **Item.** Least-seen items first, missed ones a bit more often, recent
-   ones rarely, the same word seldom twice in a row; recognition cards
-   are favoured while a rule is new, production cards once it is known.
+Letters without their marks, *się* in the wrong place, the clue word itself: the first
+time that is only “Prawie!” and costs nothing.
 
-Sections and groups can be switched off, and any rule or group can be
-drilled on its own (Progress tab).
+Levels: new, learning, **familiar** after three clean answers in a row, **mastered** after
+six on at least three different days. One long evening can make a rule familiar, never
+mastered.
 
-State lives in `localStorage` under `polski_v4` (export/import as JSON in
-the Progress tab).
+A rule comes back by cards (after a growing number of others) or by days (after a growing
+number of days), whichever is first, so both a long session and a summer without Polish
+are noticed. A missed card returns after six others until it is answered cleanly. New rules
+come from the section you have seen least of, roughly in teaching order.
 
-## The card (`card.js`)
+Wrong answers are kept. When the same two things are taken for each other twice, they
+show up on the Rules page as a pair that can be practised by itself, one side after the
+other. The pair is settled once eight cards of that kind have been answered cleanly.
 
-- Typed answers are compared ignoring capitals, punctuation and extra
-  spaces. An answer that is right except for the Polish letters gets one
-  "Almost — only the Polish letters differ" before it counts as wrong.
-- A wrong answer stays on the card with a diagnosis when the engine can
-  tell what was typed ("*domem* is the instrumental singular of *dom* —
-  this slot needs a different form"; "right root, different prefix").
-- After answering, the card shows the answer, its form, the word's parts
-  with glosses, a note, the rule, a link to the word family, and a Next
-  button. **Nothing advances automatically**; Enter (after a short guard
-  against a double press) or Next moves on.
-- Speech uses the browser's own Polish voice when there is one.
+State: `localStorage`, key `polski_v5`, saved as JSON from Settings. The key for Claude
+is kept apart (`polski_claude`) and is never part of that file.
 
-## Checking content
+## The reader
 
-`tools/check-content.js` loads the same scripts as the page in a Node `vm`
-and reports: answers that aren't forms of the cue word, case/tense rules
-answered with the wrong case/tense, missing translations, stray braces,
-duplicate sentences, choice cards with too few options, options that give
-the answer away by punctuation, word splits that don't spell the word, and
-rules with too few exercises. Whether
-the Polish is natural and the explanations true still needs a fluent reader.
+`PL.analyze(text)` reads any Polish text without a server. Each word gets all its possible
+readings, and then the words around it vote:
 
-## Possible next steps
+1. **Every reading** the tables allow: small words, forms of the lexicon and the
+   dictionary, prefixed verbs, words without their Polish letters, misspelt words,
+   words that can be worked out (*piernikarz* from *piernik*), and as a last resort a
+   guess from the ending.
+2. **Clauses** are marked, frozen expressions found.
+3. **Voting**: a preposition asks for its cases, so do verbs (`data/governs.js`), an
+   adjective agrees with its noun, a clause wants one verb. Points are added, the best
+   reading goes first. The rules of thumb stand in `score()`, most with an example.
+4. **Meaning**: which sense of *to*, *jak*, *się*, *zamek* is meant (`sense.js`).
+5. **Joints**: what *który* stands for, whose *swój* is, which preposition repeats the
+   prefix (`joints.js`).
 
-- More families (*-wiedzieć, -nieść, -trzeć, -jąć…*) and more nouns.
-- Numbers and their cases (*dwa koty, pięć kotów*) as their own module.
-- Longer aspect drills: a short story where every blank is *pisałem* or
-  *napisałem*.
-- An offline-installable version (a service worker and a manifest — still
-  no dependencies).
+A reading knows whether it is certain (`sure`). The page shows guesses with a question mark.
+
+It is a pile of small rules and not a parser, which is why it is small and quick (about a
+millisecond a sentence), and why **every change can break something elsewhere**. Compare
+before and after on real sentences (`tools/measure.js`, see CLAUDE.md).
+
+## The proofreader
+
+`PL.proof()` looks for what cannot be right: every form of every word is in the tables, so
+a word none of whose forms fits what its neighbours ask for is a mistake. On top of that
+come patterns of typical mistakes: *Jestem 20 lat*, *Idę do poczty*, *zrobić decyzję*.
+It speaks up only when nothing the word could be would fit.
+
+How well it does, on sentences that somebody else wrote and that nobody looked at while
+working on it (`tools/measure.js`):
+
+- 110 sentences with 132 beginner's mistakes: 53 sentences put right as a whole, 67 of the
+  mistakes noticed.
+- 220 correct sentences of the kind a learner writes: no false alarm.
+
+So about half goes unnoticed. That is the price of never crying wolf, and the reason to
+have Claude look at a text that matters.
+
+## The dictionary
+
+`tools/dictionary/words.tsv` says which words there are, what they mean, what they are
+built from and, where the automatic cut fails, how they come apart. `build.py` fetches all
+their forms from Morfeusz 2 (SGJP), finds the patterns they share, and writes
+`public/data/dictionary.js`: one short line a word, 600 KB for a quarter of a million forms. A
+word joins the lexicon only when a text or a link asks for it.
+
+**No form in it was made up by a language model.** The meanings were, and have been
+reviewed.
+
+## Decisions, and what they cost
+
+- **No dependencies, no build step.** The site has to work in ten years. It costs some
+  comfort: script order by hand, no types.
+- **Rules by hand instead of a trained model** for reading and proofreading. It works offline,
+  every decision can be explained to the learner, and that explanation is the point.
+- **Generated exercises.** One sentence gives up to three cards. It costs care: a card
+  nobody has seen can be silly. `tools/check-content.js` and the tests look for that.
+- **Content by Claude, reviewed by other Claudes.** The reviewers got a written brief and no
+  view of the author's reasons, and found several hundred mistakes in all. What none of them
+  is, is a Polish teacher. If you know one, the cards marked “Something off?” and the
+  pages of the families are the best place to begin.
+
+## What could come next
+
+- **Listening.** The site speaks, but never asks you to write down what you heard. For ears that
+  do not tell *ś* from *sz* yet, that would be worth more than another hundred cards.
+  Needs a device with a Polish voice, which this workshop did not have.
+- **Aspect in a story.** A page of text in which every gap is *pisałem* or *napisałem*, and the
+  rest of the story decides.
+- **More families.** *ruszyć, sądzić, wierzyć, tworzyć, chować, rwać, lecieć, skoczyć, przeć* and
+  *raz* (*wyrazić, obrazić, zarazić, przerazić*) are in the dictionary, cut into pieces, but have
+  no page of their own.
+- **Offline as an app**: a manifest and a service worker, some thirty lines.
+- Everything in [TUTOR.md](TUTOR.md).

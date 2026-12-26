@@ -1,66 +1,79 @@
-# Polski — roots · prefixes · endings
+# Polski: roots, prefixes, endings
 
-A static site for grinding Polish grammar and word formation: cases, verb
-forms, what prefixes do to a verb, how suffixes build new words from old
-ones, and the small everyday words and phrases.
+A static site for people who want to see how Polish is built. You practise the
+rules (cases, verb forms, what a prefix does to a verb, how words are made from
+other words, the small words of everyday speech), and you can bring any Polish text
+and have every word of it taken apart.
 
-Plain HTML, CSS and JavaScript. No build step, no dependencies, no requests
-to other servers (the fonts are bundled). Progress is kept in the browser's
-localStorage and can be exported from the Progress tab.
+Plain HTML, CSS and JavaScript. No build step, no dependencies, no cookies, no
+server. The fonts are bundled, and your progress stays in your browser.
 
 ## Running it
 
-- Open `public/index.html` in a browser. That's all; it works from disk.
-- Or serve the `public/` folder with anything static. With Firebase:
-  `firebase emulators:start` to try it, `firebase deploy` to publish.
+- Open `public/index.html` in a browser. It works from disk.
+- Or serve `public/` with anything static. With Firebase: `firebase emulators:start`
+  to try it, `firebase deploy` to publish. `firebase.json` holds the security headers.
 
-## Using it
+## What is where
 
-The Practice tab shows one card at a time. Nothing moves on by itself:
-after you answer you get the answer, the rule, and the word's parts; press
-**Enter** or **Next** to continue.
+**Practice** shows one card at a time, and nothing moves on by itself. A wrong answer
+stays on the card with a word on what it would have meant. Beside the card stands a
+ladder of help, smallest step first: what the prefix adds, the rule, a table with
+another word, four choices, the answer. Up to the choices, help costs half the credit;
+the answer counts as a miss. When a card is done, the word comes apart where it stands.
+Two choices above the card: what to practise, and whether to fill one gap or write
+whole sentences.
+
+**Table** shows what each prefix does to each root, with the words that exist in the
+squares, and how the meaning of each got from its pieces to where it is today. Every
+word family has a page.
+
+**Take apart** reads any text: paste one, or write your own. Each word shows its
+pieces, its form, and why it has that form here (“After *do* comes the genitive”). It
+finds typical mistakes in what you wrote and first gives you a nudge, then the
+correction. A sentence can be kept as a card. The same page looks words up, in Polish,
+in any form, or in English.
+
+**Rules** has every rule with how well you know it, and, once there is something to
+tell, what you mix up with what.
+
+**Settings**: how fast new rules come, which sections are mixed in, comparisons with
+Finnish, your own cards, a copy of your progress. And, if you want it, a key for
+Claude, which adds translation, corrections of anything you write, questions about a
+card, text from a photo, and a conversation partner under **Talk**. See
+[TUTOR.md](TUTOR.md) for what that does and costs. Everything else works without it.
 
 | Key | |
 |---|---|
-| Enter | check / next card |
-| F2 | show the rule |
-| F1 | show the pattern table (endings on a model word, prefix map, …) |
-| F3 | turn the card into multiple choice |
-| 1–4 | pick an option |
-| Alt + a c e l n o s x z | ą ć ę ł ń ó ś ź ż (or use the buttons under the input) |
+| Enter | check, or the next card |
+| 1 to 4 | pick a choice |
+| ? | the next step of help |
+| F1, F2, F3 | the table, the rule, the choices |
+| Alt + a c e l n o s x z | ą ć ę ł ń ó ś ź ż (there are buttons, too) |
 
-Each hint lowers the credit for the card a little; "show" counts as missed.
+A card looks wrong to you? “Something off?” under the answer puts it on a list under
+Settings.
 
-Sections (switch them on and off with the pills, or per group in Progress):
+## What is inside
 
-- **Cases** — every common trigger for each case: prepositions, verbs,
-  negation, numbers; adjectives and pronouns; plurals.
-- **Verbs** — present-tense classes, past, future, imperative, conditional,
-  verbs of motion, Pan/Pani forms.
-- **Prefixes** — w-, wy-, przy-, od-, do-, prze-, z-, za-, po-, roz-, pod-,
-  nad-, o-, u-, na-, wz-, and aspect; 25 word families such as
-  *iść → wyjść, przyjść, odejść…* with every word split into its parts.
-- **Word building** — nouns from verbs, people, places, tools, qualities,
-  diminutives, adjectives, comparatives, adverbs, participles, prefixes on
-  nouns (*przedszkole, pojutrze, pradziadek*), compounds, and "find the base
-  word" when a sound change hides it.
-- **Small words** — greetings, politeness, reactions, particles, linking
-  words, wishes, shops, phone, feelings, casual speech.
+212 rules with about 11,500 exercises, 132 word families, some 300 everyday phrases,
+and a dictionary of 9,600 words with all their forms, most of them cut into pieces.
+Of the words in everyday sentences it knows about 97 in 100.
 
-New rules are introduced gradually and mixed across sections; rules you
-know come back less often, rules you miss come back sooner. The Reference
-tab has every rule, every ending table and every word family.
+All forms come from the Grammatical Dictionary of Polish (SGJP, through Morfeusz 2) or have
+been checked against it. It has a BSD licence; the notice stands in `public/data/dictionary.js`. The fonts are Brygada 1918 and
+Signika (OFL). Everything else, the sentences, glosses, explanations and word
+histories, was written for this site by Claude and reviewed by further, independent
+Claude sessions. **No Polish teacher has read it yet.** Histories of words were looked up.
 
-## Adding content
-
-See [CONTENT.md](CONTENT.md). After editing, run
+## Working on it
 
 ```
-node tools/check-content.js
+node --test                      the tests (Node 22 or later, no packages)
+node tools/check-content.js      compiles everything as the page does and warns about what does not add up
 ```
 
-(plain Node, no packages). It compiles everything the way the page does and
-warns about answers that aren't real forms of the cue word, sentences filed
-under the wrong case or tense, missing translations and the like.
-
-How the engine works is described in [DESIGN.md](DESIGN.md).
+- [CONTENT.md](CONTENT.md): how to write rules, sentences, families, phrases, and how to add a word
+- [DESIGN.md](DESIGN.md): how it works and why it is the way it is
+- [TUTOR.md](TUTOR.md): Claude as a tutor, and what could come next
+- [CLAUDE.md](CLAUDE.md): notes for whoever works on it next, human or not

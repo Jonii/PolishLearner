@@ -1,236 +1,241 @@
 # Writing content
 
-Everything the learner sees comes from the files in `public/data/`. You write
-words, rules, sentences, word families and phrases; the engine
-(`public/js/compile.js`) turns them into exercises. One sentence usually
-becomes one exercise; one word-family member becomes three or four.
+Everything the learner sees comes from `public/data/`. You write rules, sentences,
+word families and phrases; `public/js/compile.js` makes exercises out of them. A sentence
+becomes one to three exercises, a family word up to five.
 
-After any change run:
+After any change:
 
 ```
-node tools/check-content.js            # summary + warnings
-node tools/check-content.js --rules    # also list every rule with its exercise count
-node tools/check-content.js --strict   # exit code 1 on any warning (for scripts)
+node tools/check-content.js            what does not add up; “No warnings.” is the goal
+node tools/check-content.js --rules    also every rule with its number of exercises
+node --test                            the tests
 ```
 
-## Files
+Neither can tell whether a sentence sounds natural or an explanation is true. For that
+see “Before new content goes in”, at the end.
 
-Loaded in this order by `public/index.html` (a new data file must be added
-there too, before `js/srs.js`):
+**Every data file begins with a comment on its format.** This guide has the parts they
+share. A new file has to be added to `public/index.html`, among the others.
 
-| File | What's in it |
+| File | |
 |---|---|
-| `data/lex-nouns.js` | nouns with all 14 forms, noun ending tables |
-| `data/lex-adjectives.js` | adjectives, pronouns, determiners (*ten, mój…*) |
-| `data/lex-verbs.js` | verbs with their forms, verb tables |
-| `data/cases.js` | module **Cases**: rules + sentences |
-| `data/verbs.js` | module **Verbs** |
-| `data/prefixes.js` | module **Prefixes**: prefixed verbs, prefix rules, verb families |
-| `data/building.js` | module **Word building**: suffix rules and word families |
-| `data/smallwords.js` | module **Small words**: phrases and dialogues |
+| `cases.js`, `verbs.js`, `prefixes.js`, `building.js`, `sentences.js`, `smallwords.js` | the six sections: rules, sentences, phrases |
+| `partners.js`, `numbers.js`, `reflexive.js`, `questions.js`, `building-more.js`, `international.js`, `stories.js`, `signs.js`, `roads.js`, `pairs.js` | more rules for them, each with a theme of its own |
+| `families.js`, `families-more.js`, `families-hands.js` | verb families: one root, every prefix |
+| `lex-nouns.js`, `lex-adjectives.js`, `lex-verbs.js` | words with all their forms, written by hand |
+| `dictionary.js` | generated from `tools/dictionary/words.tsv`; never edit it |
+| `little.js`, `governs.js`, `idioms.js` | for the reader: small words, what verbs bring along, set expressions |
+| `finnish.js` | how Finnish does it, a note for each rule |
+| `scenes.js` | where a conversation with Claude can take place |
 
-## Mini-markup
+## Style
 
-Used in rule explanations, notes and intros:
+Plain sentences in British English. No dash as a separator, no emoji, no praise.
+Typographic quotes in all texts: “ ” ’. In explanations `*polski*` is Polish, `_suomi_`
+Finnish, `**bold**` bold.
 
-- `*szkoła*` — Polish, shown in italics
-- `**this**` — bold
-- `{answer}` — the blank in a sentence; `{answer|other|third}` lists other
-  accepted answers (the first one is shown when revealing)
+A translation settles what the Polish shows and English does not: `I was tired. (a woman
+speaking)`, `Sit down! (to a friend)`. Without it the learner cannot know which form you
+want.
 
-Translations: mark the speaker's gender when the Polish shows it —
-`'I (f.) was tired.'` — and the addressee's when it matters —
-`'Sit down (to a woman).'`. Without the marker the learner can't know which
-form you want.
-
-## Modules, groups, rules
+## Rules
 
 ```js
-PL.module('cases', { t: 'Cases', pl: 'Przypadki', blurb: 'one line', intro: 'a paragraph' });
-
-PL.groups('cases', [
-  { id: 'GEN', t: 'Genitive', pl: 'dopełniacz', intro: '…', pattern: 'n-m-hard' },
-]);
+PL.groups('cases', [{ id: 'GEN', t: 'Genitive', pl: 'dopełniacz', intro: '…', pattern: 'n-m-hard' }]);
 
 PL.rules('cases', 'GEN', {
   'GEN:negation': { o: 3, f: 3, kind: 'GEN', t: 'Negation → genitive',
-    x: 'After a negated verb the object goes into the genitive: *mam czas → nie mam czasu*.' },
+    x: 'After a denied verb the object goes into the genitive: *mam czas → nie mam czasu*.' },
 });
 ```
 
-A **rule** is the unit of progress: the learner's level is tracked per rule,
-and every exercise belongs to exactly one rule.
+The rule is what the learner makes progress in; every exercise belongs to exactly one.
 
-| Field | |
+| | |
 |---|---|
-| `t` | short title (shown on the card and in hints) |
-| `x` | the explanation: what the rule is, with 2–5 examples |
-| `f` | how common it is, 1–3 (common rules come up more often) |
-| `o` | teaching order inside the module (lower = earlier); without it, file order |
-| `kind` | for case rules the case (`'GEN'`), for verb rules the tense (`'pres'`, `'past'`, `'fut'`, `'imp'`, `'cond'`, `'inf'`). The checker then verifies every answer really is in that case / tense. |
-| `pattern` | the table shown by the F1 hint, if not derived from the answer word |
+| `t`, `x` | title and explanation. They are shown together with the first card, so **they must not contain the answer of a card of their own** |
+| `f` | how common, 1 to 3 |
+| `o` | place in the teaching order of its section (lower is earlier) |
+| `kind` | the case (`GEN`) or tense (`pres past fut imp cond inf`) every answer must be in; the checker holds you to it |
+| `pattern` | the table beside its cards, if the answer itself does not say which |
+| `q` | the question over its cards, if not “Which form fits?” |
+| `wants` | said to an answer that is right too: “This card is after …” |
+| `only` | a preference the rule hangs on (`'finnish'`) |
 
-## Words
+A group with `before: 'LEM'` is put in front of that group instead of at the end.
 
-Nouns — seven forms in case order **NOM GEN DAT ACC INS LOC VOC**, singular
-and plural; `a/b` for variants, `-` for a missing form:
+`PL.reasons({ rule: [why, gloss or [prepositions], [other rules], about?] })` lets the rule
+take part in “What is this ending doing here?”: the reason, and three rules whose reasons are
+tempting and wrong. `PL.finnish({ rule: '…' })` adds the Finnish note.
 
-```js
-PL.noun('dom', { g: 'm3', m: 'house, home', cls: 'n-m-hard',
-  sg: 'dom domu domowi dom domem domu domie',
-  pl: 'domy domów domom domy domami domach domy',
-  note: '*Do domu* = (going) home, *w domu* = at home.' });
-```
-
-`g` is `m1` (masculine personal), `m2` (animate), `m3` (inanimate), `f`, `n`
-or `pt` (plural only). `cls` names the ending table (`PL.pattern`) used for
-the F1 hint.
-
-Adjectives — the whole table is generated from the masculine form and the
-virile plural (*dobrzy*); `comp` adds the comparative (and *naj-* superlative):
-
-```js
-PL.adj('dobry', { m: 'good', vir: 'dobrzy', comp: 'lepszy', adv: 'dobrze' });
-```
-
-Verbs — six present forms (the future for perfective verbs), five past
-forms (3rd person m / f / n / virile / non-virile), three imperative forms
-(ty / my / wy). First- and second-person past and all conditional forms
-are generated from these.
-
-```js
-PL.verb('czytać', { m: 'to read', asp: 'impf', pair: 'przeczytać', cls: 'v-am',
-  pres: 'czytam czytasz czyta czytamy czytacie czytają',
-  past: 'czytał czytała czytało czytali czytały',
-  imp: 'czytaj czytajmy czytajcie',
-  vn: 'czytanie', pa: 'czytający', pp: 'czytany', ap: 'czytając' });
-```
-
-`past1` gives the 1st/2nd-person masculine stem when it differs
-(*mógł → mogłem*: `past1: 'mogł'`). `refl: true` marks a *się* verb.
-
-Prefixed verbs can be **derived** — every form of the base gets the prefix
-(`data/prefixes.js` declares them in short lists, family by family):
-
-```js
-PL.verb('przepisać', { from: ['prze', 'pisać'], m: 'to copy out, rewrite', asp: 'pf' });
-PL.verb('zebrać', { from: ['ze/z', 'brać'], m: 'to collect', asp: 'pf' });   // zebrać, zebrał — but zbiorę, zbierz
-```
-
-`'ze/z'` means: long prefix before the infinitive and past, short before
-the present and imperative. Any form given explicitly overrides the
-generated one. Irregular ones (*wyjść, wejść*) are written out in full with
-`base: 'iść'` so the engine still knows they belong to *iść*.
-
-`hidden: true` keeps a word out of the word tables — used for bound bases
-like *-kładać* or *-glądać* that only exist with a prefix.
-
-## Sentences (cloze)
+## Sentences
 
 ```js
 PL.items('GEN:negation', [
   ['czas', 'Nie mam {czasu}.', 'I have no time.'],
   ['ty', 'Kocham {cię|ciebie}.', 'I love you.'],
-  ['brat', 'Nie mam {brata}.', "I don't have a brother.", { n: 'A note shown after answering.' }],
+  ['brat', 'Nie mam {brata}.', 'I haven’t got a brother.', { n: 'Said after the answer.' }],
 ]);
 ```
 
-`[cue, sentence, translation, extra]`. The **cue** is the dictionary word
-shown in brackets; the answer must be one of its forms — the checker
-complains otherwise. Extras:
+`[clue, sentence, translation, more]`. The clue is the dictionary form; the answer has to be
+one of its forms. `{a|b}`: both are right, the first is shown.
 
 | | |
 |---|---|
-| `n` | note shown with the answer |
-| `c` | the case, if it differs from the rule's `kind` (an address inside a nominative rule…) |
-| `lem` | the lexeme the answer belongs to, if not the cue |
-| `free: true` | skip the form check (fixed expressions) |
-| `o` | your own distractors for the F3 options |
+| `n` | a note, shown with the answer |
+| `alt` | more right answers |
+| `also` | right as well, but not what the card is after: costs nothing, and the card goes on. Needs `wants`, here or on the rule |
+| `o` | your own wrong choices. `['wrong', 'why not']` says something when it is picked or typed |
+| `pick: true` | four to pick from, nothing to type |
+| `lem` | the word the answer belongs to, where it is not the clue (`iść` → `wejść`); with an empty clue nothing is shown under the gap |
+| `free: true` | do not check that the answer is a form of the clue |
+| `q` | the question over this card |
+| `c`, `cell`, `num` | the case, the exact form or the number, where it differs from the rule's |
+| `sie`, `why: false`, `arguable` | about the card “what is *się* doing here?”; no “why” card from this sentence |
 
-One sentence = one blank = one rule. Prefer sentences a person would really
-say, and vary the trigger (different prepositions, verbs, word orders) so
-the rule is learned, not the sentence.
+One sentence, one gap, one rule. No two cards with the same sentence, not even for
+different rules.
 
-## Dialogues, choices, situations
+**What English leaves open** is accepted without your doing: *pan/pani* and the plural for
+“you”, a mixed group for “we”. For rules about the form itself (`PRES`, `PAST`, `FUT`, `IMP`,
+`COND`, `PRON`, `VOC`) those answers are “right as well”.
+
+Other kinds of card, as objects in the same list:
 
 ```js
-// pick the reply; translation shown only afterwards
-{ type: 'respond', s: '— Dziękuję za pomoc!\n— {Nie ma za co}.', t: '— Thanks for the help! — You\'re welcome.',
-  o: ['Smacznego', 'Na zdrowie', 'Dobranoc'], n: 'note' }
-
-// pick the word that fits; translation shown
-{ type: 'choice', s: '— Gdzie jest Marek?\n— Nie wiem, {chyba} w domu.', t: '…', o: ['przecież', 'nawet', 'aż'] }
-
-// situation → type the phrase
-{ type: 'say', q: 'Someone sneezes. You say:', a: 'Na zdrowie', alt: ['Na zdrowie!'], t: 'Bless you' }
+{ type: 'choice',  s: '— Gdzie jest Marek? — Nie wiem, {chyba} w domu.', t: '…', o: ['przecież', 'nawet', 'aż'] }
+{ type: 'choice',  q: 'You want to pass. You say:', a: 'Przepraszam', t: '…', showTr: false, o: [ … ] }
+{ type: 'respond', s: '— Dziękuję za pomoc!\n— {Nie ma za co}.', t: '…', o: [ … ] }
+{ type: 'say',     q: 'Somebody sneezes. You say:', a: 'Na zdrowie', alt: [ … ], t: 'Bless you' }
+{ type: 'read',    s: 'Zakaz wstępu', a: 'you must not go in', o: [['what it does not say', 'the Polish for that'], …] }
+{ type: 'gov',     v: 'czekać', s: 'Czekam {na} autobus.', t: '…', o: 'za' }
 ```
 
-Wrong options must be wrong **for that situation**, and must look like the
-answer (same punctuation and capitals — the checker warns if they don't).
+Wrong choices have to be wrong **in this situation**, and look like the answer.
 
-## Word families (nests)
-
-A family is a root with the words built on it. Each member becomes a
-"build the word" card (from its base), a "what does it mean" card, and,
-for each example sentence, a "what does it mean here" and a fill-in card.
+## Word families
 
 ```js
 PL.nest({
   id: 'pisac', root: 'pis-', gloss: 'write', cue: 'pisać',
-  roots: { 'pis': 'write', 'pisz': 'write' },     // glosses for each root shape
-  intro: 'shown at the top of the family popup',
+  roots: { pis: 'write', pisz: 'write' },
+  intro: 'at the top of its page',
   m: [
     ['pisać', 'pis|-ać', 'to write', null, null],
     ['podpisać', 'pod-|pis|-ać', 'to sign', 'PFX:pod', 'pisać', {
-      lit: 'write under', ipf: 'podpisywać',
-      n: 'Your signature goes *under* the text: *podpis*.',
-      ex: [['{Podpisz} tutaj, proszę.', 'Sign here, please.']] }],
+      p: 'under', lit: 'write under', ipf: 'podpisywać',
+      ex: [['{Podpisz} tutaj, proszę.', 'Sign here, please.']],
+      n: 'What you put under a letter is a *podpis*.' }],
   ],
 });
 ```
 
-Member row: `[word, segmentation, meaning, rule, base, extra]`.
+`[word, pieces, meaning, rule, built from, more]`. Pieces: `prefix-|root|-suffix`, `-o-` for the
+vowel that joins two roots. They have to spell the word. The fields `p s lit via ipf pf asp
+ex n gl` are described at the top of `families.js`. Besides those:
 
-- **segmentation**: `prefix-|root|-suffix`; a linking vowel is `-o-`
-  (`wod|-o-|spad`, waterfall). Prefix and suffix chips show the glosses from
-  `PL.affixes({...})`; root chips use `roots` (or the family `gloss`).
-- **rule**: the rule the word illustrates (`null` for the plain root word);
-  an array if it shows several.
-- **base**: the word it is built from — needed for the "build" cards.
-
-| extra | |
+| | |
 |---|---|
-| `ex` | example sentences, the family word as `{blank}` |
-| `ipf` | imperfective partner → a "make it imperfective" card |
-| `lit` | literal reading of the parts ("write under") |
-| `n` | note |
-| `fm` | meaning of the base if the base is not a family member or in the lexicon |
-| `gl` | per-chip glosses for this one word, if the general ones mislead |
-| `alt` | other accepted answers for the build card |
-| `rootAlt` | other accepted answers for the "find the base word" card |
-| `pos` | `'n'`, `'v'`, `'adj'`, `'adv'` if the guess from the rule is wrong |
-| `nobuild`, `nodecode`, `noroot` | skip that kind of card for this word |
+| `trap` | a wrong meaning that is offered first: the relative one confuses it with, the English word it looks like |
+| `fm` | what the base means, if the base has no entry |
+| `like` | a clue under the gap where there is no Polish word to start from |
+| `alt` | more right answers to “build it” |
+| `fi` | the Finnish word it shares |
+| `pos`, `g` | `n v adj adv` where the rule does not say; the gender of a noun (`m1` for a person) |
+| `nobuild`, `nodecode`, `noroot` | leave this kind of card out |
 
-"Find the base word" cards are generated for members whose base is hidden
-by a sound change (*rączka ← ręka, wschód ← wschodzić*); a prefix alone
-doesn't count (*współpraca ← praca* gets no card).
+Good to know:
+
+- **A word without a rule gets no cards.** It stands in the table and has a page, that is all.
+- Words that mean nearly the same need the **very same gloss**; otherwise one is offered as a
+  wrong answer for the other.
+- The clue for a gap is the plainest word the member is built from. Look at the cards
+  (below) to see whether it gives too much away.
+- `kind: 'pattern'` is a family by suffix (*piekarz, lekarz, malarz*), whose rows make the
+  cards of a rule.
+- A family word replaces its row in the dictionary: delete that row and build again.
+- Bases that exist only with a prefix (*-jąć, -kładać*) are verbs with `hidden: 'bound'`.
+  `lends: ['pp']` is for a form that only the prefixed ones have.
 
 ## Phrases
 
 ```js
 PL.phrases('SW:polite', [
-  ['Nie ma za co', "You're welcome", { lit: "there's nothing for which (to thank)", use: 'The reply to *dziękuję*.',
-    say: 'Someone thanks you for your help. You answer:', alt: ['Proszę bardzo'] }],
+  ['Nie ma za co', 'You’re welcome', { lit: 'there’s nothing for which (to thank)', use: 'The answer to *dziękuję*.',
+    say: 'Somebody thanks you for your help. You say:', alt: ['Proszę bardzo'] }],
 ]);
 ```
 
-Each phrase gives a "what does it mean" card (the other options are
-meanings of other phrases), and with `say` a typed "what do you say" card;
-`alt` lists the other answers to accept there. `nomeaning: true` skips the
-meaning card.
+## Words with their forms
 
-## What the checker can't check
+Most words come from the dictionary (next section). By hand, only what it cannot do:
 
-It verifies forms, cases, tenses, blanks, options and counts. It can't tell
-whether a sentence sounds natural, whether a translation is right, or
-whether an explanation is true — have a fluent speaker read new content.
+```js
+PL.noun('dom', { g: 'm3', m: 'house, home', cls: 'n-m-hard',
+  sg: 'dom domu domowi dom domem domu domie', pl: 'domy domów domom domy domami domach domy' });
+PL.adj('dobry', { m: 'good', vir: 'dobrzy', comp: 'lepszy', adv: 'dobrze' });
+PL.verb('czytać', { m: 'to read', asp: 'impf', pair: 'przeczytać', cls: 'v-am',
+  pres: 'czytam czytasz czyta czytamy czytacie czytają', past: 'czytał czytała czytało czytali czytały',
+  imp: 'czytaj czytajmy czytajcie', vn: 'czytanie', pa: 'czytający', pp: 'czytany', ap: 'czytając' });
+PL.verb('przepisać', { from: ['prze', 'pisać'], m: 'to copy out', asp: 'pf' });
+```
+
+Cases in the order NOM GEN DAT ACC INS LOC VOC; `a/b` for two forms in use, `-` for none; no
+`pl` for a word without a plural. Gender: `m1` men, `m2` animals and what is declined like them,
+`m3` things, `f`, `n`, `pt` plural only.
+
+Two words with one spelling: the second one is numbered, `piec` (to bake) and `piec²` (a
+stove). The number is never shown inside a form or an answer.
+
+## The dictionary
+
+`tools/dictionary/words.tsv`, one line a word, six columns with tabs between them:
+
+```
+word        kind      meaning              built from   partner      pieces
+uwierzyć    verb pf   to believe           wierzyć      -            -
+wodospad    noun m3   waterfall            woda         -            wod:water|-o-|spad:fall
+```
+
+- **kind**: `noun` with `m1 m2 m3 f n`, or `noun f plural only` and the like; `verb ipf`, `verb pf`,
+  `verb both`; `adj`; `num`; anything else never changes (`adv`, `conj`, `part`, `interj`, `adj0` for
+  *super*).
+- **meaning**: the commonest first. `;` between senses, `(informal)`, `(formal)`, `(literary)`,
+  `(vulgar)` … after them. For verbs with *się*: `to teach; (się) to learn`.
+- **built from**: the nearest word. For an imperfective: its perfective partner.
+- **pieces**: `-` leaves it to the automatic cut, which is right most of the time. `!` never cuts.
+  `:out` only says what the prefix does. Otherwise all of it by hand, `pod-:under|szy:sew|-wać:keep …ing`,
+  if need be with the rule at the end, `~NOM:vn`, or `~-` for none.
+
+```
+pip install morfeusz2 wordfreq                 once; for this tool, not for the site
+python3 tools/dictionary/build.py              fetches the forms, writes public/data/dictionary.js
+node tools/dictionary/cut.js --list            all automatic cuts, the doubtful ones last
+```
+
+Lines that begin with `!` in the output of the build are things to look at. Build again after
+any change to a family, a verb table or a word written by hand.
+
+`BOTH`, `LIKE`, `SECOND`, `AS_THINGS` and their neighbours at the top of `build.py` settle which of two
+homonyms or variants is meant. Each has a comment.
+
+## For the reader
+
+- **`governs.js`**: which case or preposition a word takes. The reader, the proofreader, the word pages
+  and the preposition cards all use it, so an entry here changes how texts are read. Compare
+  before and after (CLAUDE.md).
+- **`idioms.js`**: expressions that mean more than their words. An entry with a literal meaning,
+  `['in no time at all', 'in the blinking of an eye']`, also becomes a card.
+- **`little.js`**: small words, frozen expressions, abbreviations.
+
+## Before new content goes in
+
+1. Checker and tests.
+2. **Look at the cards.** `node tools/cards.js 'GEN:negation'` prints every card of a rule with its
+   wrong choices. Is one of them right as well? That is the most common mistake there is.
+3. **Have it reviewed by somebody who did not write it**, with a written brief. How that was done,
+   and what it found, stands in CLAUDE.md.
+4. Only facts you have looked up. A nice story about where a word comes from is remembered
+   longer than anything else on the page, and most nice stories are wrong.

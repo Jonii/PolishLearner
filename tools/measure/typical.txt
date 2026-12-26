@@ -1,0 +1,123 @@
+Idę do {sklep>sklepu}.
+Lubię {muzyka>muzykę}.
+Mam {kot>kota}.
+Nie lubię {mleko>mleka}.
+Piję {woda>wodę}.
+Kocham {moja>moją} {żona>żonę}.
+Widzę {mój>mojego} {brat>brata}.
+Mam {duży>dużego} {pies>psa}.
+Znam {dobry>dobrego} {lekarz>lekarza}.
+Lubię {ten>tego} {aktor>aktora}.
+Nie znam {ten>tego} {człowiek>człowieka}.
+Ona ma {długi>długie} włosy.
+On ma {duży>duże} samochody.
+{Moja>Mój} brat ma dziesięć lat.
+To jest {mój>moja} książka.
+{Ten>Ta} dziewczyna jest ładna.
+{Te>Ci} chłopcy są mili.
+{Moje>Moi} rodzice mieszkają na wsi.
+{Moi>Moje} siostry są małe.
+Gdzie są {mój>moje} klucze?
+Ona jest {głodny>głodna}.
+On jest {zmęczona>zmęczony}.
+Książka jest {nowy>nowa}.
+Dom jest {duża>duży}.
+Jabłko jest {czerwona>czerwone}.
+Moja siostra jest bardzo {miły>miła}.
+Jestem {student>studentem}.
+Ona jest {nauczycielka>nauczycielką}.
+Moja mama jest {pielęgniarka>pielęgniarką}.
+Mój brat jest {lekarz>lekarzem}.
+Jesteśmy {studenci>studentami}.
+Chcę być {nauczyciel>nauczycielem}.
+On jest {dobry>dobrym} lekarzem.
+Rozmawiam z {mama>mamą}.
+Idę z {kolega>kolegą}.
+Myślę o {praca>pracy}.
+Słucham {muzyka>muzyki}.
+Słucham {muzykę>muzyki}.
+Potrzebuję {pomoc>pomocy}.
+Boję się {ciemność>ciemności}.
+Uczę się {polski>polskiego}.
+Uczę się {język>języka} {polski>polskiego}.
+Mówię po {polski>polsku}.
+Mówię trochę po {fiński>fińsku}.
+Mam pięć {kot>kotów}.
+Mam {dwa>dwie} siostry.
+Kupiłam trzy {książek>książki}.
+Tu jest dużo {ludzie>ludzi}.
+Pracuję w {szpital>szpitalu}.
+Urodziłam się w {styczeń>styczniu}.
+Spotkamy się w {poniedziałku>poniedziałek}.
+Jadę do {domem>domu}.
+Czekam przed {dom>domem}.
+On {lubię>lubi} kawę.
+My {idziesz>idziemy} do domu.
+Oni {idzie>idą} do szkoły.
+Moi rodzice {mieszka>mieszkają} w Krakowie.
+Dzieci {śpi>śpią}.
+Moje siostry {pracuje>pracują} w szpitalu.
+Dziewczyny {byli>były} zmęczone.
+Moi bracia {były>byli} w domu.
+Ona {był>była} w pracy.
+Będę {zrobić>robić} obiad.
+Jutro będę {kupił>kupował} chleb.
+Muszę {pracuję>pracować}.
+Chcę {idę>iść} do domu.
+Mogę {pomagam>pomagać} ci.
+Poproszę {kawa>kawę}.
+Poproszę {herbata>herbatę} z cytryną.
+Ile masz {lata>lat}?
+Nie mam {żadne>żadnych} {pieniądze>pieniędzy}.
+Nie ma {mleko>mleka}.
+W domu nie ma {chleb>chleba}.
+Nie było {czas>czasu}.
+Nic {mam>nie mam}.
+Nikt {wie>nie wie}.
+Nigdy {byłem>nie byłem} w Polsce.
+Kocham {ty>cię}.
+Widzę {on>go}.
+To jest dla {ty>ciebie}.
+Idę z {ona>nią} do kina.
+Idę do {go>niego}.
+Lubię {kawa>kawę} i {herbata>herbatę}.
+Mam {pies>psa} i {kot>kota}.
+Kupuję chleb, masło i {woda>wodę}.
+Moja mama ma {nowa>nową} {praca>pracę}.
+On ma {brat>brata}.
+Ona czyta {książka>książkę}.
+Tata pije {kawa>kawę}.
+Jestem z {Finlandia>Finlandii}.
+Dziękuję {pan>panu}.
+Pomagam {mama>mamie}.
+Pomagam {mamę>mamie}.
+Lubię pić {kawa>kawę}.
+Chcę kupić {nowa>nową} {sukienka>sukienkę}.
+Muszę zrobić {praca>pracę} domową.
+Chcę, żeby on {przyjdzie>przyszedł}.
+Chcę, {że>żebyś} przyjdziesz.
+Ona jest {bardziej dobra>lepsza} ode mnie.
+Ona jest starsza od {ja>mnie}.
+Mam {jeden>jedną} siostrę.
+Mam {jedna>jedną} {siostra>siostrę}.
+Gdzie {jest>są} moje okulary?
+To {jest>są} moi rodzice.
+Ile {kosztuje>kosztują} te buty?
+Tu {jest>są} dwa krzesła.
+Mam {dobra>dobrą} wiadomość.
+Interesuję się {muzyka>muzyką}.
+Jestem zainteresowany {muzyka>muzyką}.
+Jem {zupa>zupę} z {łyżka>łyżką}.
+Piszę {długopis>długopisem}.
+Jadę {autobus>autobusem} do pracy.
+Mieszkam w {duże>dużym} {miasto>mieście}.
+Jestem zmęczona, bo {pracowałem>pracowałam}.
+Jak {nazywasz się>się nazywasz}?
+Dzisiaj jest {ładny>ładna} pogoda.
+Mam {ładna>ładny} dom.
+{Dobra>Dobry} wieczór!
+Życzę ci {miły>miłego} {dzień>dnia}.
+Ja {lubi>lubię} kawę.
+Wczoraj spotkałem {stary>starego} {przyjaciel>przyjaciela}.
+{Mój>Moja} matka ma na imię Ewa.
+Czekam {autobus>na autobus}.
