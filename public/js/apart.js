@@ -340,6 +340,14 @@ const Apart = (() => {
     return list.filter(r => { const l = label(r); if (seen.has(l) || (!r.sure && first.sure)) return false; seen.add(l); return true; });
   };
 
+  // podkopać: what can be said of a verb that is not in the dictionary, though it is with other prefixes
+  function prefixedVerb(r) {
+    const rule = `PFX:${PL.stampOf(`${r.prefix}-`)}`, future = r.asp === 'pf' && /^pres/.test(r.key);
+    return `<p>Not in my dictionary, but it is ${UI.link(r.base)}, ${esc(PL.brief(PL.LEX[r.base].m))}, with <span class="pfx pl" lang="pl">${esc(r.prefix)}-</span>. What that prefix can say:</p>
+      <ul class="plain"><li>${ruleLink(rule)}</li></ul>
+      <p>${r.asp === 'pf' ? `Most likely perfective: it gets done${future ? ', and this form is about the future' : ''}.` : 'Most likely imperfective: going on, or again and again.'}</p>`;
+  }
+
   // "Genitive singular of dom, house"
   function label(r) {
     if (r.kind === 'prep') return `<span class="pl" lang="pl">${esc(r.word)}</span>, ${Object.entries(r.cases).map(([c, m]) => `${esc(m)} (+ ${PL.CASE_NAME[c]})`).join(', ')}`;
@@ -356,7 +364,7 @@ const Apart = (() => {
         : `<p>Not in my dictionary, so this is read from its shape alone${r.pos ? `: it looks like ${{ v: 'a verb', n: 'a noun', a: 'an adjective' }[r.pos]}` : ''}.</p>`;
     }
     if (r.kind === 'claude') return `<p class="soft">${label(r)}.</p><p class="signed">Explained by Claude${r.sure ? '' : ', who is not certain about it'}.</p><p><a href="${UI.wordHref(r.word)}">Everything about <span lang="pl">${esc(r.word)}</span></a></p>`;
-    if (r.kind === 'prefixed') return `<p>Not in my dictionary, but it is ${UI.link(r.base)}, ${esc(PL.brief(PL.LEX[r.base].m))}, with <span class="pfx pl" lang="pl">${esc(r.prefix)}-</span>.</p>`;
+    if (r.kind === 'prefixed') return prefixedVerb(r);
     const mem = r.member || (PL.MEMBER[r.word] || PL.MEMBER[`${r.word} się`] || [])[0];
     const typed = r.typed ? `<p>Typed without its marks. In full: <span class="pl" lang="pl">${esc(r.typed)}</span>.</p>` : '';
     return `${joint(x)}<p>${because(res, x)}<span class="soft">${label(r)}.</span></p>${typed}${mem && mem.way.length ? `<p>${UI.cap(UI.way(mem))}.</p>` : ''}

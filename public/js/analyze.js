@@ -97,6 +97,19 @@
     return [];
   }
 
+  // Its aspect is most likely that of the same verb with other prefixes: dorzucać is one with wyrzucać, wrzucać, odrzucać,
+  // podkopać with zakopać, wykopać. Only po- makes nearly any verb perfective.
+  const aspects = {};
+  function aspectWith(p, base) {
+    if (p === 'po') return 'pf';
+    if (!aspects[base]) {
+      const n = aspects[base] = { pf: 0, impf: 0 };
+      PL.PREFIX_SHAPES.filter(q => q !== 'po').forEach(q => { PL.meet(q + base); const L = PL.LEX[q + base]; if (L && L.asp in n) n[L.asp]++; });
+    }
+    const { pf, impf } = aspects[base];
+    return impf > pf || (impf === pf && /[iy]wać$/.test(base)) ? 'impf' : 'pf';
+  }
+
   // A known verb with a prefix we have no entry for: do + czytała.
   function prefixed(k) {
     const out = [];
@@ -105,7 +118,7 @@
       (PL.FORM_INDEX[k.slice(p.length)] || []).forEach(({ lemma, key }) => {
         const L = PL.LEX[lemma];
         if (L.pos !== 'verb' || L.base || (L.hidden && out.length)) return;
-        out.push({ kind: 'prefixed', word: p + lemma, key, pos: 'v', prefix: p, base: lemma, m: '', sure: false });
+        out.push({ kind: 'prefixed', word: p + lemma, key, pos: 'v', prefix: p, base: lemma, asp: aspectWith(p, lemma), m: '', sure: false });
       });
     });
     return out.slice(0, 3);

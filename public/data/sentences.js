@@ -24,44 +24,44 @@ PL.groups('sentences', [
   { id: 'JOIN', t: 'Joined sentences', pl: 'zdania złożone', intro: 'The words that tie two sentences into one. There is a comma before nearly all of them, and none of them can be left out, as English does in “the film I like” or “he said he was ill”.' },
   { id: 'WILL', t: 'Wishes and conditions', pl: 'życzenia i warunki', intro: 'What one has to do, what somebody else should do, and what would happen if. Here a form in *-ł* often has nothing to do with the past.' },
   { id: 'MEANT', t: 'What is meant', pl: 'szyk, „swój”, porównania', intro: 'Small signals that say what is news, whose it is, and what it is compared with. Miss them and you understand every word, but not the sentence.' },
-  { id: 'SHORT', t: 'Said in fewer words', pl: 'skróty', intro: 'Ways to fold a whole sentence into one word: what was done, after doing it, while doing it. You meet them mostly in writing, on signs and in the news.' },
+  { id: 'SHORT', t: 'Said in fewer words', pl: 'imiesłowy i rzeczowniki odsłowne', intro: 'Ways to fold a whole sentence into one word: what was done, after doing it, while doing it. You meet them mostly in writing, on signs and in the news.' },
 ]);
 
 /* ══ Rules ══ */
 
 PL.rules('sentences', 'JOIN', {
   'SEN:and': { o: 1, f: 3, t: 'Two words for “and”, two for “but”: *i, a, ale, tylko*',
-    x: '*i* adds one thing to another: *Ania śpiewa i tańczy*. *a* sets two things side by side because they differ: *Ania śpiewa, a Marek tańczy* (Ania sings and Marek dances). “But” is mostly *ale*. After a denial, where the right thing is put in place of the wrong one, it is *tylko*, in books also *lecz*: *To nie pies, tylko wilk* (not a dog but a wolf). The other way round it is *a nie*: *Kup chleb, a nie bułki*.' },
+    x: '*i* adds one thing to another: *Ania śpiewa i tańczy*. *a* sets two things side by side because they differ: *Ania śpiewa, a Marek tańczy* (Ania sings and Marek dances). It is also the “and” of *a potem* (and then), *a nawet* (and even) and *a także* (and also). “But” is mostly *ale*. After a denial, where the right thing is put in place of the wrong one, it is mostly *tylko*, sometimes *ale*, in books also *lecz*: *To nie pies, tylko wilk* (not a dog but a wolf). The other way round it is *a nie*: *Kup chleb, a nie bułki*.' },
   'SEN:ktory': { o: 4, f: 3, pattern: 'adj', t: 'Who, which, that: *który, która, które*',
-    x: '*który* hangs a second sentence onto a noun, and it looks both ways. Gender and number come from the noun before it: *film, który… · książka, która… · okno, które…* The case comes from its own job in its own sentence: *miasto, o którym śnię* (*śnić o* wants the locative), *miasto, którego nie znam* (the verb is denied). A preposition goes in front of it, there is always a comma, and it can never be left out as in “the film I like”. *którego*, *której* or *których* straight before a noun is “whose”.' },
+    x: '*który* hangs a second sentence onto a noun, and it looks both ways. Gender and number come from the noun before it: *film, który… · książka, która… · okno, które…* The case comes from its own job in its own sentence: *miasto, o którym śnię* (*śnić o* wants the locative), *miasto, którego nie znam* (the verb is denied). A preposition goes in front of it, there is always a comma, and it can never be left out as in “the film I like”. “Whose” is *którego*, *której* or *których* with the thing right after it: *sąsiad, którego pies szczeka*.' },
   'SEN:said': { o: 8, f: 3, t: '*Powiedział, że jest chory*: he said he was ill',
     x: 'What somebody said, knew or thought keeps the tense it had at the time. “I am ill,” he said: *Powiedział, że **jest** chory*. English moves it into the past, he said he *was* ill; Polish leaves it alone. In the same way *Obiecał, że zadzwoni* (he promised he would call: he said “I will call”). “Whether” is *czy*: *Zapytała, czy pada* (she asked if it was raining). And *że* is never left out.' },
   'SEN:to-ze': { o: 9, f: 2, t: 'A place held for a sentence: *o tym, że … od tego, czy …*',
-    x: 'A preposition or a verb wants something in the right case. If a whole sentence follows, a small *to* stands in for it and takes the ending: *Nie wiem nic o tym, co się stało* (about that, what happened), *Decyzja zależy od tego, kto zapłaci* (on that, who will pay). *To, co…* is “what, the thing that”. English mostly leaves the place empty. Which form it is, you read off the word before, as always: what case does it want?' },
+    x: 'A preposition or a verb wants something in the right case. If a whole sentence follows, a small *to* stands in for it and takes the ending: *Nie wiem nic o tym, co się stało* (about that, what happened), *Decyzja zależy od tego, kto zapłaci* (on that, who will pay). *To, co…* is “what, the thing that”. After many verbs the *to* can go when *że* follows, and its preposition goes with it: *Cieszę się, że przyszliście* (I’m glad that you came), *Boję się, że nie zdążymy*. English mostly leaves the place empty. Which form it is, you read off the word before, as always: what case does it want?' },
   'SEN:when': { o: 11, f: 2, t: '*kiedy, zanim, aż, odkąd*: when, before, until, since',
     x: '*kiedy, gdy* when · *jak* when, if (in speech) · *zanim* before · *jak tylko, gdy tylko* as soon as · *odkąd* ever since · *dopóki* as long as · *aż* and *dopóki nie* until. The *nie* in *dopóki nie* denies nothing: *Poczekaj, dopóki nie wrócę* = wait until I’m back. What is still to come is in the future in both halves, where English has a present: *Kiedy wrócę, zjemy* = when I get back, we’ll eat.' },
   'SEN:pairs': { o: 13, f: 2, t: 'Words that come in pairs: *ani … ani, albo … albo*',
-    x: '*i … i* both … and · *ani … ani* neither … nor, and the verb still gets its *nie*: *Nie mam ani czasu, ani ochoty* · *albo … albo* either … or · *nie tylko …, ale też* not only … but also · *raz … raz* one moment … the next · *co prawda …, ale* it’s true that …, but · *zarówno …, jak i* both … and, in writing. In a question “or” is *czy*: *Dziś czy jutro?*' },
+    x: '*i … i* both … and · *ani … ani* neither … nor, and the verb still gets its *nie*: *Nie mam ani czasu, ani ochoty* · *albo … albo* either … or · *nie tylko …, ale też* not only … but also · *raz … raz* one moment … the next · *co prawda …, ale* it’s true that …, but · *zarówno …, jak i* both … and, in writing. In a question that asks which of the two, “or” is *czy*: *Dziś czy jutro?*' },
 });
 
 PL.rules('sentences', 'WILL', {
   'SEN:trzeba': { o: 2, f: 3, t: '*trzeba, można, wolno*: nobody is the subject',
-    x: 'These words never change and have no subject; an infinitive follows. *trzeba* one has to · *można* one can · *wolno* one is allowed to, *nie wolno* one must not · *warto* it is worth it · *widać, słychać* one can see, hear · *da się* it can be done · *wypada* it is the proper thing. English says “you” or “we”: *Trzeba kupić mleko* = we need to buy milk. The past adds *było*, the future *będzie*: *Trzeba było zadzwonić* (you should have called). Mind the denial: *nie trzeba* is “you don’t have to”, not “you mustn’t”.' },
+    x: 'These words have no subject, and an infinitive follows: *trzeba* one has to · *można* one can · *wolno* one is allowed to, *nie wolno* one must not · *warto* it is worth it · *da się* it can be done · *wypada* it is the proper thing. With *widać* and *słychać*, one can see and hear, it is a thing that follows: *Widać góry*. English says “you” or “we”: *Trzeba kupić mleko* = we need to buy milk. The past adds *było*, the future *będzie*: *Trzeba było zadzwonić* (you should have called). Only *da się* and *wypada* have forms of their own: *dało się, wypadało*. Mind the denial: *nie trzeba* is “you don’t have to”, not “you mustn’t”.' },
   'SEN:zeby': { o: 6, f: 3, pattern: 'zeby', t: 'Wanting somebody to do it: *Chcę, żebyś przyszedł*',
     x: 'If the one who wants is the one who does, the infinitive is enough: *Chcę przyjść* (I want to come). If somebody else is to do it, it takes *żeby* and the form in *-ł*: *Chcę, żebyś przyszedł* (I want you to come). The ending that says who sits on *żeby*, and nothing about it is past. It is the same after *prosić*, *ważne* and *mówić* (tell somebody to), and for a purpose: *Daj mi klucz, żebym mógł wejść* (so that I can get in). So *mówi, że* reports what is so, *mówi, żeby* what should be done.' },
   'SEN:niech': { o: 12, f: 2, t: '*niech*: let him, have her, may they',
-    x: 'A command for somebody who is not “you” is *niech* and the ordinary “he, she” or “they” form: *Niech spróbuje* (let him try), *Niech sami to zapłacą* (let them pay for it themselves). *pan* and *pani* go with the “he, she” form, so this is also how you ask a stranger: *Niech pani spróbuje*. It makes wishes, *Niech wygra najlepszy!* (may the best one win), and with “I” it asks for a moment: *Niech pomyślę* (let me think).' },
+    x: 'A command for somebody who is not “you” is *niech* and the ordinary “he, she” or “they” form: *Niech spróbuje* (let him try), *Niech sami za to zapłacą* (let them pay for it themselves). *pan* and *pani* go with the “he, she” form and *państwo* with “they”, so this is also how you ask strangers: *Niech pani spróbuje*. It makes wishes, *Niech wygra najlepszy!* (may the best one win), and with “I” it asks for a moment: *Niech pomyślę* (let me think).' },
   'SEN:gdyby': { o: 14, f: 2, pattern: 'zeby', t: 'What would be, and what may be: *gdyby, jeśli*',
-    x: 'What is not so takes *gdyby*, and *by* again in the other half: *Gdybym znał jej adres, napisałbym do niej* (if I knew her address, I’d write to her, but I don’t). The ending that says who sits on *gdyby*; the verb beside it has only its *-ł*. “If I had” and “if I had had” are the same in Polish. What may well happen takes *jeśli*, in speech *jak*, with the ordinary tense, and that is the future if it is still to come: *Jeśli znajdę adres, napiszę do niej*. *jakby* is “as if”.' },
+    x: 'What is not so takes *gdyby*, and *by* again in the other half: *Gdybym znał jej adres, napisałbym do niej* (if I knew her address, I’d write to her, but I don’t). The ending that says who sits on *gdyby*; the verb beside it has only its *-ł*. “If I had” and “if I had had” are the same in Polish. What may well happen takes *jeśli*, in speech *jak*, with the ordinary tense, and that is the future if it is still to come: *Jeśli znajdę adres, napiszę do niej*. *jakby* is “as if”, and in speech also another *gdyby*: *Jakbyś miał czas, wpadnij*.' },
 });
 
 PL.rules('sentences', 'MEANT', {
   'SEN:order': { o: 3, f: 3, q: 'Which question does it answer?', t: 'What is new comes last: *Tort zjadł Marek*',
-    x: 'The endings say who does what, so the order is free for something else. A Polish sentence begins with what we are talking about anyway and ends with the news. *Marek zjadł tort* tells you about Marek: what did he eat? *Tort zjadł Marek* tells you about the cake: who ate it? It was Marek. English does this with its voice, “*Marek* ate the cake”, or turns the sentence round: “the cake was eaten by Marek”.' },
+    x: 'The endings say who does what, so the order is free for something else. (Only where the two forms look alike does the first one count as the doer: *Autobus wyprzedził samochód*, the bus overtook the car.) A Polish sentence begins with what we are talking about anyway and ends with the news. *Marek zjadł tort* tells you about Marek: what did he eat? *Tort zjadł Marek* tells you about the cake: who ate it? It was Marek. English does this with its voice, “*Marek* ate the cake”, or turns the sentence round: “the cake was eaten by Marek”.' },
   'SEN:the': { o: 5, f: 2, t: '“a” and “the”: *Na stole leży książka*',
     x: 'Polish has no “a” and no “the”, but it is not lost for them. What is known comes early, what is new comes late: *Książka leży na stole* (the book is on the table), *Na stole leży książka* (there is a book on the table). When it has to be clear, *ten* points at a thing we know, and *jakiś* says “some … or other”: *Szuka cię jakaś pani* (some woman is looking for you).' },
   'SEN:swoj': { o: 7, f: 3, wants: 'a form of *swój*', t: '*swój*: one’s own, whoever that is',
-    x: 'If a thing belongs to the subject of the sentence, then my, your, his, her, our and their are all *swój*: *Weź swój bilet, Kocha swoją pracę, Mają swoje problemy*. For I and you *mój* and *twój* will do as well. For he, she and they it matters: *Kocha jego żonę* is somebody else’s wife. *swój* takes the endings of *mój*. It always looks back at the subject, so it cannot belong to the subject itself: *Ich dom jest duży*.' },
+    x: 'If a thing belongs to the subject of the sentence, then my, your, his, her, our and their are all *swój*: *Weź swój bilet, Kocha swoją pracę, Mają swoje problemy*. For I and you *mój* and *twój* will do as well. For he, she and they it matters: *Kocha jego żonę* is somebody else’s wife. *swój* takes the endings of *mój*. It looks back at the subject, or at the unnamed “one” of *trzeba* and *można*: *Trzeba znać swoje prawa*. So it cannot belong to the subject itself: *Ich dom jest duży*.' },
   'SEN:than': { o: 10, f: 2, pattern: 'than', t: 'Comparing: *niż, od, coraz, im … tym*',
     x: '“Than” is *niż*, and what follows stays in the case it would have by itself: *Kasia jest wyższa niż ja*. Or it is *od* with the genitive: *Kasia jest wyższa ode mnie*. Before a whole sentence only *niż* will do: *Było gorzej, niż mówili*. *coraz* means more and more (*coraz trudniej*), *im … tym* is the … the (*im trudniej, tym ciekawiej*), *jak naj-* as … as possible, and “much” before a comparative is *o wiele* or *dużo*.' },
 });
@@ -70,9 +70,9 @@ PL.rules('sentences', 'SHORT', {
   'SEN:passive': { o: 15, f: 2, pattern: 'passive', t: 'Done to it: *został* or *jest*, and *-ny, -ty*',
     x: 'With *zostać* the participle tells what happened: *Okno zostało wybite* (the window was broken, somebody did that). With *być* it tells how things are: *Okno jest wybite* (the window is broken), or, from an imperfective verb, what is going on: *Most jest budowany* (is being built). The participle takes the endings of an adjective, and whoever did it comes after *przez* in the accusative: *wybite przez wiatr* (by the wind). In conversation Polish mostly does without: *Wybili okno*.' },
   'SEN:vn': { o: 16, f: 2, pattern: 'vn', t: 'A noun for a whole sentence: *przed spaniem*',
-    x: 'For “after arriving, before sleeping, without asking” Polish has a preposition and the noun of the action: *po przyjeździe, przed spaniem, bez pytania*. The noun in *-nie, -cie* takes its endings like *mieszkanie*, and what was the object of the verb now stands in the genitive: *czytać gazetę*, but *czytanie gazety*. *do* with such a noun is “to be done”: *coś do picia* (something to drink), *nie do wytrzymania* (unbearable, “not to be borne”).' },
+    x: 'For “after arriving, before sleeping, without asking” Polish has a preposition and the noun of the action: *po przyjeździe, przed spaniem, bez pytania*. The noun in *-nie, -cie* takes its endings like *mieszkanie*, and what the verb has in the accusative now stands in the genitive: *czytać gazetę*, but *czytanie gazety*. *do* with such a noun is often “to be done”: *coś do picia* (something to drink), *nie do wytrzymania* (unbearable, “not to be borne”).' },
   'SEN:ac': { o: 18, f: 1, pattern: 'ac', t: 'While doing it: *-ąc*',
-    x: 'Put *-ąc* on the “they” form of an imperfective verb, *pływają → pływając*, and you get “while swimming” or “by swimming”. It never changes. With *nie* it is “without”: *nie pytając* (without asking). Both things have to be done by the same person: *Jedząc obiad, zadzwonił telefon* is a famous mistake, in which the telephone eats lunch. For what came first, books have *-wszy* and *-łszy*: *napisawszy list* (having written the letter). That one you only need to recognise.' },
+    x: 'Add *-c* to the “they” form of an imperfective verb, *pływają → pływając*, and you get “while swimming” or “by swimming”. It never changes. With *nie* it is “without” or simply “not”: *nie pytając* (without asking), *nie znając* (not knowing). Both things have to be done by the same person: *Jedząc obiad, zadzwonił telefon* is a famous mistake, in which the telephone eats lunch. Only set phrases are free of that: *krótko mówiąc* (in short), *sądząc po* (judging by). For what came first, books have *-wszy* and *-łszy*: *napisawszy list* (having written the letter). That one you only need to recognise.' },
 });
 
 /* ══ Tables ══ */
@@ -110,7 +110,7 @@ PL.pattern('passive', {
   t: 'The participle, and its endings', kind: 'list', en: true,
   rows: [
     ['*-ać → -any*', '*wydać → wydany, sprzedać → sprzedany*'],
-    ['*-ić, -yć → -ony*', '*kupić → kupiony, skończyć → skończony*'],
+    ['*-ić, -yć → -ony*', '*kupić → kupiony, skończyć → skończony*, but *otworzyć → otwarty*'],
     ['*-ść, -źć → -ony*', '*przynieść → przyniesiony, znaleźć → znaleziony*'],
     ['*-nąć → -nięty*', '*wyciągnąć → wyciągnięty*'],
     ['*-ąć* and short verbs → *-ty*', '*zdjąć → zdjęty, umyć → umyty, wypić → wypity*'],
@@ -126,6 +126,7 @@ PL.pattern('vn', {
     ['*-ić, -yć, -eć → -enie*', '*palić → palenie, uczyć → uczenie, myśleć → myślenie*'],
     ['*-nąć, -ąć → -nięcie, -ęcie*', '*zamknąć → zamknięcie, zacząć → zaczęcie*'],
     ['short verbs → *-cie*', '*pić → picie, żyć → życie, myć → mycie*'],
+    ['*-ść → -ście*', '*wyjść → wyjście, przejść → przejście*'],
     ['after *do, bez, od*', '*do pisania, bez spania, od palenia*'],
     ['after *przed, z*', '*przed pisaniem, z pisaniem*'],
     ['after *po, przy, w*', '*po pisaniu, przy myciu, w życiu*'],
@@ -150,7 +151,7 @@ PL.items('SEN:and', [
   { type: 'choice', s: 'Ja piję kawę, {a} Marek herbatę.', t: 'I drink coffee and Marek tea.', o: [['i', '*i* only adds. Here the two are set against each other.'], 'tylko', 'więc'] },
   { type: 'choice', s: 'Kupiłam chleb {i} masło.', t: 'I bought bread and butter.', o: [['a', '*a* would set them against each other. Here one thing is added to the other.'], 'ale', 'tylko'] },
   { type: 'choice', s: 'To nie jest kot, {tylko} lis.', t: 'That’s not a cat but a fox.', o: ['i', 'ani', 'więc'] },
-  { type: 'choice', s: 'Zupa jest tania, {ale} smaczna.', t: 'The soup is cheap but tasty.', o: [['tylko', '*tylko* puts the right thing in place of a wrong one, so it needs a *nie* before it.'], 'ani', 'więc'] },
+  { type: 'choice', s: 'Zupa jest tania, {ale} smaczna.', t: 'The soup is cheap but tasty.', o: [['tylko', '*tylko* puts the right thing in place of a wrong one, after a *nie*. Or it adds a drawback: *tania, tylko za słona* (too salty). Tasty is no drawback.'], 'ani', 'więc'] },
   { type: 'choice', s: '{A} ty? Skąd jesteś?', t: 'And you? Where are you from?', o: [['I', 'A question that is handed on to the other one opens with *A*.'], 'Ale', 'Tylko'] },
   { type: 'choice', s: 'Mam na imię Zofia, {a} nie Zosia.', t: 'My name is Zofia, not Zosia.', o: [['tylko', 'That needs the denial first: *nie Zosia, tylko Zofia*.'], 'i', 'ale'] },
   { type: 'choice', s: 'Umyj zęby {i} idź spać.', t: 'Brush your teeth and go to bed.', o: [['a', '*a* sets two things against each other. Here one simply follows the other.'], 'ale', 'tylko'] },
@@ -185,7 +186,7 @@ PL.items('SEN:ktory', [
   ['który', 'Lubię ludzi, na {których} można polegać.', 'I like people you can rely on.', { n: '*polegać na* wants the locative.' }],
   { type: 'read', q: 'Who lives in Gdańsk?', s: 'Siostra Marka, który mieszka w Gdańsku, jest lekarką.', a: 'Marek', o: [['his sister', 'Siostra Marka, która mieszka w Gdańsku, jest lekarką.'], ['both of them', 'Marek i jego siostra, którzy mieszkają w Gdańsku, są lekarzami.']], t: 'The sister of Marek, who lives in Gdańsk, is a doctor.' },
   { type: 'read', q: 'Who plays the violin?', s: 'Znam córkę sąsiada, która gra na skrzypcach.', a: 'the daughter', o: [['the neighbour', 'Znam córkę sąsiada, który gra na skrzypcach.'], ['both of them', 'Znam sąsiada i jego córkę, którzy grają na skrzypcach.']], t: 'I know the neighbour’s daughter who plays the violin.' },
-  { type: 'read', q: 'What needs repairing?', s: 'Kupiliśmy krzesła i stół, który trzeba naprawić.', a: 'the table', o: [['the chairs', 'Kupiliśmy stół i krzesła, z których trzeba naprawić każde.'], ['the chairs and the table', 'Kupiliśmy krzesła i stół, które trzeba naprawić.']], t: 'We’ve bought some chairs, and a table that needs repairing.' },
+  { type: 'read', q: 'What needs repairing?', s: 'Kupiliśmy krzesła i stół, który trzeba naprawić.', a: 'the table', o: [['the chairs', 'Kupiliśmy stół i krzesła, z których każde trzeba naprawić.'], ['the chairs and the table', 'Kupiliśmy krzesła i stół, które trzeba naprawić.']], t: 'We’ve bought some chairs, and a table that needs repairing.' },
 ]);
 
 /* ══ He said he was ill ══ */
@@ -200,7 +201,7 @@ PL.items('SEN:said', [
   ['wrócić', 'Nie powiedzieli, kiedy {wrócą}.', 'They didn’t say when they would be back.', { o: [['wróciliby', `${AS_ENGLISH}: *Wrócimy o …*`], 'wrócili', 'wracają'] }],
   ['płakać', 'Widziałem, że {płacze}.', 'I saw that she was crying.', { o: [['płakała', 'With *płakała* the tears are over already: I saw that she had been crying.'], 'płakałaby', 'płacz'] }],
   ['pomóc', 'Obiecali, że nam {pomogą}.', 'They promised they would help us.', { n: 'What they said was *Pomożemy wam*.', o: [['pomogliby', `${AS_ENGLISH}: *Pomożemy wam*.`], 'pomogli', 'pomagali'] }],
-  ['uczyć', 'Napisała, że {uczy się} fińskiego.', 'She wrote that she was learning Finnish.', { o: [['uczyła się', `${AS_ENGLISH}: *Uczę się fińskiego*.`], 'uczyłaby się', 'uczyć się'] }],
+  ['uczyć się', 'Napisała, że {uczy się} fińskiego.', 'She wrote that she was learning Finnish.', { o: [['uczyła się', `${AS_ENGLISH}: *Uczę się fińskiego*.`], 'uczyłaby się', 'uczyć się'] }],
   ['sprzedać', 'Powiedzieli, że {sprzedali} dom.', 'They said they had sold the house.', { n: 'What they said was *Sprzedaliśmy dom*. What was past at the time stays past.', o: ['sprzedają', 'sprzedadzą', 'sprzedaliby'] }],
   ['mieszkać', 'Nie pamiętałem, gdzie {mieszkasz}.', 'I couldn’t remember where you lived.', { o: [['mieszkałeś', `${AS_ENGLISH}, and you still live there.`], ['mieszkałaś', `${AS_ENGLISH}, and you still live there.`], 'mieszkałbyś', 'mieszkaj'] }],
   ['być', 'Dawniej ludzie myśleli, że Ziemia {jest} płaska.', 'People used to think the Earth was flat.', { n: 'What they thought was *Ziemia jest płaska*.', o: [['była', `${AS_ENGLISH}: *Ziemia jest płaska*.`], 'będzie', 'byłaby'] }],
@@ -251,7 +252,7 @@ PL.items('SEN:when', [
   { type: 'choice', s: 'Czekaliśmy, {aż} przyjdzie lekarz.', t: 'We waited for the doctor to come.', o: ['odkąd', 'zanim', 'jak tylko'], n: 'The waiting is past, but at the time the doctor was still to come: *przyjdzie*.' },
   { type: 'read', q: 'When may you go out?', s: 'Nie wychodź, dopóki nie przestanie padać.', a: 'once the rain has stopped', o: [['while it’s raining', 'Wyjdź, dopóki pada.'], ['before the rain starts', 'Wyjdź, zanim zacznie padać.']], t: 'Don’t go out until it stops raining.' },
   { type: 'read', q: 'When should you eat it?', s: 'Zjedz, zanim wystygnie.', a: 'while it’s still hot', o: [['when it has gone cold', 'Zjedz, jak wystygnie.'], ['as soon as you’re home', 'Zjedz, jak tylko wrócisz do domu.']], t: 'Eat it before it gets cold.' },
-  { type: 'read', q: 'When may the child go and play?', s: 'Pójdziesz się bawić, jak odrobisz lekcje.', a: 'after the homework', o: [['before the homework', 'Możesz się pobawić, zanim odrobisz lekcje.'], ['instead of the homework', 'Możesz się pobawić zamiast odrabiać lekcje.']], t: 'You can go and play when you’ve done your homework.' },
+  { type: 'read', q: 'When may the child go and play?', s: 'Pójdziesz się bawić, jak odrobisz lekcje.', a: 'after the homework', o: [['before the homework', 'Możesz się pobawić, zanim odrobisz lekcje.'], ['instead of the homework', 'Możesz się pobawić, zamiast odrabiać lekcje.']], t: 'You can go and play when you’ve done your homework.' },
 ]);
 
 /* ══ Pairs ══ */
@@ -265,7 +266,7 @@ PL.items('SEN:pairs', [
   { type: 'choice', s: '{Co prawda} jest drogo, ale za to blisko.', t: 'It’s true that it’s expensive, but at least it’s close by.', o: ['Dlatego', 'Nie tylko', 'Albo'] },
   { type: 'choice', s: 'Zarówno dzieci, {jak i} dorośli lubią tę grę.', t: 'Both children and adults like this game.', o: ['albo', 'ani', 'ale'] },
   { type: 'choice', s: 'Czy to pies, {czy} wilk?', t: 'Is that a dog or a wolf?', o: [['albo', 'With *albo* it would be a yes-or-no question: is it one of the two?'], 'ani', 'ale'] },
-  { type: 'choice', s: 'Chcesz kawę {czy} herbatę?', t: 'Do you want coffee or tea?', o: [['albo', 'With *albo* the answer could be a plain *tak*: do you want something to drink?'], 'ani', 'ale'] },
+  { type: 'choice', s: 'Chcesz kawę {czy} herbatę?', t: 'Which would you like, coffee or tea?', o: [['albo', 'With *albo* the answer could be a plain *tak*: do you want something to drink?'], 'ani', 'ale'] },
   { type: 'choice', s: 'Ani brat, ani siostra {nie zadzwonili}.', t: 'Neither my brother nor my sister called.', o: [['zadzwonili', '*ani* does not deny enough by itself: the verb needs its *nie* too.'], 'nie zadzwonić', 'zadzwonią'] },
   { type: 'choice', s: 'Nie {tylko} ty masz ten problem.', t: 'You’re not the only one with this problem.', o: ['albo', 'ani', 'raz'] },
   { type: 'read', q: 'What shall I bring?', s: 'Nie piję ani kawy, ani wina.', a: 'neither coffee nor wine', o: [['either, both are fine', 'Piję i kawę, i wino.'], ['coffee, but no wine', 'Piję kawę, ale nie piję wina.'], ['one of them, but not both', 'Piję albo kawę, albo wino.']], t: 'I drink neither coffee nor wine.' },
@@ -330,7 +331,7 @@ PL.items('SEN:niech', [
   ['zrobić', 'Niech ktoś coś {zrobi}!', 'Somebody do something!', { o: ['zrób', 'zrobią', 'zrobić'] }],
   ['być', 'Niech ci {będzie}.', 'All right, have it your way.', { n: '“Let it be for you.”', o: ['bądź', 'jest', 'być'] }],
   ['mówić', 'Niech {mówią}, co chcą.', 'Let them say what they like.', { o: ['mówcie', 'mówili', 'mówić'] }],
-  ['podpisać', 'Niech państwo tutaj {podpiszą}.', 'Please sign here. (to a couple)', { o: [['podpiszcie', 'That is for people you would call *ty* one by one. *państwo* goes with “they”.'], 'podpisać', 'podpisali'] }],
+  ['podpisać', 'Niech państwo tutaj {podpiszą|się podpiszą}.', 'Please sign here. (to a couple)', { o: [['podpiszcie', 'That is for people you would call *ty* one by one. *państwo* goes with “they”.'], 'podpisać', 'podpisali'] }],
   { type: 'read', q: 'Who is to do it?', s: 'Niech sami to zrobią.', a: 'they are', o: [['we are', 'Zróbmy to sami.'], ['you are', 'Zróbcie to sami.'], ['he is', 'Niech sam to zrobi.']], t: 'Let them do it themselves.' },
 ]);
 
@@ -340,7 +341,7 @@ const STILL_TO_COME = 'It is still to come, so Polish takes the future.';
 PL.items('SEN:gdyby', [
   ['mieć', 'Gdybym {miał} więcej pieniędzy, kupiłbym ten dom.', 'If I had more money, I’d buy this house. (a man)', { o: [['miałem', 'The ending that says “I” sits on *gdybym* already.'], 'mam', 'będę miał'] }],
   ['padać', 'Gdyby nie {padało}, poszlibyśmy na spacer.', 'If it weren’t raining, we’d go for a walk.'],
-  ['zostać', 'Na twoim miejscu {zostałbym|zostałabym} w domu.', 'If I were you, I’d stay at home.', { n: 'The “if” can stay unsaid: “in your place”.' }],
+  ['zostać', 'Na twoim miejscu {zostałbym|zostałabym|bym został|bym została} w domu.', 'If I were you, I’d stay at home.', { n: 'The “if” can stay unsaid: “in your place”.' }],
   ['być', 'Jeśli jutro {będzie} padać, zostaniemy w domu.', 'If it rains tomorrow, we’ll stay at home.', { o: [['jest', STILL_TO_COME], 'było', 'byłoby'] }],
   ['zrobić', 'Co byś {zrobił|zrobiła}, gdyby ktoś dał ci milion?', 'What would you do if somebody gave you a million?', { o: [['zrobiłbyś', 'The *byś* stands before it already.'], 'zrobisz', 'zrób'] }],
   ['wyjść', 'Gdybyśmy {wyszli} wcześniej, zdążylibyśmy na pociąg.', 'If we had left earlier, we’d have caught the train.'],
@@ -417,7 +418,7 @@ PL.items('SEN:swoj', [
 /* ══ Comparing ══ */
 
 PL.items('SEN:than', [
-  ['brat', 'Marek jest starszy od {brata}.', 'Marek is older than his brother.'],
+  ['brat', 'Marek jest starszy od {brata|swojego brata|swego brata}.', 'Marek is older than his brother.'],
   ['on', 'Znam to miasto lepiej od {niego}.', 'I know this city better than he does.'],
   ['ty', 'Nikt nie gotuje lepiej niż {ty}.', 'Nobody cooks better than you.', { o: [['ciebie', 'After *niż* the case stays as it is: *ty gotujesz*. The genitive goes with *od*: *lepiej od ciebie*.'], 'tobie', 'tobą'] }],
   ['lato', 'Wolę zimę od {lata}.', 'I prefer winter to summer.', { c: 'GEN' }],

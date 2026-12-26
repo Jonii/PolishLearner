@@ -34,12 +34,12 @@
 
   const HEADS = /^(ten|tamten|taki|wszyscy|wszystek|każdy|jeden|pierwszy|drugi|trzeci|ostatni|jedyny|następny|inny|niektóry|żaden|sam|nikt|ktoś|ktokolwiek)$/;
   const AND = /^(i|oraz|a|lub|albo|ani)$/;
-  const WOMEN = /^(kobieta|dziewczyna|dziewczynka|matka|mama|babcia|babka|siostra|córka|żona|ciocia|ciotka|pani|panna|osoba|narzeczona|wdowa|królowa|księżniczka|teściowa|synowa|wnuczka|bratowa|gospodyni|sprzedawczyni|mistrzyni|dziecko|niemowlę|ludzie|dzieci|rodzeństwo|gwiazda)$/;
+  const WOMEN = /^(kobieta|dziewczyna|dziewczynka|matka|mama|babcia|babka|siostra|córka|żona|ciocia|ciotka|pani|panna|osoba|narzeczona|wdowa|królowa|księżniczka|teściowa|synowa|wnuczka|bratowa|gospodyni|sprzedawczyni|mistrzyni|nauczycielka|zakonnica|dziecko|niemowlę|ludzie|dzieci|rodzeństwo|gwiazda)$/;
 
   function isPerson(x) {
     const r = best(x), w = r.word || '', L = PL.LEX[w] || {};
     if (L.g === 'm1' || WOMEN.test(w) || x.name) return true;
-    if (L.g === 'f') return /^\p{Lu}.*a$/u.test(w) ? /name/.test(L.m || '') : (PL.MEMBER[w] || []).some(m => m.rules.includes('SFX:fem'));
+    if (L.g === 'f') return /^\p{Lu}.*a$/u.test(w) ? /name/.test(L.m || '') : (PL.MEMBER[w] || [PL.wordRow(w)]).some(m => m && (m.rules || []).includes('SFX:fem'));      // aktorka
     return /^(nikt|ktoś|ktokolwiek)$/.test(w) || (r.pos === 'adj' && slot(r) === 'v');
   }
 
@@ -88,7 +88,7 @@
 
   const SEES = /^(znać|poznać|widzieć|zobaczyć|lubić|kochać|spotkać|spotykać|pamiętać|słyszeć|mieć|czytać|przeczytać|jeść|zjeść|pić|oglądać|obejrzeć|znaleźć|zgubić)$/;
   const HOLDS = /^(to|tego|temu|tym)$/, FOR = /^(że|czy|co|kto|jak|gdzie|kiedy|ile|dlaczego|skąd|dokąd|czego|czemu|czym|kogo|komu|kim|(że|a)by(m|ś|śmy|ście)?)$/;
-  const KNOWS = /^(wiedzieć|wskazać|spytać|zapytać|(za|s)?pytać|(po)?wiedzieć|sprawdz(ić|ać)|(z)?decydować|wybrać|wybierać|zgadnąć|zgadywać|(za)?pamiętać|pokazać|ciekaw(y)?)$/;
+  const KNOWS = /^(wiedzieć|wskazać|spytać|zapytać|(za|s)?pytać|(po)?wiedzieć|sprawdz(ić|ać)|(z)?decydować|wybrać|wybierać|zgadnąć|zgadywać|(za)?pamiętać|pokazać|ciekaw(y)?|przewi(dzieć|dywać)|ustal(ić|ać)|określić|dowiedzieć|zastanawiać|zależeć|zdradzić)$/;
 
   // Where the half with który begins: at the word itself, its preposition, or: …, z powodu którego. -1: it asks a question.
   function opening(words, i) {
@@ -192,6 +192,7 @@
   /* ── swój: whose? ── */
 
   const asp = w => { if (!PL.LEX[w]) PL.meet(w); return (PL.LEX[w] || {}).asp; };
+  const aspectOf = y => best(y).asp || asp(lemma(y));      // przepełnisz: see prefixed() in analyze.js
 
   const MINE = { ja: 'my', ty: 'your', my: 'our', wy: 'your', on: 'his', ona: 'her', ono: 'its', oni: 'their', one: 'their', kto: 'their', ktoś: 'their', nikt: 'their', każdy: 'their', wszyscy: 'their' };
   const BY = { '1sg': 'my', '2sg': 'your', '1pl': 'our', '2pl': 'your', '3pl': 'their' };
@@ -209,12 +210,12 @@
 
   /* ── The rest ── */
 
-  const SAID = /^(powiedzieć|mówić|myśleć|pomyśleć|wiedzieć|sądzić|twierdzić|stwierdzić|uważać|obieca(ć|ywać)|(za|s)?pytać|widzieć|zobaczyć|zauważyć|(u)?słyszeć|(po)?czuć|(na)?pisać|odpowied(zieć|ać)|odpowiadać|(za)?dzwonić|przypomnieć|wyjaśnić|dowiedzieć|zapomnieć|pamiętać|okazać|(z)?rozumieć|wydawać|wierzyć|ogłosić|poinformować)$/;
+  const SAID = /^(powiedzieć|mówić|myśleć|pomyśleć|wiedzieć|sądzić|twierdzić|stwierdzić|uważać|obieca(ć|ywać)|(za|s)?pytać|widzieć|zobaczyć|zauważyć|(u)?słyszeć|(po)?czuć|(na)?pisać|odpowied(zieć|ać)|odpowiadać|(za)?dzwonić|przypomnieć|wyjaśnić|dowiedzieć|zapomnieć|pamiętać|okazać|(z)?rozumieć|wydawać|wierzyć|ogłosić|poinformować|zastanawiać|spodziewać|bać|przewi(dzieć|dywać)|domyśl(ić|ać)|przypuszczać|liczyć|odkryć|zapewni(ć|ać)|dodać|zda(wa)?ć)$/;
   const NOBODY = /^(trzeba|można|warto|widać|słychać)$/;
   const ONCE = { zanim: 'before', dopóki: 'as long as', odkąd: 'ever since', aż: 'until', gdy: 'when', kiedy: 'when' };
   const AFTER = { po: 'after', przed: 'before', przez: 'by', bez: 'without', podczas: 'while', zamiast: 'instead of' };
   const FOR_IT = /^(czas|ochota|sposób|zgoda|pozwolenie|szansa|nadzieja|pora|pomysł|pieniądze|chwila|siła|(po)?dziękować|przepraszać|przeprosić|wdzięczny)$/;      // czas na, dziękować za
-  const THING = /^(mieszkanie|ubranie|zdanie|zadanie|pytanie|danie|zdjęcie|życie|podanie|wydanie|urządzenie|ogrodzenie|opakowanie|nagranie|ogłoszenie|przedstawienie|zebranie|wezwanie|wyzwanie|pranie|przyjęcie|zajęcie|kazanie|wydarzenie|wrażenie|zdarzenie|ćwiczenie|sumienie|znaczenie|więzienie|położenie|skrzyżowanie|oparcie|zejście|pochodzenie|uczucie|pojęcie|świadczenie|powietrze|jedzenie|picie|rozwiązanie|zaproszenie|zamówienie|oświadczenie|stworzenie|pokolenie|powiedzenie|spotkanie|badanie|zachowanie|zgłoszenie|uzależnienie|zainteresowanie|doświadczenie|przeznaczenie|powołanie|wykształcenie|zaufanie|opóźnienie|szkolenie|oprogramowanie|trzęsienie|poczucie|przeżycie|przekonanie|zamieszanie|ustawienie|rozdanie|wyrażenie|postanowienie|założenie|schronienie|odkrycie|złudzenie|marzenie)$/;
+  const THING = /^(mieszkanie|ubranie|zdanie|zadanie|pytanie|danie|zdjęcie|życie|podanie|wydanie|urządzenie|ogrodzenie|opakowanie|nagranie|ogłoszenie|przedstawienie|zebranie|wezwanie|wyzwanie|pranie|przyjęcie|zajęcie|kazanie|wydarzenie|wrażenie|zdarzenie|ćwiczenie|sumienie|znaczenie|więzienie|położenie|skrzyżowanie|oparcie|zejście|pochodzenie|uczucie|pojęcie|świadczenie|powietrze|jedzenie|picie|rozwiązanie|zaproszenie|zamówienie|oświadczenie|stworzenie|pokolenie|powiedzenie|spotkanie|badanie|zachowanie|zgłoszenie|uzależnienie|zainteresowanie|doświadczenie|przeznaczenie|powołanie|wykształcenie|zaufanie|opóźnienie|szkolenie|oprogramowanie|trzęsienie|poczucie|przeżycie|przekonanie|zamieszanie|ustawienie|rozdanie|wyrażenie|postanowienie|założenie|schronienie|odkrycie|złudzenie|marzenie|otoczenie|życzenie)$/;
   const GOING = /^(powrót|przyjazd|wyjazd|odjazd|przylot|odlot)$/;
   // The verb a noun of action comes from (true if there is no telling), or false.
   function action(r) {
@@ -230,6 +231,25 @@
     const hit = r.pos === 'adj' && r.word && (any || DONE.test(r.word)) && (PL.FORM_INDEX[r.word] || []).find(h => /^pp(\.m\.NOM)?$/.test(h.key));
     return hit ? hit.lemma : null;
   }
+  // szczerze mówiąc, sądząc po minie: these go with the speaker, whoever the sentence is about.
+  const SPEAKING = /^(szczerze|ściśle|krótko|ogólnie|prawdę|inaczej|delikatnie|łagodnie|(naj)?prościej|dokładniej|otwarcie)$/;
+  function setPhrase(words, i) {
+    const [prev, w, next, more] = [-1, 0, 1, 2].map(k => t(words[i + k]));
+    if (w === 'mówiąc') return SPEAKING.test(prev) ? `${prev} mówiąc` : SPEAKING.test(next) ? `mówiąc ${next}` : prev === 'nie' && (next === 'o' || more === 'o') ? 'nie mówiąc o' : null;
+    if (w === 'sądząc' && next === 'po') return 'sądząc po';
+    if (w === 'biorąc' && next === 'pod') return 'biorąc pod uwagę';
+    if (/^(licząc|wspominając)$/.test(w) && prev === 'nie') return `nie ${w}`;
+    return w === 'pomijając' ? w : null;
+  }
+  // The noun or pronoun a verb is about, if it is said.
+  const subjectOf = (words, V) => around(words, words.indexOf(V)).clause.find(y => y !== V && caseOf(best(y)) === 'NOM' && !y.had.gov && (isNoun(y) || best(y).pos === 'pron')) || null;
+  // Is that about now, about the past, or still to come?
+  const tenseOf = V => { const k = best(V).key || ''; return V.moved || /^(cond|imp)/.test(k) ? 'would' : /^past/.test(k) ? 'past' : /^fut/.test(k) || (/^pres/.test(k) && aspectOf(V) === 'pf') ? 'fut' : 'pres'; };
+  const OUTCOME = { past: 'what was done', pres: 'what is done, again and again', fut: 'what will be done', would: 'what would be done' };
+  const LASTS = { past: 'it went on for a time, or happened again and again', pres: 'it is going on, or it is so in general', fut: 'it will go on, or happen again and again', would: 'it would go on, or happen again and again' };
+  const STATE = { past: 'how things were, not what happened', pres: 'how things are, not what happened', fut: 'how things will be', would: 'how things would be' };
+  const WISH = /^(żyć|spoczywać|błogosławić)$/;
+  const AND_SO = { nawet: 'and even: one more thing, and a stronger one', potem: 'and then', później: 'and later', następnie: 'and then', także: 'and also', też: 'and also', również: 'and also', więc: 'and so', jednak: 'and yet', przecież: 'and yet, after all', zwłaszcza: 'and especially', szczególnie: 'and especially', przynajmniej: 'or at least' };
   // The verb of the sentence a czytając belongs to: in the next half that is no "that" or "which", or the last one before.
   const UNDER = /^(że|żeby\p{L}*|co|kto|jak|gdzie|kiedy|czy|bo|gdy|aby\p{L}*|jeśli|jaki\p{L}*|któr\p{L}*)$/u, says = y => finite(best(y)) || /^imp/.test(best(y).key || '');
   function mainVerb(c) {
@@ -280,26 +300,35 @@
       // Powiedział, że jest chory.
       if (/^(pres|fut)\./.test(r.key || '') && c.earlier.length && FOR.test(t(c.clause[0])) && !/by/.test(t(c.clause[0]))) {
         const V = [...c.earlier].reverse().find(y => finite(best(y)));
-        if (V && /^past/.test(best(V).key) && !V.moved && SAID.test(lemma(V))) {
-          const later = /^fut/.test(r.key) || asp(r.word) === 'pf';
-          tie(x, 'SEN:said', `It keeps the tense it was ${/^(widzieć|zobaczyć|zauważyć|(u)?słyszeć|(po)?czuć|wiedzieć|myśleć|pomyśleć|sądzić|pamiętać|okazać|(z)?rozumieć|wydawać|wierzyć|uważać|dowiedzieć|zapomnieć)$/.test(lemma(V)) ? 'thought' : 'said'} in. English mostly moves it back and says “${later ? 'would' : 'was, did'}”`, [V]);
+        if (V && /^past/.test(best(V).key) && !V.moved && (SAID.test(lemma(V)) || (lemma(V) === 'mieć' && c.earlier.some(y => t(y) === 'nadzieję')))) {
+          const later = tenseOf(x) === 'fut';
+          tie(x, 'SEN:said', `It keeps the tense it had at the time. English mostly moves it back and says “${later ? 'would' : 'was, did'}”`, [V]);
         }
       }
       if (w === 'niech') {
         const V = c.after.find(y => finite(best(y))), you = c.clause.find(y => /^(pan|pani|państwo)$/.test(lemma(y)) && caseOf(best(y)) === 'NOM' && /^you/.test(best(y).m || ''));
         const S = c.after.find(y => isNoun(y) && caseOf(best(y)) === 'NOM' && !y.had.gov);
-        if (V) tie(x, 'SEN:niech', you ? `This is how you ask somebody you call *${you.t.toLowerCase()}*: *niech* and the “he, she” or “they” form` : person(V)[0] === '1' ? 'With “I” it asks for a moment: let me …' : `It is about somebody who is not “you”: let ${S ? `*${S.t}*` : person(V)[1] === 'pl' ? 'them' : 'him, her, it'} …`, [V]);
+        const many = V && person(V)[1] === 'pl', wish = V && (WISH.test(lemma(V)) || (S && /^(bóg|allah)$/i.test(lemma(S))));
+        if (V) {
+          tie(x, 'SEN:niech', you ? `This is how you ask ${lemma(you) === 'państwo' ? 'people' : 'somebody'} you call *${you.t.toLowerCase()}*: *niech* and the “${lemma(you) === 'państwo' ? 'they' : 'he, she'}” form`
+            : person(V)[0] === '1' ? 'With “I” it asks for a moment: let me …'
+              : t(V) === 'będzie' && c.after.every(y => y === V || /^(ci|tak|już|mu|jej|wam|im)$/.test(t(y))) ? '*niech będzie* is a set phrase: all right then, so be it'
+                : wish ? `A wish: may ${S ? `*${S.t}*` : many ? 'they' : 'he, she'} …` : `It is about somebody or something that is not “you”: let ${S ? `*${S.t}*` : many ? 'them' : 'him, her or it'} …`, [V]);
+        }
       }
       if (NOBODY.test(w) || (/^(wolno|wypada|należy)$/.test(w) && r.m !== 'slowly' && (c.clause.some(isInf) || t(c.prev) === 'nie'))) {
         const inf = c.after.find(isInf), when = c.clause.find(y => /^(było|będzie|byłoby)$/.test(t(y)));
-        const whom = /^(wolno|wypada)$/.test(w) && c.clause.find(y => caseOf(best(y)) === 'DAT' && !y.had.gov);
+        const whom = /^(wolno|wypada)$/.test(w) && c.clause.find(y => caseOf(best(y)) === 'DAT' && !y.had.gov && (best(y).pos === 'pron' || isPerson(y)));
         if (inf || /^(widać|słychać)$/.test(w)) tie(x, 'SEN:trzeba', `Nobody is the subject here${when ? `, and *${when.t.toLowerCase()}* says the time` : ''}${whom ? `. Whom it is about is in the dative: *${whom.t}*` : ''}`, [inf, when]);
       }
       if (/^(da|dało)$/.test(w) && r.word === 'dać' && c.clause.some(y => t(y) === 'się') && c.clause.some(isInf)) tie(x, 'SEN:trzeba', '*da się* with an infinitive: it can be done', [c.clause.find(isInf)]);
 
       // than, the … the, more and more
-      if (w === 'niż') tie(x, 'SEN:than', '*niż* changes nothing: a word after it keeps the case of what it is compared with', [[...c.earlier, ...c.before].reverse().find(more), c.next]);
-      else if (r.kind === 'prep' && r.m === 'than') tie(x, 'SEN:than', `After a comparative *${w}* is “than”, with the genitive`, [c.prev, c.next]);
+      if (w === 'niż') {
+        const V = c.after.find(y => finite(best(y))), inf = c.after.find(isInf), one = inf && [...c.earlier, ...c.before].reverse().find(isInf);
+        tie(x, 'SEN:than', V ? '*niż* is “than”. A whole sentence follows, and there only *niż* will do, not *od*' : one ? `*niż* is “than”. Here it stands between two infinitives, *${one.t}* and *${inf.t}*`
+          : '*niż* is “than”, and what follows stays as it would be by itself', [[...c.earlier, ...c.before].reverse().find(more), V || inf || c.next]);
+      } else if (r.kind === 'prep' && r.m === 'than') tie(x, 'SEN:than', `After a comparative *${w}* is “than”, with the genitive`, [c.prev, c.next]);
       else if (w === 'od' && r.kind === 'prep' && c.before.some(y => lemma(y) === 'woleć') && c.next) { r.m = 'than, rather than'; tie(x, 'SEN:than', '*woleć … od …*: to like the one better than the other', [c.before.find(y => lemma(y) === 'woleć'), c.next]); }
       else if (w === 'coraz' && c.next) tie(x, 'SEN:than', 'With a comparative: more and more', [c.next]);
       else if (/^(im|tym)$/.test(w) && r.kind === 'little' && r.m === 'the') {
@@ -311,35 +340,46 @@
       const twin = re => sentence(c).filter(y => re.test(t(y)));
       if (/^(ani|albo|raz)$/.test(w)) {
         const all = twin(new RegExp(`^${w}$`)).filter(y => w !== 'raz' || y.breaks || y.anew);
-        if (all.length > 1 && all.includes(x)) tie(x, 'SEN:pairs', { ani: '*ani … ani*: neither … nor, and the verb is denied as well', albo: '*albo … albo*: either … or', raz: '*raz … raz*: one moment … the next' }[w], all.filter(y => y !== x));
+        if (all.length > 1 && all.includes(x)) tie(x, 'SEN:pairs', { ani: `*ani … ani*: neither … nor${sentence(c).some(y => t(y) === 'nie') ? ', and the verb is denied as well' : ''}`, albo: '*albo … albo*: either … or', raz: '*raz … raz*: one moment … the next' }[w], all.filter(y => y !== x));
       }
       if (w === 'zarówno') tie(x, 'SEN:pairs', '*zarówno … jak i*: both … and', twin(/^jak$/));
       if (w === 'tylko' && t(c.prev) === 'nie') { const but = c.later.find(y => /^(ale|lecz)$/.test(t(y))); if (but) { tie(x, 'SEN:pairs', '*nie tylko … ale*: not only … but', [but]); tie(but, 'SEN:pairs', '*nie tylko … ale*: not only … but', [x]); } }
 
       // and, but
       if (w === 'a' && r.kind === 'little' && c.opens && !x.starts && c.next) {
-        const V = c.after.find(y => finite(best(y))), asked = c.earlier.some(y => /^imp/.test(best(y).key || ''));
-        tie(x, 'SEN:and', t(c.next) === 'nie' ? '*a nie*: and not' : asked && V && (/^fut/.test(best(V).key) || asp(lemma(V)) === 'pf') ? 'Do this, *a* that will follow' : '*a* sets two things side by side: and, while', []);
+        const V = c.after.find(y => finite(best(y))), asked = c.earlier.some(y => /^imp/.test(best(y).key || '')), first = c.earlier.find(y => finite(best(y))), up = t(c.next);
+        const anew = up === 'nie' && first && c.after[1] === V && !/^imp/.test(best(V).key) && (t(words[words.indexOf(first) - 1]) === 'nie' || person(first)[0] !== person(V)[0]);      // Nie rozumiem, a nie przywykłem …
+        const same = c.after.findIndex((y, k) => t(y) === 'i' && t(c.after[k + 1]) === 'tak') >= 0;
+        const already = up === 'już' || (c.after.slice(0, 3).some(y => t(y) === 'już') && c.earlier.some(y => /^(dopiero|ledwo|zaledwie|niedawno)$/.test(t(y))));
+        // Tom skręcił kostkę, a ona spuchła: "she" is the ankle
+        const about = /^(on|ona|ono|one)$/.test(up) && V && !c.earlier.some(y => best(y).pos === 'pron' && caseOf(best(y)) === 'NOM') && c.earlier.find(y => isNoun(y) && caseOf(best(y)) !== 'NOM' && { on: 'm', ona: 'f', ono: 'n', one: 'p' }[up] === slotOf(best(y)));
+        tie(x, 'SEN:and', AND_SO[up] ? `*a ${up}*: ${AND_SO[up]}` : same ? '*a … i tak*: and … all the same' : anew ? `*a* adds something that bears on what was said: and. The *nie* belongs to *${V.t}*` : up === 'nie' ? '*a nie*: and not'
+          : already ? '*a … już*: and yet, already. It comes sooner than one would think' : asked && V && tenseOf(V) === 'fut' ? 'Do this, *a* that will follow'
+            : about ? `*a* carries the story on: and. *${c.next.t}* is *${about.t}*` : '*a* sets two things side by side: and, while', about && !AND_SO[up] ? [about] : []);
       }
       if (/^(tylko|lecz)$/.test(w) && c.opens && c.earlier.some(y => t(y) === 'nie')) { r.m = 'but'; tie(x, 'SEN:and', `*nie … ${w} …*: not this but that`, [[...c.earlier].reverse().find(y => t(y) === 'nie')]); }
 
       // when, before, until
-      if (w === 'jak' && t(c.next) === 'tylko' && c.after.some(y => finite(best(y)))) {
-        const V = c.after.find(y => finite(best(y))), later = /^fut/.test(best(V).key) || (/^pres/.test(best(V).key) && asp(best(V).word) === 'pf');
-        tie(x, 'SEN:when', `*jak tylko*: as soon as${later ? `. Still to come, so *${V.t}* is in the future, where English has a present` : ''}`, [c.next, V]);
+      if (/^(jak|gdy|kiedy)$/.test(w) && t(c.next) === 'tylko' && c.after.some(y => finite(best(y)))) {
+        const V = c.after.find(y => finite(best(y))), later = tenseOf(V) === 'fut';
+        tie(x, 'SEN:when', `*${w} tylko*: ${later || tenseOf(V) === 'past' ? 'as soon as' : 'as soon as, whenever'}${later ? `. Still to come, so *${V.t}* is in the future, where English has a present` : ''}`, [c.next, V]);
       }
       if (ONCE[w] && c.opens && (w !== 'aż' || i) && !(x.mark === '?' && c.first) && c.clause.some(y => finite(best(y)))) {
-        const V = c.after.find(y => finite(best(y))), later = /^(fut|pres)/.test(best(V).key) && (best(V).word === 'być' ? /^fut/.test(best(V).key) : /^fut/.test(best(V).key) || asp(best(V).word) === 'pf'), back = c.earlier.some(y => /^past/.test(best(y).key || ''));
+        const V = c.after.find(y => finite(best(y))), later = /^(fut|pres)/.test(best(V).key) && (/^fut/.test(best(V).key) || (best(V).word !== 'być' && aspectOf(V) === 'pf')), back = c.earlier.some(y => /^past/.test(best(y).key || ''));
         const asked = c.earlier.length && KNOWS.test(lemma([...c.earlier].reverse().find(y => isVerb(best(y))) || c.earlier[0])) && w === 'kiedy';
         const not = w === 'dopóki' && c.after.slice(0, 5).some(y => t(y) === 'nie');
+        // Kiedy się spotkają, zawsze się kłócą: every time
+        const habit = later && /^pres/.test(best(V).key) && c.later.some(y => /^(zawsze|zwykle|zazwyczaj|przeważnie|często|codziennie|nigdy)$/.test(t(y))) && c.later.some(y => /^pres/.test(best(y).key || '') && aspectOf(y) !== 'pf');
         if (not) r.m = 'until';
+        if (habit && !asked) tie(x, 'SEN:when', `A habit, “whenever”: the perfective *${V.t}* is each single time, not the future`, [V]);
         if (!asked && (later || !/^(gdy|kiedy)$/.test(w))) tie(x, 'SEN:when', not ? `*dopóki nie*: until. The *nie* denies nothing here` : later ? `Still to come${back ? ' at that moment' : ''}, so *${V.t}* is in the future, where English has a ${back ? 'past' : 'present'}` : `*${w}*: ${ONCE[w]}`, [V]);
       }
 
       // żeby, gdyby, jeśli
       if (/^(że|a)by(m|ś|śmy|ście)?$/.test(w) && c.next) {
         const V = c.after.find(y => /^past/.test(best(y).key || '')), inf = !V && c.after.find(isInf), end = /by(m|ś|śmy|ście)$/.exec(w);
-        if (V && x.starts && x.mark === '!') tie(x, 'SEN:zeby', 'On its own it is a wish: if only …', [V]);
+        const alone = !c.earlier.length && !c.later.length && (x.starts || (t(c.prev) === 'tylko' && c.before.length === 1));      // Żeby tylko nie padało! Tylko żebyś nie zapomniał.
+        if (V && alone) tie(x, 'SEN:zeby', end && /^ś/.test(end[1]) && c.after.some(y => t(y) === 'nie') ? 'A warning, with the “I want” left out: mind you don’t …' : 'On its own it is a wish: if only …', [V]);
         else if (V) tie(x, 'SEN:zeby', `This half has a ${end ? 'person' : 'subject'} of its own, so the form in *-ł* follows${end ? `. The *${end[1]}* says who: ${{ m: 'I', ś: 'you', śmy: 'we', ście: 'you' }[end[1]]}` : ''}`, [V]);
         else if (inf) tie(x, 'SEN:zeby', 'Nobody else comes in, so the infinitive is enough: to, in order to', [inf]);
       }
@@ -348,24 +388,35 @@
         const V = [...c.before].reverse().find(y => finite(best(y)) || isInf(y));
         if (V && finite(best(V)) && /^(chcieć|woleć)$/.test(lemma(V))) tie(x, 'SEN:zeby', 'The same person wants it and does it: an infinitive, and no *żeby*', [V]);
       }
-      if (/^(gdyby|jakby)(m|ś|śmy|ście)?$/.test(w)) tie(x, 'SEN:gdyby', /^gdy/.test(w) ? 'It is not so, or hardly: hence *by*, here and in the other half' : 'As if it were so', [c.after.find(y => y.moved), /^gdy/.test(w) && c.earlier.concat(c.later).find(y => /^cond/.test(best(y).key || '') || (y.moved && /^by/.test(y.after || '')))]);
-      if (/^(jeśli|jeżeli)$/.test(w)) { const V = c.after.find(y => finite(best(y))); if (V) tie(x, 'SEN:gdyby', /^fut/.test(best(V).key) || (/^pres/.test(best(V).key) && asp(best(V).word) === 'pf') ? `It may well happen, so nothing here is “would”. It is still to come: *${V.t}* is in the future` : 'It may well be so, and nothing here is “would”', [V]); }
+      if (/^(gdyby|jakby)(m|ś|śmy|ście)?$/.test(w)) {
+        const V = c.after.find(y => y.moved || /^past/.test(best(y).key || '')), other = c.earlier.concat(c.later).find(y => /^cond/.test(best(y).key || '') || (y.moved && /^by/.test(y.after || '')));
+        tie(x, 'SEN:gdyby', !/^gdy/.test(w) ? 'As if it were so' : w === 'gdyby' && t(c.next) === 'nie' && !V ? '*gdyby nie*: if it weren’t for, but for' : `It is only imagined: hence *by*${other ? ', here and in the other half' : ''}`, [V, /^gdy/.test(w) && other]);
+      }
+      const chodzi = /^(jeśli|jeżeli)$/.test(w) && c.after.some(y => t(y) === 'o') && c.after.find(y => t(y) === 'chodzi');      // jeśli o mnie chodzi
+      if (chodzi) tie(x, 'SEN:gdyby', '*jeśli chodzi o …* is a set phrase: as for …, when it comes to …. Nothing depends on an “if”', [chodzi]);
+      if (/^(jeśli|jeżeli)$/.test(w)) { const V = c.after.find(y => finite(best(y))); if (V) tie(x, 'SEN:gdyby', tenseOf(V) === 'fut' ? `It may well happen, so nothing here is “would”. It is still to come: *${V.t}* is in the future` : 'It may well be so, and nothing here is “would”', [V]); }
 
       // został zamknięty, jest zamknięty
       if ((/^pp/.test(r.key || '') || wasDone(r, x.had.verb && lemma(x.had.verb) !== 'być')) && x.had.verb && /^(być|zostać|zostawać)$/.test(lemma(x.had.verb)) && !isInf(x.had.verb) && !x.with && caseOf(r) === 'NOM') {
-        const by = c.after.find(y => t(y) === 'przez'), be = x.had.verb.t;
-        tie(x, 'SEN:passive', lemma(x.had.verb) !== 'być' ? `With *${be}* it tells what was done${by ? ', and *przez* says by whom' : ''}`
-          : asp(wasDone(r) || r.word) === 'impf' ? `An imperfective verb with *${be}*: it is going on, or it is so in general` : `With *${be}* it tells how things are, not what happened`, [x.had.verb, by]);
+        const by = c.after.find(y => t(y) === 'przez'), be = x.had.verb, when = tenseOf(be), are = lemma(be) === 'być';
+        // Jesteś bardzo otwarta: frank. Najpiękniejsze jest to wykonane po polsku: "is" belongs to najpiękniejsze.
+        const quality = are && (/^(podejrzany|opanowany|zrównoważony|oddany)$/.test(PL.norm(r.word || '')) || /^podejrzan|^(oddan|opanowan)/.test(w) || (/^(otwart|zamknięt)/.test(w) && /^[12]$/.test(person(be)[0] || '')));
+        const theOne = words.indexOf(be) < i && /^(to|ten|ta|te|ci)$/.test(t(c.prev)) && caseOf(best(c.prev)) === 'NOM' && (t(c.prev) !== 'to' || c.before.slice(0, c.before.indexOf(be)).some(isAdj));
+        if (!quality && !theOne) {
+          tie(x, 'SEN:passive', !are ? `With *${be.t}* it tells ${OUTCOME[when]}${by ? ', and *przez* says by whom' : ''}`
+            : asp(wasDone(r) || r.word) === 'impf' ? `An imperfective verb with *${be.t}*: ${LASTS[when]}` : `With *${be.t}* it tells ${STATE[when]}`, [be, by]);
+        }
       }
       if (x.asked === 'prep' && PL.norm(x.after || '') === 'przez' && isNoun(x) && !PL.is.time(r) && c.before.some(y => /^pp/.test(best(y).key || '') || wasDone(best(y)))) tie(x, 'SEN:passive', '*przez* says by whom it was done', [c.before.find(y => /^pp/.test(best(y).key || '') || wasDone(best(y)))]);
 
       // przed wyjściem, po przeczytaniu listu, dużo do zrobienia
       const before = x.asked === 'prep' && PL.norm(x.after || ''), act = action(r) || (/^(jedzenie|picie|pranie)$/.test(r.word) && /^(po|przed|podczas)$/.test(before));
-      const wants = x.had.gov && x.had.gov.own.length, asker = words[i - 2];
+      const wants = x.had.gov && x.had.gov.own.length, asker = words[i - 2], chief = t(asker) === 'się' ? words[i - 3] : asker;      // przyzwyczajać się do
+      const itsOwn = (before === 'do' && r.word === 'czynić') || (chief && !/^(być|mieć|zostać|pozostać|pozostawać)$/.test(lemma(chief)) && (isVerb(best(chief)) || isAdj(chief) || /^vn/.test(best(chief).key || '') || PL.asksOf(lemma(chief)).includes(`${before} GEN`)));      // but: mam coś do powiedzenia, dom jest do kupienia
       if (act && /^(na|za)$/.test(before) && asker && [asker, words[i - 3]].some(y => y && FOR_IT.test(lemma(y)))) tie(x, 'SEN:vn', `*${before}* and the noun of an action: “for …ing”`);
       else if (act && before === 'do' && !wants && t(asker) === 'nie') tie(x, 'SEN:vn', '*nie do* and the noun of an action: not to be done, un…able');
-      else if (act && before === 'do' && !wants && asker && !asker.breaks && !isVerb(best(asker)) && !isAdj(asker)) tie(x, 'SEN:vn', '*do* and the noun of an action: to do, to be done');
-      else if (act && AFTER[before] && !(before === 'przed' && r.word === 'wejście')) tie(x, 'SEN:vn', `*${before}* and the noun of an action: “${AFTER[before]} …ing”${/^(po|przed)$/.test(before) ? `, or a whole sentence with “${AFTER[before]}”` : ''}`);
+      else if (act && before === 'do' && !wants && asker && !asker.breaks && !itsOwn) tie(x, 'SEN:vn', '*do* and the noun of an action: to do, to be done');
+      else if (act && AFTER[before] && !(before === 'przed' && (wants || r.word === 'wejście'))) tie(x, 'SEN:vn', `*${before}* and the noun of an action: “${AFTER[before]} …ing”${/^(po|przed)$/.test(before) ? `, or a whole sentence with “${AFTER[before]}”` : ''}`);
       // czytanie książki: the reading of the book
       if (isNoun(x) && x.asked === 'of' && c.prev && caseOf(r) === 'GEN' && !isPerson(x)) {
         const V = action(best(c.prev));
@@ -373,9 +424,14 @@
       }
 
       // Idąc do pracy, kupiłem gazetę.
-      if (r.key === 'ap' && !(r.word === 'mówić' && c.prev && best(c.prev).kind === 'little')) {
-        const V = mainVerb(c), not = t(c.prev) === 'nie';
-        if (!(t(c.next) === 'nie' && w === 'chcąc') && !(not && w === 'chcąc' && t(words[i - 2]) === 'chcąc')) tie(x, 'SEN:ac', `${not ? 'With *nie* it is “not …ing, without …ing”. ' : ''}The same person does both things at once${V ? `, and *${V.t}* says who` : ''}`, [V]);
+      if (r.key === 'ap') {
+        const phrase = setPhrase(words, i), V = mainVerb(c), not = t(c.prev) === 'nie', S = V && /^(patrząc|spoglądając)$/.test(w) ? subjectOf(words, V) : null;
+        const thing = S && isNoun(S) && known(S) && !isPerson(S) && !/^m[12]$/.test((PL.LEX[best(S).word] || {}).g);
+        if (!(t(c.next) === 'nie' && w === 'chcąc') && !(not && w === 'chcąc' && t(words[i - 2]) === 'chcąc')) {
+          tie(x, 'SEN:ac', phrase ? `*${phrase}* is a set phrase: it goes with the speaker, whoever the sentence is about`
+            : thing ? `Loosely hung on: it isn’t *${S.t}* that looks, but somebody who isn’t named. Careful Polish avoids that`
+              : `${not ? 'With *nie* it is “not …ing, without …ing”. ' : ''}${V ? `The subject of *${V.t}*` : 'The same person'} does both things at the same time`, phrase ? [] : [thing ? S : V]);
+        }
       }
     });
 
@@ -387,8 +443,9 @@
       if (c.before.some(y => !y.had.gov && caseOf(best(y)) === 'NOM' && (isNoun(y) || best(y).pos === 'pron'))) return;
       const O = c.before.find(y => isNoun(y) && !y.had.gov && caseOf(best(y)) === 'ACC' && y.asked !== 'time' && !PL.is.time(best(y)));
       const place = c.before.find(y => isNoun(y) && y.had.gov && y.asked === 'prep' && !PL.is.time(best(y)) && /^(w|we|na|pod|nad|za|obok|koło|przy|u|między|przed|z|do|przez)$/.test(PL.norm(y.after || '')));
+      if (/^(być|znaczyć|oznaczać|stanowić|przypominać)$/.test(lemma(V)) && O) return;      // wyraz 'chat' znaczy 'kot'
       if (S.readings.some(r => r.kind === 'little' || r.key === 'adv') || /^(księżyc|słońce|koniec|początek|środek)$/.test(lemma(S))) return;
-      if (O && PL.takesObject(lemma(V)) && c.before.length < 4) tie(S, 'SEN:order', `It comes last because it is the news here: *${O.t}* was the topic already, and this is who or what did it`, [O]);
+      if (O && PL.takesObject(lemma(V)) && c.before.length < 4) tie(S, 'SEN:order', `It comes last because it is the news here: *${O.t}* was the topic already, and this is the subject`, [O]);
       else if (place && LIES.test(lemma(V)) && known(S) && c.after.length === 1 && c.before.length < 4) tie(S, 'SEN:the', `It comes last because it is new here. English would not say “the ${/^pl/.test(slot(best(S))) ? '…s' : '…'}”`, [place]);
     });
   }
