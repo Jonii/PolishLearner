@@ -213,7 +213,7 @@ PL.nest({
     ] }],
     ['znikąd', 'z-|ni-|k|-ąd', 'from nowhere', 'QW:none', 'skąd', { gl: ['from', 'no', 'which', 'place'], pos: 'adv', trap: 'from somewhere', ex: [['Pojawił się {znikąd}.', 'He appeared out of nowhere.']] }],
     ['donikąd', 'do-|ni-|k|-ąd', '(to) nowhere', 'QW:none', 'dokąd', { gl: ['as far as', 'no', 'which', 'place'], pos: 'adv', trap: '(to) somewhere', ex: [['Ta droga prowadzi {donikąd}.', 'This road leads nowhere.']] }],
-    ['żaden', 'żaden', 'no, not any, none', 'QW:none', null, { pos: 'adj', nobuild: true, trap: 'every, each', n: 'Perhaps once *ni że jeden*, “not even one”, whose *ni* wore off. Not everybody agrees.' }],
+    ['żaden', 'żaden', 'no, not any, none', 'QW:none', null, { pos: 'adj', nobuild: true, trap: 'every, each', n: 'Perhaps once *ni że jeden*, “not even one”, whose *ni* wore off. Or else from *żądać*: first “wanted”, then “rare”. Nobody knows for certain.' }],
   ],
 });
 

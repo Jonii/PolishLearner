@@ -654,6 +654,7 @@ dar	noun m3	gift; talent	-	-	-
 Dariusz	noun m1	a man’s name	-	-	-
 darmo	adv	(za darmo) for free; (na darmo) in vain	-	-	-
 darmowy	adj	free, free of charge	darmo	-	-
+darowywać	verb ipf	to give as a gift, to let (somebody) off	darować	darować	-
 darzyć	verb ipf	to hold in (trust, affection); literally to gift with	dar	-	-
 Dawid	noun m1	a man’s name	-	-	-
 dawka	noun f	dose	dawać	-	-
@@ -2546,6 +2547,8 @@ nabożeństwo	noun n	church service	nabożny	-	na-:on|boż:God|-eństwo
 nabożny	adj	pious	bóg	-	na-:on|boż:God|-ny
 nabyć	verb pf	to acquire, purchase (formal)	być	nabywać	:(faded)
 nabywać	verb ipf	to acquire, purchase (formal)	nabyć	nabyć	-
+nachylać	verb ipf	to bend over; (się) to lean over	nachylić	nachylić	-
+nachylić	verb pf	to bend over; (się) to lean over	-	nachylać	na-:over|chyl:bend|-ić
 nacisk	noun m3	pressure; emphasis, stress	naciskać	-	-
 naciskać	verb ipf	to press; to put pressure on	nacisnąć	nacisnąć	:onto
 nacisnąć	verb pf	to press; to put pressure on	cisnąć	naciskać	:onto
@@ -2731,6 +2734,7 @@ niemalże	part	almost, nearly	niemal	-	-
 niemiecki	adj	German	Niemiec	-	-
 niemniej	part	nevertheless, even so	mniej	-	-
 niemożliwie	adv	impossibly, terribly	niemożliwy	-	-
+nienaganny	adj	faultless, impeccable	-	-	-
 nienawidzić	verb ipf	to hate	-	znienawidzić	-
 nienawiść	noun f	hatred, hate	nienawidzić	-	-
 nieobecność	noun f	absence	nieobecny	-	-
@@ -3552,7 +3556,7 @@ pocztowy	adj	postal, post (office, van)	poczta	-	-
 poczucie	noun n	feeling, sense (of)	poczuć	-	-
 poczuć	verb pf	to feel, to sense; to smell	czuć	czuć	-
 poćwiczyć	verb pf	to practise, to exercise, to train	ćwiczyć	ćwiczyć	po-:a while|ćwiczyć:practise~ASP:pf
-podarować	verb pf	to give (as a present)	darować	darować	-
+podarować	verb pf	to give (as a present)	darować	-	-
 podatkowy	adj	tax, fiscal	podatek	-	-
 podatnik	noun m1	taxpayer	podatek	-	-
 podatny	adj	susceptible, prone (to: na)	-	-	-

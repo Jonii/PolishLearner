@@ -529,7 +529,7 @@
             const it = {
               type: 'cloze', fmt: 'type', rule, nest: nest.id, member: mem.i,
               cue: mem.like || nest.like ? '' : cue, like: mem.like || nest.like || '', lemma: mem.w,
-              pre: b.pre, a: b.a, alt: b.alt, post: b.post, tr, cell, note: mem.n || '', seg: mem.seg,
+              pre: b.pre, a: b.a, alt: b.alt, post: b.post, tr, cell, note: mem.n || '', seg: mem.seg, q: nest.q || '',
             };
             if (lemmasOf(b.a).length) validateCloze(it, {});
             otherReadings(it);

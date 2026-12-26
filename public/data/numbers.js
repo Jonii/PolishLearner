@@ -156,7 +156,7 @@ PL.nest({
 
 PL.nest({
   id: 'ordinals', root: '-y', gloss: 'first, second …', kind: 'pattern',
-  intro: 'Ordinals are adjectives made from the numbers, and older than the numbers’ present shape: the vowels no longer match.',
+  intro: 'Ordinals are adjectives, and very old ones: *pięć* and *siedem* were made from “fifth” and “seventh”, not the other way round. The vowels no longer match.',
   m: [
     ['trzeci', 'trzec|-i', 'third', null, 'trzy', { pos: 'adj', gl: ['three', '…th'], fm: 'three' }],
     ['czwarty', 'czwart|-y', 'fourth', 'NUM:ord', 'cztery', { pos: 'adj', gl: ['four', '…th'], fm: 'four' }],

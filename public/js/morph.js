@@ -115,7 +115,7 @@
 
   // Split a verb stem into root + verb-making suffix: prac|owa, prac|uj, pis|ywa, pis|uje. If the word
   // has been taken apart, as it is there: łatw|i, waż|n|i.
-  function stemParts(stem, plain, g, mem, home) {
+  function stemParts(stem, plain, g, mem, home, prefixed) {
     const ps = mem ? segParts(mem.seg, home, mem).filter(p => p.r !== 'pfx') : [];
     if (ps.length > 2 && ps.map(p => p.t).join('') === plain) {
       ps.pop();       // the ć
@@ -124,7 +124,7 @@
     }
     const yw = ywRoot(plain);
     if (yw && stem.startsWith(yw) && /^(yw|iw|uj)/.test(stem.slice(yw.length))) {
-      return [{ t: yw, r: 'root', g }, { t: stem.slice(yw.length), r: 'sfx', g: 'keep …ing' }];
+      return [{ t: yw, r: 'root', g }, { t: stem.slice(yw.length), r: 'sfx', g: prefixed ? 'keep …ing' : 'now and then' }];
     }
     const ow = /^(.{2,})ować$/.exec(plain);
     if (ow && stem.startsWith(ow[1]) && /^(owa|uj)/.test(stem.slice(ow[1].length))) {
@@ -452,7 +452,7 @@
     const g = rootGloss(L, B, home, mem);
     const [t, person] = key.split('.');
     const out = pre.map((p, i) => ({ t: p, r: 'pfx', g: prefixGloss(p, mem, i, L) }));
-    const cutStem = x => stemParts(x, plain, g, mem, home);
+    const cutStem = x => stemParts(x, plain, g, mem, home, pre.length > 0);
     if (person && t in SUFFIX) return out.concat(declinedParts(rest, t, key.slice(t.length + 1), cutStem));
     const stem = x => out.push(...cutStem(x));
     const end = (x, eg) => out.push({ t: x, r: 'end', g: eg });

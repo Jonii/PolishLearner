@@ -193,8 +193,21 @@ const Practice = (() => {
       almost('Only the Polish letters differ. Look again at ą ę ó ł ś ć ń ź ż.');
       return;
     }
+    if (!cur.near && isCue(cur.it, norm(value))) {
+      almost(`That is where it starts from. This card is after a word made from ${pl(cur.it.cue)}.`);
+      return;
+    }
     cur.tried.push(value);
     miss(whyNot(value, false), true);
+  }
+
+  // The word under the gap itself, or a form of it: good Polish perhaps, but not what the card is about.
+  function isCue(it, v) {
+    if (it.type !== 'cloze' || it.nest == null || !it.cue) return false;
+    const cue = norm(bare(it.cue));
+    if (v === cue) return true;
+    PL.meet(v);
+    return PL.lemmasOf(v).some(w => norm(bare(w)) === cue) && norm(bare(it.lemma)) !== cue;
   }
 
   // A whole sentence. The rule is judged by its own word; what goes wrong around it is worth half a point,
