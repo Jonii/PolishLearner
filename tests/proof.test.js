@@ -1,0 +1,68 @@
+// The offline proofreader: it must catch what learners get wrong, and above all never call good Polish wrong.
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { PL } = require('../tools/load').content();
+
+const found = s => PL.proof(PL.analyze(s)).map(f => `${PL.norm(f.x.t)}→${f.now.join('/')}`);
+
+test('every sentence of the site passes', () => {
+  const all = new Set(PL.PHRASES.map(p => p.pl));
+  PL.ITEMS.forEach(it => {
+    if (it.type === 'cloze') [it.a, ...(it.alt || [])].forEach(a => all.add(`${it.pre}${a}${it.post}`));
+    else if (it.word && (it.pre || it.post)) all.add(`${it.pre}${it.word}${it.post}`);
+  });
+  const wrong = [...all].map(s => [s, found(s)]).filter(([, f]) => f.length).map(([s, f]) => `${s}  ${f}`);
+  assert.ok(all.size > 1500);
+  assert.equal(wrong.join('\n'), '');
+});
+
+test('typical mistakes are caught, with the right form', () => {
+  const cases = {
+    'Idę do sklep.': 'sklep→sklepu',
+    'Nie mam czas.': 'czas→czasu',
+    'Nie mam nowy samochód.': 'nowy→nowego, samochód→samochodu',
+    'Szukam praca.': 'praca→pracy',
+    'Szukam nowej praca.': 'praca→pracy',
+    'Boję się pies.': 'pies→psa',
+    'Jestem student.': 'student→studentem',
+    'Lubię kawa.': 'kawa→kawę',
+    'Lubię polska kuchnia.': 'polska→polską, kuchnia→kuchnię',
+    'Mam pięć koty.': 'koty→kotów',
+    'Mam dużo czas.': 'czas→czasu/czasów',
+    'Czytam nowa książkę.': 'nowa→nową',
+    'Czytam nową książka.': 'książka→książkę',
+    'To jest nowy książka.': 'nowy→nowa',
+    'Ten książka jest dobra.': 'ten→ta',
+    'Jaki książka czytasz?': 'jaki→jaką, książka→książkę',
+    'Znam tą piosenkę.': 'tą→tę',
+    'Mój zegarek są na biurku.': 'są→jest',
+    'Nie znam pan.': 'pan→pana',
+    'Mieszkam w duży dom.': 'duży→dużym, dom→domu',
+    'Wczoraj byłem w Kraków.': 'kraków→krakowie',
+    'Rozmawiam z moją siostra.': 'siostra→siostrą',
+    'Dziękuję za pomocy.': 'pomocy→pomoc',
+    'Myślę o ty.': 'ty→tobie',
+    'Pomagam mój brat.': 'mój→mojemu/memu, brat→bratu',
+    'Ja idzie do domu.': 'idzie→idę',
+    'Ona poszedł do domu.': 'poszedł→poszła',
+    'Mój brat mieszkam tutaj.': 'mieszkam→mieszka',
+    'My lubię kawę.': 'lubię→lubimy',
+    'Spotkamy się w wtorek.': 'w→we',
+    'Chodź z mną!': 'z→ze',
+    'Lubię zólty kolor.': 'zólty→żółty',
+    'Mysle ze ona wie.': 'mysle→myślę, ze→że',
+  };
+  Object.entries(cases).forEach(([s, want]) => assert.equal(found(s).join(', ').toLowerCase(), want.toLowerCase(), s));
+});
+
+test('good Polish that looks odd is left alone', () => {
+  [
+    'Od jak dawna tu mieszkasz?', 'Wracam z daleka.', 'Pracuję od rana do późna.', 'Zrobię to po swojemu.', 'Po prostu nie wiem.',
+    'Mieszkam tu od ponad pięciu lat.', 'Co to za dom?', 'Ta sukienka jest dla mnie za duża.', 'Jesteś dobry w tenisa?', 'Kup kawę na wynos.',
+    'Mówimy sobie na ty.', 'Wyszła za mąż w maju.', 'Nie zrób się gruby.', 'Ile bilet kosztuje?', 'Ile pan ma lat?', 'Oboje rodzice pracują.',
+    'Moja siostra i mój brat mieszkają w Krakowie.', 'Gdzieś ty był?', 'Gdyby nie deszcz, poszlibyśmy na spacer.', 'Inni jadą autobusem.',
+    'Widziałem ludzi czytających gazety.', 'Nie widziałem, skąd to przyszło.', 'Nie chcę cały czas czekać.', 'W dni robocze wieczorami pracuję.',
+    'Klucz, którego szukam, jest mały.', 'Ku temu są dobre powody.', 'W niemieckim słowa są długie.', 'Pięć plus trzy to osiem.', 'Nade wszystko lubię ciszę.',
+    'Staram się skończyć pracę.', 'Mam ochotę na lody.', 'Mimo to jadę.', 'Leży na wschód od miasta.', 'To jest w sam raz.', 'Zostałem sam w domu.',
+  ].forEach(s => assert.equal(found(s).join(', '), '', s));
+});

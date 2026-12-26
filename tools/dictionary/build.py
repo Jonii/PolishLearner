@@ -31,8 +31,15 @@ freq = wordfreq.get_frequency_dict('pl', 'best')
 CASES = ['nom', 'gen', 'dat', 'acc', 'inst', 'loc', 'voc']
 UPPER = {'nom': 'NOM', 'gen': 'GEN', 'dat': 'DAT', 'acc': 'ACC', 'inst': 'INS', 'loc': 'LOC'}
 # Marked in SGJP as characteristic of a region or style, rare, dated, incorrect …
-MARKED = ('char', 'rzad', 'daw', 'przest', 'arch', 'niepopr', 'gwar', 'reg', 'książk', 'pot', 'pogard', 'poet')
+# po_liczebniku: procent and not procentu, but only after a number, so only in the genitive plural.
+MARKED = ('po_liczebniku', 'char', 'rzad', 'daw', 'przest', 'arch', 'niepopr', 'gwar', 'reg', 'książk', 'pot', 'pogard', 'poet')
+MEN = ['m1', 'm2', 'm3']
 VERB = ('inf', 'fin', 'praet', 'impt', 'ger', 'pact', 'ppas', 'pcon', 'pant', 'bedzie')
+# One word on the site, two in SGJP that decline differently: zamku of the castle, zamka of the lock.
+BOTH = {'zamek', 'klon', 'czoło'}
+# And where only one of them is meant, its genitive (nominative plural for names): the lion, not the Bulgarian lew.
+LIKE = {'lew': 'lwa', 'bal': 'balu', 'marsz': 'marszu', 'Małopolska': 'Małopolski', 'Gabriel': 'Gabrielowie', 'Grzegorz': 'Grzegorzowie',
+        'Karol': 'Karolowie', 'Maciej': 'Maciejowie'}
 # SGJP's headword, where people use another form as the dictionary form.
 UNDER = {'przysiąc': 'przysięgnąć'}
 TAGS = {'noun': 'subst', 'verb': VERB, 'adj': 'adj', 'adv': 'adv', 'num': 'num', 'prep': 'prep'}
@@ -55,18 +62,27 @@ def entries(word, kind):
             continue
         by.setdefault(lemma, []).append((form, tag, labels))
     if pos == 'noun' and rest:
+        # Berlin is a city (m3) and a surname (m1): the entry with the right gender. And podróż is listed as
+        # feminine and, long ago, masculine, in one entry: the tables of the two must not mix.
         by = {k: v for k, v in by.items() if any(rest[0] in t.split(':') for _, t, _ in v)} or by
+        same = MEN if rest[0] in MEN else [rest[0]]
+        by = {k: [e for e in v if set(same) & set(e[1].split(':'))] or v for k, v in by.items()}
     if pos == 'verb' and rest and rest[0] in ('pf', 'ipf'):
         a = {'pf': 'perf', 'ipf': 'imperf'}[rest[0]]
         by = {k: v for k, v in by.items() if any(a in t.split(':') for _, t, _ in v)} or by
     if not by:
         return []
+    if word in LIKE:
+        cell = 'subst:pl:nom' if LIKE[word].endswith('owie') else 'subst:sg:gen'
+        by = {k: v for k, v in by.items() if pick([e for e in v if e[1].startswith(cell)], 1) == [LIKE[word]]} or warnings.append(f'{word}: no {LIKE[word]}') or by
+    if word in BOTH:
+        return [e for v in by.values() for e in v]
     return max(by.values(), key=lambda v: sum(fr(f) for f in {x[0] for x in v}))
 
 
 def pick(forms, limit=2):
     """The usual form first, then a real alternative if there is one."""
-    plain = [f for f, _, labels in forms if not any(m in l for l in labels for m in MARKED)]
+    plain = [f for f, t, labels in forms if not any(m in l for l in labels for m in MARKED[t.startswith('subst:pl:gen'):])]
     cand = list(dict.fromkeys(plain or [f for f, _, _ in forms]))
     if not cand:
         return []
@@ -90,21 +106,28 @@ def ending(word, stem):
 
 # ── One word → (stem, pattern) ──
 
-def noun(word, es):
+def noun(word, es, want=None):
     if not es:    # listed in SGJP under a singular: obchody, zarobki
         lemma = next((le for _, _, (o, le, t, *_r) in morf.analyse(word) if t.startswith('subst:pl:nom')), None)
         es = [(f, t, l) for f, le, t, n, l in morf.generate(lemma.split(':')[0]) if le == lemma and t.startswith('subst:pl')] if lemma else []
     if not es:    # listed only as the -nie noun of its verb: naśladowanie
         verb = next((le for _, _, (o, le, t, *_r) in morf.analyse(word) if t.startswith('ger:sg:nom')), None)
         es = [(f, t.replace('ger:', 'subst:'), l) for f, le, t, n, l in morf.generate(verb.split(':')[0]) if le == verb and re.match('ger:.*:aff', t)] if verb else []
-    rows = [[pick([e for e in es if e[1].startswith(f'subst:{num}:{c}')]) for c in CASES] for num in ('sg', 'pl')]
+    def forms(num, case):
+        here = [e for e in es if e[1].startswith(f'subst:{num}:{case}')]
+        # ogórek: the usual ogórka first, then ogórek, which people also say. By frequency alone the
+        # second would win, because it is the dictionary form too.
+        mine = pick([e for e in here if want in e[1].split(':')]) if want in ('m2', 'm3') else []
+        return list(dict.fromkeys(mine + pick(here)))[:2] if mine else pick(here)
+
+    rows = [[forms(num, c) for c in CASES] for num in ('sg', 'pl')]
     cells = rows[0] + rows[1]
     if not any(cells):
         return None
     stem = common_stem(word, cells)
     side = [' '.join(cell(stem, c) for c in row) if any(row) else '' for row in rows]
     tags = [e[1].split(':') for e in es]
-    gender = 'pt' if not any(rows[0]) else next((g for g in ('m1', 'm2', 'm3', 'f', 'n') if any(g in t for t in tags)), 'n')
+    gender = 'pt' if not any(rows[0]) else next((g for g in (want, 'm1', 'm2', 'm3', 'f', 'n') if any(g in t for t in tags)), 'n')
     return 'n' + gender, stem, f'{ending(word, stem)}|{side[0]}|{side[1]}'
 
 
@@ -223,7 +246,7 @@ def main():
             continue
         if pos in TABLE:
             es = entries(word, kind)
-            p = TABLE[pos](word, es)
+            p = TABLE[pos](word, es, *(kind.split()[1:2] if pos == 'noun' else []))
             if not p:
                 warnings.append(f'{word}: no forms found for "{kind}"')
                 continue

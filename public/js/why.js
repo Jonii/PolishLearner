@@ -15,7 +15,7 @@
    PL.reason(word, text) says it in a sentence: "After *do* comes the genitive".
 
    Depends on: PL (core.js, compile.js, morph.js, analyze.js)
-   Adds to PL: whyOf(), reason(), rulesAt(), affixRule()
+   Adds to PL: whyOf(), reason(), rulesAt(), affixRule(), prepRule(), dictionaryForm()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -182,5 +182,5 @@
     return Object.values(by);
   }
 
-  Object.assign(PL, { whyOf, reason, rulesAt, affixRule });
+  Object.assign(PL, { whyOf, reason, rulesAt, affixRule, prepRule, dictionaryForm });
 })();

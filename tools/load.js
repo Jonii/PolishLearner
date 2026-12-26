@@ -15,7 +15,7 @@ const path = require('path');
 const vm = require('vm');
 
 const ROOT = path.join(__dirname, '..', 'public');
-const LOGIC = new Set(['js/core.js', 'js/morph.js', 'js/conjugate.js', 'js/compile.js', 'js/options.js', 'js/dictionary.js', 'js/analyze.js', 'js/why.js']);
+const LOGIC = new Set(['js/core.js', 'js/morph.js', 'js/conjugate.js', 'js/compile.js', 'js/options.js', 'js/dictionary.js', 'js/analyze.js', 'js/why.js', 'js/proof.js']);
 
 function pageScripts() {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');

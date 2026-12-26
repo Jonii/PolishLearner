@@ -18,9 +18,10 @@
    words around them vote: a preposition asks for its cases, so do some
    verbs (szukać: the genitive), an adjective agrees with its noun, a
    clause wants one verb. The word that asked is kept in x.after.
+   Frozen expressions (z daleka, na oślep) have readings of their own.
 
    Depends on: PL (core.js, morph.js, compile.js)
-   Adds to PL: analyze(), prepositions(), little(), abbreviations(), linking(), governs(), asksOf(), together()
+   Adds to PL: analyze(), prepositions(), little(), abbreviations(), linking(), governs(), asksOf(), together(), fixed()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -32,6 +33,7 @@
   const LINKED = {};     // żebym → { t: 'żeby', g: 'so that', who: 'I' }
   const ASKS = {};       // szukać → ['GEN'], czekać → ['na ACC'], bać się → ['GEN', 'o ACC']
   const TOGETHER = {};   // 'na liście' → 'lista'
+  const FIXED = {};      // z → [{ words: ['z', 'daleka'], g: ['from', 'far'], m: 'from afar', of: 'daleki' }]
   const bare = w => w.replace(/ się$/, '');
   const caseIn = r => { const cell = r.slot || r.key; return cell ? cell.split('.').pop() : ''; };
   const isCase = c => PL.CASES.includes(c);
@@ -172,7 +174,7 @@
 
   // Words that count something want it in the genitive: pięć kotów, dużo czasu. Not dwa, trzy, cztery.
   const MANY = /^(dużo|mało|ile|tyle|wiele|więcej|mniej|trochę|mnóstwo|szklank[aęi]|kilo|butelk[aęi])$/;
-  const FEW = /^(dwa|trzy|cztery|oba)$/;
+  const FEW = /^(dwa|trzy|cztery|oba|obydwa)$/;
   const counts = r => r.kind === 'form' && !!PL.LEX[r.word].num;
   const isNumber = r => counts(r) && !FEW.test(r.word);
   // What a preposition or a verb asks for goes on past these to the noun: z dwoma nowymi kolegami; not past na pięć | minut.
@@ -181,7 +183,13 @@
   // What a verb asks for, with its się: bać się → GEN. With a preposition: czekać → na ACC.
   function askedBy(words, i, r) {
     const w = bare(r.word || '');
-    for (let j = Math.max(0, i - 2); j <= i + 3 && j < words.length; j++) if (PL.norm(words[j].t) === 'się' && ASKS[`${w} się`]) return ASKS[`${w} się`];
+    if (ASKS[`${w} się`]) {
+      for (let j = Math.max(0, i - 2); j <= i + 3 && j < words.length; j++) {
+        // postara się skończyć pracę: that się belongs to the first verb
+        const other = j < i && j > 0 && words[j - 1].readings[0];
+        if (PL.norm(words[j].t) === 'się' && !(other && isVerb(other) && withSie(other))) return ASKS[`${w} się`];
+      }
+    }
     return ASKS[w] || [];
   }
   const ownCases = (asks, prep) => asks.filter(a => a.startsWith(`${prep} `)).map(a => a.split(' ')[1]);
@@ -226,6 +234,27 @@
     return subject;
   }
 
+  // Frozen expressions. Where a word has a form of its own there (daleka in z daleka), that is one more reading of it.
+  function markFixed(words) {
+    const here = [];
+    words.forEach((x, i) => {
+      const e = (FIXED[PL.norm(x.t)] || []).find(f => f.words.every((w, k) => words[i + k] && PL.norm(words[i + k].t) === w && (!k || !words[i + k].breaks)));
+      if (!e) return;
+      const own = e.words.map((w, k) => (k && e.g ? { kind: 'little', word: w, m: e.g[k], fixed: e, sure: true } : null));
+      own.forEach((r, k) => { if (r) words[i + k].readings.unshift(r); });
+      here.push({ e, i });
+    });
+    return here;
+  }
+
+  // na stałe łącze, na prawo jazdy: there the word belongs to the noun after it.
+  function heldBy(x, nextUp) {
+    const nouns = nextUp ? nextUp.readings.filter(r => r.pos === 'noun') : [];
+    if (!nouns.length || nouns.length < nextUp.readings.length) return false;
+    return nouns.some(n => x.readings.some(a => a.pos === 'adj' && caseIn(a) === caseIn(n) && caseIn(n) === 'ACC' && (a.slot || a.key).split('.')[0] === slotFor(n)))
+      || (x.readings.some(r => r.pos === 'noun') && nouns.every(n => caseIn(n) === 'GEN'));
+  }
+
   function score(words) {
     markSoleVerbs(words);
     // What has been said so far in this clause: the last preposition with its cases (and the one the verb
@@ -241,6 +270,7 @@
       x.readings.forEach(r => {
         const c = caseIn(r), cell = r.slot || r.key || '';
         let s = { prep: 3.6, little: gov ? 1.6 : 3.6, form: 2, family: 1.6, prefixed: 1.4, guess: 0 }[r.kind] + (r.weight || 0) * 0.4 - (r.rank || 0) / 6000;
+        if (r.fixed) s += heldBy(x, nextUp) ? -6 : 6;
         // jej mąż: her husband; widzę ją / nie widzę jej: her, a pronoun
         if (r.kind === 'little' && POSSESSIVE.test(k)) s += nextUp && nextUp.readings.some(nominal) ? 3 : -3;
         if (nominal(r) && isCase(c)) {
@@ -281,7 +311,9 @@
       });
       rank(x);
       const best = x.readings[0];
-      if (best.kind === 'prep') gov = { word: best.word, cases: Object.keys(best.cases), own: ownCases(asks, best.word) };
+      // od ponad pięciu lat: more than; the preposition before it goes on asking
+      if (best.kind === 'prep' && best.word === 'ponad' && nextUp && (nextUp.digits || counts(nextUp.readings[0]))) best.over = true;
+      else if (best.kind === 'prep') gov = { word: best.word, cases: Object.keys(best.cases), own: ownCases(asks, best.word) };
       else if (isVerb(best)) {
         negated = (!!prev && PL.norm(prev.t) === 'nie') || (negated && !!verb && best.key === 'inf');
         be = best.word === 'być';
@@ -302,9 +334,9 @@
 
   // An adjective and the noun beside it stand in the same case, number and gender.
   const SLOT = { m1: 'm', m2: 'm', m3: 'm', f: 'f', n: 'n' };
+  const slotFor = n => { const [num] = (n.slot || n.key).split('.'), g = PL.LEX[n.word].g || 'n'; return num === 'sg' ? SLOT[g] : g === 'm1' ? 'v' : 'p'; };
   function agree(words) {
     const isAdj = r => r.pos === 'adj', isNoun = r => r.pos === 'noun';
-    const slotFor = n => { const [num] = (n.slot || n.key).split('.'), g = PL.LEX[n.word].g || 'n'; return num === 'sg' ? SLOT[g] : g === 'm1' ? 'v' : 'p'; };
     words.forEach((N, i) => {
       if (!N.readings.some(isNoun)) return;
       // the adjectives before it, past other adjectives and numbers (moje dwie młodsze siostry), and one after it
@@ -359,12 +391,32 @@
     });
   }
 
+  // za duży, za późno: "too"
+  function tooMuch(words, i) {
+    const x = words[i], r = x.readings[0], after = next(words, i);
+    if (x.breaks || (after && after.readings[0].pos === 'noun' && caseIn(after.readings[0]) === caseIn(r))) return false;
+    return r.pos === 'adj' ? x.readings.some(y => caseIn(y) === 'NOM') && !!PL.LEX[bare(r.word)] && !counts(r) && !/^(ten|mój|twój|swój|nasz|wasz|jeden|który|jaki|każdy|to)$/.test(r.word) : r.kind === 'little' && /[oe]$/.test(x.t) && !/^(to|tyle|ile|tego)$/.test(PL.norm(x.t));
+  }
+
   // Which meaning of the preposition: "in" before a locative, "into" before an accusative.
   function settlePrepositions(words) {
     words.forEach((x, i) => {
       const r = x.readings[0], next = words[i + 1];
       if (r.kind !== 'prep') return;
-      if (next && next.readings[0].key === 'po') { r.m = 'in the … way'; return; }      // po polsku
+      if (r.over) { r.m = 'more than'; return; }
+      const f = next && next.readings[0].fixed;
+      if (f && f.words[0] === r.word) { r.m = f.g[0]; return; }                                              // z daleka
+      if (next && (next.readings[0].key === 'po' || (r.word === 'po' && !next.breaks && next.readings.some(y => y.pos === 'adj' && caseIn(y) === 'DAT') && /emu$/.test(PL.norm(next.t))))) {      // po polsku, po swojemu
+        r.m = 'in the … way';
+        return;
+      }
+      if (r.word === 'za' && next && tooMuch(words, i + 1)) {
+        r.m = 'too';
+        next.had.gov = null;
+        next.readings.forEach(y => { if (caseIn(y) === 'NOM') y.score += 8; });
+        rank(next);
+        return;
+      }
       for (let j = i + 1; j < words.length && j < i + 5 && !words[j].breaks; j++) {
         const n = words[j].readings[0], c = caseIn(n);
         if (nominal(n) && r.cases[c]) {
@@ -421,16 +473,24 @@
     tokens.forEach(x => {
       if (!/\p{L}/u.test(x.t) || /^[IVXL]{2,}$/.test(x.t)) { gap = x.t; return; }      // XIX wiek
       x.readings = readingsOf(x.t);
-      x.breaks = /[.,;:!?…()"„”\n]/.test(gap);
+      x.breaks = /[.,;:!?…()"„”\n/–—]| -|- /.test(gap);
+      x.digits = /\d/.test(gap);      // 10 lat
+      x.starts = !words.length || /[.!?…\n„"]/.test(gap);
       x.name = !x.readings[0].sure && /^\p{Lu}/u.test(x.t) && words.length > 0 && !/[.!?…\n]/.test(gap);
       gap = '';
       words.push(x);
     });
+    const frozen = markFixed(words);
     score(words);
     reflexives(words);
     settlePrepositions(words);
     askers(words);
-    return { tokens, phrases: phrasesIn(words) };
+    const phrases = phrasesIn(words);
+    frozen.forEach(({ e, i }) => {
+      const [from, to] = [words[i], words[i + e.words.length - 1]];
+      if (e.m && (!e.g || to.readings[0].fixed) && !phrases.some(p => words.indexOf(p.from) <= i && words.indexOf(p.to) >= i)) phrases.push({ from, to, phrase: { pl: e.words.join(' '), en: e.m, of: e.of } });
+    });
+    return { tokens, phrases };
   }
 
   // Does the word take się: bać się, uczyć (się)?
@@ -470,6 +530,8 @@
 
   Object.assign(PL, {
     analyze, readingParts: partsOf, LITTLE, PREP, isMotion: w => MOVES.test(w || ''),
+    // What kind of reading is it? For what else looks at texts (why.js, proof.js).
+    is: { nominal, verb: isVerb, finite, passes, counts, number: isNumber, caseOf: caseIn },
     prepositions: map => Object.assign(PREP, map),
     little: map => Object.assign(LITTLE, map),
     abbreviations: map => { Object.assign(LITTLE, map); Object.keys(map).forEach(w => SHORT.add(w)); },
@@ -479,6 +541,14 @@
     })),
     // Two words that settle each other's meaning: { 'na liście': 'lista' }
     together: map => Object.assign(TOGETHER, map),
+    // Frozen expressions: { 'z daleka': 'from | far | from afar | daleki' }, a meaning for each word, then the whole, then
+    // the word it comes from. Where all the words stand there as usual, the whole is enough: { 'w górę': 'up, upwards' }
+    fixed: map => Object.entries(map).forEach(([pl, def]) => {
+      const words = pl.split(' '), d = def.split('|').map(t => t.trim());
+      const e = d.length > 1 ? { words, g: d.slice(0, words.length), m: d[words.length], of: d[words.length + 1] } : { words, g: null, m: d[0] };
+      (FIXED[words[0]] = FIXED[words[0]] || []).push(e);
+      FIXED[words[0]].sort((a, b) => b.words.length - a.words.length);
+    }),
     // What a verb asks for: ['GEN', 'o ACC'] for bać się
     asksOf: w => ASKS[w] || [],
     // The cases some verbs ask for instead of the accusative, and the prepositions they bring along: { GEN: 'szukać, bać się', 'na ACC': 'czekać' }

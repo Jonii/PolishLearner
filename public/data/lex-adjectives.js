@@ -89,7 +89,7 @@ PL.adj('ten', { m: 'this, that', forms: {
 }, note: 'Feminine accusative *tę* (tę książkę) vs instrumental *tą* (z tą książką). In speech many people say *tą* for both, but *tę* is the standard.' });
 
 PL.adj('mój', { m: 'my, mine', forms: {
-  'm.NOM': 'mój', 'm.GEN': 'mojego/mego', 'm.DAT': 'mojemu/memu', 'm.ACC': 'mój/mojego', 'm.INS': 'moim', 'm.LOC': 'moim',
+  'm.NOM': 'mój', 'm.GEN': 'mojego/mego', 'm.DAT': 'mojemu/memu', 'm.ACC': 'mój/mojego/mego', 'm.INS': 'moim', 'm.LOC': 'moim',
   'f.NOM': 'moja', 'f.GEN': 'mojej', 'f.DAT': 'mojej', 'f.ACC': 'moją', 'f.INS': 'moją', 'f.LOC': 'mojej',
   'n.NOM': 'moje', 'n.GEN': 'mojego/mego', 'n.DAT': 'mojemu/memu', 'n.ACC': 'moje', 'n.INS': 'moim', 'n.LOC': 'moim',
   'v.NOM': 'moi', 'v.GEN': 'moich', 'v.DAT': 'moim', 'v.ACC': 'moich', 'v.INS': 'moimi', 'v.LOC': 'moich',
@@ -97,7 +97,7 @@ PL.adj('mój', { m: 'my, mine', forms: {
 }, note: 'ó → o before endings: moja, mojego. *twój* and *swój* go exactly the same way.' });
 
 PL.adj('twój', { m: 'your, yours (one person)', forms: {
-  'm.NOM': 'twój', 'm.GEN': 'twojego/twego', 'm.DAT': 'twojemu/twemu', 'm.ACC': 'twój/twojego', 'm.INS': 'twoim', 'm.LOC': 'twoim',
+  'm.NOM': 'twój', 'm.GEN': 'twojego/twego', 'm.DAT': 'twojemu/twemu', 'm.ACC': 'twój/twojego/twego', 'm.INS': 'twoim', 'm.LOC': 'twoim',
   'f.NOM': 'twoja', 'f.GEN': 'twojej', 'f.DAT': 'twojej', 'f.ACC': 'twoją', 'f.INS': 'twoją', 'f.LOC': 'twojej',
   'n.NOM': 'twoje', 'n.GEN': 'twojego/twego', 'n.DAT': 'twojemu/twemu', 'n.ACC': 'twoje', 'n.INS': 'twoim', 'n.LOC': 'twoim',
   'v.NOM': 'twoi', 'v.GEN': 'twoich', 'v.DAT': 'twoim', 'v.ACC': 'twoich', 'v.INS': 'twoimi', 'v.LOC': 'twoich',
@@ -105,7 +105,7 @@ PL.adj('twój', { m: 'your, yours (one person)', forms: {
 } });
 
 PL.adj('swój', { m: "one’s own (my/your/his… own)", forms: {
-  'm.NOM': 'swój', 'm.GEN': 'swojego/swego', 'm.DAT': 'swojemu/swemu', 'm.ACC': 'swój/swojego', 'm.INS': 'swoim', 'm.LOC': 'swoim',
+  'm.NOM': 'swój', 'm.GEN': 'swojego/swego', 'm.DAT': 'swojemu/swemu', 'm.ACC': 'swój/swojego/swego', 'm.INS': 'swoim', 'm.LOC': 'swoim',
   'f.NOM': 'swoja', 'f.GEN': 'swojej', 'f.DAT': 'swojej', 'f.ACC': 'swoją', 'f.INS': 'swoją', 'f.LOC': 'swojej',
   'n.NOM': 'swoje', 'n.GEN': 'swojego/swego', 'n.DAT': 'swojemu/swemu', 'n.ACC': 'swoje', 'n.INS': 'swoim', 'n.LOC': 'swoim',
   'v.NOM': 'swoi', 'v.GEN': 'swoich', 'v.DAT': 'swoim', 'v.ACC': 'swoich', 'v.INS': 'swoimi', 'v.LOC': 'swoich',
