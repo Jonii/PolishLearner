@@ -434,7 +434,7 @@
     },
     a: {
       czy: (x, b) => (b.kind === 'noun' && /(k|ca?)$/.test(b.w) ? 0 : 9), aty: (x, b) => (b.kind === 'noun' && x.clear ? 0 : 9), ły: (x, b) => (b.kind === 'verb' && b.c < 0.15 && perfective(b.w) && x.w.length > 5 ? 0.1 : 9), ny: (x, b) => (b.kind === 'verb' ? 0.2 : 0),
-      any: (x, b) => (b.kind === 'noun' && /(i|l)any$/.test(x.w) ? 0 : 9), awy: (x, b) => (b.kind === 'adj' ? 0 : 0.3),
+      any: (x, b) => (b.kind === 'noun' && /(i|l)any$/.test(x.w) ? 0 : 9), alny: (x, b) => (b.kind === 'noun' ? 0.15 : 0), awy: (x, b) => (b.kind === 'adj' ? 0 : 0.3),
       ...Object.fromEntries('ki ni omy ony ty ęty y szy ejszy ący ający ujący'.split(' ').map(s => [s, NEVER])),      // a known verb’s participles are known
     },
     v: {
@@ -571,7 +571,12 @@
 
   /* ── 3. What it must mean, and its table ── */
 
-  const say = w => PL.gloss1(PL.glossOf(w)) || w;
+  const say = w => PL.gloss1(PL.glossOf(w)) || participle(w) || w;
+  // budujący has no entry of its own, budować has: building
+  const participle = w => {
+    const f = (PL.FORM_INDEX[PL.norm(w)] || []).find(x => /^p[ap]$/.test(x.key)), g = f && PL.gloss1(PL.glossOf(f.lemma));
+    return g ? (f.key === 'pa' ? ing : done)(g) : '';
+  };
   const an = g => (/^[aeiou]/i.test(g) ? `an ${g}` : `a ${g}`);
   const head = (g, change) => g.replace(/^\S+/, change);
   // look after → looking after, sit → sitting; looks after, carries
@@ -634,6 +639,7 @@
     if (kind === 'verb') return `to ${g} together`;
     if (kind === 'noun') return f === 'nie' ? (genderOf(base) === 'm1' ? `no ${g}` : `lack of ${g}`) : f === 'pra' ? (FAMILY.test(g) ? `great-${g}` : `${g} of long ago`) : f === 'współ' ? `fellow ${g}` : f === 'pół' ? `half-${g}` : /-$/.test(c.says) ? `${c.says}${g}` : `${c.says}-${g}`;
     const t = FRONT_ADJ[f];
+    if (f === 'nie' && /^that (one can|has) /.test(g)) return g.replace(/^that one can /, 'that one cannot ').replace(/^that has /, 'that has not ');
     if (t) return /N/.test(t) ? (n ? t.replace(/N/g, f === 'bez' || f === 'między' ? say(n) : one(n)) : `${t.replace(/ N.*/, '')}: ${g}`) : t.replace('A', g);
     return `${c.says.replace(/-$/, '')}-${n ? say(n) : g}`;
   }

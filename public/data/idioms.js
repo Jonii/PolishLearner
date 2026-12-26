@@ -21,7 +21,8 @@
      'na koniec': { GEN: 'at the end of', else: 'finally' }
    A genitive follows (GEN), a noun (NOUN), a name (NAME), an adverb or
    an adjective (ADV); there is an infinitive (INF) or a dative (DAT) in
-   the clause; its noun has an adjective (ADJ); it opens a question (?).
+   the clause; its noun has an adjective (ADJ); it opens a question (?);
+   its verb is about I, you or we (I).
    With words, any of which will do: 'next jak|nie', the next word;
    'before z|ze', the one before it; 'after kroić', somewhere before it;
    'with zegarek', anywhere in the clause. The first that fits decides.
@@ -83,6 +84,8 @@ PL.idioms({
   'obudzić się z ręką w nocniku': ['to notice too late', 'to wake up with one’s hand in the chamber pot'],
   'bujać w obłokach': ['to daydream', 'to float in the clouds'],
   'robić/zrobić (kogoś) w konia': ['to make a fool of somebody', 'to make somebody into a horse'],
+  'zostawić/zostawiać (kogoś) na lodzie': ['to leave somebody in the lurch', 'to leave somebody on the ice'],
+  'zakochać/zakochiwać się po uszy': ['to fall head over heels in love', 'to fall in love up to the ears', '_korviaan myöten rakastunut_, in love up to one’s ears.'],
   'mieć głowę na karku': ['to be sensible', 'to have a head on one’s neck'],
   'mieć nie_po_kolei w_głowie': ['to be off one’s head', 'to have things out of order in one’s head', '_ei ole kaikki muumit laaksossa_, not all the Moomins are in the valley.'],
   'rzucać/rzucić słowa/słów na wiatr': ['to say things one does not mean', 'to throw words to the wind'],
@@ -173,6 +176,50 @@ PL.idioms({
   'zwrócić/zwracać uwagę/uwagi (na coś)': { 'with siebie|swój|mój|twój|nasz|wasz|jego|ich': 'to attract attention', DAT: 'to point (it) out to; to tell off', else: 'to pay attention to, notice' },
   'zwrócić/zwracać się do': 'to turn to, address',
   'rzucić/rzucać okiem (na coś)': 'to take a look',
+  'rzucić/rzucać palenie/picie/pracę/szkołę/studia': 'to give up, quit',
+  'rozwiązać/rozwiązywać problem/problemy/zagadkę/zagadki/zadanie/zadania/krzyżówkę/krzyżówki/równanie/sprawę': 'to solve',
+  'przemówić/przemawiać do rozsądku/rozumu (komuś)': 'to make (somebody) see sense',
+  'wychodzić na południe/północ/wschód/zachód/ulicę/ogród/morze/podwórze/podwórko/dziedziniec/park/rzekę/jezioro': { 'with okno|pokój|balkon|taras|sypialnia|kuchnia|salon': 'to look out on, to face', else: '' },
+  'trzymać na wodzy': ['to keep under control', 'to hold on a rein'],
+  'popuścić/puścić wodze fantazji/wyobraźni': ['to give free play to one’s imagination', 'to loosen the reins of fantasy'],
+  'mieć pietra': 'to be scared, to have the jitters (informal)',
+  'mieć miejsce': { I: '', 'with na|dla|przy|obok|wolny|dość|dosyć|dużo|mało|swój|ten|jeden|dobry|pierwszy|stały|gdzieś': '', else: 'to take place' },
+  'mieć nic wspólnego': 'to have nothing to do (with), nothing in common',
+  'mieć żal do': 'to hold it against',
+  'mieć wolne': { 'with czas|pokój|miejsce|stolik|ręka|dzień|chwila|krzesło': '', else: 'to have time off' },
+  'dobiec/dobiegać końca': 'to come to an end',
+  'wpaść/wpadać w złość/szał/gniew/furię': 'to fly into a rage',
+  'wpaść/wpadać w panikę/histerię': 'to panic, to get hysterical',
+  'zawracać/zawrócić głowę (komuś)': 'to bother (somebody)',
+  'wziąć/brać do_serca': 'to take to heart',
+  'wziąć/brać prysznic': 'to take a shower',
+  'wziąć/brać kąpiel': 'to take a bath',
+  'stać/utknąć w_korku/w_korkach': 'to be stuck in traffic',
+  'iść/pójść na_kompromis': 'to compromise',
+  'iść/pójść jak_z_płatka': 'to go without a hitch',
+  'wyświadczyć/wyświadczać przysługę (komuś)': 'to do (somebody) a favour',
+  'siedzieć cicho': 'to keep quiet',
+  'jeść/zjeść na_mieście': 'to eat out',
+  'zrobić/robić przerwę': 'to take a break',
+  'zrobić/robić kawał/kawały (komuś)': { DAT: 'to play a trick on', else: '' },
+  'złapać/łapać/trzymać za_słowo (kogoś)': 'to take (somebody) at their word',
+  'dać/dawać nauczkę (komuś)': 'to teach (somebody) a lesson',
+  'dostać/dostawać nauczkę': 'to learn one’s lesson the hard way',
+  'dać/dawać się nabrać': 'to be taken in, fooled',
+  'zgłosić/zgłaszać się na_ochotnika': 'to volunteer',
+  'postawić/stawiać kawę/piwo/obiad/kolację/drinka/kolejkę (komuś)': { DAT: 'to treat (somebody) to', else: '' },
+  'stracić/tracić przytomność': 'to lose consciousness, faint',
+  'odzyskać/odzyskiwać przytomność': 'to come round',
+  'zapomnieć na_śmierć': 'to forget completely',
+  'położyć/kłaść kres (czemuś)': 'to put an end (to something)',
+  'działać na_nerwy (komuś)': 'to get on (somebody’s) nerves',
+  'zmienić/zmieniać zdanie': 'to change one’s mind',
+  'być pod_wrażeniem (czegoś)': 'to be impressed (by something)',
+  'być w_kropce': 'to be in a fix',
+  'być sobą': 'to be oneself',
+  'padać deszcz': 'to rain',
+  'padać śnieg': 'to snow',
+  'padać grad': 'to hail',
   'rzucać/rzucić się w_oczy': 'to be striking, stand out',
   'przywiązywać wagę/wagi (do czegoś)': 'to attach importance to',
   'zdawać/zdać sobie sprawę/sprawy (z czegoś)': 'to realise, be aware of',
@@ -341,7 +388,28 @@ PL.sayings({
   'i tym podobne': 'and the like',
   'tak czy inaczej': 'either way, anyway',
   'prędzej czy później': 'sooner or later',
+  'w dobrym humorze': 'in a good mood',
+  'w złym humorze': 'in a bad mood',
+  'jak u siebie w domu': 'at home, as in one’s own home',
+  'jak u siebie': 'at home, as in one’s own home',
+  'na emeryturze': 'retired',
+  '~zakochany po uszy': 'head over heels in love',
+  'szkoda czasu': 'it’s a waste of time',
+  'szkoda pieniędzy': 'it’s a waste of money',
+  'szkoda gadać': 'it’s not worth talking about',
+  'brak mi słów': 'I’m lost for words',
+  'nic z tego nie wyszło': 'nothing came of it',
+  'nic z tego nie będzie': 'nothing will come of it',
   'nie do wiary': 'unbelievable',
+  'nie do zniesienia': 'unbearable',
+  'nie do wytrzymania': 'unbearable',
+  'nie do przyjęcia': 'unacceptable',
+  'nie do pomyślenia': 'unthinkable',
+  'nie do poznania': 'beyond recognition',
+  'nie do opisania': 'beyond description',
+  'nie do przecenienia': 'invaluable',
+  'nie do pobicia': 'unbeatable',
+  'nie do odróżnienia': 'impossible to tell apart',
   'aż tak': 'to such a degree',
 
   // because of, instead of
@@ -497,8 +565,15 @@ PL.sayings({
 
 /* ── A noun with its companion ── */
 
+// stać mnie na to: “it stands me”, I can afford it. And co ci jest?, what is the matter with you?
+PL.sayings(Object.fromEntries([['mnie', 'I'], ['cię', 'you'], ['go', 'he'], ['ją', 'she'], ['nas', 'we'], ['was', 'you'], ['ich', 'they'], ['kogoś', 'somebody'], ['pana', 'you'], ['panią', 'you'], ['państwa', 'you']]
+  .flatMap(([whom, who]) => [`stać ${whom} na`, `${whom} stać na`, `${whom} stać`].map(k => [k, `${who} can afford`]).concat([[`nie stać ${whom} na`, `${who} cannot afford`], [`${whom} nie stać na`, `${who} cannot afford`]]))));
+PL.sayings(Object.fromEntries([['mi', 'me'], ['ci', 'you'], ['mu', 'him'], ['jej', 'her'], ['wam', 'you'], ['im', 'them'], ['panu', 'you'], ['pani', 'you'], ['państwu', 'you']]
+  .map(([whom, who]) => [`co ${whom} jest`, `what is the matter with ${who}`])));
+
 PL.compounds({
   'straż pożarna': 'fire brigade',
+  'żyła złota': 'a gold mine (something that brings in a lot of money)',
   'prawo jazdy': 'driving licence',
   'dowód osobisty': 'identity card',
   'panna młoda': 'bride',

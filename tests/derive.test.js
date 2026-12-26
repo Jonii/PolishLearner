@@ -1,4 +1,5 @@
 // Words that are in no list, worked out from the ones that are (derive.js).
+// A word used here has to stay out of the dictionary. If one is added, take another of the same kind.
 'use strict';
 
 const test = require('node:test');
@@ -13,13 +14,13 @@ const glosses = w => PL.wordRow(w).gl.join(' + ');
 test('an unknown word is worked out from a known one: its dictionary form, its form here, what it must mean', () => {
   [
     ['Piernikarzom z Torunia zabrakło miodu.', 'Piernikarzom', 'piernikarz', 'pl.DAT', /^gingerbread person/, 'piernik'],
-    ['Szukam dwuosobowego pokoju.', 'dwuosobowego', 'dwuosobowy', 'm.GEN', /^two-person$/, 'osobowy'],
-    ['Pojechaliśmy na jednodniową wycieczkę.', 'jednodniową', 'jednodniowy', 'f.ACC', /^one day long$/, ''],
-    ['Kupiła bezalkoholowe wino.', 'bezalkoholowe', 'bezalkoholowy', 'n.ACC', /^without alcohol$/, 'alkoholowy'],
+    ['Szukam trzyosobowego pokoju.', 'trzyosobowego', 'trzyosobowy', 'm.GEN', /^three-person$/, 'osobowy'],
+    ['Pojechaliśmy na czterodniową wycieczkę.', 'czterodniową', 'czterodniowy', 'f.ACC', /^four days long$/, ''],
+    ['Mieliśmy bezśnieżną zimę.', 'bezśnieżną', 'bezśnieżny', 'f.ACC', /^without snow$/, 'śnieżny'],
     ['Opowiadała o swojej kociarni.', 'kociarni', 'kociarnia', 'sg.LOC', /^cat place$/, 'kot'],
     ['Druciarz naprawił garnek.', 'Druciarz', 'druciarz', 'sg.NOM', /^wire person/, 'drut'],
     ['Jasnowłosa kobieta czeka na schodach.', 'Jasnowłosa', 'jasnowłosy', 'f.NOM', /-haired$/, 'jasny'],
-    ['Lew jest zwierzęciem mięsożernym.', 'mięsożernym', 'mięsożerny', 'n.INS', /^meat-eating$/, 'mięso'],
+    ['Żaba jest zwierzęciem owadożernym.', 'owadożernym', 'owadożerny', 'n.INS', /^insect-eating$/, 'owad'],
     ['To była nieopłacona faktura.', 'nieopłacona', 'nieopłacony', 'f.NOM', /^not paid$/, 'opłacony'],
     ['Nasza prababcia miała dziewięcioro dzieci.', 'prababcia', 'prababcia', 'sg.NOM', /^great-grandma$/, 'babcia'],
   ].forEach(([text, t, word, key, m, from]) => {
@@ -33,11 +34,11 @@ test('an unknown word is worked out from a known one: its dictionary form, its f
 });
 
 test('its pieces say what they say in the word it comes from, and the suffix what it says here', () => {
-  read('piernikarz listonoszka nieprzewidywalna smutniej pracowniczka');
+  read('piernikarz listonoszka nieporównywalna smutniej pracowniczka');
   assert.equal(pieces('piernikarz'), 'pier|-nik|-arz');
   assert.equal(glosses('piernikarz'), 'pepper + thing + one who');
   assert.match(glosses('listonoszka'), /female$/);
-  assert.equal(pieces('nieprzewidywalny'), 'nie-|prze-|widyw|-alny');
+  assert.equal(pieces('nieporównywalny'), 'nie-|po-|równyw|-alny');
   assert.equal(pieces('smutniej'), 'smutn|-iej');
   assert.equal(glosses('pracowniczka'), 'work + the … one + female');
 });
@@ -45,14 +46,22 @@ test('its pieces say what they say in the word it comes from, and the suffix wha
 test('adverbs too', () => {
   const m = t => first(`Mówiła ${t}.`, t).m;
   assert.equal(m('interesująco'), 'in an interesting way');
+  assert.equal(m('budująco'), 'in a building way');      // from a participle that is no word of its own here
   assert.equal(m('smutniej'), 'in a sadder way');
-  assert.equal(m('nieładnie'), 'not in a pretty way');
+  assert.equal(m('niebogato'), 'not richly');
   assert.equal(first('Zadzwoniła czterokrotnie.', 'czterokrotnie').m, 'four times');
 });
 
 test('the sentence decides between two ways to take it', () => {
-  assert.equal(first('Spotkałam znowu tego głupka.', 'głupka').word, 'głupek');
-  assert.equal(first('Ta głupka znowu śpi.', 'głupka').word, 'głupka');
+  assert.equal(first('Spotkałam znowu tego grubaska.', 'grubaska').word, 'grubasek');
+  assert.equal(first('Ta grubaska znowu śpi.', 'grubaska').word, 'grubaska');
+});
+
+test('-alny goes with the verb: what one can do, or cannot', () => {
+  const m = t => first(`To jest ${t}.`, t).m;
+  assert.equal(m('składalne'), 'foldable');      // składać, not skład
+  assert.equal(m('ściągalne'), 'that one can pull off');
+  assert.equal(m('nieściągalne'), 'that one cannot pull off');
 });
 
 test('it stays a guess, however often it is met, and does not depend on what was read before', () => {
@@ -81,7 +90,7 @@ test('a verb with a prefix it is not known with gets its table', () => {
 });
 
 test('what it works out has a whole table that spells what the pieces spell', () => {
-  ['piernikarz', 'dwuosobowy', 'bezalkoholowy', 'kociarnia', 'nieopłacony', 'prababcia', 'jasnowłosy', 'mięsożerny'].forEach(w => {
+  ['piernikarz', 'trzyosobowy', 'bezśnieżny', 'kociarnia', 'nieopłacony', 'prababcia', 'jasnowłosy', 'owadożerny'].forEach(w => {
     PL.madeOf(w);
     const L = PL.LEX[w];
     Object.entries(L.forms).forEach(([key, list]) => list.forEach(f => assert.equal(PL.parts(f, { lemma: w, key }).map(p => p.t).join(''), f)));

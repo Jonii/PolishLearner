@@ -1,0 +1,121 @@
+// What the reader makes of a whole sentence: which word a form belongs to, and which case it stands in.
+// Every rule of analyze.js that came from a sentence it once read wrongly has a sentence of its own here.
+const test = require('node:test'), assert = require('node:assert');
+const { PL } = require('../tools/load').content();
+
+const read = text => PL.analyze(text).tokens.filter(x => x.readings);
+// 'mecz ACC' or 'gadać pres.3sg': the word, then its case or the key of its form
+const said = x => { const r = x.readings[0], cell = r.slot || r.key || '', c = /[A-Z]{3}$/.exec(cell); return `${r.word} ${c ? c[0] : cell || r.kind}`; };
+const same = list => list.forEach(([text, ...wants]) => {
+  const words = read(text);
+  wants.forEach(want => {
+    const [form, meant] = want.split('=');
+    const x = words.find(y => y.t === form);
+    assert.ok(x, `${form} is not in: ${text}`);
+    assert.equal(said(x), meant, `${form} in: ${text}`);
+  });
+});
+
+test('co and nic are the object where somebody else has done it', () => same([
+  ['Co powiedziała?', 'Co=co ACC'],
+  ['Nie wiem, co zrobił.', 'co=co ACC'],
+  ['Co się stało?', 'Co=co NOM'],
+  ['Co to był za hałas?', 'Co=co NOM'],
+]));
+
+test('who does something agrees with the verb in number and gender', () => same([
+  ['Listonosz pokazał pani paczkę.', 'pani=pani DAT', 'paczkę=paczka ACC'],
+  ['Czy pokazała pani bilet?', 'pani=pani NOM', 'bilet=bilet ACC'],
+  ['Większość gości zostało do rana.', 'Większość=większość NOM', 'gości=gość GEN'],
+  ['Ten kiosk to była kopalnia plotek.', 'Ten=ten NOM', 'kiosk=kiosk NOM'],
+  ['Autobus odjechał i siostra została na przystanku.', 'Autobus=autobus NOM', 'siostra=siostra NOM'],
+]));
+
+test('what follows an infinitive is its object, not the subject of the verb before it', () => same([
+  ['Mogli zgubić klucz.', 'klucz=klucz ACC'],
+  ['Trudno było znaleźć hotel.', 'hotel=hotel ACC'],
+  ['Musiała sprzedać swój dom.', 'swój=swój ACC', 'dom=dom ACC'],
+  // but where the infinitive has its object, or takes none, the subject may come last
+  ['Tę zupę może ugotować nawet dziecko.', 'dziecko=dziecko NOM'],
+  ['Na ten koncert mogą wejść dwie osoby.', 'dwie=dwa NOM', 'osoby=osoba NOM'],
+]));
+
+test('nie ma has no subject and no object, only a genitive', () => same([
+  ['Ten hotel nie ma basenu.', 'Ten=ten NOM', 'hotel=hotel NOM', 'basenu=basen GEN'],
+  ['Mleka nie ma.', 'Mleka=mleko GEN'],
+]));
+
+test('a verb is known by its neighbours: another one like it, będzie, the się it needs', () => same([
+  ['Dziadek siedzi i gada.', 'gada=gadać pres.3sg'],
+  ['Mój pies będzie żył długo.', 'żył=żyć past.3sg.m'],
+  ['Stara kobieta czekała na przystanku.', 'Stara=stary NOM'],
+  ['Mamy zimne mleko.', 'Mamy=mieć pres.1pl', 'zimne=zimny ACC', 'mleko=mleko ACC'],
+  ['Na stole stała zupa.', 'stała=stać past.3sg.f', 'zupa=zupa NOM'],
+  ['Przed szkołą stała śmiejąca się dziewczyna.', 'stała=stać past.3sg.f', 'śmiejąca=śmiać NOM', 'dziewczyna=dziewczyna NOM'],
+]));
+
+test('a past form that could be an adjective is the verb when nothing else is', () => same([
+  ['Siostra przyszła późno.', 'Siostra=siostra NOM', 'przyszła=przyjść past.3sg.f'],
+  ['Moja przyszła żona mieszka w Gdańsku.', 'przyszła=przyszły NOM'],
+  ['Goście przyszli za wcześnie.', 'przyszli=przyjść past.3pl.v'],
+  ['Kobieta stała przy oknie i czytała list.', 'stała=stać past.3sg.f', 'czytała=czytać past.3sg.f'],
+  ['Moja przyszła żona stała przy oknie i czekała.', 'przyszła=przyszły NOM', 'stała=stać past.3sg.f'],
+  ['Rozmowa trwała godzinę.', 'trwała=trwać past.3sg.f', 'godzinę=godzina ACC'],
+  ['Ich miłość była stała i trwała.', 'była=być past.3sg.f', 'stała=stały NOM', 'trwała=trwały NOM'],
+  ['Mój były mąż i jego żona przyszli razem.', 'były=były NOM', 'przyszli=przyjść past.3pl.v'],
+  ['Żaba to dorosła postać kijanki.', 'dorosła=dorosły NOM', 'postać=postać NOM'],
+  ['Czy to była pomyłka?', 'była=być past.3sg.f'],
+]));
+
+test('whose it is stands after the object, with its adjective', () => same([
+  ['Czytam książkę znanego pisarza.', 'książkę=książka ACC', 'znanego=znany GEN', 'pisarza=pisarz GEN'],
+  ['Masz numer mojego starszego brata?', 'numer=numer ACC', 'mojego=mój GEN', 'starszego=starszy GEN', 'brata=brat GEN'],
+  ['Spotkałam w sobotę twojego brata.', 'twojego=twój ACC', 'brata=brat ACC'],
+  ['Kupiłam synowi małego psa.', 'małego=mały ACC', 'psa=pies ACC'],
+]));
+
+test('little words are little words, not rare nouns', () => same([
+  ['Nie chcę tam iść.', 'tam=tam little', 'iść=iść inf'],
+  ['Pociąg zaraz przyjedzie.', 'zaraz=zaraz little'],
+  ['Nie ma już chleba ani mleka.', 'ani=ani little', 'mleka=mleko GEN'],
+  ['Byłam wczoraj u Ani.', 'Ani=Ania GEN'],
+  ['Do wsi są jeszcze trzy mile.', 'mile=mila NOM'],
+]));
+
+test('an adjective belongs to the noun it agrees with, and one that asks for a case gets it', () => same([
+  ['Usiedli w cieniu wysokiego drzewa.', 'cieniu=cień LOC', 'wysokiego=wysoki GEN', 'drzewa=drzewo GEN'],
+  ['Napisała do niego krótki list.', 'krótki=krótki ACC', 'list=list ACC'],
+  ['Ma kieszenie pełne kamieni.', 'kieszenie=kieszeń ACC', 'kamieni=kamień GEN'],
+  ['Ten film jest godny uwagi.', 'uwagi=uwaga GEN'],
+  ['Na półce stały pełne szklanki.', 'stały=stać past.3pl.p', 'szklanki=szklanka NOM'],
+  ['Są pewne sprawy, o których nie mówimy.', 'sprawy=sprawa NOM'],
+]));
+
+test('a participle keeps the object of its verb', () => same([
+  ['Zobaczyłam kota goniącego mysz.', 'kota=kot ACC', 'mysz=mysz ACC'],
+  ['Zdam zbliżający się egzamin.', 'zbliżający=zbliżać ACC', 'egzamin=egzamin ACC'],
+  ['Szukam osoby znającej język czeski.', 'znającej=znać GEN', 'język=język ACC'],
+]));
+
+test('after jako stands the case of what it is about', () => same([
+  ['Pracowała tam jako kelnerka.', 'kelnerka=kelnerka NOM'],
+  ['Traktuję go jako przyjaciela.', 'przyjaciela=przyjaciel ACC'],
+]));
+
+test('how much it costs, how many there are', () => same([
+  ['Ile kosztuje ten rower?', 'ten=ten NOM', 'rower=rower NOM'],
+  ['To kosztuje majątek.', 'majątek=majątek ACC'],
+  ['Dużo tu turystów.', 'turystów=turysta GEN'],
+  ['Mało mamy czasu.', 'czasu=czas GEN'],
+]));
+
+test('things of the same shape: a preposition or a noun, an animal or its adjective', () => same([
+  ['Dziecko narysowało koło za pomocą szklanki.', 'koło=koło ACC'],
+  ['Mieszkam koło parku.', 'koło=koło prep'],
+  ['Wczoraj znaleźliśmy żółwia.', 'żółwia=żółw ACC'],
+]));
+
+test('a novel is a novel, and powiodło się is a success', () => same([
+  ['Czytam nową powieść.', 'powieść=powieść ACC'],
+  ['Plan się nie powiódł.', 'powiódł=powieść się past.3sg.m'],
+]));

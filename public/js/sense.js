@@ -403,6 +403,7 @@
       DAT: () => c.clause.some(y => !list.includes(y) && !y.had.gov && inCase(y, 'DAT')),
       ADJ: () => [words[from - 1], ...list, up].some((y, k, all) => y && isAdj(y) && all.some(n => n && best(n).pos === 'noun' && list.includes(n) && caseOf(best(n)) === caseOf(best(y)))),
       NOUN: () => best(up).pos === 'noun',
+      I: () => list.some(y => /^(pres|past|fut|cond)\.[12]/.test(best(y).key || '')),
       NAME: () => !!up && /^\p{Lu}/u.test(up.t),
       ADV: () => (isAdj(up) && !inCase(up, 'NOM')) || best(up).key === 'adv' || (/^(little|family)$/.test(best(up).kind) && /[oe]$/.test(t(up))),
       '?': () => c.x.mark === '?' && !c.before.length,
@@ -427,9 +428,23 @@
 
   const idioms = map => Object.entries(map).forEach(([key, what]) => {
     const denied = /^nie /.test(key), forms = key.replace(/^nie /, '').replace(/\([^)]*\)/g, ' ').trim().split(/\s+/).map(w => w.split('/')), [verbs, ...rest] = forms;
-    const e = { ...entry(key.replace(/\/[^\s)]+/g, '').replace(/_/g, ' '), what), denied, words: rest.filter(l => !ANYTHING.test(l[0])).map(l => l.map(w => w.split('_'))) };
+    const e = { ...entry(key.replace(/\/[^\s)]+/g, '').replace(/_/g, ' '), what), denied, words: rest.filter(l => !ANYTHING.test(l[0])).map(l => l.map(w => w.split('_'))), key };
     verbs.forEach(v => by(IDIOMS, v, e));
   });
+
+  // The words that were chosen: rzucić/rzucać palenie/pracę → rzucać pracę. A genitive goes back to what it comes from (nie mam racji: mieć rację).
+  function chosen(e, verb, picks) {
+    const list = picks.slice();
+    let first = true;
+    return e.key.replace(/^nie /, '').match(/\([^)]*\)|\S+/g).map(w => {
+      const forms = w.split('/');
+      if (w[0] === '(') return w.replace(/\/[^\s)]+/g, '');
+      if (first) { first = false; return forms.includes(verb) ? verb : forms[0]; }
+      if (ANYTHING.test(forms[0])) return forms[0];
+      const f = list.shift().join('_');
+      return (forms.find(a => a === f || (!a.includes('_') && genitiveOf(a).includes(f))) || forms[0]).replace(/_/g, ' ');
+    }).join(' ').replace(/^/, e.denied ? 'nie ' : '');
+  }
   const sayings = map => Object.entries(map).forEach(([key, what]) => {
     const words = key.replace(/,/g, '').split(' '), e = { ...entry(key.replace(/~/g, ''), what), words, commas: key.includes(',') };
     if (words[0][0] === '~') LOOSE.push(e); else by(SAID, words[0], e);
@@ -442,27 +457,28 @@
 
   // Where the words of an idiom are, near its verb: zwrócił na to uwagę. The nearest that fits, word by word.
   function around1(words, i, e) {
-    const { clause } = around(words, i), at = clause.map(y => words.indexOf(y)), used = [i];
+    const { clause } = around(words, i), at = clause.map(y => words.indexOf(y)), used = [i], picks = [];
     if (e.denied && !is(words[i - 1], /^nie$/)) return null;
     const denied = words.slice(Math.max(0, i - 5), i).some(y => is(y, /^nie$/)) || words.slice(Math.max(0, i - 3), i).some(y => counts(best(y)) || is(y, /^(tyle|dużo|wiele|mało|bez)$/));
     const ok = e.words.every(forms => {
       const last = used[used.length - 1];
       const hit = at.filter(j => !used.includes(j) && Math.abs(j - last) < 6 && forms.some(f => stands(words, j, f, false, denied))).sort((a, b) => Math.abs(a - last) - Math.abs(b - last) || b - a)[0];
       if (hit == null) return false;
-      forms.find(f => stands(words, hit, f, false, denied)).forEach((w, k) => used.push(hit + k));
+      picks.push(forms.find(f => stands(words, hit, f, false, denied)));
+      picks[picks.length - 1].forEach((w, k) => used.push(hit + k));
       return true;
     });
     // mam dość dużo pracy: quite a lot
     const quite = used.find(j => is(words[j], /^(dość|dosyć)$/));
     if (!ok || (quite && words[quite + 1] && !words[quite + 1].breaks && isAdj(words[quite + 1]) && !inCase(words[quite + 1], 'GEN')) || (quite && is(words[quite + 1], /^(dużo|mało|często|rzadko|długo|dobrze|źle|daleko|blisko|późno|wcześnie)$/))) return null;
-    return (e.denied ? [i - 1, ...used] : used).sort((a, b) => a - b).map(j => words[j]);
+    return { list: (e.denied ? [i - 1, ...used] : used).sort((a, b) => a - b).map(j => words[j]), picks };
   }
 
   // [{ from, to, words: [tokens], phrase: { pl, en, lit, fi } }] for a text. An idiom's words need not stand together.
   function expressions(words) {
     const out = [], taken = new Set();
-    const add = (e, list, loose) => {
-      const { pl, lit, fi } = e, en = meaningHere(e, words, list);
+    const add = (e, list, loose, shown) => {
+      const { lit, fi } = e, pl = shown || e.pl, en = meaningHere(e, words, list);
       if (!en) return false;
       list.forEach(x => taken.add(x));
       out.push({ from: list[0], to: list[list.length - 1], words: loose ? list : null, phrase: { pl, en, lit, fi } });
@@ -471,12 +487,15 @@
     words.forEach((x, i) => {
       if (taken.has(x)) return;
       if ((SAID[t(x)] || []).concat(LOOSE).some(e => stands(words, i, e.words, e.commas) && add(e, words.slice(i, i + e.words.length)))) return;
+      // nie do naprawienia: with a noun of action, what cannot be done
+      const what = t(x) === 'nie' && words[i + 1] && t(words[i + 1]) === 'do' && words[i + 2] && !words[i + 1].breaks && !words[i + 2].breaks && words[i + 2].readings.find(r => r.key === 'vn.sg.GEN' && r.word);
+      if (what && add({ pl: `nie do ${t(words[i + 2])}`, en: `impossible to ${PL.gloss1(what.m)}` }, words.slice(i, i + 3))) return;
       const named = [].concat(NAMED[t(x)] || [], NAMED[lemma(x)] || [], ...PL.lemmasOf(x.t).map(w => NAMED[w] || [])).find(e => {
         e.lemmas = e.lemmas || e.words.map(w => PL.lemmasOf(w));
         return e.words.every((w, k) => words[i + k] && (!k || !words[i + k].breaks) && (t(words[i + k]) === w || e.lemmas[k].some(l => words[i + k].readings.some(r => r.word === l))));
       });
       if (named) { add(named, words.slice(i, i + named.words.length), true); return; }
-      if (isVerb(best(x))) (IDIOMS[lemma(x)] || []).some(f => { const list = around1(words, i, f); return !!list && add(f, list, true); });
+      if (isVerb(best(x))) (IDIOMS[lemma(x)] || []).some(f => { const hit = around1(words, i, f); return !!hit && add(f, hit.list, true, chosen(f, lemma(x), hit.picks)); });
     });
     return out;
   }

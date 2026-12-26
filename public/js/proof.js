@@ -137,7 +137,7 @@
   }
 
   // Both somebody and something: Kupiłem przewodnik.
-  const EITHER = /^(przewodnik|pilot|informator|organizator)$/;
+  const EITHER = /^(przewodnik|pilot|informator|organizator|golf|papieros)$/;
   const LINK = /^(jak|jako|jakby|niż|to|i|a|oraz|lub|albo|ale|lecz|czy|że|iż|ani|tylko|także|też|co|jest|skąd|gdzie|dokąd|kiedy|dlaczego|czemu|ile|gdy|gdyby|bo|ponieważ|więc|aby|żeby|by|nie|zanim|dopóki|chociaż|choć|jeśli|jeżeli|niech)$/;
   const mine = v => /^(pres|past|fut|cond|imp)\.[12]/.test(v.key || '');      // I, you, we: a noun beside it is no subject
   // Verbs whose subject likes to come after them: Podoba mi się ta książka, Skończyła się wojna.

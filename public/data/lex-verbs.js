@@ -444,6 +444,11 @@ PL.verb('śmieć²', { m: 'to dare', asp: 'impf', cls: 'v-em', extra: true,
   pres: 'śmiem śmiesz śmie śmiemy śmiecie śmieją/śmią', past: 'śmiał śmiała śmiało śmieli śmiały', imp: 'śmiej śmiejmy śmiejcie', ap: 'śmiejąc/śmiąc',
   note: 'Mostly in reproaches and denials: *Jak śmiesz?* (how dare you?), *Nie śmiał zapytać* (he did not dare to ask). *Śmieć* is also a piece of rubbish.' });
 
+// Always with się, and in its base form it looks like the novel
+PL.verb('powieść się', { m: 'to go well, to be a success', asp: 'pf', cls: 'v-esz', extra: true,
+  pres: 'powiodę powiedziesz powiedzie powiedziemy powiedziecie powiodą', past: 'powiódł powiodła powiodło powiedli powiodły', past1: 'powiodł', imp: 'powiedź powiedźmy powiedźcie',
+  note: 'Nearly always *powiodło się*: *Plan się powiódł* (the plan worked), *Nie powiodło mu się* (he failed). Its partner is *powodzić się*, as in *Powodzenia!*' });
+
 // The other half of verbs that the word families have only with się, or only without it
 PL.sie({
   without: {

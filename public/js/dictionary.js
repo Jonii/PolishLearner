@@ -267,7 +267,8 @@
       if (q && q.g && !(last && row.rule) && !/^-[aeiouy]$/.test(p) && alike(q.t, p.slice(1))) return q.g;      // -a in odnowa is no -ić
       if (last && !row.p && /^-(o|e|ie)$/.test(p)) return PL.AFFIX['ADV:o'];
       if (last && /ć$/.test(p) && !(p in PL.AFFIX) && /^(NPFX|CMP):/.test(row.rule || '')) return '';      // współ|ży|ć: the rule is about its beginning
-      return p in PL.AFFIX ? PL.AFFIX[p] : PL.AFFIX[(last && row.rule !== 'CMP:compound' && row.rule) || PL.affixRule(p)] || '';
+      const about = !(row.rule === 'CMP:compound' || (row.rule === 'ADJ:neg' && row.p && row.p.kind === 'n'));      // niewiedza: the rule is about nie-
+      return p in PL.AFFIX ? PL.AFFIX[p] : PL.AFFIX[(last && about && row.rule) || PL.affixRule(p)] || '';
     });
   }
 
