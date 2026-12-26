@@ -7,7 +7,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { PL } = require('../tools/load').content();
 
-const WORDS = fs.readFileSync(path.join(__dirname, '../tools/dictionary/words.tsv'), 'utf8').split('\n').filter(Boolean).map(l => l.split('\t')[0]);
+const ROWS = fs.readFileSync(path.join(__dirname, '../tools/dictionary/words.tsv'), 'utf8').split('\n').filter(Boolean).map(l => l.split('\t'));
+const WORDS = ROWS.map(r => r[0]);
 const read = text => PL.analyze(text).tokens.filter(x => x.readings);
 const cutOf = w => { const m = PL.wordRow(w); return m && PL.wordParts(m).map(p => p.t).join('|'); };
 const sensesOf = w => PL.wordRow(w).gl.filter(Boolean).join(' + ');
@@ -34,6 +35,16 @@ test('dictionary words are cut where they were put together', () => {
   // not a small sailor, not a place
   assert.ok(!PL.wordRow('marynarka').rules.includes('DIM:fn'));
   assert.ok(!PL.wordRow('kłótnia').rules.includes('SFX:place'));
+});
+
+test('every word of the dictionary that changes has a table', () => {
+  const least = { noun: 6, verb: 4, adj: 12, num: 3 }, before = PL.WARNINGS.length;
+  const without = ROWS.filter(([w, kind]) => {
+    const need = least[kind.split(' ')[0]], L = need && PL.openWord(w);
+    return need && Object.keys((L && L.forms) || {}).length < need;
+  });
+  assert.equal(without.map(r => r[0]).join(', '), '');
+  assert.equal(PL.WARNINGS.slice(before).join(', '), '');
 });
 
 test('every word in the site’s own sentences can be read', () => {

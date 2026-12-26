@@ -451,7 +451,8 @@ const Practice = (() => {
     $('ctl').innerHTML = `<button class="btn" id="next" type="button">Next</button>
       ${Speech.available ? '<button class="quiet" id="listen" type="button">Listen</button>' : ''}
       ${Claude.ready() ? '<button class="quiet" id="askClaude" type="button">Ask Claude</button>' : ''}
-      <button class="quiet" id="flag" type="button" aria-pressed="false" title="Remember this card as doubtful; the list is under Settings">Something off?</button>`;
+      ${it.own ? '<button class="quiet" id="drop" type="button">Remove this card</button>'
+    : '<button class="quiet" id="flag" type="button" aria-pressed="false" title="Remember this card as doubtful; the list is under Settings">Something off?</button>'}`;
     $('ctl').insertAdjacentHTML('beforebegin', `<div class="after" id="after">${!whole ? '' : cur.shown && cur.tried.length ? Whole.last(cur.judged) : Whole.yours(cur.judged)}${afterHTML()}${slips.length ? `<p class="soft">Back sooner after this: ${slips.map(id => `<a href="#rules/${encodeURIComponent(id)}">${md(PL.RULES[id].t)}</a>`).join(', ')}.</p>` : ''}</div>`);
     $('intro').innerHTML = '';
     $('help').innerHTML = marginHTML();
@@ -463,7 +464,8 @@ const Practice = (() => {
       Ask.talk($('talk'), { it, tried: cur.tried });
     });
     if ($('listen')) $('listen').addEventListener('click', () => Speech.say(spoken(it)));
-    $('flag').addEventListener('click', e => {
+    if ($('drop')) $('drop').addEventListener('click', e => { SRS.removeOwn(it.id); e.target.replaceWith('Removed.'); $('next').focus({ preventScroll: true }); });
+    if ($('flag')) $('flag').addEventListener('click', e => {
       const on = SRS.flag(it.id);
       e.target.setAttribute('aria-pressed', on);
       e.target.textContent = on ? 'Noted, thank you' : 'Something off?';
@@ -510,6 +512,7 @@ const Practice = (() => {
       lines.push(`<p>${why ? `<b>${md(UI.cap(why))}.</b> ` : ''}<span class="soft">${label}</span></p>`);
     }
     if (it.note) lines.push(`<p>${md(it.note)}</p>`);
+    if (it.own) lines.push(`<p class="soft">${it.own.from === 'claude' ? 'Claude wrote this sentence for you. The site has checked the form and nothing else.' : 'From a text of yours.'}</p>`);
     const full = !isNew && !used.rule && (result === 'wrong' || level <= 1);
     const title = `<a href="#rules/${encodeURIComponent(rule.id)}">${md(rule.t)}</a>`;
     lines.push(full ? `<div class="therule"><p>${title}</p><p>${md(rule.x)}</p></div>` : `<p class="soft">Rule: ${title}</p>`);

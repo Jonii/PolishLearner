@@ -71,8 +71,16 @@ const UI = (() => {
 
   // The word in its colours, what it means, and what its endings say.
   function read(x, said) {
-    const parts = PL.readingParts(x), ends = parts.filter(p => p.r === 'end' && p.g && p.g !== 'to').map(p => p.g).join(', ');
+    const parts = PL.readingParts(x), ends = atOnce(parts.filter(p => p.r === 'end' && p.g && p.g !== 'to').map(p => p.g));
     return `${word(parts)}<span class="g" lang="en">${esc(meaning(x, said)) || '?'}</span><span class="g end" lang="en">${esc(ends)}</span>`;
+  }
+
+  // The endings of a verb form as one phrase: past, he, I → past: I (a man); past, she, would, I → I would (a woman).
+  const SEX = { he: ' (a man)', she: ' (a woman)', 'no men': ' (no men)' };
+  function atOnce(list) {
+    if (list[0] !== 'past') return list.join(', ');
+    const rest = list.slice(1).filter(g => g !== 'would'), who = rest[rest.length - 1] || '', sex = rest.length > 1 ? SEX[rest[0]] || '' : '';
+    return list.includes('would') || /would$/.test(who) ? `${who.replace(/ would$/, '')} would${sex}` : `past: ${who}${sex}`;
   }
 
   /* ── Progress marks ── */
@@ -98,7 +106,8 @@ const UI = (() => {
   function nounTable(L, mark, ends = {}) {
     const nums = ['sg', 'pl'].filter(n => PL.CASES.some(c => L.forms[`${n}.${c}`]));
     const others = (n, i) => { const e = ends[n] && ends[n][i]; return e && e.includes('/') ? `<small class="ends">${esc(e)}</small>` : ''; };
-    return table('noun', [''].concat(nums.map(n => (n === 'sg' ? 'singular' : 'plural'))),
+    const longest = Math.max(...Object.values(L.forms).map(v => v[0].length));
+    return table(`noun${longest > 9 ? ' long' : ''}`, [''].concat(nums.map(n => (n === 'sg' ? 'singular' : 'plural'))),
       PL.CASES.map((c, i) => `<tr>${caseHead(c)}${nums.map(n => cell(L, `${n}.${c}`, mark, others(n, i))).join('')}</tr>`));
   }
 

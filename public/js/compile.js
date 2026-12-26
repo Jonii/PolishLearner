@@ -129,7 +129,7 @@
 
   function compileCloze(rule, d) {
     const b = parseBlank(d.s);
-    if (!b) { PL.warn(`${rule}: no {blank} in "${d.s}"`); return; }
+    if (!b) { PL.warn(`${rule}: no {blank} in "${d.s}"`); return null; }
     [d.lem, d.cue].forEach(w => { if (w && !PL.LEX[bare(w)] && !PL.LEX[w]) PL.openWord(w); });      // the dictionary may have it
     const alt = b.alt.concat(d.alt || []);
     const it = {
@@ -144,8 +144,39 @@
     otherReadings(it);
     // Film kończy się = Film się kończy. Only the start of a sentence is closed to się, and the place after nie.
     if (b.pre.trim() && !/(^|\s)nie\s*$/i.test(b.pre)) [it.a].concat(it.alt).forEach(w => { const m = /^(\S+) (\S+)$/.exec(w); if (m && [m[1], m[2]].some(x => /^(się|sobie)$/.test(x))) it.alt.push(`${m[2]} ${m[1]}`); });
-    addItem(it);
+    return addItem(it);
+  }
+
+  /* ── Cards of the learner's own ── */
+
+  // { rule, cue, s: 'Nie mam {czasu}.', t, from: 'text' or 'claude' }. They are kept with the progress (srs.js).
+  // Returns the exercise, or null: the answer is no form of its word, or the site has this very card.
+  function addOwn(card) {
+    const R = PL.RULES[card.rule], before = PL.WARNINGS.length;
+    if (!R || !card.s || !PL.LEX[bare(card.cue)] && !PL.openWord(bare(card.cue))) return null;
+    const it = compileCloze(card.rule, { cue: card.cue, s: card.s, t: card.t });
+    const sound = PL.WARNINGS.length === before;
+    PL.WARNINGS.length = before;
+    if (!it) return null;
+    if (!sound) { drop(it); return null; }
+    it.own = card;
+    count(R);
     return it;
+  }
+
+  function drop(it) {
+    delete ITEM[it.id];
+    [ITEMS, BY_RULE[it.rule]].forEach(list => list.splice(list.indexOf(it), 1));
+    count(PL.RULES[it.rule]);
+  }
+
+  const dropOwn = id => { if (ITEM[id] && ITEM[id].own) drop(ITEM[id]); };
+  const clearOwn = () => ITEMS.filter(it => it.own).forEach(drop);
+
+  function count(r) {
+    const list = BY_RULE[r.id] || [];
+    r.count = list.length;
+    r.handCount = list.filter(x => x.hand || x.type === 'build' || x.type === 'decode' || x.type === 'meaning').length;
   }
 
   // A verb and the preposition it brings along: { type: 'gov', v: 'czekać', s: 'Czekam {na} autobus.', t }.
@@ -651,10 +682,8 @@
     genLemma();
     genRoots();
     PL.RULE_LIST.forEach(r => {
-      const list = BY_RULE[r.id] || [];
-      r.count = list.length;
-      r.handCount = list.filter(x => x.hand || x.type === 'build' || x.type === 'decode' || x.type === 'meaning').length;
-      if (!list.length) PL.warn(`rule "${r.id}" has no items`);
+      count(r);
+      if (!r.count) PL.warn(`rule "${r.id}" has no items`);
     });
     return { items: ITEMS.length, warnings: PL.WARNINGS.length };
   }
@@ -662,6 +691,6 @@
   Object.assign(PL, {
     compile, ITEMS, ITEM, BY_RULE, FORM_INDEX, NEST, MEMBER, indexForms,
     patternFor, formsOf, keysOf, lemmasOf, derivesFrom, parseBlank, nontrivial, meaningOf,
-    caseOf, cellOf, wordOf, cardParts, brief,
+    caseOf, cellOf, wordOf, cardParts, brief, addOwn, dropOwn, clearOwn,
   });
 })();

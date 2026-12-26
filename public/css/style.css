@@ -171,6 +171,10 @@ th { font-weight: 400; text-align: left; }
 .forms td small.ends { margin-left: 6px; font: 400 13.5px/1 var(--plain); white-space: nowrap; }
 .forms td.here { background: var(--here); box-shadow: -8px 0 0 var(--here); border-radius: 0 4px 4px 0; }
 .forms tr.sub th { padding-top: 14px; color: var(--soft); font-size: 15px; }
+.margin .forms td small.ends { display: block; margin: 0; }
+.margin .forms.long th, .margin .forms.long td { padding-right: 8px; }
+.margin .forms.long tbody th { width: 84px; }
+.margin .forms.long td { font-size: 16px; letter-spacing: -.01em; }
 .or, .none { color: var(--soft); font-weight: 400; }
 .ends-only td, .pronouns td { font-size: 17px; }
 .ends-only th, .ends-only td { padding-right: 8px; }

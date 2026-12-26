@@ -15,7 +15,7 @@
    PL.reason(word, text) says it in a sentence: "After *do* comes the genitive".
 
    Depends on: PL (core.js, compile.js, morph.js, analyze.js)
-   Adds to PL: whyOf(), reason(), rulesAt(), affixRule(), prepRule(), dictionaryForm()
+   Adds to PL: whyOf(), reason(), rulesAt(), affixRule(), prepRule(), dictionaryForm(), sentenceAt(), cardFrom()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -190,5 +190,27 @@
     return Object.values(by);
   }
 
-  Object.assign(PL, { whyOf, reason, rulesAt, affixRule, prepRule, dictionaryForm });
+  /* ── A card made from a text ── */
+
+  // The sentence around a word, as it stands there: what comes before the word, what comes after it, its words.
+  function sentenceAt(text, x) {
+    const all = text.tokens, i = all.indexOf(x), ends = t => !!t && !t.readings && /[.!?…]|\n/.test(t.t);
+    const raw = list => list.map(t => t.t + (t.dot || '')).join('');
+    let from = i, to = i;
+    while (from > 0 && !ends(all[from - 1])) from--;
+    while (to < all.length && !ends(all[to])) to++;
+    const stop = all[to] ? all[to].t.replace(/\s[\s\S]*$/, '') : '';
+    return { pre: raw(all.slice(from, i)).replace(/^[\s–—-]+/, ''), post: ((x.dot || '') + raw(all.slice(i + 1, to)) + stop).trimEnd(), words: all.slice(from, to).filter(t => t.readings) };
+  }
+
+  // { rule, cue, s: 'Nie mam {czasu}.' }, or null: nothing to ask about a word that stands in its dictionary form.
+  function cardFrom(text, x) {
+    const r = x.readings[0], L = PL.LEX[bare(r.word)], why = whyOf(x), rule = why.form || why.make;
+    if (!L || !rule || r.typed || PL.norm(x.t) === PL.norm(L.lemma)) return null;
+    const { pre, post, words } = sentenceAt(text, x);
+    if (words.length < 2 || words.length > 20 || /[{}|]/.test(pre + post)) return null;
+    return { rule, cue: L.lemma, s: `${pre}{${x.t}}${post}`, from: 'text' };
+  }
+
+  Object.assign(PL, { whyOf, reason, rulesAt, affixRule, prepRule, dictionaryForm, sentenceAt, cardFrom });
 })();

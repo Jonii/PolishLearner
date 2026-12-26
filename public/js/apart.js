@@ -7,6 +7,9 @@
      #apart/przepisać       everything about one word: its pieces, all
                             its forms, its relatives, sentences with it
 
+   A sentence of the text can be kept as a card, with one of its words
+   left out: it joins the cards of the rule behind that word’s form.
+
    With a key for Claude, a text can also be translated and what the
    dictionary does not know filled in, the learner's own Polish be
    corrected, and an unknown word gets a page.
@@ -57,6 +60,7 @@ const Apart = (() => {
       if (b) { $('text').value = SAMPLES[+b.dataset.sample]; read($('text').value); }
     });
     $('reading').addEventListener('click', e => { const b = e.target.closest('.tok'); if (b) pick(+b.dataset.i); });
+    $('picked').addEventListener('click', e => { if (e.target.closest('#keep')) keepForm(); });
     $('odd').addEventListener('click', e => { const b = e.target.closest('[data-odd]'); if (b) b.outerHTML = rightForm(result.places[+b.dataset.odd]); });
     $('atWork').addEventListener('click', e => {
       if (!e.target.closest('#bring')) return;
@@ -172,7 +176,12 @@ const Apart = (() => {
     const now = result.tokens.findIndex((x, i) => { const b = document.querySelector(`.tok[data-i="${i}"]`); return b && b.classList.contains('here'); });
     draw(now);
     $('byClaude').innerHTML = `${d.notes.length ? `<div class="said">${d.notes.map(n => `<p><b class="pl" lang="pl">${esc(n.words.map(x => x.t).join(' '))}</b> ${md(n.text)}</p>`).join('')}</div>` : ''}
+      <p id="keepAll"><button class="quiet" type="button">Make cards of these sentences</button></p>
       <p class="signed">Translated ${d.words.length ? `and ${d.words.length === 1 ? 'one word' : `${d.words.length} words`} explained ` : ''}by ${esc(Claude.nameOf(answer.model))}, ${Claude.money(answer.cost)}. It can be wrong.</p>`;
+    $('keepAll').firstElementChild.addEventListener('click', () => {
+      const made = keepAll();
+      $('keepAll').innerHTML = made.length ? `${made.length === 1 ? 'One card' : `${made.length} cards`}, for ${made.map(it => ruleLink(it.rule)).join(', ')}.` : 'There is nothing here that would make a new card.';
+    });
   }
 
   // Which rules of the course this text uses: the least known first.
@@ -191,9 +200,39 @@ const Apart = (() => {
     const parts = PL.readingParts(x);
     const odd = result.odd.find(f => f.x === x);
     $('picked').innerHTML = `
-      <section><div class="big-word">${UI.apart(parts)}</div>${odd ? `<p class="odd-note">${nudge(odd)}</p>` : ''}${about(x, r)}</section>
+      <section><div class="big-word">${UI.apart(parts)}</div>${odd ? `<p class="odd-note">${nudge(odd)}</p>` : ''}${about(x, r)}${cardOf(x) ? '<div id="keeping"><button class="quiet" type="button" id="keep">Keep the sentence as a card</button></div>' : ''}</section>
       ${others.length && r.sure ? `<section><h2>It could also be</h2><ul class="plain">${dedupe(others, r).slice(0, 5).map(o => `<li>${label(o)}</li>`).join('')}</ul></section>` : ''}`;
     if (!quiet) UI.comeApart($('picked').querySelector('.open'));
+    picked = x;
+  }
+
+  /* ── Cards from the learner's own text ── */
+
+  let picked = null;       // the word in the margin
+
+  const cardOf = x => (result.odd.some(f => f.x === x) ? null : PL.cardFrom(result, x));
+
+  function keepForm() {
+    const x = picked, card = cardOf(x), box = $('keeping');
+    box.innerHTML = `<p class="soft">It asks for <b class="pl" lang="pl">${esc(x.t)}</b> and joins the cards of ${ruleLink(card.rule)}.</p>
+      <form class="asking"><input type="text" required maxlength="300" aria-label="The sentence in English" placeholder="The sentence in English" value="${esc(english(result.tokens.indexOf(x)) || '')}"><button class="btn" type="submit">Keep it</button></form>`;
+    const form = box.lastElementChild;
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const made = SRS.addOwn([{ ...card, t: form.firstElementChild.value.trim() }]);
+      box.innerHTML = `<p class="soft">${made.length ? 'Kept. It comes up among the others, and you can remove it there.' : 'This card is there already.'}</p>`;
+    });
+    form.firstElementChild.focus();
+  }
+
+  // One card for each translated sentence, on the word whose rule is known least.
+  function keepAll() {
+    const used = new Set(), cards = [];
+    result.translations.forEach(({ after, en }) => {
+      const best = PL.sentenceAt(result, after).words.map(x => [cardOf(x), x]).filter(([c]) => c && !used.has(c.rule) && SRS.level(c.rule) < 3).sort(([a], [b]) => SRS.level(a.rule) - SRS.level(b.rule) || PL.RULES[b.rule].f - PL.RULES[a.rule].f)[0];
+      if (best && en) { used.add(best[0].rule); cards.push({ ...best[0], t: en }); }
+    });
+    return SRS.addOwn(cards);
   }
 
   const dedupe = (list, first) => {

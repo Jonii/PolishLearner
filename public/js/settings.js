@@ -20,7 +20,7 @@ const Settings = (() => {
 
   function show(el) {
     const S = SRS.state, { stats, prefs } = S;
-    const flagged = Object.keys(S.flags).map(id => PL.ITEM[id]).filter(Boolean);
+    const flagged = Object.keys(S.flags).map(id => PL.ITEM[id]).filter(Boolean), own = SRS.ownCards();
     el.innerHTML = `
       <h1>Settings</h1>
       <section class="set">
@@ -36,6 +36,11 @@ const Settings = (() => {
         <label class="row"><input type="checkbox" id="setTable"${prefs.table ? ' checked' : ''}><span><b>Keep the endings table open</b> <span class="soft">answers then earn half credit, as with any hint</span></span></label>
       </section>
       <section class="set" id="setClaude"></section>
+      ${own.length ? `<section class="set" id="setOwn">
+        <h2>Your own cards</h2>
+        <p>${own.length === 1 ? 'One sentence' : `${own.length} sentences`}${own.some(it => it.own.from === 'text') ? `, ${own.every(it => it.own.from === 'text') ? 'all ' : ''}from texts you brought` : ''}${own.some(it => it.own.from === 'claude') ? `${own.some(it => it.own.from === 'text') ? ' or' : ','} written by Claude` : ''}. They come up among the others.</p>
+        <details><summary>See ${own.length === 1 ? 'it' : 'them all'}</summary><ul class="examples">${own.map(it => `<li><span class="pl" lang="pl">${esc(lineOf(it))}</span> <span class="soft">${esc(it.tr)}</span> <button class="quiet" type="button" data-drop="${it.id}">Remove</button></li>`).join('')}</ul></details>
+      </section>` : ''}
       <section class="set">
         <h2>Doubtful cards</h2>
         ${flagged.length ? `<p>You marked ${flagged.length}. Copy the list to whoever looks after the content.</p>
@@ -63,6 +68,13 @@ const Settings = (() => {
       SRS.reset();
       onChange();
       show(el);
+    });
+    if (own.length) $('setOwn').addEventListener('click', e => {
+      const b = e.target.closest('[data-drop]');
+      if (!b) return;
+      SRS.removeOwn(b.dataset.drop);
+      b.closest('li').remove();
+      onChange();
     });
     if (flagged.length) {
       $('copyFlags').addEventListener('click', () => copy(flagged.map(it => `${it.id}\t${it.rule}\t${it.type}\t${lineOf(it)}\t${it.tr || it.a}`).join('\n')));

@@ -289,7 +289,10 @@ ${known.length ? `- Words the learner has met lately: ${known.join(', ')}. Use s
           sure: yes('are you certain that the sentence is natural and that no other form fits?'),
         })),
       }),
-      clean: d => ({ cards: d.cards.filter(c => c.sure).map(c => fits(R, c)).filter(Boolean) }),
+      clean(d) {
+        const cards = d.cards.filter(c => c.sure).map(c => fits(R, c)).filter(Boolean);
+        return { cards, left: d.cards.length - cards.length };
+      },
     });
   }
 

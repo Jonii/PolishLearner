@@ -2,7 +2,11 @@
 """Builds public/data/dictionary.js: words.tsv, plus what the site itself lacks.
 
 words.tsv says which words the dictionary has, what they mean and how they
-are built. The forms are not written by hand and not by a language model:
+are built. Its second column is the kind of word: noun (with m1 m2 m3 f n),
+verb ipf / pf / both, adj, num, prep; anything else (adv, conj, interj, part,
+pred, and adj0 for adjectives like super) never changes its form.
+
+The forms are not written by hand and not by a language model:
 they come from Morfeusz 2 and its data, the Grammatical Dictionary of
 Polish (SGJP, BSD licence).
 

@@ -151,7 +151,7 @@ atrakcja	noun f	attraction	-	-	-
 atrakcyjnie	adv	attractively	atrakcyjny	-	-
 atrakcyjność	noun f	attractiveness	atrakcyjny	-	-
 atrakcyjny	adj	attractive	atrakcja	-	-
-audio	adj	audio	-	-	-
+audio	adj0	audio	-	-	-
 aukcja	noun f	auction	-	-	-
 Auschwitz	noun m3	Auschwitz (the Nazi German camp)	-	-	-
 Australia	noun f	Australia	-	-	-
@@ -3080,7 +3080,7 @@ ogrzać	verb pf	to warm, to heat	grzać	ogrzewać	-
 ogrzewać	verb ipf	to heat, to warm	ogrzać	ogrzać	-
 ogrzewanie	noun n	heating	ogrzewać	-	-
 ojczysty	adj	native (land, language)	ojciec	-	ojcz|-ysty:of …
-okej	adj	OK, fine	-	-	-
+okej	adj0	OK, fine	-	-	-
 okolica	noun f	area, neighbourhood, surroundings	około	-	okol:around|-ica
 okoliczność	noun f	circumstance	okoliczny	-	okol:around|-iczn|-ość
 okoliczny	adj	local, nearby, neighbouring	okolica	-	okolicz|-ny~ADJ:ny
@@ -3118,7 +3118,7 @@ ołtarz	noun m3	altar	-	-	-
 omijać	verb ipf	to go round, to avoid; to miss, to skip	ominąć	ominąć	-
 ominąć	verb pf	to go round, to avoid; to miss, to skip	minąć	omijać	:around
 omówienie	noun n	discussion	omówić	-	-
-online	adj	online	-	-	-
+online	adj0	online	-	-	-
 opad	noun m3	rainfall, snowfall, precipitation	opadać	-	-
 opakować	verb pf	to wrap up	pakować	-	:all around
 opakowanie	noun n	packaging, packet, wrapping	opakować	-	-
@@ -3699,7 +3699,7 @@ porażać	verb ipf	to paralyse, to shock (electricity)	porazić	porazić	-
 porażka	noun f	defeat, failure	porazić	-	poraż:strike down|-ka
 porcja	noun f	portion, helping	-	-	-
 poręcz	noun f	handrail, banister	ręka	-	po-:along|ręcz:hand
-porno	adj	porn, pornographic	-	-	-
+porno	adj0	porn, pornographic	-	-	-
 porozmawiać	verb pf	to talk, to have a talk	rozmawiać	rozmawiać	:a while
 porozumieć	verb pf	(się) to reach an agreement, to communicate	rozumieć	porozumiewać	:done
 porozumienie	noun n	agreement	porozumieć	-	-
@@ -4905,7 +4905,7 @@ spodziewać	verb ipf	(się) to expect	-	-	-
 spoglądać	verb ipf	to look, to glance (at: na)	-	spojrzeć	s-:(faded)|po-|gląda|-ć
 spojrzeć	verb pf	to look, to glance (at: na)	-	spoglądać	-
 spojrzenie	noun n	look, glance	spojrzeć	-	-
-spoko	adj	cool, OK, no worries (informal)	spokojnie	-	!
+spoko	adj0	cool, OK, no worries (informal)	spokojnie	-	!
 spokojnie	adv	calmly, peacefully; take it easy	spokojny	-	-
 spokojny	adj	calm, quiet, peaceful	spokój	-	-
 spokój	noun m3	peace, calm, quiet	-	-	-
@@ -5111,7 +5111,7 @@ suma	noun f	sum, total, amount	-	-	-
 sumienie	noun n	conscience	-	-	-
 sumować	verb ipf	to add up	suma	zsumować	-
 sunąć	verb ipf	to glide, to slide	-	-	-
-super	adj	super, great	-	-	-
+super	adj0	super, great	-	-	-
 supermarket	noun m3	supermarket	-	-	-
 surowiec	noun m3	raw material	surowy	-	surow|-iec:thing
 surowo	adv	severely, strictly	surowy	-	surow:strict|-o
@@ -5415,7 +5415,6 @@ tendencja	noun f	tendency, trend	-	-	-
 tenis	noun m2	tennis	-	-	-
 tenisówka	noun f	plimsoll, gym shoe	tenis	-	-
 tenor	noun m1	tenor (singer)	-	-	-
-tenże	adj	the same, that very (formal)	ten	-	ten|-że
 teoretycznie	adv	theoretically, in theory	teoretyczny	-	-
 teoretyczny	adj	theoretical	teoria	-	-
 teoria	noun f	theory	-	-	-
@@ -5836,7 +5835,7 @@ użytkować	verb ipf	to use, to make use of	użytek	-	u-:(faded)|ży:use|-tk|-ow
 użytkowanie	noun n	use, usage	użytkować	-	u-:(faded)|ży:use|-tk|-owa|-nie
 van	noun m2	van, people carrier	-	-	-
 via	prep	via	-	-	-
-video	adj	video	-	-	-
+video	adj0	video	-	-	-
 wada	noun f	fault, defect, drawback	-	-	-
 wagon	noun m3	(railway) carriage, wagon	-	-	-
 wahać	verb ipf	(się) to hesitate; to vary, to fluctuate	-	zawahać	-
@@ -6113,7 +6112,6 @@ wstydzić	verb ipf	(się) to be ashamed, to feel embarrassed	wstyd	zawstydzić	-
 wsypać	verb pf	to pour in (flour, sugar)	sypać	wsypywać	:in
 wsypywać	verb ipf	to pour in (flour, sugar)	wsypać	wsypać	-
 wszak	conj	after all (formal)	-	-	-
-wszystek	adj	all, the whole	-	-	-
 wściec	verb pf	(się) to get furious	-	wściekać	-
 wściekać	verb ipf	(się) to get furious	wściec	wściec	-
 wściekle	adv	furiously; terribly	wściekły	-	-

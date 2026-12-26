@@ -162,3 +162,66 @@ test('a sentence in other words counts as a card, but the rule keeps its place',
   assert.equal(JSON.stringify(L.SRS.state.skills['GEN:negation']), before);
   assert.equal(L.SRS.today().n, 2);
 });
+
+/* ── Cards of the learner's own ── */
+
+const OWN = [
+  { rule: 'GEN:negation', cue: 'parasol', s: 'Nie mam {parasola}, a pada.', t: 'I have no umbrella and it’s raining.', from: 'text' },
+  { rule: 'LOC:w-na', cue: 'poczekalnia', s: 'Siedzę w {poczekalni}.', t: 'I’m sitting in the waiting room.', from: 'text' },
+];
+
+test('a card of one’s own joins its rule, survives a reload and an import, and can be removed', () => {
+  const L = learner(), rule = 'GEN:negation', before = L.PL.RULES[rule].count, warned = L.PL.WARNINGS.length;
+  const made = L.SRS.addOwn(OWN);
+  assert.equal(made.map(it => it.a).join(), 'parasola,poczekalni');
+  assert.equal(L.PL.RULES[rule].count, before + 1);
+  assert.equal(L.PL.judge(made[0], 'Nie mam parasola, a pada.').own, 'right');
+
+  L.SRS.record(made[0], 'wrong');
+  const again = learner(L.store);
+  assert.equal(again.SRS.ownCards().length, 2);
+  assert.ok(again.SRS.state.redo.some(r => r.id === made[0].id), 'a missed card of one’s own comes back after a reload');
+
+  const file = L.SRS.exportJSON();
+  L.SRS.reset();
+  assert.equal(L.SRS.ownCards().length, 0);
+  assert.equal(L.PL.RULES[rule].count, before);
+  L.SRS.importJSON(file);
+  assert.equal(L.SRS.ownCards().length, 2);
+
+  L.SRS.removeOwn(made[0].id);
+  assert.equal(L.SRS.ownCards().length, 1);
+  assert.equal(L.PL.RULES[rule].count, before);
+  assert.ok(!L.SRS.state.redo.length && !L.SRS.state.items[made[0].id]);
+  assert.equal(L.PL.WARNINGS.length, warned);
+});
+
+test('a card that does not hold up is refused', () => {
+  const { PL, SRS } = learner(), [good] = OWN, there = PL.BY_RULE['GEN:negation'].find(it => it.type === 'cloze' && !it.nest);
+  const made = SRS.addOwn([
+    { ...good, s: 'Nie mam parasola.' },                       // nothing left out
+    { ...good, cue: 'pies' },                                  // parasola is no form of pies
+    { ...good, cue: 'xyz' },
+    { ...good, rule: 'GEN:nothing' },
+    { ...good, s: `${there.pre}{${there.a}}${there.post}`, cue: there.cue },      // the site has it
+  ]);
+  assert.equal(made.length, 0);
+  assert.equal(SRS.state.own.length, 0);
+});
+
+test('a card just added comes up soon, for a known rule and for a new one', () => {
+  for (const known of [true, false]) {
+    let total = 0;
+    for (let k = 0; k < 12; k++) {
+      const L = learner();
+      play(L, 30);
+      if (known) L.SRS.record(some(L.PL, 'GEN:negation'), 'clean');
+      play(L, 10);
+      const [mine] = L.SRS.addOwn([OWN[0]]);
+      let n = 0;
+      while (n < 200) { n++; const c = L.SRS.next(); L.SRS.record(c.item, 'clean'); if (c.item === mine) break; }
+      total += n;
+    }
+    assert.ok(total / 12 < 40, `it took ${Math.round(total / 12)} cards on average (${known ? 'known' : 'new'} rule)`);
+  }
+});

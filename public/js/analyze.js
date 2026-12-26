@@ -286,17 +286,22 @@
       || (x.readings.some(r => r.pos === 'noun') && nouns.every(n => caseIn(n) === 'GEN'));
   }
 
+  // Pronouns that own nothing: dla mnie czasu is no "time of me".
+  const SELF = /^(ja|ty|on|ona|ono|my|wy|oni|one|siebie|się)$/;
+
   function score(words) {
     markSoleVerbs(words);
     // What has been said so far in this clause: the last preposition with its cases (and the one the verb
     // before it wants there), the verb and what it wants.
-    let gov = null, verb = null, asks = [], be = false, none = false, negated = false, subject = false, alone = false;
+    let gov = null, verb = null, asks = [], be = false, none = false, negated = false, subject = false, alone = false, object = false;
     words.forEach((x, i) => {
       const k = PL.norm(x.t), prev = x.breaks ? null : words[i - 1], nextUp = next(words, i);
-      if (x.breaks) { gov = verb = null; asks = []; be = none = negated = subject = alone = false; }
+      if (x.breaks) { gov = verb = null; asks = []; be = none = negated = subject = alone = object = false; }
       const many = prev && (MANY.test(PL.norm(prev.t)) || isNumber(prev.readings[0])) ? prev : null;
       const few = prev && isFew(prev.readings[0]) ? prev : null;
-      const ofNoun = prev && prev.noun && caseIn(prev.readings[0]) !== 'DAT';        // centrum miasta
+      // centrum miasta. But in: nie widzę w lodówce mleka, the milk is what I don't see
+      const denied = negated && !object && prev && prev.had.gov && !prev.had.gov.own.length && !!verb.readings[0].word && (none || (PL.takesObject(verb.readings[0].word) && !wantsObject(asks)));
+      const ofNoun = prev && prev.noun && !denied && caseIn(prev.readings[0]) !== 'DAT';
       x.had = { gov, verb, asks, be, none, negated, many, ofNoun };
       x.readings.forEach(r => {
         const c = caseIn(r), cell = r.slot || r.key || '';
@@ -357,9 +362,11 @@
         alone = !!best.word && (!PL.takesObject(best.word) || sieBy(words, i)) && !infinitiveAfter(words, i);
         verb = x;
         gov = null;
+        object = false;
         subject = lookBack(words, i, asks, none, negated);
       } else if (nominal(best)) {
-        if (!passes(best)) { gov = null; x.noun = !counts(best); }
+        if (!gov && /ACC|GEN/.test(caseIn(best)) && best.pos !== 'adj') object = true;
+        if (!passes(best)) { gov = null; x.noun = !counts(best) && !SELF.test(best.word || ''); }
         if (caseIn(best) === 'NOM') subject = true;
       }
     });

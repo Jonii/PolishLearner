@@ -58,6 +58,7 @@ const SRS = (() => {
       items: {},             // exercise id → { n, bad, last }
       redo: [],              // missed exercises waiting to return: { id, at }
       flags: {},             // exercises the learner doubts: { id: when }
+      own: [],               // cards the learner added: { rule, cue, s, t, from, day }, see PL.addOwn
       off: {},               // sections left out of mixed practice: { module id: true }
       scope: null,           // what is being practised: null (everything) or { kind, id }
       prefs: { pace: 'steady', finnish: true, table: false, whole: false, words: false },
@@ -95,12 +96,44 @@ const SRS = (() => {
     const base = fresh();
     st = Object.assign(base, data, {
       prefs: Object.assign(base.prefs, data.prefs), stats: Object.assign(base.stats, data.stats),
-      off: Object.assign({}, data.off), flags: Object.assign({}, data.flags), redo: (data.redo || []).filter(r => PL.ITEM[r.id]),
+      off: Object.assign({}, data.off), flags: Object.assign({}, data.flags), own: Array.isArray(data.own) ? data.own : [],
     });
     delete st.exported;
+    bringOwn();
+    st.redo = (data.redo || []).filter(r => PL.ITEM[r.id]);
     if (!PACE[st.prefs.pace]) st.prefs.pace = 'steady';
     if (st.scope && !rulesIn(st.scope).length) st.scope = null;
   }
+
+  /* ── Cards the learner added ── */
+
+  // The state holds what they say; the exercises are made from it, anew whenever another state moves in.
+  function bringOwn() {
+    PL.clearOwn();
+    st.own = st.own.filter(c => c && PL.addOwn(c));
+  }
+
+  // Returns the exercises that were made of the cards; a card that does not hold up is left out.
+  function addOwn(cards) {
+    const made = cards.map(c => ({ ...c, day: dayKey(clock()) })).map(c => PL.addOwn(c)).filter(Boolean);
+    st.own = st.own.concat(made.map(it => it.own));
+    save();
+    return made;
+  }
+
+  function removeOwn(id) {
+    const it = PL.ITEM[id];
+    if (!it || !it.own) return;
+    st.own = st.own.filter(c => c !== it.own);
+    PL.dropOwn(id);
+    delete st.items[id];
+    delete st.flags[id];
+    st.redo = st.redo.filter(r => r.id !== id);
+    st.recent = st.recent.filter(x => x !== id);
+    save();
+  }
+
+  const ownCards = () => PL.ITEMS.filter(it => it.own);
 
   function load() {
     st = fresh();
@@ -191,7 +224,16 @@ const SRS = (() => {
     return list[list.length - 1];
   }
 
+  // A rule with a card the learner has added and not seen yet should not keep them waiting for long.
+  const unseenOwn = it => it.own && !st.items[it.id];
+  function brought(r) {
+    const s = st.skills[r.id];
+    return (PL.BY_RULE[r.id] || []).some(unseenOwn) && (!met(r.id) || st.pos - (s.due - s.ivl) >= 8);
+  }
+
   function pickFresh(rules) {
+    const first = rules.filter(brought);
+    if (first.length) return weighted(first, r => r.f);
     // Balance sections: favour the one where the smallest share of rules has been met.
     const byMod = {};
     rules.forEach(r => { (byMod[r.module] = byMod[r.module] || []).push(r); });
@@ -220,11 +262,11 @@ const SRS = (() => {
     const unseen = act.filter(r => !met(r.id));
     const notLast = r => r.id !== st.lastRule;
     const learning = seen.filter(r => level(r.id) < 2).length;
-    const due = seen.filter(r => isDue(r.id) && notLast(r));
+    const due = seen.filter(r => (isDue(r.id) || brought(r)) && notLast(r));
     const pace = PACE[st.prefs.pace];
 
     if (unseen.length && learning < pace.learning && (!due.length || Math.random() < pace.p)) return pickFresh(unseen);
-    if (due.length) return weighted(due, r => (1 + lateness(r.id)) * weakness(r) * common(r));
+    if (due.length) return weighted(due, r => (1 + lateness(r.id)) * weakness(r) * common(r) * (brought(r) ? 4 : 1));
     if (unseen.length && learning < pace.learning * 1.5) return pickFresh(unseen);
     // Nothing is due: one of the soonest, favouring weak ones.
     const soon = seen.filter(notLast).sort((a, b) => st.skills[a.id].due - st.skills[b.id].due).slice(0, 6);
@@ -237,7 +279,8 @@ const SRS = (() => {
     if (!all.length) return null;
     const isNew = !met(rule.id);
     // A new rule still introduces itself with one of its ordinary cards.
-    const list = st.prefs.whole && !isNew && writable(rule) ? all.filter(PL.canWrite) : all;
+    let list = st.prefs.whole && !isNew && writable(rule) ? all.filter(PL.canWrite) : all;
+    if (brought(rule)) list = list.filter(unseenOwn).length ? list.filter(unseenOwn) : list;
     const young = level(rule.id) <= 1;
     const recent = new Set(st.recent);
     return weighted(list, it => {
@@ -379,13 +422,14 @@ const SRS = (() => {
 
   function importJSON(text) {
     const keep = st;
-    try { adopt(JSON.parse(text)); } catch (e) { st = keep; throw e; }
+    try { adopt(JSON.parse(text)); } catch (e) { st = keep; bringOwn(); throw e; }
     save();
   }
 
   function reset() {
     const prefs = st.prefs;
     st = Object.assign(fresh(), { prefs });
+    bringOwn();
     try { localStorage.removeItem(KEY); localStorage.removeItem(OLD_KEY); } catch (e) { /* nothing to remove */ }
     save();
   }
@@ -395,6 +439,7 @@ const SRS = (() => {
     get storageOk() { return storageOk; },
     set clock(fn) { clock = fn; },          // for tests
     PACE, load, save, skill, met, level, isDue, activeRules, rulesIn, setScope, setModule,
+    addOwn, removeOwn, ownCards,
     next, pickItem, record, flag, nudge, counts, today, exportJSON, importJSON, reset,
     setPref(k, v) { st.prefs[k] = v; save(); },
   };
