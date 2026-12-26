@@ -200,6 +200,11 @@
     const all = Object.entries(L.forms).filter(([k]) => k !== 'inf' && k !== 'vn' && k !== 'pa' && k !== 'pp' && k !== 'ap');
     const near = all.filter(([k]) => k.split('.')[0] === prefix).flatMap(([, v]) => v);
     const far = all.flatMap(([, v]) => v);
+    if (/(^| )się( |$)/i.test(it.a)) {      // uczę się: two other forms with się, and this one without it
+      const core = it.a.replace(/(^| )(się|nie)(?= |$)/gi, ' ').trim(), dressed = w => it.a.replace(core, w);
+      const others = pickDistinct(near.map(dressed), n - 1, answers);
+      return others.concat(pickDistinct([it.a.replace(/(^| )się(?= |$)/i, '').trim()], 1, answers.concat(others)));
+    }
     let out = pickDistinct(near, n, answers);
     if (out.length < n) out = out.concat(pickDistinct(far, n - out.length, answers.concat(out)));
     return out;

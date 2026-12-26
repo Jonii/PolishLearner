@@ -497,6 +497,15 @@ summary { cursor: pointer; }
 .group summary:hover { background: var(--here); box-shadow: -10px 0 0 var(--here), 10px 0 0 var(--here); }
 .group .body { max-width: 720px; padding: 6px 0 26px 43px; }
 .body .stamp { margin-bottom: 10px; color: var(--cobalt); }
+.mixups { margin-bottom: 34px; }
+.mixups .face { flex: 0 0 auto; min-width: 11em; }
+.mixups .face .pl { font-size: 20px; }
+.mixups summary > .soft { margin-left: auto; white-space: nowrap; font-size: 15px; }
+.mixups .body { max-width: none; padding-left: 0; }
+.sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 44px; }
+.sides h4, .mixups h4 { margin: 10px 0 2px; font-size: 17px; }
+.examples .soft .pl { margin: 0; font-size: inherit; }
+.behind { margin-top: 14px; }
 .examples { margin-bottom: 18px; }
 .examples li { padding: 5px 0; }
 .examples .pl { font-size: 20px; margin-right: 8px; }
@@ -548,6 +557,8 @@ summary { cursor: pointer; }
   .trail li { grid-template-columns: 9px minmax(0, 1fr); }
   .trail .soft { grid-column: 2; }
   .group .body { padding-left: 0; }
+  .mixups summary { flex-wrap: wrap; gap: 0 16px; }
+  .mixups .face { flex-basis: 100%; }
   h1.big-word { font-size: 38px; }
   .forms th, .forms td { padding-right: 9px; }
   .forms.noun td { font-size: 17.5px; }

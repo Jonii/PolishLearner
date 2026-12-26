@@ -103,6 +103,15 @@ const CASES = {
   'story-free': { q: () => Tutor.story({ rules: ['DAT:feel', 'PAST:e-a', 'SIE:feel'], pick: 0.18 }), look: d => [...polish(d.text), ...(d.lines.length < 6 || d.lines.length > 9 ? [`? ${count(d.lines.length, 'sentence')}`] : [])] },
   'cards-negation': { q: () => Tutor.sentences(PL.RULES['GEN:negation'], { known: ['parasol', 'śniadanie', 'pomysł'] }), look: d => [...(d.left ? [`? ${count(d.left, 'card')} did not hold up`] : []), ...d.cards.flatMap(c => polish(c.s.replace(/\{([^|}]*)[^}]*\}/, '$1')))] },
   'cards-place': { q: () => Tutor.sentences(PL.RULES['LOC:w-na']), look: d => [...(d.left ? [`? ${count(d.left, 'card')} did not hold up`] : []), ...d.cards.flatMap(c => polish(c.s.replace(/\{([^|}]*)[^}]*\}/, '$1')))] },
+  // two habits among ten mistakes: the accusative stays after a negation, and no sound changes before -e; two slips besides
+  habits: { q: () => Tutor.habits([
+    ['GEN:negation', 'Nie znam tej', 'książkę'], ['LOC:w-na', 'Mleko jest', 'lodówke'], ['PL:nom', 'Te domy', 'doma'], ['GEN:negation', 'Nie piję kawy', 'kawę'], ['DAT:to-whom', 'Pożyczyłem', 'kolege'],
+    ['PAST:sg', 'Wczoraj czytałem', 'czytam'], ['GEN:negation', 'Nie mam siostry', 'siostrę'], ['DAT:to-whom', 'Wysłałem', 'siostre'], ['LOC:o', 'Opowiedz mi', 'brate'], ['GEN:negation', 'Dziękuję, nie chcę', 'herbatę'],
+  ].map(([rule, start, given]) => ({ it: item(rule, start), given }))), look: d => [
+    ...(d.habits.length === 2 ? [] : [`! ${d.habits.length} habits`]),
+    ...(d.habits.some(h => h.rules.includes('GEN:negation') && h.seen.length === 4) ? [] : ['! the accusative after a negation']),
+    ...(d.habits.some(h => h.rules.some(r => /^(LOC|DAT):/.test(r)) && h.seen.length === 4) ? [] : ['! the sounds before -e']),
+  ] },
   // solved blind: the first is fine; the second fits a woman as well; the others must not become cards
   'cards-blind': { q: () => Tutor.solve({ cards: [
     { cue: 'kawa', s: 'Nie piję {kawy} po południu.', t: 'I don’t drink coffee in the afternoon.' },

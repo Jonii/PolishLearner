@@ -245,6 +245,20 @@ test('new sentences are solved once more without the answers, and only what come
   assert.equal(q.next({ cards: [] }), null, 'nothing left to solve');
 });
 
+test('what lies behind mistakes: only habits that explain two of them, and only rules that exist', () => {
+  const it = start => PL.BY_RULE['GEN:negation'].find(x => x.type === 'cloze' && x.pre.startsWith(start));
+  const q = Tutor.habits([{ it: it('Nie znam tej'), given: 'książkę' }, { it: it('Nie piję'), given: 'kawę' }, { it: PL.BY_RULE['PL:nom'].find(x => x.type === 'cloze'), given: 'doma' }]);
+  assert.match(q.user, /1 {2}Nie znam tej \[książki\]\. \| książkę \| I don’t know this book\. \| GEN:negation/);
+  const d = q.clean({ habits: [
+    { title: 'You keep the accusative after nie.', text: 'After *nie* …', seen: [1, 2, 2, 9], rules: ['GEN:negation', 'NO:such'] },
+    { title: 'Only once', text: '…', seen: [3], rules: [] },
+  ] });
+  assert.equal(d.habits.length, 1);
+  assert.equal(d.habits[0].title, 'You keep the accusative after nie');
+  assert.equal(d.habits[0].seen.map(s => s.given).join(' '), 'książkę kawę');
+  assert.equal(d.habits[0].rules.join(), 'GEN:negation');
+});
+
 test('a conversation: the mistakes in the new line, then an answer to it', () => {
   const lines = Array.from({ length: 30 }, (_, i) => ({ by: i % 2 ? 'you' : 'claude', t: `Linia ${i}.` }));
   const q = Tutor.turn({ scene: 'A bakery.', lines, text: 'Poproszę dwa bułka i bread.' });

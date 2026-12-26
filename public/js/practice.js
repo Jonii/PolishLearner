@@ -164,7 +164,7 @@ const Practice = (() => {
     if (!cur || cur.state !== 'ask' || !cur.opts || !b || b.disabled) return;
     const value = cur.opts[i];
     if (isRight(value)) finish();
-    else { b.disabled = true; cur.tried.push(value); miss(whyNot(value, true)); }
+    else { b.disabled = true; wrong(value); miss(whyNot(value, true)); }
   }
 
   function drawStamps(only) {
@@ -175,6 +175,7 @@ const Practice = (() => {
       if (!b || b.disabled || cur.state !== 'ask') return;
       if (b.dataset.k === cur.it.stamp) { finish(); return; }
       b.disabled = true;
+      wrong(PL.PREFIX_FAMILY[b.dataset.k][0]);
       miss(notThisPrefix(b.dataset.k));
     };
   }
@@ -192,7 +193,7 @@ const Practice = (() => {
     if (is === 'right') { cur.mine = value.trim(); finish(); return; }
     if (is === 'also') { say('Też dobrze.', md(hint)); $('answer').select(); return; }      // costs nothing, and the card goes on
     if (is !== 'wrong' && !cur.near) { almost(md(hint)); return; }
-    cur.tried.push(value);
+    wrong(value);
     miss(is === 'order' ? md(hint) : whyNot(value, false), true);
   }
 
@@ -207,7 +208,7 @@ const Practice = (() => {
     if (!wrong.length) { otherWords(j); return; }
     if (letters && !cur.near) cur.near = true;
     else {
-      if (j.own === 'wrong') cur.misses++;
+      if (j.own === 'wrong') { cur.misses++; mixed(j.blank.map(y => ((j.diffs.find(d => d.y === y) || {}).x || y).t).join(' ')); }
       else cur.used.slip = true;
       wrong.forEach(d => { if (d.rule && d.rule !== cur.it.rule) cur.slips.add(d.rule); });
     }
@@ -240,6 +241,7 @@ const Practice = (() => {
     if (typed === norm(it.a) || v === whole || v === bare(whole)) { finish(); return; }
     const key = PL.stampOf(typed);
     if (key === it.stamp && !cur.near) { almost('The right prefix, but it changes its spelling before this verb.'); return; }
+    wrong(typed);
     miss(key && key !== it.stamp ? notThisPrefix(key) : 'Not this time.', true);
   }
 
@@ -249,6 +251,10 @@ const Practice = (() => {
     say('Prawie!', text);
     $('answer').focus();
   }
+
+  // What was given instead. Only the first wrong answer to a card is counted: the next ones are half guesses.
+  function wrong(value) { cur.tried.push(value); mixed(value); }
+  function mixed(value) { if (!cur.slipped) cur.slipped = { ...SRS.slip(cur.it, value) }; }
 
   function miss(html, typed) {
     cur.misses++;
@@ -490,11 +496,13 @@ const Practice = (() => {
       ${Claude.ready() ? '<button class="quiet" id="askClaude" type="button">Ask Claude</button>' : ''}
       ${it.own ? '<button class="quiet" id="drop" type="button">Remove this card</button>'
     : '<button class="quiet" id="flag" type="button" aria-pressed="false" title="Remember this card as doubtful; the list is under Settings">Something off?</button>'}`;
-    $('ctl').insertAdjacentHTML('beforebegin', `<div class="after" id="after">${!whole ? '' : cur.shown && cur.tried.length ? Whole.last(cur.judged) : Whole.yours(cur.judged)}${afterHTML()}${slips.length ? `<p class="soft">Back sooner after this: ${slips.map(id => `<a href="#rules/${encodeURIComponent(id)}">${md(PL.RULES[id].t)}</a>`).join(', ')}.</p>` : ''}</div>`);
+    $('ctl').insertAdjacentHTML('beforebegin', `<div class="after" id="after">${!whole ? '' : cur.shown && cur.tried.length ? Whole.last(cur.judged) : Whole.yours(cur.judged)}${afterHTML()}${againHTML()}${slips.length ? `<p class="soft">Back sooner after this: ${slips.map(id => `<a href="#rules/${encodeURIComponent(id)}">${md(PL.RULES[id].t)}</a>`).join(', ')}.</p>` : ''}</div>`);
     $('intro').innerHTML = '';
     $('help').innerHTML = marginHTML();
 
     $('next').addEventListener('click', next);
+    const again = document.querySelector('.again [data-mix]');
+    if (again) again.addEventListener('click', () => { SRS.setScope('mix', again.dataset.mix); next(); });
     if ($('askClaude')) $('askClaude').addEventListener('click', e => {
       e.target.remove();
       $('ctl').insertAdjacentHTML('afterend', '<div class="talk-box" id="talk"></div>');
@@ -563,6 +571,13 @@ const Practice = (() => {
     return lines.join('');
   }
 
+  // The same two things have changed places before. Said the third time, and now and then after that.
+  function againHTML() {
+    const { slipped } = cur, m = slipped && slipped.n >= 3 && slipped.n % 2 && PL.mixup(slipped.key), { scope } = SRS.state;
+    if (!m || (scope && scope.kind === 'mix' && scope.id === m.key)) return '';
+    return `<p class="again"><a href="#rules/mixups">${md(m.t)}</a>: that makes ${slipped.n} times. <button class="quiet" type="button" data-mix="${esc(m.key)}">Practise ${m.sides.length > 1 ? 'the two together' : 'these'}</button></p>`;
+  }
+
   // The word's own table with this form marked, or its relatives.
   function marginHTML() {
     const { it, rule } = cur, m = memberOf(it), L = lexOf(it);
@@ -599,6 +614,7 @@ const Practice = (() => {
     const left = PL.MODULES.filter(m => off[m.id]).map(m => m.t.toLowerCase());
     $('scope').innerHTML = `${opt('all|', left.length ? `everything but ${left.join(', ')}` : 'everything')}
       ${scope && scope.kind === 'rule' ? opt(now, PL.RULES[scope.id].t.replace(/\*/g, '')) : ''}
+      ${scope && scope.kind === 'mix' ? opt(now, `${PL.mixup(scope.id).t.replace(/\*/g, '')} (mixed up)`) : ''}
       ${PL.MODULES.map(m => `<optgroup label="${esc(m.t)}">${opt(`module|${m.id}`, `all of ${m.t.toLowerCase()}`)}${PL.GROUPS.filter(g => g.module === m.id && has(r => r.group === g.id)).map(g => opt(`group|${g.id}`, g.t)).join('')}</optgroup>`).join('')}`;
     const can = SRS.activeRules().some(r => PL.BY_RULE[r.id].some(PL.canWrite));
     $('how').innerHTML = `<option value="gap">one word at a time</option><option value="whole"${can ? '' : ' disabled'}>in whole sentences${can ? '' : ' (none here)'}</option>`;

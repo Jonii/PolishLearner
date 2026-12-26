@@ -21,6 +21,11 @@
      3. then an exercise for that rule: least seen first; recognising
         while the rule is young, producing once it is known
 
+   Wrong answers are kept, and what was taken for what is counted
+   (mixups.js): the accusative for the instrumental, przy- for wy-.
+   Such a pair can be practised by itself, its two sides in turn, and is
+   settled after eight clean answers in a row on cards of either side.
+
    Depends on: PL (core.js + compile.js)
    Exports: SRS (IIFE module)
    ═══════════════════════════════════════════════════════════════ */
@@ -43,6 +48,8 @@ const SRS = (() => {
     brisk: { learning: 20, p: 0.55 },
   };
   const REDO_AFTER = 6;      // cards until a missed exercise comes back
+  const SETTLED = 8;         // clean answers until two things count as told apart
+  const SLIPS = 200;         // how many wrong answers are kept
 
   let st = null;
   let storageOk = true;
@@ -58,9 +65,11 @@ const SRS = (() => {
       items: {},             // exercise id → { n, bad, last }
       redo: [],              // missed exercises waiting to return: { id, at }
       flags: {},             // exercises the learner doubts: { id: when }
+      slips: [],             // the last wrong answers: { i: exercise id, g: what was given, d: day }
+      mix: {},               // what was taken for what: { key: { n: how often, calm: clean answers since, d: last day } }
       own: [],               // cards the learner added: { rule, cue, s, t, from, day }, see PL.addOwn
       off: {},               // sections left out of mixed practice: { module id: true }
-      scope: null,           // what is being practised: null (everything) or { kind, id }
+      scope: null,           // what is being practised: null (everything) or { kind, id }; kind: module, group, rule, mix
       prefs: { pace: 'steady', finnish: true, table: false, whole: false, words: false },
       stats: { total: 0, ok: 0, day: '', dayN: 0, dayOk: 0, days: 0 },
       lastRule: null,
@@ -97,6 +106,7 @@ const SRS = (() => {
     st = Object.assign(base, data, {
       prefs: Object.assign(base.prefs, data.prefs), stats: Object.assign(base.stats, data.stats),
       off: Object.assign({}, data.off), flags: Object.assign({}, data.flags), own: Array.isArray(data.own) ? data.own : [],
+      slips: Array.isArray(data.slips) ? data.slips : [], mix: Object.assign({}, data.mix),
     });
     delete st.exported;
     bringOwn();
@@ -197,9 +207,11 @@ const SRS = (() => {
     if (!scope) return all.filter(r => !st.off[r.module]);
     if (scope.kind === 'module') return all.filter(r => r.module === scope.id);
     if (scope.kind === 'group') return all.filter(r => r.group === scope.id);
+    if (scope.kind === 'mix') { const m = PL.mixup(scope.id); return m ? having(all, m.fits) : []; }
     return all.filter(r => r.id === scope.id);
   }
 
+  const having = (rules, fits) => rules.filter(r => (PL.BY_RULE[r.id] || []).some(fits));
   const activeRules = () => rulesIn(st.scope);
 
   function setScope(kind, id) {
@@ -252,7 +264,7 @@ const SRS = (() => {
     return weighted(byMod[mod].slice().sort((a, b) => a.ord - b.ord).slice(0, 3), r => r.f);
   }
 
-  const weakness = r => { const s = st.skills[r.id]; return 1 + 2 * s.bad / (s.n + 2); };
+  const weakness = r => { const s = st.skills[r.id]; return s ? 1 + 2 * s.bad / (s.n + 2) : 1; };
   const common = r => 0.55 + 0.15 * r.f;
 
   // Practising whole sentences: only rules that have some, if there are any here.
@@ -281,8 +293,8 @@ const SRS = (() => {
     return weighted(soon, r => weakness(r) * common(r));
   }
 
-  function pickItem(rule) {
-    const all = PL.BY_RULE[rule.id] || [];
+  function pickItem(rule, fits) {
+    const all = (PL.BY_RULE[rule.id] || []).filter(it => !fits || fits(it));
     if (!all.length) return null;
     const isNew = !met(rule.id);
     // A new rule still introduces itself with one of its ordinary cards.
@@ -310,15 +322,24 @@ const SRS = (() => {
     return card && { ...card, whole: st.prefs.whole && !card.isNew && PL.canWrite(card.item) };
   }
 
+  // Two things that get mixed up: mostly the other side than last time, but not so strictly that the turn gives it away.
+  let lastSide = null;
+  function pickMixed(mix) {
+    const all = activeRules(), sides = mix.sides.filter(s => having(all, s.fits).length);
+    const side = weighted(sides, s => (s.id === lastSide ? 1 : 2));
+    lastSide = side.id;
+    const rules = having(all, side.fits), rule = weighted(rules, r => (r.id === st.lastRule && rules.length > 1 ? 0.2 : 1) * weakness(r) * common(r));
+    return { rule, item: pickItem(rule, side.fits) };
+  }
+
   function pick() {
-    const on = new Set(activeRules().map(r => r.id));
-    const again = st.redo.find(r => r.at <= st.pos && PL.ITEM[r.id] && on.has(PL.ITEM[r.id].rule));
+    const on = new Set(activeRules().map(r => r.id)), mix = st.scope && st.scope.kind === 'mix' ? PL.mixup(st.scope.id) : null;
+    const again = st.redo.find(r => r.at <= st.pos && PL.ITEM[r.id] && on.has(PL.ITEM[r.id].rule) && (!mix || mix.fits(PL.ITEM[r.id])));
     if (again) {
       const item = PL.ITEM[again.id];
       return { item, rule: PL.RULES[item.rule], level: level(item.rule), isNew: false, again: true };
     }
-    const rule = pickRule();
-    const item = rule && pickItem(rule);
+    const { rule, item } = mix ? pickMixed(mix) : (rule => ({ rule, item: rule && pickItem(rule) }))(pickRule());
     return item ? { item, rule, level: level(rule.id), isNew: !met(rule.id), again: false } : null;
   }
 
@@ -361,6 +382,33 @@ const SRS = (() => {
     return { from: before, to: level(item.rule) };
   }
 
+  // The first wrong answer to a card. Returns what was taken for what, and how many times by now, or null.
+  function slip(item, given) {
+    const d = dayKey(clock()), g = String(given || '').trim().slice(0, 60);
+    if (!g) return null;
+    st.slips = st.slips.concat({ i: item.id, g, d }).slice(-SLIPS);
+    const x = PL.slipOf(item, g), was = x && st.mix[x.key];
+    if (x) st.mix[x.key] = { n: was && was.calm < SETTLED ? was.n + 1 : 1, calm: 0, d };
+    save();
+    return x && { ...x, n: st.mix[x.key].n };
+  }
+
+  // The last wrong answers, the newest first: [{ it, given }]
+  const lastSlips = () => st.slips.map(s => ({ it: PL.ITEM[s.i], given: s.g })).filter(s => s.it).reverse();
+
+  // What has been mixed up more than once: { key, n, calm, d, settled, mix: the pair, eg: [{ it, given, d, want, got }] },
+  // those still going on first.
+  function mixups() {
+    const eg = {};
+    st.slips.forEach(s => {
+      const it = PL.ITEM[s.i], x = it && PL.slipOf(it, s.g);
+      if (x) (eg[x.key] = eg[x.key] || []).unshift({ it, given: s.g, d: s.d, want: x.want, got: x.got });
+    });
+    return Object.entries(st.mix).map(([key, t]) => ({ ...t, key, settled: t.calm >= SETTLED, mix: PL.mixup(key), eg: eg[key] || [] }))
+      .filter(m => m.mix && m.n > 1)
+      .sort((a, b) => a.settled - b.settled || b.d.localeCompare(a.d) || b.n - a.n);
+  }
+
   // The exercise itself: missed ones come back until they are answered cleanly.
   function exercise(item, result, today, pos) {
     const x = st.items[item.id] || (st.items[item.id] = { n: 0, bad: 0, last: -1 });
@@ -368,6 +416,7 @@ const SRS = (() => {
     x.n++;
     x.last = pos;
     if (result === 'wrong') x.bad++;
+    if (result === 'clean') Object.entries(st.mix).forEach(([key, t]) => { const m = PL.mixup(key); if (m && m.fits(item)) t.calm++; });
     st.redo = st.redo.filter(r => r.id !== item.id);
     if (result === 'wrong') st.redo.push({ id: item.id, at: pos + REDO_AFTER });
     else if (waiting && result !== 'clean') st.redo.push({ id: item.id, at: pos + 2 * REDO_AFTER });
@@ -447,7 +496,7 @@ const SRS = (() => {
     set clock(fn) { clock = fn; },          // for tests
     PACE, load, save, skill, met, level, isDue, activeRules, rulesIn, setScope, setModule,
     addOwn, removeOwn, ownCards, lately,
-    next, pickItem, record, flag, nudge, counts, today, exportJSON, importJSON, reset,
+    next, pickItem, record, slip, mixups, lastSlips, flag, nudge, counts, today, exportJSON, importJSON, reset,
     wanted, shown,
     setPref(k, v) { st.prefs[k] = v; if (st.scope && !rulesIn(st.scope).length) st.scope = null; save(); },
   };

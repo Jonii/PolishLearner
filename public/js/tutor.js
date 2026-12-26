@@ -13,6 +13,7 @@
      Tutor.word(w, sentence)     a page about a word the dictionary lacks
      Tutor.card(card, asked)     a question about an exercise
      Tutor.check(text, about)    what the learner wrote
+     Tutor.habits(slips)         what lies behind the latest wrong answers
      Tutor.sentences(rule)       new cards for a rule; its `next` is the question that has them solved blind
      Tutor.story(wishes)         a short text to read, with the rules that need practice
      Tutor.turn(talk)            the next line of a conversation in Polish, and what was wrong in the learner's
@@ -215,6 +216,45 @@ ${quote('question', squash(asked).slice(0, 600))}
 
 Answer in at most 120 words, as text. If they ask whether another answer would be right too, decide it and say it plainly in the first sentence: the website’s own answer can be too narrow.`,
       maxTokens: 8000,
+    });
+  }
+
+  /* ── What lies behind the mistakes ── */
+
+  const MISTAKES = 40;
+
+  // slips: [{ it, given }], the latest first
+  function habits(slips) {
+    const last = slips.slice(0, MISTAKES);
+    const line = ({ it, given }) => {
+      const asks = it.type === 'why' ? `why *${it.word}*? ` : it.type === 'sense' || it.type === 'decode' ? `meaning of *${it.word || it.a}*: ` : it.type === 'lemma' ? `dictionary form of *${it.word}*: ` : '', from = it.type === 'build' && it.cue ? `made from ${it.cue}: ` : '';
+      return `${plain(asks)}${from}${(it.pre + (asks ? it.word || '' : `[${it.a}]`) + it.post).replace(/\n/g, ' / ')}${asks ? ` | right: ${plain(it.a)}` : ''} | ${plain(given)} | ${plain(it.tr).replace(/\n/g, ' / ')} | ${it.rule}`;
+    };
+    return question({
+      user: `The learner’s latest wrong answers on the website, the newest first: the sentence with the right form in brackets | what the learner gave instead | what the sentence says | the rule that was being practised.
+
+${last.map((s, i) => `${i + 1}  ${line(s)}`).join('\n')}
+
+Look for the habits behind them: two things taken for each other, an ending carried over from another kind of word, a sound change left out, a rule stretched too far${speaksFinnish() ? ', Finnish or English showing through' : ', English showing through'}. A habit explains at least two of these answers. A mistake that stands alone is a slip and not worth a word.
+
+Give
+- habits: at most three, the one that explains most first. None if nothing repeats itself: say that rather than find a pattern that is not there.
+  - title: the habit in at most ten words, as something the learner does.
+  - text: two to four sentences. What happens, and then one test that settles it in the middle of a sentence.
+  - seen: the numbers of the answers it explains.
+  - rules: one to three rules of the website that practise it.`,
+      schema: obj({
+        habits: list(obj({
+          title: str('the habit, at most ten words'),
+          text: str('what happens, and a test that settles it'),
+          seen: list(int('number of an answer')),
+          rules: list(str('id of a rule')),
+        })),
+      }),
+      clean: d => ({
+        habits: d.habits.map(h => ({ title: squash(h.title).replace(/\.$/, ''), text: squash(h.text), seen: [...new Set(h.seen)].map(n => last[n - 1]).filter(Boolean), rules: [...new Set(h.rules)].filter(rule).slice(0, 3) }))
+          .filter(h => h.title && h.text && h.seen.length > 1).slice(0, 3),
+      }),
     });
   }
 
@@ -461,5 +501,5 @@ Solve them. Give for each
   }
   const fits = (R, c) => tried(R, c).card || null;
 
-  return { read, word, card, check, turn, story, inPlace, sentences, solve, tried, fits, canGrow, sentencesOf, pieces, about, LONGEST, LONGEST_LINE, set speaksFinnish(fn) { speaksFinnish = fn; } };
+  return { read, word, card, check, turn, story, inPlace, sentences, solve, tried, fits, canGrow, habits, sentencesOf, pieces, about, LONGEST, LONGEST_LINE, set speaksFinnish(fn) { speaksFinnish = fn; } };
 })();
