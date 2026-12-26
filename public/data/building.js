@@ -619,7 +619,8 @@ PL.nest({
     ['nocny', 'noc|-ny', 'night-, nightly', 'ADJ:ny', 'noc', { pos: 'adj', n: '*autobus nocny* = night bus.' }],
     ['roczny', 'rocz|-ny', 'annual, year-long', 'ADJ:ny', 'rok', { pos: 'adj', n: 'k → cz.' }],
     ['miesięczny', 'miesięcz|-ny', 'monthly', 'ADJ:ny', 'miesiąc', { pos: 'adj', n: 'ą → ę, c → cz.' }],
-    ['rodzinny', 'rodzin|-ny', 'family-', 'ADJ:ny', 'rodzina', { pos: 'adj', fm: 'family' }],
+    ['rodzinny', 'rodzin|-ny', 'family; native (town)', 'ADJ:ny', 'rodzina', { pos: 'adj', fm: 'family',
+      ex: [['Wróciła do {rodzinnego} miasta.', 'She went back to her home town.']] }],
   ],
 });
 
@@ -740,7 +741,8 @@ PL.nest({
     ['zamknięty', 'zamknię|-ty', 'closed, shut', 'PART:ny', 'zamknąć', { pos: 'adj', ex: [['Sklep jest dziś {zamknięty}.', 'The shop is closed today.']] }],
     ['otwarty', 'otwar|-ty', 'open', 'PART:ny', 'otworzyć', { pos: 'adj', n: 'An irregular participle: *otworzyć → otwarty*.' }],
     ['zmęczony', 'zmęcz|-ony', 'tired', 'PART:ny', 'zmęczyć', { pos: 'adj', fm: 'to tire out', lit: 'tired out' }],
-    ['zajęty', 'zaję|-ty', 'busy; taken (seat)', 'PART:ny', 'zająć', { pos: 'adj', fm: 'to occupy, take up', n: '*Czy to miejsce jest zajęte?* = Is this seat taken?' }],
+    ['zajęty', 'zaję|-ty', 'busy; taken (seat)', 'PART:ny', 'zająć', { pos: 'adj', fm: 'to occupy, take up',
+      ex: [['Przepraszam, czy to miejsce jest {zajęte}?', 'Excuse me, is this seat taken?']] }],
     ['smażony', 'smaż|-ony', 'fried', 'PART:ny', 'smażyć', { pos: 'adj', fm: 'to fry' }],
     ['znany', 'zn|-any', 'well-known, famous', 'PART:ny', 'znać', { pos: 'adj', lit: 'known' }],
     ['zepsuty', 'ze-|psu|-ty', 'broken; spoiled', 'PART:ny', 'zepsuć', { p: 'done', pos: 'adj', fm: 'to break, spoil', ex: [['Winda jest {zepsuta}.', 'The lift is out of order.']] }],
@@ -847,7 +849,7 @@ PL.nest({
     ['czasownik', 'czas|-ownik', 'verb', 'CMP:calque', 'czas', { lit: 'time-word', n: 'Like German *Zeitwort*: a word that has tenses (“times”).' }],
     ['przymiotnik', 'przy-|miot|-nik', 'adjective', 'CMP:calque', 'przymiot', { p: 'at', fm: 'attribute, quality', lit: 'thrown-at', n: 'Latin *ad-iectivum* = “thrown to (the noun)”.' }],
     ['przysłówek', 'przy-|słów|-ek', 'adverb', 'CMP:calque', 'słowo', { p: 'by', lit: 'by-the-word', n: 'Latin *ad-verbium* = “to the verb”. (*słowo* once also meant “verb”.)' }],
-    ['zaimek', 'za-|im|-ek', 'pronoun', 'CMP:calque', 'imię', { gl: ['instead of', 'noun', 'thing'], lit: 'for-a-noun', n: 'Latin *pro-nomen* = “for, instead of a noun”. In old grammars *imię* (name) meant “noun”, like Latin *nomen*.' }],
+    ['zaimek', 'za-|im|-ek', 'pronoun', 'CMP:calque', 'imię', { gl: ['in place of', 'noun', 'thing'], lit: 'for-a-noun', n: 'Latin *pro-nomen* = “for, instead of a noun”. In old grammars *imię* (name) meant “noun”, like Latin *nomen*.' }],
     ['podmiot', 'pod-|miot', 'subject (of a sentence)', 'CMP:calque', 'miotać', { p: 'under', fm: 'to throw', lit: 'thrown under', n: 'Latin *sub-iectum* = “thrown under”.' }],
     ['przedmiot', 'przed-|miot', 'object, thing; (school) subject', 'CMP:calque', 'miotać', { p: 'in front', fm: 'to throw', lit: 'thrown in front', n: 'Latin *ob-iectum* = “thrown in front of”. The object of a sentence is *dopełnienie*.' }],
   ],

@@ -54,7 +54,7 @@ const Practice = (() => {
   };
 
   const blank = (it, size = '') => {
-    const cue = it.cue && it.type !== 'say' && it.type !== 'stamp' ? `<span class="under">${pl(it.cue)} ${esc(cueMeaning(it))}</span>` : '';
+    const cue = it.cue && it.type !== 'say' && it.type !== 'stamp' ? `<span class="under">${pl(UI.cite(it.cue))} ${esc(cueMeaning(it))}</span>` : '';
     return `<span class="slot ${size}"><input id="answer" type="text" lang="pl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Your answer">${cue}</span>`;
   };
 

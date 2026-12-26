@@ -62,7 +62,7 @@ const Table = (() => {
       </div>
       <div class="matrix"><table>
         <thead><tr><td></td>${Stamps.ORDER.map(k => `<th scope="col"><a href="#table/${k}">${Stamps.svg(k)}<b class="pfx" lang="pl">${PL.PREFIX_FAMILY[k][0]}-</b><span>${Stamps.SENSE[k]}</span></a></th>`).join('')}</tr></thead>
-        <tbody>${all.map(({ nest, cells }) => `<tr><th scope="row"><a href="#table/${nest.id}"><b lang="pl">${esc(nest.cue)}</b><span>${esc(nest.gloss)}</span></a></th>
+        <tbody>${all.map(({ nest, cells }) => `<tr><th scope="row"><a href="#table/${nest.id}"><b lang="pl">${esc(UI.cite(nest.cue))}</b><span>${esc(nest.gloss)}</span></a></th>
           ${Stamps.ORDER.map(k => `<td>${(cells[k] || []).map(m => `<button type="button" tabindex="-1" data-m="${nest.id}|${m.i}">${UI.drifted(short(m), m)}</button>`).join('')}</td>`).join('')}</tr>`).join('')}</tbody>
       </table></div>
       <div class="dock" id="dock" aria-live="polite"><p class="soft">Point at a square to see its word.</p></div>
@@ -150,7 +150,7 @@ const Table = (() => {
       <header class="page-head"><div><h1><span lang="pl">${esc(nest.root)}</span></h1><p class="lead">${esc(nest.gloss)}</p></div></header>
       ${nest.intro ? `<p class="text">${md(nest.intro)}</p>` : ''}
       ${both ? `<section class="sense"><h2>Verbs</h2>${entries(verbs)}</section><section class="sense"><h2>And what grew from them</h2>${entries(rest)}</section>` : entries(nest.members)}
-      ${i >= 0 ? `<p class="foot">${[list[i - 1], list[i + 1]].filter(Boolean).map(r => `<a href="#table/${r.nest.id}"><span class="pl" lang="pl">${esc(r.nest.cue)}</span> ${esc(r.nest.gloss)}</a>`).join('')}</p>` : ''}`;
+      ${i >= 0 ? `<p class="foot">${[list[i - 1], list[i + 1]].filter(Boolean).map(r => `<a href="#table/${r.nest.id}"><span class="pl" lang="pl">${esc(UI.cite(r.nest.cue))}</span> ${esc(r.nest.gloss)}</a>`).join('')}</p>` : ''}`;
     wire(el);
   }
 

@@ -46,11 +46,16 @@
     if (/(st|d|zn)awać$/.test(ipf)) return 'aje';
     // ukry-wać, uży-wać: the -y- belongs to the root, and the verb goes like czytać.
     const rootVowel = `${pf.slice(0, -1)}wać` === ipf || /pływać$/.test(ipf);
-    return /[yi]wać$/.test(ipf) && !rootVowel ? 'uje' : 'am';
+    return /[yio]wać$/.test(ipf) && !rootVowel ? 'uje' : 'am';
   }
 
-  // zebrać but zbiorę, wezbrać but wzbiorę: the extra -e- goes where the root has a vowel.
-  const SHORT = { ze: 'z', ode: 'od', roze: 'roz', pode: 'pod', nade: 'nad', wez: 'wz' };
+  // zebrać but zbiorę, zdjąć but zdejmę: the extra -e- comes and goes with the vowel of the root.
+  // What the prefix turns into before the present and the imperative of these verbs:
+  const PRESENT_PREFIX = {
+    'brać': { ze: 'z', ode: 'od', roze: 'roz', pode: 'pod', nade: 'nad', wez: 'wz' },
+    'jąć': { zd: 'zde', od: 'ode', ob: 'obe', pod: 'pode' },
+    'ciąć': { ś: 'ze', w: 'we', od: 'ode', ob: 'obe', pod: 'pode', roz: 'roze' },
+  };
 
   const isVerb = w => PL.LEX[w] && PL.LEX[w].pos === 'verb';
 
@@ -60,7 +65,8 @@
     if (!first || !/^[^-].*-$/.test(first)) return null;
     const p = first.slice(0, -1), base = w.slice(p.length);
     if (!isVerb(base)) return null;
-    return [base === 'brać' && SHORT[p] ? `${p}/${SHORT[p]}` : p, base];
+    const other = (PRESENT_PREFIX[base] || {})[p];
+    return [other ? `${p}/${other}` : p, base];
   }
 
   // Give every verb of every family a table, and every pair a shared meaning.

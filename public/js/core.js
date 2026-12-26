@@ -298,6 +298,7 @@ const PL = (() => {
     const L = {
       pos: 'verb', m: d.m, asp: d.asp || null, pair: d.pair || null, cls: d.cls || null,
       refl: !!d.refl, note: d.note || '', hidden: !!d.hidden, extra: !!d.extra, from: d.from || null,
+      bound: d.hidden === 'bound',   // lives only inside prefixed verbs: -jąć
       base: d.base || null,      // for irregular prefixed verbs given in full (wyjść ← iść)
       now: !!d.now,              // powinien: a past tense in shape, a present in meaning, and nothing else
     };

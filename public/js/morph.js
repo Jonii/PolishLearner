@@ -128,8 +128,8 @@
 
   /* ── Prefixes ── */
 
-  const PREFIXES = ['przed', 'przeciw', 'współ', 'prze', 'przy', 'roze', 'pode', 'nade', 'arcy', 'roz', 'pod', 'nad', 'ode', 'obe', 'wze', 'wez', 'bez', 'pro', 'pra', 'wes', 'nie',
-    'wy', 'we', 'wz', 'ws', 'od', 'ob', 'do', 'za', 'ze', 'na', 'po', 'pó', 'w', 'z', 's', 'ś', 'o', 'u'];
+  const PREFIXES = ['przed', 'przeciw', 'współ', 'prze', 'przy', 'roze', 'pode', 'nade', 'arcy', 'roz', 'pod', 'nad', 'ode', 'obe', 'wze', 'wez', 'bez', 'pro', 'pra', 'wes', 'wsz', 'zde', 'obo', 'nie',
+    'wy', 'we', 'wz', 'ws', 'zd', 'od', 'ob', 'do', 'za', 'ze', 'na', 'po', 'pó', 'w', 'z', 's', 'ś', 'o', 'u'];
 
   // The family row of a word, or, for an aspect partner without a row, of its twin.
   let twins = null;
@@ -168,9 +168,9 @@
   // The shapes of each prefix: we-, w- are one prefix, z-, s-, ś-, ze- another. The keys are the
   // ids of the prefix rules and of the stamps.
   const PREFIX_FAMILY = {
-    w: ['w', 'we'], wy: ['wy'], przy: ['przy'], od: ['od', 'ode'], do: ['do'], prze: ['prze'], z: ['z', 's', 'ś', 'ze'],
+    w: ['w', 'we'], wy: ['wy'], przy: ['przy'], od: ['od', 'ode'], do: ['do'], prze: ['prze'], z: ['z', 's', 'ś', 'ze', 'zd', 'zde'],
     roz: ['roz', 'roze'], za: ['za'], po: ['po', 'pó'], pod: ['pod', 'pode'], nad: ['nad', 'nade'], na: ['na'],
-    wz: ['wz', 'ws', 'wze', 'wes', 'wez'], o: ['o', 'ob', 'obe'], u: ['u'], przed: ['przed'],
+    wz: ['wz', 'ws', 'wze', 'wes', 'wez', 'wsz'], o: ['o', 'ob', 'obe', 'obo'], u: ['u'], przed: ['przed'],
   };
 
   // Which prefix is this shape? 'ode-' → 'od'. In wstać the w- is a worn-down wz-, as its rule says.
@@ -188,7 +188,7 @@
       we: ['we', 'w'], w: ['we', 'w'], ode: ['ode', 'od'], od: ['ode', 'od'], roze: ['roze', 'roz'], roz: ['roze', 'roz'],
       pode: ['pode', 'pod'], pod: ['pode', 'pod'], nade: ['nade', 'nad'], nad: ['nade', 'nad'],
       obe: ['obe', 'ob', 'o'], ob: ['obe', 'ob', 'o'], wze: ['wze', 'wz', 'ws', 'wes'], wz: ['wze', 'wz', 'ws', 'wes', 'wez'], wez: ['wez', 'wz'], ws: ['wze', 'ws', 'wz'],
-      pó: ['pó', 'po'],
+      pó: ['pó', 'po'], zd: ['zde', 'zd'],
     }[p];
     // The dictionary's own shape first, then the longer ones.
     return alt ? [p].concat(alt.filter(x => x !== p)) : [p];

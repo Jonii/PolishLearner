@@ -94,6 +94,9 @@ def noun(word, es):
     if not es:    # listed in SGJP under a singular: obchody, zarobki
         lemma = next((le for _, _, (o, le, t, *_r) in morf.analyse(word) if t.startswith('subst:pl:nom')), None)
         es = [(f, t, l) for f, le, t, n, l in morf.generate(lemma.split(':')[0]) if le == lemma and t.startswith('subst:pl')] if lemma else []
+    if not es:    # listed only as the -nie noun of its verb: naśladowanie
+        verb = next((le for _, _, (o, le, t, *_r) in morf.analyse(word) if t.startswith('ger:sg:nom')), None)
+        es = [(f, t.replace('ger:', 'subst:'), l) for f, le, t, n, l in morf.generate(verb.split(':')[0]) if le == verb and re.match('ger:.*:aff', t)] if verb else []
     rows = [[pick([e for e in es if e[1].startswith(f'subst:{num}:{c}')]) for c in CASES] for num in ('sg', 'pl')]
     cells = rows[0] + rows[1]
     if not any(cells):

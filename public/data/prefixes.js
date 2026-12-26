@@ -8,25 +8,25 @@
 /* ══ Prefixed verbs: conjugations (so sentences can be checked) ══ */
 
 // Hidden bases: stems that only live inside prefixed verbs.
-PL.verb('łożyć', { m: 'to put (only in prefixed verbs: położyć, włożyć…)', asp: 'pf', hidden: true, cls: 'v-ysz',
+PL.verb('łożyć', { m: 'to put (only in prefixed verbs: położyć, włożyć…)', asp: 'pf', hidden: 'bound', cls: 'v-ysz',
   pres: 'łożę łożysz łoży łożymy łożycie łożą', past: 'łożył łożyła łożyło łożyli łożyły', imp: 'łóż łóżmy łóżcie' });
-PL.verb('kładać', { m: 'to put (only in prefixed verbs)', asp: 'impf', hidden: true, cls: 'v-am',
+PL.verb('kładać', { m: 'to put (only in prefixed verbs)', asp: 'impf', hidden: 'bound', cls: 'v-am',
   pres: 'kładam kładasz kłada kładamy kładacie kładają', past: 'kładał kładała kładało kładali kładały', imp: 'kładaj kładajmy kładajcie' });
 PL.verb('pisywać', { m: 'to write (now and then)', asp: 'impf', hidden: true, cls: 'v-uje',
   pres: 'pisuję pisujesz pisuje pisujemy pisujecie pisują', past: 'pisywał pisywała pisywało pisywali pisywały', imp: 'pisuj pisujmy pisujcie' });
-PL.verb('jeżdżać', { m: 'to ride (only in prefixed verbs: wyjeżdżać…)', asp: 'impf', hidden: true, cls: 'v-am',
+PL.verb('jeżdżać', { m: 'to ride (only in prefixed verbs: wyjeżdżać…)', asp: 'impf', hidden: 'bound', cls: 'v-am',
   pres: 'jeżdżam jeżdżasz jeżdża jeżdżamy jeżdżacie jeżdżają', past: 'jeżdżał jeżdżała jeżdżało jeżdżali jeżdżały', imp: 'jeżdżaj jeżdżajmy jeżdżajcie' });
-PL.verb('bierać', { m: 'to take (only in prefixed verbs: wybierać…)', asp: 'impf', hidden: true, cls: 'v-am',
+PL.verb('bierać', { m: 'to take (only in prefixed verbs: wybierać…)', asp: 'impf', hidden: 'bound', cls: 'v-am',
   pres: 'bieram bierasz biera bieramy bieracie bierają', past: 'bierał bierała bierało bierali bierały', imp: 'bieraj bierajmy bierajcie' });
 PL.verb('mawiać', { m: 'to say (now and then)', asp: 'impf', hidden: true, cls: 'v-am',
   pres: 'mawiam mawiasz mawia mawiamy mawiacie mawiają', past: 'mawiał mawiała mawiało mawiali mawiały', imp: 'mawiaj mawiajmy mawiajcie' });
 PL.verb('powiadać', { m: 'to say (old)', asp: 'impf', hidden: true, cls: 'v-am',
   pres: 'powiadam powiadasz powiada powiadamy powiadacie powiadają', past: 'powiadał powiadała powiadało powiadali powiadały', imp: 'powiadaj powiadajmy powiadajcie' });
-PL.verb('glądać', { m: 'to look (only in prefixed verbs: oglądać…)', asp: 'impf', hidden: true, cls: 'v-am',
+PL.verb('glądać', { m: 'to look (only in prefixed verbs: oglądać…)', asp: 'impf', hidden: 'bound', cls: 'v-am',
   pres: 'glądam glądasz gląda glądamy glądacie glądają', past: 'glądał glądała glądało glądali glądały', imp: 'glądaj glądajmy glądajcie' });
-PL.verb('jrzeć', { m: 'to look (only in prefixed verbs: obejrzeć…)', asp: 'pf', hidden: true, cls: 'v-ysz',
+PL.verb('jrzeć', { m: 'to look (only in prefixed verbs: obejrzeć…)', asp: 'pf', hidden: 'bound', cls: 'v-ysz',
   pres: 'jrzę jrzysz jrzy jrzymy jrzycie jrzą', past: 'jrzał jrzała jrzało jrzeli jrzały', imp: 'jrzyj jrzyjmy jrzyjcie' });
-PL.verb('myślić', { m: 'to think (only in prefixed verbs: wymyślić…)', asp: 'pf', hidden: true, cls: 'v-isz',
+PL.verb('myślić', { m: 'to think (only in prefixed verbs: wymyślić…)', asp: 'pf', hidden: 'bound', cls: 'v-isz',
   pres: 'myślę myślisz myśli myślimy myślicie myślą', past: 'myślił myśliła myśliło myślili myśliły', imp: 'myśl myślmy myślcie' });
 
 // Real base verbs that the families need.
@@ -115,29 +115,29 @@ PL.rules('prefixes', 'PFX', {
   'PFX:wy': { o: 2, f: 3, t: '*wy-*: out; to the end',
     x: '**Out**: *wyjść* (go out), *wyjechać* (leave), *wynieść* (carry out), *wymyślić* (think up). **To the end**, until there is no more to do: *wypić* (drink up), *wyspać się* (get enough sleep), *wyuczyć się* (learn thoroughly).' },
   'PFX:przy': { o: 3, f: 3, t: '*przy-*: arriving; onto; close',
-    x: '**Arriving**: *przyjść* (come), *przyjechać* (arrive), *przynieść* (bring), *przysłać* (send here). **Onto** something, or **close** up to it: *przykryć* (cover), *przybić* (nail on), *przyciągnąć* (attract), *przyglądać się* (watch closely). Now and then only **a little**: *przystanąć* (pause).' },
+    x: '**Arriving**: *przyjść* (come), *przyjechać* (arrive), *przynieść* (bring), *przysłać* (send here). **Onto** something, or **close** up to it: *przykryć* (cover), *przybić* (nail on), *przyciągnąć* (attract), *przyglądać się* (watch closely). **To** someone: *przyznać* (award), *przyjąć* (accept, take in), *przypomnieć* (remind). Now and then only **a little**: *przystanąć* (pause), *przyciąć* (trim).' },
   'PFX:od': { o: 4, f: 3, t: '*od- / ode-*: away; back; un-',
     x: '**Away**: *odejść* (walk away), *odjechać* (depart), *odłożyć* (put aside). **Back**: *oddać* (give back), *odpisać* (write back), *odpowiedzieć* (answer). **Un-**: *odkryć* (discover, “un-cover”), *oduczyć się* (unlearn). **Off**: *odrobić* (work off). Before a difficult cluster it is *ode-*: *odebrać, odesłać*.' },
   'PFX:do': { o: 5, f: 3, t: '*do-*: as far as; extra; to the end',
-    x: '**As far as** some point: *dojść* (reach), *doprowadzić* (lead to), *dożyć* (live to see). **Extra**, on top of what is there: *dodać* (add), *dopisać* (add in writing), *dokupić* (buy more). **To the end**: *dopić* (finish a drink), *doczytać* (finish reading).' },
+    x: '**As far as** some point: *dojść* (reach), *doprowadzić* (lead to), *dożyć* (live to see). **Extra**, on top of what is there: *dodać* (add), *dopisać* (add in writing), *dokupić* (buy more). **To the end**: *dopić* (finish a drink), *doczytać* (finish reading). And **to fit** something else: *dobrać* (match), *dociąć* (cut to size).' },
   'PFX:prze': { o: 6, f: 3, t: '*prze-*: across; through; over again',
-    x: '**Across**: *przejść* (cross), *przenieść* (move elsewhere), *przełożyć* (postpone, translate). **Through**: *przeżyć* (survive), *przebić* (pierce), *przemyśleć* (think through). **Over again**, often differently: *przepisać* (copy out), *przerobić* (remake), *przebrać się* (change clothes). And **too much**: *przeuczyć się* (study too hard).' },
+    x: '**Across**: *przejść* (cross), *przenieść* (move elsewhere), *przełożyć* (postpone, translate). **Through**: *przeżyć* (survive), *przebić* (pierce), *przemyśleć* (think through). **Over again**, often differently: *przepisać* (copy out), *przerobić* (remake), *przebrać się* (change clothes). **Too much**: *przesadzić* (overdo it), *przeuczyć się* (study too hard). In a few words it is **beforehand**, like *pre-*: *przepowiedzieć* (foretell), *przeznaczyć* (set aside for a purpose), *przepis* (recipe).' },
   'PFX:z': { o: 7, f: 3, t: '*z- / s- / ze-*: down; together; done',
     x: '**Down** or **off**: *zejść* (go down), *zjechać* (drive down), *zmyć* (wash off). **Together**: *zebrać* (gather), *złożyć* (put together), *zmówić się* (plot). And very often it only says **done**: *zrobić, zjeść*. The spelling follows the sound: *s-* before most voiceless consonants (*spisać, schodzić*) but *z-* before *s* and *sz* (*zszedł*), *ś-* before *ć* (*ściągnąć*), and *ze-* before a difficult cluster (*zebrać, zejść*).' },
   'PFX:za': { o: 8, f: 3, t: '*za-*: behind; for keeps; starting',
-    x: '**Behind** or **over**: *zajść* (set, of the sun), *zaglądać* (peek in), *zakryć* (cover up). **For keeps**, so that it is yours or stays put: *zapisać* (write down), *zamówić* (order), *zarobić* (earn), *założyć* (put on, found). **To a place**: *zanieść* (take there), *zaprowadzić* (lead there). **Starting**: *zapłakać* (burst out crying), *zachorować* (fall ill). **Lost in it**: *zaczytać się* (get absorbed in reading), *zakochać się* (fall in love).' },
+    x: '**Behind** or **over**: *zajść* (set, of the sun), *zaglądać* (peek in), *zakryć* (cover up). **For keeps**, so that it is yours or stays put: *zapisać* (write down), *zamówić* (order), *zarobić* (earn), *założyć* (put on, found). **To a place**: *zanieść* (take there), *zaprowadzić* (lead there). **Shut**: *zawiązać* (do up), *zastawić* (block), *zakazać* (forbid). **In place of**: *zastąpić* (replace), *zamienić* (swap). **Away**: *zabrać* (take away), *zapomnieć* (forget). **Starting**: *zapłakać* (burst out crying), *zachorować* (fall ill). **Lost in it**: *zaczytać się* (get absorbed in reading), *zakochać się* (fall in love).' },
   'PFX:po': { o: 9, f: 3, t: '*po-*: a while; off; done',
-    x: '**A while**: *poczytać* (read for a bit), *popatrzeć* (have a look). **Off** you go: *pójść, pojechać* (set off), *posłać* (send off). Often just **done**: *poprowadzić* (lead, run). It also starts a feeling, *polubić* (come to like), covers a thing **all over**, *pokryć*, and in *podać* (hand over, pass) it is simply **over**.' },
+    x: '**A while**: *poczytać* (read for a bit), *popatrzeć* (have a look). **Off** you go: *pójść, pojechać* (set off), *posłać* (send off). Often just **done**: *poprowadzić* (lead, run). **One by one**, until all of it is in bits: *pociąć* (cut up), *połamać* (break up). It also starts a feeling, *polubić* (come to like), covers a thing **all over**, *pokryć*, and in *podać* (hand over, pass) it is simply **over**.' },
   'PFX:roz': { o: 10, f: 2, t: '*roz- / roze-*: apart; to many; un-',
-    x: '**Apart**: *rozejść się* (split up), *rozbić* (smash), *rozłożyć* (spread out), *rozebrać się* (undress). **To many**: *rozdać* (hand out), *rozesłać* (send out). **Around**, in every direction: *rozglądać się* (look around). **Getting going**, with *się*: *rozpłakać się* (burst into tears), *rozpisać się* (write on and on). **Un-**: *rozmyślić się* (change one’s mind).' },
+    x: '**Apart**: *rozejść się* (split up), *rozbić* (smash), *rozłożyć* (spread out), *rozebrać się* (undress). **To many**: *rozdać* (hand out), *rozesłać* (send out). **Around**, in every direction: *rozglądać się* (look around). **To and fro** between people or thoughts: *rozmawiać* (talk), *rozważyć* (weigh up, consider). **Getting going**, with *się*: *rozpłakać się* (burst into tears), *rozpisać się* (write on and on). **Un-**: *rozwiązać* (untie, solve), *rozmyślić się* (change one’s mind).' },
   'PFX:pod': { o: 11, f: 2, t: '*pod- / pode-*: under; up to; on the sly',
     x: '**Under**: *podpisać* (sign), *poddać się* (give up), *podłożyć* (put under). **Up** from below: *podnieść* (lift), *podciągnąć* (pull up). **Up to** someone or something: *podejść* (walk up to), *podjechać* (drive up to). And what is done under cover, **on the sly**: *podglądać* (spy on), *podrobić* (forge), *podprowadzić* (nick).' },
   'PFX:nad': { o: 15, f: 1, t: '*nad- / nade-*: over; approaching; extra',
     x: '**Over**, on top: *nadpisać* (overwrite). **Approaching**: *nadejść* (come, of spring or news), *nadjechać* (come, of a bus). **Extra**, beyond the measure: *nadłożyć drogi* (take a longer way), *nadrobić* (catch up on). Careful: *nadać* (send a parcel) is not one of these. It is *na-dać*.' },
   'PFX:o': { o: 12, f: 2, t: '*o- / ob- / obe-*: around; all over',
-    x: '**Around**: *obejść* (walk around), *opłynąć* (sail around), *oprowadzić* (show around). From every side, **all around** or **all over**: *opisać* (describe), *obejrzeć* (look over, watch), *omówić* (discuss), *obrać* (peel). It can also mean **becoming**: *ożyć* (come alive), *oślepnąć* (go blind).' },
+    x: '**Around**: *obejść* (walk around), *opłynąć* (sail around), *oprowadzić* (show around). From every side, **all around** or **all over**: *opisać* (describe), *obejrzeć* (look over, watch), *omówić* (discuss), *obrać* (peel). It can also mean **becoming**: *ożyć* (come alive), *oślepnąć* (go blind), and sometimes only **done**: *oznaczyć* (mark, label).' },
   'PFX:u': { o: 13, f: 2, t: '*u-*: away; done; managing it',
-    x: '**Away**: *ujść* (escape), *ukryć* (hide), *upłynąć* (go by, of time). **Done**, so that the result stays: *umyć* (wash), *ugotować* (cook), *ułożyć* (arrange). **Managing it**: *udać się* (work out), *unieść* (manage to lift).' },
+    x: '**Away**: *ujść* (escape), *ukryć* (hide), *upłynąć* (go by, of time). **Done**, so that the result stays: *umyć* (wash), *ugotować* (cook). **Into shape** or **settled**: *ułożyć* (arrange), *ustawić* (set up), *umówić się* (arrange to meet), *usiąść* (sit down). **Managing it**: *udać się* (work out), *unieść* (manage to lift).' },
   'PFX:na': { o: 14, f: 2, t: '*na-*: onto; a lot; one’s fill',
     x: '**Onto**: *nałożyć* (put on top), *nakryć* (cover, lay the table), *namówić* (talk into). **A lot**: *narobić hałasu* (make a lot of noise), *nakupić* (buy loads). With *się*, **one’s fill**: *najeść się* (eat one’s fill), *nagadać się* (talk one’s fill); in *napić się* (have a drink) it has faded.' },
   'PFX:wz': { o: 16, f: 1, t: '*wz- / ws- / wze- / wez- / w-*: up',

@@ -46,7 +46,9 @@ const UI = (() => {
   const wordHref = w => `#apart/${encodeURIComponent(w)}`;
   const member = m => word(PL.parts(m.w, { nest: m.nest, member: m.i, lemma: m.w }));
   const lemmaWord = L => word(PL.parts(L.lemma, { lemma: L.lemma }));
-  const link = (w, html) => `<a class="wl" href="${wordHref(w)}">${html || `<span lang="pl">${esc(w)}</span>`}</a>`;
+  // A verb that only lives inside prefixed ones gets a hyphen, as in dictionaries: -jąć.
+  const cite = w => (PL.LEX[w] && PL.LEX[w].bound ? `-${w}` : w);
+  const link = (w, html) => `<a class="wl" href="${wordHref(w)}">${html || `<span lang="pl">${esc(cite(w))}</span>`}</a>`;
 
   // A sentence with something in place of its blank.
   const sentence = (it, middle) => `${nl(it.pre)}${middle}${nl(it.post)}`;
@@ -241,7 +243,7 @@ const UI = (() => {
   }
 
   return {
-    cap, nl, word, apart, comeApart, member, lemmaWord, link, wordHref, sentence, level, LEVELS,
+    cap, nl, word, apart, comeApart, member, lemmaWord, cite, link, wordHref, sentence, level, LEVELS,
     paradigm, around, pattern, way, drift, drifted, words, phrases, prefixes, affixes, examples, stampOfRule, ruleSense, toast,
   };
 })();

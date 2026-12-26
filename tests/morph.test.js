@@ -33,7 +33,8 @@ test('every prefix and root of a family word says what it means', () => {
 test('a prefix means the same in a word and in the words built on it', () => {
   const pre = w => PL.parts(w, { lemma: w }).filter(p => p.r === 'pfx').map(p => p.g).join(' + ');
   assert.equal(pre('odpowiedzieć'), 'back + done');
-  assert.equal(pre('przepis'), pre('przepisać'));
+  assert.equal(pre('podpis'), pre('podpisać'));
+  assert.notEqual(pre('przepis'), pre('przepisać'));   // written beforehand; write over again
   assert.equal(pre('bezprzewodowy'), 'without + through');
 });
 
