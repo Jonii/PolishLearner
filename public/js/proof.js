@@ -14,20 +14,21 @@
      sound    w wtorek for we wtorek
      place    Jak nazywasz się? for Jak się nazywasz?
      letter   zólty for żółty
+     typical  Muszę pracuję: the patterns in typical.js
    It speaks up only when nothing the word could be would fit. Much
    goes unnoticed that way, but a learner is never told that good
    Polish is wrong; the tests hold it to that on every sentence of
    the site.
 
    Depends on: PL (core.js, morph.js, compile.js, analyze.js, why.js)
-   Adds to PL: proof(), sieLast(), whoIs()
+   Adds to PL: proof(), putRight(), sieLast(), whoIs()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
   'use strict';
 
   const { norm, CASE_NAME } = PL;
-  const is = PL.is, caseOf = is.caseOf;
+  const is = PL.is, { caseOf, slotOf } = is;      // slotOf: a noun's gender and number as the adjective beside it shows them, 'f', 'v' …
   const bare = w => (w || '').replace(/ się$/, '');
   const cell = r => r.slot || r.key || '';
   const capital = x => /^\p{Lu}/u.test(x.t);
@@ -36,9 +37,9 @@
   /* ── What a word could be ── */
 
   // All it could be; a small letter rules out the names (idzie is no form of Ida). An adjective that has found its
-  // noun is one: dobra praca has nothing to do with dobro.
+  // noun is one: dobra praca has nothing to do with dobro. And without a preposition nothing is a locative: ludzie, of lud.
   const paired = x => x.readings[0].pos === 'adj' && x.readings[0].paired;
-  const could = x => { const l = x.readings.filter(r => (capital(x) || !/^\p{Lu}/u.test(r.word || '')) && (r.pos !== 'noun' || !paired(x))); return l.length ? l : x.readings; };
+  const could = x => { const l = x.readings.filter(r => (capital(x) || !/^\p{Lu}/u.test(r.word || '')) && (r.pos !== 'noun' || !paired(x)) && !(x.placeless && caseOf(r) === 'LOC')); return l.length ? l : x.readings; };
   // Is it certain what the word is? A rare form (mango, the vocative of manga), or a name in small letters, is more likely a word I lack.
   const sure = x => x.readings.every(r => r.sure && !r.typed) && (capital(x) || could(x).some(r => !/^\p{Lu}/u.test(r.word || ''))) && !could(x).every(r => is.nominal(r) && caseOf(r) === 'VOC');
   const onlyNominal = x => sure(x) && could(x).every(r => is.nominal(r) && CASE_NAME[caseOf(r)]);
@@ -49,18 +50,22 @@
   const none = (x, wanted) => !wanted.some(c => cases(x).has(c));
   const only = (x, allowed) => [...cases(x)].every(c => allowed.includes(c));
 
-  // Gender and number of a noun as the adjective beside it shows them: 'f', 'v' …
-  const slotOf = n => { const { g } = PL.LEX[n.word]; return cell(n).startsWith('sg') ? { m1: 'm', m2: 'm', m3: 'm', f: 'f' }[g] || 'n' : g === 'm1' ? 'v' : 'p'; };
+  // Is it alive, so that its accusative is its genitive? Of a word used both ways, papieros, there is no telling.
+  const alive = n => { const L = PL.LEX[n.word] || {}; return /^m[12]$/.test(L.g) && !(L.forms['sg.ACC'] || []).includes((L.forms['sg.NOM'] || [])[0]); };
+  // The cases an adjective and the noun after it can have together: mój brat is no accusative, mój dom may be one.
+  const beside = (A, N) => new Set(could(N).flatMap(n => could(A).filter(a => a.pos === 'adj' && matches(a, n) && !(cell(a) === 'm.ACC' && alive(n) && !/ego$/.test(norm(A.t)))).map(caseOf)));
   const matches = (a, n) => { const [s, c] = cell(a).split('.'); return s === slotOf(n) && (c === caseOf(n) || (c === 'NOM' && caseOf(n) === 'VOC')); };
 
-  // The same word in another case: sklep → ['sklepu']. An adjective takes the gender from the noun after it.
+  // The same word in another case: sklep → ['sklepu']. An adjective takes the gender from the noun after it. And a noun
+  // that stands as in the dictionary is that word: muzyka is music here, not something of a musician.
   function inCase(x, c, N) {
-    const r = x.readings[0], L = PL.LEX[bare(r.word)];
+    const r = could(x).find(y => y.pos === 'noun' && y.word === norm(x.t)) || x.readings[0], L = PL.LEX[bare(r.word)];
     if (!L) return [];
     const slots = r.pos === 'noun' ? [cell(r).split('.')[0]] : r.pos !== 'adj' ? [] : N && onlyNoun(N) ? [slotOf(N.readings[0])] : [...new Set(could(x).map(y => cell(y).split('.')[0]))];
     const prefix = /^(vn|pp|pa)\./.test(r.key || '') ? `${r.key.split('.')[0]}.` : '';
     const keys = slots.length ? slots.map(s => `${prefix}${s}.${c}`) : [c];
-    return [...new Set(keys.flatMap(k => (r.pos === 'adj' ? (L.forms[k] || []).slice(0, 1) : L.forms[k] || [])))].slice(0, 2);      // twoją, not twą
+    const pick = k => (r.pos !== 'adj' ? L.forms[k] || [] : k === 'm.ACC' && N && onlyNoun(N) && alive(N.readings[0]) ? (L.forms[k] || []).filter(f => /ego$/.test(f)).slice(0, 1) : (L.forms[k] || []).slice(0, 1));      // twoją, not twą
+    return [...new Set(keys.flatMap(pick))].slice(0, 2);
   }
 
   // Is this adjective made from a verb? Those bring words of their own along: ludzie piszący listy.
@@ -68,6 +73,67 @@
     if (/^(pp|pa)/.test(r.key || '')) return true;
     const m = PL.wordRow(r.word) || (PL.MEMBER[r.word] || [])[0];
     return /(ący|[aeoę][nt]y|ły)$/.test(r.word) && !!m && /ć$|c$|ć się$/.test(m.from || '');
+  }
+
+  const next = (words, i) => words[i + 1] && !words[i + 1].breaks;
+  // chłopaki, dzieciaki: men who are spoken of like things, były as well as byli
+  const jolly = x => could(x).some(n => n.pos === 'noun' && /^pl\./.test(cell(n)) && PL.menOf(PL.LEX[n.word])) && /[kg]i$|(ch|[tdrnbpwmłs])y$|[^rd]zy$/.test(norm(x.t));
+  // Right before a noun left in its dictionary form an adjective has only the cases the two can share. If they share
+  // none, they do not match at all; and an adjective that brings a noun of its own is on its own: uznali go za winnego kradzieży.
+  function casesHere(x, i, words) {
+    const N = words[i + 1], r = x.readings[0];
+    if (!next(words, i) || r.pos !== 'adj' || (loose(x) && !points(x) && !ONE.test(norm(x.t))) || FREE.test(r.word) || fromVerb(r) || !onlyNoun(N) || N.digits || !only(N, ['NOM', 'ACC', 'VOC'])) return cases(x);
+    const both = beside(x, N);
+    return both.size ? both : cases(x);
+  }
+
+  /* ── Who does it, and is there room for somebody else? ── */
+
+  const WHO = { ja: ['1sg'], ty: ['2sg'], my: ['1pl'], wy: ['2pl'], on: ['3sg', 'm'], ona: ['3sg', 'f'], ono: ['3sg', 'n'], oni: ['3pl', 'v'], one: ['3pl', 'p'], nikt: ['3sg', 'm'], ktoś: ['3sg', 'm'] };
+  const fits = (r, [who, g]) => { const [, p, sex] = (r.key || '').split('.'); return p === who && (!g || !sex || sex === g); };
+  const mine = v => /^(pres|past|fut|cond|imp)\.[12]/.test(v.key || '');      // I, you, we: a noun beside it is no subject
+  // Only verbs that take no object leave a noun beside them no choice.
+  const noObject = v => { const asks = PL.asksOf(v); return !PL.takesObject(v) || (asks.length > 0 && asks.every(a => / /.test(a))); };
+  // What may stand between the two, what may join the subject to others, and where a genitive is in order: Dzieci jest dużo.
+  const BETWEEN = /^(nie|się|już|też|także|zawsze|nigdy|często|teraz|bardzo|jeszcze|dziś|dzisiaj|jutro|wczoraj|codziennie|ciągle|chyba|naprawdę|zwykle|rzadko|czasem|czasami|właśnie|również|tu|tutaj|tam)$/;
+  const JOINED = /^(i|a|oraz|lub|albo|z|ze|ani|czy|niż|jak|jako|to|co|plus|gdyby)$/;
+  const AMOUNT = /^(dużo|mało|wiele|wielu|pełno|mnóstwo|trochę|więcej|mniej|najwięcej|coraz|dość|dosyć|ile|ilu|tyle|tylu|kilkoro|żal|szkoda|brak|trzeba|można|widać|słychać|czuć|znać|stać|po|bez)$/;
+
+  // The subject before the verb, if it can be nothing else: ona, moja mama, te dzieci. → { x, who: [['3sg', 'f']], before }
+  function subjectOf(words, at) {
+    let j = at - 1;
+    while (j >= 0 && !words[j + 1].breaks && BETWEEN.test(norm(words[j].t))) j--;
+    if (j < 0 || words[j + 1].breaks) return null;
+    // the rest of the clause: mój kolega i ja; gdzieś ty był (the person sits on another word)
+    const S = words[j], before = [], after = [], v = words[at].readings[0], be = v.word === 'być';
+    for (let k = j; k > 0 && !words[k].breaks; k--) before.push(words[k - 1]);
+    for (let k = at + 1; words[k] && !words[k].breaks; k++) after.push(words[k]);
+    if (before.some(y => JOINED.test(norm(y.t)) || /^(my|wy)$/.test(norm(y.t)))) return null;                            // My Polacy jesteśmy …
+    if (WHO[norm(S.t)]) return { x: S, who: [WHO[norm(S.t)]], before };
+    const lady = /^pani?$/.test(norm(S.t)) && /\.3sg/.test(v.key || '') && !before.length;      // Pani był …
+    if (!onlyNoun(S) || (loose(S) && !lady) || measures(S) || could(S).some(is.time) || /^cał/.test(before[0] ? norm(before[0].t) : '') || S.had.gov || S.digits) return null;      // Cały dzień padało
+    if (before.length && !S.breaks && is.counts(before[0].readings[0])) return null;                                     // trzy kot śpią: the noun is wrong, not the verb
+    if (be && before.some(y => is.finite(y.readings[0]))) return null;                                                    // ludzie, którzy łamią prawo | są karani
+    // At the head of the clause, and beside a verb without an object, it is no accusative, and a genitive needs its reason.
+    const heads = before.every(y => BETWEEN.test(norm(y.t)) || y.readings.some(a => a.pos === 'adj' && could(S).some(n => caseOf(n) === 'NOM' && matches(a, n))));
+    const idle = heads && (be || (!PL.takesObject(v.word) && v.word !== 'należeć' && !LATER.test(PL.dictionaryForm(words[at])))) && !after.some(y => y.readings[0].key === 'inf');      // Meble mogę sam złożyć.
+    const partly = words.slice(j + 1, at).concat(before, after).some(y => y.digits || AMOUNT.test(norm(y.t)) || is.counts(y.readings[0]) || (be && norm(y.t) === 'nie'));
+    const left = could(S).filter(n => { const c = caseOf(n); return c !== 'VOC' && !(c === 'ACC' && idle) && !(/GEN|DAT/.test(c) && ((idle && !partly) || lady)); });
+    if (!left.length || !left.every(n => caseOf(n) === 'NOM')) return null;
+    const title = before[0] && !S.breaks && norm(before[0].t) === 'pani';                                                 // pani doktor
+    const who = [...new Set(left.map(n => `${cell(n).startsWith('sg') ? '3sg' : '3pl'} ${slotOf(n)}`).concat(title ? ['3sg f'] : jolly(S) ? ['3pl p'] : []))].map(s => s.split(' '));
+    return { x: S, who, before };
+  }
+
+  // Does this verb leave no room for a subject after it? I, you and we sit in its ending; she stands before it; and
+  // whoever lubię is about drinks the coffee, too: Lubię pić kawa.
+  const NOBODY = /^(trzeba|można|warto|należy|wolno|wypada)$/;
+  function settled(words, verb) {
+    const v = verb.readings[0], at = words.indexOf(verb);
+    if (mine(v)) return true;
+    if (v.key === 'inf') return verb.had.verb ? settled(words, verb.had.verb) : !!words[at - 1] && !verb.breaks && NOBODY.test(norm(words[at - 1].t));
+    const S = is.finite(v) ? subjectOf(words, at) : null;
+    return !!S && S.who.some(w => fits(v, w));
   }
 
   /* ── The checks ──
@@ -78,17 +144,23 @@
   const TIME = /^(sekunda|minuta|minutka|godzina|godzinka|dzień|noc|tydzień|miesiąc|rok|lata|chwila|chwilka|chwileczka|moment|momencik|raz|kwadrans|doba|wieczór|ranek|poranek|wiek|poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela|weekend|kilometr|metr|złoty|euro|kilo|kilogram|litr|procent|krok|styczeń|luty|marzec|kwiecień|maj|czerwiec|lipiec|sierpień|wrzesień|październik|listopad|grudzień|wiosna|lato|jesień|zima)$/;
   const measures = x => could(x).some(r => TIME.test(r.word));
   // They point and ask, join clauses, or stand by themselves: no telling what they belong to.
-  const LOOSE = /^(ten|to|tamten|taki|jaki|który|czyj|sam|jeden|co|kto|cokolwiek|ktokolwiek|nic|wszystko|wszystek|wszyscy|państwo|pan|pani|oba|obydwa|plus|minus)$/;
+  const LOOSE = /^(ten|to|tamten|taki|jaki|który|czyj|sam|jeden|co|cóż|kto|cokolwiek|ktokolwiek|nic|wszystko|wszystek|wszyscy|państwo|pan|pani|oba|obydwa|plus|minus)$/;
   const loose = x => could(x).some(r => LOOSE.test(r.word));
+  const ONE = /^jed(en|n[ao])$/, BIG = /^(tysiąc|milion|miliard)$/;
   // Right before a noun they belong to it after all: ten książka, taki pogoda, Jaki książka …?
   const points = x => !/^(tam)?(to|tego|temu|tym)$/.test(norm(x.t)) && could(x).every(r => /^(ten|tamten|taki)$/.test(r.word) || (x.starts && r.word === 'jaki'));
 
   // The cases a preposition can want here. With w and na it depends on the verb: mieszkać w domu, jechać w góry.
   const STAYS = { w: /^(mieszkać|zamieszkać|być|siedzieć|leżeć|spać|pracować|studiować|żyć|przebywać|znajdować się|urodzić się)$/, na: /^(mieszkać|zamieszkać|siedzieć|leżeć|znajdować się)$/ };
   const WAY = /^(sposób|strona|kierunek|raz|nieskończoność|zachód|wschód|północ|południe|kratka|krata|pasek|pas|kropka|groszek|plama|kwiat|kwiatek|prążek|łata|wzór|miara)$/;      // koszula jest w kratkę
+  const MONTH = /^(styczeń|luty|marzec|kwiecień|maj|czerwiec|lipiec|sierpień|wrzesień|październik|listopad|grudzień)$/, DAY = /^(poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela)$/;
+  const WAITS = /^(czekać|poczekać|zaczekać|stać|siedzieć|leżeć|mieszkać|spać|wisieć|spotkać się|spotykać się|znajdować się)$/, BESIDE = /^(przed|nad|pod|między|pomiędzy)$/;
   function casesAfter(x, i, words) {
     const { gov, verb } = x.had, k = gov.word.replace(/^we$/, 'w'), name = verb && verb.readings[0].sure ? PL.dictionaryForm(verb) : '';
     if (gov.own.length) return gov.own;
+    if (k === 'w' && could(x).every(r => MONTH.test(r.word))) return ['LOC'];                                              // w styczniu, but: w poniedziałek
+    if (k === 'w' && could(x).every(r => DAY.test(r.word)) && gov.cases.includes('ACC')) return ['ACC'];
+    if (BESIDE.test(k) && WAITS.test(name) && gov.cases.includes('INS') && ![x, words[i + 1]].some(y => y && measures(y))) return ['INS'];      // czekam przed domem
     if (!STAYS[k] || !STAYS[k].test(name) || [x, words[i + 1]].some(y => y && (measures(y) || could(y).some(r => WAY.test(r.word))))) return gov.cases;
     // dobry w tenisa, zamieszany w coś: there the adjective wants it, not the verb
     let j = i - 1;
@@ -107,8 +179,9 @@
     const { gov } = x.had;
     if (!gov || !onlyNominal(x) || is.counts(x.readings[0])) return null;
     const allowed = [...new Set([...casesAfter(x, i, words), ...(gov.own.length ? gov.cases : [])])];
-    if (!none(x, allowed)) return null;
-    if (PL.LITTLE[gov.word] || x.era) return null;                                                                   // stojący wokół ludzie: an adverb; za komunizmu
+    if (allowed.some(c => casesHere(x, i, words).has(c))) return null;                                                   // na mój | brat: no accusative beside a person
+    const N = next(words, i) ? words[i + 1] : null;
+    if (PL.LITTLE[gov.word] || x.era || (N && N.era)) return null;                                                                   // stojący wokół ludzie: an adverb; za komunizmu
     if (/^(tysiąc|milion)/.test(norm(x.t)) && next(words, i) && words[i + 1].readings.some(r => is.counts(r) || FREE.test(r.word))) return null;      // w tysiąc dziewięćset osiemdziesiątym roku
     if (capital(x) && !(could(x).every(r => /^\p{Lu}/u.test(r.word)) && !(next(words, i) && capital(words[i + 1])))) return null;      // names of my own only: w Warszawa
     let j = i - 1;
@@ -124,7 +197,6 @@
     if (norm(words[i - 1].t) === 'to') return null;                                                                    // Nie jesteś w to dobry.
     if (/^we?$/.test(gov.word) && /^((za|wy|prze)?gra|dobry$)/.test(gov.name) && cases(x).has('GEN')) return null;            // grać w kosza, w berka
     if (gov.word === 'zamiast' && !only(x, ['NOM', 'ACC', 'VOC'])) return null;                                        // Pisze ołówkiem zamiast długopisem.
-    const N = next(words, i) ? words[i + 1] : null;
     if (N && /^(pana|pani|państwa)$/.test(norm(x.t)) && allowed.some(c => cases(N).has(c))) return null;                  // w państwa grupie: whose
     if (N && !onlyNoun(x) && onlyNoun(N) && allowed.some(c => cases(N).has(c)) && adjective(x, i, words)) return null;      // Na twoja brzydotę: its noun knows better
     if (gov.word === 'po' && /emu$/.test(norm(x.t))) return null;                                                     // po swojemu
@@ -137,9 +209,8 @@
   }
 
   // Both somebody and something: Kupiłem przewodnik.
-  const EITHER = /^(przewodnik|pilot|informator|organizator|golf|papieros)$/;
+  const EITHER = /^(przewodnik|pilot|informator|organizator|golf|papieros|grafik|wąż)$/;
   const LINK = /^(jak|jako|jakby|niż|to|i|a|oraz|lub|albo|ale|lecz|czy|że|iż|ani|tylko|także|też|co|jest|skąd|gdzie|dokąd|kiedy|dlaczego|czemu|ile|gdy|gdyby|bo|ponieważ|więc|aby|żeby|by|nie|zanim|dopóki|chociaż|choć|jeśli|jeżeli|niech)$/;
-  const mine = v => /^(pres|past|fut|cond|imp)\.[12]/.test(v.key || '');      // I, you, we: a noun beside it is no subject
   // Verbs whose subject likes to come after them: Podoba mi się ta książka, Skończyła się wojna.
   const LATER = /^(odpowiadać|odpowiedzieć|pachnieć|śmierdzieć|smakować|zasmakować|grozić|zagrozić|zagrażać|służyć|posłużyć|brakować|zabraknąć|(wy)?starcz(ać|yć)|dotyczyć|dolegać|przysługiwać|wybuch(ać|nąć)|(za|s)?kończyć się|(s)?podobać się|przyda(wa)?ć się|uda(wa)?ć się|wyda(wa)?ć się|okaz(yw)?ać się|sta(wa)?ć się|zosta(wa)?ć|(przy)?śnić się|(przy)?zdarz(ać|yć) się|przydarzyć się|przytrafić się|opłac(ać|ić) się|należeć się|powodzić się)$/;
   // What two partners at once are: życzyć komuś czegoś
@@ -148,32 +219,40 @@
   const VEHICLE = /^(autobus|tramwaj|trolejbus|pociąg|samochód|auto|taksówka|rower|motor|motocykl|skuter|hulajnoga|metro|kolejka|samolot|helikopter|statek|prom|łódź|łódka|kajak|winda|autokar|ciężarówka|bus|żaglówka|sanki)$/;
 
   function afterVerb(x, i, words) {
-    const { verb, gov, asks, be, negated, many, ofNoun } = x.had;
-    if (!verb || gov || many || !onlyNominal(x) || could(x).some(r => r.pos === 'pron') || measures(x) || capital(x)) return null;
-    if (loose(x) && !(mine(verb.readings[0]) && could(x).every(r => /^pani?$/.test(r.word)))) return null;              // Nie zna pan …; but not: nie znam pan
+    const { verb, gov, asks, be, negated, none: absent, many, ofNoun } = x.had;
+    const N = next(words, i) && onlyNoun(words[i + 1]) ? words[i + 1] : null, wish = !!verb && verb.readings[0].word === 'życzyć';
+    if (!verb || gov || many || !onlyNominal(x) || could(x).some(r => r.pos === 'pron') || (measures(x) && !wish) || capital(x)) return null;
+    if (loose(x) && !(N && (points(x) || ONE.test(norm(x.t)))) && !(mine(verb.readings[0]) && could(x).every(r => /^pani?$/.test(r.word)))) return null;      // Nie zna pan …; but not: nie znam pan
     if (/^cał/.test(norm(x.t)) || /^cał/.test(norm(words[i - 1].t))) return null;                                       // cały czas, całą drogę
     // An adjective counts together with its noun: nie mam nowy samochód. By itself it may say how: nie zrób się gruby.
-    if (!onlyNoun(x) && !(next(words, i) && onlyNoun(words[i + 1]) && !measures(words[i + 1]) && [...cases(words[i + 1])].some(c => cases(x).has(c)))) return null;
+    const here = casesHere(x, i, words), within = allowed => [...here].every(c => allowed.includes(c)), lacks = wanted => !wanted.some(c => here.has(c));
+    if ((is.counts(x.readings[0]) && !ONE.test(norm(x.t))) || BIG.test(x.readings[0].word)) return null;                     // nauczyć się tysiąc słów
+    if (!onlyNoun(x) && !(N && (wish || !measures(N)) && !fromVerb(x.readings[0]) && beside(x, N).size)) return null;
     const v = verb.readings[0], name = x.had.name || PL.dictionaryForm(verb), at = words.indexOf(verb), between = words.slice(at + 1, i);
     if (!v.sure || v.kind !== 'form' || (norm(x.t) === 'prawda' && !next(words, i))) return null;                        // Kłamiesz, prawda?
     if (between.some(y => !y.readings[0].sure || y.readings[0].kind === 'prep' || LINK.test(norm(y.t)))) return null;
     if (between.some(y => is.nominal(y.readings[0]) && caseOf(y.readings[0]) !== 'DAT' && !(y === words[i - 1] && is.passes(y.readings[0])))) return null;      // it has its object already
-    const lead = i - 1 > at && words[i - 1].readings[0].pos === 'adj' ? words[i - 1] : null;
-    if (lead && !(onlyNoun(x) && none(lead, wantedHere(x, i, words)) && none(x, wantedHere(x, i, words)))) return null;                    // the adjective before it says enough, unless both are wrong
+    const lead = i - 1 > at && words[i - 1].readings[0].pos === 'adj' ? words[i - 1] : null, wanted = lead ? wantedHere(x, i, words) : [];
+    if (lead && !(onlyNoun(x) && wanted.length && lacks(wanted) && !wanted.some(c => casesHere(lead, i - 1, words).has(c)))) return null;      // the adjective before it says enough, unless both are wrong
     if (could(x).every(r => EITHER.test(r.word))) return null;
-    const objects = ['ACC', 'VOC', ...(mine(v) ? ['NOM'] : [])], asked = asks.filter(c => CASE_NAME[c]);
+    const alone = settled(words, verb), objects = ['ACC', 'VOC', ...(alone ? ['NOM'] : [])], asked = asks.filter(c => CASE_NAME[c]);
     // Tu się łapie taksówkę: nobody in particular does it, and what it is done to stays the object
     if (/ się$/.test(name) && /\.3sg(\.n)?$/.test(v.key) && PL.takesObject(v.word) && only(x, ['ACC']) && !words.slice(0, i).some((y, k) => is.nominal(y.readings[0]) && caseOf(y.readings[0]) === 'NOM' && !words.slice(k + 1, i + 1).some(z => z.breaks))) return null;
     if (asked.length) {
-      if ((LATER.test(name) && !mine(v)) || !only(x, objects) || !none(x, asked)) return null;
+      // Interesuję się muzyka: of a musician? A genitive needs something it belongs to.
+      const stray = onlyNoun(x) && !asked.some(c => /GEN|ACC/.test(c)) && between.every(y => BETWEEN.test(norm(y.t))) && !(next(words, i) && is.nominal(words[i + 1].readings[0])) && !(next(words, i) && words[i + 1].readings[0].key === 'inf');
+      if ((LATER.test(name) && !mine(v)) || !within(stray && alone ? [...objects, 'GEN'] : objects) || !lacks(asked)) return null;
       // Whom it is done to stands there already: Życzę ci | szczęście
       const parts = (PL.frameOf(name) || '').split(' ').map(t => PART[t]).filter(Boolean), given = between.map(y => caseOf(y.readings[0]));
       const want = parts.length ? parts.filter(([c]) => !given.includes(c)) : asked.map(c => [c]);
       if (!want.length) return null;
       return { kind: 'case', want: want.map(([c]) => c), by: name, why: `*${name}* wants the ${list(want.map(([c, who]) => CASE_NAME[c] + (parts.length > 1 ? ` (${who})` : '')))}`, rule: `${(want.find(([c]) => c !== 'ACC') || want[0])[0]}:verbs` };
     }
+    // Nie ma mleko. But: Nie ma mama czasu, where what she lacks comes after her
+    if (absent) return ofNoun || /^(gorąco|zimno|ciepło|ciemno|jasno|sporo)$/.test(norm(x.t)) || words.slice(Math.max(0, at - 4), at).some(y => norm(y.t) === 'to') || !within(['NOM', 'ACC', 'VOC']) || words.slice(i + 1).some((y, k) => !words.slice(i + 1, i + 2 + k).some(z => z.breaks) && y !== N && is.nominal(y.readings[0]) && !y.had.gov && caseOf(y.readings[0]) === 'GEN') ? null
+      : { kind: 'case', want: ['GEN'], by: `nie ${verb.t}`, why: `What there is none of stands in the genitive after *nie ${norm(verb.t)}*`, rule: 'GEN:nie-ma' };
     if (be) {
-      return /^(pres|past|fut|cond)\.1/.test(v.key) && onlyNoun(x) && only(x, ['NOM', 'VOC']) ? { kind: 'case', want: ['INS'], by: 'być', why: 'What somebody is stands in the instrumental', rule: 'INS:byc' } : null;
+      return alone && !negated && onlyNoun(x) && only(x, ['NOM', 'VOC']) && (/^(pres|past|fut|cond)\.1/.test(v.key) || PL.isPerson(x)) ? { kind: 'case', want: ['INS'], by: 'być', why: 'What somebody is stands in the instrumental', rule: 'INS:byc' } : null;
     }
     if (/^(iść|jecha|jeździć|lecieć|lata|płyną|pływać|wraca|wróci|podróżować)|(jecha|jeżdża)ć$/.test(v.word) && could(x).every(r => VEHICLE.test(r.word)) && only(x, objects)) {
       return { kind: 'case', want: ['INS'], by: name, why: 'What you travel by stands in the instrumental', rule: 'INS:means' };
@@ -183,14 +262,50 @@
     if (negated) {
       const said = words.slice(Math.max(0, at - 2), at).map(y => norm(y.t));
       const denied = v.key !== 'inf' ? said[said.length - 1] === 'nie' : said[0] === 'nie' && is.verb(words[at - 1].readings[0]);
-      return denied && only(x, objects) ? { kind: 'case', want: ['GEN'], by: 'nie', why: 'After *nie* the object turns into the genitive', rule: 'GEN:negation' } : null;
+      return denied && within(objects) ? { kind: 'case', want: ['GEN'], by: 'nie', why: 'After *nie* the object turns into the genitive', rule: 'GEN:negation' } : null;
     }
-    const both = onlyNoun(x) || (onlyNoun(words[i + 1]) && only(words[i + 1], ['NOM', 'VOC']));      // polska kuchnia: two nominatives
-    if (/^(pres|past|fut|cond)\.1/.test(v.key) && both && only(x, ['NOM', 'VOC']) && !ofNoun) return { kind: 'case', want: ['ACC'], by: name, why: `The object of *${name}* stands in the accusative`, rule: /^m[12]$/.test((PL.LEX[bare(x.readings[0].word)] || {}).g) ? 'ACC:anim' : 'ACC:object' };
+    // Lubię kawa. You might be spoken to in the middle of it: Słyszysz mama
+    const said = !/\.2/.test(v.key) || !PL.isPerson(N || x) || v.word === 'mieć';
+    if (alone && said && within(['NOM', 'VOC']) && !ofNoun) return { kind: 'case', want: ['ACC'], by: name, why: `The object of *${name}* stands in the accusative`, rule: alive((N || x).readings[0]) ? 'ACC:anim' : 'ACC:object' };
     return null;
   }
 
-  const next = (words, i) => words[i + 1] && !words[i + 1].breaks;
+  // Lubię kawę i herbata; Kupuję chleb, masło i woda: what is joined on stands in the same case. Unless it does
+  // something itself: Mam psa i kot śpi.
+  function joined(x, i, words) {
+    if (x.breaks || !words[i - 1] || !/^(i|oraz|lub|albo|ani)$/.test(norm(words[i - 1].t)) || !onlyNoun(x) || !only(x, ['NOM', 'VOC']) || loose(x) || measures(x) || capital(x)) return null;
+    for (let k = i + 1; words[k] && !words[k].starts; k++) if (is.verb(words[k].readings[0])) return null;
+    let k = i - 2;
+    while (words[k] && onlyNoun(words[k]) && words[k].breaks && words[k - 1] && onlyNoun(words[k - 1])) k--;
+    const A = words[k];
+    if (!A || !onlyNoun(A) || caseOf(A.readings[0]) === 'NOM' && !cases(A).has('ACC') && !(afterVerb(A, k, words) || afterPreposition(A, k, words))) return null;
+    const { gov, verb } = A.had, f = afterVerb(A, k, words) || afterPreposition(A, k, words) || matching(A, k, words);
+    if (f && f.want) return { ...f, why: `It is joined to *${A.t}* and takes the same case, the ${CASE_NAME[f.want[0]]}` };
+    const c = gov ? caseOf(A.readings[0]) : verb && settled(words, verb) ? wantedHere(A, k, words)[0] : null;
+    if (!c || c === 'NOM' || !cases(A).has(c) || (gov && !gov.cases.includes(c))) return null;
+    return { kind: 'case', want: [c], by: A.t, why: `It is joined to *${A.t}* and takes the same case, the ${CASE_NAME[c]}`, rule: gov ? PL.prepRule(gov.word, c) : c === 'ACC' ? (alive(x.readings[0]) ? 'ACC:anim' : 'ACC:object') : c === 'GEN' && A.had.negated ? 'GEN:negation' : `${c}:verbs` };
+  }
+
+  // Kocham ty, Widzę on, Pomagam ona: a pronoun left as the dictionary has it. Idę ja: that is emphasis.
+  const SHORT = { ja: 'mnie mnie mi mną', ty: 'cię cię ci tobą', on: 'go go mu nim', ona: 'jej ją jej nią', ono: 'go je mu nim', my: 'nas nas nam nami', wy: 'was was wam wami', oni: 'ich ich im nimi', one: 'ich je im nimi' };
+  function pronoun(x, i, words) {
+    const w = norm(x.t), { verb, gov, asks, be, negated, many } = x.had, N = next(words, i) ? words[i + 1] : null;
+    // Idę do go, dla jego: after a preposition the longer form, with its n-
+    // But: lepszy od jego, his; zamiast mi pomóc; grać w go.
+    const his = /^(jego|jej|ich)$/.test(w);
+    if (gov && !/^(zamiast|w)$/.test(gov.word) && /^(go|jego|mu|jemu|jej|ją|ich|im|cię|ci|mi)$/.test(w) && words[i - 1].readings[0].kind === 'prep' && !(his && (/^(od|z|na|niż)$/.test(gov.word) || (N && (is.nominal(N.readings[0]) || !N.readings[0].sure))))) {
+      const L = PL.LEX[(x.readings.find(r => r.pos === 'pron') || {}).word], want = L ? likelyAfter(x, i, words) : [];
+      const now = [...new Set(want.flatMap(c => (L.forms[c] || []).filter(f => (/^(ja|ty)$/.test(L.lemma) ? !/^(mi|ci|cię)$/.test(f) : f[0] === 'n')).slice(0, 1)))].slice(0, 2);
+      return now.length && !now.includes(w) ? { kind: 'case', now, by: gov.word, why: `After *${gov.word}* a pronoun takes its longer form`, rule: /^n/.test(now[0]) ? 'PRON:n-forms' : 'PRON:short' } : null;
+    }
+    if (!SHORT[w] || !verb || gov || be || many || !verb.readings[0].sure || verb.readings[0].kind !== 'form' || !settled(words, verb)) return null;
+    const v = verb.readings[0], at = words.indexOf(verb), name = x.had.name || PL.dictionaryForm(verb), who = (v.key === 'inf' && verb.had.verb ? verb.had.verb.readings[0].key : v.key).split('.')[1];
+    if (who === WHO[w][0] || words.slice(at + 1, i).some(y => !BETWEEN.test(norm(y.t)))) return null;
+    for (let k = i + 1; words[k] && !words[k].breaks; k++) if (is.finite(words[k].readings[0])) return null;              // Myślę on wie: a comma is missing, no case
+    const asked = asks.filter(c => CASE_NAME[c]), c = asked.find(y => y !== 'ACC') || (/ się$/.test(name) || !PL.takesObject(v.word) ? asked[0] : negated ? 'GEN' : 'ACC');
+    if (!c || c === 'NOM') return null;
+    return { kind: 'case', now: [SHORT[w].split(' ')[['GEN', 'ACC', 'DAT', 'INS'].indexOf(c)]].filter(Boolean), by: name, why: c === 'GEN' && negated ? 'After *nie* the object turns into the genitive' : `The object of *${name}* stands in the ${CASE_NAME[c]}`, rule: 'PRON:short' };
+  }
 
   // nowy książka: no way for the two to stand in the same case, number and gender. Left out are adjectives
   // that bring something of their own (pełny wody) and those that stand alone (o szóstej).
@@ -199,8 +314,14 @@
   const ALONE = /^((inn|niektó|niejedn|poszczegó).*(i|ych|ym|ymi|rzy)|każdego|każdemu|żadnego|innego|innemu)$/;
   function adjective(x, i, words) {
     const N = words[i + 1], P = x.breaks ? null : words[i - 1];
-    if (!next(words, i) || !sure(x) || (loose(x) && !points(x)) || !could(x).every(r => r.pos === 'adj' && PL.LEX[bare(r.word)] && r.key !== 'po') || !onlyNoun(N) || loose(N) || (x.had.be && !x.had.gov && caseOf(N.readings[0]) !== 'NOM') || capital(N) || N.digits) return null;
-    if (could(x).some(r => FREE.test(r.word) || is.counts(r) || fromVerb(r))) return null;
+    if (!next(words, i) || !sure(x) || !onlyNoun(N) || loose(N) || capital(N) || N.digits) return null;
+    // długi włosy: right before a noun that is no genitive it can hardly be a noun itself, debts
+    const mostly = x.readings[0].pos === 'adj' && !cases(N).has('GEN') ? could(x).filter(r => r.pos === 'adj') : could(x), one = ONE.test(norm(x.t)) && (x.had.gov || x.had.verb) && !(P && is.counts(P.readings[0]));      // trzydzieści jeden dni
+    if ((loose(x) && !points(x) && !one) || !mostly.every(r => r.pos === 'adj' && PL.LEX[bare(r.word)] && r.key !== 'po')) return null;
+    if (x.had.be && !x.had.gov && caseOf(N.readings[0]) !== 'NOM') {      // Jest dobry lekarzem
+      return only(N, ['INS']) && PL.isPerson(N) && none(x, ['INS']) && !FREE.test(x.readings[0].word) && !fromVerb(x.readings[0]) ? { kind: 'case', want: ['INS'], by: N.t, why: `It has to match *${N.t}*: ${CASE_NAME.INS}`, rule: 'INS:byc' } : null;
+    }
+    if (mostly.some(r => FREE.test(r.word) || (is.counts(r) && !one) || fromVerb(r))) return null;
     if (ALONE.test(norm(x.t)) || caseOf(N.readings[0]) === 'INS' && measures(N) || /^czasy$/.test(norm(N.t))) return null;      // inni autobusem; stare jesienią; ostatnimi czasy
     if (x.had.gov && LANGUAGE.test(x.readings[0].word)) return null;                                                    // w niemieckim: in German
     if (P && norm(P.t) === 'za' && norm(x.t) === 'złe') return null;                                                  // mieć komuś za złe
@@ -209,10 +330,10 @@
     const after = P && /^(i|oraz|lub|albo|czy|ani)$/.test(norm(P.t)) && !P.breaks ? words[i - 2] : null;
     if (after && after.readings.some(a => a.pos === 'adj' && x.readings.some(b => cell(a) === cell(b)))) return null;
     if (P && P.readings.some(n => n.pos === 'noun' && PL.LEX[n.word] && x.readings.some(a => matches(a, n)))) return null;
-    if (could(N).some(n => could(x).some(a => matches(a, n)))) return null;
+    if (could(N).some(n => mostly.some(a => matches(a, n)))) return null;
     // Which of the two is wrong? The one that is not in the case the words before them ask for.
     const wanted = wantedHere(x, i, words), right = could(N).filter(r => wanted.includes(caseOf(r))), n = right[0] || N.readings[0];
-    if (wanted.length && !right.length && could(x).some(a => wanted.includes(caseOf(a)) && [slotOf(n), slotOf(n) === 'p' ? 'v' : null].includes(cell(a).split('.')[0]))) return null;      // nowy samochodu: see matching()
+    if (wanted.length && !right.length && mostly.some(a => wanted.includes(caseOf(a)) && [slotOf(n), slotOf(n) === 'p' ? 'v' : null].includes(cell(a).split('.')[0]))) return null;      // nowy samochodu: see matching()
     if (norm(x.t) === 'tą' && caseOf(n) === 'ACC') return { kind: 'agree', by: N.t, now: ['tę'], why: 'Written Polish has *tę* before an accusative; *tą* is common in speech', rule: 'ADJ:agree' };
     // na stary biuro: na takes the accusative too, so the noun may be right as it stands
     const asItIs = right.length || !wanted.length || (x.had.gov && x.had.gov.cases.includes(caseOf(n)) && !afterPreposition(N, i + 1, words));
@@ -224,7 +345,7 @@
   function wantedHere(x, i, words) {
     const { gov, verb, asks, negated, be, many, ofNoun } = x.had;
     if (gov) return likelyAfter(x, i, words);
-    if (!verb || many || ofNoun || be || !mine(verb.readings[0]) || !verb.readings[0].sure) return [];
+    if (!verb || many || ofNoun || be || !verb.readings[0].sure || !settled(words, verb)) return [];
     const asked = asks.filter(c => CASE_NAME[c]);
     return asked.length ? asked : [negated ? 'GEN' : 'ACC'];
   }
@@ -245,34 +366,72 @@
 
   /* ── The verb and who does it ── */
 
-  const WHO = { ja: ['1sg'], ty: ['2sg'], my: ['1pl'], wy: ['2pl'], on: ['3sg', 'm'], ona: ['3sg', 'f'], ono: ['3sg', 'n'], oni: ['3pl', 'v'], one: ['3pl', 'p'] };
-  const fits = (r, [who, g]) => { const [, p, sex] = (r.key || '').split('.'); return p === who && (!g || !sex || sex === g); };
-
+  // Is it a finite verb and nothing else? Był could be "former", but hardly right after a subject.
+  const onlyVerb = x => sure(x) && is.finite(x.readings[0]) && could(x).every(r => (is.finite(r) && PL.LEX[r.word]) || r.word === 'były');
+  const doing = x => could(x).filter(is.finite);
   function person(x, i, words) {
-    if (x.breaks || !sure(x) || !could(x).every(r => is.finite(r) && PL.LEX[r.word])) return null;
-    let j = i - 1;
-    while (j >= 0 && !words[j + 1].breaks && /^(nie|się|już|też|zawsze|nigdy|często|teraz|bardzo|jeszcze|dziś|dzisiaj|jutro|wczoraj)$/.test(norm(words[j].t))) j--;
-    if (j < 0 || words[j + 1].breaks) return null;
-    // the rest of the clause: mój kolega i ja; gdzieś ty był (the person sits on another word)
-    const S = words[j], before = [];
-    for (let k = j; k > 0 && !words[k].breaks; k--) before.push(norm(words[k - 1].t));
-    if (before.some(w => /^(i|a|oraz|lub|albo|z|ze|ani|czy|niż|jak|jako|to|co|plus|gdyby)$/.test(w))) return null;
-    const p = norm(S.t), r = x.readings[0], L = PL.LEX[r.word];
-    if (j > 0 && !S.breaks && is.counts(words[j - 1].readings[0])) return null;      // trzy kot śpią: the noun is wrong, not the verb
-    let who = WHO[p];
-    if (r.word === 'być' && !who && words.slice(0, j).some((y, k) => is.finite(y.readings[0]) && !words.slice(k + 1, j + 1).some(z => z.breaks))) return null;      // ludzie, którzy łamią prawo | są karani
-    if (!who && onlyNoun(S) && !loose(S) && !measures(S) && only(S, r.word === 'być' ? ['NOM', 'ACC', 'VOC'] : ['NOM', 'VOC']) && cases(S).has('NOM') && could(S).every(y => /^sg\./.test(y.key)) && !S.had.gov) who = ['3sg', slotOf(S.readings[0])];
-    if (!who || could(x).some(y => fits(y, who))) return null;
-    const [t, , sex] = r.key.split('.');
+    if (x.breaks || !onlyVerb(x)) return null;
+    const doer = subjectOf(words, i);
+    if (!doer || doing(x).some(y => doer.who.some(w => fits(y, w)))) return null;
+    const S = doer.x, p = norm(S.t), r = x.readings[0], L = PL.LEX[r.word], [who] = doer.who, [t, , sex] = r.key.split('.');
     // Książka czytasz: hardly a subject, rather an object left in its dictionary form
     const name = PL.dictionaryForm(x), c = PL.asksOf(name).find(a => CASE_NAME[a]) || (/ się$/.test(name) || !PL.takesObject(r.word) || r.word === 'być' ? null : 'ACC');
     if (!WHO[p] && mine(r) && !/^m[12]$/.test(PL.LEX[S.readings[0].word].g) && c && !PL.isMotion(r.word) && !LATER.test(name)) {
       return { x: S, kind: 'case', want: [c], by: name, why: `With *${norm(x.t)}* it is the object of *${name}* and stands in the ${CASE_NAME[c]}`, rule: c === 'ACC' ? 'ACC:object' : `${c}:verbs` };
     }
-    if (/^[12]/.test(who[0]) && /^(past|cond)\.3/.test(r.key) && before.some(w => /(ś|m|śmy|ście)$/.test(w))) return null;
+    if (/^[12]/.test(who[0]) && /^(past|cond)\.3/.test(r.key) && doer.before.some(y => /(ś|m|śmy|ście)$/.test(norm(y.t)))) return null;
     const slot = sex ? `.${who[1] || (who[0].endsWith('pl') ? 'v' : 'm')}` : '';
     const now = (L.forms[`${t}.${who[0]}${slot}`] || L.forms[`${t}.${who[0]}`] || []).slice(0, 1);
     return { kind: 'person', by: S.t, now, why: `It has to match *${S.t}*: ${PL.whoIs(who)}`, rule: PL.whyOf({ ...x, readings: [{ ...r, key: `${t}.${who[0]}${slot}` }] }).form };
+  }
+
+  const FEW = /^(dwa|dwie|trzy|cztery|oba|obie|obydwa|obydwie)$/;
+
+  // Gdzie jest moje okulary? To jest moi rodzice. Boli mnie nogi. The subject comes after these, and they have to match it.
+  const AFTER = /^(kosztować|(roz)?boleć|(s)?podobać się|(za)?smakować|przyda(wa)?ć się|(przy)?śnić się|zdarz(ać|yć) się|(za|s)?kończyć się|zacząć się|zaczynać się|wybuch(ać|nąć)|przyjść|przyjechać|należeć się)$/;
+  const UNIT = /^(.*metr|cal|stopa|mila|gram|dekagram|tona|stopień|piętro|przecznica|dolar|funt|jen|grosz|punkt|dekada|pokolenie)$/;
+  const PASS = /^(się|mi|ci|mu|jej|nam|wam|im|mnie|cię|go|ją|nas|was|ich|jego|to|tu|tutaj|tam|już|jeszcze|też|teraz|bardzo|dziś|dzisiaj|zawsze)$/;
+  function comesAfter(x, i, words) {
+    if (!onlyVerb(x) || !doing(x).every(r => /\.3(sg|pl)/.test(r.key)) || !(x.readings[0].word === 'być' || AFTER.test(PL.dictionaryForm(x)))) return null;
+    const r = x.readings[0], be = r.word === 'być', [t, p] = r.key.split('.');
+    for (let k = i; k > 0 && !words[k].breaks; k--) {
+      const y = words[k - 1];
+      if (/^(co|kto|kim|czym|z|ze|i|oraz|albo|lub)$/.test(norm(y.t)) || is.verb(y.readings[0])) return null;
+      if (be ? /^(nie|ile|ilu)$/.test(norm(y.t)) || AMOUNT.test(norm(y.t)) || (is.nominal(y.readings[0]) && !y.had.gov && norm(y.t) !== 'to') : norm(y.t) !== 'ile' && is.nominal(y.readings[0]) && !y.had.gov && caseOf(y.readings[0]) === 'NOM') return null;
+    }
+    let j = i + 1;
+    while (words[j] && !words[j].breaks && PASS.test(norm(words[j].t))) j++;
+    const from = j;
+    while (words[j] && !words[j].breaks && sure(words[j]) && (FEW.test(norm(words[j].t)) || (words[j].readings[0].pos === 'adj' && !is.counts(words[j].readings[0])))) j++;
+    const N = words[j], some = words.slice(from, j);
+    if (!N || N.breaks || !onlyNoun(N) || loose(N) || measures(N) || could(N).some(is.time) || N.digits || UNIT.test(N.readings[0].word) || BIG.test(N.readings[0].word)) return null;
+    if (some.some(a => FREE.test(a.readings[0].word) || fromVerb(a.readings[0])) || (be && !some.length && cases(N).has('GEN')) || (words[j + 1] && norm(words[j + 1].t) === 'temu')) return null;      // To jest warte uwagi.
+    if (jolly(N)) return null;
+    const subjects = could(N).filter(n => caseOf(n) === 'NOM' && some.every(a => is.counts(a.readings[0]) || a.readings.some(b => matches(b, n))));
+    if (!subjects.length || subjects.some(n => doing(x).some(y => fits(y, [cell(n).startsWith('sg') ? '3sg' : '3pl', slotOf(n)])))) return null;
+    // Są mama i tata; Była mama z dziećmi
+    for (let k = j + 1; words[k] && !words[k].starts; k++) if (/^(i|oraz|z|ze|a|albo|lub|ani)$/.test(norm(words[k].t)) || words[k].breaks) return null;
+    const n = subjects[0], who = [cell(n).startsWith('sg') ? '3sg' : '3pl', slotOf(n)], forms = PL.LEX[r.word].forms;
+    return { kind: 'person', by: N.t, now: (forms[`${t}.${who.join('.')}`] || forms[`${t}.${who[0]}`] || []).slice(0, 1), why: `It has to match *${N.t}*: ${PL.whoIs(who)}`, rule: PL.whyOf({ ...x, readings: [{ ...r, key: forms[`${t}.${who.join('.')}`] ? `${t}.${who.join('.')}` : `${t}.${who[0]}` }] }).form };
+  }
+
+  // Ona jest głodny, Dom jest duża, Byłem zmęczona: what is said of somebody takes their gender.
+  const STATE = /^(być|czuć się|poczuć się|wydawać się|zrobić się|zostać)$/;
+  const HOW = /^(bardzo|tak|dość|dosyć|całkiem|zupełnie|prawie|zbyt|za|trochę|naprawdę|strasznie|okropnie|coraz|bardziej|najbardziej|równie|wciąż|nadal|wczoraj|kiedyś)$/;
+  function predicate(x, i, words) {
+    const V = x.had.verb, N = next(words, i) ? words[i + 1] : null;
+    if (x.breaks || !V || x.had.gov || x.had.many || !sure(x) || !could(x).every(r => r.pos === 'adj') || !cases(x).has('NOM') || is.counts(x.readings[0]) || /^(ten|to|taki|jaki|który|czyj)$/.test(x.readings[0].word) || norm(x.t) === 'samo') return null;
+    const v = V.readings[0], at = words.indexOf(V), name = PL.dictionaryForm(V);
+    if (!v.sure || !is.finite(v) || !STATE.test(name) || (N && (is.nominal(N.readings[0]) || !N.readings[0].sure))) return null;
+    if (words.slice(at + 1, i).some(y => !HOW.test(norm(y.t)) && !BETWEEN.test(norm(y.t)))) return null;
+    const S = subjectOf(words, at), [t, p, g] = v.key.split('.');
+    const from = S && S.who.some(w => w[0] === p) ? S.who.filter(w => w[0] === p && w[1]).map(w => w[1]) : [];
+    const slots = from.length ? from : g ? [g] : /pl/.test(p) ? ['v', 'p'] : /^3/.test(p) ? [] : ['m', 'f'];
+    if (!slots.length || (g === 'n' && !from.length) || could(x).some(a => slots.includes(cell(a).split('.')[0]) && caseOf(a) === 'NOM')) return null;
+    if (!from.length && words.slice(0, at).some((y, k) => !words.slice(k + 1, at + 1).some(z => z.breaks) && is.nominal(y.readings[0]) && !y.had.gov)) return null;      // who it is about stands there after all, only not clearly
+    const L = PL.LEX[bare(x.readings[0].word)], prefix = /^(pp|pa)\./.test(x.readings[0].key || '') ? `${x.readings[0].key.split('.')[0]}.` : '';
+    const now = [...new Set(slots.flatMap(s => (L && L.forms[`${prefix}${s}.NOM`] || []).slice(0, 1)))].slice(0, 2);
+    return now.length ? { kind: 'agree', by: from.length ? S.x.t : V.t, now, why: `It is said of *${from.length ? S.x.t : V.t}*: ${list(slots.join('') === 'vp' ? ['plural'] : slots.map(s => PL.ADJ_SLOT_WORDS[s]))}`, rule: 'ADJ:agree' } : null;
   }
 
   // pięć koty, pięć książki, dużo czas
@@ -281,6 +440,7 @@
   function counted(x, i, words) {
     const { many } = x.had, amount = many && /^(dużo|mało|wiele|mnóstwo)$/.test(norm(many.t));
     const years = many && norm(x.t) === 'lata';                        // which is "flies" as well
+    if (norm(x.t) === 'lata' && x.had.verb && x.had.verb.readings[0].word === 'mieć' && !x.had.gov && words.some((y, k) => k < i && norm(y.t) === 'ile' && !words.slice(k + 1, i + 1).some(z => z.breaks))) return { kind: 'count', want: ['GEN'], by: 'ile', now: ['lat'], why: 'After *ile* comes the genitive plural', rule: 'GEN:quantity' };
     const plural = many && !many.had.gov && counts(many) && (onlyNoun(x) || years) && !could(x).some(r => cell(r) === 'pl.GEN');
     if (!many || !(onlyNoun(x) || years) || x.breaks || !(plural || only(x, ['NOM', 'ACC', 'VOC'])) || capital(x) || loose(x)) return null;
     if (!amount && !(sure(many) && is.number(many.readings[0]) && many.readings.every(r => !is.counts(r) || /NOM|ACC|VOC/.test(caseOf(r))))) return null;
@@ -294,7 +454,6 @@
   }
 
   // dwa siostry, dwie koty, trzy książek. What stands before the number could be what it numbers: rozdział dwa.
-  const FEW = /^(dwa|dwie|trzy|cztery|oba|obie|obydwa|obydwie)$/;
   function few(x, i, words) {
     const N = next(words, i) ? words[i + 1] : null, before = x.breaks ? null : words[i - 1];
     if (!FEW.test(norm(x.t)) || !N || !onlyNoun(N) || capital(N) || loose(N) || could(N).some(r => r.word === 'procent') || only(N, ['INS']) || (before && before.readings[0].pos === 'noun')) return null;
@@ -313,7 +472,6 @@
   }
 
   // Pięć osób czekały, Dwa koty śpi: a number for a subject. Only verbs that take no object, or it might be one.
-  const noObject = v => { const asks = PL.asksOf(v); return !PL.takesObject(v) || (asks.length > 0 && asks.every(a => / /.test(a))); };
   function countedSubject(x, i, words) {
     if (!sure(x) || !could(x).every(r => is.finite(r) && PL.LEX[r.word] && /\.3/.test(r.key) && noObject(r.word))) return null;
     const S = x.breaks ? null : words[i - 1], num = S && !S.breaks ? words[i - 2] : null, r = x.readings[0], [t, p] = r.key.split('.');
@@ -364,8 +522,9 @@
 
   function place(x, i, words) {
     if (norm(x.t) !== 'się' || !i) return null;
-    if (norm(words[i - 1].t) === 'nie' && !x.breaks && words[i + 1] && !words[i + 1].breaks && is.finite(words[i + 1].readings[0])) return { kind: 'place', now: [], why: '*się* never comes straight after *nie*: it goes before it, or after the verb', rule: null };
-    return sieLast(words, i) === 'odd' ? { kind: 'place', now: [], why: '*się* does not like to come last: here it goes before the verb', rule: null } : null;
+    if (norm(words[i - 1].t) === 'nie' && !x.breaks && words[i + 1] && !words[i + 1].breaks && is.finite(words[i + 1].readings[0])) return { kind: 'place', now: [], fix: { from: words[i - 1], to: words[i + 1], text: `się nie ${norm(words[i + 1].t)}` }, why: '*się* never comes straight after *nie*: it goes before it, or after the verb', rule: null };
+    const from = !words[i - 1].breaks && words[i - 2] && norm(words[i - 2].t) === 'nie' ? i - 2 : i - 1;
+    return sieLast(words, i) === 'odd' ? { kind: 'place', now: [], fix: { from: words[from], to: x, text: ['się', ...words.slice(from, i).map(y => norm(y.t))].join(' ') }, why: '*się* does not like to come last: here it goes before the verb', rule: null } : null;
   }
 
   function letter(x) {
@@ -381,12 +540,17 @@
 
   function proof(text) {
     const words = text.tokens.filter(x => x.readings);
-    return words.map((x, i) => {
-      if (x.digits) return null;      // 10 lat: what the number asks for is not in the words
-      const f = letter(x) || sound(x, i, words) || person(x, i, words) || afterPreposition(x, i, words) || matching(x, i, words) || counted(x, i, words) || few(x, i, words) || countedSubject(x, i, words) || adjective(x, i, words) || afterVerb(x, i, words) || which(x, i, words) || place(x, i, words);
+    const found = (f, x) => {
       if (!f) return null;
-      const y = f.x || x;
-      return { now: f.now || [...new Set(f.want.flatMap(c => inCase(y, c, next(words, words.indexOf(y)) ? words[words.indexOf(y) + 1] : null)))], ...f, x: y };
+      const y = f.x || x, k = words.indexOf(y);
+      return { now: f.now || [...new Set(f.want.flatMap(c => inCase(y, c, next(words, k) ? words[k + 1] : null)))], ...f, x: y };
+    };
+    // Up to here in the sentence, has anything been said that a locative could hang on?
+    words.reduce((held, x) => { const on = (held && !x.starts) || (x.readings[0].kind === 'prep' && 'LOC' in (x.readings[0].cases || {})); x.placeless = !on; return on; }, false);
+    return words.map((x, i) => {
+      if (x.digits) return found(PL.typical(x, i, words), x);      // 10 lat: what the number asks for is not in the words
+      const f = letter(x) || sound(x, i, words) || PL.typical(x, i, words) || person(x, i, words) || comesAfter(x, i, words) || predicate(x, i, words) || pronoun(x, i, words) || afterPreposition(x, i, words) || matching(x, i, words) || counted(x, i, words) || few(x, i, words) || countedSubject(x, i, words) || adjective(x, i, words) || afterVerb(x, i, words) || joined(x, i, words) || which(x, i, words) || place(x, i, words);
+      return found(f, x);
     }).filter(Boolean).filter((f, i, all) => all.findIndex(g => g.x === f.x) === i)      // one finding a word
       .map((f, i, all) => {
         // Jaki książka czytasz: the noun turns into książkę, and the adjective follows it.
@@ -396,8 +560,37 @@
       });
   }
 
+  // The text with the first suggestion of every finding put in, and then read again: with its nie back, Nikt zna odpowiedź
+  // still wants another case. → [{ t, now }], now where it has changed
+  function putRight(said) {
+    let t = said.normalize('NFC'), marks = [];
+    for (let round = 0; round < 3; round++) {
+      const text = PL.analyze(t), edits = [], at = new Map();
+      text.tokens.reduce((n, x) => { at.set(x, n); return n + x.t.length + (x.dot || '').length; }, 0);
+      const put = (x, y, now) => {
+        const from = at.get(x), to = at.get(y) + y.t.length;
+        if (now && !edits.some(e => from < e.to && e.from < to)) edits.push({ from, to, now: capital(x) ? now[0].toLocaleUpperCase('pl') + now.slice(1) : now });
+      };
+      const odd = proof(text);
+      odd.filter(f => !f.fix).forEach(f => put(f.x, f.x, f.now[0]));
+      odd.filter(f => f.fix).forEach(f => put(f.fix.from, f.fix.to, f.fix.text));
+      if (!edits.length) break;
+      edits.sort((e, f) => f.from - e.from).forEach(({ from, to, now }) => {
+        const more = now.length - (to - from);
+        t = t.slice(0, from) + now + t.slice(to);
+        marks = marks.filter(([a, b]) => b <= from || a >= to).map(([a, b]) => (a >= to ? [a + more, b + more] : [a, b])).concat([[from, from + now.length]]);
+      });
+    }
+    const out = [];
+    let n = 0;
+    marks.sort((a, b) => a[0] - b[0]).forEach(([a, b]) => { out.push({ t: t.slice(n, a) }, { t: t.slice(a, b), now: true }); n = b; });
+    return out.concat({ t: t.slice(n) }).filter(y => y.t);
+  }
+
   // "she", "I", "they (men)": who a verb form is about
   const whoIs = ([p, g]) => (p === '3sg' && g ? { m: 'he', f: 'she', n: 'it' }[g] : { '1sg': 'I', '2sg': 'you', '3sg': 'he or she', '1pl': 'we', '2pl': 'you all', '3pl': 'they' }[p]);
 
-  Object.assign(PL, { proof, sieLast, whoIs, ADJ_SLOT_WORDS: { m: 'masculine', f: 'feminine', n: 'neuter', v: 'men, plural', p: 'plural' } });
+  // What typical.js looks with.
+  Object.assign(proof, { matches, could, sure, cases, only, onlyNoun, loose, measures, inCase, subjectOf, settled, next, onlyVerb, capital, BETWEEN });
+  Object.assign(PL, { proof, putRight, sieLast, whoIs, ADJ_SLOT_WORDS: { m: 'masculine', f: 'feminine', n: 'neuter', v: 'men, plural', p: 'plural' } });
 })();

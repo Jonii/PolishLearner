@@ -216,6 +216,12 @@ const PL = (() => {
     addLex(lemma, { pos: 'noun', g: d.g, m: d.m, cls: d.cls || null, note: d.note || '', forms, hidden: !!d.hidden, extra: !!d.extra });
   }
 
+  // Do its plural forms go with men? rodzice have no singular to show it, but their accusative is their genitive.
+  function menOf(L) {
+    const [n, g, a] = ['NOM', 'GEN', 'ACC'].map(c => (L.forms[`pl.${c}`] || [])[0]);
+    return L.g === 'm1' || (L.g === 'pt' && !!a && a === g && a !== n);
+  }
+
   // Pronouns use the same layout as nouns (sg = the only row).
   function pronoun(lemma, d) {
     const forms = {};
@@ -522,7 +528,7 @@ const PL = (() => {
     module, groups: groupList, rules: ruleSet, reasons, finnish, noun, pronoun, adj, verb, pattern, items, nest,
     phrases: phraseList, scenes: list => { PL.SCENES.push(...list); }, affixes,
     // helpers
-    norm, unnumbered, stripDiacritics, hash, esc, md, formLabel, goesWith, formSense, adjForms, verbForms, impersonal, graded,
+    norm, unnumbered, menOf, stripDiacritics, hash, esc, md, formLabel, goesWith, formSense, adjForms, verbForms, impersonal, graded,
   };
 })();
 

@@ -425,6 +425,13 @@
     return N && ((words[i].had && words[i].had.be) || goes(N)) ? asks : null;
   }
 
+  // Tom był chory cały ubiegły tydzień: with something said of him already, this is how long. But: to był cały tydzień.
+  function allThat(words, i, verb) {
+    let j = i;
+    while (words[j] && words[j] !== verb && !/^cał/.test(PL.norm(words[j].t))) j--;
+    return !!words[j] && words[j] !== verb && words.slice(j + 1, i + 3).some(y => y.readings.some(isTime)) && words.slice(words.indexOf(verb) + 1, j).some(y => y.readings[0].pos === 'adj' || !!y.had.gov);
+  }
+
   function score(words) {
     markSoleVerbs(words);
     // What has been said so far in this clause: the last preposition with its cases (and the one the verb
@@ -478,7 +485,7 @@
             if (second && /ACC|NOM/.test(c)) s += c === 'ACC' ? -1.5 : 1;
             else if (asks.includes(c) && !(negated && c === 'ACC')) s += 2.5;
             else if (none) s += { GEN: 2.2, NOM: -1, ACC: -2 }[c] || 0;
-            else if (be) s += { NOM: 1, ACC: -2.5, INS: 1 }[c] || 0;
+            else if (be) s += (allThat(words, i, verb) ? { NOM: -1, ACC: 1 } : { NOM: 1, ACC: -2.5, INS: 1 })[c] || 0;
             else if (verb) s += c === 'NOM' ? (doer ? -0.6 : 0.2) : c === 'ACC' ? (negated ? -1 : wantsObject(asks) || (alone && !(doer && measured) && r.pos !== 'pron' && !howLong(r, nextUp)) ? -0.8 : 0.7) : c === 'GEN' ? (negated ? 1.3 : -0.9) : 0;
             else if (c === 'NOM' && !subject) s += 0.85;
             else if (c === 'GEN' && !prev) s -= 0.8;
@@ -542,7 +549,7 @@
         if (/ się$/.test(r.word) && x.readings.some(y => y.key === r.key && isVerb(y) && !/ się$/.test(y.word))) s += sieBy(words, i) ? 2.5 : -6;
         if (finite(r) && verb && verb.readings[0].key !== 'inf' && !words.slice(words.indexOf(verb) + 1, i).some(y => JOINS.test(PL.norm(y.t)))) s -= 2;      // Przypraw zupę solą
         // Łódź and łódź: a small letter is no city, a capital inside the sentence hardly a boat
-        if (r.word && /^\p{Lu}/u.test(r.word)) s += /^\p{Lu}/u.test(x.t) ? (prev ? 2 : 0) : -3;
+        if (r.word && /^\p{Lu}/u.test(r.word)) s += /^\p{Lu}/u.test(x.t) ? (prev ? 2 : 0) : x.readings.some(o => o.sure && o.word && !/^\p{Lu}/u.test(o.word)) ? -6 : -3;      // idę is hardly Ida
         if (r.word && ((prev && TOGETHER[`${PL.norm(prev.t)} ${k}`] === r.word) || (nextUp && TOGETHER[`${k} ${PL.norm(nextUp.t)}`] === r.word))) s += 3;      // na liście: the list, not a letter; staw czoła: no pond
         if (r.word === 'były' && (x.soleVerb || (prev && (PL.norm(prev.t) === 'to' || /^(noun|pron)$/.test(prev.readings[0].pos))))) s -= 8;                       // "was", unless another verb leaves room for "former"
         if (r.kind === 'prep') s += nextUp && !(x.readings.some(y => y.pos === 'noun') && nextUp.readings.every(y => y.kind === 'prep')) ? 0.5 : -2;      // Narysował koło za pomocą kompasu.
@@ -701,7 +708,7 @@
   }
 
   const genderOf = n => (PL.LEX[n.word] || {}).g || 'n';      // a noun of action has none of its own
-  const slotFor = n => { const [num] = (n.slot || n.key).split('.'), g = genderOf(n); return num === 'sg' ? SLOT[g] : g === 'm1' ? 'v' : 'p'; };
+  const slotFor = n => { const [num] = (n.slot || n.key).split('.'), g = genderOf(n); return num === 'sg' ? SLOT[g] : PL.LEX[n.word] && PL.menOf(PL.LEX[n.word]) ? 'v' : 'p'; };
   function agree(words) {
     const isAdj = r => r.pos === 'adj' && !!(r.slot || r.key), isNoun = r => r.pos === 'noun';
     // na łasce srogiej burzy: an adjective with a noun after it belongs there
@@ -719,7 +726,8 @@
       // the adjectives before it, past other adjectives and numbers (moje dwie młodsze siostry), and one after it
       const near = [];
       const itself = j => j > 1 && !words[j - 1].breaks && PL.norm(words[j - 1].t) === 'się' && words[j - 2].readings.some(isDoing);      // zbliżającą się burzę
-      for (let j = i; j > 0 && !words[j].breaks && (words[j - 1].readings.some(isAdj) || counts(words[j - 1].readings[0]) || itself(j)); j--) if (words[j - 1].readings.some(isAdj)) near.push(words[j - 1]);
+      const ends = j => j < i && /^cał/.test(PL.norm(words[j].t)) && !/^(ten|mój|twój|swój|nasz|wasz)$/.test(words[j - 1].readings[0].word || '');      // był chory | cały dzień
+      for (let j = i; j > 0 && !words[j].breaks && !ends(j) && (words[j - 1].readings.some(isAdj) || counts(words[j - 1].readings[0]) || itself(j)); j--) if (words[j - 1].readings.some(isAdj)) near.push(words[j - 1]);
       if (words[i + 1] && !words[i + 1].breaks && words[i + 1].readings.some(isAdj) && !goesOn(i + 1) && !/^(prawa|dobra|zła)$/.test(PL.norm(words[i + 1].t)) && !(PL.norm(words[i + 1].t) === 'to' && words[i + 2] && !words[i + 2].breaks && words[i + 2].readings.some(r => r.key === 'inf'))) near.push(words[i + 1]);      // not: znajomość prawa, w stanie | to zrobić
       near.forEach(A => {
         // Widzowie śmiali się: nobody bold; dostaną dużą zniżkę: they will get, no participle

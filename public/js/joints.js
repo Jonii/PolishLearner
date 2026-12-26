@@ -38,7 +38,7 @@
 
   function isPerson(x) {
     const r = best(x), w = r.word || '', L = PL.LEX[w] || {};
-    if (L.g === 'm1' || WOMEN.test(w) || x.name) return true;
+    if ((L.g && PL.menOf(L)) || WOMEN.test(w) || x.name) return true;
     if (L.g === 'f') return /^\p{Lu}.*a$/u.test(w) ? /name/.test(L.m || '') : (PL.MEMBER[w] || [PL.wordRow(w)]).some(m => m && (m.rules || []).includes('SFX:fem'));      // aktorka
     return /^(nikt|ktoś|ktokolwiek)$/.test(w) || (r.pos === 'adj' && slot(r) === 'v');
   }
@@ -465,5 +465,5 @@
     });
   }
 
-  Object.assign(PL, { relate, joints, misfit });
+  Object.assign(PL, { relate, joints, misfit, isPerson });
 })();

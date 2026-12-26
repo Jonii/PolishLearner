@@ -1,0 +1,95 @@
+// Mistakes that follow a pattern (js/typical.js): each must be found and put right, and good Polish that looks like it left alone.
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { PL } = require('../tools/load').content();
+
+const right = s => PL.putRight(s).map(p => p.t).join('');
+const pairs = list => Object.entries(list).forEach(([s, want]) => assert.equal(right(s), want));
+const fine = list => list.forEach(s => assert.equal(right(s), s));
+
+test('two verbs in a row', () => {
+  pairs({
+    'Muszę kupuję mleko.': 'Muszę kupować mleko.',
+    'Chcemy idziemy na plażę.': 'Chcemy iść na plażę.',
+    'Jestem uczę się polskiego.': 'Uczę się polskiego.',
+    'Moja ciocia jest pracuje w banku.': 'Moja ciocia pracuje w banku.',
+    'Jutro będę napisać list.': 'Jutro będę pisać list.',
+    'W sobotę będziemy zrobimy porządek.': 'W sobotę zrobimy porządek.',
+    'Jutro będę pracuję do piątej.': 'Jutro będę pracować do piątej.',
+    'Zaczęłam przeczytać tę książkę.': 'Zaczęłam czytać tę książkę.',
+  });
+  fine(['Jeśli chcesz, idź.', 'Kto chce, może iść z nami.', 'Będę musiała zadzwonić do szefa.', 'Będzie padać przez cały tydzień.', 'Lepiej będzie zrobić to jutro.', 'Chcę zacząć od jutra.', 'Będę chciał kupić chleb.', 'Będziemy zmuszeni sprzedać auto.']);
+});
+
+test('nobody, nothing and never keep their nie', () => {
+  pairs({ 'Nikt zna odpowiedź.': 'Nikt nie zna odpowiedzi.', 'Nigdy piję kawy.': 'Nigdy nie piję kawy.', 'Nic rozumiem.': 'Nic nie rozumiem.', 'On ma nic.': 'On nie ma nic.' });
+  fine(['Nikt mi nie pomógł.', 'To jest nic.', 'Pojawił się znikąd.', 'Lepiej późno niż nigdy.', 'Zdało się to na nic.', 'Odszedł bez niczego.', 'Nic dziwnego, że się spóźnił.', 'Był wesoły jak nigdy.']);
+});
+
+test('żeby, and what somebody wants', () => {
+  pairs({ 'Mama chce, żeby Tomek sprząta pokój.': 'Mama chce, żeby Tomek sprzątał pokój.', 'Chcę, że zadzwonisz do babci.': 'Chcę, żebyś zadzwonił do babci.' });
+  fine(['Czy aby na pewno masz klucze?', 'Powiedz mu, żeby zadzwonił.', 'Przyszedłem, żeby ci pomóc.', 'Wiem, że zadzwonisz.', 'Chcę wiedzieć, że mnie słyszysz.']);
+});
+
+test('numbers, ages and hours', () => {
+  pairs({
+    'Jestem trzydzieści lat.': 'Mam trzydzieści lat.',
+    'Moja córka jest 8 lat.': 'Moja córka ma 8 lat.',
+    'Mam 45 lata.': 'Mam 45 lat.',
+    'Kupiłam 3 biletów.': 'Kupiłam 3 bilety.',
+    'Zjadłem 6 kanapki.': 'Zjadłem 6 kanapek.',
+    'Dziś jest 3 maj.': 'Dziś jest 3 maja.',
+    'Wstaję o siedem.': 'Wstaję o siódmej.',
+  });
+  fine(['Od 2 lat uczę się polskiego.', 'Nie mam 2 biletów.', 'Dziecko w wieku 4 lat już mówi.', 'Otwórz książkę na stronie 5.', 'Mieszkam na 3 piętrze.', 'Czekałem 1,5 godziny.', 'Przyjechał 5 maja.', 'Spóźnił się o pięć minut.', 'Jest pięć po ósmej.', 'Mam 32 lata.', 'Mam 22 studentów.']);
+});
+
+test('languages', () => {
+  pairs({ 'Mówię po fiński.': 'Mówię po fińsku.', 'Mówimy polsku w domu.': 'Mówimy po polsku w domu.', 'Uczę się niemiecki.': 'Uczę się niemieckiego.', 'Mieszkam w Polsku.': 'Mieszkam w Polsce.' });
+  fine(['Mówię po polsku i fińsku.', 'Znam polski i fiński.', 'Uczę się języka polskiego.', 'Po polskim obiedzie śpimy.', 'Los firmy wisi na włosku.', 'Szukam mapy Polski.']);
+});
+
+test('this is, who is', () => {
+  pairs({ 'Ten jest mój pokój.': 'To jest mój pokój.', 'Kto jest to?': 'Kto to jest?', 'Co jest twoje imię?': 'Jakie jest twoje imię?', 'Mam sąsiada, kto gra na skrzypcach.': 'Mam sąsiada, który gra na skrzypcach.' });
+  fine(['Ten jest lepszy.', 'Co to jest?', 'Co jest w tej torbie?', 'Wiem, kto to jest.', 'Zapytaj sąsiada, kto dzwonił.', 'Ten, kto pyta, nie błądzi.']);
+});
+
+test('what a verb or an adjective brings along', () => {
+  pairs({
+    'Czekam tramwaj.': 'Czekam na tramwaj.',
+    'Myślę wakacje.': 'Myślę o wakacjach.',
+    'Jadę do pracy z pociągiem.': 'Jadę do pracy pociągiem.',
+    'Piszę z ołówkiem.': 'Piszę ołówkiem.',
+    'Boję ciemności.': 'Boję się ciemności.',
+    'Nazywam Marta.': 'Nazywam się Marta.',
+    'Czuję źle.': 'Czuję się źle.',
+    'Jestem zainteresowana historia.': 'Jestem zainteresowana historią.',
+    'Interesuję się muzyka.': 'Interesuję się muzyką.',
+  });
+  fine(['Czekam godzinę.', 'Czekam na tramwaj.', 'Pomyśl życzenie!', 'Jadę z siostrą.', 'Idę z psem na spacer.', 'Nazywam to szczęściem.', 'Czuję zapach kawy.', 'Dom z bali stoi pod lasem.', 'To miejsce jest zajęte.', 'Jestem ci winna obiad.']);
+});
+
+test('to know, much, more, me and cold', () => {
+  pairs({
+    'Wiem tę piosenkę.': 'Znam tę piosenkę.',
+    'Znam, że masz rację.': 'Wiem, że masz rację.',
+    'Lubię cię dużo.': 'Lubię cię bardzo.',
+    'Ten dom jest bardziej duży.': 'Ten dom jest większy.',
+    'Ona jest starsza niż mnie.': 'Ona jest starsza niż ja.',
+    'Jest mi zimny.': 'Jest mi zimno.',
+    'Jestem zimno.': 'Jest mi zimno.',
+  });
+  fine(['Wiem o tym dużo.', 'Czyta dużo.', 'Jest bardziej zmęczony niż ja.', 'Wolę ciebie niż ją.', 'On jest zimny.', 'Słowa stają się bardziej jasne.', 'Jest mi miło.']);
+});
+
+test('one speaker, one gender, unless both are offered', () => {
+  pairs({ 'Byłem zmęczona.': 'Byłem zmęczony.', 'Wróciłam do domu i zrobiłem kolację.': 'Wróciłam do domu i zrobiłam kolację.' });
+  fine(['Byłem/byłam w Krakowie.', 'Zjadłem (zjadłam) obiad.', 'Byłam zmęczona, a on był głodny.']);
+});
+
+test('greetings', () => {
+  pairs({ 'Dobry dzień!': 'Dzień dobry!', 'Dobra noc!': 'Dobranoc!' });
+  fine(['Dzień dobry!', 'Dobry wieczór!', 'Dobry dzień na spacer.', 'Miłego dnia!']);
+});
+
+test('się finds its place', () => pairs({ 'Gdzie spotkamy się?': 'Gdzie się spotkamy?', 'Nie się martw.': 'Nie się martw.', 'On nie się uczy.': 'On się nie uczy.' }));

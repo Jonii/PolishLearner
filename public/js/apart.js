@@ -70,7 +70,10 @@ const Apart = (() => {
       $('photo').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) photo(f); });
       $('text').addEventListener('paste', e => { const f = [...e.clipboardData.files].find(x => /^image\//.test(x.type)); if (f) { e.preventDefault(); photo(f); } });
     }
-    $('odd').addEventListener('click', e => { const b = e.target.closest('[data-odd]'); if (b) b.outerHTML = rightForm(result.places[+b.dataset.odd]); });
+    $('odd').addEventListener('click', e => {
+      const b = e.target.closest('[data-odd]');
+      if (b) b.outerHTML = b.dataset.odd === 'all' ? putRight() : rightForm(result.places[+b.dataset.odd]);
+    });
     $('atWork').addEventListener('click', e => {
       if (!e.target.closest('#bring')) return;
       SRS.nudge([...new Set(result.odd.map(f => f.rule).filter(Boolean).concat(PL.rulesAt(result).filter(({ rule }) => SRS.level(rule.id) < 3).map(({ rule }) => rule.id)))]);
@@ -138,7 +141,13 @@ const Apart = (() => {
   /* ── What may be wrong ── */
 
   const nudge = f => `${md(UI.cap(f.why))}.`;
-  const rightForm = fs => (fs.every(f => f.now.length) ? `<b class="pl" lang="pl">${esc(fs.map(f => f.now[0]).join(' '))}</b>${fs.length === 1 && fs[0].now[1] ? ` or <b class="pl" lang="pl">${esc(fs[0].now[1])}</b>` : ''}` : '<span class="soft">Its forms are on its own page.</span>');
+  // The form it should have, or the few words around it as they should be, and the rule behind it.
+  function rightForm(fs) {
+    const [f] = fs, pl = t => `<b class="pl" lang="pl">${esc(t)}</b>`, R = PL.RULES[f.rule];
+    const now = f.fix ? pl(f.fix.text) : fs.every(g => g.now.length) ? pl(fs.map(g => g.now[0]).join(' ')) + (fs.length === 1 && f.now[1] ? ` or ${pl(f.now[1])}` : '') : '<span class="soft">Its forms are on its own page.</span>';
+    return `<span class="right">${now}${R ? ` <a class="soft" href="#rules/${encodeURIComponent(f.rule)}">${md(R.t)}</a>` : ''}</span>`;
+  }
+  const putRight = () => `<p class="mine" lang="pl">${PL.putRight(result.text).map(y => (y.now ? `<b>${esc(y.t)}</b>` : esc(y.t))).join('').replace(/\n/g, '<br>')}</p>`;
 
   // mój brat after z: two words, one reason
   function together(odd) {
@@ -154,6 +163,7 @@ const Apart = (() => {
     const places = result.places = together(result.odd), n = places.length;
     $('odd').innerHTML = !n ? '' : `<h2>${n === 1 ? 'One place' : `${n} places`} to look at again</h2>
       <ul class="diffs">${places.map((fs, i) => `<li><b class="pl" lang="pl">${esc(fs.map(f => f.x.t).join(' '))}</b> ${nudge(fs[0])} <button class="quiet" type="button" data-odd="${i}">Show it</button></li>`).join('')}</ul>
+      ${result.odd.some(f => f.now.length || f.fix) ? '<button class="quiet" type="button" data-odd="all">Show the text with this put right</button>' : ''}
       <p class="soft">That is, if the text is yours. If it is not, I have probably misread it.</p>`;
   }
 
