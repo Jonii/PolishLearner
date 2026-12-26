@@ -142,7 +142,8 @@
     }
     if (kind === 'vn') {      // przed pójściem: the infinitive, and other cases of the noun
       const w = (f('vn')[0] || '').replace(/e$/, '');
-      return f('inf').concat(pick([`${w}e`, `${w}a`, `${w}u`, `${w}em`], n - 1));
+      const plain = pick(f('inf'), 1);      // not after zabrania się, where palić is right as well
+      return plain.concat(pick([`${w}e`, `${w}a`, `${w}u`, `${w}em`], n - plain.length));
     }
     if (kind === 'ap') return pick(['pa', 'inf', 'pres.3pl', 'fut.3pl'].flatMap(f));      // patrząc: patrzący, patrzeć, patrzą
     const who = kind === 'past' && !/(^| )będ/i.test(it.pre) && PL.movedIn(it);

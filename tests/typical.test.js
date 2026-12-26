@@ -9,7 +9,7 @@ const fine = list => list.forEach(s => assert.equal(right(s), s));
 
 test('two verbs in a row', () => {
   pairs({
-    'Muszę kupuję mleko.': 'Muszę kupować mleko.',
+    'Muszę kupuję mleko.': 'Muszę kupić mleko.',
     'Chcemy idziemy na plażę.': 'Chcemy iść na plażę.',
     'Jestem uczę się polskiego.': 'Uczę się polskiego.',
     'Moja ciocia jest pracuje w banku.': 'Moja ciocia pracuje w banku.',
@@ -17,8 +17,11 @@ test('two verbs in a row', () => {
     'W sobotę będziemy zrobimy porządek.': 'W sobotę zrobimy porządek.',
     'Jutro będę pracuję do piątej.': 'Jutro będę pracować do piątej.',
     'Zaczęłam przeczytać tę książkę.': 'Zaczęłam czytać tę książkę.',
+    'Idę śpię.': 'Idę spać.',
+    'Trzeba kupię chleb.': 'Trzeba kupić chleb.',
+    'Kocham spaceruję po lesie.': 'Kocham spacerować po lesie.',
   });
-  fine(['Jeśli chcesz, idź.', 'Kto chce, może iść z nami.', 'Będę musiała zadzwonić do szefa.', 'Będzie padać przez cały tydzień.', 'Lepiej będzie zrobić to jutro.', 'Chcę zacząć od jutra.', 'Będę chciał kupić chleb.', 'Będziemy zmuszeni sprzedać auto.']);
+  fine(['Jeśli chcesz, idź.', 'Kto chce, może iść z nami.', 'Będę musiała zadzwonić do szefa.', 'Będzie padać przez cały tydzień.', 'Lepiej będzie zrobić to jutro.', 'Idę, bo muszę.', 'Trzeba przyznać, że ma rację.', 'Chcę zacząć od jutra.', 'Będę chciał kupić chleb.', 'Będziemy zmuszeni sprzedać auto.']);
 });
 
 test('nobody, nothing and never keep their nie', () => {
@@ -78,8 +81,12 @@ test('to know, much, more, me and cold', () => {
     'Ona jest starsza niż mnie.': 'Ona jest starsza niż ja.',
     'Jest mi zimny.': 'Jest mi zimno.',
     'Jestem zimno.': 'Jest mi zimno.',
+    'Jestem bardzo zimny.': 'Jest mi bardzo zimno.',
+    'On jest bardziej lepszy ode mnie.': 'On jest lepszy ode mnie.',
+    'To jest najbardziej dobra zupa.': 'To jest najlepsza zupa.',
+    'Mów bardziej szybko.': 'Mów szybciej.',
   });
-  fine(['Wiem o tym dużo.', 'Czyta dużo.', 'Jest bardziej zmęczony niż ja.', 'Wolę ciebie niż ją.', 'On jest zimny.', 'Słowa stają się bardziej jasne.', 'Jest mi miło.']);
+  fine(['Wiem o tym dużo.', 'Czyta dużo.', 'Jest bardziej zmęczony niż ja.', 'Wolę ciebie niż ją.', 'On jest zimny.', 'Słowa stają się bardziej jasne.', 'Jest mi miło.', 'Nie jestem zimny ani nieczuły.', 'Biegał bardziej długo niż szybko.', 'Najbardziej lubię zupę.']);
 });
 
 test('one speaker, one gender, unless both are offered', () => {

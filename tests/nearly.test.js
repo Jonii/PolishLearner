@@ -1,0 +1,40 @@
+// A word that does not exist, and the one that was meant (js/nearly.js)
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { PL } = require('../tools/load').content();
+
+const first = w => (PL.nearly(w)[0] || {}).t || '-';
+const meant = list => assert.equal(Object.keys(list).map(w => `${w} → ${first(w)}`).join('\n'), Object.entries(list).map(([w, want]) => `${w} → ${want}`).join('\n'));
+
+test('written as it sounds', () => {
+  meant({ hleb: 'chleb', żeka: 'rzeka', kturyś: 'któryś', gurach: 'górach', wzioł: 'wziął', hcę: 'chcę', dzieńkuję: 'dziękuję', wjem: 'wiem', młotszy: 'młodszy' });
+  // and a word that does exist is left as it is
+  meant({ duży: '-', rower: '-', piekę: '-' });
+});
+
+test('an ending of another kind of word', () => {
+  meant({ szefu: 'szefa', człowieków: 'ludzi', psowi: 'psu', idzę: 'idę', czytaję: 'czytam', umię: 'umiem', pójdłem: 'poszedłem', wziąść: 'wziąć' });
+});
+
+test('two words written as one', () => {
+  meant({ napewno: 'na pewno', wogóle: 'w ogóle', niewiem: 'nie wiem', zdaleka: 'z daleka', poprostu: 'po prostu' });
+});
+
+test('it says why', () => {
+  const why = w => PL.nearlyWhy(w, PL.nearly(w)[0]);
+  assert.match(why('hleb'), /ch/);
+  assert.match(why('niewiem'), /two words/);
+  assert.ok(['umię', 'człowieków', 'żeka', 'wziąść'].every(w => /\*/.test(why(w)) && !/undefined|null/.test(why(w))));
+});
+
+test('a real word the dictionary lacks is no slip', () => {
+  const read = w => PL.analyze(w).tokens[0].readings[0];
+  ['kociarnia', 'piernikarz', 'grubasek'].forEach(w => assert.ok(!read(w).near, w));
+  assert.equal(PL.proof(PL.analyze('Moja kuzynka prowadzi kociarnię.')).length, 0);
+});
+
+test('the reader reads what was meant, and says that it is not sure', () => {
+  const [, x] = PL.analyze('Kupiłem hleb.').tokens.filter(y => y.readings);
+  assert.equal(x.readings[0].word, 'chleb');
+  assert.ok(x.readings[0].near && !x.readings[0].sure);
+});

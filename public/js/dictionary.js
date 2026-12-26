@@ -207,7 +207,7 @@
   // zrobionego ← zrobiony, czytającej ← czytający, czytaniem ← czytanie
   const ADJ = Object.entries(PL.adjForms('~y', '~i')).filter(([key]) => key !== 'v.NOM').flatMap(([key, vals]) => vals.map(v => [v.slice(1), key]));
   const VN = Object.entries({ 'sg.GEN': 'a', 'sg.DAT': 'u', 'sg.INS': 'em', 'sg.LOC': 'u', 'pl.NOM': 'a', 'pl.ACC': 'a', 'pl.DAT': 'om', 'pl.INS': 'ami', 'pl.LOC': 'ach' }).map(([key, e]) => [e, key]);
-  const MEN = [[/eni$/, 'ony'], [/ni$/, 'ny'], [/ci$/, 'ty'], [/ący$/, 'ący']];
+  const MEN = [[/dzeni$/, 'dziony'], [/eni$/, 'ony'], [/ni$/, 'ny'], [/ci$/, 'ty'], [/ący$/, 'ący']];
 
   function declined(k) {
     const from = (base, kinds, key) => {

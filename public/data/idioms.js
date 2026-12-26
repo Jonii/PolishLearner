@@ -53,9 +53,9 @@ PL.idioms({
   'lać jak z cebra': ['to pour with rain', 'to pour as from a tub', '_sataa kuin saavista kaatamalla_ has the same tub.'],
   'owijać w bawełnę': ['to beat about the bush', 'to wrap in cotton', '_kiertää kuin kissa kuumaa puuroa_, to go round it like a cat round hot porridge.'],
   'spać/zasnąć jak zabity/zabita/zabici/zabite': ['to sleep very soundly', 'to sleep like one killed', '_nukkua kuin tukki_, like a log.'],
-  'czuć/poczuć/wyczuć pismo nosem': ['to sense that something is up', 'to feel the writing with one’s nose', '_haistaa palaneen käryä_, to smell something burning.'],
+  'czuć/poczuć/wyczuć pismo nosem': ['to sense that something is up', 'to smell the writing with one’s nose', '_haistaa palaneen käryä_, to smell something burning.'],
   'mieć muchy w nosie': ['to be in a bad mood', 'to have flies in one’s nose'],
-  'mieć po_dziurki w_nosie (czegoś)': ['to be fed up with', 'to have something up to the holes in one’s nose', '_olla täynnä jotakin_, to be full of something.'],
+  'mieć po_dziurki w_nosie (czegoś)': ['to be fed up with', 'to have something up to the holes in one’s nose', '_olla kurkkuaan myöten täynnä jotakin_, to be full of it up to one’s throat.'],
   'mieć węża w kieszeni': ['to be stingy', 'to have a snake in one’s pocket'],
   'siedzieć jak na szpilkach': ['to be on edge, waiting', 'to sit as on pins', '_istua kuin tulisilla hiilillä_, as on glowing coals.'],
   'wiercić (komuś) dziurę w brzuchu': ['to pester somebody', 'to drill a hole in somebody’s belly'],
@@ -63,7 +63,7 @@ PL.idioms({
   'mieć dwie lewe ręce': ['to be clumsy with one’s hands', 'to have two left hands', '_peukalo keskellä kämmentä_, a thumb in the middle of the palm.'],
   'rzucać grochem/groch o ścianę': ['to talk without being listened to', 'to throw peas at a wall', '_puhua seinille_, to talk to the walls.'],
   'dostać/dostawać kosza': ['to be turned down (by somebody one is in love with)', 'to be given a basket', '_saada rukkaset_, to be given mittens.'],
-  'spaść/spadać z księżyca': ['to have no idea what is going on', 'to have fallen from the moon', '_kuin puusta pudonnut_, as if fallen from a tree.'],
+  'spaść/spadać z księżyca': ['to have no idea what is going on', 'to have fallen from the moon', '_olla pihalla kuin lumiukko_, to be out in the yard like a snowman.'],
   'wstać/wstawać lewą nogą': ['to be in a bad mood from the morning on', 'to get up with the left leg', '_nousta väärällä jalalla_, with the wrong leg.'],
   'wziąć/brać nogi za pas': ['to run away', 'to take one’s legs behind the belt', '_ottaa jalat alleen_, to take one’s legs under oneself.'],
   'patrzeć/spojrzeć/spoglądać przez palce (na coś)': ['to pretend not to see something', 'to look through one’s fingers', '_katsoa läpi sormien_ is the same picture.'],
@@ -95,6 +95,8 @@ PL.idioms({
 
 PL.sayings({
   'chcąc nie chcąc': 'like it or not',
+  'twarzą w twarz': ['face to face', 'with the face into the face'],
+  'miłe złego początki': ['the beginnings of trouble are pleasant (it will not stay that way)', 'the pleasant beginnings of evil'],
   'bułka z masłem': { 'with śniadanie|kolacja|jeść|zjeść|kupić|poprosić|zamówić|herbata|kawa': 'a buttered roll', else: ['something very easy', 'a roll with butter', '_helppo nakki_, an easy sausage.'] },
   'musztarda po obiedzie': ['something that comes too late', 'mustard after dinner'],
   'raz na ruski rok': ['hardly ever', 'once in a Russian year'],
@@ -184,7 +186,7 @@ PL.idioms({
   'popuścić/puścić wodze fantazji/wyobraźni': ['to give free play to one’s imagination', 'to loosen the reins of fantasy'],
   'mieć pietra': 'to be scared, to have the jitters (informal)',
   'mieć miejsce': { I: '', 'with na|dla|przy|obok|wolny|dość|dosyć|dużo|mało|swój|ten|jeden|dobry|pierwszy|stały|gdzieś': '', else: 'to take place' },
-  'mieć nic wspólnego': 'to have nothing to do (with), nothing in common',
+  'nie mieć nic wspólnego (z czymś)': 'to have nothing to do (with), nothing in common',
   'mieć żal do': 'to hold it against',
   'mieć wolne': { 'with czas|pokój|miejsce|stolik|ręka|dzień|chwila|krzesło': '', else: 'to have time off' },
   'dobiec/dobiegać końca': 'to come to an end',
@@ -572,7 +574,7 @@ PL.sayings({
 
 // stać mnie na to: “it stands me”, I can afford it. And co ci jest?, what is the matter with you?
 PL.sayings(Object.fromEntries([['mnie', 'I'], ['cię', 'you'], ['go', 'he'], ['ją', 'she'], ['nas', 'we'], ['was', 'you'], ['ich', 'they'], ['kogoś', 'somebody'], ['pana', 'you'], ['panią', 'you'], ['państwa', 'you']]
-  .flatMap(([whom, who]) => [`stać ${whom} na`, `${whom} stać na`, `${whom} stać`].map(k => [k, `${who} can afford`]).concat([[`nie stać ${whom} na`, `${who} cannot afford`], [`${whom} nie stać na`, `${who} cannot afford`]]))));
+  .flatMap(([whom, who]) => [`stać ${whom} na`, `${whom} stać na`, `${whom} stać`].map(k => [k, `${who} can afford`]).concat([[`nie stać ${whom} na`, `${who} cannot afford`], [`${whom} nie stać na`, `${who} cannot afford`], [`nie stać ${whom}`, `${who} cannot afford (it)`], [`${whom} nie stać`, `${who} cannot afford (it)`]]))));
 PL.sayings(Object.fromEntries([['mi', 'me'], ['ci', 'you'], ['mu', 'him'], ['jej', 'her'], ['wam', 'you'], ['im', 'them'], ['panu', 'you'], ['pani', 'you'], ['państwu', 'you']]
   .map(([whom, who]) => [`co ${whom} jest`, `what is the matter with ${who}`])));
 

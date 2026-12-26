@@ -62,7 +62,9 @@
     const out = known(PL.norm(w));
     if (!out.length) out.push(...unmarked(w));
     if (!out.length && !name) out.push(...prefixed(PL.norm(w)));
+    if (!out.length) out.push(...meant(w, name, true));
     if (!out.length) out.push(...worked(PL.norm(w), name));
+    if (!out.length) out.push(...meant(w, name));
     if (!out.length) out.push(...guesses(w));
     return out;
   }
@@ -98,6 +100,18 @@
       return Object.keys(L.forms).filter(key => L.forms[key].some(f => PL.norm(f) === k)).flatMap(key => { const r = { ...formReading(L.lemma, key), ...as }; return [r, ...twice(r)]; });
     });
   }
+
+  // hodzić, do sklepa: there is no such word, but it is clear which one was meant (nearly.js). Before a word is taken for a new
+  // one (książków: the plural of a książek), only a wrong ending of a plural counts, on a word everybody knows.
+  function meant(w, name, plural) {
+    const all = PL.nearly(w).filter(f => f.by !== 'join' && (!name || /^\p{Lu}/u.test(f.lemma || (PL.FORM_INDEX[f.t] || [{ lemma: '' }])[0].lemma)) && f.cost < FAR
+      && (!plural || (f.by === 'ending' && f.cost < 1.25 && /^pl\.(GEN|DAT|INS|LOC)$/.test(f.key) && !PL.LEX[f.lemma].extra)));
+    return all.filter(f => f.cost < all[0].cost + 0.9).flatMap(f => {
+      const as = { sure: false, near: f, weight: (all[0].cost - f.cost) * 3 };
+      return (f.key ? [formReading(f.lemma, f.key)] : known(f.t)).map(r => ({ ...r, ...as }));
+    });
+  }
+  const FAR = 1.7;
 
   // Typed without the marks, as people do on a phone: sie → się, zeby → żeby, bedziesz → będziesz.
   const MARKS = { a: ['ą'], c: ['ć'], e: ['ę'], l: ['ł'], n: ['ń'], o: ['ó'], s: ['ś'], z: ['ż', 'ź'] };
@@ -554,6 +568,8 @@
         if (finite(r) && verb && verb.readings[0].key !== 'inf' && !words.slice(words.indexOf(verb) + 1, i).some(y => JOINS.test(PL.norm(y.t)))) s -= 2;      // Przypraw zupę solą
         // Łódź and łódź: a small letter is no city, a capital inside the sentence hardly a boat
         if (r.word && /^\p{Lu}/u.test(r.word)) s += /^\p{Lu}/u.test(x.t) ? (prev ? 2 : 0) : x.readings.some(o => o.sure && o.word && !/^\p{Lu}/u.test(o.word)) ? -6 : -3;      // idę is hardly Ida
+        // stolica Polska: with a capital it is the country, unless the words before or after it say it is part of a name: Poczta Polska
+        if (r.pos === 'adj' && prev && !x.breaks && /^\p{Lu}/u.test(x.t) && !/^\p{Lu}/u.test(prev.t) && !(nextUp && /^\p{Lu}/u.test(nextUp.t)) && x.readings.some(y => y.sure && /^\p{Lu}/u.test(y.word || ''))) s -= 6;
         if (r.word && ((prev && TOGETHER[`${PL.norm(prev.t)} ${k}`] === r.word) || (nextUp && TOGETHER[`${k} ${PL.norm(nextUp.t)}`] === r.word))) s += 3;      // na liście: the list, not a letter; staw czoła: no pond
         if (r.word === 'były' && (x.soleVerb || (prev && (PL.norm(prev.t) === 'to' || /^(noun|pron)$/.test(prev.readings[0].pos))))) s -= 8;                       // "was", unless another verb leaves room for "former"
         if (r.kind === 'prep') s += nextUp && !(x.readings.some(y => y.pos === 'noun') && nextUp.readings.every(y => y.kind === 'prep')) ? 0.5 : -2;      // Narysował koło za pomocą kompasu.
@@ -963,7 +979,7 @@
       if (!/\p{L}/u.test(x.t) || /^\d/.test(x.t) || /^(?!li$|il$)[ivxl]{2,}$/i.test(x.t)) { gap += x.t; return; }      // XIX wiek, 25go grudnia
       x.name = /^\p{Lu}/u.test(x.t) && words.length > 0 && !/[.!?…\n]/.test(gap);
       x.readings = readingsOf(x.t, x.name);
-      x.name = x.name && !x.readings[0].sure && !x.readings[0].made;
+      x.name = x.name && !x.readings[0].sure && !x.readings[0].made && !x.readings[0].near;
       x.breaks = /[.,;:!?…()"„”\n/–—]| -|- /.test(gap);
       x.digits = /\d/.test(gap);      // 10 lat
       x.starts = !words.length || /[.!?…\n„"]/.test(gap);

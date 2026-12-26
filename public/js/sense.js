@@ -443,7 +443,7 @@
       if (first) { first = false; return forms.includes(verb) ? verb : forms[0]; }
       if (ANYTHING.test(forms[0])) return forms[0];
       const f = list.shift().join('_');
-      return (forms.find(a => a === f || (!a.includes('_') && genitiveOf(a).includes(f))) || forms[0]).replace(/_/g, ' ');
+      return (forms.find(a => a === f) || forms.find(a => !a.includes('_') && genitiveOf(a).includes(f)) || forms[0]).replace(/_/g, ' ');
     }).join(' ').replace(/^/, e.denied ? 'nie ' : '');
   }
   const sayings = map => Object.entries(map).forEach(([key, what]) => {

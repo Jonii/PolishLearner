@@ -78,7 +78,7 @@ test('what a verb brings along: its own case, its own preposition, or a choice o
     'Mam ochotę na kawa.': 'kawa→kawę',
     'Zapisałem się na wycieczka.': 'wycieczka→wycieczkę',
     'Zarabiam na kawa.': 'kawa→kawę/kawie',
-    'Wracam z siostra.': 'siostra→siostry/siostrą',
+    'Wracam z siostra.': 'siostra→siostrą/siostry',
     'Pocałowałem ją w ręka.': 'ręka→rękę',
     'Potrzebuję trzy duże cebule.': 'duże→dużych',
     'Nie będę w mieście w tą sobotę.': 'tą→tę',
