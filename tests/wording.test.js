@@ -133,3 +133,23 @@ test('how two halves are joined, and whom you speak to', () => {
   });
   fine(['Myślę, więc jestem.', 'Podczas obiadu zadzwonił telefon.', 'Mam nadzieję, że zdasz.', 'Mamo, znalazłaś klucze?', 'Kochani, byliście wspaniali!', 'Kupiłam wszystkie książki.', 'Dzień dobry, pani doktor!', 'Dziękuję pani Annie!']);
 });
+
+test('a wish stands in the genitive', () => {
+  pairs({ 'Miłego dzień!': 'Miłego dnia!', 'Udanego wakacje!': 'Udanych wakacji!', 'Szczęśliwy nowy rok!': 'Szczęśliwego nowego roku!', 'Wesoły święta!': 'Wesołych świąt!', 'Smacznego śniadanie!': 'Smacznego śniadania!' });
+  fine(['Miłego dnia!', 'Dobry wieczór!', 'Miły wieczór.', 'Smaczny obiad!', 'Miłych snów!', 'Dobra zabawa!', 'Wesołych świąt!']);
+});
+
+test('what you thank for, and to whom you give', () => {
+  pairs({
+    'Dziękuję za kawą.': 'Dziękuję za kawę.',
+    'Dziękuję za pomocą.': 'Dziękuję za pomoc.',
+    'Przepraszam za spóźnieniem.': 'Przepraszam za spóźnienie.',
+    'Daj to swoim dzieci.': 'Daj to swoim dzieciom.',
+    'To odpowiada twoim potrzeby.': 'To odpowiada twoim potrzebom.',
+    'Tęsknię dla mamy.': 'Tęsknię za mamą.',
+    'Nie mi się podoba.': 'Nie podoba mi się.',
+    'Oni są Polacy.': 'Oni są Polakami.',
+    'Oszczędzam dla kupić rower.': 'Oszczędzam, żeby kupić rower.',
+  });
+  fine(['Otworzyłem puszkę za pomocą noża.', 'Stoję za kolegą.', 'Dziękuję za wszystko.', 'Ta książka należy do mnie.', 'Pokaż moim rodzicom zdjęcia.', 'Oni są z Polski.']);
+});

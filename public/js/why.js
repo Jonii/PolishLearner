@@ -95,7 +95,7 @@
     if (t === 'imp') return who !== '2sg' ? 'IMP:pl' : isListed('IMP:irr', L) ? 'IMP:irr' : 'IMP:sg';
     if (t === 'past') return isListed('PAST:irr', L) ? 'PAST:irr' : /pl$/.test(who) ? 'PAST:pl' : /eć$/.test(L.lemma) ? 'PAST:e-a' : 'PAST:sg';
     if (t === 'pres') return L.now ? null : L.asp === 'pf' ? 'FUT:pf' : presentRule(L);
-    return { pp: 'PART:ny', pa: 'PART:acy', ap: 'SEN:ac', vn: 'NOM:vn', imps: 'PAST:no' }[t] || null;
+    return { pp: 'PART:ny', pa: 'PART:acy', ap: 'SEN:ac', ant: 'SEN:ac', vn: 'NOM:vn', imps: 'PAST:no' }[t] || null;
   }
 
   /* ── How the word is built ── */

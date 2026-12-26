@@ -648,12 +648,11 @@
   }
   const adverbSense = adj => { const g = say(adj); return `in ${/^(more|most|the) /.test(g) ? `a ${g}` : an(g)} way`; };
 
-  const VIRILE = [[/ony$/, 'eni'], [/ny$/, 'ni'], [/ty$/, 'ci'], [/cy$/, 'cy']];
   // The table of a word with something in front is that of the word itself.
   function borrowed({ w, of, part, from }, m) {
     const f = w.slice(0, w.length - from.length), B = PL.LEX[of], put = v => f + v;
     const cells = n => (B.forms[`${n}.NOM`] || B.forms[`${n}.GEN`] ? PL.CASES.map(c => (B.forms[`${n}.${c}`] || ['-']).map(v => (v === '-' ? v : put(v))).join('/')).join(' ') : null);
-    if (part === 'vn') { const s = w.slice(0, -1); PL.noun(w, { g: 'n', m, extra: true, sg: `${w} ${s}a ${s}u ${w} ${w}m ${s}u ${w}` }); } else if (part) PL.adj(w, { m, extra: true, vir: VIRILE.reduce((v, [re, e]) => (v === w ? w.replace(re, e) : v), w) });
+    if (part === 'vn') { const s = w.slice(0, -1); PL.noun(w, { g: 'n', m, extra: true, sg: `${w} ${s}a ${s}u ${w} ${w}m ${s}u ${w}` }); } else if (part) PL.adj(w, { m, extra: true, vir: PL.virile(w) });
     else if (B.pos === 'verb') { PL.verb(w, { from: [f, of], asp: B.asp, m, extra: true }); PL.resolveDerived(w, 0); }      // współtworzyć
     else if (B.pos === 'noun') PL.noun(w, { g: B.g, m, extra: true, sg: cells('sg'), pl: cells('pl') });
     else PL.adj(w, { m, extra: true, vir: put((B.forms['v.NOM'] || B.forms['m.NOM'])[0]) });

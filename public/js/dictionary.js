@@ -188,8 +188,25 @@
       (STEMS[k.slice(0, cut)] || []).forEach(row => { if (endings(row.p).has(k.slice(cut))) open(row); });
     }
     superlative(k);
+    followed(k);
     declined(k);
     twofold(k);
+  }
+
+  // uwielbiając, siedziano, zrobiwszy: in no table, but the verb is known and its stems say the rest. From each such form
+  // the way back to one that is in the table: uwielbiają, siedziało, zrobił. And the verb found has to make the word again.
+  const WAY_BACK = [[/ąc$/, 'ą', 'ap'], [/ący$/, 'ą', 'pa'], [/wszy$/, 'ł', 'ant'], [/łszy$/, 'ł', 'ant'],
+    ...[['o', 'imps'], ['y', 'pp']].flatMap(([e, key]) => [[`an${e}`, 'ało'], [`on${e}`, 'ę'], [`ięt${e}`, 'ąć'], [`ęt${e}`, 'ąć'], [`rt${e}`, 'rł'], [`t${e}`, 'ć']].map(([from, to]) => [new RegExp(`${from}$`), to, key])),
+    [/anie$/, 'ało', 'vn'], [/enie$/, 'ę', 'vn'], [/enie$/, 'eć', 'vn'], [/ięcie$/, 'ąć', 'vn'], [/ęcie$/, 'ąć', 'vn'], [/rcie$/, 'rł', 'vn'], [/cie$/, 'ć', 'vn'], [/enie$/, 'ony', 'vn'], [/anie$/, 'any', 'vn']];
+  function followed(k) {
+    if (k.length < 5 || PL.FORM_INDEX[k]) return;
+    WAY_BACK.forEach(([end, back, key]) => {
+      if (!end.test(k)) return;
+      const f = k.replace(end, back);
+      if (f === k) return;
+      meet(f);
+      (PL.FORM_INDEX[f] || []).forEach(({ lemma }) => { const L = PL.LEX[lemma]; if (L && L.pos === 'verb' && !L.now && !L.bound && !L.forms[key] && (key !== 'pp' || PL.takesObject(lemma)) && PL.follows(L, key).includes(k)) note(k, lemma, key); });
+    });
   }
 
   // najlepszych ← lepszy

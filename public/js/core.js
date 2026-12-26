@@ -261,6 +261,42 @@ const PL = (() => {
     return f;
   }
 
+  // zmęczony → zmęczeni, ubrany → ubrani, otwarty → otwarci: a participle said of men
+  const virile = w => [[/ony$/, 'eni'], [/ny$/, 'ni'], [/ty$/, 'ci']].reduce((v, [re, e]) => (v === w ? w.replace(re, e) : v), w);
+
+  // What a verb's table leaves out because hardly anybody says it, and what still follows from the verb's own stems:
+  // uwielbiając, siedziano, objeżdżanie, zrobiwszy (having done). A reader may meet any of them.
+  const FOLLOWS = /^(ap|pa|pp|vn|imps|ant)$/;
+  function follows(L, key) {
+    const f = L.forms || {}, first = k => (f[k] || [])[0] || '', inf = first('inf'), was = first('past.3sg.n'), he = first('past.3sg.m'), they = first('pres.3pl'), I = first('pres.1sg');
+    if (key === 'ap' || key === 'pa') return L.asp !== 'pf' && /ą$/.test(they) ? [`${they.slice(0, -1)}ąc${key === 'pa' ? 'y' : ''}`] : [];
+    if (key === 'ant') return L.asp !== 'pf' || !/ł$/.test(he) ? [] : [he.replace(/ł$/, /[aeiouyąęó]ł$/.test(he) ? 'wszy' : 'łszy')];
+    // The stem of czytan|y, chodzon|y, stanięt|y: a participle in the table has it, otherwise the shape of the verb says it.
+    const pp = first('pp').replace(/y$/, ''), short = /[iy]ję$/.test(I) || /([uó]|by)ć$/.test(inf);
+    const stem = pp || (/nąć$/.test(inf) ? inf.replace(/nąć$/, 'nięt').replace(/snięt$/, 'śnięt') : /ąć$/.test(inf) ? inf.replace(/ąć$/, 'ęt') : /rzeć$/.test(inf) && /rł$/.test(he) ? he.replace(/ł$/, 't')
+      : /[ae]ć$/.test(inf) && /ało$/.test(was) ? was.replace(/ało$/, 'an') : /[iyuó]ć$/.test(inf) && short ? inf.replace(/ć$/, 't') : /[iy]ć$/.test(inf) && /ę$/.test(I) ? I.replace(/ę$/, 'on') : '');
+    if (!stem) return [];
+    if (key !== 'vn') return [stem + (key === 'pp' ? 'y' : 'o')];
+    // widzieć → widzenie, łysieć → łysienie: those in -eć have an e before it, whatever their participle has
+    if (/eć$/.test(inf) && /an$/.test(stem)) return [/wiedzieć$/.test(inf) ? inf.replace(/ieć$/, 'enie') : /[^jn]ę$/.test(I) ? I.replace(/ę$/, 'enie') : inf.replace(/ć$/, 'nie')];
+    return [/t$/.test(stem) ? stem.replace(/t$/, 'cie') : /on$/.test(stem) ? stem.replace(/(dz|c)ion$/, '$1on').replace(/on$/, 'enie') : `${stem}ie`];
+  }
+
+  // The forms in a cell. A verb's table has only the first form of zrobiony and czytanie, for they go like any other
+  // adjective and noun: pp.f.ACC → zrobioną, vn.sg.INS → czytaniem.
+  const DECLINED = /^(pp|pa|vn)\.(.+)$/;
+  function formsAt(L, key) {
+    if (!L) return [];
+    if (L.forms[key]) return L.forms[key];
+    if (L.pos !== 'verb') return [];
+    if (FOLLOWS.test(key)) return follows(L, key);
+    const [, part, cell] = DECLINED.exec(key) || [], [w] = part ? formsAt(L, part) : [];
+    if (!w) return [];
+    if (part !== 'vn') return adjForms(w, virile(w))[cell] || [];
+    const s = w.slice(0, -1), end = { sg: { NOM: 'e', GEN: 'a', DAT: 'u', ACC: 'e', INS: 'em', LOC: 'u', VOC: 'e' }, pl: { NOM: 'a', DAT: 'om', ACC: 'a', INS: 'ami', LOC: 'ach', VOC: 'a' } }, [n, c] = cell.split('.');
+    return cell === 'pl.GEN' ? [s.replace(/ni$/, 'ń').replace(/ci$/, 'ć')] : [s + end[n][c]];
+  }
+
   // PL.adj('dobry', { m: 'good', vir: 'dobrzy', comp: 'lepszy', adv: 'dobrze' })
   // or with an explicit table for irregular words (ten, mój): { forms: { 'm.NOM': 'ten', … } }
   // or like another adjective but for the nominative (sam, samego, samo): { like: 'samy', vir: 'sami', n: 'samo' }
@@ -459,7 +495,7 @@ const PL = (() => {
   function formLabel(L, key) {
     if (!L) return key;
     // zrobionego: a participle with an adjective's endings; czytaniem: a verbal noun with a noun's.
-    const declined = /^(pp|pa|vn)\.(.+)$/.exec(key);
+    const declined = DECLINED.exec(key);
     if (declined) return `${formLabel(L, declined[1])}, ${formLabel({ pos: declined[1] === 'vn' ? 'noun' : 'adj' }, declined[2])}`;
     if (L.pos === 'noun') {
       const [num, cs] = key.split('.');
@@ -478,6 +514,7 @@ const PL = (() => {
       if (key === 'pp') return 'passive participle';
       if (key === 'ap') return 'adverbial participle (-ąc)';
       if (key === 'imps') return 'impersonal past';
+      if (key === 'ant') return 'adverbial participle (-wszy)';
       const [t, p, g] = key.split('.');
       let tense = { pres: 'present', fut: 'future', past: 'past', cond: 'conditional', imp: 'imperative' }[t];
       if (t === 'pres' && L.asp === 'pf') tense = 'future (perfective)';
@@ -507,8 +544,8 @@ const PL = (() => {
   };
   function formSense(L, key) {
     const be = L.lemma === 'być';      // which is no doing
-    const other = (be ? { inf: 'to be', vn: 'being, as a thing', pa: 'the one being it', ap: 'while being' }
-      : { inf: 'to do it', vn: 'the doing of it, as a thing', pa: 'the one doing it', pp: 'the one it was done to', ap: 'while doing it', imps: 'someone did it, but we are not told who' })[key.split('.')[0]];
+    const other = (be ? { inf: 'to be', vn: 'being, as a thing', pa: 'the one being it', ap: 'while being', ant: 'having been' }
+      : { inf: 'to do it', vn: 'the doing of it, as a thing', pa: 'the one doing it', pp: 'the one it was done to', ap: 'while doing it', ant: 'having done it, in books', imps: 'someone did it, but we are not told who' })[key.split('.')[0]];
     if (other) return other;
     const [t, p, g] = key.split('.');
     if (t === 'imp') { const act = be ? 'be' : 'do it'; return { '2sg': `${act}!`, '1pl': `let’s ${act}!`, '2pl': `${act}, all of you!` }[p]; }
@@ -531,7 +568,7 @@ const PL = (() => {
     module, groups: groupList, rules: ruleSet, reasons, finnish, noun, pronoun, adj, verb, pattern, items, nest,
     phrases: phraseList, scenes: list => { PL.SCENES.push(...list); }, affixes,
     // helpers
-    norm, unnumbered, menOf, asThings, stripDiacritics, hash, esc, md, formLabel, goesWith, formSense, adjForms, verbForms, impersonal, graded,
+    norm, unnumbered, menOf, asThings, stripDiacritics, hash, esc, md, formLabel, goesWith, formSense, adjForms, virile, follows, formsAt, verbForms, impersonal, graded,
   };
 })();
 

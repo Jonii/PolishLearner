@@ -30,7 +30,7 @@
   const key = x => (x && x.readings[0].key) || '';
   const person = x => key(x).split('.')[1] || '';
   const lex = w => { if (!PL.LEX[w]) PL.openWord(w); return PL.LEX[w]; };
-  const form = (w, k) => ((lex(w) || { forms: {} }).forms[k] || [])[0];
+  const form = (w, k) => PL.formsAt(lex(w), k)[0];
   // The words of the same stretch, up to a comma: those before word i, nearest first, and those after it.
   const before = (words, i) => { const out = []; for (let k = i; k > 0 && !words[k].breaks; k--) out.push(words[k - 1]); return out; };
   const after = (words, i) => { const out = []; for (let k = i + 1; words[k] && !words[k].breaks; k++) out.push(words[k]); return out; };
@@ -148,7 +148,9 @@
     const main = sentence(words, i).filter(y => words.indexOf(y) < words.indexOf(C) && is.finite(y.readings[0])).pop(), inf = form(word(x), 'inf') || norm(word(x)).replace(/ się$/, '');
     if (main && /^[12]/.test(person(x)) && person(main) === person(x)) return { now: [inf], by: C.t, why: `When both halves are about the same person, *${norm(C.t)}* takes an infinitive: *${norm(C.t)} ${inf}*`, rule: 'SEN:zeby' };
     const p = person(x), S = subjectOf(words, i), now = lForms(word(x), p, S && S.who[0][1]), conj = norm(C.t).replace(/(m|ś|śmy|ście)$/, '');
-    return now.length ? { now: now.slice(0, 2), by: C.t, why: `After *${conj}* comes the form in *-ł*${ENDS[p] ? `, and the person moves to the front: *${conj}${ENDS[p]} ${now[0]}*` : ''}`, rule: 'SEN:zeby' } : null;
+    if (!now.length) return null;
+    const why = `After *${conj}* comes the form in *-ł*${ENDS[p] ? `, and the person moves to the front: *${conj}${ENDS[p]} ${now[0]}*${now[1] ? ` or *${now[1]}*` : ''}` : ''}`, a = words.indexOf(C);
+    return ENDS[p] && conj === norm(C.t) ? { now: [], fix: instead(words, a, i, [conj + ENDS[p], said(words.slice(a + 1, i)), now[0]].filter(Boolean).join(' ')), by: C.t, why, rule: 'SEN:zeby' } : { now: now.slice(0, 2), by: C.t, why, rule: 'SEN:zeby' };
   }
 
   // Chcę, że przyjdziesz → żebyś
@@ -174,8 +176,14 @@
   // Wstaję o siedem → siódmej
   const HOURS = { jeden: 'pierwszej', dwa: 'drugiej', trzy: 'trzeciej', cztery: 'czwartej', pięć: 'piątej', sześć: 'szóstej', siedem: 'siódmej', osiem: 'ósmej', dziewięć: 'dziewiątej', dziesięć: 'dziesiątej', jedenaście: 'jedenastej', dwanaście: 'dwunastej' };
   const DAILY = /^(być|wsta(wa)?ć|(o)?budzić|spotkać|spotykać|zacząć|zaczynać|(s)?kończyć|przyjść|przychodzić|przyjechać|przyjeżdżać|wyjść|wychodzić|wyjechać|wyjeżdżać|iść|pójść|chodzić|jechać|pojechać|jeść|zjeść|kłaść|położyć|wrócić|wracać|zadzwonić|dzwonić|pracować|mieć|otwierać|zamykać|odjeżdżać|odjechać)$/;
+  const NTH = /^(pierwszy|drugi|trzeci|czwarty|piąty|szósty|siódmy|ósmy|dziewiąty|dziesiąty|jedenasty|dwunasty|(trzy|czter|pięt|szes|siedem|osiem|dziewięt)nasty|dwudziesty)$/;
   function hour(x, i, words) {
     const w = norm(x.t), N = words[i + 1];
+    // Wstaję o siódmy, Spotkamy się o ósma → siódmej, ósmej
+    if (i && !x.breaks && norm(words[i - 1].t) === 'o' && !next(words, i) && x.readings.every(r => NTH.test(r.word || '')) && !x.readings.some(r => cell(r) === 'f.LOC') && before(words, i).some(y => DAILY.test(word(y)))) {
+      const now = form(word(x), 'f.LOC');
+      return { now: [now], by: 'o', why: `At an hour is *o* and the locative, and *godzina* is feminine: *o ${now}*`, rule: 'NUM:hour' };
+    }
     if (!HOURS[w] || x.breaks || !i || norm(words[i - 1].t) !== 'o') return null;
     if (!before(words, i).concat(after(words, i)).some(y => DAILY.test(word(y)))) return null;
     if (next(words, i) && !(/^(rano|wieczorem|wieczór|dokładnie|jutro|dziś|dzisiaj)$/.test(norm(N.t)) || (norm(N.t) === 'po' && words[i + 2] && /^południu$/.test(norm(words[i + 2].t))))) return null;      // o pięć minut, o pięć po trzeciej
@@ -228,6 +236,7 @@
     const P = holder(words, i), j = words.indexOf(P);
     if (!P || !sure(P) || !onlyNoun(P) || !HAS.test(word(P)) || caseOf(P.readings[0]) === 'DAT' || (P.had.gov && (/^(na|za|o|w|pod|przez)$/.test(P.had.gov.word) || (P.had.gov.word === 'do' && word(P) === 'koniec'))) || PL.isPerson(x) !== false && capital(x) && PL.isPerson(P)) return null;      // na koniec film; król Artur
     if (capital(x) && (/^(ulica|imię|nazwisko|nazwa|tytuł|centrum|zdjęcie|bohater|autor(ka)?)$/.test(word(P)) || x.name)) return null;                      // ulica Polna, imię Anna
+    if (words.slice(j + 1, i).some(y => !y.readings[0].sure)) return null;                                                 // Koniec wieńczy dzieło: if wieńczy were unknown
     if (P.had.gov && nominative(x) && has(before(words, j), /^(jest|są|był|była|było|byli|były|będzie|będą|ma)$/)) return null;                              // Czy jest w grupie osoba …
     if (words.slice(Math.max(0, j - 3), j).some(y => /^(to|jak|jako|niż)$/.test(norm(y.t)))  && nominative(x) && PL.isPerson(x)) return null;
     return { want: ['GEN'], by: P.t, why: `*${norm(P.t)}* of what? What it belongs to stands in the genitive`, rule: 'GEN:of' };
@@ -388,6 +397,14 @@
     return now && { now: [], fix: instead(words, i, i + 1, now), by: N.t, why: `Leave *${norm(x.t)}* out: what you do it with stands in the instrumental alone, and *z* means in the company of`, rule: 'INS:means' };
   }
 
+  // Piszę długopis, Jem łyżka → długopisem, łyżką. But: Jem łyżkę zupy
+  function withTool(x, i, words) {
+    const V = x.breaks || x.had.gov ? null : nearest(words, i);
+    if (!V || !sure(V) || !onlyVerb(V) || !TOOL[word(V)] || !onlyNoun(x) || next(words, i) && is.nominal(words[i + 1].readings[0]) || !could(x).every(r => TOOL[word(V)].test(r.word)) || !only(x, ['NOM', 'ACC', 'VOC']) || !settled(words, V)) return null;
+    const now = inCase(x, 'INS')[0];
+    return now ? { now: [now], by: V.t, why: 'What you do it with stands in the instrumental, without a preposition', rule: 'INS:means' } : null;
+  }
+
   // Boję psa, Podoba mi ten film: a verb that is never without się. Nazywam Anna. Czuję dobrze.
   function noSie(x, i, words) {
     if (!sure(x) || !is.finite(x.readings[0]) || x.had.gov || x.had.verb) return null;                                      // z bali
@@ -448,6 +465,26 @@
     return now ? { now: [], fix: instead(words, i - 1, i, now), by: P.t, why: `*${r.word}* has a comparative of its own, without *${norm(P.t)}*: *${comp}*`, rule: 'ADJ:comp' } : null;
   }
 
+  const more = y => !!(lex(word(y)) || {}).compOf || Object.values(FASTER).includes(norm(y.t));
+  // wyższa jak ja → niż ja. A Finn says kuin for both.
+  function thanAs(x, i, words) {
+    const P = x.breaks ? null : words[i - 1], N = next(words, i) ? words[i + 1] : null;
+    if (norm(x.t) !== 'jak' || !P || !sure(P) || !more(P) || !N || has(before(words, i), /^(nie|im|coraz|tak|taki|taka|takie)$/)) return null;
+    let j = i + 1;
+    while (words[j].readings[0].pos === 'adj' && next(words, j)) j++;
+    if (next(words, j) || !is.nominal(words[j].readings[0]) || !(nominative(words[j]) || cases(words[j]).has('NOM')) || measures(words[j])) return null;
+    return { now: ['niż'], by: P.t, why: `“Than” is *niż*, or *od* with the genitive. *jak* is “as”: *tak samo … jak ${said(words.slice(i + 1, j + 1))}*`, rule: is.nominal(P.readings[0]) ? 'ADJ:comp' : 'ADV:comp' };
+  }
+
+  // Jestem stary niż ty, Biega szybko niż ja → starszy, szybciej
+  function needsMore(x, i, words) {
+    if (!next(words, i) || norm(words[i + 1].t) !== 'niż' || !sure(x) || more(x)) return null;
+    const left = before(words, i), r = x.readings[0], w = norm(x.t);
+    if (left.some(y => more(y) || /^(bardziej|mniej|więcej|raczej|prędzej|inn(y|a|e|ego|ej|ych)|inaczej|woleć|najbardziej|najmniej)$/.test(is.verb(y.readings[0]) ? word(y) : norm(y.t)))) return null;
+    const comp = r.pos === 'adj' && (lex(r.word) || {}).comp, now = FASTER[w] || (comp && form(comp, cell(r)));
+    return now ? { now: [now], by: 'niż', why: `Before *niż* stands the form that says “more”: *${now} niż*`, rule: FASTER[w] ? 'ADV:comp' : 'ADJ:comp' } : null;
+  }
+
   // Jest wyższy niż mnie → niż ja
   function thanMe(x, i, words) {
     const mine = { mnie: 'ja', ciebie: 'ty', nas: 'my', was: 'wy', ją: 'ona' }[norm(x.t)];
@@ -455,6 +492,17 @@
     const left = before(words, i - 1), V = left.find(y => is.verb(y.readings[0]));
     if (!V || word(V) !== 'być' || !left[0] || left[0].readings[0].pos !== 'adj' || caseOf(left[0].readings[0]) !== 'NOM') return null;
     return { now: [mine], by: 'niż', why: `After *niż* stands the same case as before it: *niż ${mine}*. After *od* it would be *ode mnie, od ciebie*`, rule: 'ADJ:comp' };
+  }
+
+  // Na dworze jest zimny, W pokoju było ciemny → zimno, ciemno: it is said of the weather or a place, and of nobody
+  const WEATHER = { zimny: 'zimno', gorący: 'gorąco', ciepły: 'ciepło', ciemny: 'ciemno', jasny: 'jasno', chłodny: 'chłodno', duszny: 'duszno', śliski: 'ślisko', słoneczny: 'słonecznie', wietrzny: 'wietrznie', pochmurny: 'pochmurno', mroźny: 'mroźno' };
+  function outside(x, i, words) {
+    const V = x.had.verb, r = x.readings[0];
+    if (!V || word(V) !== 'być' || !/\.3sg/.test(key(V)) || x.had.negated || x.breaks || next(words, i) || !sure(x) || !WEATHER[r.word] || !could(x).every(a => a.pos === 'adj') || !/^[mn]\.NOM$/.test(cell(r))) return null;
+    const left = before(words, i).filter(y => y !== V && !/^(bardzo|dość|dosyć|za|zbyt|tak|trochę|naprawdę|już|znowu|zawsze|często|jeszcze)$/.test(norm(y.t)));
+    const where = y => y.had.gov || y.readings[0].kind === 'prep' || (measures(y) && !cases(y).has('NOM')) || /^(dziś|dzisiaj|wczoraj|jutro|teraz|tu|tutaj|tam|rano|wieczorem|nocą|latem|zimą|jesienią|wiosną|zewnątrz)$/.test(norm(y.t));
+    const now = WEATHER[r.word];
+    return left.length && left[left.length - 1].starts && left.every(where) ? { now: [now], by: V.t, why: `Nothing is named that is ${PL.gloss1(lex(r.word).m)}, it is just so there: *${norm(V.t)} ${now}*`, rule: 'ADV:o' } : null;
   }
 
   // Jest mi zimny → zimno; Jestem zimno → jest mi
@@ -502,7 +550,7 @@
     return both === 'dobra noc' ? { now: [], fix: instead(words, i, i + 1, 'dobranoc'), by: words[i + 1].t, why: 'The wish is one word: *Dobranoc*', rule: 'SW:greet' } : null;
   }
 
-  const ALL = [digits, inside, ofWhat, whose, asIfAlive, names, noThere, twoDoers, twoVerbs, thenInfinitive, noAm, noWill, willDo, goingOn, noNie, soThat, wantThat, age, hour, inPolish, thisIs, whoThat, whatIsThis, whatIsYour, partner, takenWith, byMeans, noSie, known, much, twiceMore, moreGood, thanMe, feeling, oneVoice, greeting];
+  const ALL = [digits, inside, ofWhat, whose, asIfAlive, names, noThere, twoDoers, twoVerbs, thenInfinitive, noAm, noWill, willDo, goingOn, noNie, soThat, wantThat, age, hour, inPolish, thisIs, whoThat, whatIsThis, whatIsYour, partner, takenWith, byMeans, withTool, noSie, known, much, twiceMore, moreGood, thanAs, needsMore, thanMe, outside, feeling, oneVoice, greeting];
   function typical(x, i, words) {
     for (const check of x.digits ? [digits] : ALL) {
       const f = check(x, i, words);

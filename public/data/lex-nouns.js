@@ -625,6 +625,12 @@ PL.noun('dziadek', { g: 'm1', m: 'grandad', cls: 'n-m-pers',
 PL.noun('wieść²', { g: 'f', m: 'a piece of news, tidings (bookish)', extra: true,
   sg: 'wieść wieści wieści wieść wieścią wieści wieści', pl: 'wieści wieści wieściom wieści wieściami wieściach wieści',
   note: 'Mostly in the plural: *dobre wieści*, good news. Another word than the old verb *wieść*, to lead; it is related to *wiedzieć*, to know.' });
+PL.noun('lód²', { g: 'm2', m: '(one) ice cream', extra: true, rank: 4000, sg: 'lód loda lodowi loda lodem lodzie lodzie', pl: 'lody lodów lodom lody lodami lodach lody' });
+PL.noun('post²', { g: 'm2', m: 'post (on the internet)', extra: true, rank: 4000, sg: 'post posta postowi posta postem poście poście', pl: 'posty postów postom posty postami postach posty' });
+PL.noun('kebab', { g: 'm3', m: 'kebab', extra: true, rank: 5000, sg: 'kebab kebaba/kebabu kebabowi kebaba/kebab kebabem kebabie kebabie', pl: 'kebaby kebabów kebabom kebaby kebabami kebabach kebaby' });
+PL.noun('logo', { g: 'n', m: 'logo', extra: true, rank: 5000, sg: 'logo logo/loga logo logo logo/logiem logo logo', pl: 'logo/loga logo logo/logom logo/loga logo/logami logo/logach logo/loga' });
+PL.noun('trio', { g: 'n', m: 'trio', extra: true, rank: 8000, sg: 'trio tria/trio triu/trio trio triem/trio triu/trio trio', pl: 'tria triów triom tria triami triach tria' });
+PL.noun('napaść²', { g: 'f', m: 'assault, attack', extra: true, rank: 6000, sg: 'napaść napaści napaści napaść napaścią napaści napaści', pl: 'napaści napaści napaściom napaści napaściami napaściach napaści' });
 PL.noun('bis', { g: 'm3', m: 'encore', extra: true, rank: 6000, sg: 'bis bisu bisowi bis bisem bisie bisie', pl: 'bisy bisów bisom bisy bisami bisach bisy' });
 PL.noun('grill', { g: 'm3', m: 'barbecue, grill', extra: true,
   sg: 'grill grilla grillowi grill/grilla grillem grillu grillu', pl: 'grille grillów/grilli grillom grille grillami grillach grille',

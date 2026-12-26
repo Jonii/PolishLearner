@@ -122,3 +122,26 @@ test('chłopaki and dzieciaki go with the words for things', () => {
   pairs({ 'Ci dzieciaki są głośne.': 'Te dzieciaki są głośne.', 'Te studenci są zmęczeni.': 'Ci studenci są zmęczeni.' });
   fine(['Te dzieciaki są głośne.', 'Chłopaki poszli na mecz.', 'Chłopaki poszły na mecz.', 'Moje wnuki mieszkają daleko.', 'Te anioły są z drewna.']);
 });
+
+test('more than, as much as, and what it is like outside', () => {
+  pairs({
+    'Moja siostra jest wyższa jak ja.': 'Moja siostra jest wyższa niż ja.',
+    'Biegam szybciej jak mój brat.': 'Biegam szybciej niż mój brat.',
+    'Nasz dom jest stary niż wasz.': 'Nasz dom jest starszy niż wasz.',
+    'Ona pływa dobrze niż ja.': 'Ona pływa lepiej niż ja.',
+    'Na dworze jest zimny.': 'Na dworze jest zimno.',
+    'Dzisiaj jest bardzo ciepły.': 'Dzisiaj jest bardzo ciepło.',
+    'W piwnicy było ciemny.': 'W piwnicy było ciemno.',
+  });
+  fine(['Jest tak wysoka jak ja.', 'Wracaj jak najszybciej!', 'Nic nie jest gorsze jak nuda.', 'Dzień był ciepły.', 'Ten listopad jest wyjątkowo zimny.', 'Wczoraj wieczór był chłodny.', 'Wolę raczej stary dom niż nowy.', 'Obiad jest jeszcze ciepły.']);
+});
+
+test('an hour, a tool and a wished-for person each have their form', () => {
+  pairs({
+    'Wstaję o siódmy.': 'Wstaję o siódmej.',
+    'Piszę ołówek.': 'Piszę ołówkiem.',
+    'Kroję nóż.': 'Kroję nożem.',
+    'Chcę, żeby przyjdziesz wcześniej.': 'Chcę, żebyś przyszedł wcześniej.',
+  });
+  fine(['Myślałem o siódmym rozdziale.', 'Jem łyżkę zupy.', 'Kupiłem długopis.', 'Chcę, żebyś przyszła.']);
+});

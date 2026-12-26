@@ -19,7 +19,7 @@
   'use strict';
 
   const { norm, CASE_NAME } = PL;
-  const { could, sure, cases, only, onlyNoun, loose, measures, inCase, subjectOf, settled, next, onlyVerb, capital, pron, withE, cell, BETWEEN, ORDINAL, INSTRUMENT, VEHICLE } = PL.proof;
+  const { matches, could, sure, cases, only, onlyNoun, loose, measures, inCase, subjectOf, settled, next, onlyVerb, capital, pron, withE, cell, BETWEEN, ORDINAL, INSTRUMENT, VEHICLE } = PL.proof;
   const { word, key, person, lex, form, before, after, has, nearest, instead, said, stretch, sentence, nominative, JOINT } = PL.typical;
   const is = PL.is, { caseOf } = is;
   const at = (words, i) => (words[i] ? norm(words[i].t) : '');
@@ -43,7 +43,7 @@
     return n ? { N, n, w: n.word, to: j, adjs: words.slice(i, j) } : null;
   }
   // → 'moją starą szkołę', or '' where a form is missing
-  const put = ({ N, adjs }, c) => { const all = [...adjs.map(a => inCase(a, c, N)[0]), inCase(N, c)[0]]; return all.every(Boolean) ? all.join(' ') : ''; };
+  const put = ({ N, adjs }, c) => { const keep = (y, f) => (f && capital(y) && !y.starts ? f[0].toLocaleUpperCase('pl') + f.slice(1) : f), all = [...adjs.map(a => keep(a, inCase(a, c, N)[0])), keep(N, inCase(N, c)[0])]; return all.every(Boolean) ? all.join(' ') : ''; };
   // Somebody in another case, noun or pronoun: do mnie, na ciebie, nim
   const WHOM = { mnie: 'ja', mi: 'ja', cię: 'ty', ciebie: 'ty', ci: 'ty', tobie: 'ty', go: 'on', jego: 'on', mu: 'on', jemu: 'on', niego: 'on', nim: 'on', ją: 'ona', nią: 'ona', jej: 'ona', niej: 'ona', nas: 'my', nam: 'my', nami: 'my', was: 'wy', wam: 'wy', wami: 'wy', ich: 'oni', im: 'oni', nich: 'oni' };
   // A preposition in front, with its e where it needs one. '' as the preposition: none.
@@ -176,7 +176,11 @@
   const PAIR = {};
   Object.entries(PAIRS).forEach(([w, row]) => w.split('|').forEach(k => { PAIR[k] = row; }));
   // zależy mi na tobie, zapłacić dla …, prosić dla kogoś o coś: there the wrong one is right
-  const RIGHT = { zależeć: (x, words) => has(stretch(words, words.indexOf(x)), /^(mi|ci|mu|jej|nam|wam|im|mnie|tobie|bardzo|komu|nikomu|komuś|sobie)$/) || !I(x.had.verb) && PL.isPerson(words[words.indexOf(x) + 1]) };
+  const RIGHT = {
+    należeć: (x, words) => !subjectOf(words, words.indexOf(x.had.verb || x)) || stretch(words, words.indexOf(x)).some(y => key(y) === 'inf'),      // Należy dla nich zrobić …
+    tęsknić: x => norm(x.t) === 'po',                                                                                      // tęsknić po kimś, as some say it
+    zależeć: (x, words) => has(stretch(words, words.indexOf(x)), /^(mi|ci|mu|jej|nam|wam|im|mnie|tobie|bardzo|komu|nikomu|komuś|sobie)$/) || !I(x.had.verb) && PL.isPerson(words[words.indexOf(x) + 1]),
+  };
 
   function wrongPartner(x, i, words) {
     if (!isPrep(x) || !next(words, i) || x.breaks) return null;
@@ -186,10 +190,10 @@
     const row = PAIR[name], prep = norm(x.t).replace(/^([wz])e$/, '$1');
     if (!row || !row[1].split(' ').includes(prep) || (RIGHT[name] && RIGHT[name](x, words))) return null;
     const [frame] = row, [own, c] = frame.includes(' ') ? frame.split(' ') : ['', frame], w = at(words, i + 1), NP = nounAt(words, i + 1);
-    if (/^(prosić|poprosić|pytać|zapytać|szukać|poszukać|potrzebować|płacić|zapłacić|należeć|tęsknić|spotkać się|spotykać się)$/.test(name) && prep !== 'do' && (WHOM[w] || (NP && PL.isPerson(NP.N)) || (name === 'spotkać się' && prep === 'dla'))) return null;      // Zapłaciłem dla ciebie
+    if (/^(prosić|poprosić|pytać|zapytać|szukać|poszukać|potrzebować|płacić|zapłacić|spotkać się|spotykać się)$/.test(name) && prep !== 'do' && (WHOM[w] || (NP && PL.isPerson(NP.N)) || (name === 'spotkać się' && prep === 'dla'))) return null;      // Zapłaciłem dla ciebie
     // Czym się zajmujesz w życiu? Jest podobna z charakteru do matki: the right one is there as well
     if (stretch(words, i).some(y => y !== x && !(NP && words.indexOf(y) > i && words.indexOf(y) <= NP.to) && (own ? isPrep(y) && norm(y.t).replace(/^([wz])e$/, '$1') === own : !y.had.gov && y !== V && words.indexOf(y) !== i + 1 && is.nominal(y.readings[0]) && cases(y).has(c) && !cases(y).has('NOM')))) return null;
-    if (NP && (NP.w === 'powód' || measures(NP.N) || /^(początek|koniec|raz|sposób|przykład|pewno|zabawa|żart|przyjemność|zdrowie|szczęście|wakacje|urlop|praca|głos|zawsze|razem)$/.test(NP.w) && !/^(szukać|potrzebować|zmęczony|zajęty|zadowolony|interesować się)$/.test(name))) return null;                     // na początku, dla zabawy
+    if (NP && (NP.w === 'powód' || measures(NP.N) || /^(początek|koniec|raz|sposób|przykład|pewno|zabawa|żart|przyjemność|zdrowie|szczęście|wakacje|urlop|praca|głos|zawsze|razem)$/.test(NP.w) && !/^(szukać|potrzebować|zmęczony|zajęty|zadowolony|interesować się|dbać|zadbać)$/.test(name))) return null;                     // na początku, dla zabawy
     if (NP && NP.adjs.some(a => loose(a) && !/^(ten|tamten|taki)$/.test(word(a)))) return null;
     const why = own ? `*${name}* goes with *${own}* and the ${CASE_NAME[c]}` : `*${name}* takes no preposition, only the ${CASE_NAME[c]}`, rule = own ? PL.prepRule(own, c) : `${c}:verbs`;
     if (WHOM[w]) return { now: [], fix: instead(words, i, i + 1, join(own, pron(WHOM[w], c, !!own))), by: V.t, why, rule };
@@ -219,7 +223,8 @@
   // Jesteśmy Finowie → Finami
   function whoWeAre(x, i, words) {
     const V = nearest(words, i);
-    if (!capital(x) || x.breaks || !sure(x) || !V || word(V) !== 'być' || !/^(past|pres|fut)\.[12]/.test(key(V)) || !onlyVerb(V) || x.had.gov || next(words, i) && is.nominal(words[i + 1].readings[0]) && !isPrep(words[i + 1])) return null;
+    const S = V && !V.breaks && words[words.indexOf(V) - 1], they = !!S && /^(on|ona|oni|one)$/.test(norm(S.t));
+    if (!capital(x) || x.breaks || !sure(x) || !V || word(V) !== 'być' || !(they ? /^(past|pres|fut)\.3/ : /^(past|pres|fut)\.[12]/).test(key(V)) || !onlyVerb(V) || x.had.gov || next(words, i) && is.nominal(words[i + 1].readings[0]) && !isPrep(words[i + 1])) return null;
     const n = could(x).find(r => r.pos === 'noun' && /^(sg|pl)\.NOM$/.test(r.key || '')), L = n && lex(n.word);
     if (!n || /name|pet form/.test(L.m || 'name') || !(PL.menOf(L) || /woman\b/.test(L.m)) || !n.key.startsWith(person(V).slice(1))) return null;
     const now = form(n.word, n.key.replace('NOM', 'INS'));
@@ -275,8 +280,9 @@
 
   // Nie go znam → Nie znam go: the short ones cannot stand between nie and its verb. For się, see place() in proof.js
   function nieFirst(x, i, words) {
-    const w = norm(x.t), V = next(words, i) ? words[i + 1] : null;
+    const w = norm(x.t), sie = next(words, i) && at(words, i + 1) === 'się' ? 1 : 0, V = next(words, i + sie) ? words[i + sie + 1] : null;
     if (!/^(mi|ci|mu|go|cię)$/.test(w) || x.breaks || at(words, i - 1) !== 'nie' || !V || !sure(V) || !finite(V)) return null;
+    if (sie) return { now: [], fix: instead(words, i - 1, i + 2, `nie ${norm(V.t)} ${w} się`), by: 'nie', why: `*nie* stands right before its verb, and the short words come after the two: *nie ${norm(V.t)} ${w} się*`, rule: 'PRON:short' };
     const mine = /^(mi|ci|mu)$/.test(w) && ADORES.test(word(V)) && !/^(za)?boleć$/.test(word(V)) ? pron(WHOM[w], 'GEN') : w;
     return { now: [], fix: instead(words, i - 1, i + 1, `nie ${norm(V.t)} ${mine}`), by: 'nie', why: `*nie* stands right before its verb, and *${mine}* comes after the two: *nie ${norm(V.t)} ${mine}*`, rule: 'PRON:short' };
   }
@@ -342,7 +348,6 @@
     [/^(z)?robić$/, /^sens$/, { robić: 'mieć', zrobić: 'mieć' }, 'Something has sense or has none'],
     [/^(mówić|powiedzieć)$/, /^(historia|bajka|dowcip|żart|kawał)$/, { mówić: 'opowiadać', powiedzieć: 'opowiedzieć' }, 'What is told from beginning to end is *opowiadać*'],
     [/^((z)?robić|brać|wziąć|pisać)$/, /^egzamin$/, { robić: 'zdawać', brać: 'zdawać', wziąć: 'zdawać', zrobić: 'zdać', pisać: '' }, '*zdawać* is to sit an exam, *zdać* to pass it'],
-    [/^(z)?robić$/, /^(wizyta|spacer)$/, { robić: 'iść na', zrobić: 'iść na' }, ''],
   ];
   function otherVerb(x, i, words) {
     if (x.breaks || x.had.gov || !onlyNoun(x) || !(cases(x).has('ACC') || cases(x).has('GEN'))) return null;
@@ -404,6 +409,38 @@
     if (!right.length || !/^(ładnie|pięknie|świetnie|dobrze|źle|młodo|staro|elegancko|cudownie|okropnie|wspaniale|fantastycznie|blado|super)$/.test(norm(right[0].t)) || (right[1] && !/^(w|dziś|dzisiaj|i)$/.test(norm(right[1].t)))) return null;
     const now = form('wyglądać', key(x));
     return now ? { now: [now], by: right[0].t, why: '*patrzeć* is what your eyes do; how somebody looks is *wyglądać*', rule: null } : null;
+  }
+
+  // Dziękuję za pomocą → za pomoc
+  function whatFor(x, i, words) {
+    const V = x.had.verb || before(words, i).find(finite), NP = next(words, i) ? nounAt(words, i + 1) : null;
+    if (norm(x.t) !== 'za' || !isPrep(x) || !V || !/^((po)?dziękować|przepr(osić|aszać)|(za)?płacić)$/.test(V.readings.map(r => r.word).find(w => /ć$/.test(w || '')) || '') || !NP || !cases(NP.N).has('INS') || cases(NP.N).has('ACC') || PL.isPerson(NP.N) || capital(NP.N) || (NP.w === 'pomoc' && (!/dziękować$/.test(word(V)) || words[NP.to + 1] && !words[NP.to + 1].breaks))) return null;
+    const now = put(NP, 'ACC');
+    return now ? { now: [], fix: instead(words, i, NP.to, `za ${now}`), by: V.t, why: `What you thank for, pay for or are sorry for stands in the accusative: *za ${now}*. With the instrumental *za* is “behind”`, rule: 'GOV:acc' } : null;
+  }
+
+  // Miłego dzień!, Szczęśliwy nowy rok! → Miłego dnia!
+  const HAPPY = /^(miły|dobry|udany|spokojny|szczęśliwy|wesoły|smaczny|przyjemny|zdrowy)$/;
+  const WISHED = /^(dzień|wieczór|weekend|podróż|noc|wakacje|święta|święto|rok|tydzień|urlop|zabawa|śniadanie|obiad|kolacja|sen|lot|pobyt|niedziela|sobota|piątek|lato|ferie|popołudnie|poranek|urodziny|droga|wyjazd|Wielkanoc)$/;
+  const MANY = /^(wakacje|święto|ferie|urodziny)$/;
+  const happy = y => y.readings.map(r => r.word).find(w => HAPPY.test(w)) || word(y);                                       // udany, not udać
+  function wish(x, i, words) {
+    if (!x.starts || !next(words, i) || !HAPPY.test(happy(x))) return null;
+    const S = sentence(words, i), N = S[S.length - 1], some = S.slice(0, -1), n = N.readings.find(r => WISHED.test(r.word || ''));
+    if (S.length > 3 || !n || some.some(y => y !== x && (y.breaks || y.readings[0].pos !== 'adj')) || N.breaks) return null;
+    const k = MANY.test(n.word) ? 'pl' : 'sg', noun = form(n.word, `${k}.GEN`), slot = k === 'pl' ? 'p' : ((lex(n.word) || {}).g || 'm')[0], now = [...some.map(y => form(happy(y), `${slot}.GEN`)), noun];
+    const whole = c => N.readings.some(r => r.word === n.word && caseOf(r) === c && some.every(y => y.readings.some(a => a.pos === 'adj' && matches(a, r))));      // Miłych snów!
+    if (now.some(f => !f) || whole('GEN') || (whole('NOM') && !(happy(x) === 'szczęśliwy' && /^(rok|podróż|droga)$/.test(n.word)) && !(happy(x) === 'wesoły' && k === 'pl'))) return null;      // Miły wieczór. Dobra zabawa!
+    return { now: [], fix: instead(words, i, words.indexOf(N), now.join(' ')), by: N.t, why: `A wish stands in the genitive, as after *życzę*, which nobody needs to say: *${now.join(' ')}*`, rule: 'GEN:verbs' };
+  }
+
+  // Daj to swoim dzieci, To odpowiada twoim potrzeby → dzieciom, potrzebom: the adjective knows its case already
+  const TO_THEM = /^(dać|dawać|powiedzieć|mówić|pokazać|pokazywać|pomóc|pomagać|kupić|kupować|wysłać|wysyłać|odpowiadać|dziękować|podziękować|podobać się|spodobać się|opowiedzieć|opowiadać|obiecać|pożyczyć|życzyć|służyć|przeszkadzać|ufać|wierzyć|sprawić|robić|zrobić|zostawić|oddać|przynieść)$/;
+  function toThem(x, i, words) {
+    const A = x.breaks || !i ? null : words[i - 1], V = before(words, i).find(y => is.verb(y.readings[0]));
+    if (!A || x.had.gov || !/im$/.test(norm(A.t)) || !/^(mój|twój|swój|nasz|wasz|ten)$/.test(word(A)) || !V || !TO_THEM.test(PL.dictionaryForm(V)) || !onlyNoun(x) || capital(x) || cases(x).has('DAT') || !could(x).some(r => cell(r) === 'pl.NOM')) return null;
+    const now = PL.formsAt(lex(word(x)), 'pl.DAT')[0];
+    return now ? { now: [now], by: A.t, why: `It has to match *${A.t}*: dative`, rule: 'DAT:to-whom' } : null;
   }
 
   // Moje plecy bolą, Moja głowa mnie boli → Bolą mnie plecy
@@ -674,7 +711,7 @@
   function thenVerb(x, i, words) {
     const w = norm(x.t), V = next(words, i) ? words[i + 1] : null;
     if (!isPrep(x) || !V || key(V) !== 'inf' || !sure(V) || !/^(dla|bez|przed|po|do|za|od|przez|o)$/.test(w)) return null;
-    if (w === 'dla') return { now: ['żeby'], by: V.t, why: `What for, with a verb, is *żeby* and the infinitive: *żeby ${norm(V.t)}*`, rule: 'SEN:zeby' };
+    if (w === 'dla') return { ...(x.breaks || !i ? { now: ['żeby'] } : { now: [], fix: instead(words, i - 1, i, `${said([words[i - 1]])}, żeby`) }), by: V.t, why: `What for, with a verb, is *żeby* and the infinitive: *żeby ${norm(V.t)}*`, rule: 'SEN:zeby' };
     const c = { bez: 'GEN', przed: 'INS', po: 'LOC', do: 'GEN', za: 'ACC', od: 'GEN', przez: 'ACC', o: 'LOC' }[w], base = form(word(V), 'vn'), vn = base && base.replace(/e$/, { GEN: 'a', LOC: 'u', INS: 'em', ACC: 'e' }[c]);
     return vn ? { x: V, now: [vn], by: x.t, why: `After a preposition a verb turns into a noun: *${w} ${vn}*`, rule: 'SEN:vn' } : null;
   }
@@ -731,5 +768,5 @@
   }
 
   PL.typical.patterns.unshift(otherVerb);      // before “patrzeć goes with na”: Patrzę telewizję → Oglądam telewizję
-  PL.typical.patterns.push(whereTo, isNotTo, noPreposition, onFoot, through, phone, wrongPartner, toWhom, marries, whoWeAre, whom, whomNoun, nieFirst, whomBefore, whomLater, that, asWhat, nobodyThere, thereAre, takesPlace, plays, goodTime, mayIHave, myName, looks, hurts, itIs, manyOfUs, howAmI, howOrWhat, lacksSie, extraSie, teaches, clock, onDate, ofMay, howLong, thenOrNow, habit, wholeTime, whenIAm, noThat, thenVerb, during, allMen, sir, spokenTo, whichHour);
+  PL.typical.patterns.push(whereTo, isNotTo, noPreposition, onFoot, through, phone, wrongPartner, toWhom, marries, whoWeAre, whom, whomNoun, nieFirst, whomBefore, whomLater, that, asWhat, nobodyThere, thereAre, takesPlace, plays, goodTime, mayIHave, myName, looks, whatFor, wish, toThem, hurts, itIs, manyOfUs, howAmI, howOrWhat, lacksSie, extraSie, teaches, clock, onDate, ofMay, howLong, thenOrNow, habit, wholeTime, whenIAm, noThat, thenVerb, during, allMen, sir, spokenTo, whichHour);
 })();

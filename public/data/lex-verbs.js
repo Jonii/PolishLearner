@@ -103,7 +103,7 @@ PL.verb('słuchać', { m: 'to listen', asp: 'impf', pair: 'posłuchać', cls: 'v
   pres: 'słucham słuchasz słucha słuchamy słuchacie słuchają', past: 'słuchał słuchała słuchało słuchali słuchały',
   imp: 'słuchaj słuchajmy słuchajcie', vn: 'słuchanie', pa: 'słuchający', ap: 'słuchając' });
 PL.verb('znać', { m: 'to know (someone / something)', asp: 'impf', cls: 'v-am',
-  pres: 'znam znasz zna znamy znacie znają', past: 'znał znała znało znali znały', pa: 'znający' });
+  pres: 'znam znasz zna znamy znacie znają', past: 'znał znała znało znali znały', imp: 'znaj znajmy znajcie', pa: 'znający' });
 PL.verb('mieć', { m: 'to have', asp: 'impf', cls: 'v-am',
   pres: 'mam masz ma mamy macie mają', past: 'miał miała miało mieli miały', imp: 'miej miejmy miejcie',
   note: 'Infinitive in *-eć*, but conjugated like *-am* verbs. Past: e → a except *mieli*.' });
@@ -146,15 +146,15 @@ PL.verb('spotkać', { m: 'to meet (pf.)', asp: 'pf', pair: 'spotykać', cls: 'v-
 /* ── -em, -esz ── */
 
 PL.verb('umieć', { m: 'to know how to, can', asp: 'impf', cls: 'v-em',
-  pres: 'umiem umiesz umie umiemy umiecie umieją', past: 'umiał umiała umiało umieli umiały' });
+  pres: 'umiem umiesz umie umiemy umiecie umieją', past: 'umiał umiała umiało umieli umiały', imp: 'umiej umiejmy umiejcie' });
 PL.verb('rozumieć', { m: 'to understand', asp: 'impf', pair: 'zrozumieć', cls: 'v-em',
-  pres: 'rozumiem rozumiesz rozumie rozumiemy rozumiecie rozumieją', past: 'rozumiał rozumiała rozumiało rozumieli rozumiały' });
+  pres: 'rozumiem rozumiesz rozumie rozumiemy rozumiecie rozumieją', past: 'rozumiał rozumiała rozumiało rozumieli rozumiały', imp: 'rozumiej rozumiejmy rozumiejcie' });
 PL.verb('jeść', { m: 'to eat', asp: 'impf', pair: 'zjeść', cls: 'v-em',
   pres: 'jem jesz je jemy jecie jedzą', past: 'jadł jadła jadło jedli jadły', imp: 'jedz jedzmy jedzcie',
   vn: 'jedzenie', pa: 'jedzący', ap: 'jedząc',
   note: 'Irregular: *jem … jedzą*; past *jadł, jadła* but *jedli*. Imperative *jedz!* (eat!), not to be confused with *jedź!* (go / drive!).' });
 PL.verb('wiedzieć', { m: 'to know (a fact)', asp: 'impf', cls: 'v-em',
-  pres: 'wiem wiesz wie wiemy wiecie wiedzą', past: 'wiedział wiedziała wiedziało wiedzieli wiedziały',
+  pres: 'wiem wiesz wie wiemy wiecie wiedzą', past: 'wiedział wiedziała wiedziało wiedzieli wiedziały', imp: 'wiedz wiedzmy wiedzcie',
   note: 'Irregular: *wiem … wiedzą*. Compare *znać* (to know a person or place).' });
 PL.verb('powiedzieć', { m: 'to say, tell (pf.)', asp: 'pf', pair: 'mówić', cls: 'v-em',
   pres: 'powiem powiesz powie powiemy powiecie powiedzą', past: 'powiedział powiedziała powiedziało powiedzieli powiedziały',
@@ -316,7 +316,7 @@ PL.verb('móc', { m: 'can, to be able to', asp: 'impf', cls: 'v-esz',
   pres: 'mogę możesz może możemy możecie mogą', past: 'mógł mogła mogło mogli mogły', past1: 'mogł',
   note: 'g / ż alternation: mogę but możesz; past *mógł* but *mogłem, mogła*.' });
 PL.verb('chcieć', { m: 'to want', asp: 'impf', cls: 'v-esz',
-  pres: 'chcę chcesz chce chcemy chcecie chcą', past: 'chciał chciała chciało chcieli chciały',
+  pres: 'chcę chcesz chce chcemy chcecie chcą', past: 'chciał chciała chciało chcieli chciały', imp: 'chciej chciejmy chciejcie',
   note: 'Past: e → a (*chciał, chciała*) except *chcieli*. Conditional *chciałbym / chciałabym* = I would like.' });
 PL.verb('nieść', { m: 'to carry (one trip, one direction)', asp: 'impf', cls: 'v-esz',
   pres: 'niosę niesiesz niesie niesiemy niesiecie niosą', past: 'niósł niosła niosło nieśli niosły', past1: 'niosł',
@@ -360,7 +360,7 @@ PL.verb('wstać', { m: 'to get up, stand up (pf.)', asp: 'pf', pair: 'wstawać',
 PL.verb('zostać', { m: 'to stay; to become (pf.)', asp: 'pf', cls: 'v-esz',
   pres: 'zostanę zostaniesz zostanie zostaniemy zostaniecie zostaną', past: 'został została zostało zostali zostały', imp: 'zostań zostańmy zostańcie' });
 PL.verb('dostać', { m: 'to get, receive (pf.)', asp: 'pf', pair: 'dostawać', cls: 'v-esz',
-  pres: 'dostanę dostaniesz dostanie dostaniemy dostaniecie dostaną', past: 'dostał dostała dostało dostali dostały' });
+  pres: 'dostanę dostaniesz dostanie dostaniemy dostaniecie dostaną', past: 'dostał dostała dostało dostali dostały', imp: 'dostań dostańmy dostańcie' });
 PL.verb('pomóc', { m: 'to help (pf.)', asp: 'pf', pair: 'pomagać', cls: 'v-esz',
   pres: 'pomogę pomożesz pomoże pomożemy pomożecie pomogą', past: 'pomógł pomogła pomogło pomogli pomogły', past1: 'pomogł',
   imp: 'pomóż pomóżmy pomóżcie' });
@@ -387,10 +387,10 @@ PL.verb('nauczyć', { from: ['na', 'uczyć'], m: 'to teach (pf.); (się) to lear
 PL.verb('zrozumieć', { from: ['z', 'rozumieć'], m: 'to understand (pf.)', asp: 'pf', pair: 'rozumieć', imp: 'zrozum/zrozumiej zrozummy/zrozumiejmy zrozumcie/zrozumiejcie' });
 PL.verb('podziękować', { from: ['po', 'dziękować'], m: 'to thank (pf.)', asp: 'pf', pair: 'dziękować' });
 PL.verb('zagrać', { from: ['za', 'grać'], m: 'to play (pf.)', asp: 'pf', pair: 'grać' });
-PL.verb('polubić', { from: ['po', 'lubić'], m: 'to come to like', asp: 'pf', pair: 'lubić' });
+PL.verb('polubić', { from: ['po', 'lubić'], imp: 'polub polubmy polubcie', m: 'to come to like', asp: 'pf', pair: 'lubić' });
 PL.verb('umówić', { from: ['u', 'mówić'], m: 'to arrange (a meeting, an appointment for somebody); (się) to arrange to meet', asp: 'pf', pair: 'umawiać' });
 PL.verb('pomyśleć', { from: ['po', 'myśleć'], m: 'to think (for a moment)', asp: 'pf', pair: 'myśleć' });
-PL.verb('usłyszeć', { from: ['u', 'słyszeć'], m: 'to hear (pf.)', asp: 'pf', pair: 'słyszeć' });
+PL.verb('usłyszeć', { from: ['u', 'słyszeć'], imp: 'usłysz usłyszmy usłyszcie', m: 'to hear (pf.)', asp: 'pf', pair: 'słyszeć' });
 PL.verb('zadzwonić', { from: ['za', 'dzwonić'], m: 'to call, ring (pf.)', asp: 'pf', pair: 'dzwonić' });
 PL.verb('zaśpiewać', { from: ['za', 'śpiewać'], m: 'to sing (pf.)', asp: 'pf', pair: 'śpiewać' });
 PL.verb('zatańczyć', { from: ['za', 'tańczyć'], m: 'to dance (pf.)', asp: 'pf', pair: 'tańczyć' });

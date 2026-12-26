@@ -355,6 +355,7 @@ bawić	verb ipf	to amuse; (się) to play, to have fun	-	pobawić	-
 baza	noun f	base, basis	-	-	-
 bazar	noun m3	bazaar, market	-	-	-
 bazować	verb ipf	to be based (on: na), to rely (on: na)	baza	-	-
+bąk	noun m2	bumblebee; horsefly; spinning top	-	-	-
 Beata	noun f	a woman’s name	-	-	-
 beczka	noun f	barrel, cask	-	-	-
 bejsbol	noun m3	baseball	-	-	-
@@ -2490,7 +2491,6 @@ kąpielowy	adj	bathing, bath	kąpiel	-	-
 kąsać	verb ipf	to bite	-	ukąsić	-
 kąt	noun m3	corner; angle	-	-	-
 kciuk	noun m3	thumb	-	-	-
-kebab	noun m3	kebab	-	-	-
 keczup	noun m3	ketchup	-	-	-
 kefir	noun m3	kefir (a fermented milk drink)	-	-	-
 kelner	noun m1	waiter	-	-	-
@@ -3172,7 +3172,6 @@ logicznie	adv	logically	logiczny	-	-
 logiczny	adj	logical	logika	-	-
 logika	noun f	logic	-	-	-
 login	noun m3	login, username	-	-	-
-logo	noun n	logo	-	-	-
 lojalność	noun f	loyalty	lojalny	-	-
 lojalny	adj	loyal	-	-	-
 lok	noun m3	curl, lock of hair	-	-	-
@@ -3410,6 +3409,7 @@ maszynistka	noun f	typist	maszyna	-	-
 maszynowy	adj	machine	maszyna	-	-
 maść	noun f	ointment	-	-	-
 mata	noun f	mat	-	-	-
+mate	noun n	mate (South American tea)	-	-	-
 matematycznie	adv	mathematically	matematyczny	-	-
 matematyczny	adj	mathematical	matematyka	-	-
 matematyka	noun f	mathematics, maths	-	-	-
@@ -3951,6 +3951,7 @@ nieczynny	adj	closed, out of order	czynny	-	-
 niedaleki	adj	near, not far off	daleki	-	-
 niedawno	adv	recently, not long ago	dawno	-	-
 niedawny	adj	recent	dawny	-	nie-:not|dawny:of long ago~ADJ:neg
+niedbale	adv	carelessly, sloppily	niedbały	-	-
 niedbały	adj	careless, sloppy	dbać	-	-
 niedobór	noun m3	shortage, deficiency	-	-	-
 niedobry	adj	bad, not good	dobry	-	-
@@ -4460,6 +4461,7 @@ odkurzać	verb ipf	to vacuum, to dust	odkurzyć	odkurzyć	-
 odkurzyć	verb pf	to vacuum, to dust	kurz	odkurzać	od-:away|kurz|-yć
 odlatywać	verb ipf	to fly away, to take off	odlecieć	odlecieć	-
 odlecieć	verb pf	to fly away, to take off	lecieć	odlatywać	-
+odlegle	adv	distantly, far away	odległy	-	-
 odległość	noun f	distance	odległy	-	-
 odległy	adj	distant, remote	-	-	-
 odliczać	verb ipf	to count down; to deduct	odliczyć	odliczyć	-
@@ -5073,6 +5075,7 @@ pień	noun m3	trunk (of a tree)	-	-	-
 pieprz	noun m3	pepper (the spice)	-	-	-
 pieprzyć	verb ipf	to pepper; (vulgar) to screw; to talk rubbish (vulgar)	pieprz	-	-
 pierdolić	verb ipf	to fuck (vulgar); to talk crap (vulgar); (pierdolę to) I don’t give a fuck	-	-	-
+pierdoła	noun f	(rude) useless person; (rude) trifle	-	-	-
 piernik	noun m3	gingerbread	pieprz	-	pier:pepper|-nik:thing
 pieróg	noun m2	filled dumpling (as in pierogi)	-	-	-
 piersiowy	adj	chest, breast; (klatka piersiowa) rib cage	pierś	-	-
@@ -6226,6 +6229,8 @@ przyjaźnić	verb ipf	(się) to be friends (with: z)	przyjaźń	zaprzyjaźnić	-
 przyjaźnie	adv	in a friendly way	przyjazny	-	-
 przyjaźń	noun f	friendship	-	-	-
 przyjemnie	adv	pleasantly, nicely	przyjemny	-	-
+przykazać	verb pf	to instruct, to enjoin	kazać	przykazywać	-
+przykazywać	verb ipf	to instruct, to enjoin	przykazać	przykazać	-
 przykładowo	adv	for example, for instance	przykładowy	-	-
 przykładowy	adj	sample, given as an example	przykład	-	-
 przykręcać	verb ipf	to screw on	-	przykręcić	:onto
@@ -7314,6 +7319,8 @@ spieszyć	verb ipf	(się) to hurry	-	pospieszyć	!
 spinać	verb ipf	to pin or clip together	-	spiąć	:together
 spisek	noun m3	conspiracy, plot	-	-	-
 spiskowy	adj	conspiracy, conspiratorial	spisek	-	-
+splatać	verb ipf	to interlace, to weave together	pleść	spleść	s-:together|plat:weave|-ać:keep …ing~ASP:ipf
+spleść	verb pf	to interlace, to weave together	pleść	splatać	-
 splunąć	verb pf	to spit	plunąć	-	:(faded)
 spłacać	verb ipf	to pay off, to repay	spłacić	spłacić	-
 spłacić	verb pf	to pay off, to repay	płacić	spłacać	:down
@@ -8192,7 +8199,6 @@ treningowy	adj	training	trening	-	-
 trenować	verb ipf	to train, to practise; to coach	-	wytrenować	-
 tresować	verb ipf	to train (an animal)	-	wytresować	-
 treść	noun f	content, contents	-	-	-
-trio	noun n	trio	-	-	-
 trofeum	noun n	trophy	-	-	-
 troje	num	three (children, or a mixed group)	-	-	-
 trolejbus	noun m3	trolleybus	-	-	-
@@ -8363,6 +8369,7 @@ uderzyć	verb pf	to hit, to strike	-	uderzać	-
 udo	noun n	thigh	-	-	-
 udogodnienie	noun n	amenity, convenience	dogodny	-	:make
 udokumentować	verb pf	to document	dokumentować	dokumentować	-
+udoskonalać	verb ipf	to perfect, to improve	udoskonalić	udoskonalić	-
 udoskonalić	verb pf	to perfect, to improve	doskonalić	doskonalić	u-:done|doskonal:perfect|-ić:make~VRB:ić
 udostępniać	verb ipf	to make available, to share	udostępnić	udostępnić	-
 udostępnić	verb pf	to make available, to share	dostępny	udostępniać	u-:make|do-|stęp|-n|-ić
@@ -8582,6 +8589,8 @@ utonąć	verb pf	to drown	tonąć	tonąć	:(faded)
 utopić	verb pf	to drown, to sink	topić	topić	-
 utracić	verb pf	to lose	tracić	tracić	:away
 utrata	noun f	loss	utracić	-	-
+utrącać	verb ipf	to knock off; (informal) to scupper, to block	utrącić	utrącić	-
+utrącić	verb pf	to knock off; (informal) to scupper, to block	trącić	utrącać	-
 utrudniać	verb ipf	to make difficult, to hinder	utrudnić	utrudnić	-
 utrudnić	verb pf	to make difficult, to hinder	trudny	utrudniać	:make
 utrudnienie	noun n	difficulty, obstruction	utrudnić	-	-
@@ -8593,9 +8602,11 @@ utykać	verb ipf	to limp	-	-	!
 uwalniać	verb ipf	to free, to release	uwolnić	uwolnić	u-:make|walniać:free
 uwarunkować	verb pf	to condition, make dependent	warunek	-	:make
 uwarunkowanie	noun n	condition, conditioning	uwarunkować	-	-
+uwarzyć	verb pf	to brew	warzyć	warzyć	-
 uważnie	adv	carefully, attentively	uważny	-	-
 uważny	adj	attentive, careful	uwaga	-	-
 uwielbiać	verb ipf	to adore, to love	wielbić	-	:(faded)
+uwieńczyć	verb pf	to crown, to top off	wieńczyć	wieńczyć	-
 uwierzyć	verb pf	to believe, to come to believe	wierzyć	wierzyć	-
 uwolnić	verb pf	to free, to release	wolny	uwalniać	u-:make|woln:free|-ić
 uwzględniać	verb ipf	to take into account, to allow for	uwzględnić	uwzględnić	-
@@ -8670,6 +8681,7 @@ warta	noun f	guard, guard duty	-	-	-
 wartościowy	adj	valuable	wartość	-	-
 wartość	noun f	value, worth	wart	-	-
 warunek	noun m3	condition	-	-	-
+warzyć	verb ipf	to brew	-	uwarzyć	-
 warzywniak	noun m3	greengrocer’s (informal)	warzywo	-	-
 warzywo	noun n	vegetable	-	-	-
 Waszyngton	noun m3	Washington	-	-	-
@@ -8821,6 +8833,7 @@ wielokrotny	adj	multiple, repeated	-	-	-
 wieloletni	adj	long-standing, of many years	wiele	-	wiel:many|-o-|let:years|-ni
 wieloryb	noun m2	whale	ryba	-	wiel:great|-o-|ryb:fish~CMP:compound
 wieniec	noun m3	wreath	-	-	-
+wieńczyć	verb ipf	to crown, to top off	wieniec	uwieńczyć	-
 wieprz	noun m2	hog	-	-	-
 wieprzowy	adj	pork (made of)	wieprz	-	-
 wiercić	verb ipf	to drill; (się) to fidget	-	wywiercić	-
@@ -8966,6 +8979,7 @@ wolontariusz	noun m1	volunteer	-	-	-
 wołać	verb ipf	to call, to shout	-	zawołać	-
 wołowy	adj	beef (made of)	wół	-	-
 won	interj	get out! (rude)	-	-	-
+woń	noun f	scent, fragrance; (strong) smell	-	-	-
 worek	noun m3	sack, bag	wór	-	-
 wotum	noun n	vote (of confidence)	-	-	-
 wow	interj	wow	-	-	-
@@ -9475,6 +9489,7 @@ wzruszający	adj	moving, touching	wzruszać	-	-
 wzruszenie	noun n	emotion, being moved	wzruszyć	-	-
 wzruszyć	verb pf	to move, to touch (somebody’s feelings); (się) to be moved; (ramionami) to shrug	ruszyć	wzruszać	wz-:up|ruszyć:move
 wzywać	verb ipf	to call, to summon; to urge	wezwać	wezwać	-
+yerba	noun f	yerba (mate tea)	-	-	-
 zaabsorbować	verb pf	to absorb	absorbować	absorbować	:done
 zaadoptować	verb pf	to adopt (a child)	adoptować	adoptować	:done
 zaakcentować	verb pf	to stress, emphasise	akcentować	akcentować	:done

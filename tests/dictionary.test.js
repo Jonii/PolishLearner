@@ -212,3 +212,27 @@ test('a verb nobody listed is declined like the others: its participle is an adj
   assert.equal(read('Nie jem rozgotowanego makaronu.', 'rozgotowanego'), 'prefixed adj m.GEN');
   assert.equal(read('Marchewka się rozgotowała.', 'rozgotowała'), 'prefixed v past.3sg.f');
 });
+
+test('forms that stand in no table follow from the verb’s own stems', () => {
+  // Where a table has such a form, the rule has to arrive at the same one. The rest are the irregular: niesiony, otwarty.
+  const verbs = Object.values(PL.LEX).filter(L => L.pos === 'verb' && !L.now && !/ się$/.test(L.lemma));
+  Object.entries({ ap: 0.99, pa: 0.98, imps: 0.98, vn: 0.93, pp: 0.92 }).forEach(([key, least]) => {
+    const have = verbs.filter(L => L.forms[key]);
+    const same = have.filter(L => PL.follows({ ...L, forms: { ...L.forms, [key]: undefined } }, key).some(f => L.forms[key].includes(f)));
+    assert.ok(same.length / have.length > least, `${key}: ${same.length} of ${have.length}`);
+  });
+  const read = w => { const [r] = PL.analyze(w).tokens[0].readings; return `${r.word} ${r.key}${r.sure ? '' : '?'}`; };
+  Object.entries({
+    uwielbiając: 'uwielbiać ap', nadchodząc: 'nadchodzić ap', klikający: 'klikać pa', smażąca: 'smażyć pa.f.NOM',
+    siedziano: 'siedzieć imps', chodzono: 'chodzić imps', krzyknięto: 'krzyknąć imps', łysienie: 'łysieć vn', objeżdżaniem: 'objeżdżać vn.sg.INS',
+    zrobiwszy: 'zrobić ant', wyszedłszy: 'wyjść ant', wziąwszy: 'wziąć ant',
+  }).forEach(([w, want]) => assert.equal(read(w), want));
+  ['uwielbiając', 'siedziano', 'objeżdżaniem', 'wyszedłszy'].forEach(w => {
+    const [r] = PL.analyze(w).tokens[0].readings;
+    assert.equal(PL.parts(w, { lemma: r.word, key: r.key }).map(p => p.t).join(''), w);
+  });
+  assert.deepEqual([...PL.formsAt(PL.LEX['malować'], 'vn.sg.INS')], ['malowaniem']);
+  assert.deepEqual([...PL.formsAt(PL.LEX['zaprosić'], 'pp.v.NOM')], ['zaproszeni']);
+  // Verbs built on another have their own imperative: poznaj, uznajcie
+  ['poznać poznaj', 'przyznać przyznaj', 'uznać uznaj', 'polubić polub'].forEach(s => { const [v, f] = s.split(' '); assert.ok(PL.LEX[v].forms['imp.2sg'].includes(f)); });
+});

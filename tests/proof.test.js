@@ -112,3 +112,21 @@ test('good Polish that looks odd is left alone', () => {
     'Za komunizmu sklepy były puste.', 'Za dawnych czasów było inaczej.', 'Za młodości dużo pływałem.',
   ].forEach(s => assert.equal(found(s).join(', '), '', s));
 });
+
+test('mój psa, dwa brat, nie ma nowy samochód: what belongs together changes together', () => {
+  const right = s => PL.putRight(s).map(p => p.t).join('');
+  Object.entries({
+    'Bardzo lubię mój psa.': 'Bardzo lubię mojego psa.',
+    'Znam ten człowieka.': 'Znam tego człowieka.',
+    'Mam dwa brat.': 'Mam dwóch braci.',
+    'Mam dwa siostra.': 'Mam dwie siostry.',
+    'Mam dwóch siostry.': 'Mam dwie siostry.',
+    'Nie mam dwóch siostry.': 'Nie mam dwóch sióstr.',
+    'Nie ma mój klucz.': 'Nie ma mojego klucza.',
+    'Rozmawiam z Anną i Tomek.': 'Rozmawiam z Anną i Tomkiem.',
+    'Nie jestem lekarz.': 'Nie jestem lekarzem.',
+    'Interesuję się malowanie.': 'Interesuję się malowaniem.',
+    'Umyj ręce przed jedzenie.': 'Umyj ręce przed jedzeniem.',
+  }).forEach(([s, want]) => assert.equal(right(s), want));
+  ['Znam ten dom.', 'Pomogłem dwóm siostrom.', 'Kupiłem chleb i masła.', 'Nie ma mojego brata samochodu.', 'Wyszedł przed dom.', 'To nie jest lekarz.'].forEach(s => assert.equal(right(s), s));
+});

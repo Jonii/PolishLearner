@@ -96,6 +96,9 @@ PL.idioms({
 PL.sayings({
   'chcąc nie chcąc': 'like it or not',
   'twarzą w twarz': ['face to face', 'with the face into the face'],
+  'każda potwora znajdzie swego amatora': ['there’s somebody for everybody', 'every (she-)monster will find her admirer'],
+  'mądrej głowie dość dwie słowie': ['a word to the wise is enough', 'for a wise head two words are enough'],
+  'koniec wieńczy dzieło': ['all’s well that ends well', 'the end crowns the work'],
   'miłe złego początki': ['the beginnings of trouble are pleasant (it will not stay that way)', 'the pleasant beginnings of evil'],
   'bułka z masłem': { 'with śniadanie|kolacja|jeść|zjeść|kupić|poprosić|zamówić|herbata|kawa': 'a buttered roll', else: ['something very easy', 'a roll with butter', '_helppo nakki_, an easy sausage.'] },
   'musztarda po obiedzie': ['something that comes too late', 'mustard after dinner'],

@@ -504,12 +504,12 @@
     }
     // verbal noun and participles: czyta|ni|e, zrobi|on|y, czytaj|ąc|y, czytaj|ąc
     const [re, sg] = {
-      vn: [/(?:(en|n)(i)|(c)(i))(e)$/, '…-ing'], pp: [/(on|n|t)(y)$/, '…-ed'], pa: [/(ąc)(y)$/, '…-ing'], ap: [/(ąc)$/, 'while …-ing'],
+      vn: [/(?:(en|n)(i)|(c)(i))(e)$/, '…-ing'], pp: [/(on|n|t)(y)$/, '…-ed'], pa: [/(ąc)(y)$/, '…-ing'], ap: [/(ąc)$/, 'while …-ing'], ant: [/(wszy|łszy)$/, 'having …-ed'],
     }[t] || [];
     const m = re && re.exec(rest);
     if (!m || m[0].length >= rest.length) { stem(rest); return out; }
     stem(rest.slice(0, rest.length - m[0].length));
-    const v = /[ey]$/.test(m[0]) ? m[0].slice(-1) : '';
+    const v = t !== 'ant' && /[ey]$/.test(m[0]) ? m[0].slice(-1) : '';
     out.push({ t: v ? m[0].slice(0, -1) : m[0], r: 'sfx', g: sg });
     if (v) end(v, t === 'vn' ? eg || '' : eg === undefined ? '' : caseGloss({ pos: 'adj' }, 'm.NOM', {}));      // on its own a dictionary form, in a sentence "masc."
     return out;

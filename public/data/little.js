@@ -108,7 +108,8 @@ PL.little({
   pewnie: 'probably, surely', chętnie: 'gladly', inaczej: 'differently', pół: 'half',
   // greetings and reactions
   cześć: 'hi; bye', dzięki: 'thanks', proszę: 'please; here you are', przepraszam: 'sorry, excuse me', dobranoc: 'good night', hej: 'hey', ojej: 'oh dear',
-  hehe: 'ha ha', haha: 'ha ha', oj: 'oh; ouch', ej: 'hey', oh: 'oh', ach: 'oh, ah',
+  se: 'for oneself (informal, for sobie)', tyś: 'you (ty, with the ending of the verb: tyś był = ty byłeś)', myśmy: 'we (my, with the ending of the verb: myśmy byli = my byliśmy)', sir: 'sir (to an Englishman)',
+  hehe: 'ha ha', haha: 'ha ha', cha: 'ha', oj: 'oh; ouch', ej: 'hey', oh: 'oh', ach: 'oh, ah',
   aj: 'ouch; oh no', au: 'ouch', ha: 'ha', hm: 'hm', ba: 'indeed, what is more', hurra: 'hooray', łał: 'wow', phi: 'pooh', tfu: 'ugh (the sound of spitting)',
   puk: 'knock (puk, puk: knock, knock)', bum: 'bang, boom', hop: 'hop, up you go', pozdro: 'cheers, bye (slang, for pozdrawiam)',
   // whose: before a noun; otherwise these are the pronouns her, him, them
