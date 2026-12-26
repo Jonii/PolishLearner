@@ -178,6 +178,9 @@ PL.governs({
     of: 'opieka',
     usual: 'panować, zapanować, czuwać, dominować',
   },
+  'pod ACC': {
+    as: 'podszywać się, podszyć się',
+  },
   'przed INS': {
     from: `bronić, bronić się, obronić, obronić się, chronić, ochronić, uchronić, ratować, uratować, ocalić, zabezpieczać, zabezpieczyć, uciekać, uciec, ukrywać, ukryć, ukrywać się, ukryć się, chować się, schować się, powstrzymywać się, powstrzymać się, ucieczka`,
     of: 'ostrzegać, ostrzec, przestrzegać, przestrzec, strach, lęk',

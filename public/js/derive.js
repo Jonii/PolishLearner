@@ -86,7 +86,7 @@
 
     /* ── The suffixes, and which rule explains each ── */
 
-    const woman = r => /\((a )?(woman|girl)\)|\(female\)|\b(woman|actress|waitress|princess|sister-in-law|granddaughter)\b/.test(r.m);
+    const woman = r => /\((a )?(woman|girl)\)|\(female\)|woman\b|\b(actress|waitress|princess|sister-in-law|granddaughter)\b/.test(r.m);
     const little = r => /\b(little|small|tiny)\b/.test(r.m);
     const place = w => /^[A-ZŁŚŻ]/.test(w || '');
     const able = r => /[ai]ble\b/.test(r.m);
@@ -246,6 +246,9 @@
         if (r.pos === 'verb' && kind === 'verb') {
           const yw = /^(.{2,})([yi]wać|ować)$/.exec(way.rest);
           if (yw && !(yw[2] === 'ować' ? /([yi]w|ow)ać$/ : /[yi]wać$/).test(inside)) offer(way, yw[1], `-${yw[2]}`, near(yw[1]), yw[2] === 'ować' ? null : 'ASP:ipf');
+          // do|ręcz|ać ← doręczyć, wy|cen|iać ← wycenić
+          const on = r.sort === 'ipf' && /^[iy]ć$/.test(text(from[from.length - 1])) && /^(.{2,}?)(i?ać)$/.exec(way.rest);
+          if (on) offer(way, on[1], `-${on[2]}:keep …ing`, near(on[1]), 'ASP:ipf');
           offer(way, way.rest, null, near(way.rest.replace(/([aeiyąu]|ie|wa)?ć$/, '')) + 0.01, null);
           return;
         }

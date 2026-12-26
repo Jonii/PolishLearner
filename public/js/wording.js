@@ -63,7 +63,7 @@
   const INTO = /^(sklep|szkoła|kino|teatr|restauracja|bank|kościół|biblioteka|apteka|szpital|muzeum|park|hotel|przedszkole|księgarnia|piekarnia|supermarket|kawiarnia|dom|biuro)$/;
   const LANDS = /^(Węgry|Kuba|Malta|Cypr|Śląsk|Mazury|Mazowsze|Podlasie|Pomorze|Hawaje|Kreta|Sycylia|Madagaskar)$/;    // na Węgry, na Węgrzech
   const EITHER = /^(Ukraina|Białoruś|Litwa|Łotwa|Słowacja|Islandia|Hel|Krym|Floryda|Zelandia|Ruś|Wisła|Pacyfik|Bałtyk|Tatry|Himalaje|Mars|Wielkanoc|Korea|Alaska|Syberia)$/;
-  const place = r => named(r) && r.pos === 'noun' && !EITHER.test(r.word) && !/name|\(pet form\)|member of|Virgin/.test((lex(r.word) || {}).m || 'name') && !/^m[12]$/.test((lex(r.word) || {}).g);
+  const place = r => named(r) && r.pos === 'noun' && !EITHER.test(r.word) && !/name|pet form|member of|Virgin/.test((lex(r.word) || {}).m || 'name') && !/^m[12]$/.test((lex(r.word) || {}).g);
   const GOES = /^(iść|pójść|chodzić|jechać|pojechać|jeździć|lecieć|polecieć|latać|wybierać się|wybrać się|wyjechać|wyjeżdżać|biec|pobiec|przyjechać|przyjeżdżać|przyjść|przychodzić|wrócić|wracać)$/;
   const LIVES = /^(być|mieszkać|zamieszkać|pracować|studiować|siedzieć|czekać|poczekać|zaczekać|spotkać się|spotykać się|uczyć się|żyć)$/;
   const FROM = /^(pochodzić|być|przyjechać|przyjeżdżać|wrócić|wracać|przylecieć)$/;
@@ -221,7 +221,7 @@
     const V = nearest(words, i);
     if (!capital(x) || x.breaks || !sure(x) || !V || word(V) !== 'być' || !/^(past|pres|fut)\.[12]/.test(key(V)) || !onlyVerb(V) || x.had.gov || next(words, i) && is.nominal(words[i + 1].readings[0]) && !isPrep(words[i + 1])) return null;
     const n = could(x).find(r => r.pos === 'noun' && /^(sg|pl)\.NOM$/.test(r.key || '')), L = n && lex(n.word);
-    if (!n || /name|\(pet form\)/.test(L.m || 'name') || !(PL.menOf(L) || /\(woman\)|a woman/.test(L.m)) || !n.key.startsWith(person(V).slice(1))) return null;
+    if (!n || /name|pet form/.test(L.m || 'name') || !(PL.menOf(L) || /woman\b/.test(L.m)) || !n.key.startsWith(person(V).slice(1))) return null;
     const now = form(n.word, n.key.replace('NOM', 'INS'));
     return now ? { want: ['INS'], now: [now], by: 'być', why: 'What somebody is stands in the instrumental', rule: 'INS:byc' } : null;
   }
@@ -524,7 +524,7 @@
   function extraSie(x, i, words) {
     if (norm(x.t) !== 'się') return null;
     const N = next(words, i) ? words[i + 1] : null, P = x.breaks ? null : words[i - 1];
-    if (x.starts && N && finite(N) && I(N) && onlyVerb(N) && !(next(words, i + 1) && key(words[i + 2]) === 'inf')) return { now: [], fix: instead(words, i, i + 1, `${norm(N.t)} się`), by: N.t, why: `*się* cannot open a sentence: *${norm(N.t)} się*`, rule: 'PRON:sie' };
+    if (x.starts && N && finite(N) && I(N) && onlyVerb(N) && !(next(words, i + 1) && key(words[i + 2]) === 'inf')) return { now: [], fix: instead(words, i, i + 1, `${norm(N.t)} się`), by: N.t, why: `*się* cannot open a sentence: *${norm(N.t)} się*`, rule: null };
     if (!P || P.readings.some(r => /^vn/.test(r.key || ''))) return null;                                                  // jej rozbieranie się
     const all = stretch(words, i), verbs = all.filter(y => is.verb(y.readings[0]) && sure(y)), V = verbs.find(finite), inf = verbs.find(y => key(y) === 'inf');
     if (!V || !I(V) || all.filter(y => norm(y.t) === 'się').length > 1 || verbs.length > 2) return null;

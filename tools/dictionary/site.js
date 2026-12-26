@@ -7,6 +7,7 @@
      adverbs   words that may have a comparative: szybko → szybciej
      tables    every word that has a table
      lines     every word with just a line in little.js
+     own       every word with a table, with its kind: 'noun m3', 'verb pf', 'adj'
 
    With --forms: every form of every table, for check.py.                    */
 
@@ -33,6 +34,7 @@ function missing() {
     adverbs: [...adverbs],
     tables: Object.keys(PL.LEX),
     lines: [...Object.keys(PL.LITTLE), ...Object.keys(PL.PREP)],
+    own: words.filter(L => !L.hidden).map(L => [L.lemma.replace(/ się$|²/g, ''), L.pos === 'noun' ? `noun ${L.g}` : L.pos === 'verb' ? `verb ${L.asp === 'pf' ? 'pf' : 'ipf'}` : L.pos]),
   };
 }
 

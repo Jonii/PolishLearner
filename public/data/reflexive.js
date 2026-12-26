@@ -205,7 +205,7 @@ PL.items('SIE:each', [
   ['pobierać', '{Pobieramy się} w czerwcu!', 'We’re getting married in June!'],
   ['kopać', 'Czemu {się kopiecie|kopiecie się} pod stołem?', 'Why are you kicking each other under the table? (to children)'],
   ['minąć', '{Minęliśmy się|Minęłyśmy się} na schodach.', 'We passed each other on the stairs.'],
-  ['zdzwonić', 'Nie usuwaj mojego numeru, jeszcze {się zdzwonimy}.', 'Don’t delete my number, we’ll be calling each other.'],
+  ['zdzwonić', 'Nie usuwaj mojego numeru, jeszcze {się zdzwonimy}.', 'Don’t delete my number, we’ll give each other a ring.'],
   ['nienawidzić', 'Te dwa koty {się nienawidzą|nienawidzą się}.', 'These two cats hate each other.'],
   ['krytykować', 'W naszym zespole nie {krytykujemy się} przy klientach.', 'In our team we don’t criticise each other in front of clients.'],
   ['szukać', '{Szukaliśmy się|Szukałyśmy się} po całym dworcu.', 'We were looking for each other all over the station.'],

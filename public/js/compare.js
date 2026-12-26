@@ -273,7 +273,7 @@
   //   wrong     anything else; practice.js says what it would mean
   const answers = it => [it.a].concat(it.alt || []);
   const inOrder = s => norm(s).split(' ').sort().join(' ');
-  const alsoHint = it => `That is right as well. This card is after ${PL.RULES[it.rule].wants || 'another way to say it'}.`;
+  const alsoHint = it => `That is right as well. This card is after ${it.wants || PL.RULES[it.rule].wants || 'another way to say it'}.`;
   function filled(it, typed) {
     const v = norm(typed), plain = PL.stripDiacritics(v);
     if (answers(it).some(a => norm(a) === v)) return { is: 'right', hint: '' };

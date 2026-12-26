@@ -179,7 +179,7 @@ PL.items('ASP:choice', [
   ['robić / zrobić', 'Już {zrobiłam} zakupy.', 'I (f.) have already done the shopping.'],
   ['kupować / kupić', 'Zawsze {kupuję} chleb w tym sklepie.', 'I always buy bread in this shop.'],
   ['kupować / kupić', 'Wczoraj {kupiłem} nowy telefon.', 'Yesterday I (m.) bought a new phone.'],
-  ['jeść / zjeść', '{Zjedz} zupę, zanim wystygnie.', 'Eat up your soup before it gets cold.'],
+  ['jeść / zjeść', '{Zjedz} całą zupę, to dostaniesz deser.', 'Eat up all your soup and you’ll get dessert.'],
   ['jeść / zjeść', 'Nie przeszkadzaj, {jem}.', 'Don’t disturb me, I’m eating.'],
   ['pić / wypić', 'Kto {wypił} całe mleko?', 'Who drank all the milk?'],
   ['brać / wziąć', 'Zawsze {biorę} ze sobą parasol.', 'I always take an umbrella with me.'],

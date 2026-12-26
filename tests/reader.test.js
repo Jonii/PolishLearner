@@ -115,6 +115,19 @@ test('things of the same shape: a preposition or a noun, an animal or its adject
   ['Wczoraj znaleźliśmy żółwia.', 'żółwia=żółw ACC'],
 ]));
 
+test('of two words with the same form the commoner one, unless its neighbours say otherwise', () => same([
+  ['Mama jest poza domem.', 'poza=poza prep'],
+  ['Prędkość światła jest ogromna.', 'światła=światło GEN'],
+  ['Ubezpieczył się na życie.', 'życie=życie ACC'],
+  ['Jedna z jego nóg bolała.', 'Jedna=jeden NOM'],
+  ['Są cztery pory roku.', 'pory=pora NOM'],
+  ['Tom śpi.', 'Tom=Tom NOM'],
+  ['Nie mogę go wydobyć.', 'wydobyć=wydobyć inf'],
+  ['Został znanym skrzypkiem.', 'znanym=znany INS'],
+  ['Autobus był zatłoczony.', 'zatłoczony=zatłoczony NOM'],
+  ['Jestem uczulony na kurz.', 'uczulony=uczulony NOM'],
+]));
+
 test('a novel is a novel, and powiodło się is a success', () => same([
   ['Czytam nową powieść.', 'powieść=powieść ACC'],
   ['Plan się nie powiódł.', 'powiódł=powieść się past.3sg.m'],

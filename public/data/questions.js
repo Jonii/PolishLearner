@@ -265,12 +265,12 @@ PL.nest({
       ['{Cokolwiek} zrobisz, będę z tobą.', 'Whatever you do, I’ll be with you.'],
       ['Czy masz {cokolwiek} do jedzenia?', 'Do you have anything at all to eat?'],
       ['{Cokolwiek} powiem, ona i tak się obrazi.', 'Whatever I say, she’ll take offence anyway.'],
-      ['Jeśli będziesz {czegokolwiek} potrzebować, dzwoń.', 'If you need anything at all, call.'],
+      ['Jeśli będziesz {czegokolwiek|czegoś} potrzebować, dzwoń.', 'If you need anything at all, call.'],
     ] }],
     ['gdziekolwiek', 'gdzie|-kolwiek', 'anywhere, wherever', 'QW:any', 'gdzie', { gl: ['where', '…ever'], pos: 'adv', trap: 'nowhere', ex: [
       ['Usiądź {gdziekolwiek|byle gdzie}.', 'Sit anywhere.'],
       ['{Gdziekolwiek} jesteś, zadzwoń.', 'Wherever you are, call.'],
-      ['{Gdziekolwiek} jedziemy, zawsze mamy jakieś przygody.', 'Wherever we go, we always have some adventure.'],
+      ['{Gdziekolwiek|Dokądkolwiek} jedziemy, zawsze mamy jakieś przygody.', 'Wherever we go, we always have some adventure.'],
     ] }],
     ['kiedykolwiek', 'kiedy|-kolwiek', 'ever, at any time', 'QW:any', 'kiedy', { gl: ['when', '…ever'], pos: 'adv', trap: 'never', ex: [
       ['Czy byłeś {kiedykolwiek|kiedyś} w Gdańsku?', 'Have you ever been to Gdańsk? (to a man)'],

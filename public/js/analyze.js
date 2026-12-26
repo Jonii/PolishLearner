@@ -54,7 +54,7 @@
   }
   function formReading(lemma, key) {
     const L = PL.LEX[lemma];
-    return { kind: 'form', word: lemma, ...placed(key, L.pos), m: L.m, rank: L.row ? L.row.rank : 0, sure: true };
+    return { kind: 'form', word: lemma, ...placed(key, L.pos), m: L.m, rank: L.row ? L.row.rank : L.rank || 0, sure: true };
   }
 
   // name: it has a capital letter in the middle of a sentence
@@ -480,7 +480,7 @@
         const c = caseIn(r), cell = r.slot || r.key || '';
         let s = { prep: 3.6, little: gov ? 1.6 : 3.6, form: 2, family: 1.6, prefixed: 1.4, guess: 0 }[r.kind] + (r.weight || 0) * 0.4 - (r.rank || 0) / 6000;
         // wzbroniony, zagrożony: an adjective at least as common as its verb is a word of its own
-        if (r.rank > 4000 && /^pp(\.|$)/.test(r.key || '') && x.readings.some(y => y.pos === 'adj' && y.word !== r.word && y.rank && y.rank < r.rank + 500)) s -= 0.4;
+        if (r.rank > 4000 && /^pp(\.|$)/.test(r.key || '') && x.readings.some(y => y.pos === 'adj' && y.word !== r.word && y.rank && y.rank < r.rank + 2500)) s -= 0.4;
         if (r.fixed) s += heldBy(x, nextUp) ? -6 : gov && gov.own.length ? 9 : 6;
         if (/^vn/.test(r.key || '')) s -= 0.6;      // spotkanie: a meeting, before "the act of meeting"
         // jej mąż: her husband; widzę ją / nie widzę jej: her, a pronoun
@@ -522,6 +522,8 @@
           // Jelenie są płochliwe: the noun, if no other noun is near. But: drogi dom, ten dom jest drogi, on został oskarżony
           if (r.pos === 'adj' && r.kind === 'form' && !be && !(verb && /^(zosta(ć|wać)|wyglądać|wydawać|okazać|stać|robić|zrobić|czuć)$/.test(verb.readings[0].word || '')) && !/^(dobra|piękna)$/.test(k)
             && x.readings.some(y => y.pos === 'noun' && y.kind === 'form' && caseIn(y) === c) && !(nextUp && nextUp.readings.some(y => (y.pos === 'noun' && (cell === `${slotFor(y)}.${caseIn(y)}` || caseIn(y) === 'VOC')) || (y.pos === 'adj' && (y.slot || y.key) === cell)))) s -= /^p[pa]/.test(r.key || '') ? 1 : 0.4;
+          // produkcja stali: of steel, no steady people
+          if (r.pos === 'adj' && c === 'NOM' && ofNoun && !be && !gov && x.readings.some(y => y.pos === 'noun' && caseIn(y) === 'GEN') && !(nextUp && nextUp.readings.some(y => y.pos === 'noun' && caseIn(y) === 'NOM'))) s -= 0.6;
           // Znalazłam żółwia: a tortoise, not “a tortoise’s”
           if (r.pos === 'adj' && r.kind === 'form' && c === 'NOM' && !gov && !be && verb && !object && !negated && !wantsObject(asks) && PL.takesObject(verb.readings[0].word || '') && x.readings.some(y => y.pos === 'noun' && y.kind === 'form' && caseIn(y) === 'ACC') && !(nextUp && nextUp.readings.some(y => y.pos === 'noun' && cell === `${slotFor(y)}.NOM`))) s -= 1;
           if (few && r.pos !== 'pron') s += /^p[l]?\.|^v\./.test(cell) && c === caseIn(few.readings[0]) ? 3 : -1;      // dwa koła
@@ -563,11 +565,14 @@
         if (/ się$/.test(r.word) && x.readings.some(y => !isVerb(y)) && !clauseAt(words, i).some(y => PL.norm(y.t) === 'się')) s -= 6;
         // "of dams", "plagues" and "to Annie" have to be asked for; otherwise these are there, at once and nor
         if (r.pos === 'noun' && !gov && (MOSTLY.test(k) || (k === 'potem' && !prev)) && !(prev && !x.breaks && (counts(prev.readings[0]) || (prev.readings[0].pos === 'adj' && caseIn(prev.readings[0]) === caseIn(r))))) s -= 3;
+        // Nie mogę go wydobyć: to get out, hardly “of extractions”
+        if (cell === 'pl.GEN' && /ć$/.test(k) && !gov && !many && !few && !ofNoun && x.readings.some(y => y.key === 'inf')) s -= 1.5;
+        if (/^pp/.test(r.key || '') && c === 'NOM' && verb && /^zosta(ć|wać)$/.test(verb.readings[0].word || '')) s += 0.6;      // został oskarżony: was accused, no defendant yet
         // stało się: happened; stało: stood
         if (/ się$/.test(r.word) && x.readings.some(y => y.key === r.key && isVerb(y) && !/ się$/.test(y.word))) s += sieBy(words, i) ? 2.5 : -6;
         if (finite(r) && verb && verb.readings[0].key !== 'inf' && !words.slice(words.indexOf(verb) + 1, i).some(y => JOINS.test(PL.norm(y.t)))) s -= 2;      // Przypraw zupę solą
         // Łódź and łódź: a small letter is no city, a capital inside the sentence hardly a boat
-        if (r.word && /^\p{Lu}/u.test(r.word)) s += /^\p{Lu}/u.test(x.t) ? (prev ? 2 : 0) : x.readings.some(o => o.sure && o.word && !/^\p{Lu}/u.test(o.word)) ? -6 : -3;      // idę is hardly Ida
+        if (r.word && /^\p{Lu}/u.test(r.word)) s += /^\p{Lu}/u.test(x.t) ? (prev ? 2 : 0.4) : x.readings.some(o => o.sure && o.word && !/^\p{Lu}/u.test(o.word)) ? -6 : -3;      // idę is hardly Ida
         // stolica Polska: with a capital it is the country, unless the words before or after it say it is part of a name: Poczta Polska
         if (r.pos === 'adj' && prev && !x.breaks && /^\p{Lu}/u.test(x.t) && !/^\p{Lu}/u.test(prev.t) && !(nextUp && /^\p{Lu}/u.test(nextUp.t)) && x.readings.some(y => y.sure && /^\p{Lu}/u.test(y.word || ''))) s -= 6;
         if (r.word && ((prev && TOGETHER[`${PL.norm(prev.t)} ${k}`] === r.word) || (nextUp && TOGETHER[`${k} ${PL.norm(nextUp.t)}`] === r.word))) s += 3;      // na liście: the list, not a letter; staw czoła: no pond

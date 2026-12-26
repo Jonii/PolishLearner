@@ -142,6 +142,7 @@
     if (o.some(x => x[1])) it.whyNot = Object.fromEntries(o.filter(x => x[1]));      // the mistakes one is bound to make
     if (d.q) it.q = d.q;
     if (d.also) it.also = d.also.slice();      // right too, but not what the card is about
+    if (d.wants) it.wants = d.wants;           // … which is this, if the rule does not say it
     // For the rules on się: what it says here, if not what the rule says; no question about it; reasons one could argue for
     ['sie', 'why', 'arguable'].forEach(k => { if (d[k] != null) it[k] = d[k]; });
     validateCloze(it, d);
@@ -239,7 +240,8 @@
   /* ── What the English leaves open ── */
 
   // "You" can be one person or several, a friend or a stranger, "we" and "they" men or women. A Polish verb has
-  // to choose; the English does not say. Where the card is not about that choice, every reading of it is right.
+  // to choose; the English does not say. Where the card is not about that choice, every reading of it is right;
+  // where it is, the others are “right as well”, and the card says which one it is after.
   const ABOUT_THE_FORM = /^(PRES|PAST|FUT|IMP|COND|PRON|VOC|IMPS):/;
   const TO_ONE = /^(ty|ci|cię|ciebie|tobie|tobą|twój|twoj\p{L}*|twoi\p{L}*|twym|sam|sama)$/u;
   // zgaś, masz: only to one person. Kup, sól and pal are nouns as well, so they count where a clause begins.
@@ -259,22 +261,30 @@
   function politely(it, L, own) {
     const key = own.find(k => /^((pres|fut|imp)\.2sg|(past|cond)\.2sg\.[mf])$/.test(k)), opens = !clauseOf(it.pre);
     if (!key || (key === 'imp.2sg' && !opens) || /\(to (one|a friend)\b/.test(it.tr)) return [];
-    const sie = /(^| )się( |$)/.test(PL.norm(it.a)), denied = /(^|\s)nie\s*$/i.test(it.pre), base = key === 'imp.2sg' ? 'pres.2sg' : key;
+    const sie = /(^| )się( |$)/.test(PL.norm(it.a)), denied = /(^|\s)nie\s*$/i.test(it.pre), inside = /(^| )nie /i.test(it.a), base = key === 'imp.2sg' ? 'pres.2sg' : key;
     const form = k => ((L.forms[k] || [])[0] || '').replace(/ się$/, ''), many = base.replace(/2sg(\.[mf])?$/, (all, g) => (g ? '3pl.v' : '3pl'));
     const who = [['pan', base.replace('2sg', '3sg')], ['pani', base.replace('2sg', '3sg')], ['państwo', many]]
       .filter(([p]) => !(p === 'pan' && /f$/.test(key)) && !(p === 'pani' && /m$/.test(key)) && !(p === 'państwo' && /\(to (an? )?(man|woman|girl|boy)/.test(it.tr)))
       .map(([p, k]) => [p, form(k)]).filter(([, v]) => v);
     if (key === 'imp.2sg') return who.length ? [`Proszę ${sie ? 'się ' : ''}${bare(L.lemma)}`].concat(...who.map(([p, v]) => (sie ? [`Niech się ${p} ${v}`, `Niech ${p} się ${v}`] : [`Niech ${p} ${v}`]))) : [];
+    if (inside) return [].concat(...who.map(([p, v]) => (sie ? [`${p} się nie ${v}`, `się ${p} nie ${v}`, `nie ${v} się ${p}`] : [`${p} nie ${v}`, `nie ${v} ${p}`])));
     return [].concat(...who.map(([p, v]) => (sie ? (denied ? [`${v} się ${p}`] : [`${p} się ${v}`, `${v} się ${p}`].concat(opens ? [] : [`się ${p} ${v}`])) : denied ? [`${v} ${p}`] : [`${p} ${v}`, `${v} ${p}`])));
   }
 
   function otherReadings(it) {
     const L = PL.LEX[bare(it.lemma || '')] || PL.LEX[it.lemma];
-    if (!L || L.pos !== 'verb' || ABOUT_THE_FORM.test(it.rule)) return;
+    if (!L || L.pos !== 'verb') return;
     const own = keysOf(L.lemma, it.a), rest = `${it.pre} ${it.post}`, open = own.some(k => /2sg/.test(k)) && !speaksToOne(rest);
+    const strict = ABOUT_THE_FORM.test(it.rule), into = strict ? { ...it, alt: it.alt.slice() } : it;
+    if (strict && !open) return;
     const polite = open ? politely(it, L, own) : [];
-    manyOrWomen(it, own, rest, open);
-    it.alt.push(...polite);
+    manyOrWomen(into, own, rest, open);
+    into.alt.push(...polite);
+    if (!strict) return;
+    const others = into.alt.filter(a => !it.alt.includes(a));
+    if (!others.length) return;
+    it.also = [...new Set((it.also || []).concat(others))];
+    if (!it.wants) it.wants = 'the form for one person you call *ty*';
   }
 
   // `open`: it says "you", and nothing else in the sentence tells whether that is one person.

@@ -213,7 +213,7 @@ const PL = (() => {
     const forms = {};
     if (d.sg) splitTokens(d.sg, 7, `noun ${lemma} sg`).forEach((f, i) => { if (f.length) forms[`sg.${CASES[i]}`] = f; });
     if (d.pl) splitTokens(d.pl, 7, `noun ${lemma} pl`).forEach((f, i) => { if (f.length) forms[`pl.${CASES[i]}`] = f; });
-    addLex(lemma, { pos: 'noun', g: d.g, m: d.m, cls: d.cls || null, note: d.note || '', forms, hidden: !!d.hidden, extra: !!d.extra });
+    addLex(lemma, { pos: 'noun', g: d.g, m: d.m, cls: d.cls || null, note: d.note || '', forms, hidden: !!d.hidden, extra: !!d.extra, rank: d.rank || 0 });
   }
 
   // Do its plural forms go with men? rodzice have no singular to show it, but their accusative is their genitive.

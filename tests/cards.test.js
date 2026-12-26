@@ -69,7 +69,7 @@ test('nearly right answers are told apart', () => {
 test('an answer that is right for another reason is never offered as a wrong choice', () => {
   const bad = PL.ITEMS.filter(it => it.also).filter(it => { const o = PL.optionsFor(it) || []; return it.also.some(a => o.some(x => PL.norm(x) === PL.norm(a))); });
   assert.equal(bad.map(it => it.pre + it.a + it.post).join('\n'), '');
-  assert.ok(PL.ITEMS.filter(it => it.also).every(it => PL.RULES[it.rule].wants), 'a rule whose cards have `also` says what it `wants`');
+  assert.ok(PL.ITEMS.filter(it => it.also).every(it => it.wants || PL.RULES[it.rule].wants), 'a rule whose cards have `also` says what it `wants`');
 });
 
 test('a sentence that speaks to one person keeps its singular', () => {
@@ -87,6 +87,23 @@ test('a card about the form itself stays strict', () => {
     return own.length && it.alt.some(a => { const k = keys(a).map(person); return k.length && !k.some(x => own.includes(x)) && k.some(x => own.some(o => o.replace(/[123](sg|pl)/, '') === x.replace(/[123](sg|pl)/, ''))); });
   });
   assert.equal(loose.map(it => it.pre + it.a + it.post).join('\n'), '');
+});
+
+test('there the other ways of saying “you” are right as well, and the card says which one it is after', () => {
+  const is = (text, typed) => PL.filled(PL.ITEMS.find(it => it.type === 'cloze' && it.pre + it.a + it.post === text), typed);
+  for (const [text, ...typed] of [
+    ['Gdzie mieszkasz?', 'mieszkacie', 'pan mieszka', 'mieszka pani', 'państwo mieszkają'],
+    ['Czy mogłabyś zamknąć okno?', 'mogłaby pani'],
+    ['Czytaj głośno!', 'Czytajcie', 'Proszę czytać'],
+  ]) typed.forEach(t => { const { is: how, hint } = is(text, t); assert.equal(`${t}: ${how}`, `${t}: also`); assert.match(hint, /\*ty\*/); });
+  assert.equal(is('Gdzie mieszkasz?', 'mieszkamy').is, 'wrong');
+  assert.equal(is('Czy mogłabyś zamknąć okno?', 'mógłby pan').is, 'wrong', 'it is said to a woman');
+});
+
+test('a polite answer keeps its nie', () => {
+  const card = PL.ITEMS.find(it => it.type === 'cloze' && it.a === 'się nie obraziłaś');
+  assert.ok(card.alt.includes('pani się nie obraziła'));
+  assert.ok(card.alt.every(a => /nie /.test(a)), card.alt.join(', '));
 });
 
 // Except the family's main word: the hint would be the answer.

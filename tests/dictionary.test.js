@@ -161,6 +161,11 @@ test('things in the families are things, not animals', () => {
   assert.equal(PL.LEX.indyk.forms['sg.ACC'][0], 'indyka');
 });
 
+test('how common a word is does not count what its forms mean elsewhere', () => {
+  const at = Object.fromEntries(PL.rows().map(r => [r.w, r.rank]));
+  for (const [common, rare] of [['maj', 'żyto'], ['złość', 'złościć'], ['pora', 'por'], ['danie', 'statystyk'], ['zachwycony', 'zachwycić'], ['pewny', 'wieko']]) assert.ok(at[common] < at[rare], `${common} ${at[common]}, ${rare} ${at[rare]}`);
+});
+
 test('looking up finds words by any form, without Polish letters, and by meaning', () => {
   const found = q => PL.find(q).map(e => e.w);
   assert.ok(found('rozwiązania').includes('rozwiązanie'));

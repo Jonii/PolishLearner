@@ -622,6 +622,14 @@ PL.noun('dziadek', { g: 'm1', m: 'grandad', cls: 'n-m-pers',
   sg: 'dziadek dziadka dziadkowi dziadka dziadkiem dziadku dziadku',
   pl: 'dziadkowie dziadków dziadkom dziadków dziadkami dziadkach dziadkowie',
   note: 'Plural *dziadkowie* also means “grandparents”.' });
+PL.noun('wieść²', { g: 'f', m: 'a piece of news, tidings (bookish)', extra: true,
+  sg: 'wieść wieści wieści wieść wieścią wieści wieści', pl: 'wieści wieści wieściom wieści wieściami wieściach wieści',
+  note: 'Mostly in the plural: *dobre wieści*, good news. Another word than the old verb *wieść*, to lead; it is related to *wiedzieć*, to know.' });
+PL.noun('grill', { g: 'm3', m: 'barbecue, grill', extra: true,
+  sg: 'grill grilla grillowi grill/grilla grillem grillu grillu', pl: 'grille grillów/grilli grillom grille grillami grillach grille',
+  note: 'In everyday talk it is often treated like something alive: *zrobić grilla*, to have a barbecue.' });
+PL.noun('poza²', { g: 'f', m: 'pose, posture; affectation', extra: true, rank: 8000,      // as rare as that: mostly it is poza domem, away from home
+  sg: 'poza pozy pozie pozę pozą pozie pozo', pl: 'pozy póz pozom pozy pozami pozach pozy' });
 PL.noun('państwo', { g: 'n', m: 'the state; ladies and gentlemen; Mr and Mrs', extra: true,
   sg: 'państwo państwa państwu państwo/państwa państwem państwie państwo',
   pl: 'państwa państw państwom państwa państwami państwach państwa',

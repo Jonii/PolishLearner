@@ -260,6 +260,78 @@ def number(p):
     return slot[0]
 
 
+def commonness(words):
+    """How common each word is: [(kind, [(form, tag)])] → [frequency].
+    Adding up its forms is not enough, for many a form belongs to several words: światła is “of light” or “enlightened”.
+    So its count is shared out, by how often words of that kind turn up in that form (złość as a noun, or as an order to
+    annoy somebody) and by how common the words are. That is what we are after, so it goes round until it settles."""
+    cells = []                          # for each word: form → its cells
+    owners = collections.defaultdict(list)
+    for i, (kind, es) in enumerate(words):
+        mine = collections.defaultdict(set)
+        for f, tag in es:
+            mine[f.lower()].add(':'.join(tag.split(':')[:3]) if tag.startswith('subst') else tag)
+        cells.append(mine)
+        for f in mine:
+            owners[f].append(i)
+    # danie is a dish, although dać has all its forms as well (the giving), and zmęczony next to zmęczyć an adjective:
+    # a word with a line of its own keeps what it has, and the bigger one goes without. (Pewien is no smaller pewny.)
+    for (kind, _), mine in zip(words, list(cells)):
+        met = [f for f in mine if fr(f)]
+        bigger = set.intersection(*(set(owners[f]) for f in met)) if met else ()
+        for i in bigger:
+            if len(cells[i]) > len(mine) and not kind == words[i][0] == 'adj':
+                for f in mine:
+                    if cells[i].pop(f, None):
+                        owners[f].remove(i)
+
+    # How words of a kind spread over their forms, seen on those that share none of them.
+    clear = collections.defaultdict(list)
+    for i, (kind, _) in enumerate(words):
+        if sum(fr(f) for f in cells[i]) > 2e-6 and all(len(owners[f]) == 1 for f in cells[i]):
+            clear[kind].append(i)
+    usual = {}
+    for kind, some in clear.items():
+        share = collections.defaultdict(lambda: 1.0)
+        for _ in range(4):
+            new = collections.Counter()
+            for i in some:
+                total = sum(fr(f) for f in cells[i])
+                for f, cs in cells[i].items():
+                    of = sum(share[c] for c in cs)
+                    for c in cs:
+                        new[c] += fr(f) / total * share[c] / of
+            share = collections.defaultdict(lambda: 1e-6, {c: n / len(some) + 1e-6 for c, n in new.items()})
+        usual[kind] = share
+
+    chance = []                         # for each word: form → how likely this one is
+    for i, (kind, _) in enumerate(words):
+        variants = collections.Counter(c for cs in cells[i].values() for c in cs)
+        share = usual.get(kind) or collections.defaultdict(lambda: 1.0)
+        p = {f: sum(share[c] / variants[c] for c in cs) for f, cs in cells[i].items()}
+        total = sum(p.values())
+        chance.append({f: x / total for f, x in p.items()})
+
+    sure = [sum(fr(f) for f in p if len(owners[f]) == 1) + 1e-12 for p in chance]
+    common = [n + sum(fr(f) / len(owners[f]) for f in p if len(owners[f]) > 1) for n, p in zip(sure, chance)]
+    shared = [(fr(f), [(i, chance[i][f]) for i in own]) for f, own in owners.items() if len(own) > 1 and fr(f)]
+    for _ in range(40):
+        new = sure[:]
+        for n, own in shared:
+            of = sum(common[i] * x for i, x in own)
+            for i, x in own:
+                new[i] += n * common[i] * x / of
+        common = new
+    return common
+
+
+def participle(word):
+    """The forms of an adjective that SGJP only knows as a participle: zatłoczony, from zatłoczyć."""
+    verbs = {(le, t.split(':')[0]) for _, _, (_, le, t, *_r) in morf.analyse(word) if t.startswith(('ppas', 'pact')) and 'aff' in t}
+    return [(f, ':'.join(['adj', *t.split(':')[1:4], 'pos'])) for le, sort in verbs for f, l, t, *_r in morf.generate(le)
+            if l == le and t.startswith(sort) and 'aff' in t]
+
+
 def compare(adverb, little):
     """szybko → szybciej, najszybciej. The site finds the English (PL.graded)."""
     if 'adv' not in {t.split(':')[0] for _, le, t, _, _ in morf.generate(adverb)}:
@@ -283,6 +355,7 @@ def main():
 
     rows = [l.rstrip('\n').split('\t') for l in open(SRC, encoding='utf-8') if l.strip() and not l.startswith('#')]
     words, families, fills, little, about, preps = [], [], [], {}, {}, {}
+    counted = []                        # the same words, then those of the site, with their forms: for commonness()
 
     for word, kind, gloss, base, pair, _ in rows:
         pos = kind.split()[0]
@@ -296,7 +369,8 @@ def main():
             if not p:
                 warnings.append(f'{word}: no forms found for "{kind}"')
                 continue
-            words.append((sum(fr(f) for f in {e[0] for e in es}) or fr(word), word, number(p), (gloss, base, pair)))
+            words.append((es, word, number(p), (gloss, base, pair)))
+            counted.append((kind, [(f, t) for f, t, _ in es] or participle(word) or [(word, 'word')]))
         elif pos == 'prep':
             tags = [t for _, _, (o, le, t, *_r) in morf.analyse(word) if t.startswith('prep:')]
             for c in dict.fromkeys(c for t in tags for c in t.split(':')[1].split('.')):
@@ -346,7 +420,12 @@ def main():
     # Often used patterns get the short numbers.
     order = sorted(patterns, key=lambda k: -patterns[k][1])
     renum = {patterns[k][0]: i for i, k in enumerate(order)}
-    words.sort(key=lambda x: -x[0])
+    for word, kind in site['own']:
+        if kind.split()[0] in TABLE:
+            counted.append((kind, [(f, t) for f, t, _ in entries(word, kind)] or [(word, 'word')]))
+    counted += [('line', [(w, 'line')]) for w in {*site['lines'], *little} if ' ' not in w]
+    place = {word: n for (_, word, *_), n in zip(words, commonness(counted))}
+    words.sort(key=lambda x: -place[x[1]])
 
     def block(lines):
         text = '\n'.join(lines)
