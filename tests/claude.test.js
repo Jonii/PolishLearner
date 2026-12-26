@@ -164,7 +164,7 @@ test('every question has a sound shape, and the same opening, so that the cache 
     if (q.schema) sound(q.schema, k);
   });
   assert.equal(all.card.schema, undefined, 'a talk is plain text');
-  PL.RULE_LIST.forEach(r => assert.ok(Tutor.about().includes(`${r.id}: `), r.id));
+  PL.RULE_LIST.forEach(r => assert.equal(Tutor.about().includes(`${r.id}: `), !r.only, r.id));
 });
 
 test('a reading: words and translations land where they belong, and pieces that do not spell the word are dropped', () => {

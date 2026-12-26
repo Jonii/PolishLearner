@@ -351,6 +351,12 @@
   }
 
   // The form in question: what the learner produces, or what the card asks about.
+  // Would this text give the card away? It does if an answer stands in it, or the word the card asks about.
+  function tells(text, it) {
+    const said = ` ${PL.norm(text.replace(/[*_→]/g, ' '))} `;
+    return [it.a, ...(it.alt || []), it.word, wordOf(it)].some(w => w && said.includes(` ${PL.norm(w)} `));
+  }
+
   function wordOf(it) {
     if (it.type === 'stamp') return PL.NEST[it.nest].members[it.member].w;
     return it.type === 'cloze' || it.type === 'build' || it.type === 'say' ? it.a : it.word;
@@ -510,22 +516,24 @@
   }
 
   function compileNests() {
-    PL.NESTS.forEach(nest => {
+    const every = PL.NESTS.concat(PL.SIDE_NESTS);
+    every.forEach(nest => {
       NEST[nest.id] = nest;
       nest.members = nest.m.map((row, i) => {
         const [w, seg, m, rule, from, extra] = row;
         const mem = Object.assign({ w, seg, m, from: from || null, i }, nest.pos ? { pos: nest.pos } : {}, extra || {});
+        if (mem.fi && !mem.like) mem.like = `Finnish _${mem.fi}_`;
         mem.rules = !rule ? [] : Array.isArray(rule) ? rule : [rule];
         mem.pos = memberPos(mem);
         mem.nest = nest.id;
         mem.way = [mem.lit].concat(mem.via || []).filter(Boolean);   // from the sum of the parts to today’s meaning
-        (MEMBER[w] = MEMBER[w] || []).push(mem);
+        if (!nest.only) (MEMBER[w] = MEMBER[w] || []).push(mem);
         mem.rules.forEach(r => { if (!PL.RULES[r]) PL.warn(`nest ${nest.id}: unknown rule "${r}" for ${w}`); });
         return mem;
       });
     });
     prefixSenses();
-    PL.NESTS.forEach(nest => {
+    every.forEach(nest => {
       nest.members.forEach(mem => {
         if (mem.from && !mem.fm && !meaningOf(mem.from, nest)) PL.warn(`nest ${nest.id}: base "${mem.from}" of ${mem.w} has no meaning (add fm, or add it to the nest or the lexicon)`);
         const rule = mem.rules[0];
@@ -548,7 +556,12 @@
             q: `Make *${mem.w}* imperfective: ongoing, or again and again`, note: mem.n || '', seg: mem.seg,
           });
         }
-        if (!mem.nodecode) {
+        if (mem.fi) {
+          addItem({
+            type: 'decode', fmt: 'choice', rule, nest: nest.id, member: mem.i, kin: true,
+            word: mem.w, seg: mem.seg, a: `_${mem.fi}_`, tr: mem.m, q: 'Which Finnish word is its relative?', note: mem.n || '',
+          });
+        } else if (!mem.nodecode) {
           addItem({
             type: 'decode', fmt: 'choice', rule, nest: nest.id, member: mem.i,
             word: mem.w, seg: mem.seg, a: mem.m, lit: mem.lit || '', trap: mem.trap || null,
@@ -560,7 +573,7 @@
           const b = parseBlank(text);
           if (!b) { PL.warn(`nest ${nest.id}: example without {blank}: ${text}`); return; }
           // in context, read it …
-          addItem({
+          if (!mem.fi) addItem({
             type: 'decode', fmt: 'choice', rule, nest: nest.id, member: mem.i, ctx: true,
             pre: b.pre, word: b.a, post: b.post, tr, cell, seg: mem.seg, a: mem.m, lit: mem.lit || '', trap: mem.trap || null,
             q: `What does *${b.a}* mean here?`, note: mem.n || '', base: mem.w,
@@ -575,11 +588,19 @@
             };
             if (lemmasOf(b.a).length) validateCloze(it, {});
             otherReadings(it);
+            if (nest.only) kinOnly(it);
             addItem(it);
           }
         });
       });
     });
+  }
+
+  // The card is after the relative of a Finnish word. Another word that fits the sentence is right too, but not that.
+  function kinOnly(it) {
+    const own = a => { PL.meet(a); return lemmasOf(a).some(l => bare(l) === bare(it.lemma)); };
+    it.also = it.alt.filter(a => !own(a));
+    it.alt = it.alt.filter(own);
   }
 
   // What each prefix of a family word says, by piece: mem.ps = { 0: 'back', 1: 'done' }. The word's
@@ -733,6 +754,6 @@
   Object.assign(PL, {
     compile, ITEMS, ITEM, BY_RULE, FORM_INDEX, NEST, MEMBER, indexForms,
     patternFor, formsOf, keysOf, lemmasOf, derivesFrom, parseBlank, nontrivial, meaningOf,
-    caseOf, cellOf, wordOf, cardParts, brief, addOwn, dropOwn, clearOwn,
+    caseOf, cellOf, wordOf, tells, cardParts, brief, addOwn, dropOwn, clearOwn,
   });
 })();

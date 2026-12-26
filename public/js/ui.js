@@ -268,9 +268,18 @@ const UI = (() => {
   };
 
   // Words with their meanings; `now` marks the one the card is about.
-  const words = (members, now) => `<table class="words"><tbody>${members.map(m => `<tr${m === now ? ' class="here"' : ''}><th scope="row">${link(m.w, member(m))}</th><td>${esc(PL.brief(m.m))}</td></tr>`).join('')}</tbody></table>`;
+  const words = (members, now) => `<table class="words"><tbody>${members.map(m => `<tr${m === now ? ' class="here"' : ''}><th scope="row">${link(m.w, member(m))}</th><td>${m.fi ? `${md(`_${m.fi}_`)}, ` : ''}${esc(PL.brief(m.m))}</td></tr>`).join('')}</tbody></table>`;
 
   const phrases = (list, now) => `<table class="words phrases"><tbody>${list.map(p => `<tr${p === now ? ' class="here"' : ''}><th scope="row" lang="pl">${esc(p.pl)}</th><td>${esc(p.en)}${p.lit ? `<small>literally: ${esc(p.lit)}</small>` : ''}</td></tr>`).join('')}</tbody></table>`;
+
+  // How Finnish does it (data/finnish.js). Nothing for those who have switched it off, and nothing beside
+  // a card that it would give away.
+  function finnish(rule, card) {
+    const f = SRS.state.prefs.finnish && rule.fi;
+    if (!f || (card && PL.tells([f.x, ...(f.rows || []).flat()].join(' '), card))) return '';
+    const rows = f.rows ? table('suomi', f.head.map(esc), f.rows.map(r => `<tr>${r.map(c => `<td>${md(c.replace('_ *', '_\n*'))}</td>`).join('')}</tr>`)) : '';     // the Polish on a line of its own
+    return `<div class="fi"><p>${md(f.x)}</p>${rows}</div>`;
+  }
 
   // What each prefix does, with its stamp.
   const stampOfRule = r => (/^PFX:/.test(r.id) ? r.id.slice(4) : null);
@@ -313,7 +322,7 @@ const UI = (() => {
 
   return {
     cap, nl, word, apart, comeApart, member, lemmaWord, cite, link, wordHref, sentence, read, level, LEVELS,
-    paradigm, compact, around, pattern, way, drift, drifted, words, phrases, prefixes, affixes, examples, stampOfRule, ruleSense, toast,
+    paradigm, compact, around, pattern, finnish, way, drift, drifted, words, phrases, prefixes, affixes, examples, stampOfRule, ruleSense, toast,
   };
 })();
 

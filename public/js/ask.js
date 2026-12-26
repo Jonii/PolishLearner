@@ -11,7 +11,7 @@
    Whatever comes from Claude stands beside a dotted line and is signed:
    the rest of the site has been checked, this has not.
 
-   Depends on: PL, UI, Claude, Tutor
+   Depends on: PL, SRS, UI, Claude, Tutor
    Exports: Ask (IIFE module)
    ═══════════════════════════════════════════════════════════════ */
 
@@ -20,6 +20,7 @@ const Ask = (() => {
 
   const { esc, md } = PL;
   const $ = id => document.getElementById(id);
+  Tutor.speaksFinnish = () => SRS.state.prefs.finnish;
 
   /* ── Answers already paid for ── */
 
@@ -120,7 +121,7 @@ const Ask = (() => {
       ${s.key ? withKey(s) : `<form id="keyForm" class="asking"><input type="password" id="key" aria-label="Your API key" placeholder="sk-ant-…" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Use this key</button></form>
         <p class="soft" id="keySays" role="status"></p>
         <p class="soft">Keys are made in the <a href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noopener">Claude Console</a> and paid for there, a cent or a few for each question. Make one just for this site, with a spending limit of its own: it is kept in this browser as plain text, so anyone who can use this browser can read it.</p>`}
-      <p class="soft">What goes to Anthropic, and only when you press a button that says so: the text, the word or the card you ask about, the answers you tried on it, and what you say in a conversation. When Claude writes something for you, also a few of the rules and words you are practising. Anthropic keeps it for up to 30 days and does not train on it.</p>`;
+      <p class="soft">What goes to Anthropic, and only when you press a button that says so: the text, the word or the card you ask about, the answers you tried on it, and what you say in a conversation. When Claude writes something for you, also a few of the rules and words you are practising${SRS.state.prefs.finnish ? ', and every time that you speak Finnish' : ''}. Anthropic keeps it for up to 30 days and does not train on it.</p>`;
     if (!s.key) { $('keyForm').addEventListener('submit', e => { e.preventDefault(); useKey(el, $('key').value.trim()); }); return; }
     el.querySelectorAll('[name=model]').forEach(r => r.addEventListener('change', () => { Claude.set({ model: r.value }); }));
     $('limit').addEventListener('change', e => { const n = Math.min(1000, Math.max(0, +e.target.value || 0)); e.target.value = n; Claude.set({ limit: n }); });

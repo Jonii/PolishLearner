@@ -331,6 +331,7 @@ Borys	noun m1	a man’s name	-	-	-
 bosko	adv	divinely; (colloquially) gorgeously	boski	-	-
 Bośnia	noun f	Bosnia	-	-	-
 bowiem	conj	for, because (formal)	-	-	-
+bób	noun m3	broad beans	-	-	-
 bóg	noun m1	god; God	-	-	-
 bój	noun m3	battle, combat	-	-	-
 bójka	noun f	fight, brawl	bić	-	bój|-ka
@@ -438,6 +439,7 @@ centymetr	noun m3	centimetre; tape measure	metr	-	centy-:hundredth|metr
 cenzura	noun f	censorship	-	-	-
 cera	noun f	complexion, skin (of the face)	-	-	-
 ceremonia	noun f	ceremony	-	-	-
+cerkiew	noun f	Orthodox church	-	-	-
 certyfikat	noun m3	certificate	-	-	-
 cesarski	adj	imperial, emperor’s; caesarean	cesarz	-	-
 cesarz	noun m1	emperor	-	-	-
@@ -460,6 +462,8 @@ Chińczyk	noun m1	a Chinese man, a Chinese person	Chiny	-	-
 chiński	adj	Chinese	Chiny	-	-
 chirurg	noun m1	surgeon	-	-	-
 chirurgia	noun f	surgery (the field)	chirurg	-	-
+chlebek	noun m3	(little) loaf, bread	chleb	-	-
+chlew	noun m3	pigsty; (figurative) mess	-	-	-
 chłodno	adv	coolly; (it’s) chilly	chłodny	-	-
 chłodny	adj	cool, chilly	chłód	-	-
 chłop	noun m1	peasant; (informal) guy, bloke	-	-	-
@@ -715,6 +719,7 @@ dług	noun m3	debt	-	-	-
 długość	noun f	length	długi	-	-
 długoterminowy	adj	long-term	termin	-	dług:long|-o-|termin:term|-owy
 długotrwały	adj	long-lasting, prolonged	trwały	-	dług:long|-o-|trwał:lasting|-y
+dłuto	noun n	chisel	-	-	-
 dmuchać	verb ipf	to blow	-	dmuchnąć	-
 dno	noun n	bottom (of the sea, a glass)	-	-	-
 doba	noun f	24 hours, day and night; era	-	-	-
@@ -833,6 +838,7 @@ drabina	noun f	ladder	-	-	-
 dramat	noun m3	drama; tragedy	-	-	-
 dramatycznie	adv	dramatically	dramatyczny	-	-
 dramatyczny	adj	dramatic	dramat	-	-
+drapacz	noun m3	scraper; (drapacz chmur) skyscraper	drapać	-	-
 drapać	verb ipf	to scratch	-	podrapać	-
 drastycznie	adv	drastically	drastyczny	-	-
 drastyczny	adj	drastic; graphic, shocking (of scenes)	-	-	-
@@ -944,6 +950,8 @@ dziewiętnaście	num	nineteen	-	-	-
 dzik	noun m2	wild boar	dziki	-	-
 dziki	adj	wild, savage	-	-	-
 dziko	adv	wildly	dziki	-	-
+dziobać	verb ipf	to peck	dziób	-	-
+dziób	noun m3	beak; (of a ship) bow	-	-	-
 dzisiejszy	adj	today’s, present-day	dzisiaj	-	-
 dziura	noun f	hole	-	-	-
 dziwić	verb ipf	to surprise; (się) to be surprised	-	zdziwić	-
@@ -1772,6 +1780,7 @@ kłopot	noun m3	trouble, problem	-	-	-
 kłócić	verb ipf	(się) to quarrel, argue	-	pokłócić	-
 kłódka	noun f	padlock	-	-	-
 kłótnia	noun f	quarrel, argument	kłócić	-	kłót|-nia:(noun)
+kłuć	verb ipf	to prick, to sting; (się) to prick oneself	-	ukłuć	-
 koalicja	noun f	coalition	-	-	-
 kobieco	adv	in a feminine way	kobiecy	-	-
 kobiecy	adj	feminine, female, women’s	kobieta	-	-
@@ -2002,6 +2011,7 @@ kronika	noun f	chronicle	-	-	-
 kropka	noun f	dot, spot; full stop	-	-	-
 kropla	noun f	drop (of liquid)	-	-	-
 krowa	noun f	cow	-	-	-
+królewna	noun f	princess, king’s daughter	król	-	-
 królewski	adj	royal, king’s	król	-	-
 króliczek	noun m2	bunny, little rabbit	królik	-	-
 królik	noun m2	rabbit	król	-	król|-ik:little
@@ -2108,9 +2118,11 @@ lekarski	adj	medical, doctor’s	lekarz	-	-
 lekki	adj	light (not heavy), slight, mild	-	-	-
 lekko	adv	lightly, slightly	lekki	-	-
 lektor	noun m1	voice-over reader; language teacher	-	-	-
+len	noun m3	flax; linen	-	-	-
 leniwie	adv	lazily	leniwy	-	-
 leniwy	adj	lazy	leń	-	-
 leń	noun m1	lazy person	-	-	-
+lepić	verb ipf	to mould, to shape (clay, snow, dumplings); (się) to stick	-	ulepić	-
 Leszek	noun m1	a man’s name	-	-	-
 leśny	adj	forest, woodland	las	-	-
 letni	adj	summer; lukewarm	lato	-	-
@@ -2156,6 +2168,8 @@ litr	noun m3	litre	-	-	-
 Litwa	noun f	Lithuania	-	-	-
 lizać	verb ipf	to lick	-	-	-
 lizak	noun m3	lollipop	lizać	-	-
+lniany	adj	linen (cloth); flax (seed, oil)	len	-	-
+locha	noun f	sow	-	-	-
 lodowy	adj	ice, icy; ice-cream	lód	-	-
 logicznie	adv	logically	logiczny	-	-
 logiczny	adj	logical	logika	-	-
@@ -2362,6 +2376,7 @@ medium	noun n	medium (of communication); psychic	-	-	-
 medycyna	noun f	medicine (the science)	-	-	-
 medycznie	adv	medically	medyczny	-	medycz|-n|-ie
 medyczny	adj	medical	medycyna	-	medycz|-ny~-
+mejl	noun m3	e-mail	-	-	-
 Meksyk	noun m3	Mexico; Mexico City	-	-	-
 meksykański	adj	Mexican	Meksyk	-	-
 meldować	verb ipf	to report; to register (an address)	-	zameldować	-
@@ -2468,6 +2483,7 @@ młodzieżowy	adj	youth, for young people	młodzież	-	-
 młot	noun m3	sledgehammer	-	-	-
 młotek	noun m3	hammer	młot	-	-
 młyn	noun m3	mill	-	-	!
+młynarz	noun m1	miller	młyn	-	-
 mnich	noun m1	monk	-	-	-
 mniejszość	noun f	minority	mniejszy	-	-
 mobilizacja	noun f	mobilisation	mobilizować	-	-
@@ -2491,6 +2507,7 @@ modyfikować	verb ipf	to modify	-	zmodyfikować	-
 mokro	adv	(it’s) wet; wet	mokry	-	-
 mokry	adj	wet	-	-	-
 molestować	verb ipf	to harass, molest	-	-	-
+momencik	noun m3	(just a) moment	moment	-	-
 moment	noun m3	moment	-	-	-
 moneta	noun f	coin	-	-	-
 Monika	noun f	a first name	-	-	-
@@ -3360,6 +3377,7 @@ pasja	noun f	passion	-	-	-
 pasjonować	verb ipf	to fascinate; (się) to be passionate about	pasja	-	-
 pasmo	noun n	band, strand; (mountain) range; series	-	-	-
 pasować	verb both	to fit, to suit, to match	-	-	-
+pasywny	adj	passive	-	-	-
 paszport	noun m3	passport	-	-	-
 patelnia	noun f	frying pan	-	-	-
 patent	noun m3	patent; (informal) clever trick	-	-	-
@@ -4035,6 +4053,9 @@ propagować	verb ipf	to promote, to spread, to popularise	-	rozpropagować	-
 proponować	verb ipf	to suggest, to propose, to offer	-	zaproponować	-
 proporcja	noun f	proportion, ratio	-	-	-
 prorok	noun m1	prophet	-	-	-
+prosiaczek	noun m2	(little) piglet	prosiak	-	-
+prosiak	noun m2	piglet	prosię	-	-
+prosię	noun n	piglet	-	-	-
 prosty	adj	simple, easy; straight	-	-	-
 prostytutka	noun f	prostitute	-	-	-
 proszek	noun m3	powder	proch	-	-
@@ -4083,6 +4104,7 @@ przeciec	verb pf	to leak, to seep through	ciec	przeciekać	:through
 przeciekać	verb ipf	to leak	-	przeciec	-
 przeciętnie	adv	on average; in a mediocre way	przeciętny	-	-
 przeciętny	adj	average, ordinary, mediocre	-	-	-
+przeciwciało	noun n	antibody	ciało	-	-
 przeciwdziałać	verb ipf	to counteract, to prevent	działać	-	:against
 przeciwdziałanie	noun n	counteraction	przeciwdziałać	-	-
 przeciwieństwo	noun n	opposite, contrast	przeciwny	-	-
@@ -4497,6 +4519,7 @@ rościć	verb ipf	to claim, to lay claim (to: do)	-	-	-
 roślina	noun f	plant	rosnąć	-	-
 roślinny	adj	plant, vegetable, plant-based	roślina	-	-
 rowerowy	adj	bicycle, cycling	rower	-	-
+rozbój	noun m3	robbery	-	-	-
 rozbudowa	noun f	extension, expansion, development	rozbudować	-	-
 rozbudować	verb pf	to extend, to expand, to develop	budować	rozbudowywać	:outwards
 rozbudowywać	verb ipf	to extend, to expand, to develop	rozbudować	rozbudować	-
@@ -4642,6 +4665,8 @@ rzetelnie	adv	reliably, conscientiously	rzetelny	-	-
 rzetelny	adj	reliable, conscientious, honest	-	-	-
 rzezać	verb ipf	to cut, to carve (old word)	-	-	-
 rzeź	noun f	slaughter, massacre	-	-	-
+rzeźbiarz	noun m1	sculptor	rzeźba	-	-
+rzeźbić	verb ipf	to sculpt, to carve	rzeźba	wyrzeźbić	-
 rzeźnik	noun m1	butcher	rzeź	-	-
 rzęsa	noun f	eyelash	-	-	-
 rzodkiew	noun f	radish, daikon	-	-	-
@@ -4661,12 +4686,14 @@ samochodowy	adj	car, motor, automotive	samochód	-	-
 samodzielnie	adv	independently, on one’s own	samodzielny	-	-
 samodzielny	adj	independent, self-reliant	sam	-	sam:self|-o-|dziel:do|-ny
 samoobrona	noun f	self-defence	obrona	-	sam:self|-o-|obron:defence|-a
+samoobsługa	noun f	self-service	obsługa	-	-
 samopoczucie	noun n	mood, how one feels, well-being	poczucie	-	sam:self|-o-|poczu:feel|-cie
 samorząd	noun m3	local government, self-government	rząd	-	sam:self|-o-|rząd:government
 samorządowy	adj	local-government, municipal	samorząd	-	sam|-o-|rząd|-owy~ADJ:owy
 samotnie	adv	alone, on one’s own	samotny	-	-
 samotny	adj	lonely, solitary, single	sam	-	samot|-ny
 sandał	noun m3	sandal	-	-	-
+sanie	noun n plural only	sleigh, sledge	-	-	-
 sanitarny	adj	sanitary, health, hygiene	-	-	-
 sankcja	noun f	sanction, penalty	-	-	-
 sanktuarium	noun n	shrine, sanctuary	-	-	-
@@ -4748,6 +4775,7 @@ sformułowanie	noun n	wording, phrase	sformułować	-	-
 sfrustrować	verb pf	to frustrate	frustrować	frustrować	-
 show	noun m3	show, spectacle	-	-	-
 siać	verb ipf	to sow, to spread	-	posiać	-
+siano	noun n	hay; (informal) money	-	-	-
 siatka	noun f	net; carrier bag	sieć	-	siat:net|-ka
 siatkarz	noun m1	volleyball player	siatka	-	siat:net|-k|-arz
 sieciowy	adj	network, online	sieć	-	-
@@ -4760,6 +4788,7 @@ siedemnaście	num	seventeen	-	-	-
 siedemset	num	seven hundred	-	-	-
 siedlisko	noun n	habitat, homestead	-	-	siedl:settle|-isko
 siema	interj	(slang) hi	mieć	-	!
+siemię	noun n	seed (flax, hemp)	-	-	-
 sierota	noun f	orphan	-	-	-
 sierp	noun m3	sickle	-	-	-
 sierżant	noun m1	sergeant	-	-	-
@@ -5536,6 +5565,7 @@ ton	noun m3	tone, note	-	-	-
 tona	noun f	tonne, ton	-	-	-
 tonąć	verb ipf	to sink; to drown	-	utonąć	-
 top	noun m3	top (clothing); top (of a ranking)	-	-	-
+topór	noun m3	axe	-	-	-
 tor	noun m3	track, lane; path, course	-	-	-
 torba	noun f	bag	-	-	-
 torebka	noun f	handbag; small bag, packet	torba	-	-
@@ -5733,6 +5763,7 @@ ujście	noun n	mouth (of a river); outlet	ujść	-	-
 ukarać	verb pf	to punish	karać	karać	-
 ukłon	noun m3	bow (of the head or body); (in the plural) regards	-	-	-
 ukłonić	verb pf	(się) to bow; to greet	ukłon	kłaniać	-
+ukłuć	verb pf	to prick, to sting; (się) to prick oneself	kłuć	kłuć	-
 ukochany	adj	beloved, favourite	kochać	-	:done
 ukończenie	noun n	completion	ukończyć	-	-
 ukończyć	verb pf	to finish, to complete	kończyć	kończyć	:done
@@ -5744,6 +5775,7 @@ ukrycie	noun n	hiding, concealment	ukryć	-	-
 ukształtować	verb pf	to shape, form	kształtować	kształtować	-
 ulec	verb pf	to give in, to yield; to undergo	-	ulegać	-
 ulegać	verb ipf	to give in, to yield; to undergo	ulec	ulec	-
+ulepić	verb pf	to mould, to shape (and finish)	lepić	lepić	-
 ulga	noun f	relief; discount, (tax) allowance	-	-	-
 ulgowy	adj	reduced-fare, discounted	ulga	-	ulg:discount|-owy
 uliczny	adj	street-	ulica	-	ulicz|-ny
@@ -6035,6 +6067,7 @@ wiertarka	noun f	drill	wiercić	-	-
 wierzba	noun f	willow	-	-	-
 wierzch	noun m3	top, upper side	-	-	-
 wierzyć	verb ipf	to believe (in: w); to trust	wiara	uwierzyć	-
+wieści	noun n plural only	news, tidings	-	-	-
 Wietnam	noun m3	Vietnam	-	-	-
 wiewiórka	noun f	squirrel	-	-	-
 wieża	noun f	tower; rook (in chess)	-	-	-
@@ -6146,6 +6179,7 @@ wróbel	noun m2	sparrow	-	-	-
 wróg	noun m1	enemy, foe	-	-	-
 wróżyć	verb ipf	to tell fortunes; to bode	-	powróżyć	-
 wryty	adj	(jak wryty) rooted to the spot	-	-	-
+wrzeciono	noun n	spindle	-	-	-
 wschodni	adj	eastern, east	wschód	-	-
 wskakiwać	verb ipf	to jump in, hop on	wskoczyć	wskoczyć	-
 wskazanie	noun n	indication	wskazać	-	-
@@ -6360,6 +6394,7 @@ wyruszać	verb ipf	to set off, to set out	wyruszyć	wyruszyć	-
 wyruszyć	verb pf	to set off, to set out	ruszyć	wyruszać	:out
 wyrwać	verb pf	to pull out, to tear out, to snatch	rwać	wyrywać	:out
 wyrywać	verb ipf	to pull out, to tear out, to snatch	wyrwać	wyrwać	-
+wyrzeźbić	verb pf	to sculpt, to carve (and finish)	rzeźbić	rzeźbić	-
 wyschnąć	verb pf	to dry up, to get dry	schnąć	schnąć	:out
 wysilać	verb ipf	(się) to make an effort	wysilić	wysilić	-
 wysilić	verb pf	(się) to make an effort	siła	wysilać	:to the end
@@ -6613,6 +6648,7 @@ zamiłowanie	noun n	passion, fondness	-	-	-
 zamknięcie	noun n	closing, closure	zamknąć	-	-
 zamontować	verb pf	to install, to fit, to mount	montować	montować	-
 zamordować	verb pf	to murder	mordować	mordować	-
+zamożny	adj	wealthy, well-off	-	-	-
 zamrażać	verb ipf	to freeze (something)	zamrozić	zamrozić	-
 zamrażarka	noun f	freezer	zamrażać	-	-
 zamrozić	verb pf	to freeze (something)	mrozić	zamrażać	:all over
@@ -6978,6 +7014,7 @@ zniszczyć	verb pf	to destroy, to ruin	niszczyć	niszczyć	-
 zniżać	verb ipf	to lower	zniżyć	zniżyć	z-:down|niżać:low
 zniżka	noun f	discount, reduction	zniżyć	-	z-:down|niż:low|-ka
 zniżyć	verb pf	to lower	niski	zniżać	z-:down|niż:low|-yć
+znośny	adj	bearable, tolerable	znosić	-	-
 znowelizować	verb pf	to amend (a law)	nowelizować	nowelizować	-
 znowu	part	again, once more	nowy	-	-
 znów	part	again, once more	znowu	-	-
@@ -7082,6 +7119,8 @@ Zyta	noun f	a woman’s name	-	-	-
 żreć	verb ipf	to scoff, to gobble; to eat (of animals)	-	zeżreć	-
 żubr	noun m2	bison (European)	-	-	-
 żur	noun m3	sour rye soup	-	-	-
+żurawina	noun f	cranberry	-	-	-
+żurawinowy	adj	cranberry (juice, jelly)	żurawina	-	-
 żurek	noun m3	sour rye soup	żur	-	-
 życiowo	adv	in life, in practical matters	życiowy	-	-
 życiowy	adj	life, of life; practical, down-to-earth	życie	-	-

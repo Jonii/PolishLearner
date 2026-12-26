@@ -57,6 +57,8 @@
       wrong = pickDistinct(senses(k => k.startsWith(`${tense}.`)), 2, answers);
       const elsewhere = senses(k => !k.startsWith(`${tense}.`) && k.split('.')[1] === person);
       wrong = wrong.concat(pickDistinct(elsewhere, n - wrong.length, answers.concat(wrong)));
+    } else if (it.kin) {
+      wrong = kinDistractors(it, n);
     } else if (it.type === 'decode') {
       wrong = decodeDistractors(it, n);
       if (it.trap) wrong = [it.trap].concat(wrong.slice(0, n - 1));      // what the word looks like: aktualny is not ‘actual’
@@ -225,6 +227,14 @@
       out = out.concat(pickDistinct(pool, n - out.length, answers.concat(out)));
     }
     return out;
+  }
+
+  // Which Finnish word goes with chleb? Not three at random, but those that sound most like leipä.
+  function kinDistractors(it, n) {
+    const members = PL.NEST[it.nest].members, { fi } = members[it.member];
+    const unlike = x => PL.wordDistance(x, fi) + (x[0].toLowerCase() === fi[0].toLowerCase() ? 0 : 2);
+    const near = members.map(m => m.fi).filter(x => x !== fi).sort((x, y) => unlike(x) - unlike(y)).slice(0, 2 * n);
+    return shuffle(near).slice(0, n).map(x => `_${x}_`);
   }
 
   Object.assign(PL, { optionsFor, shuffle });

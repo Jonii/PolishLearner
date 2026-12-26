@@ -353,6 +353,7 @@ const Apart = (() => {
       ${others ? `<p>${reflexive ? 'Without' : 'With'} <span class="pl" lang="pl">się</span>: ${esc(others)}</p>` : ''}
       <p class="soft">${facts(L, mem, twin).join('. ')}${Speech.available ? ` <button class="quiet" type="button" id="hear">Listen</button>` : ''}</p>
       ${way(family, mem, L)}${family && family.n ? `<p class="text">${md(family.n)}</p>` : ''}${L && L.note ? `<p class="text">${md(L.note)}</p>` : ''}
+      ${cousin(name)}
       ${company(name)}
       ${L ? `<section class="sense"><h2>All its forms</h2>${UI.paradigm(L)}</section>` : ''}
       ${sentences.length ? `<section class="sense"><h2>In sentences</h2><ul class="examples">${sentences.map(it => `<li><span class="pl" lang="pl">${UI.sentence(it, UI.word(PL.cardParts(it)))}</span> <span class="soft">${esc(it.tr)}</span></li>`).join('')}</ul></section>` : ''}
@@ -393,6 +394,12 @@ const Apart = (() => {
       ${d.relatives.length ? `<section class="sense"><h2>Relatives</h2><table class="words"><tbody>${d.relatives.map(r => `<tr><th scope="row">${UI.link(plainText(r.w))}</th><td>${esc(r.m)}</td></tr>`).join('')}</tbody></table></section>` : ''}
       <p class="signed">Written by ${esc(Claude.nameOf(answer.model))}, ${Claude.money(answer.cost)}. Nobody has checked it. <button class="quiet" type="button" id="again">Throw it away</button></p>`;
     $('again').addEventListener('click', () => { Ask.forgetAnswer('word', w); unknownWord(el, w); });
+  }
+
+  // The word's relative in Finnish, for those who want to know (data/finnish.js).
+  function cousin(w) {
+    const m = PL.SIDE_NESTS.filter(SRS.wanted).flatMap(n => n.members).find(x => x.w === w && x.fi);
+    return m ? `<section class="sense"><h2>In Finnish too</h2><p class="text">${md(`${m.like}. ${m.n || ''}`)}</p></section>` : '';
   }
 
   const plainText = s => s.replace(/\*/g, '');

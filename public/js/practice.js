@@ -80,7 +80,8 @@ const Practice = (() => {
       case 'stamp': return done ? open() : `${blank(it, 'pfx')}<span class="rest"><span lang="pl">${esc(it.word)}</span><span class="under">${esc(cueMeaning(it))}</span></span>`;
       case 'say': return done ? `<span lang="pl">${esc(it.a)}</span>` : blank(it, 'wide');
       case 'decode': {
-        const w = done ? open() : rootOnly();
+        // Its meaning would say which Finnish word it is; afterwards it stands in the line below.
+        const w = it.kin && (!done || parts.length < 2) ? UI.word(parts) : done ? open() : rootOnly();
         return it.ctx ? UI.sentence(it, w) : w;
       }
       case 'why': case 'sense': return UI.sentence(it, done ? open() : PL.RULES[it.rule].about ? about(PL.RULES[it.rule].about) : mark());
@@ -96,9 +97,9 @@ const Practice = (() => {
   }
 
   // Would the translation give the answer away?
-  const secretTr = it => it.type === 'why' || it.type === 'sense' || it.type === 'read' || (it.type === 'decode' && it.ctx) || (it.type === 'respond' && !it.showTr);
+  const secretTr = it => it.type === 'why' || it.type === 'sense' || it.type === 'read' || (it.type === 'decode' && (it.ctx || it.kin)) || (it.type === 'respond' && !it.showTr);
   const question = it => it.q || (it.type === 'cloze' && PL.RULES[it.rule].q) || (it.nest == null ? 'Which form fits?' : PL.NEST[it.nest].kind === 'pattern' ? 'Which word fits?' : 'Which word of this family fits?');
-  const translation = it => (it.type === 'decode' && !it.ctx ? '' : it.tr);
+  const translation = it => (it.type === 'decode' && !it.ctx && !it.kin ? '' : it.tr);
 
   function draw() {
     const { it, rule, isNew, whole } = cur;
@@ -128,15 +129,15 @@ const Practice = (() => {
     else if (!typed) drawChoices();
     if (whole && SRS.state.prefs.words) cur.used.words = true;
 
-    $('intro').innerHTML = isNew ? introHTML(rule) : '';
+    $('intro').innerHTML = isNew ? introHTML(rule, it) : '';
     if (!whole && SRS.state.prefs.table && tableKind(it) === 'pattern') cur.used.table = true;
     drawHelp();
     arrive(input);
   }
 
-  function introHTML(rule) {
+  function introHTML(rule, it) {
     const stamp = UI.stampOfRule(rule);
-    return `${stamp ? Stamps.svg(stamp, 'big') : ''}<p class="soft">New rule</p><h2>${md(rule.t)}</h2><p>${md(rule.x)}</p>`;
+    return `${stamp ? Stamps.svg(stamp, 'big') : ''}<p class="soft">New rule</p><h2>${md(rule.t)}</h2><p>${md(rule.x)}</p>${UI.finnish(rule, it)}`;
   }
 
   // Put the card in view and the cursor where the answer goes.
@@ -277,6 +278,10 @@ const Practice = (() => {
       const L = lexOf(it), key = Object.keys(L.forms).find(k => k.includes('.') && PL.formSense(L, k) === value);
       return key ? `That would be ${colour(L.forms[key][0], L.lemma, key)}.` : 'Not this one.';
     }
+    if (it.kin) {
+      const other = PL.NEST[it.nest].members.find(m => `_${m.fi}_` === value);
+      return `${md(value)} goes with ${UI.member(other)}, ‘${esc(PL.brief(other.m))}’.`;
+    }
     if (it.type === 'decode') {
       const other = PL.NEST[it.nest].members.find(m => m.m === value) || PL.NESTS.flatMap(n => n.members).find(m => m.m === value);
       return other ? `That is ${UI.member(other)}.` : 'Not this one.';
@@ -384,6 +389,7 @@ const Practice = (() => {
       !isNew && it.type !== 'why' && it.type !== 'stamp' && ['rule', 'Rule', 'what to look for'],
       kind && ['table', 'Table', TABLE_IS[kind]],
       (it.type === 'why' || it.type === 'sense') && ['tr', 'Translation', 'what the sentence says'],
+      it.kin && ['tr', 'Meaning', 'what the Polish word means'],
       it.fmt === 'type' && ['choices', 'Choices', 'pick one of four'],
       ['answer', 'Answer', 'counts as a miss'],
     ].filter(Boolean);
@@ -397,7 +403,7 @@ const Practice = (() => {
       ${used.words && cur.whole ? `<section><h2>The words</h2>${Whole.words(it)}<label class="pin"><input type="checkbox" id="pinWords"${SRS.state.prefs.words ? ' checked' : ''}> Always show the words</label></section>` : ''}
       ${used.prefix ? `<section><h2>What the prefix adds here</h2><p><b class="pfx">${esc(memberOf(it).p)}</b></p></section>` : ''}
       ${used.road ? `<section><h2>Literally</h2><p>${memberOf(it).way.map(w => `‘${esc(w)}’`).join(', then ')}</p></section>` : ''}
-      ${used.rule ? `<section><h2>${md(rule.t)}</h2><p>${md(rule.x)}</p></section>` : ''}
+      ${used.rule ? `<section><h2>${md(rule.t)}</h2><p>${md(rule.x)}</p>${UI.finnish(rule, it)}</section>` : ''}
       ${used.table ? `<section class="hint-table">${tableHTML(it)}${pinnable ? `<label class="pin"><input type="checkbox" id="pin"${SRS.state.prefs.table ? ' checked' : ''}> Keep tables like this open</label>` : ''}</section>` : ''}
       <ul class="ladder">${left.map(([id, name, what]) => `<li><button type="button" data-step="${id}"><b>${name}</b> <span>${what}</span></button></li>`).join('')}</ul>`;
     if (pinnable) $('pin').addEventListener('change', e => SRS.setPref('table', e.target.checked));
@@ -524,7 +530,7 @@ const Practice = (() => {
     if (it.own) lines.push(`<p class="soft">${it.own.from === 'claude' ? 'Claude wrote this sentence for you. The site has checked the form and nothing else.' : 'From a text of yours.'}</p>`);
     const full = !isNew && !used.rule && (result === 'wrong' || level <= 1);
     const title = `<a href="#rules/${encodeURIComponent(rule.id)}">${md(rule.t)}</a>`;
-    lines.push(full ? `<div class="therule"><p>${title}</p><p>${md(rule.x)}</p></div>` : `<p class="soft">Rule: ${title}</p>`);
+    lines.push(full ? `<div class="therule"><p>${title}</p><p>${md(rule.x)}</p>${UI.finnish(rule)}</div>` : `<p class="soft">Rule: ${title}</p>`);
     return lines.join('');
   }
 
@@ -535,7 +541,7 @@ const Practice = (() => {
       const nest = PL.NEST[m.nest], i = nest.members.indexOf(m);
       const near = nest.members.filter((x, k) => k === 0 || Math.abs(k - i) <= 3 || (i < 4 && k < 8));
       const same = nest.kind === 'pattern' ? [] : UI.examples(rule.id, 5, m);
-      return `<section><h2>${nest.kind === 'pattern' ? 'Others made like it' : `The family of ${pl(nest.root)}`}</h2>${UI.words(near, m)}<p><a href="#table/${nest.id}">All ${nest.members.length} words</a></p></section>
+      return `<section><h2>${nest.others || (nest.kind === 'pattern' ? 'Others made like it' : `The family of ${pl(nest.root)}`)}</h2>${UI.words(near, m)}<p><a href="#table/${nest.id}">All ${nest.members.length} words</a></p></section>
         ${same.length ? `<section><h2>${UI.stampOfRule(rule) ? `More with <span class="pfx pl" lang="pl">${PL.PREFIX_FAMILY[UI.stampOfRule(rule)][0]}-</span>` : 'Built the same way'}</h2>${UI.words(same)}</section>` : ''}`;
     }
     if (isPhrase(it)) {

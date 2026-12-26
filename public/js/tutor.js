@@ -27,7 +27,7 @@
 const Tutor = (() => {
   'use strict';
 
-  const plain = s => String(s || '').replace(/\*+/g, '');
+  const plain = s => String(s || '').replace(/[*_]+/g, '');
   const squash = s => String(s || '').replace(/\s+/g, ' ').trim();
   const clip = (s, n) => { const t = squash(s); return t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t; };
 
@@ -67,11 +67,13 @@ const Tutor = (() => {
   ];
   const spell = ps => ps.map(p => `${p.t || '(nothing)'} (${ROLE_NAME[p.r]}${p.g ? `, ${p.g}` : ''})`).join(' + ');
 
-  let system = '';
-  function about() {
-    if (system) return system;
+  let speaksFinnish = () => false;      // the page knows (ask.js)
+  const systems = {};
+  const about = () => { const finnish = !!speaksFinnish(); return systems[finnish] || (systems[finnish] = system(finnish)); };
+
+  function system(finnish) {
     const samples = SAMPLES.filter(([, l]) => PL.LEX[l]).map(([w, lemma, key]) => `  ${w}: ${spell(PL.parts(w, { lemma, key }).filter(p => p.t))}`).join('\n');
-    system = `You are the tutor inside a small website for practising Polish. The website takes words apart into prefix, root, suffix and ending and shows what each piece does. One learner uses it: a beginner who wants to see how the language is built and does not want the difficult parts hidden.
+    return `You are the tutor inside a small website for practising Polish. The website takes words apart into prefix, root, suffix and ending and shows what each piece does. One learner uses it: a beginner who wants to see how the language is built and does not want the difficult parts hidden.
 
 How you explain
 - Short, plain sentences in English. English may not be the learner’s first language.
@@ -79,10 +81,11 @@ How you explain
 - Name what causes a form: “*szukać* wants the genitive”, rather than only “this is the genitive”.
 - Explain words through their pieces when that helps: what the prefix adds here, what the root means, what the suffix makes, what the ending says.
 - When a meaning has moved away from its pieces, give the literal sum and the step from there to today. If you do not know how it got there, say that it has to be learned as it is. Never make up the history of a word: learners remember those stories longest.
-- The Polish of today, with all its diacritics. Say so when something is formal, old-fashioned, rude or childish.
+- The Polish of today, with all its diacritics. Say so when something is formal, old-fashioned, rude or childish.${finnish ? `
+- The learner speaks Finnish. Where Finnish does the same thing, or a strikingly different one, a short comparison says more than anything in English: *nie kupiłem samochodu* is like _en ostanut autoa_. Only where it really helps, and only Finnish that you are sure of.` : ''}
 
 How you write
-- Polish inside an English sentence goes between asterisks: *z domu*, *-ego*. Meanings there between single quotes: ‘from home’. No other markup.
+- Polish inside an English sentence goes between asterisks: *z domu*, *-ego*. Meanings there between single quotes: ‘from home’.${finnish ? ' Finnish goes between underscores: _kotoa_.' : ''} No other markup.
 - Cases by their English names: nominative, genitive, dative, accusative, instrumental, locative, vocative.
 
 Pieces of a word
@@ -93,8 +96,7 @@ Pieces of a word
 ${samples}
 
 The rules the website teaches, as id: title. Where a question asks for a rule, answer with one of these ids, exactly as written here.
-${PL.RULE_LIST.map(r => `${r.id}: ${plain(r.t)}`).join('\n')}`;
-    return system;
+${PL.RULE_LIST.filter(r => !r.only || finnish).map(r => `${r.id}: ${plain(r.t)}`).join('\n')}`;
   }
 
   const question = q => ({ system: about(), effort: 'medium', ...q });
@@ -396,5 +398,5 @@ ${known.length ? `- Words the learner has met lately: ${known.join(', ')}. Use s
     return { rule: R.id, cue, s: own, t: squash(c.translation) };
   }
 
-  return { read, word, card, check, turn, story, inPlace, sentences, fits, canGrow, sentencesOf, pieces, about, LONGEST, LONGEST_LINE };
+  return { read, word, card, check, turn, story, inPlace, sentences, fits, canGrow, sentencesOf, pieces, about, LONGEST, LONGEST_LINE, set speaksFinnish(fn) { speaksFinnish = fn; } };
 })();

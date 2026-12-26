@@ -188,8 +188,12 @@ const SRS = (() => {
 
   /* ── What is being practised ── */
 
+  // Some rules, and collections of words, hang on a preference: those about Finnish.
+  const wanted = x => !x.only || !!st.prefs[x.only];
+  const shown = r => !!r.count && wanted(r);
+
   function rulesIn(scope) {
-    const all = PL.RULE_LIST.filter(r => r.count);
+    const all = PL.RULE_LIST.filter(shown);
     if (!scope) return all.filter(r => !st.off[r.module]);
     if (scope.kind === 'module') return all.filter(r => r.module === scope.id);
     if (scope.kind === 'group') return all.filter(r => r.group === scope.id);
@@ -241,7 +245,7 @@ const SRS = (() => {
     const byMod = {};
     rules.forEach(r => { (byMod[r.module] = byMod[r.module] || []).push(r); });
     const mod = weighted(Object.keys(byMod), m => {
-      const all = PL.RULE_LIST.filter(r => r.module === m && r.count);
+      const all = PL.RULE_LIST.filter(r => r.module === m && shown(r));
       return 1.15 - all.filter(r => met(r.id)).length / all.length;
     });
     // Roughly in teaching order, but not strictly: any of the next few.
@@ -444,6 +448,7 @@ const SRS = (() => {
     PACE, load, save, skill, met, level, isDue, activeRules, rulesIn, setScope, setModule,
     addOwn, removeOwn, ownCards, lately,
     next, pickItem, record, flag, nudge, counts, today, exportJSON, importJSON, reset,
-    setPref(k, v) { st.prefs[k] = v; save(); },
+    wanted, shown,
+    setPref(k, v) { st.prefs[k] = v; if (st.scope && !rulesIn(st.scope).length) st.scope = null; save(); },
   };
 })();

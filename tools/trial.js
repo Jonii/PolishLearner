@@ -28,6 +28,7 @@ const { content } = require('./load');
 const store = {};
 const { PL, ctx } = content({ extra: ['js/claude.js', 'js/tutor.js'], store, globals: { TextDecoder, fetch, setTimeout } });
 const Claude = vm.runInContext('Claude', ctx), Tutor = vm.runInContext('Tutor', ctx);
+Tutor.speaksFinnish = () => true;      // as on the site, unless switched off there
 
 /* ── What can be checked ── */
 

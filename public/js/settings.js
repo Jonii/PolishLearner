@@ -34,6 +34,7 @@ const Settings = (() => {
       <section class="set">
         <h2>Help</h2>
         <label class="row"><input type="checkbox" id="setTable"${prefs.table ? ' checked' : ''}><span><b>Keep the endings table open</b> <span class="soft">answers then earn half credit, as with any hint</span></span></label>
+        <label class="row"><input type="checkbox" id="setFinnish"${prefs.finnish ? ' checked' : ''}><span><b>Compare with Finnish</b> <span class="soft">for those who speak it: a good part of Polish grammar is no news to a Finn, and the rules then say how Finnish does it. There is also a rule about words that both languages have</span></span></label>
       </section>
       <section class="set" id="setClaude"></section>
       ${own.length ? `<section class="set" id="setOwn">
@@ -61,6 +62,7 @@ const Settings = (() => {
     el.querySelectorAll('[name=pace]').forEach(r => r.addEventListener('change', () => { SRS.setPref('pace', r.value); onChange(); }));
     el.querySelectorAll('[data-module]').forEach(b => b.addEventListener('change', () => { b.checked = SRS.setModule(b.dataset.module, b.checked); onChange(); }));
     $('setTable').addEventListener('change', e => { SRS.setPref('table', e.target.checked); onChange(); });
+    $('setFinnish').addEventListener('change', e => { SRS.setPref('finnish', e.target.checked); onChange(); });
     $('save').addEventListener('click', saveCopy);
     $('load').addEventListener('change', e => loadCopy(e.target.files[0], el));
     $('reset').addEventListener('click', () => {

@@ -132,6 +132,7 @@ PL.together({ 'na liście': 'lista', 'na listach': 'lista', 'na dnie': 'dno', 'w
 // Frozen expressions. Many keep a way of declining adjectives that Polish has otherwise lost: like nouns, z daleka as z domu.
 PL.fixed({
   'z daleka': 'from | far | from afar | daleki',
+  'w ręku': 'in | hand | in one’s hand | ręka',
   'z bliska': 'from | near | from close up | bliski',
   'z dala': 'from | a distance | at a distance, away | dal',
   'od dawna': 'since | long ago | for a long time (until now) | dawny',

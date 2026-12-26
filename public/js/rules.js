@@ -17,7 +17,7 @@ const Rules = (() => {
   'use strict';
 
   const { esc, md } = PL;
-  const of = f => PL.RULE_LIST.filter(r => r.count && f(r));
+  const of = f => PL.RULE_LIST.filter(r => SRS.shown(r) && f(r));
   let onPractise = () => {};
 
   function show(el, ruleId) {
@@ -66,7 +66,7 @@ const Rules = (() => {
     const family = UI.examples(r.id, 8), phrases = PL.PHRASES.filter(p => p.rule === r.id);
     const pattern = PL.PATTERNS[r.pattern] || PL.PATTERNS[g.pattern];
     return `
-      ${stamp ? Stamps.svg(stamp, 'big') : ''}<p>${md(r.x)}</p>
+      ${stamp ? Stamps.svg(stamp, 'big') : ''}<p>${md(r.x)}</p>${UI.finnish(r)}
       ${sentences.length ? `<ul class="examples">${sentences.map(it => `<li><span class="pl" lang="pl">${UI.sentence(it, answerIn(it))}</span> <span class="soft">${esc(it.tr)}</span></li>`).join('')}</ul>` : ''}
       ${family.length ? UI.words(family) : ''}
       ${phrases.length ? UI.phrases(phrases) : ''}

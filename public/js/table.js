@@ -52,7 +52,7 @@ const Table = (() => {
     if (PL.PATTERNS[id] && PL.PATTERNS[id].kind === 'grid') { gridPage(el, PL.PATTERNS[id]); return; }
     const all = grid(), n = all.reduce((s, r) => s + Object.values(r.cells).flat().length, 0);
     const others = PL.NESTS.filter(x => !x.cue);
-    const roots = others.filter(x => x.kind !== 'pattern'), kinds = others.filter(x => x.kind === 'pattern');
+    const roots = others.filter(x => x.kind !== 'pattern'), kinds = others.filter(x => x.kind === 'pattern').concat(PL.SIDE_NESTS.filter(SRS.wanted));
     const chips = list => `<ul class="chips">${list.map(x => `<li><a href="#table/${x.id}"><span class="pl" lang="pl">${esc(x.root)}</span> <span class="soft">${esc(x.gloss)}</span></a></li>`).join('')}</ul>`;
     el.innerHTML = `
       <h1>The table</h1>
@@ -128,7 +128,7 @@ const Table = (() => {
     el.innerHTML = `
       <p class="up-link"><a href="#table">The table</a></p>
       <header class="page-head">${Stamps.svg(key, 'big')}<div><h1><span class="pfx" lang="pl">${shapes.map(s => `${s}-`).join(', ')}</span></h1><p class="lead">${md(UI.ruleSense(rule))}</p></div></header>
-      <p class="text">${md(rule.x)}</p>
+      <p class="text">${md(rule.x)}</p>${UI.finnish(rule)}
       <p class="foot"><button class="btn" type="button" data-practise="rule|PFX:${key}">Practise it</button>${UI.level(rule.id)}<span class="soft">${UI.LEVELS[SRS.level(rule.id)]}</span></p>
       ${groups.map(([s, ms]) => `<section class="sense"><h2>${esc(UI.cap(s))}</h2>${entries(ms)}</section>`).join('')}
       ${neighbours(key)}`;
@@ -174,7 +174,7 @@ const Table = (() => {
   function entries(list) {
     return `<ul class="entries">${list.map(m => {
       const sum = PL.wordParts(m).filter(p => p.g && p.r !== 'end').map(p => `<span class="${p.r}">${esc(p.g)}</span>`);
-      const from = [sum.length > 1 ? sum.join(' + ') : '', UI.way(m)].filter(Boolean).join(', ');
+      const from = [m.fi ? md(m.like) : sum.length > 1 ? sum.join(' + ') : '', UI.way(m)].filter(Boolean).join(', ');
       return `<li><p class="head">${UI.link(m.w, UI.member(m))}${m.ipf || m.pf ? `<span class="soft pl" lang="pl">, ${esc(m.ipf || m.pf)}</span>` : ''}</p>
         <div><p>${UI.drifted(m.m, m)}</p>${from ? `<p class="sum">${from}</p>` : ''}${m.n ? `<p class="how">${md(m.n)}</p>` : ''}</div></li>`;
     }).join('')}</ul>`;

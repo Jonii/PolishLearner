@@ -63,6 +63,7 @@ const PL = (() => {
   const patterns = {};
   const rawItems = [];
   const nests = [];
+  const sideNests = [];      // nests that are only cards, with `only`: their words belong to no family
   const phrases = [];
   const affix = {};          // 'pod-' → 'under; up to',  '-arnia' → 'place where … is sold'
   const warnings = [];
@@ -107,14 +108,15 @@ const PL = (() => {
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  // Tiny markup for explanations: *polish word* → italic, **x** → bold,
-  // line breaks kept. Everything else is escaped.
+  // Tiny markup for explanations: *polski*, _suomi_, **bold**, line breaks kept.
+  // Everything else is escaped.
   function md(s) {
     if (!s) return '';
     return esc(s)
       .replace(/(^|[^\p{L}])-(?=\p{L})/gu, '$1-\u2060')     // never break a line inside "-ach"
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*(.+?)\*/g, '<em class="pl">$1</em>')
+      .replace(/_(.+?)_/g, '<b class="suomi" lang="fi">$1</b>')
       .replace(/\n/g, '<br>');
   }
 
@@ -156,6 +158,7 @@ const PL = (() => {
         pattern: d.pattern || null,
         q: d.q || '',             // the question on its sentences, if not the usual one
         wants: d.wants || '',     // said to an answer that is right too: "this card is after …"
+        only: d.only || null,     // a preference it hangs on: 'finnish'
         // teaching order inside the module: o if given, else declaration order
         ord: d.o != null ? d.o : 100 + ruleList.length,
       };
@@ -172,6 +175,16 @@ const PL = (() => {
     Object.entries(map).forEach(([id, [why, eg, not, about]]) => {
       if (!rules[id]) { warn(`reasons: unknown rule "${id}"`); return; }
       Object.assign(rules[id], { why: why || null, eg: eg || '', not: not || [], about: about || null });
+    });
+  }
+
+  // PL.finnish({ 'GEN:negation': 'text', 'INS:place': { x: 'text', head: ['where', …], rows: [['cell', …], …] } })
+  //   how Finnish does it, shown under the rule to those who want it (data/finnish.js)
+  function finnish(map) {
+    Object.entries(map).forEach(([id, d]) => {
+      if (!rules[id]) { warn(`finnish: unknown rule "${id}"`); return; }
+      if (rules[id].fi) warn(`finnish: "${id}" twice`);
+      rules[id].fi = typeof d === 'string' ? { x: d } : d;
     });
   }
 
@@ -392,8 +405,8 @@ const PL = (() => {
 
   // PL.nest({ id, root, gloss, base, intro, m: [ [word, seg, meaning, rule, from, extra?], … ] })
   function nest(def) {
-    if (nests.some(n => n.id === def.id)) { warn(`nest "${def.id}" registered twice`); return; }
-    nests.push(def);
+    if (nests.concat(sideNests).some(n => n.id === def.id)) { warn(`nest "${def.id}" registered twice`); return; }
+    (def.only ? sideNests : nests).push(def);
   }
 
   // PL.phrases('SW:polite', [ ['Nie ma za co', "You're welcome", { lit, use }], … ])
@@ -488,10 +501,10 @@ const PL = (() => {
     // registries (read by compile.js and the UI)
     MODULES: modules, MODULE: moduleById, GROUPS: groups, GROUP: groupById,
     RULES: rules, RULE_LIST: ruleList, LEX: lex, PATTERNS: patterns,
-    RAW_ITEMS: rawItems, NESTS: nests, PHRASES: phrases, SCENES: [], AFFIX: affix, WARNINGS: warnings,
+    RAW_ITEMS: rawItems, NESTS: nests, SIDE_NESTS: sideNests, PHRASES: phrases, SCENES: [], AFFIX: affix, WARNINGS: warnings,
     warn, pendingDerived, resolveDerived,
     // registration API (used by data/*.js)
-    module, groups: groupList, rules: ruleSet, reasons, noun, pronoun, adj, verb, pattern, items, nest,
+    module, groups: groupList, rules: ruleSet, reasons, finnish, noun, pronoun, adj, verb, pattern, items, nest,
     phrases: phraseList, scenes: list => { PL.SCENES.push(...list); }, affixes,
     // helpers
     norm, stripDiacritics, hash, esc, md, formLabel, goesWith, formSense, adjForms, verbForms, impersonal, graded,
