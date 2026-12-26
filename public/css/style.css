@@ -428,6 +428,17 @@ a.tok { color: inherit; text-decoration: none; }
 .expressions { flex-basis: 100%; margin: -4px 0 16px 7px; }
 .expressions .lit, .whole-phrase .lit { color: var(--soft); }
 .whole-phrase { padding-bottom: 4px; }
+/* the same sentence with another prefix: grey is what stayed as it was */
+.swap { border-bottom: 1px solid var(--line); }
+.swap summary { display: block; padding: 8px 0 9px; list-style: none; }
+.swap summary::-webkit-details-marker { display: none; }
+.swap summary:hover { background: var(--here); box-shadow: -8px 0 0 var(--here), 8px 0 0 var(--here); }
+.swap summary .pl { display: block; color: var(--soft); font: 500 19px/1.35 var(--polish); }
+.swap summary .w, .swap summary b { color: var(--ink); font-weight: 600; }
+.swap summary .soft { font-size: 15px; line-height: 1.35; }
+.swap p { margin: 0 0 8px; font-size: 16px; }
+.swaps > .soft { margin-bottom: 8px; }
+.swaps .more { margin: 12px 0; }
 .big-word { margin-bottom: 14px; font: 500 34px/1.25 var(--polish); }
 h1.big-word { font-size: 50px; }
 .margin .plain li, .at-work .plain li { margin-bottom: 8px; }

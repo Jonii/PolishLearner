@@ -12,7 +12,7 @@
    list.
 
    Depends on: PL (core.js, analyze.js, joints.js, why.js, proof.js, typical.js)
-   Adds to PL.typical.patterns
+   Adds to PL.typical.patterns; to PL.typical the helpers for whole phrases (nounAt, put, join, place …)
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -767,6 +767,7 @@
     return right.length === 2 && right.some(y => word(y) === 'być') && right.some(y => norm(y.t) === 'godzina') ? { now: ['która'], by: 'godzina', why: 'Hours are numbered, so you ask which one it is: *Która jest godzina?*', rule: 'NUM:hour' } : null;
   }
 
+  Object.assign(PL.typical, { nounAt, put, join, place, WHOM, INTO, LANDS });      // for swap.js
   PL.typical.patterns.unshift(otherVerb);      // before “patrzeć goes with na”: Patrzę telewizję → Oglądam telewizję
   PL.typical.patterns.push(whereTo, isNotTo, noPreposition, onFoot, through, phone, wrongPartner, toWhom, marries, whoWeAre, whom, whomNoun, nieFirst, whomBefore, whomLater, that, asWhat, nobodyThere, thereAre, takesPlace, plays, goodTime, mayIHave, myName, looks, whatFor, wish, toThem, hurts, itIs, manyOfUs, howAmI, howOrWhat, lacksSie, extraSie, teaches, clock, onDate, ofMay, howLong, thenOrNow, habit, wholeTime, whenIAm, noThat, thenVerb, during, allMen, sir, spokenTo, whichHour);
 })();

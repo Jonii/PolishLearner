@@ -124,7 +124,7 @@ const Ask = (() => {
   function settings(el) {
     const s = Claude.get();
     el.innerHTML = `<h2>Claude</h2>
-      <p>With your own key for the Claude API you can have a text translated and its odd words explained, one written for you, or one copied from a photo; <a href="#talk">talk in Polish</a> and have your own Polish corrected; ask about any card, or a word this site does not know; get new sentences for a rule; and hear what lies behind your mistakes. Everything else works without it.</p>
+      <p>With your own key for the Claude API you can have a text translated and its odd words explained, one written for you, or one copied from a photo; <a href="#talk">talk in Polish</a> and have your own Polish corrected; ask about any card, or a word this site does not know; see a sentence with every prefix its verb can take; get new sentences for a rule; and hear what lies behind your mistakes. Everything else works without it.</p>
       ${s.key ? withKey(s) : `<form id="keyForm" class="asking"><input type="password" id="key" aria-label="Your API key" placeholder="sk-ant-…" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Use this key</button></form>
         <p class="soft" id="keySays" role="status"></p>
         <p class="soft">Keys are made in the <a href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noopener">Claude Console</a> and paid for there, a cent or a few for each question. Make one just for this site, with a spending limit of its own: it is kept in this browser as plain text, so anyone who can use this browser can read it.</p>`}

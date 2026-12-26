@@ -320,6 +320,7 @@ const Apart = (() => {
   function panel(res, x) {
     const [r, ...others] = x.readings, odd = (res.odd || []).find(f => f.x === x), whole = inPhrases(res, x);
     return `${whole.length ? `<section class="whole-phrase"><h2>Part of an expression</h2>${whole.map(p => `<p>${expression(p)}${p.phrase.fi && SRS.state.prefs.finnish ? `<br><span class="soft">In Finnish: ${md(p.phrase.fi)}</span>` : ''}</p>`).join('')}</section>` : ''}<section><div class="big-word">${UI.apart(PL.readingParts(x))}</div>${odd ? `<p class="odd-note">${nudge(odd)}</p>` : ''}${about(res, x, r)}${cardOf(res, x) ? '<div><button class="quiet" type="button" data-keep>Keep the sentence as a card</button></div>' : ''}</section>
+      ${odd ? '' : Swaps.section(res, x)}
       ${others.length && (r.sure || r.made) ? `<section><h2>It could also be</h2><ul class="plain">${dedupe(others, r).slice(0, 5).map(o => `<li>${label(o)}</li>`).join('')}</ul></section>` : ''}`;
   }
 
