@@ -52,10 +52,10 @@
   const matches = (a, n) => { const [s, c] = cell(a).split('.'); return s === slotOf(n) && (c === caseOf(n) || (c === 'NOM' && caseOf(n) === 'VOC')); };
 
   // The same word in another case: sklep → ['sklepu']. An adjective takes the gender from the noun after it.
-  function inCase(x, c) {
+  function inCase(x, c, N) {
     const r = x.readings[0], L = PL.LEX[bare(r.word)];
     if (!L) return [];
-    const slots = r.pos === 'noun' ? [cell(r).split('.')[0]] : r.pos === 'adj' ? [...new Set(could(x).map(y => cell(y).split('.')[0]))] : [];
+    const slots = r.pos === 'noun' ? [cell(r).split('.')[0]] : r.pos !== 'adj' ? [] : N && onlyNoun(N) ? [slotOf(N.readings[0])] : [...new Set(could(x).map(y => cell(y).split('.')[0]))];
     const prefix = /^(vn|pp|pa)\./.test(r.key || '') ? `${r.key.split('.')[0]}.` : '';
     const keys = slots.length ? slots.map(s => `${prefix}${s}.${c}`) : [c];
     return [...new Set(keys.flatMap(k => L.forms[k] || []))].slice(0, 2);
@@ -73,7 +73,7 @@
 
   // What may stand between a preposition and its noun besides adjectives: w bardzo dużym domu.
   const DEGREE = /^(bardzo|tak|dość|dosyć|całkiem|zupełnie|prawie|zbyt|niezbyt|nie|coraz|ponad|około|jeszcze|też|tylko)$/;
-  const TIME = /^(sekunda|minuta|godzina|dzień|noc|tydzień|miesiąc|rok|lata|chwila|moment|raz|kwadrans|doba|wieczór|ranek|poranek|wiek|poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela|weekend|kilometr|metr|złoty|euro|kilo|kilogram|litr|procent|krok|styczeń|luty|marzec|kwiecień|maj|czerwiec|lipiec|sierpień|wrzesień|październik|listopad|grudzień|wiosna|lato|jesień|zima)$/;
+  const TIME = /^(sekunda|minuta|minutka|godzina|godzinka|dzień|noc|tydzień|miesiąc|rok|lata|chwila|chwilka|chwileczka|moment|momencik|raz|kwadrans|doba|wieczór|ranek|poranek|wiek|poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela|weekend|kilometr|metr|złoty|euro|kilo|kilogram|litr|procent|krok|styczeń|luty|marzec|kwiecień|maj|czerwiec|lipiec|sierpień|wrzesień|październik|listopad|grudzień|wiosna|lato|jesień|zima)$/;
   const measures = x => could(x).some(r => TIME.test(r.word));
   // They point and ask, join clauses, or stand by themselves: no telling what they belong to.
   const LOOSE = /^(ten|to|tamten|taki|jaki|który|czyj|sam|jeden|co|kto|cokolwiek|ktokolwiek|nic|wszystko|wszystek|wszyscy|państwo|pan|pani|oba|obydwa|plus|minus)$/;
@@ -83,7 +83,7 @@
 
   // The cases a preposition can want here. With w and na it depends on the verb: mieszkać w domu, jechać w góry.
   const STAYS = { w: /^(mieszkać|zamieszkać|być|siedzieć|leżeć|spać|pracować|studiować|żyć|przebywać|znajdować się|urodzić się)$/, na: /^(mieszkać|zamieszkać|siedzieć|leżeć|znajdować się)$/ };
-  const WAY = /^(sposób|strona|kierunek|raz|nieskończoność|zachód|wschód|północ|południe)$/;
+  const WAY = /^(sposób|strona|kierunek|raz|nieskończoność|zachód|wschód|północ|południe|kratka|krata|pasek|pas|kropka|groszek|plama|kwiat|kwiatek|prążek|łata|wzór|miara)$/;      // koszula jest w kratkę
   function casesAfter(x, i, words) {
     const { gov, verb } = x.had, k = gov.word.replace(/^we$/, 'w'), name = verb && verb.readings[0].sure ? PL.dictionaryForm(verb) : '';
     if (gov.own.length) return gov.own;
@@ -91,12 +91,15 @@
     // dobry w tenisa, zamieszany w coś: there the adjective wants it, not the verb
     let j = i - 1;
     while (j > 0 && norm(words[j].t) !== gov.word) j--;
-    for (let m = j - 1; m >= 0 && !words[m + 1].breaks; m--) if (words[m].readings[0].pos === 'adj' && !words[m].with) return gov.cases;
+    for (let m = j - 1; m >= 0 && !words[m + 1].breaks; m--) if (words[m].readings[0].pos === 'adj' && (!words[m].with || fromVerb(words[m].readings[0]))) return gov.cases;
     return ['LOC'];
   }
 
-  // Of several, the one most likely meant: w and na with the locative, unless something moves.
-  const likelyAfter = (x, i, words) => { const { gov, verb } = x.had, cs = casesAfter(x, i, words); return cs.length > 1 && /^(we?|na)$/.test(gov.word) ? [verb && PL.isMotion(verb.readings[0].word) ? 'ACC' : 'LOC'] : cs; };
+  // Of several, the one most likely meant: w and na with the accusative where something moves. Otherwise they are all named.
+  function likelyAfter(x, i, words) {
+    const { gov, verb } = x.had, cs = casesAfter(x, i, words);
+    return cs.length > 1 && !gov.own.length && /^(we?|na)$/.test(gov.word) && verb && PL.isMotion(verb.readings[0].word) ? ['ACC'] : cs;
+  }
 
   function afterPreposition(x, i, words) {
     const { gov } = x.had;
@@ -104,7 +107,7 @@
     const allowed = [...new Set([...casesAfter(x, i, words), ...(gov.own.length ? gov.cases : [])])];
     if (!none(x, allowed)) return null;
     if (PL.LITTLE[gov.word] || x.era) return null;                                                                   // stojący wokół ludzie: an adverb; za komunizmu
-    if (/^(tysiąc|milion)/.test(norm(x.t)) && next(words, i) && words[i + 1].readings.some(r => is.counts(r) || /^(NUM:ord)$/.test(((PL.MEMBER[r.word] || [])[0] || { rules: [] }).rules[0]))) return null;      // w tysiąc dziewięćset osiemdziesiątym roku
+    if (/^(tysiąc|milion)/.test(norm(x.t)) && next(words, i) && words[i + 1].readings.some(r => is.counts(r) || FREE.test(r.word))) return null;      // w tysiąc dziewięćset osiemdziesiątym roku
     if (capital(x) && !(could(x).every(r => /^\p{Lu}/u.test(r.word)) && !(next(words, i) && capital(words[i + 1])))) return null;      // names of my own only: w Warszawa
     let j = i - 1;
     for (; norm(words[j].t) !== gov.word; j--) {
@@ -114,8 +117,13 @@
       if (!is.passes(y.readings[0]) || !y.readings[0].sure || FREE.test(y.readings[0].word) || fromVerb(y.readings[0]) || measures(x)) return null;
       // What stands between is in order. Then only a noun it could go with was meant to follow it: not ku temu | dobre powody.
       const fine = y.readings.filter(a => allowed.includes(caseOf(a)));
-      if (fine.length && (loose(y) || !onlyNoun(x) || !could(x).some(n => fine.some(a => cell(a).split('.')[0] === slotOf(n))))) return null;
+      if (fine.length && (loose(y) || LANGUAGE.test(y.readings[0].word) || !onlyNoun(x) || !could(x).some(n => fine.some(a => cell(a).split('.')[0] === slotOf(n))))) return null;
     }
+    if (norm(words[i - 1].t) === 'to') return null;                                                                    // Nie jesteś w to dobry.
+    if (/^we?$/.test(gov.word) && /^((za|wy|prze)?gra|dobry$)/.test(gov.name) && cases(x).has('GEN')) return null;            // grać w kosza, w berka
+    if (gov.word === 'zamiast' && !only(x, ['NOM', 'ACC', 'VOC'])) return null;                                        // Pisze ołówkiem zamiast długopisem.
+    const N = next(words, i) ? words[i + 1] : null;
+    if (N && !onlyNoun(x) && onlyNoun(N) && allowed.some(c => cases(N).has(c)) && adjective(x, i, words)) return null;      // Na twoja brzydotę: its noun knows better
     if (gov.word === 'po' && /emu$/.test(norm(x.t))) return null;                                                     // po swojemu
     if (gov.word === 'za' && words.slice(Math.max(0, j - 3), j).some(y => /^co(ś|kolwiek)?$|^cóż$/.test(norm(y.t)))) return null;      // Co to za dom?
     if (gov.word === 'o' && words[j].starts && cases(x).has('NOM')) return null;                                       // O cholera!
@@ -125,10 +133,16 @@
     return { kind: 'case', want, by: gov.word, why: `After *${gov.word}* comes the ${list(want.map(c => CASE_NAME[c] + meaning(c)))}`, rule: PL.prepRule(gov.word, want[0]) };
   }
 
+  // Both somebody and something: Kupiłem przewodnik.
+  const EITHER = /^(przewodnik|pilot|informator|organizator)$/;
   const LINK = /^(jak|jako|jakby|niż|to|i|a|oraz|lub|albo|ale|lecz|czy|że|iż|ani|tylko|także|też|co|jest|skąd|gdzie|dokąd|kiedy|dlaczego|czemu|ile|gdy|gdyby|bo|ponieważ|więc|aby|żeby|by|nie|zanim|dopóki|chociaż|choć|jeśli|jeżeli|niech)$/;
-  // Verbs that take the accusative as well, or whose company says too little.
-  const ALSO_ACC = /^(radzić|poradzić|wybaczyć|wybaczać|przebaczyć|ryzykować|zaryzykować|kierować|pokierować|odpowiadać|odpowiedzieć|zostać|zostawać|próbować|spróbować|bronić|udać się|udawać się|kończyć się|skończyć się|okazać się|okazywać się|stać się|stawać się|czuć się|poczuć się|dziwić się|zdziwić się|kibicować|uczyć|nauczyć|pachnieć|brakować|zabraknąć|dotyczyć|podobać się|spodobać się|smakować|zasmakować|grozić|służyć|posłużyć|przydać się|przydawać się)$/;
   const mine = v => /^(pres|past|fut|cond|imp)\.[12]/.test(v.key || '');      // I, you, we: a noun beside it is no subject
+  // Verbs whose subject likes to come after them: Podoba mi się ta książka, Skończyła się wojna.
+  const LATER = /^(odpowiadać|odpowiedzieć|pachnieć|śmierdzieć|smakować|zasmakować|grozić|zagrozić|zagrażać|służyć|posłużyć|brakować|zabraknąć|(wy)?starcz(ać|yć)|dotyczyć|dolegać|przysługiwać|wybuch(ać|nąć)|(za|s)?kończyć się|(s)?podobać się|przyda(wa)?ć się|uda(wa)?ć się|wyda(wa)?ć się|okaz(yw)?ać się|sta(wa)?ć się|zosta(wa)?ć|(przy)?śnić się|(przy)?zdarz(ać|yć) się|przydarzyć się|przytrafić się|opłac(ać|ić) się|należeć się|powodzić się)$/;
+  // What two partners at once are: życzyć komuś czegoś
+  const PART = { kogoś: ['ACC', 'whom'], komuś: ['DAT', 'whom'], coś: ['ACC', 'what'], czegoś: ['GEN', 'what'], czymś: ['INS', 'with what'] };
+  // Going by something: Jadę autobusem. With another verb these are ordinary things.
+  const VEHICLE = /^(autobus|tramwaj|trolejbus|pociąg|samochód|auto|taksówka|rower|motor|motocykl|skuter|hulajnoga|metro|kolejka|samolot|helikopter|statek|prom|łódź|łódka|kajak|winda|autokar|ciężarówka|bus|żaglówka|sanki)$/;
 
   function afterVerb(x, i, words) {
     const { verb, gov, asks, be, negated, many, ofNoun } = x.had;
@@ -137,21 +151,30 @@
     if (/^cał/.test(norm(x.t)) || /^cał/.test(norm(words[i - 1].t))) return null;                                       // cały czas, całą drogę
     // An adjective counts together with its noun: nie mam nowy samochód. By itself it may say how: nie zrób się gruby.
     if (!onlyNoun(x) && !(next(words, i) && onlyNoun(words[i + 1]) && !measures(words[i + 1]) && [...cases(words[i + 1])].some(c => cases(x).has(c)))) return null;
-    const v = verb.readings[0], name = PL.dictionaryForm(verb), at = words.indexOf(verb), between = words.slice(at + 1, i);
-    if (!v.sure || v.kind !== 'form') return null;
+    const v = verb.readings[0], name = x.had.name || PL.dictionaryForm(verb), at = words.indexOf(verb), between = words.slice(at + 1, i);
+    if (!v.sure || v.kind !== 'form' || (norm(x.t) === 'prawda' && !next(words, i))) return null;                        // Kłamiesz, prawda?
     if (between.some(y => !y.readings[0].sure || y.readings[0].kind === 'prep' || LINK.test(norm(y.t)))) return null;
     if (between.some(y => is.nominal(y.readings[0]) && caseOf(y.readings[0]) !== 'DAT' && !(y === words[i - 1] && is.passes(y.readings[0])))) return null;      // it has its object already
     const lead = i - 1 > at && words[i - 1].readings[0].pos === 'adj' ? words[i - 1] : null;
     if (lead && !(onlyNoun(x) && none(lead, wantedHere(x, i, words)) && none(x, wantedHere(x, i, words)))) return null;                    // the adjective before it says enough, unless both are wrong
+    if (could(x).every(r => EITHER.test(r.word))) return null;
     const objects = ['ACC', 'VOC', ...(mine(v) ? ['NOM'] : [])], asked = asks.filter(c => CASE_NAME[c]);
     if (asked.length) {
-      if (ALSO_ACC.test(name) || asked.includes('ACC') || !only(x, objects)) return null;
-      return { kind: 'case', want: asked, by: name, why: `*${name}* wants the ${list(asked.map(c => CASE_NAME[c]))}`, rule: `${asked[0]}:verbs` };
+      if ((LATER.test(name) && !mine(v)) || !only(x, objects) || !none(x, asked)) return null;
+      // Whom it is done to stands there already: Życzę ci | szczęście
+      const parts = (PL.frameOf(name) || '').split(' ').map(t => PART[t]).filter(Boolean), given = between.map(y => caseOf(y.readings[0]));
+      const want = parts.length ? parts.filter(([c]) => !given.includes(c)) : asked.map(c => [c]);
+      if (!want.length) return null;
+      return { kind: 'case', want: want.map(([c]) => c), by: name, why: `*${name}* wants the ${list(want.map(([c, who]) => CASE_NAME[c] + (parts.length > 1 ? ` (${who})` : '')))}`, rule: `${(want.find(([c]) => c !== 'ACC') || want[0])[0]}:verbs` };
     }
     if (be) {
       return /^(pres|past|fut|cond)\.1/.test(v.key) && onlyNoun(x) && only(x, ['NOM', 'VOC']) ? { kind: 'case', want: ['INS'], by: 'być', why: 'What somebody is stands in the instrumental', rule: 'INS:byc' } : null;
     }
-    if (/^(być|nazywać się|mieć na)$/.test(name) || asks.length) return null;
+    if (/^(iść|jecha|jeździć|lecieć|lata|płyną|pływać|wraca|wróci|podróżować)|(jecha|jeżdża)ć$/.test(v.word) && could(x).every(r => VEHICLE.test(r.word)) && only(x, objects)) {
+      return { kind: 'case', want: ['INS'], by: name, why: 'What you travel by stands in the instrumental', rule: 'INS:means' };
+    }
+    // Verbs with się, and those that nothing is done to, have no object: uśmiechać się, mieszkać.
+    if (/ się$/.test(name) || !PL.takesObject(v.word) || /^(być|nazywać|mieć na)$/.test(name)) return null;
     if (negated) {
       const said = words.slice(Math.max(0, at - 2), at).map(y => norm(y.t));
       const denied = v.key !== 'inf' ? said[said.length - 1] === 'nie' : said[0] === 'nie' && is.verb(words[at - 1].readings[0]);
@@ -171,7 +194,7 @@
   const ALONE = /^((inn|niektó|niejedn|poszczegó).*(i|ych|ym|ymi|rzy)|każdego|każdemu|żadnego|innego|innemu)$/;
   function adjective(x, i, words) {
     const N = words[i + 1], P = x.breaks ? null : words[i - 1];
-    if (!next(words, i) || !sure(x) || (loose(x) && !points(x)) || !could(x).every(r => r.pos === 'adj' && PL.LEX[bare(r.word)] && r.key !== 'po') || !onlyNoun(N) || loose(N) || (x.had.be && caseOf(N.readings[0]) !== 'NOM') || capital(N) || N.digits) return null;
+    if (!next(words, i) || !sure(x) || (loose(x) && !points(x)) || !could(x).every(r => r.pos === 'adj' && PL.LEX[bare(r.word)] && r.key !== 'po') || !onlyNoun(N) || loose(N) || (x.had.be && !x.had.gov && caseOf(N.readings[0]) !== 'NOM') || capital(N) || N.digits) return null;
     if (could(x).some(r => FREE.test(r.word) || is.counts(r) || fromVerb(r))) return null;
     if (ALONE.test(norm(x.t)) || caseOf(N.readings[0]) === 'INS' && measures(N) || /^czasy$/.test(norm(N.t))) return null;      // inni autobusem; stare jesienią; ostatnimi czasy
     if (x.had.gov && LANGUAGE.test(x.readings[0].word)) return null;                                                    // w niemieckim: in German
@@ -220,7 +243,6 @@
   const WHO = { ja: ['1sg'], ty: ['2sg'], my: ['1pl'], wy: ['2pl'], on: ['3sg', 'm'], ona: ['3sg', 'f'], ono: ['3sg', 'n'], oni: ['3pl', 'v'], one: ['3pl', 'p'] };
   const fits = (r, [who, g]) => { const [, p, sex] = (r.key || '').split('.'); return p === who && (!g || !sex || sex === g); };
 
-  const INTRANSITIVE = /^(być|mieszkać|zamieszkać|żyć|spać|siedzieć|stać|leżeć|pracować|umrzeć|umierać|zostać|zostawać|zasnąć|zasypiać|wstać|wstawać|rosnąć|urosnąć|płakać|kłamać)$/;
   function person(x, i, words) {
     if (x.breaks || !sure(x) || !could(x).every(r => is.finite(r) && PL.LEX[r.word])) return null;
     let j = i - 1;
@@ -238,9 +260,9 @@
     if (!who || could(x).some(y => fits(y, who))) return null;
     const [t, , sex] = r.key.split('.');
     // Książka czytasz: hardly a subject, rather an object left in its dictionary form
-    if (!WHO[p] && mine(r) && !/^m[12]$/.test(PL.LEX[S.readings[0].word].g) && !INTRANSITIVE.test(r.word) && !PL.isMotion(r.word)) {
-      const c = PL.asksOf(r.word).find(a => CASE_NAME[a]) || 'ACC';
-      return { x: S, kind: 'case', want: [c], by: r.word, why: `With *${norm(x.t)}* it is the object of *${r.word}* and stands in the ${CASE_NAME[c]}`, rule: c === 'ACC' ? 'ACC:object' : `${c}:verbs` };
+    const name = PL.dictionaryForm(x), c = PL.asksOf(name).find(a => CASE_NAME[a]) || (/ się$/.test(name) || !PL.takesObject(r.word) || r.word === 'być' ? null : 'ACC');
+    if (!WHO[p] && mine(r) && !/^m[12]$/.test(PL.LEX[S.readings[0].word].g) && c && !PL.isMotion(r.word) && !LATER.test(name)) {
+      return { x: S, kind: 'case', want: [c], by: name, why: `With *${norm(x.t)}* it is the object of *${name}* and stands in the ${CASE_NAME[c]}`, rule: c === 'ACC' ? 'ACC:object' : `${c}:verbs` };
     }
     if (/^[12]/.test(who[0]) && /^(past|cond)\.3/.test(r.key) && before.some(w => /(ś|m|śmy|ście)$/.test(w))) return null;
     const slot = sex ? `.${who[1] || (who[0].endsWith('pl') ? 'v' : 'm')}` : '';
@@ -340,7 +362,7 @@
       const f = letter(x) || sound(x, i, words) || person(x, i, words) || afterPreposition(x, i, words) || matching(x, i, words) || counted(x, i, words) || few(x, i, words) || countedSubject(x, i, words) || adjective(x, i, words) || afterVerb(x, i, words);
       if (!f) return null;
       const y = f.x || x;
-      return { now: f.now || f.want.flatMap(c => inCase(y, c)), ...f, x: y };
+      return { now: f.now || [...new Set(f.want.flatMap(c => inCase(y, c, next(words, words.indexOf(y)) ? words[words.indexOf(y) + 1] : null)))], ...f, x: y };
     }).filter(Boolean).filter((f, i, all) => all.findIndex(g => g.x === f.x) === i)      // one finding a word
       .map((f, i, all) => {
         // Jaki książka czytasz: the noun turns into książkę, and the adjective follows it.

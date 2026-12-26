@@ -39,8 +39,15 @@
   const ASKED = { many: 'GEN:quantity', of: 'GEN:of', be: 'INS:byc', none: 'GEN:nie-ma', not: 'GEN:negation' };
   const PARTNER = { ACC: 'GOV:acc', GEN: 'GOV:gen', INS: 'GOV:ins', LOC: 'GOV:loc' };
 
-  // czekać na, zależeć od: the preposition is the verb's own. Not wracać do, where it only says which way.
-  const isPartner = (x, c) => !!x.had.gov && x.had.gov.own.includes(c) && !PL.isMotion(x.had.verb.readings[0].word);
+  // czekać na, zależeć od: the preposition belongs to the verb. Not wracać do, wyjmować z, where it means what it always does;
+  // such a verb counts only if there is a card about it.
+  let taught = null;
+  function isPartner(x, c) {
+    const g = x.had.gov;
+    if (!g || !g.own.includes(c) || PL.isMotion(g.name)) return false;
+    taught = taught || new Set(PL.ITEMS.filter(it => /^GOV:/.test(it.rule) && it.gov).map(it => it.gov));
+    return PL.meansWith(g.name, `${g.word} ${c}`) !== undefined || taught.has(g.name);
+  }
 
   function caseRule(x, r, c) {
     const L = PL.LEX[bare(r.word)] || {};
@@ -165,8 +172,8 @@
     if (!r.key || !L) return '';
     const words = text.tokens.filter(y => y.readings), rule = PL.RULES[whyOf(x).form];
     if (x.asked === 'prep') {
-      const { gov, verb } = x.had;
-      return gov && gov.own.includes(c) ? `*${dictionaryForm(verb)} ${x.after}* wants the ${name}` : `After *${x.after}* comes the ${name}`;
+      const { gov } = x.had;
+      return gov && gov.own.includes(c) ? `*${gov.name} ${x.after}* wants the ${name}` : `After *${x.after}* comes the ${name}`;
     }
     if (x.asked === 'verb') { const v = words.find(y => y.t === x.after); return `*${v ? dictionaryForm(v) : x.after}* wants the ${name}`; }
     if (r.pos === 'verb') return r.key === 'inf' ? '' : PL.formSense(L, r.key) || '';

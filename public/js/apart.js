@@ -351,6 +351,7 @@ const Apart = (() => {
       <p class="lead">${esc(sieFirst(m))}</p>
       <p class="soft">${facts(L, mem, twin).join('. ')}${Speech.available ? ` <button class="quiet" type="button" id="hear">Listen</button>` : ''}</p>
       ${way(family, mem, L)}${family && family.n ? `<p class="text">${md(family.n)}</p>` : ''}${L && L.note ? `<p class="text">${md(L.note)}</p>` : ''}
+      ${company(name)}
       ${L ? `<section class="sense"><h2>All its forms</h2>${UI.paradigm(L)}</section>` : ''}
       ${sentences.length ? `<section class="sense"><h2>In sentences</h2><ul class="examples">${sentences.map(it => `<li><span class="pl" lang="pl">${UI.sentence(it, UI.word(PL.cardParts(it)))}</span> <span class="soft">${esc(it.tr)}</span></li>`).join('')}</ul></section>` : ''}
       ${built(name)}
@@ -449,17 +450,27 @@ const Apart = (() => {
         if (pair) out.push(`${L.asp === 'pf' ? 'For ongoing or repeated' : 'For once and done'}: ${UI.link(pair)}`);
       }
     } else if (mem) out.push({ n: 'Noun', v: 'Verb', adj: 'Adjective', adv: 'Adverb' }[mem.pos] || '');
-    const asks = L && L.pos === 'verb' ? PL.asksOf((mem && mem.w) || L.lemma).concat(mem ? [] : PL.asksOf(`${L.lemma} się`).map(a => `się ${a}`)) : [];
-    if (asks.length) out.push(`Goes with ${asks.map(company).join(', or ')}`);
     const base = (mem && mem.from) || (L && L.row && L.row.from);
     if (base) out.push(from(base));
     return out.filter(Boolean);
   }
 
-  // What a verb brings along: the genitive; na + accusative
-  function company(a) {
-    const words = a.split(' '), c = words.pop();
-    return words.length ? `<span class="pl" lang="pl">${esc(words.join(' '))}</span> + ${PL.CASE_NAME[c]}` : `the ${PL.CASE_NAME[c]}`;
+  // What it brings along, the way Polish dictionaries show it: czekać na coś, życzyć komuś czegoś.
+  const SOME = { GEN: 'czegoś', DAT: 'komuś', ACC: 'coś', INS: 'czymś', LOC: 'czymś' };
+  const WHAT = { kogoś: 'accusative for whom', komuś: 'dative for whom', coś: 'accusative for what', czegoś: 'genitive for what', czymś: 'instrumental for what' };
+  function company(name) {
+    const names = [name, ...(/ się$/.test(name) ? [] : [`${name} się`, `${name} sobie`])].filter(w => PL.asksOf(w).length);
+    const line = (w, tail, m) => `<dt class="pl" lang="pl">${esc(w)} <b>${esc(tail)}</b></dt><dd>${esc(m)}</dd>`;
+    const lines = names.flatMap(w => {
+      const frame = PL.frameOf(w), cases = frame ? Object.keys(SOME).filter(c => ({ 'kogoś czegoś': 'ACC GEN', 'komuś czegoś': 'DAT GEN', 'komuś coś': 'DAT ACC', 'komuś czymś': 'DAT INS' }[frame]).includes(c)) : [];
+      return [...(frame ? [line(w, frame, frame.split(' ').map(t => WHAT[t]).join(', '))] : []), ...PL.asksOf(w).filter(a => !cases.includes(a)).map(a => {
+        const [c, prep] = a.split(' ').reverse(), some = a === 'z INS' ? 'kimś' : SOME[c];
+        const own = prep && PL.meansWith(w, a), en = prep && (own === undefined ? PL.gloss1(PL.PREP[prep][c]) : own);
+        return line(w, `${prep ? `${prep} ` : ''}${some}`, `${en ? `${en} ${some === 'kimś' ? 'somebody' : 'something'}: ` : ''}${PL.CASE_NAME[c]}`);
+      })];
+    });
+    const notes = [...new Set(names.map(PL.companyNote))].filter(Boolean);
+    return lines.length ? `<section class="sense"><h2>What goes with it</h2><dl class="uses">${lines.join('')}</dl>${notes.map(n => `<p class="text">${md(n)}</p>`).join('')}</section>` : '';
   }
 
   // From rozwiązać, to untie; to solve

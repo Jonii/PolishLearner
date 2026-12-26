@@ -57,11 +57,13 @@
   // Can this verb be done to something? czytać can, spać cannot. A few that lack the participle still take an object
   // (wolę kawę), and a few that have one in the books hardly ever do.
   const YET = /^(woleć|umieć|prze(jść|chodzić)|obejść|najść|(za)?ryzykować|odpowiedzieć)$/;
-  const HARDLY = /(lecieć|paść)$|^kosztować$/;
+  const HARDLY = new Set(`kosztować czekać głosować zerknąć wyglądać zasłużyć zadbać pomyśleć gadać marzyć zatęsknić żartować wracać wrócić wyjeżdżać docierać dotrzeć dochodzić
+    zrezygnować zwlekać telefonować odpocząć zwątpić panować dominować decydować zadecydować`.split(/\s+/));
   let alone = null;
   function takesObject(w) {
     alone = alone || new Set(data && data.alone ? data.alone.trim().split(/\s+/) : []);
-    return YET.test(bare(w)) || !(alone.has(bare(w)) || HARDLY.test(w));
+    const v = bare(w);
+    return YET.test(v) || !(alone.has(v) || HARDLY.has(v) || /(lecieć|paść)$/.test(v));
   }
 
   /* ── From pattern to table ── */

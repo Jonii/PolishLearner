@@ -21,7 +21,8 @@
    Frozen expressions (z daleka, na oślep) have readings of their own.
 
    Depends on: PL (core.js, morph.js, compile.js)
-   Adds to PL: analyze(), prepositions(), little(), abbreviations(), linking(), governs(), asksOf(), together(), fixed()
+   Adds to PL: analyze(), prepositions(), little(), abbreviations(), linking(), together(), fixed(), governs(), companyNotes(),
+   asksOf(), meansWith(), frameOf(), companyNote()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -31,7 +32,11 @@
   const LITTLE = {};     // word → meaning
   const SHORT = new Set();   // abbreviations written with a dot
   const LINKED = {};     // żebym → { t: 'żeby', g: 'so that', who: 'I' }
-  const ASKS = {};       // szukać → ['GEN'], czekać → ['na ACC'], bać się → ['GEN', 'o ACC']
+  const ASKS = {};       // szukać → ['GEN'], czekać → ['na ACC'], bać się → ['GEN', 'o ACC']; with 'ACC' where that is right as well
+  const FRAME = {};      // uczyć → 'kogoś czegoś'
+  const SOMEBODY = { kogoś: 'ACC', komuś: 'DAT', coś: 'ACC', czegoś: 'GEN', czymś: 'INS' };
+  const MEANS = {};      // 'czekać na ACC' → 'for'; '' where English has no word for it
+  const NOTE = {};       // chcieć → when the genitive, when the accusative
   const TOGETHER = {};   // 'na liście' → 'lista'
   const FIXED = {};      // z → [{ words: ['z', 'daleka'], g: ['from', 'far'], m: 'from afar', of: 'daleki' }]
   const bare = w => w.replace(/ się$/, '');
@@ -192,24 +197,47 @@
   // What a preposition or a verb asks for goes on past these to the noun: z dwoma nowymi kolegami; not past na pięć | minut.
   const passes = r => r.pos === 'adj' || r.pos === 'a' || (counts(r) && !(isNumber(r) && /NOM|ACC/.test(caseIn(r))));
 
-  // What a verb asks for, with its się: bać się → GEN. With a preposition: czekać → na ACC.
-  function askedBy(words, i, r) {
-    const w = bare(r.word || '');
-    if (ASKS[`${w} się`]) {
+  // The word under which data/governs.js lists what this one brings along: bać się, radzić sobie, czekać, zadowolony; '' for most.
+  function listedAs(words, i, r) {
+    const w = bare(r.word || ''), [t] = (r.key || '').split('.'), L = PL.LEX[w];
+    // zadowolony has a line of its own; ubrany w, wyposażony w, zmęczony czymś are as ubrać się, wyposażyć, zmęczyć się
+    if (/^p[pa]$/.test(t) && L) return [(L.forms[t] || [''])[0], `${w} się`, w].find(n => ASKS[n]) || '';
+    for (const own of isVerb(r) ? ['się', 'sobie'].filter(o => ASKS[`${w} ${o}`]) : []) {
       for (let j = Math.max(0, i - 2); j <= i + 3 && j < words.length; j++) {
-        // postara się skończyć pracę: that się belongs to the first verb
-        const other = j < i && j > 0 && words[j - 1].readings[0];
-        if (PL.norm(words[j].t) === 'się' && !(other && isVerb(other) && withSie(other))) return ASKS[`${w} się`];
+        if (PL.norm(words[j].t) !== own || words.slice(Math.min(i, j) + 1, Math.max(i, j) + 1).some(y => y.breaks)) continue;      // chwycił klamkę, urwała się
+        // postara się skończyć pracę, Ucz dzieci się dzielić: that się belongs to the other verb
+        const before = j > 0 && j - 1 !== i ? words[j - 1].readings[0] : null, after = j > i + 1 && next(words, j);
+        if ((before && (isVerb(before) || /^vn/.test(before.key || '')) && withSie(before)) || (after && after.readings.some(y => y.key === 'inf' && withSie(y)))) continue;
+        return `${w} ${own}`;
       }
     }
-    return ASKS[w] || [];
+    return ASKS[w] ? w : '';
   }
   // A się beside the verb: ułamał mi się ząb. Not across another verb that has a się of its own.
   const sieBy = (words, i) => [i - 1, i + 1, i - 2, i + 2].some(j => words[j] && PL.norm(words[j].t) === 'się' && !words.slice(Math.min(i, j) + 1, Math.max(i, j) + 1).some(y => y.breaks)
     && !(j < i && j > 0 && isVerb(words[j - 1].readings[0]) && withSie(words[j - 1].readings[0])));
   const infinitiveAfter = (words, i) => { for (let j = i + 1; j < words.length && !words[j].breaks; j++) if (words[j].readings.some(r => r.key === 'inf')) return true; return false; };
-  const ownCases = (asks, prep) => asks.filter(a => a.startsWith(`${prep} `)).map(a => a.split(' ')[1]);
-  const wantsObject = asks => asks.some(isCase);
+  const plain = prep => prep.replace(/^(w|z|od|nad|przed|pod)e$/, '$1');      // we wtorek, ze mną
+  const ownCases = (asks, prep) => asks.filter(a => a.startsWith(`${plain(prep)} `)).map(a => a.split(' ')[1]);
+  // Does it want its object in another case than the accusative?
+  const wantsObject = asks => asks.some(isCase) && !asks.includes('ACC');
+
+  // Myślę że masz rację, Nie wiem o co chodzi: people leave the comma out, but a new clause opens there all the same.
+  const OPENS = /^(że|bo|gdy|jeśli|jeżeli|ponieważ|chociaż|choć|zanim|czy|gdzie|kiedy|jak|skąd|dokąd|dlaczego|ile|(że|a|gdy)by(m|ś|śmy|ście)?)$/;
+  function markClauses(words) {
+    const verb = x => x.readings.some(r => finite(r) || r.key === 'inf');
+    let said = false;      // a verb since the clause began
+    words.forEach((x, i) => {
+      if (x.breaks) said = false;
+      const at = i > 0 && !x.breaks && words[i - 1].readings[0].kind === 'prep' ? i - 1 : i, prev = words[at - 1];
+      if (said && prev && !words[at].breaks && (OPENS.test(PL.norm(x.t)) || x.readings.some(r => /^(kto|co|jaki|który|czyj)$/.test(r.word || '')))) {
+        let j = i + 1;
+        while (j < words.length && !words[j].breaks && !verb(words[j])) j++;
+        if (j < words.length && !words[j].breaks) { words[at].breaks = true; said = false; }
+      }
+      if (verb(x) && !x.readings.some(r => r.kind === 'little' || r.kind === 'prep')) said = true;
+    });
+  }
 
   // The only word of its clause that could be a verb probably is one: Mamy mały domek; Czy może mi pan pomóc?
   // And where there is none, the only infinitive: Jak dojść do dworca?
@@ -235,9 +263,9 @@
   }
 
   // The verb is known now: what stood before it may be its subject, or what it asks for (Kasi podoba się…, Mamy nie ma).
-  function lookBack(words, i, asks, none, negated) {
+  function lookBack(words, i, name, none, negated) {
     let subject = false;
-    const v = words[i].readings[0], denies = negated && !!v.word && PL.takesObject(v.word) && !wantsObject(asks) && !sieBy(words, i);
+    const asks = ASKS[name] || [], v = words[i].readings[0], denies = negated && !!v.word && PL.takesObject(v.word) && !wantsObject(asks) && !sieBy(words, i);
     for (let j = i - 1; j >= 0 && !words[j + 1].breaks; j--) {
       const x = words[j];
       if (x.had.gov) {      // Na mnie nie licz.
@@ -245,7 +273,7 @@
         if (own.length) {
           x.readings.filter(nominal).forEach(r => { if (own.includes(caseIn(r))) r.score += 3; });
           rank(x);
-          x.had = { ...x.had, gov: { ...x.had.gov, own }, verb: words[i] };
+          x.had = { ...x.had, gov: { ...x.had.gov, own, by: words[i], name }, verb: words[i] };
         }
       }
       if (x.had.gov || x.had.verb) continue;
@@ -255,10 +283,10 @@
         if (c === 'NOM') r.score -= mismatch(v, r) + (none ? 1 : 0);
         else if (none && c === 'GEN') { r.score += 2.2; r.denied = 'none'; }      // Mamy nie ma w domu.
         else if (denies && c === 'GEN' && !fits) { r.score += 2.4; r.denied = 'not'; }      // Kawy nie piję.
-        else if (asks.includes(c) && !couldBeSubject) r.score += 2.5;
+        else if (asks.includes(c) && !couldBeSubject && !(negated && c === 'ACC')) r.score += 2.5;
       });
       rank(x);
-      if (nominal(x.readings[0]) && !couldBeSubject && asks.includes(caseIn(x.readings[0]))) x.asker = words[i];
+      if (nominal(x.readings[0]) && !couldBeSubject && caseIn(x.readings[0]) !== 'ACC' && asks.includes(caseIn(x.readings[0]))) x.asker = words[i];
       if (x.readings[0].denied) x.denied = { by: words[i], how: x.readings[0].denied };
       if (nominal(x.readings[0]) && caseIn(x.readings[0]) === 'NOM') subject = true;
     }
@@ -293,16 +321,16 @@
     markSoleVerbs(words);
     // What has been said so far in this clause: the last preposition with its cases (and the one the verb
     // before it wants there), the verb and what it wants.
-    let gov = null, verb = null, asks = [], be = false, none = false, negated = false, subject = false, alone = false, object = false;
+    let gov = null, verb = null, name = '', asks = [], be = false, none = false, negated = false, subject = false, alone = false, object = false;
     words.forEach((x, i) => {
       const k = PL.norm(x.t), prev = x.breaks ? null : words[i - 1], nextUp = next(words, i);
-      if (x.breaks) { gov = verb = null; asks = []; be = none = negated = subject = alone = object = false; }
+      if (x.breaks) { gov = verb = null; name = ''; asks = []; be = none = negated = subject = alone = object = false; }
       const many = prev && (MANY.test(PL.norm(prev.t)) || isNumber(prev.readings[0])) ? prev : null;
       const few = prev && isFew(prev.readings[0]) ? prev : null;
       // centrum miasta. But in: nie widzę w lodówce mleka, the milk is what I don't see
       const denied = negated && !object && prev && prev.had.gov && !prev.had.gov.own.length && !!verb.readings[0].word && (none || (PL.takesObject(verb.readings[0].word) && !wantsObject(asks)));
       const ofNoun = prev && prev.noun && !denied && caseIn(prev.readings[0]) !== 'DAT';
-      x.had = { gov, verb, asks, be, none, negated, many, ofNoun };
+      x.had = { gov, verb, name, asks, be, none, negated, many, ofNoun };
       x.readings.forEach(r => {
         const c = caseIn(r), cell = r.slot || r.key || '';
         let s = { prep: 3.6, little: gov ? 1.6 : 3.6, form: 2, family: 1.6, prefixed: 1.4, guess: 0 }[r.kind] + (r.weight || 0) * 0.4 - (r.rank || 0) / 6000;
@@ -319,7 +347,7 @@
           }
           else {
             if (c === 'LOC') s -= 4;
-            if (asks.includes(c)) s += 2.5;
+            if (asks.includes(c) && !(negated && c === 'ACC')) s += 2.5;
             else if (none) s += { GEN: 2.2, NOM: -1, ACC: -2 }[c] || 0;
             else if (be) s += { NOM: 1, ACC: -2.5, INS: 1 }[c] || 0;
             else if (verb) s += c === 'NOM' ? (subject ? -0.6 : 0.2) : c === 'ACC' ? (negated ? -1 : wantsObject(asks) || (alone && !subject && r.pos !== 'pron' && !howLong(r, nextUp)) ? -0.8 : 0.7) : c === 'GEN' ? (negated ? 1.3 : -0.9) : 0;
@@ -352,18 +380,23 @@
       const best = x.readings[0];
       // od ponad pięciu lat: more than; the preposition before it goes on asking
       if (best.kind === 'prep' && best.word === 'ponad' && nextUp && (nextUp.digits || counts(nextUp.readings[0]))) best.over = true;
-      else if (best.kind === 'prep') gov = { word: best.word, cases: Object.keys(best.cases), own: ownCases(asks, best.word) };
+      else if (best.kind === 'prep') {
+        // ochota na, zadowolony z: the word right before it may want it, or else the verb
+        const near = prev && nominal(prev.readings[0]) ? listedAs(words, i - 1, prev.readings[0]) : '', own = ownCases(ASKS[near] || [], best.word);
+        gov = { word: best.word, cases: Object.keys(best.cases), ...(own.length ? { own, by: prev, name: near } : { own: ownCases(asks, best.word), by: verb, name }) };
+      }
       else if (isVerb(best)) {
         negated = (!!prev && PL.norm(prev.t) === 'nie') || (negated && !!verb && best.key === 'inf');
         be = best.word === 'być';
         none = negated && /^(mieć pres\.3sg|być past\.3sg\.n|być fut\.3sg)$/.test(`${best.word} ${best.key}`);      // nie ma, nie było, nie będzie
-        asks = askedBy(words, i, best);
+        name = listedAs(words, i, best);
+        asks = ASKS[name] || [];
         // ustał wiatr, ułamał się ząb: no object, so the subject. But: muszę to zrobić
         alone = !!best.word && (!PL.takesObject(best.word) || sieBy(words, i)) && !infinitiveAfter(words, i);
         verb = x;
         gov = null;
         object = false;
-        subject = lookBack(words, i, asks, none, negated);
+        subject = lookBack(words, i, name, none, negated);
       } else if (nominal(best)) {
         if (!gov && /ACC|GEN/.test(caseIn(best)) && best.pos !== 'adj') object = true;
         if (!passes(best)) { gov = null; x.noun = !counts(best) && !SELF.test(best.word || ''); }
@@ -469,8 +502,10 @@
       if (x.asker) set('verb', x.asker, c === 'DAT' ? '' : `with ${x.asker.t}`);      // Czego się boisz?
       else if (c === 'GEN' && h.many) set('many', h.many);
       else if (c === 'GEN' && x.denied) set(x.denied.how, x.denied.by, x.denied.how === 'none' ? 'none' : 'not any');
-      else if (c === 'GEN' && h.ofNoun) set('of');
-      else if (h.asks.includes(c)) set('verb', h.verb, c === 'DAT' ? '' : `after ${h.verb.t}`);
+      else if (c === 'GEN' && h.negated && h.asks.includes('ACC') && !h.ofNoun) set('not', h.verb, 'not any');      // Nie chcę kawy.
+      else if (c === 'GEN' && h.ofNoun && FRAME[h.name] !== 'kogoś czegoś') set('of');                              // but: uczyć siostrę matematyki
+      else if (c !== 'ACC' && h.asks.includes(c)) set('verb', h.verb, c === 'DAT' ? '' : `after ${h.verb.t}`);
+      else if (prev && prev.readings[0].pos === 'adj' && c !== 'ACC' && (ASKS[listedAs(words, i - 1, prev.readings[0])] || []).includes(c)) set('verb', prev, `after ${prev.t}`);      // pełen ludzi
       else if (h.be && c === 'INS') set('be', h.verb, 'as');
       else if (h.none && c === 'GEN') set('none', h.verb, 'none');
       else if (h.negated && c === 'GEN') set('not', h.verb, 'not any');
@@ -524,6 +559,19 @@
 
   const ASKING = /^(kto|co|jaki|który|czyj|gdzie|kiedy|jak|skąd|dokąd|ile|którędy)$/;
 
+  // czekać na, dumny z: the preposition belongs to the word before it, and means what English puts there: wait for, proud of.
+  // But chodzić po pracy, and pracować nad morzem, are only when and where.
+  const PLAIN = {
+    po: /^(praca|szkoła|śniadanie|obiad|kolacja|lekcja|zajęcia|spotkanie|film|koncert|mecz|trening|egzamin|studia|wakacje|urlop|święta|ślub|wojna|śmierć|powrót|południe|północ)$/,
+    nad: /^(morze|ocean|bałtyk|jezioro|rzeka|staw|woda|wisła|odra)$/,
+  };
+  function broughtAlong(prep, n) {
+    const { gov } = n.had, r = n.readings[0], c = caseIn(r);
+    if (!gov || gov.word !== prep || !gov.own.includes(c) || (PLAIN[prep] && PLAIN[prep].test(PL.norm(r.word || '')))) return null;
+    const en = PL.meansWith(gov.name, `${prep} ${c}`);
+    return en === '' ? `goes with ${PL.norm(gov.by.t)}` : en;
+  }
+
   // Which meaning of the preposition: "in" before a locative, "into" before an accusative.
   function settlePrepositions(words) {
     words.forEach((x, i) => {
@@ -545,6 +593,7 @@
         rank(next);
         return;
       }
+      let own = null;
       for (let j = i + 1; j < words.length && j < i + 5 && !words[j].breaks; j++) {
         const n = words[j].readings[0], c = caseIn(n);
         if (r.word === 'za' && c === 'GEN' && ERA.test(n.word)) {
@@ -555,11 +604,12 @@
         if (nominal(n) && r.cases[c]) {
           r.case = c;
           r.m = r.cases[c];
+          own = broughtAlong(r.word, words[j]);
           Object.assign(words[j], { asked: 'prep', after: PL.norm(x.t), eg: `after ${PL.norm(x.t)}` });
           if (!passes(n)) break;
         } else if (!nominal(n)) break;
       }
-      r.m = r.hour || timeAfter(words, i, r) || r.m;
+      r.m = r.hour || timeAfter(words, i, r) || own || r.m;
       if (!r.m) r.m = Object.values(r.cases).join('; ');
     });
   }
@@ -614,6 +664,7 @@
       gap = '';
       words.push(x);
     });
+    markClauses(words);
     const frozen = markFixed(words);
     score(words);
     theMore(words);
@@ -722,9 +773,17 @@
       (FIXED[words[0]] = FIXED[words[0]] || []).push(e);
       FIXED[words[0]].sort((a, b) => b.words.length - a.words.length);
     }),
-    // What a verb asks for: ['GEN', 'o ACC'] for bać się
+    // What a word brings along (data/governs.js): ['GEN', 'o ACC'] for bać się; the English for its preposition; two partners at once; a note
     asksOf: w => ASKS[w] || [],
-    // The cases some verbs ask for instead of the accusative, and the prepositions they bring along: { GEN: 'szukać, bać się', 'na ACC': 'czekać' }
-    governs: map => Object.entries(map).forEach(([c, list]) => list.split(',').forEach(w => { const v = w.trim(); (ASKS[v] = ASKS[v] || []).push(c); })),
+    meansWith: (w, asked) => { const [prep, c] = asked.split(' '); return MEANS[`${w} ${plain(prep)} ${c}`]; },
+    frameOf: w => FRAME[w] || null,
+    companyNote: w => NOTE[w] || '',
+    governs: map => Object.entries(map).forEach(([what, lists]) => Object.entries(typeof lists === 'string' ? { usual: lists } : lists).forEach(([en, list]) => list.split(',').map(w => w.trim()).forEach(w => {
+      const asks = ASKS[w] = ASKS[w] || [];
+      if (/^(kog|kom)/.test(what)) FRAME[w] = what;
+      what.split(' ').map(t => SOMEBODY[t]).filter(Boolean).concat(/\p{Lu}+$/u.test(what) ? [what] : []).forEach(c => { if (!asks.includes(c)) asks.push(c); });
+      if (en !== 'usual') MEANS[`${w} ${what}`] = en === 'nothing' ? '' : en;
+    }))),
+    companyNotes: map => Object.entries(map).forEach(([list, note]) => list.split(',').forEach(w => { NOTE[w.trim()] = note; })),
   });
 })();

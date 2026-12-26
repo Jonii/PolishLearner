@@ -64,8 +64,44 @@ test('typical mistakes are caught, with the right form', () => {
   Object.entries(cases).forEach(([s, want]) => assert.equal(found(s).join(', ').toLowerCase(), want.toLowerCase(), s));
 });
 
+test('what a verb brings along: its own case, its own preposition, or a choice of two', () => {
+  const cases = {
+    'Czytam książka.': 'książka→książkę',
+    'Obawiam się burza.': 'burza→burzy',
+    'Sprzeciwiam się decyzja.': 'decyzja→decyzji',
+    'Żywię się ryba.': 'ryba→rybą',
+    'Zostałem lekarz.': 'lekarz→lekarzem',
+    'Uczę matematyka.': 'matematyka→matematykę/matematyki',
+    'Płacę karta.': 'karta→kartę/kartą',
+    'Życzę ci szczęście.': 'szczęście→szczęścia',
+    'Jadę autobus.': 'autobus→autobusem',
+    'Mam ochotę na kawa.': 'kawa→kawę',
+    'Zapisałem się na wycieczka.': 'wycieczka→wycieczkę',
+    'Zarabiam na kawa.': 'kawa→kawę/kawie',
+    'Wracam z siostra.': 'siostra→siostry/siostrą',
+    'Pocałowałem ją w ręka.': 'ręka→rękę',
+    'Potrzebuję trzy duże cebule.': 'duże→dużych',
+    'Nie będę w mieście w tą sobotę.': 'tą→tę',
+  };
+  Object.entries(cases).forEach(([s, want]) => assert.equal(found(s).join(', ').toLowerCase(), want, s));
+});
+
+test('verbs that take two cases, and those that take no object, are not corrected', () => {
+  [
+    'Choroba dotknęła jego żonę.', 'Babcia odmawia modlitwę.', 'Przestrzegam siostrę przed nim.', 'Zarządzam ewakuację.', 'Rzuciłem piłkę.', 'Rzucam kamieniami.',
+    'Kiedy chwyciłem klamkę, urwała się.', 'Zostań chwilkę.', 'Ucz swoje dzieci się dzielić.', 'Uczę dzieci matematyki.', 'Czuję się zmęczony.', 'Okazał się miły.', 'Jedzie autobus.',
+    'Podoba mi się ta książka.', 'Skończyła się wojna.', 'Śniła mi się szkoła.', 'Brakuje mi pieniędzy.', 'Kłamiesz, prawda?',
+  ].forEach(s => assert.equal(found(s).join(', '), '', s));
+});
+
+test('a comma left out does not join two clauses', () => {
+  ['Nie wiem jaki rozmiar bluzki kupiłeś.', 'Nie wiem o co chodzi.', 'Myślę że masz rację.', 'Nie wiem czy mama jest w domu.', 'Nie wiem jaka praca mi się podoba.'].forEach(s => assert.equal(found(s).join(', '), '', s));
+});
+
 test('good Polish that looks odd is left alone', () => {
   [
+    'Pokój jest wyposażony w dwa łóżka.', 'Gram w kosza.', 'Ta koszula jest w kratkę.', 'Pisze ołówkiem zamiast długopisem.', 'Kupiłem przewodnik po Warszawie.', 'Kupiłem laptop.', 'Kupiłem laptopa.',
+    'Po egzaminie z angielskiego mój brat spał.', 'W dwa tysiące trzecim roku byłem mały.',
     'Od jak dawna tu mieszkasz?', 'Wracam z daleka.', 'Pracuję od rana do późna.', 'Zrobię to po swojemu.', 'Po prostu nie wiem.',
     'Mieszkam tu od ponad pięciu lat.', 'Co to za dom?', 'Ta sukienka jest dla mnie za duża.', 'Jesteś dobry w tenisa?', 'Kup kawę na wynos.',
     'Mówimy sobie na ty.', 'Wyszła za mąż w maju.', 'Nie zrób się gruby.', 'Ile bilet kosztuje?', 'Ile pan ma lat?', 'Oboje rodzice pracują.',
