@@ -3921,7 +3921,7 @@ powiększenie	noun n	enlargement	powiększyć	-	po-|więk|-sz|-enie
 powikłanie	noun n	complication	-	-	-
 powitać	verb pf	to welcome, to greet	witać	witać	-
 powitanie	noun n	welcome, greeting	powitać	-	-
-powodować	verb ipf	to cause, to bring about	powód	spowodować	-
+powodować	verb ipf	to cause, to bring about	powód	spowodować	powod:cause|-ować
 powodzenie	noun n	success; good luck!	powodzić	-	-
 powodzić	verb both	(się) to do well, to get on (in life)	-	powieść	-
 powolny	adj	slow	powoli	-	-
@@ -4796,7 +4796,7 @@ set	noun m3	set (in tennis, volleyball)	-	-	-
 setka	noun f	hundred, group of a hundred	sto	-	-
 setny	adj	hundredth	sto	-	-
 sezon	noun m3	season (for sport, tourism, TV)	-	-	-
-sędzia	noun m1	judge; referee	sąd	-	-
+sędzia	noun m1	judge; referee	sądzić	-	sędz:judge|-ia:one who
 sfera	noun f	sphere, area	-	-	-
 sfinansować	verb pf	to finance, to fund	finansować	finansować	-
 sformułować	verb pf	to formulate, to word	formułować	formułować	-
@@ -4804,9 +4804,9 @@ sformułowanie	noun n	wording, phrase	sformułować	-	-
 sfrustrować	verb pf	to frustrate	frustrować	frustrować	-
 show	noun m3	show, spectacle	-	-	-
 siać	verb ipf	to sow, to spread	-	posiać	-
-siatka	noun f	net; carrier bag	sieć	-	-
-siatkarz	noun m1	volleyball player	siatka	-	-
-siatkówka	noun f	volleyball; retina	siatka	-	-
+siatka	noun f	net; carrier bag	sieć	-	siat:net|-ka
+siatkarz	noun m1	volleyball player	siatka	-	siat:net|-k|-arz
+siatkówka	noun f	volleyball; retina	siatka	-	siat:net|-k|-ówka
 sieciowy	adj	network, online	sieć	-	-
 sieć	noun f	network, net, web; chain (of shops)	-	-	-
 siedem	num	seven	-	-	-
@@ -4815,7 +4815,7 @@ siedemdziesiąty	adj	seventieth	siedemdziesiąt	-	-
 siedemnasty	adj	seventeenth	siedemnaście	-	-
 siedemnaście	num	seventeen	-	-	-
 siedemset	num	seven hundred	-	-	-
-siedlisko	noun n	habitat, homestead	siedzieć	-	siedl:sit|-isko
+siedlisko	noun n	habitat, homestead	-	-	siedl:settle|-isko
 siema	interj	(slang) hi	mieć	-	!
 sierota	noun f	orphan	-	-	-
 sierp	noun m3	sickle	-	-	-
@@ -4842,7 +4842,7 @@ skaleczyć	verb pf	to cut, to hurt (a finger)	kaleczyć	kaleczyć	-
 skała	noun f	rock, crag	-	-	-
 skandal	noun m3	scandal, outrage	-	-	-
 skarb	noun m3	treasure; (state) treasury	-	-	-
-skarbowy	adj	tax, treasury, revenue	skarb	-	-
+skarbowy	adj	tax, treasury, revenue	skarb	-	skarb:treasury|-owy
 skarga	noun f	complaint	-	-	-
 skarpeta	noun f	sock	-	-	-
 skarpetka	noun f	sock	skarpeta	-	-
@@ -4854,13 +4854,13 @@ skierowanie	noun n	referral	skierować	-	-
 sklasyfikować	verb pf	to classify	klasyfikować	klasyfikować	-
 skleić	verb pf	to glue together	kleić	kleić	:together
 sklepik	noun m3	small shop; (school) tuck shop	sklep	-	-
-składka	noun f	contribution, premium, membership fee	składać	-	-
+składka	noun f	contribution, premium, membership fee	składać	-	s-:together|kład:put|-ka
 składnik	noun m3	ingredient, component	skład	-	-
 skłamać	verb pf	to lie, tell lies	kłamać	kłamać	-
 skłaniać	verb ipf	to induce, to prompt, to persuade	skłonić	skłonić	-
 skłonić	verb pf	to induce, to prompt, to persuade	-	skłaniać	-
-skłonność	noun f	tendency, inclination	skłonny	-	-
-skłonny	adj	inclined, willing, prone (to: do)	skłonić	-	-
+skłonność	noun f	tendency, inclination	skłonny	-	skłon:incline|-n|-ość
+skłonny	adj	inclined, willing, prone (to: do)	skłonić	-	skłon:incline|-ny
 skoczek	noun m1	jumper; (skoczek narciarski) ski jumper	skoczyć	-	skocz|-ek:one who
 skoczyć	verb pf	to jump, to leap; to pop out (to a shop)	-	skakać	-
 skojarzenie	noun n	association (of ideas)	skojarzyć	-	-
@@ -4898,7 +4898,7 @@ skrzydło	noun n	wing	-	-	-
 skrzynia	noun f	chest, crate; gearbox	-	-	-
 skrzynka	noun f	box, crate; letterbox, inbox	skrzynia	-	-
 skrzywdzić	verb pf	to harm, to hurt, to wrong	krzywdzić	krzywdzić	-
-skrzyżować	verb pf	to cross	krzyż	krzyżować	:together
+skrzyżować	verb pf	to cross	krzyżować	krzyżować	:together
 skrzyżowanie	noun n	crossroads, junction	skrzyżować	-	-
 skupiać	verb ipf	to gather, to focus; (się) to concentrate	skupić	skupić	-
 skupić	verb pf	to gather, to focus; (się) to concentrate	-	skupiać	-
@@ -4924,7 +4924,7 @@ Słowacja	noun f	Slovakia	-	-	-
 słowacki	adj	Slovak	Słowak	-	-
 Słowak	noun m1	a Slovak	-	-	-
 Słowianin	noun m1	a Slav	-	-	-
-słowiański	adj	Slavic, Slavonic	Słowianin	-	-
+słowiański	adj	Slavic, Slavonic	Słowianin	-	słowiań|-ski
 słownictwo	noun n	vocabulary	słowo	-	-
 słownik	noun m3	dictionary	słowo	-	-
 słój	noun m3	large jar; ring (in wood)	-	-	-
@@ -4935,9 +4935,9 @@ słup	noun m3	post, pillar	-	-	-
 słupek	noun m3	post, bollard; goalpost	słup	-	-
 słusznie	adv	rightly, correctly	słuszny	-	-
 słuszny	adj	right, fair, justified	-	-	-
-służba	noun f	service, duty; servants	służyć	-	-
-służbowo	adv	on business, officially	służbowy	-	-
-służbowy	adj	business-, work-, official	służba	-	-
+służba	noun f	service, duty; servants	służyć	-	służ:serve|-ba
+służbowo	adv	on business, officially	służbowy	-	służ:serve|-b|-ow|-o
+służbowy	adj	business-, work-, official	służba	-	służ:serve|-b|-owy
 służyć	verb ipf	to serve; to be used (for: do)	sługa	posłużyć	-
 słychać	verb ipf	can be heard; (co słychać?) how are things?	słyszeć	-	-
 słynąć	verb ipf	to be famous (for: z)	-	-	-
@@ -4957,8 +4957,8 @@ sms	noun m2	text message	-	-	-
 smutek	noun m3	sadness, sorrow	-	-	-
 smutno	adv	sad, sadly (smutno mi: I’m sad)	smutny	-	-
 sobotni	adj	Saturday	sobota	-	-
-socjalista	noun m1	socialist	socjalizm	-	-
-socjalistyczny	adj	socialist	socjalista	-	-
+socjalista	noun m1	socialist	socjalizm	-	socjal:social|-ista
+socjalistyczny	adj	socialist	socjalista	-	socjal:social|-ist|-yczny
 socjalizm	noun m3	socialism	-	-	-
 socjalny	adj	social, welfare	-	-	-
 socjologia	noun f	sociology	-	-	-
@@ -4989,8 +4989,8 @@ sowiecki	adj	Soviet (often disapproving)	-	-	-
 sól	noun f	salt	-	-	-
 spacerować	verb ipf	to stroll, go for a walk	spacer	-	-
 spakować	verb pf	to pack, to wrap	pakować	pakować	-
-spalać	verb ipf	to burn, to burn up (fuel, calories)	spalić	spalić	-
-spalić	verb pf	to burn, to burn down	palić	spalać	:down
+spalać	verb ipf	to burn, to burn up (fuel, calories)	spalić	spalić	s-:down|palać:burn
+spalić	verb pf	to burn, to burn down	palić	spalać	s-:down|palić:burn
 spaliny	noun	exhaust fumes	spalić	-	s-:up|pal:burn|-iny
 spam	noun m3	spam (junk email)	-	-	-
 specjalista	noun m1	specialist, expert	specjalny	-	-
@@ -5013,15 +5013,15 @@ spisek	noun m3	conspiracy, plot	-	-	-
 spiskowy	adj	conspiracy, conspiratorial	spisek	-	-
 spłacać	verb ipf	to pay off, to repay	spłacić	spłacić	-
 spłacić	verb pf	to pay off, to repay	płacić	spłacać	:down
-spłonąć	verb pf	to burn, to blaze, to be on fire	płonąć	płonąć	-
+spłonąć	verb pf	to burn down, to go up in flames	płonąć	płonąć	-
 spocząć	verb pf	to rest, to sit down	-	spoczywać	-
 spoczynek	noun m3	rest, repose	spocząć	-	s-:down|po-:(faded)|czyn:rest|-ek
 spoczywać	verb ipf	to rest, to lie	spocząć	spocząć	-
-spodenki	noun	shorts	spodnie	-	-
+spodenki	noun	shorts	spodnie	-	spoden|-ki~DIM:fn
 spodnie	noun n plural only	trousers	-	-	-
 spodobać	verb pf	(się) to appeal (to), to be liked	podobać	podobać	-
 spodziewać	verb ipf	(się) to expect	-	-	-
-spoglądać	verb ipf	to look, to glance (at: na)	oglądać	spojrzeć	s-:(faded)|po-|gląda|-ć
+spoglądać	verb ipf	to look, to glance (at: na)	-	spojrzeć	s-:(faded)|po-|gląda|-ć
 spojrzeć	verb pf	to look, to glance (at: na)	-	spoglądać	-
 spojrzenie	noun n	look, glance	spojrzeć	-	-
 spoko	adj	cool, OK, no worries (informal)	spokojnie	-	!
@@ -5052,7 +5052,7 @@ spotkanie	noun n	meeting	spotkać	-	-
 spotykać	verb ipf	to meet, to come across; (się) to meet up	spotkać	spotkać	-
 spowiadać	verb ipf	to hear confession; (się) to confess	-	wyspowiadać	-
 spowiedź	noun f	confession (in church)	spowiadać	-	-
-spowodować	verb pf	to cause, to bring about	powodować	powodować	-
+spowodować	verb pf	to cause, to bring about	powodować	powodować	s-|powod:cause|-ować
 spoza	prep	from outside, from beyond	poza	-	-
 spożycie	noun n	consumption	spożyć	-	-
 spożyć	verb pf	to consume, to eat (formal)	żyć	spożywać	s-:done|po-:(faded)|żyć
@@ -5073,9 +5073,9 @@ sprawnie	adv	efficiently, smoothly	sprawny	-	-
 sprawność	noun f	fitness, efficiency	sprawny	-	-
 sprawować	verb ipf	to hold (power, office); (się) to behave	-	-	-
 sprawozdanie	noun n	report, account	sprawa	-	spraw:matter|-o-|zda:give|-nie
-sprostać	verb pf	to live up to, to cope with	prosty	-	s-:(faded)|prost|-ać
-sprostować	verb pf	to correct, put right	prosty	-	:make
-sprostowanie	noun n	correction (in print)	sprostować	-	-
+sprostać	verb pf	to live up to, to cope with	prosty	-	s-:(faded)|prost:straight|-ać
+sprostować	verb pf	to correct, put right	prosty	-	s-:done|prost:straight|-ować
+sprostowanie	noun n	correction (in print)	sprostować	-	s-:done|prost:straight|-owa|-nie
 sprowokować	verb pf	to provoke	prowokować	prowokować	-
 spróbować	verb pf	to try; to taste	próbować	próbować	-
 spryt	noun m3	cleverness, cunning	-	-	-
@@ -5087,8 +5087,8 @@ sprzeciw	noun m3	objection, opposition	sprzeciwić	-	-
 sprzeciwiać	verb ipf	(się) to oppose, to object to	sprzeciwić	sprzeciwić	-
 sprzeciwić	verb pf	(się) to oppose, to object to	przeciw	sprzeciwiać	:make
 sprzeczać	verb ipf	(się) to bicker	-	-	-
-sprzeczność	noun f	contradiction, conflict	sprzeczny	-	-
-sprzeczny	adj	contradictory, contrary (to: z)	sprzeczać	-	-
+sprzeczność	noun f	contradiction, conflict	sprzeczny	-	sprzecz:contradict|-n|-ość
+sprzeczny	adj	contradictory, contrary (to: z)	sprzeczać	-	sprzecz:contradict|-ny
 sprzęt	noun m3	equipment, gear	-	-	-
 sprzyjać	verb ipf	to favour, to be good for	-	-	-
 spuchnąć	verb pf	to swell up	puchnąć	puchnąć	-
@@ -5117,7 +5117,7 @@ Stanisław	noun m1	a first name	-	-	-
 stanowczo	adv	firmly, decidedly	stanowczy	-	-
 stanowczy	adj	firm, decisive	-	-	-
 stanowić	verb ipf	to be, to make up, to constitute	-	-	-
-stanowy	adj	state-, of a (US) state	stan	-	-
+stanowy	adj	state-, of a (US) state	stan	-	stan:state|-owy
 starać	verb ipf	(się) to try; to apply (for: o)	-	postarać	-
 staranie	noun n	effort	starać	-	-
 starannie	adv	carefully, neatly	staranny	-	-
@@ -5160,9 +5160,9 @@ stopniowo	adv	gradually	stopniowy	-	-
 stopniowy	adj	gradual	stopień	-	-
 stos	noun m3	pile, heap, stack	-	-	-
 stosować	verb ipf	to use, to apply; (się) to comply (with: do)	-	zastosować	-
-stosowny	adj	appropriate, suitable	stosować	-	-
-stosunek	noun m3	attitude, relation; ratio; intercourse	stosować	-	-
-stosunkowo	adv	relatively, comparatively	stosunek	-	stosunkow|-o
+stosowny	adj	appropriate, suitable	stosować	-	stos:fit|-owny~ADJ:ny
+stosunek	noun m3	attitude, relation; ratio; intercourse	stosować	-	stos:relate|-unek
+stosunkowo	adv	relatively, comparatively	stosunek	-	stosunk:relation|-ow:of …|-o
 stowarzyszenie	noun n	association, society	stowarzyszyć	-	-
 stowarzyszyć	verb pf	(się) to form an association	towarzysz	-	:together
 strach	noun m3	fear, fright	-	-	-
@@ -5231,11 +5231,11 @@ sumować	verb ipf	to add up	suma	zsumować	-
 sunąć	verb ipf	to glide, to slide	-	-	-
 super	adj	super, great	-	-	-
 supermarket	noun m3	supermarket	-	-	-
-surowiec	noun m3	raw material	surowy	-	-
-surowo	adv	severely, strictly	surowy	-	-
+surowiec	noun m3	raw material	surowy	-	surow|-iec:thing
+surowo	adv	severely, strictly	surowy	-	surow:strict|-o
 surowy	adj	raw; strict, severe, harsh	-	-	-
-surówka	noun f	raw vegetable salad	surowy	-	-
-suwać	verb ipf	to slide, to shuffle	sunąć	-	-
+surówka	noun f	raw vegetable salad	surowy	-	surów|-ka
+suwać	verb ipf	to slide, to shuffle	-	-	-
 suwerenność	noun f	sovereignty	suwerenny	-	-
 suwerenny	adj	sovereign	-	-	-
 sweter	noun m3	jumper, sweater	-	-	-
@@ -5272,7 +5272,7 @@ sytuować	verb ipf	to situate, to locate	-	usytuować	-
 syty	adj	full, not hungry any more	-	-	-
 szachy	noun	chess	-	-	-
 szacować	verb ipf	to estimate, to value	-	oszacować	-
-szacunek	noun m3	respect; estimate	szacować	-	-
+szacunek	noun m3	respect; estimate	szacować	-	szac:value|-unek
 szafa	noun f	wardrobe, cupboard	-	-	-
 szafka	noun f	cupboard, cabinet, locker	szafa	-	-
 szal	noun m3	shawl, scarf	-	-	-
@@ -5335,7 +5335,7 @@ szklanka	noun f	glass (for drinks), glassful	szklany	-	-
 szklany	adj	glass-, made of glass	szkło	-	-
 szkło	noun n	glass (the material)	-	-	-
 Szkocja	noun f	Scotland	-	-	-
-szkoda	noun f	damage, harm	-	-	-
+szkoda	noun f	a pity, a shame (szkoda!); damage, harm	-	-	-
 szkodliwy	adj	harmful	szkodzić	-	-
 szkodzić	verb ipf	to harm, to be bad for	szkoda	zaszkodzić	-
 szkolenie	noun n	training (course)	szkolić	-	-
@@ -5386,11 +5386,11 @@ szyld	noun m3	shop sign, signboard	-	-	-
 Szymon	noun m1	a man’s name	-	-	-
 szynka	noun f	ham	-	-	-
 ściana	noun f	wall	-	-	-
-ściec	verb pf	to drip, to run down	ściekać	ściekać	-
+ściec	verb pf	to drip, to run down	ciec	ściekać	-
 ściek	noun m3	drain, sewer; sewage (in the plural)	ściekać	-	-
-ściekać	verb ipf	to drip, to run down	ciec	ściec	:down
+ściekać	verb ipf	to drip, to run down	ściec	ściec	:down
 ścierać	verb ipf	to wipe off, to rub out; to grate	zetrzeć	zetrzeć	ś-:off|cierać
-ścierka	noun f	cloth, dishcloth	ścierać	-	ście:off|r:rub|-ka
+ścierka	noun f	cloth, dishcloth	ścierać	-	-
 ścieżka	noun f	path, track	-	-	-
 ścigać	verb ipf	to chase, to pursue; (się) to race	-	-	-
 ściskać	verb ipf	to squeeze, to hug	ścisnąć	ścisnąć	-
@@ -5426,18 +5426,18 @@ szynka	noun f	ham	-	-	-
 śmietnik	noun m3	rubbish bin, dustbin; dump	śmieć	-	-
 śmigło	noun n	propeller	-	-	-
 śmigłowiec	noun m3	helicopter	śmigło	-	-
-śnić	verb ipf	to dream; (się) to appear in a dream	sen	przyśnić	-
+śnić	verb ipf	to dream; (się) to appear in a dream	sen	przyśnić	śn:dream|-ić
 śnieg	noun m3	snow	-	-	-
 śpiew	noun m3	singing, song	śpiewać	-	-
 średni	adj	average, medium, middle; secondary (school)	-	-	-
-średnica	noun f	diameter	średni	-	-
+średnica	noun f	diameter	średni	-	średn:middle|-ica
 średnio	adv	on average; moderately, so-so	średni	-	-
 średniowiecze	noun n	the Middle Ages	wiek	-	średni:middle|-o-|wiecz:age|-e
 środek	noun m3	middle, centre; means, measure; agent	-	-	-
 środkowy	adj	middle, central	środek	-	-
 środowiskowy	adj	environmental; community (nurse, work)	środowisko	-	-
-śródmieście	noun n	city centre	miasto	-	śród-:in the middle of|mieśc:town|-ie
-świadczenie	noun n	benefit (payment), service	świadczyć	-	-
+śródmieście	noun n	city centre	miasto	-	śród-:in the middle of|mieści|-e
+świadczenie	noun n	benefit (payment), service	świadczyć	-	świadcz:provide|-enie
 świadczyć	verb ipf	to testify; to be a sign (of: o); to provide	świadek	-	-
 świadectwo	noun n	certificate, school report; testimony	świadek	-	-
 świadek	noun m1	witness	-	-	-
@@ -5446,13 +5446,13 @@ szynka	noun f	ham	-	-	-
 świadomy	adj	aware, conscious; deliberate	-	-	-
 światło	noun n	light	-	-	-
 światowy	adj	world, global, worldwide	świat	-	-
-świątecznie	adv	festively	świąteczny	-	-
-świąteczny	adj	Christmas, holiday, festive	święto	-	świątecz|-ny
-świątynia	noun f	temple, shrine	święty	-	-
+świątecznie	adv	festively	świąteczny	-	świątecz:holiday|-n|-ie
+świąteczny	adj	Christmas, holiday, festive	święto	-	świątecz:holiday|-ny
+świątynia	noun f	temple, shrine	święty	-	świąt:holy|-ynia:place~SFX:place
 świeca	noun f	candle	świecić	-	-
 świecić	verb ipf	to shine, to glow	-	zaświecić	-
 świecki	adj	secular, lay	świat	-	-
-świeczka	noun f	candle (small)	świeca	-	-
+świeczka	noun f	candle (small)	świeca	-	świecz:candle|-ka
 świerk	noun m3	spruce	-	-	-
 świetlny	adj	light (signal, year), of light	światło	-	-
 świetnie	adv	excellently, very well; great	świetny	-	-
@@ -5475,13 +5475,13 @@ tabliczka	noun f	plaque, small sign; bar (of chocolate)	tablica	-	-
 Tadeusz	noun m1	a man’s name	-	-	-
 tag	noun m3	tag (on a web page)	-	-	-
 tajemnica	noun f	secret, mystery	tajemny	-	-
-tajemniczo	adv	mysteriously	tajemniczy	-	-
-tajemniczy	adj	mysterious	tajemnica	-	-
+tajemniczo	adv	mysteriously	tajemniczy	-	tajemn|-icz|-o
+tajemniczy	adj	mysterious	tajemnica	-	tajemn|-icz|-y
 tajemny	adj	secret, arcane	-	-	-
 Tajlandia	noun f	Thailand	-	-	-
 tajny	adj	secret, classified	-	-	-
 taki	adj	such, like this; so	-	-	-
-takowy	adj	such, such a one (formal)	taki	-	-
+takowy	adj	such, such a one (formal)	taki	-	tak|-owy~-
 taksówka	noun f	taxi	-	-	-
 taktyka	noun f	tactics	-	-	-
 talent	noun m3	talent, gift	-	-	-
@@ -5539,8 +5539,8 @@ teoretycznie	adv	theoretically, in theory	teoretyczny	-	-
 teoretyczny	adj	theoretical	teoria	-	-
 teoria	noun f	theory	-	-	-
 terapia	noun f	therapy, treatment	-	-	-
-teraźniejszość	noun f	the present	teraźniejszy	-	-
-teraźniejszy	adj	present, current	teraz	-	teraź:now|-n|-iejszy
+teraźniejszość	noun f	the present	teraźniejszy	-	teraź|-n|-iejsz:of …|-ość
+teraźniejszy	adj	present, current	teraz	-	teraź|-n|-iejszy:of …
 teren	noun m3	area, ground, terrain	-	-	-
 terenowy	adj	off-road; field-, local	teren	-	-
 Teresa	noun f	a woman’s name	-	-	-
@@ -5561,7 +5561,7 @@ teza	noun f	thesis, claim, argument	-	-	-
 tęcza	noun f	rainbow	-	-	-
 tęczowy	adj	rainbow-, rainbow-coloured	tęcza	-	-
 tędy	adv	this way	-	-	-
-tępo	adv	blankly, dully	tępy	-	-
+tępo	adv	blankly, dully	tępy	-	tęp:dull|-o
 tępy	adj	blunt; dull; dim, stupid	-	-	-
 tęsknić	verb ipf	to miss, to long (for: za)	-	zatęsknić	-
 tkać	verb ipf	to weave	-	utkać	-
@@ -5653,7 +5653,7 @@ trójka	noun f	three, number three; group of three	trzy	-	trój|-ka
 trójkąt	noun m3	triangle	kąt	-	trój:three|kąt
 truć	verb ipf	to poison	-	otruć	-
 trud	noun m3	effort, toil, hardship	-	-	-
-trudnić	verb ipf	(się) to do for a living	trud	-	trud|-n|-ić
+trudnić	verb ipf	(się) to do for a living	trudny	-	trud|-n|-ić
 trudno	adv	hard, difficult; too bad, never mind	trudny	-	-
 trudność	noun f	difficulty	trudny	-	-
 trumna	noun f	coffin	-	-	-
@@ -5720,14 +5720,14 @@ tyle	num	so much, so many	-	-	-
 tylny	adj	back, rear	tył	-	-
 tył	noun m3	back, rear	-	-	-
 tyłek	noun m3	bottom, bum	tył	-	-
-tymczasem	adv	meanwhile; but, yet	czas	-	tym:this|czas:time|-em
+tymczasem	adv	meanwhile; but, yet	czas	-	tym:this|czas:time|-em~-
 tymczasowo	adv	temporarily, for the time being	tymczasowy	-	-
-tymczasowy	adj	temporary, provisional	tymczasem	-	tym:this|czas:time|-owy
+tymczasowy	adj	temporary, provisional	tymczasem	-	tym:this|czas:time|-owy~ADJ:owy
 typ	noun m3	type, kind; guy (informal)	-	-	-
 typowo	adv	typically	typowy	-	-
 typowy	adj	typical	typ	-	-
 tysiąc	noun m3	thousand	-	-	-
-tysiąclecie	noun n	millennium	tysiąc	-	tysiąc:thousand|lec:year|-ie
+tysiąclecie	noun n	millennium	tysiąc	-	tysiąc|leci:years|-e
 tysięczny	adj	thousandth	tysiąc	-	-
 tytuł	noun m3	title	-	-	-
 tytułować	verb ipf	to title, to give a title to	-	zatytułować	-
@@ -5741,10 +5741,10 @@ ubóstwo	noun n	poverty	ubogi	-	-
 ucho	noun n	ear; handle (of a cup)	-	-	-
 uchodźca	noun m1	refugee	uchodzić	-	-
 uchronić	verb pf	to protect, to save from	chronić	-	:away
-uchwalać	verb ipf	to pass, to adopt (a law)	uchwalić	uchwalić	-
-uchwalić	verb pf	to pass, to adopt (a law)	chwalić	uchwalać	:settled
-uchwała	noun f	resolution (a formal decision)	uchwalić	-	-
-uchwycić	verb pf	to grasp, to capture	chwycić	-	:away
+uchwalać	verb ipf	to pass, to adopt (a law)	uchwalić	uchwalić	u-:settled|chwalać:approve
+uchwalić	verb pf	to pass, to adopt (a law)	chwalić	uchwalać	u-:settled|chwalić:approve
+uchwała	noun f	resolution (a formal decision)	uchwalić	-	u-|chwał|-a~NOM:zero
+uchwycić	verb pf	to grasp, to capture	chwycić	-	:managing it
 uciec	verb pf	to run away, to escape	ciec	uciekać	:away
 ucieczka	noun f	escape, flight	uciec	-	-
 uciekać	verb ipf	to run away, to escape, to flee	uciec	uciec	-
@@ -5754,7 +5754,7 @@ uczcić	verb pf	to honour, to celebrate	czcić	czcić	-
 uczciwie	adv	honestly, fairly	uczciwy	-	-
 uczciwość	noun f	honesty	uczciwy	-	-
 uczciwy	adj	honest, fair	uczcić	-	-
-uczennica	noun f	pupil, student (a girl)	uczeń	-	-
+uczennica	noun f	pupil, student (a girl)	uczeń	-	ucz|-en|-nica:woman
 uczestnictwo	noun n	participation	uczestnik	-	-
 uczestniczyć	verb ipf	to take part, to participate (in: w)	uczestnik	-	-
 uczestnik	noun m1	participant	-	-	-
@@ -5801,8 +5801,8 @@ ukształtować	verb pf	to shape, form	kształtować	kształtować	-
 ulec	verb pf	to give in, to yield; to undergo	-	ulegać	-
 ulegać	verb ipf	to give in, to yield; to undergo	ulec	ulec	-
 ulga	noun f	relief; discount, (tax) allowance	-	-	-
-ulgowy	adj	reduced-fare, discounted	ulga	-	-
-uliczny	adj	street-	ulica	-	-
+ulgowy	adj	reduced-fare, discounted	ulga	-	ulg:discount|-owy
+uliczny	adj	street-	ulica	-	ulicz|-ny
 ulokować	verb pf	to place, to invest	lokować	lokować	-
 ulotka	noun f	leaflet, flyer	ulotny	-	-
 ulotny	adj	fleeting	-	-	-
@@ -5814,9 +5814,9 @@ umiejętnie	adv	skilfully	umiejętny	-	-
 umiejętność	noun f	skill, ability	umiejętny	-	-
 umiejętny	adj	skilful	umieć	-	umiejęt|-ny
 umierać	verb ipf	to die	umrzeć	umrzeć	-
-umieszczać	verb ipf	to place, to put	umieścić	umieścić	-
-umieścić	verb pf	to place, to put	mieścić	umieszczać	:settled
-umożliwiać	verb ipf	to enable, to make possible	umożliwić	umożliwić	-
+umieszczać	verb ipf	to place, to put	umieścić	umieścić	u-:settled|mieszczać:place
+umieścić	verb pf	to place, to put	mieścić	umieszczać	u-:settled|mieścić:place
+umożliwiać	verb ipf	to enable, to make possible	umożliwić	umożliwić	:make
 umożliwić	verb pf	to enable, to make possible	możliwy	umożliwiać	:make
 umysłowo	adv	mentally, intellectually	umysłowy	-	-
 umysłowy	adj	mental, intellectual	umysł	-	-
@@ -5839,13 +5839,13 @@ upiec	verb pf	to bake, to roast	piec	piec	-
 upokarzać	verb ipf	to humiliate	upokorzyć	upokorzyć	-
 upokorzenie	noun n	humiliation	upokorzyć	-	-
 upokorzyć	verb pf	to humiliate	pokora	upokarzać	:make
-upolować	verb pf	to hunt (for: na)	polować	polować	-
+upolować	verb pf	to hunt down, to catch, to bag	polować	polować	-
 uporać	verb pf	(się) to deal with, to cope with	-	-	-
 uporządkować	verb pf	to tidy, to put in order	porządkować	porządkować	-
 upośledzenie	noun n	disability, impairment	-	-	-
 upraszczać	verb ipf	to simplify	uprościć	uprościć	-
 uprawniać	verb ipf	to entitle, to authorise	uprawnić	uprawnić	-
-uprawnić	verb pf	to entitle, to authorise	prawo	uprawniać	:make
+uprawnić	verb pf	to entitle, to authorise	prawny	uprawniać	:make
 uprawnienie	noun n	entitlement, right	uprawnić	-	-
 uproszczenie	noun n	simplification	uprościć	-	-
 uprościć	verb pf	to simplify	prosty	upraszczać	:make
@@ -5876,13 +5876,13 @@ urosnąć	verb pf	to grow, to rise, to increase	rosnąć	rosnąć	-
 uruchamiać	verb ipf	to start (up), to launch	uruchomić	uruchomić	-
 uruchomić	verb pf	to start (up), to launch	ruchomy	uruchamiać	u-:make|ruch|-om|-ić
 urząd	noun m3	(government) office, authority; post	-	-	-
-urządzać	verb ipf	to furnish, to arrange, to organise	urządzić	urządzić	-
-urządzenie	noun n	device, appliance	urządzić	-	-
-urządzić	verb pf	to furnish, to arrange, to organise	rządzić	urządzać	:into shape
+urządzać	verb ipf	to furnish, to arrange, to organise	urządzić	urządzić	u-:into shape|rządzać:order
+urządzenie	noun n	device, appliance	urządzić	-	u-:into shape|rządz:order|-enie
+urządzić	verb pf	to furnish, to arrange, to organise	rządzić	urządzać	u-:into shape|rządz:order|-ić
 urzędowo	adv	officially	urzędowy	-	-
 urzędowy	adj	official	urząd	-	-
 usiłować	verb ipf	to try, to attempt	siła	-	:(faded)
-usługa	noun f	service	służyć	-	:done
+usługa	noun f	service	służyć	-	u-:done|sług:serve|-a~NOM:zero
 usmażyć	verb pf	to fry	smażyć	smażyć	-
 uspokajać	verb ipf	to calm (down)	uspokoić	uspokoić	-
 uspokoić	verb pf	to calm (down)	spokój	uspokajać	:make
@@ -5894,8 +5894,8 @@ ustabilizować	verb pf	to stabilise	stabilizować	stabilizować	-
 ustalać	verb ipf	to set, to agree on; to establish	ustalić	ustalić	-
 ustalenie	noun n	finding, arrangement	ustalić	-	-
 ustalić	verb pf	to set, to agree on; to establish	stały	ustalać	:make
-ustanawiać	verb ipf	to establish; to set (a record)	ustanowić	ustanowić	-
-ustanowić	verb pf	to establish; to set (a record)	stanowić	ustanawiać	:settled
+ustanawiać	verb ipf	to establish; to set (a record)	ustanowić	ustanowić	u-:settled|stanawiać:lay down
+ustanowić	verb pf	to establish; to set (a record)	stanowić	ustanawiać	u-:settled|stanowić:lay down
 ustawienie	noun n	setting	ustawić	-	-
 ustnie	adv	orally, by word of mouth	ustny	-	-
 ustny	adj	oral, spoken	usta	-	-
@@ -5924,7 +5924,7 @@ utrudnić	verb pf	to make difficult, to hinder	trudny	utrudniać	:make
 utrudnienie	noun n	difficulty, obstruction	utrudnić	-	-
 utworzyć	verb pf	to form, to create, to set up	tworzyć	tworzyć	:into shape
 utwór	noun m3	work, piece (of music or writing)	utworzyć	-	-
-uwalniać	verb ipf	to free, to release	uwolnić	uwolnić	-
+uwalniać	verb ipf	to free, to release	uwolnić	uwolnić	u-:make|walniać:free
 uwarunkować	verb pf	to condition, make dependent	warunek	-	:make
 uwarunkowanie	noun n	condition, conditioning	uwarunkować	-	-
 uważnie	adv	carefully, attentively	uważny	-	-
@@ -5932,7 +5932,7 @@ uważny	adj	attentive, careful	uwaga	-	-
 uwielbiać	verb ipf	to adore, to love	wielbić	-	:(faded)
 uwierzyć	verb pf	to believe, to come to believe	wierzyć	wierzyć	-
 uwięzić	verb pf	to imprison; to trap	więzić	więzić	:done
-uwolnić	verb pf	to free, to release	wolny	uwalniać	:make
+uwolnić	verb pf	to free, to release	wolny	uwalniać	u-:make|woln:free|-ić
 uwzględniać	verb ipf	to take into account, to allow for	uwzględnić	uwzględnić	-
 uwzględnić	verb pf	to take into account, to allow for	wzgląd	uwzględniać	:(faded)
 uzależniać	verb ipf	to make dependent; (się) to get addicted	uzależnić	uzależnić	-

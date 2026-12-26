@@ -44,6 +44,7 @@ PL.affixes({
   '-owanie': '(noun)', '-ian': '(noun)', '-t': '(noun)', '-dz': '(noun)', '-ost': '-ness', '-ysk': 'ground', '-onka': 'thing', '-nicz': 'the … one', '-owany': '…-ed',
   '-n': '(adjective)', '-ycz': '-ic', '-ień': '(noun)', '-tecz': '(noun)', '-niony': '…-ed',
   '-el': '', '-ow': '',   // only link the root to the next suffix: czyt-el-nik
+  '-em': '',   // a case ending that froze: tymczasem
   'przed-': 'before', 'współ-': 'together', 'pra-': 'long ago', 'arcy-': 'supreme', 'przeciw-': 'against', 'naj-': 'the most',
   'VRB:eć': 'become', 'VRB:ić': 'make',
   'NOM:vn': '…-ing', 'NOM:ek': 'thing', 'SFX:arz': 'one who', 'SFX:nik': 'the … one', 'SFX:agent': 'one who', 'SFX:fem': 'woman', 'SFX:inhab': 'one from',
