@@ -60,7 +60,7 @@
     const slots = r.pos === 'noun' ? [cell(r).split('.')[0]] : r.pos !== 'adj' ? [] : N && onlyNoun(N) ? [slotOf(N.readings[0])] : [...new Set(could(x).map(y => cell(y).split('.')[0]))];
     const prefix = /^(vn|pp|pa)\./.test(r.key || '') ? `${r.key.split('.')[0]}.` : '';
     const keys = slots.length ? slots.map(s => `${prefix}${s}.${c}`) : [c];
-    return [...new Set(keys.flatMap(k => L.forms[k] || []))].slice(0, 2);
+    return [...new Set(keys.flatMap(k => (r.pos === 'adj' ? (L.forms[k] || []).slice(0, 1) : L.forms[k] || [])))].slice(0, 2);      // twoją, not twą
   }
 
   // Is this adjective made from a verb? Those bring words of their own along: ludzie piszący listy.

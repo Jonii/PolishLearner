@@ -133,3 +133,11 @@ test('looking up finds words by any form, without Polish letters, and by meaning
   assert.ok(found('zolty').includes('żółty'));
   assert.ok(found('strawberry').includes('truskawka'));
 });
+
+test('a prefix is seen on any verb the site or the dictionary knows, met before or not', () => {
+  const { PL: fresh } = require('../tools/load').content();
+  const first = text => fresh.analyze(text).tokens.find(x => x.readings).readings[0];
+  const r = first('Podkopali fundamenty.');
+  assert.equal(r.kind, 'prefixed');
+  assert.match(first('Dogotowała.').key || '', /^past\.3sg\.f$/);
+});

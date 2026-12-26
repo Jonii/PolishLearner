@@ -88,29 +88,29 @@ PL.adj('ten', { m: 'this, that', forms: {
   'p.NOM': 'te', 'p.GEN': 'tych', 'p.DAT': 'tym', 'p.ACC': 'te', 'p.INS': 'tymi', 'p.LOC': 'tych',
 }, note: 'Feminine accusative *tę* (tę książkę) vs instrumental *tą* (z tą książką). In speech many people say *tą* for both, but *tę* is the standard.' });
 
-PL.adj('mój', { m: 'my, mine', forms: {
-  'm.NOM': 'mój', 'm.GEN': 'mojego/mego', 'm.DAT': 'mojemu/memu', 'm.ACC': 'mój/mojego/mego', 'm.INS': 'moim', 'm.LOC': 'moim',
+PL.adj('mój', { m: 'my, mine', short: true, forms: {
+  'm.NOM': 'mój', 'm.GEN': 'mojego', 'm.DAT': 'mojemu', 'm.ACC': 'mój/mojego', 'm.INS': 'moim', 'm.LOC': 'moim',
   'f.NOM': 'moja', 'f.GEN': 'mojej', 'f.DAT': 'mojej', 'f.ACC': 'moją', 'f.INS': 'moją', 'f.LOC': 'mojej',
-  'n.NOM': 'moje', 'n.GEN': 'mojego/mego', 'n.DAT': 'mojemu/memu', 'n.ACC': 'moje', 'n.INS': 'moim', 'n.LOC': 'moim',
+  'n.NOM': 'moje', 'n.GEN': 'mojego', 'n.DAT': 'mojemu', 'n.ACC': 'moje', 'n.INS': 'moim', 'n.LOC': 'moim',
   'v.NOM': 'moi', 'v.GEN': 'moich', 'v.DAT': 'moim', 'v.ACC': 'moich', 'v.INS': 'moimi', 'v.LOC': 'moich',
   'p.NOM': 'moje', 'p.GEN': 'moich', 'p.DAT': 'moim', 'p.ACC': 'moje', 'p.INS': 'moimi', 'p.LOC': 'moich',
 }, note: 'ó → o before endings: moja, mojego. *twój* and *swój* go exactly the same way.' });
 
-PL.adj('twój', { m: 'your, yours (one person)', forms: {
-  'm.NOM': 'twój', 'm.GEN': 'twojego/twego', 'm.DAT': 'twojemu/twemu', 'm.ACC': 'twój/twojego/twego', 'm.INS': 'twoim', 'm.LOC': 'twoim',
+PL.adj('twój', { m: 'your, yours (one person)', short: true, forms: {
+  'm.NOM': 'twój', 'm.GEN': 'twojego', 'm.DAT': 'twojemu', 'm.ACC': 'twój/twojego', 'm.INS': 'twoim', 'm.LOC': 'twoim',
   'f.NOM': 'twoja', 'f.GEN': 'twojej', 'f.DAT': 'twojej', 'f.ACC': 'twoją', 'f.INS': 'twoją', 'f.LOC': 'twojej',
-  'n.NOM': 'twoje', 'n.GEN': 'twojego/twego', 'n.DAT': 'twojemu/twemu', 'n.ACC': 'twoje', 'n.INS': 'twoim', 'n.LOC': 'twoim',
+  'n.NOM': 'twoje', 'n.GEN': 'twojego', 'n.DAT': 'twojemu', 'n.ACC': 'twoje', 'n.INS': 'twoim', 'n.LOC': 'twoim',
   'v.NOM': 'twoi', 'v.GEN': 'twoich', 'v.DAT': 'twoim', 'v.ACC': 'twoich', 'v.INS': 'twoimi', 'v.LOC': 'twoich',
   'p.NOM': 'twoje', 'p.GEN': 'twoich', 'p.DAT': 'twoim', 'p.ACC': 'twoje', 'p.INS': 'twoimi', 'p.LOC': 'twoich',
 } });
 
-PL.adj('swój', { m: "one’s own (my/your/his… own)", forms: {
-  'm.NOM': 'swój', 'm.GEN': 'swojego/swego', 'm.DAT': 'swojemu/swemu', 'm.ACC': 'swój/swojego/swego', 'm.INS': 'swoim', 'm.LOC': 'swoim',
+PL.adj('swój', { m: "one’s own (my/your/his… own)", short: true, forms: {
+  'm.NOM': 'swój', 'm.GEN': 'swojego', 'm.DAT': 'swojemu', 'm.ACC': 'swój/swojego', 'm.INS': 'swoim', 'm.LOC': 'swoim',
   'f.NOM': 'swoja', 'f.GEN': 'swojej', 'f.DAT': 'swojej', 'f.ACC': 'swoją', 'f.INS': 'swoją', 'f.LOC': 'swojej',
-  'n.NOM': 'swoje', 'n.GEN': 'swojego/swego', 'n.DAT': 'swojemu/swemu', 'n.ACC': 'swoje', 'n.INS': 'swoim', 'n.LOC': 'swoim',
+  'n.NOM': 'swoje', 'n.GEN': 'swojego', 'n.DAT': 'swojemu', 'n.ACC': 'swoje', 'n.INS': 'swoim', 'n.LOC': 'swoim',
   'v.NOM': 'swoi', 'v.GEN': 'swoich', 'v.DAT': 'swoim', 'v.ACC': 'swoich', 'v.INS': 'swoimi', 'v.LOC': 'swoich',
   'p.NOM': 'swoje', 'p.GEN': 'swoich', 'p.DAT': 'swoim', 'p.ACC': 'swoje', 'p.INS': 'swoimi', 'p.LOC': 'swoich',
-}, note: '*swój* refers back to the subject: *Marek kocha swoją żonę* (his own wife) vs *Marek kocha jego żonę* (someone else’s).' });
+}, note: '*swój* looks back at the subject. *Marek kocha swoją żonę*: his own wife. *Marek kocha jego żonę*: another man’s.' });
 
 PL.adj('nasz', { m: 'our, ours', forms: {
   'm.NOM': 'nasz', 'm.GEN': 'naszego', 'm.DAT': 'naszemu', 'm.ACC': 'nasz/naszego', 'm.INS': 'naszym', 'm.LOC': 'naszym',

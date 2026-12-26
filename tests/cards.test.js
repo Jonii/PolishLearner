@@ -19,6 +19,23 @@ test('“you” may also be a stranger', () => {
   assert.ok(accepts('O której dziś wstałeś?', 'pan wstał'));
   assert.ok(!accepts('O której dziś wstałeś?', 'pani wstała'));
   assert.ok(!accepts('Nie martw się, wszystko będzie dobrze.', 'proszę się martwić'));
+  // The verb may go first, and after nie it has to; a couple is państwo, with the "they" form.
+  assert.ok(accepts('Kiedy przyjdziesz?', 'przyjdą państwo'));
+  assert.ok(accepts('Dlaczego nie odpisałeś?', 'odpisał pan'));
+  assert.ok(!accepts('Dlaczego nie odpisałeś?', 'pan odpisał'));
+  // sól is no "salt it!" here
+  assert.ok(accepts('Podaj mi sól, proszę.', 'Proszę podać'));
+});
+
+test('the short forms of mój, twój, swój are accepted, but stay out of the choices and the tables', () => {
+  assert.ok(accepts('Pies czeka na swojego pana.', 'swego'));
+  assert.ok(accepts('Marek bardzo kocha swoją żonę.', 'swą'));
+  assert.equal([...new Set(Object.values(PL.LEX['mój'].short))].join(' '), 'mego memu mym mej mą me mych mymi');
+  assert.ok(!accepts('Weź swój parasol, nie mój.', 'swego'));
+  const offered = PL.ITEMS.filter(it => /^(ADJ:agree|SEN:swoj|PRON:)/.test(it.rule)).flatMap(it => PL.optionsFor(it) || []);
+  assert.ok(offered.length > 100);
+  assert.equal(offered.filter(w => /^(m|tw|sw)(ego|emu|ym|ej|ą|e|ych|ymi)$/.test(w)).join(' '), '');
+  assert.equal(PL.parts('swej', { lemma: 'swój', key: 'f.GEN' }).map(p => p.t).join('|'), 'sw|ej');
 });
 
 test('a group that the sentence shows to be men stays men', () => {

@@ -141,13 +141,23 @@
     };
     if (o.some(x => x[1])) it.whyNot = Object.fromEntries(o.filter(x => x[1]));      // the mistakes one is bound to make
     if (d.q) it.q = d.q;
-    if (d.also) it.also = d.also;      // right too, but not what the card is about
+    if (d.also) it.also = d.also.slice();      // right too, but not what the card is about
     // For the rules on się: what it says here, if not what the rule says; no question about it; reasons one could argue for
     ['sie', 'why', 'arguable'].forEach(k => { if (d[k] != null) it[k] = d[k]; });
     validateCloze(it, d);
     otherReadings(it);
     bothOrders(it);
+    withShort(it.alt, [it.a].concat(it.alt));
+    if (it.also) withShort(it.also, it.also.slice());
     return addItem(it);
+  }
+
+  // swoją żonę = swą żonę: the short forms of mój, twój, swój count as well.
+  function withShort(list, words) {
+    words.forEach(w => ['mój', 'twój', 'swój'].forEach(l => {
+      const s = PL.LEX[l] && PL.LEX[l].short[PL.norm(w)], as = s && (/^\p{Lu}/u.test(w) ? s[0].toUpperCase() + s.slice(1) : s);
+      if (as && !words.includes(as)) list.push(as);
+    }));
   }
 
   // Film kończy się nagle = Film się kończy nagle. But się opens no clause and never follows nie, and it comes last only
@@ -232,22 +242,30 @@
   // to choose; the English does not say. Where the card is not about that choice, every reading of it is right.
   const ABOUT_THE_FORM = /^(PRES|PAST|FUT|IMP|COND|PRON|VOC|IMPS):/;
   const TO_ONE = /^(ty|ci|cię|ciebie|tobie|tobą|twój|twoj\p{L}*|twoi\p{L}*|twym|sam|sama)$/u;
-  const speaksToOne = text => (PL.norm(text).match(/\p{L}+/gu) || [])
-    .some(w => TO_ONE.test(w) || (FORM_INDEX[w] || []).some(x => /2sg/.test(x.key)));
+  // zgaś, masz: only to one person. Kup, sól and pal are nouns as well, so they count where a clause begins.
+  const speaksToOne = text => [...PL.norm(text).matchAll(/\p{L}+/gu)].some(({ 0: w, index }) => {
+    if (TO_ONE.test(w)) return true;
+    PL.meet(w);
+    const hits = FORM_INDEX[w] || [], opens = /(^|[^\p{L}\s]\s*)$/u.test(text.slice(0, index));
+    return hits.length > 0 && (opens ? hits.some(x => /2sg/.test(x.key)) : hits.every(x => /2sg/.test(x.key)));
+  });
 
   // usiedli, wszyscy: the rest of the sentence has chosen already
   const saysMen = text => (PL.norm(text).match(/\p{L}+/gu) || [])
     .some(w => /^(wszyscy|oni|obaj|sami)$/.test(w) || ((FORM_INDEX[w] || []).length && FORM_INDEX[w].every(x => /^(past|cond)\.\dpl\.v$/.test(x.key))));
 
-  // To a stranger "you" is pan or pani, with the "he, she" form: Czego się pan boi?
+  // To a stranger "you" is pan or pani with the "he, she" form, to a couple państwo with "they". The verb often goes
+  // first, and after nie it has to: Czego się pan boi? Nie ma pan psa?
   function politely(it, L, own) {
     const key = own.find(k => /^((pres|fut|imp)\.2sg|(past|cond)\.2sg\.[mf])$/.test(k)), opens = !clauseOf(it.pre);
     if (!key || (key === 'imp.2sg' && !opens) || /\(to (one|a friend)\b/.test(it.tr)) return [];
-    const sie = /(^| )się( |$)/.test(PL.norm(it.a)), who = /m$/.test(key) ? ['pan'] : /f$/.test(key) ? ['pani'] : ['pan', 'pani'];
-    const form = k => ((L.forms[k] || [])[0] || '').replace(/ się$/, ''), v = form(key === 'imp.2sg' ? 'pres.3sg' : key.replace('2sg', '3sg'));
-    if (!v) return [];
-    if (key === 'imp.2sg') return [`Proszę ${sie ? 'się ' : ''}${bare(L.lemma)}`].concat(...who.map(p => (sie ? [`Niech się ${p} ${v}`, `Niech ${p} się ${v}`] : [`Niech ${p} ${v}`])));
-    return [].concat(...who.map(p => (sie ? [`${p} się ${v}`, opens ? `${v} się ${p}` : `się ${p} ${v}`] : opens ? [`${p} ${v}`, `${v} ${p}`] : [`${p} ${v}`])));
+    const sie = /(^| )się( |$)/.test(PL.norm(it.a)), denied = /(^|\s)nie\s*$/i.test(it.pre), base = key === 'imp.2sg' ? 'pres.2sg' : key;
+    const form = k => ((L.forms[k] || [])[0] || '').replace(/ się$/, ''), many = base.replace(/2sg(\.[mf])?$/, (all, g) => (g ? '3pl.v' : '3pl'));
+    const who = [['pan', base.replace('2sg', '3sg')], ['pani', base.replace('2sg', '3sg')], ['państwo', many]]
+      .filter(([p]) => !(p === 'pan' && /f$/.test(key)) && !(p === 'pani' && /m$/.test(key)) && !(p === 'państwo' && /\(to (an? )?(man|woman|girl|boy)/.test(it.tr)))
+      .map(([p, k]) => [p, form(k)]).filter(([, v]) => v);
+    if (key === 'imp.2sg') return who.length ? [`Proszę ${sie ? 'się ' : ''}${bare(L.lemma)}`].concat(...who.map(([p, v]) => (sie ? [`Niech się ${p} ${v}`, `Niech ${p} się ${v}`] : [`Niech ${p} ${v}`]))) : [];
+    return [].concat(...who.map(([p, v]) => (sie ? (denied ? [`${v} się ${p}`] : [`${p} się ${v}`, `${v} się ${p}`].concat(opens ? [] : [`się ${p} ${v}`])) : denied ? [`${v} ${p}`] : [`${p} ${v}`, `${v} ${p}`])));
   }
 
   function otherReadings(it) {
@@ -264,6 +282,12 @@
     if (own.some(k => /^(pres|fut|imp)\.2sg$/.test(k)) && !speaksToOne(rest) && !/\(to (a|one)\b/.test(it.tr)) {
       from = /^(pres|fut|imp)\.2sg$/; to = k => k.replace('2sg', '2pl');
       spelt = w => (/sz$/.test(w) ? w.replace(/sz$/, 'cie') : `${w}cie`);
+    } else if (own.some(k => /^(past|cond)\.2sg\.[mf]$/.test(k)) && !speaksToOne(rest) && !/\(to (an?|one)\b/.test(it.tr)) {
+      // Where did you buy it? One bought it, or several
+      const L = PL.LEX[bare(it.lemma || '')] || PL.LEX[it.lemma], key = own.find(k => /^(past|cond)\.2sg/.test(k)), sie = /^((?:się|sobie) )?.+?( (?:się|sobie))?$/.exec(it.a);
+      ['2pl.v', '2pl.p'].map(k => ((L.forms[key.replace(/2sg\.[mf]$/, k)] || [])[0] || '').replace(/ się$/, '')).filter(Boolean)
+        .forEach(w => { const all = (sie[1] || '') + (/^\p{Lu}/u.test(it.a) ? w[0].toUpperCase() + w.slice(1) : w) + (sie[2] || ''); if (!it.alt.includes(all)) it.alt.push(all); });
+      return;
     } else if (!saysMen(rest) && (own.some(k => /^past\.[12]pl\.v$/.test(k)) || (own.includes('past.3pl.v') && /\bthey\b/i.test(it.tr)))) {
       from = /^past\.[123]pl\.v$/; to = k => k.replace(/v$/, 'p');
       spelt = w => (/li(śmy|ście)?$/.test(w) ? w.replace(/li(śmy|ście)?$/, 'ły$1').replace(/eły(śmy|ście)?$/, 'ały$1') : null);

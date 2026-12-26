@@ -261,9 +261,19 @@ const PL = (() => {
       if (d.like) { forms['m.NOM'] = [lemma]; forms['m.ACC'][0] = lemma; }
       if (d.n) forms['n.NOM'] = forms['n.ACC'] = [d.n];
     }
+    // mego, twą, swych: short forms of mój, twój, swój, for books and songs. They are read and accepted, but stand below
+    // the table. short: { swoją: 'swą', … }
+    const short = {};
+    if (d.short) {
+      Object.entries(forms).forEach(([k, all]) => all.slice().forEach(w => {
+        const s = w.replace(/oj(?=.)/, '').replace(/oi(?=.)/, 'y');
+        if (s === w || s === 'ma') return;
+        all.push(s); short[w] = s;
+      }));
+    }
     addLex(lemma, {
       pos: 'adj', m: d.m, comp: d.comp || null, sup: d.comp ? 'naj' + d.comp : null,
-      adv: d.adv || null, advM: d.advM || null, note: d.note || '', forms, hidden: !!d.hidden, extra: !!d.extra,
+      adv: d.adv || null, advM: d.advM || null, note: d.note || '', forms, short, hidden: !!d.hidden, extra: !!d.extra,
     });
     if (d.comp && !lex[d.comp]) {
       // comparative: -szy → -si (lepszy → lepsi, ładniejszy → ładniejsi)

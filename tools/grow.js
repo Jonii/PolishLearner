@@ -95,10 +95,12 @@ ${words.length ? `// not in the dictionary: ${words.join(', ')}\n` : ''}${d.out.
 function read(r) {
   const q = question(r);
   if (!fs.existsSync(file(r, '.json'))) { console.log(`${r.id}: no answer yet`); return; }
-  const first = q.clean(json(file(r, '.json'))), then = q.next(first);
+  // The answers go by number. So the numbered sentences are kept: the site may change until the answers come.
+  const kept = file(r, '.sound.json'), solved = fs.existsSync(file(r, '.solved.json'));
+  const first = solved && fs.existsSync(kept) ? json(kept) : q.clean(json(file(r, '.json'))), then = q.next(first);
   if (!then) write(r, first);
-  else if (fs.existsSync(file(r, '.solved.json'))) write(r, then.clean(json(file(r, '.solved.json'))));
-  else { fs.writeFileSync(file(r, '.solve.txt'), onPaper(then)); console.log(`${r.id}: ${first.cards.length} of ${first.cards.length + first.left} are sound; now to be solved: ${file(r, '.solve.txt')}`); }
+  else if (solved) write(r, then.clean(json(file(r, '.solved.json'))));
+  else { fs.writeFileSync(kept, JSON.stringify(first, null, 1)); fs.writeFileSync(file(r, '.solve.txt'), onPaper(then)); console.log(`${r.id}: ${first.cards.length} of ${first.cards.length + first.left} are sound; now to be solved: ${file(r, '.solve.txt')}`); }
 }
 
 async function live(r) {

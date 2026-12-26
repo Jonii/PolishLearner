@@ -128,7 +128,7 @@
     if (!L || !key) return [];
     return nest.members.filter(x => x.i !== it.member && proper(x.w) === proper(me.w)).flatMap(x => {
       const X = PL.openWord(x.w);
-      return X && X.pos === L.pos && X.forms ? X.forms[key] || [] : [];
+      return X && X.pos === L.pos && X.forms ? (X.forms[key] || []).slice(0, 1) : [];
     });
   }
 
@@ -167,7 +167,7 @@
       const keys = PL.keysOf(L.lemma, it.a);
       const sibs = Object.values(PL.LEX).filter(x => x.base === L.base && x.lemma !== L.lemma && x.forms);
       const pool = [];
-      sibs.forEach(x => keys.forEach(k => (x.forms[k] || []).forEach(v => pool.push(v))));
+      sibs.forEach(x => keys.forEach(k => pool.push(...(x.forms[k] || []).slice(0, 1))));
       const got = pickDistinct(pool, n, answers);
       if (got.length >= 2) return got;
     }
@@ -198,8 +198,9 @@
     const own = betweenForms(L, it, prefix, answers, n);
     if (own.length >= n) return own;
     const all = Object.entries(L.forms).filter(([k]) => k !== 'inf' && k !== 'vn' && k !== 'pa' && k !== 'pp' && k !== 'ap');
-    const near = all.filter(([k]) => k.split('.')[0] === prefix).flatMap(([, v]) => v);
-    const far = all.flatMap(([, v]) => v);
+    // The usual form of each cell only: swojego, not swego.
+    const near = all.filter(([k]) => k.split('.')[0] === prefix).flatMap(([, v]) => v.slice(0, 1));
+    const far = all.flatMap(([, v]) => v.slice(0, 1));
     if (/(^| )się( |$)/i.test(it.a)) {      // uczę się: two other forms with się, and this one without it
       const core = it.a.replace(/(^| )(się|nie)(?= |$)/gi, ' ').trim(), dressed = w => it.a.replace(core, w);
       const others = pickDistinct(near.map(dressed), n - 1, answers);

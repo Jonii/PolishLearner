@@ -101,6 +101,7 @@
   function prefixed(k) {
     const out = [];
     PL.PREFIX_SHAPES.filter(p => PL.stampOf(p) && k.startsWith(p) && k.length > p.length + 2).forEach(p => {
+      PL.meet(k.slice(p.length));
       (PL.FORM_INDEX[k.slice(p.length)] || []).forEach(({ lemma, key }) => {
         const L = PL.LEX[lemma];
         if (L.pos !== 'verb' || L.base || (L.hidden && out.length)) return;

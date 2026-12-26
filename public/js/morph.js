@@ -385,6 +385,7 @@
     if (key === 'po') return [{ t: form.slice(0, -1), r: 'root', g: gloss1(L.m) }, { t: form.slice(-1), r: 'end', g: '' }];     // po polsk|u
     const ends = L.pos === 'noun' ? NOUN_END[key] || [''] : /^n\./.test(key) ? [...ADJ_END, 'o'] : ADJ_END;      // t|o, jedn|o, sam|o
     let ref = L.pos === 'noun' ? nounStem(L.lemma, L.g) : adjStem(L.lemma);
+    if (Object.values(L.short || {}).includes(PL.norm(form))) ref = ref.slice(0, -2);      // sw|ą, tw|ego
     // człowiek / ludzie, rok / lata: compare plural forms with the plural stem
     if (L.pos === 'noun' && key.startsWith('pl.') && L.forms['pl.NOM']) {
       const pl = L.forms['pl.NOM'][0];

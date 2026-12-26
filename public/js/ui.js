@@ -99,8 +99,10 @@ const UI = (() => {
 
   /* ── Full tables of one word ── */
 
+  const shortOf = L => [...new Set(Object.values(L.short || {}))];
+  const usual = (L, key) => ((L.forms || {})[key] || []).filter(v => !shortOf(L).includes(v));      // swoją; swą stands below the table
   function cell(L, key, mark, extra = '') {
-    const vals = L.forms && L.forms[key];
+    const vals = L.forms && L.forms[key] && usual(L, key);
     const html = vals ? vals.map(v => word(PL.parts(v, { lemma: L.lemma, key }), L.pos === 'adj' ? '' : '<wbr>')).join('<span class="or"> / </span>') : '<span class="none">–</span>';
     return `<td${key === mark ? ' class="here"' : ''}>${html}${extra}</td>`;
   }
@@ -159,7 +161,7 @@ const UI = (() => {
   // The endings alone, for the narrow margin: every adjective shares them.
   function adjEndings(L, mark) {
     const end = key => {
-      const all = (L.forms[key] || []).map(v => {
+      const all = usual(L, key).map(v => {
         const e = PL.parts(v, { lemma: L.lemma, key }).filter(p => p.r === 'end').map(p => p.t).join('');
         return `<span class="end">${e ? `-${esc(e)}` : '–'}</span>`;
       });
@@ -208,6 +210,7 @@ const UI = (() => {
     if (L.pos === 'pron') return pronTable(L);
     if (L.pos === 'verb') return verbTables(L);
     const extra = [L.comp && `more: ${link(L.comp)}`, L.sup && `most: <span lang="pl" class="pl">${esc(L.sup)}</span>`, L.adv && `adverb: <span lang="pl" class="pl">${esc(L.adv)}</span>`].filter(Boolean);
+    if (shortOf(L).length) extra.push(`short forms, for books and songs: <span lang="pl" class="pl">${shortOf(L).map(esc).join(', ')}</span>`);
     const short = adjShort(L);
     return (short ? `<div class="wide-only">${adjTable(L)}</div><div class="phone-only">${short}</div>` : adjTable(L)) + (extra.length ? `<p class="soft">${cap(extra.join(', '))}</p>` : '');
   }

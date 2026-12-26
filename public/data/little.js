@@ -108,7 +108,7 @@ PL.little({
   cześć: 'hi; bye', dzięki: 'thanks', proszę: 'please; here you are', przepraszam: 'sorry, excuse me', dobranoc: 'good night', hej: 'hey', ojej: 'oh dear',
   hehe: 'ha ha', haha: 'ha ha', oj: 'oh; ouch', ej: 'hey', oh: 'oh', ach: 'oh, ah',
   // whose: before a noun; otherwise these are the pronouns her, him, them
-  jej: 'her', jego: 'his', ich: 'their', swego: 'one’s own', swej: 'one’s own', swym: 'one’s own', swych: 'one’s own', swe: 'one’s own', swą: 'one’s own', swa: 'one’s own',
+  jej: 'her', jego: 'his', ich: 'their',
   // the verb's little companion
   się: 'oneself; each other',
   // shortened in writing, without a dot
