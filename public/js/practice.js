@@ -273,7 +273,8 @@ const Practice = (() => {
   function whyNot(value, picked) {
     const { it } = cur, v = norm(value);
     if (it.type === 'why') return wrongReason(value);
-    if (it.whyNot && it.whyNot[value]) return md(it.whyNot[value]);
+    const known = it.whyNot && Object.keys(it.whyNot).find(k => norm(k) === v);
+    if (known) return md(it.whyNot[known]);
     if (it.type === 'sense') {
       const L = lexOf(it), key = Object.keys(L.forms).find(k => k.includes('.') && PL.formSense(L, k) === value);
       return key ? `That would be ${colour(L.forms[key][0], L.lemma, key)}.` : 'Not this one.';

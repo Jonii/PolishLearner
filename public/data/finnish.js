@@ -186,7 +186,7 @@ PL.finnish({
   'VRB:once': 'Finnish _-ahtaa_ does this: _huutaa, huudahtaa_ *krzyczeć, krzyknąć*; _välkkyä, välähtää_ *błyskać, błysnąć*.',
   'VRB:often': 'Finnish has one verb of this kind, _käydä_: _käyn siellä usein_ is *bywam tam często*. For *jadać* and *sypiać* it needs a word like _yleensä_.',
   'VRB:cause': 'Finnish has an ending for it: _upota, upottaa_ *tonąć, topić*; _riippua, ripustaa_ *wisieć, wieszać*. And both languages plant a tree by making it sit: _istua → istuttaa_, *siedzieć → sadzić*.',
-  'PART:acy': '_lukeva_ is *czytający*, and _lukiessaan_ *czytając*.',
+  'PART:acy': 'This is Finnish _-va, -vä_: _nukkuva_ is *śpiący*, _lukeva_ *czytający*. It can stand before the noun with all that belongs to it in both: _Krakovassa asuva ystävä_ *mieszkający w Krakowie przyjaciel*.',
   'PART:ny': 'This is Finnish _-ttu, -tu_: _suljettu_ *zamknięty*, _paistettu_ *smażony*, _keitetty_ *gotowany*.',
   'PART:ly': 'Finnish has _-nut_ for what has become something: _mädäntynyt omena_ *zgniłe jabłko*. And the *zeszły* in *zeszły rok*, last year, is _mennyt_: gone by.',
   'CMP:compound': 'Here Polish does for once what Finnish does all the time: _postinkantaja_ *listonosz*, _ruuvimeisseli_ *śrubokręt*, _korkkiruuvi_ *korkociąg*. Mostly it prefers an adjective: _talvitakki_ *kurtka zimowa*.',
@@ -219,6 +219,28 @@ PL.finnish({
   'STORY:calendar': 'Finnish months have stories too: _heinäkuu_ is for the hay, _elokuu_ for the harvest, _lokakuu_ for the mud. And _keskiviikko_ is *środa*: the middle of the week, in both.',
   'STORY:borrowed': 'Finnish did the same with Swedish: _penkki, lasi_ and _tuoli_ have long looked Finnish. It has old Slavic loans too: _ikkuna, lusikka_ and _tavara_ are *okno, łyżka* and *towar*.',
   'ROOT:base': 'A Finnish ear is used to this: _vesi, veden, vetinen_ is one word in three coats, like *ręka, rąk, rączka*.',
+});
+
+/* ── Sentences ── */
+
+PL.finnish({
+  'SEN:and': '_mutta_ and _vaan_ are two words in Polish as well: _ei koira vaan susi_ is *nie pies, tylko wilk*. But _ja_ has two to choose from: *i* adds, *a* sets apart.',
+  'SEN:trzeba': 'Finnish leaves the person out in the same way: _pitää ostaa maitoa_ *trzeba kupić mleko*, _täällä ei saa polttaa_ *tu nie wolno palić*, _ei tarvitse maksaa_ *nie trzeba płacić*, _kannattaa yrittää_ *warto spróbować*, _täältä näkee meren_ *stąd widać morze*.',
+  'SEN:order': 'Finnish plays the same game: _Marek söi kakun_ is *Marek zjadł tort*, _kakun söi Marek_ *tort zjadł Marek*. What is new comes last in both.',
+  'SEN:ktory': '_joka_ looks both ways too. The noun before it gives the number, its own half of the sentence the case: _mies, jonka tunnen_ *człowiek, którego znam*, _talo, jossa asun_ *dom, w którym mieszkam*. Polish wants the gender as well.',
+  'SEN:the': 'Finnish has no articles either, and it gets by in the same way: _pöydällä on kirja_ *na stole leży książka*, _kirja on pöydällä_ *książka leży na stole*.',
+  'SEN:zeby': 'The same switch as in Finnish: _haluan tulla_ *chcę przyjść*, but _haluan, että tulet_ *chcę, żebyś przyszedł*. And _ettet_ in _ettet unohda_ carries the person on the joining word, just like *żebyś nie zapomniał*.',
+  'SEN:swoj': '_Hän rakastaa vaimoaan_ is his own wife, *kocha swoją żonę*, and _hän rakastaa hänen vaimoaan_ another man’s, *kocha jego żonę*. But *swój* goes with every person: _rakastan työtäni_ *kocham swoją pracę*.',
+  'SEN:said': 'Finnish keeps the tense too: _hän sanoi, että hän on sairas_ is *powiedział, że jest chory*.',
+  'SEN:to-ze': 'Finnish has a word that keeps the place as well, _se_: _kerro siitä, mitä näit_ *opowiedz o tym, co widziałeś*, _kaikki riippuu siitä, ehdimmekö_ *wszystko zależy od tego, czy zdążymy*.',
+  'SEN:than': 'Two ways here too: _vanhempi kuin veli_ *starszy niż brat*, and with nothing but a case _veljeään vanhempi_ *starszy od brata*. _mitä … sitä_ is *im … tym*, and _mahdollisimman pian_ *jak najszybciej*.',
+  'SEN:when': 'Here the two part ways. Finnish has the present, _kun palaan, soitan_, Polish the future in both halves: *kiedy wrócę, zadzwonię*.',
+  'SEN:niech': 'Finnish has _-koon, -köön_ for it: _odottakoon_ *niech poczeka*, _eläköön!_ *niech żyje!* There it sounds solemn or curt. *niech* is quite ordinary, and with *pan* or *pani* it is polite.',
+  'SEN:pairs': '_ei … eikä_, _joko … tai_ and _sekä … että_: _minulla ei ole aikaa eikä rahaa_ *nie mam ani czasu, ani pieniędzy*, _joko tänään tai huomenna_ *albo dzisiaj, albo jutro*.',
+  'SEN:gdyby': '_-isi-_ stands in both halves, just as *by* does: _jos olisin tiennyt, en olisi tullut_ *gdybym wiedział, nie przyszedłbym*. Only that this *by* leaves the first verb and joins the “if”.',
+  'SEN:passive': '_kauppa suljettiin_ tells what happened: *sklep został zamknięty*. _kauppa on suljettu_ tells how things are: *sklep jest zamknięty*. Who did it stands in front in Finnish, _lapsen maalaama kuva_, and after *przez* in Polish: *obraz namalowany przez dziecko*.',
+  'SEN:vn': '_-minen_ does this in Finnish: _kirjan lukemisen jälkeen_ is *po przeczytaniu książki*, with the book in the genitive both times. _ennen lähtöä_ is *przed wyjściem*.',
+  'SEN:ac': '_lukiessaan_ is *czytając*, and _odottamatta_ *nie czekając*. Finnish can put somebody else there, _Marekin lukiessa_. Polish can’t: both things are done by the same person.',
 });
 
 /* ── Small words ── */

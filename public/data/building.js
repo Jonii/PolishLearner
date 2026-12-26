@@ -142,8 +142,8 @@ PL.rules('building', 'VRB', {
 });
 
 PL.rules('building', 'PART', {
-  'PART:acy': { o: 31, f: 2, t: '*-ący* (…-ing) and *-ąc* (while …-ing)',
-    x: 'From the “they” form of an imperfective verb: *czytają → czytający* (reading, an adjective), *czytając* (while reading). *Śpiąca Królewna* = Sleeping Beauty; *latający talerz* = flying saucer; *Idąc do pracy, kupiłem gazetę* = walking to work, I bought a paper.' },
+  'PART:acy': { o: 31, f: 2, t: '*-ący*: who or what is doing it',
+    x: 'From the “they” form of an imperfective verb, with the endings of an adjective: *biegną → biegnący* (running), *śpiewają → śpiewający* (singing). Where English says “who” or “that”, Polish often has this one word: *dzieci śpiewające w chórze* (the children who sing in the choir). It can stand for the person as well: *głosujący* is a voter, *uczący się* a learner. Without the *-y* it is “while doing it”: *biegnąc*.' },
   'PART:ny': { o: 32, f: 2, t: '*-ny, -ony, -ty*: done (passive)',
     x: 'What has been done to something: *przeczytany* (read), *zrobiony* (made), *zamknięty* (closed), *otwarty* (open), *zmęczony* (tired, “worn out”). In the kitchen: *pieczony* (roast), *smażony* (fried), *gotowany* (boiled).' },
 });
@@ -741,8 +741,14 @@ PL.nest({
     ['śpiący', 'śpi|-ący', 'sleeping; sleepy', 'PART:acy', 'spać', { pos: 'adj', n: '*Śpiąca Królewna* = Sleeping Beauty. *Jestem śpiący* = I’m sleepy.' }],
     ['latający', 'lat|-ający', 'flying', 'PART:acy', 'latać', { pos: 'adj', n: '*latający talerz* = flying saucer.' }],
     ['pracujący', 'prac|-ujący', 'working', 'PART:acy', 'pracować', { pos: 'adj' }],
-    ['idąc', 'id|-ąc', 'while walking, on the way', 'PART:acy', 'iść', { pos: 'adv', ex: [['{Idąc} do pracy, kupiłem gazetę.', 'On my way to work, I (m.) bought a paper.']] }],
-    ['czytając', 'czyt|-ając', 'while reading', 'PART:acy', 'czytać', { pos: 'adv' }],
+    ['interesujący', 'interes|-ujący', 'interesting', 'PART:acy', 'interesować', { pos: 'adj', fm: 'to interest', lit: 'that interests', ex: [['To był bardzo {interesujący} wykład.', 'It was a very interesting lecture.']] }],
+    ['męczący', 'męcz|-ący', 'tiring', 'PART:acy', 'męczyć', { pos: 'adj', fm: 'to tire', lit: 'that tires', ex: [['Miałam {męczący} dzień.', 'I’ve had a tiring day. (a woman)']] }],
+    ['niepalący', 'nie-|pal|-ący', 'non-smoking; non-smoker', 'PART:acy', 'palić', { pos: 'adj', fm: 'to smoke; to burn', p: 'not', lit: 'not smoking', ex: [['Czy to jest pokój dla {niepalących}?', 'Is this a non-smoking room?']] }],
+    ['wierzący', 'wierz|-ący', 'believing; a believer', 'PART:acy', 'wierzyć', { pos: 'adj', fm: 'to believe' }],
+    ['tonący', 'ton|-ący', 'drowning, sinking', 'PART:acy', 'tonąć', { pos: 'adj', fm: 'to sink, drown', n: '*Tonący brzytwy się chwyta*: a drowning man clutches at a razor. In English it is a straw.' }],
+    ['płaczący', 'płacz|-ący', 'crying, weeping', 'PART:acy', 'płakać', { pos: 'adj', fm: 'to cry', n: '*wierzba płacząca* = weeping willow.' }],
+    ['idąc', 'id|-ąc', 'while walking, on the way', 'SEN:ac', 'iść', { pos: 'adv', ex: [['{Idąc} do pracy, kupiłem gazetę.', 'On my way to work, I (m.) bought a paper.']] }],
+    ['czytając', 'czyt|-ając', 'while reading', 'SEN:ac', 'czytać', { pos: 'adv' }],
     ['zamknięty', 'zamknię|-ty', 'closed, shut', 'PART:ny', 'zamknąć', { pos: 'adj', ex: [['Sklep jest dziś {zamknięty}.', 'The shop is closed today.']] }],
     ['otwarty', 'otwar|-ty', 'open', 'PART:ny', 'otworzyć', { pos: 'adj', n: 'An irregular participle: *otworzyć → otwarty*.' }],
     ['zmęczony', 'zmęcz|-ony', 'tired', 'PART:ny', 'zmęczyć', { pos: 'adj', fm: 'to tire out', lit: 'tired out' }],

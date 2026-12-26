@@ -229,11 +229,12 @@
   const OPENS = /^(że|bo|gdy|jeśli|jeżeli|ponieważ|chociaż|choć|zanim|czy|gdzie|kiedy|jak|skąd|dokąd|dlaczego|ile|(że|a|gdy)by(m|ś|śmy|ście)?)$/;
   function markClauses(words) {
     const verb = x => x.readings.some(r => finite(r) || r.key === 'inf');
+    const which = x => x.readings.some(r => r.word === 'który'), noun = x => x.readings.some(r => r.pos === 'noun');
     let said = false;      // a verb since the clause began
     words.forEach((x, i) => {
       if (x.breaks) said = false;
       const at = i > 0 && !x.breaks && words[i - 1].readings[0].kind === 'prep' ? i - 1 : i, prev = words[at - 1];
-      if (said && prev && !words[at].breaks && (OPENS.test(PL.norm(x.t)) || x.readings.some(r => /^(kto|co|jaki|który|czyj)$/.test(r.word || '')))) {
+      if ((said || (prev && which(x) && noun(prev))) && prev && !words[at].breaks && (OPENS.test(PL.norm(x.t)) || x.readings.some(r => /^(kto|co|jaki|który|czyj)$/.test(r.word || '')))) {
         let j = i + 1;
         while (j < words.length && !words[j].breaks && !verb(words[j])) j++;
         if (j < words.length && !words[j].breaks) { words[at].breaks = true; said = false; }
@@ -244,12 +245,17 @@
 
   // The only word of its clause that could be a verb probably is one: Mamy mały domek; Czy może mi pan pomóc?
   // And where there is none, the only infinitive: Jak dojść do dworca?
+  // After który or że there has to be one: o których wolę nie mówić, które piekła mama.
+  const WANTS_A_VERB = /^(że|bo|gdy|jeśli|jeżeli|ponieważ|gdyż|skoro|zanim|kiedy)$/, NO_VERB_NEEDED = /^(to|trzeba|można|warto|wolno|widać|słychać|brak|by)$/;
   function markSoleVerbs(words) {
     let clause = [];
     const isInf = r => r.key === 'inf';
     const close = () => {
       const could = clause.filter(x => x.readings.some(finite)), inf = clause.filter(x => x.readings.some(isInf));
       if (could.length === 1) could[0].soleVerb = finite;
+      const first = clause[0] && clause[0].readings[0].kind === 'prep' ? clause[1] : clause[0];
+      if (could.length === 1 && first && first !== could[0] && (WANTS_A_VERB.test(PL.norm(first.t)) || first.readings.some(r => r.word === 'który'))
+        && !clause.some(x => x.readings[0].kind === 'guess' || !x.readings[0].word || x.readings.some(r => r.key === 'imps') || NO_VERB_NEEDED.test(PL.norm(x.t)))) could[0].must = true;
       else if (!could.length && inf.length === 1) inf[0].soleVerb = isInf;
       clause = [];
     };
@@ -382,7 +388,7 @@
           if (r.word === 'ono' && c === 'ACC') s -= 0.3;                                                        // je: them, more often than it
           if (verb && c === 'NOM') s -= mismatch(verb.readings[0], r);
         }
-        if (isVerb(r)) s += (gov ? -3 : verb || r.key === 'inf' ? 0.2 : 1.2) + (x.soleVerb && x.soleVerb(r) ? 2 : 0);
+        if (isVerb(r)) s += x.must && finite(r) ? 12 : (gov ? -3 : verb || r.key === 'inf' ? 0.2 : 1.2) + (x.soleVerb && x.soleVerb(r) ? 2 : 0);
         if (isVerb(r) && nextUp && PL.norm(nextUp.t) === 'się') s += 2;
         if (r.key === 'inf' && verb && MODAL.test(verb.readings[0].word || '')) s += 2;      // nie mogę odkryć
         if (k === 'proszę') s += (r.kind === 'little') === !(nextUp && ASKED_FOR.test(PL.norm(nextUp.t))) ? 3 : -3;      // please; but proszę o ciszę, proszę cię
@@ -428,6 +434,7 @@
     agree(words);
     subjects(words);
     objects(words);
+    objectFirst(words);
     // dwie paczki: the number stands in the case of its noun
     words.forEach((x, i) => {
       const r = x.readings[0], n = (isFew(r) || isNumber(r)) && words.slice(i + 1, i + 4).find((y, k, l) => y.readings[0].pos === 'noun' && !l.slice(0, k + 1).some(z => z.breaks));
@@ -473,6 +480,31 @@
     });
   }
 
+  // Obiad ugotowała babcia: what looks like a subject cannot be one if the verb has another gender, or if somebody else
+  // in the sentence can be nothing but the subject.
+  function objectFirst(words) {
+    words.forEach((V, i) => {
+      const v = V.readings[0], [, num, g] = /^(?:pres|past|fut|cond)\.3(sg|pl)(?:\.(.))?/.exec(v.key || '') || [];
+      if (!num || !v.word || !PL.takesObject(v.word) || sieBy(words, i)) return;
+      const from = i - words.slice(0, i + 1).reverse().findIndex(y => y.breaks), end = words.findIndex((y, k) => k > i && y.breaks);
+      const before = words.slice(from > i ? 0 : from, i), clause = before.concat(words.slice(i + 1, end < 0 ? undefined : end));
+      const isNoun = y => y.readings[0].pos === 'noun' && !y.had.gov, sort = y => slotFor(y.readings[0]);
+      const either = y => y.readings.find(r => r.word === y.readings[0].word && r.pos === 'noun' && caseIn(r) === 'ACC' && (r.key || '').split('.')[0] === (y.readings[0].key || '').split('.')[0]);
+      if (clause.some(y => !y.had.gov && nominal(y.readings[0]) && caseIn(y.readings[0]) === 'ACC' && !howLong(y.readings[0]))) return;
+      const could = y => caseIn(y.readings[0]) === 'NOM' && !mismatch(v, y.readings[0]) && (!g || (num === 'pl' ? sort(y) === g : sort(y) === g)) && (num === 'pl') === /^[pv]$/.test(sort(y));
+      before.forEach((x, k) => {
+        if (!isNoun(x) || caseIn(x.readings[0]) !== 'NOM' || !either(x) || isTime(x.readings[0])) return;
+        if ([before[k - 1], before[k + 1]].some(y => y && AND.test(PL.norm(y.t)))) return;      // Pies i kot jedzą.
+        const doer = clause.find(y => y !== x && isNoun(y) && could(y) && !either(y));
+        if (!doer && (!g || could(x) || num === 'pl')) return;
+        const acc = either(x);
+        acc.score = x.readings[0].score + 1;
+        rank(x);
+        clause.filter(y => y.with === x).forEach(y => { const r = y.readings.find(z => z.word === y.readings[0].word && caseIn(z) === 'ACC' && (z.slot || z.key).split('.')[0] === slotFor(acc)); if (r) { r.score = y.readings[0].score + 1; rank(y); } });
+      });
+    });
+  }
+
   const rank = x => x.readings.sort((a, b) => b.score - a.score);
 
   // An adjective and the noun beside it stand in the same case, number and gender.
@@ -481,7 +513,7 @@
   function agree(words) {
     const isAdj = r => r.pos === 'adj' && !!(r.slot || r.key), isNoun = r => r.pos === 'noun';
     words.forEach((N, i) => {
-      if (!N.readings.some(isNoun)) return;
+      if (N.must || !N.readings.some(isNoun)) return;
       // the adjectives before it, past other adjectives and numbers (moje dwie młodsze siostry), and one after it
       const near = [];
       for (let j = i; j > 0 && !words[j].breaks && (words[j - 1].readings.some(isAdj) || counts(words[j - 1].readings[0])); j--) if (words[j - 1].readings.some(isAdj)) near.push(words[j - 1]);
@@ -718,18 +750,20 @@
     for (let i = tokens.length - 1, mark = ''; i >= 0; i--) if (tokens[i].readings) tokens[i].mark = mark; else mark = (/[.!?…]/.exec(tokens[i].t) || [/\n/.test(tokens[i].t) ? '' : mark])[0];
     // poważnym, ogólnoświatowym problemem: two adjectives of one noun, no new clause
     words.forEach((x, i) => {
-      const N = x.gap === ',' && i && words.slice(i).find(y => !y.readings.some(r => r.pos === 'adj'));
+      const N = x.gap === ',' && i && !x.readings.some(r => r.word === 'który') && words.slice(i).find(y => !y.readings.some(r => r.pos === 'adj'));
       const cells = y => y.readings.filter(r => r.pos === 'adj').map(r => r.slot || r.key);
       if (N && !words.slice(i + 1, words.indexOf(N) + 1).some(y => y.breaks) && N.readings.some(r => r.pos === 'noun') && cells(words[i - 1]).some(c => cells(x).includes(c))) x.breaks = false;
     });
     markClauses(words);
     const frozen = markFixed(words);
     score(words);
+    PL.relate(words);
     theMore(words);
     reflexives(words);
     settlePrepositions(words);
     askers(words);
     PL.senses(words);
+    PL.joints(words);
     const phrases = phrasesIn(words);
     frozen.forEach(({ e, i }) => {
       const [from, to] = [words[i], words[i + e.words.length - 1]];
@@ -816,13 +850,14 @@
       const rest = PL.parts(x.t.slice(r.prefix.length), { lemma: r.base, key: r.key });
       return [{ t: x.t.slice(0, r.prefix.length), r: 'pfx', g: PL.AFFIX[`${r.prefix}-`] || '' }, ...rest];
     }
-    return PL.parts(x.t, { lemma: r.word, key: r.key, eg: x.eg || '', moved: x.moved, held: !!(x.had && x.had.gov), ...(r.member ? { nest: r.member.nest, member: r.member.i } : {}) });
+    const root = ps => (x.root ? ps.map(p => (p.r === 'root' ? { ...p, g: x.root } : p)) : ps);      // whose, his own: see joints.js
+    return root(PL.parts(x.t, { lemma: r.word, key: r.key, eg: x.eg || '', moved: x.moved, held: !!(x.had && x.had.gov), ...(r.member ? { nest: r.member.nest, member: r.member.i } : {}) }));
   }
 
   Object.assign(PL, {
     analyze, readingParts: partsOf, LITTLE, PREP, isMotion: w => MOVES.test(w || ''),
     // What kind of reading is it? For what else looks at texts (why.js, proof.js).
-    is: { nominal, verb: isVerb, finite, passes, counts, number: isNumber, caseOf: caseIn, time: isTime },
+    is: { nominal, verb: isVerb, finite, passes, counts, number: isNumber, caseOf: caseIn, time: isTime, slotOf: slotFor },
     prepositions: map => Object.assign(PREP, map),
     little: map => Object.assign(LITTLE, map),
     abbreviations: map => { Object.assign(LITTLE, map); Object.keys(map).forEach(w => SHORT.add(w)); },

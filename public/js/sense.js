@@ -338,5 +338,6 @@
     return out;
   }
 
+  Object.assign(PL.is, { around, best, lemma, more, most });      // for joints.js
   Object.assign(PL, { senses, idioms, sayings, compounds, expressions });
 })();

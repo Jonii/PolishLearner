@@ -133,6 +133,27 @@
   }
 
   const PREPOSITIONS = ['na', 'o', 'za', 'w', 'z', 'od', 'do', 'nad', 'przed', 'po'];
+  // Some forms have better neighbours than the rest of their own table.
+  function betweenForms(L, it, kind, answers, n) {
+    const f = k => (L.forms[k] || []).slice(0, 1), pick = (list, m = n) => pickDistinct(list, m, answers);
+    if (kind === 'pp') {      // napisana: the other endings of the participle
+      const w = f('pp')[0] || '';
+      return pick([w, w.replace(/y$/, 'a'), w.replace(/y$/, 'e'), w.replace(/ony$/, 'eni').replace(/ny$/, 'ni').replace(/ty$/, 'ci')]);
+    }
+    if (kind === 'vn') {      // przed pójściem: the infinitive, and other cases of the noun
+      const w = (f('vn')[0] || '').replace(/e$/, '');
+      return f('inf').concat(pick([`${w}e`, `${w}a`, `${w}u`, `${w}em`], n - 1));
+    }
+    if (kind === 'ap') return pick(['pa', 'inf', 'pres.3pl', 'fut.3pl'].flatMap(f));      // patrząc: patrzący, patrzeć, patrzą
+    const who = kind === 'past' && !/(^| )będ/i.test(it.pre) && PL.movedIn(it);
+    if (who) {      // żebyś był: the person a second time (byłeś), "would" a second time (byłbyś), and the plain tenses
+      const [, num, g] = /^past\.\d(sg|pl)\.(.)/.exec(PL.cellOf(it)) || [];
+      const twice = who === '3' ? [] : f(`past.${who}${num}.${g}`), rest = [`cond.${who}${num}.${g}`, `pres.${who}${num}`, `fut.${who}${num}`, 'inf'].flatMap(f);
+      return twice.concat(pick(rest, n - twice.length));
+    }
+    return [];
+  }
+
   function clozeDistractors(it, n) {
     const answers = [it.a].concat(it.alt || [], it.also || []);
     if (it.opts && it.opts.length) return pickDistinct(it.opts, n, answers);
@@ -174,6 +195,8 @@
     const keys = PL.keysOf(L.lemma, it.a);
     const first = keys[0] || '';
     const prefix = first.split('.')[0];
+    const own = betweenForms(L, it, prefix, answers, n);
+    if (own.length >= n) return own;
     const all = Object.entries(L.forms).filter(([k]) => k !== 'inf' && k !== 'vn' && k !== 'pa' && k !== 'pp' && k !== 'ap');
     const near = all.filter(([k]) => k.split('.')[0] === prefix).flatMap(([, v]) => v);
     const far = all.flatMap(([, v]) => v);

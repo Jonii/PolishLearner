@@ -82,7 +82,7 @@ test('a missed exercise comes back soon, and stays until it is answered cleanly'
 test('practice mixes: every section shows up, and no rule follows itself', () => {
   const L = learner();
   const seen = play(L, 300, () => (Math.random() < 0.8 ? 'clean' : 'wrong'));
-  assert.equal(new Set(seen.map(c => c.rule.module)).size, 5);
+  assert.equal(new Set(seen.map(c => c.rule.module)).size, L.PL.MODULES.length);
   let repeats = 0;
   seen.forEach((c, i) => { if (i && !c.again && !seen[i - 1].again && c.rule.id === seen[i - 1].rule.id) repeats++; });
   assert.ok(repeats <= 3, `${repeats} immediate repeats`);
@@ -101,7 +101,7 @@ test('choosing one section practises that section only', () => {
 
 test('the last section cannot be switched off', () => {
   const L = learner();
-  ['cases', 'verbs', 'prefixes', 'building'].forEach(m => assert.equal(L.SRS.setModule(m, false), false));
+  L.PL.MODULES.map(m => m.id).filter(m => m !== 'small').forEach(m => assert.equal(L.SRS.setModule(m, false), false));
   assert.equal(L.SRS.setModule('small', false), true);
   play(L, 10).forEach(c => assert.equal(c.rule.module, 'small'));
 });

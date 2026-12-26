@@ -131,14 +131,15 @@
     const b = parseBlank(d.s);
     if (!b) { PL.warn(`${rule}: no {blank} in "${d.s}"`); return null; }
     [d.lem, d.cue].forEach(w => { if (w && !PL.LEX[bare(w)] && !PL.LEX[w]) PL.openWord(w); });      // the dictionary may have it
-    const alt = b.alt.concat(d.alt || []);
+    const alt = b.alt.concat(d.alt || []), o = (d.o || []).map(x => [].concat(x));
     const it = {
       type: 'cloze', fmt: 'type', rule,
       cue: d.cue || '', lemma: d.lem || d.cue || '',
       pre: b.pre, a: b.a, alt, post: b.post,
-      tr: d.t || '', note: d.n || '', c: d.c || null, num: d.num || null, opts: d.o || null,
+      tr: d.t || '', note: d.n || '', c: d.c || null, num: d.num || null, opts: o.length ? o.map(x => x[0]) : null,
       hand: true,
     };
+    if (o.some(x => x[1])) it.whyNot = Object.fromEntries(o.filter(x => x[1]));      // the mistakes one is bound to make
     if (d.q) it.q = d.q;
     if (d.also) it.also = d.also;      // right too, but not what the card is about
     // For the rules on się: what it says here, if not what the rule says; no question about it; reasons one could argue for
@@ -268,7 +269,9 @@
     const cueL = PL.LEX[it.cue];
     const answers = [it.a].concat(it.alt);
     answers.forEach(ans => {
-      const owners = lemmasOf(ans);
+      let owners = lemmasOf(ans);
+      // zaproszeni, do zrobienia: declined participles and verbal nouns are looked up as they are needed
+      if (ans === it.a && cueL && !owners.includes(cueL.lemma)) { PL.meet(verbIn(ans)); owners = lemmasOf(ans); }
       if (!owners.length) {
         // An alternative may be any Polish word; tools/check-content.js looks those up.
         if (ans === it.a && (cueL || PL.LEX[it.lemma])) PL.warn(`${it.rule}: "${ans}" is not a known form (cue "${it.cue}") in "${it.pre}{…}${it.post}"`);
@@ -352,9 +355,13 @@
 
   // The form in question: what the learner produces, or what the card asks about.
   // Would this text give the card away? It does if an answer stands in it, or the word the card asks about.
+  // Not if it names another of the choices too: "*i* adds, *a* sets apart" helps, and leaves the choosing to the learner.
   function tells(text, it) {
-    const said = ` ${PL.norm(text.replace(/[*_→]/g, ' '))} `;
-    return [it.a, ...(it.alt || []), it.word, wordOf(it)].some(w => w && said.includes(` ${PL.norm(w)} `));
+    const said = ` ${PL.norm(text.replace(/[*_→]/g, ' '))} `, has = w => !!w && said.includes(` ${PL.norm(w)} `);
+    const mine = [it.a, ...(it.alt || []), it.word, wordOf(it)];
+    if (!mine.some(has)) return false;
+    const L = PL.LEX[it.lemma], others = (it.opts || []).concat(it.type === 'cloze' && L && /^(adj|pron)$/.test(L.pos) ? Object.values(L.forms).flat() : []);
+    return !others.some(w => has(w) && !mine.some(m => m && PL.norm(m) === PL.norm(w)));
   }
 
   function wordOf(it) {
@@ -374,7 +381,7 @@
     if (!L || !L.forms) return null;
     const keys = keysOf(L.lemma, wordOf(it)), cs = memberOf(it) ? null : caseOf(it);
     if (it.cell) return it.cell;
-    if (!cs && L.pos !== 'verb' && keys.length > 1 && (it.pre || it.post)) return cellInSentence(it, L.lemma) || keys[0];
+    if (!cs && (L.pos !== 'verb' || /^(p[pa]|vn)\./.test(keys[0])) && keys.length > 1 && (it.pre || it.post)) return cellInSentence(it, L.lemma) || keys[0];
     const num = it.num || PL.RULES[it.rule].num;
     const fits = keys.filter(k => (!cs || k.split('.').pop() === cs) && (!num || k.startsWith(`${num}.`)));
     return fits[0] || keys[0] || null;
@@ -389,6 +396,13 @@
   function tokenOf(it) {
     let at = 0;
     return PL.analyze(`${it.pre}${wordOf(it)}${it.post}`).tokens.find(t => { const hit = at >= it.pre.length; at += t.t.length + (t.dot || '').length; return hit && t.readings; });
+  }
+
+  // żebyś przyszedł, będzie grał: the word before the -ł form says who and when.
+  const SAYS_WHEN = /(^|[ „])(ż?eby|aby|gdyby|jakby|oby|by|będ)\p{L}*/iu;
+  function movedIn(it) {
+    if (!SAYS_WHEN.test(it.pre || '') || !/^past\./.test(cellOf(it) || '')) return null;
+    return (tokenOf(it) || {}).moved || null;
   }
 
   // What the case ending stands for in this sentence: "after do", or the rule's own gloss.
@@ -409,7 +423,7 @@
     const [, before = '', w, after = ''] = /^((?:się|sobie) (?:nie )?|byle )?(.+?)( (?:się|sobie))?$/.exec(form);
     const rule = PL.RULES[it.rule];
     const aside = t => (t ? [{ t, r: 'aside', g: t === 'byle ' ? PL.AFFIX.byle : rule.about && /się/.test(t) ? it.sie || rule.eg : '' }] : []);
-    return aside(before).concat(PL.parts(w, { lemma: lemmaOf(it), key: it.ipf ? null : cellOf(it), eg: rule.about ? '' : endingSense(it) }), aside(after));
+    return aside(before).concat(PL.parts(w, { lemma: lemmaOf(it), key: it.ipf ? null : cellOf(it), eg: rule.about ? '' : endingSense(it), moved: movedIn(it) }), aside(after));
   }
 
   // A meaning short enough to stand under a word: 'to go (on foot), walk — now' → 'to go (on foot)'.
@@ -754,6 +768,6 @@
   Object.assign(PL, {
     compile, ITEMS, ITEM, BY_RULE, FORM_INDEX, NEST, MEMBER, indexForms,
     patternFor, formsOf, keysOf, lemmasOf, derivesFrom, parseBlank, nontrivial, meaningOf,
-    caseOf, cellOf, wordOf, tells, cardParts, brief, addOwn, dropOwn, clearOwn,
+    caseOf, cellOf, wordOf, tells, cardParts, movedIn, brief, addOwn, dropOwn, clearOwn,
   });
 })();

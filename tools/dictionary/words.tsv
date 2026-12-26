@@ -2444,6 +2444,7 @@ mianować	verb both	to appoint, name (to a post)	miano	-	-
 mianowicie	conj	namely, that is	-	-	-
 miara	noun f	measure, measurement; extent	-	-	-
 miasteczko	noun n	small town	miasto	-	-
+miauczeć	verb ipf	to miaow	-	zamiauczeć	-
 Michał	noun m1	a first name	-	-	-
 miecz	noun m3	sword	-	-	-
 miedź	noun f	copper	-	-	-
@@ -4404,6 +4405,7 @@ puchnąć	verb ipf	to swell	-	spuchnąć	-
 pudełko	noun n	box, small box	pudło	-	-
 puder	noun m3	powder	-	-	-
 pudło	noun n	box; (at shooting) a miss	-	-	-
+pukać	verb ipf	to knock (at a door)	-	zapukać	-
 pula	noun f	pool, pot (of money, prizes)	-	-	-
 puls	noun m3	pulse	-	-	-
 pułapka	noun f	trap, snare	-	-	-
@@ -5350,6 +5352,7 @@ szczególny	adj	special, particular	szczegół	-	-
 szczegół	noun m3	detail	-	-	-
 szczegółowo	adv	in detail	szczegółowy	-	-
 szczegółowy	adj	detailed	szczegół	-	-
+szczekać	verb ipf	to bark	-	zaszczekać	-
 szczenię	noun n	pup, puppy	-	-	!
 szczepić	verb ipf	to vaccinate; to graft (a plant)	-	zaszczepić	-
 szczepienie	noun n	vaccination	szczepić	-	-
@@ -6728,6 +6731,7 @@ zameldować	verb pf	to report; to register (an address)	meldować	meldować	-
 zameldowanie	noun n	registration of residence	zameldować	-	-
 zamiar	noun m3	intention, plan	zamierzać	-	-
 zamiatać	verb ipf	to sweep	zamieść	zamieść	-
+zamiauczeć	verb pf	to miaow, give a miaow	miauczeć	miauczeć	-
 zamierzać	verb ipf	to intend, to be going to	-	-	-
 zamieszać	verb pf	to stir, to mix; to involve (in: w)	mieszać	mieszać	:done
 zamieszanie	noun n	confusion, commotion	zamieszać	-	-
@@ -6799,6 +6803,7 @@ zaprzestać	verb pf	to stop, to cease	przestać	zaprzestawać	:done
 zaprzestawać	verb ipf	to stop, to cease	zaprzestać	zaprzestać	-
 zaprzyjaźniać	verb ipf	(się) to make friends	zaprzyjaźnić	zaprzyjaźnić	-
 zaprzyjaźnić	verb pf	(się) to make friends (with: z)	przyjaźnić	zaprzyjaźniać	:starting
+zapukać	verb pf	to knock (at a door)	pukać	pukać	-
 zapytanie	noun n	query, inquiry	zapytać	-	-
 zaraza	noun f	plague, pestilence, epidemic	zarazić	-	-
 zarazem	part	at the same time, also	razem	-	-
@@ -6860,6 +6865,7 @@ zasygnalizować	verb pf	to signal	sygnalizować	sygnalizować	-
 zasypać	verb pf	to cover, to bury (in snow, questions)	sypać	zasypywać	:all over
 zasypiać	verb ipf	to fall asleep	zasnąć	zasnąć	!
 zasypywać	verb ipf	to cover, to bury (in snow, questions)	zasypać	zasypać	-
+zaszczekać	verb pf	to bark, give a bark	szczekać	szczekać	-
 zaszczepić	verb pf	to vaccinate; to graft (a plant)	szczepić	szczepić	-
 zaszczyt	noun m3	honour, privilege	-	-	-
 zaszkodzić	verb pf	to harm, to damage, to be bad for	szkodzić	szkodzić	-
@@ -7230,3 +7236,5 @@ Zyta	noun f	a woman’s name	-	-	-
 żywo	adv	briskly, vividly; live (in: na żywo)	żywy	-	-
 żywopłot	noun m3	hedge	-	-	-
 żywot	noun m3	life (literary)	żyć	-	żyw|-ot
+Tom	noun m1	a man’s name	-	-	-
+szczękać	verb ipf	to clatter, clank; to chatter (of teeth)	-	-	-

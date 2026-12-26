@@ -357,7 +357,7 @@
     else if (L && L.forms) {
       const key = ctx.key || (PL.keysOf(L.lemma, form)[0] || null);
       if (key) {
-        if (L.pos === 'verb') out = verbParts(L, key, form, home, mem, ctx.moved);
+        if (L.pos === 'verb') out = verbParts(L, key, form, home, mem, ctx);
         else if (L.pos === 'noun' || L.pos === 'adj') out = nominalParts(L, key, form, home, mem, ctx);
         else out = (L.num && numberParts(L, key, form, mem, ctx)) || [{ t: form, r: 'root', g: pronounGloss(L, ctx.held && key !== 'NOM' ? 'ACC' : key) }];
       }
@@ -446,17 +446,17 @@
     return out;
   }
 
-  function verbParts(L, key, form, home, mem, moved) {
-    const { pre, rest } = peel(form, L);
+  function verbParts(L, key, form, home, mem, ctx) {
+    const { pre, rest } = peel(form, L), { moved, eg } = ctx;
     const B = pre.length ? plainVerb(L) : L;
     const plain = pre.length ? stripKnown(B) : bare(B.lemma);
     const g = rootGloss(L, B, home, mem);
     const [t, person] = key.split('.');
     const out = pre.map((p, i) => ({ t: p, r: 'pfx', g: prefixGloss(p, mem, i, L) }));
     const cutStem = x => stemParts(x, plain, g, mem, home, pre.length > 0);
-    if (person && t in SUFFIX) return out.concat(declinedParts(rest, t, key.slice(t.length + 1), cutStem));
+    if (person && t in SUFFIX) return out.concat(declinedParts(rest, t, key.slice(t.length + 1), cutStem, eg));
     const stem = x => out.push(...cutStem(x));
-    const end = (x, eg) => out.push({ t: x, r: 'end', g: eg });
+    const end = (x, g) => out.push({ t: x, r: 'end', g });
     const ends = x => rest.endsWith(x) && rest.length > x.length;
 
     if (L.now) {      // powin|na|m
@@ -506,17 +506,17 @@
     stem(rest.slice(0, rest.length - m[0].length));
     const v = /[ey]$/.test(m[0]) ? m[0].slice(-1) : '';
     out.push({ t: v ? m[0].slice(0, -1) : m[0], r: 'sfx', g: sg });
-    if (v) end(v, '');
+    if (v) end(v, t === 'vn' ? eg || '' : eg === undefined ? '' : caseGloss({ pos: 'adj' }, 'm.NOM', {}));      // on its own a dictionary form, in a sentence "masc."
     return out;
   }
 
   // zrobi|on|ego, czytaj|ąc|ej, czyta|ni|em: the participle's or verbal noun's suffix, then an ending.
   const SUFFIX = { pp: /(on|en|n|t|c)$/, pa: /(ąc)$/, vn: /(eni|ni|ci|eń|ń|ć)$/ };
-  function declinedParts(rest, t, cell, cutStem) {
+  function declinedParts(rest, t, cell, cutStem, eg) {
     const noun = t === 'vn', ends = noun ? NOUN_END[cell] : ADJ_END;
     const end = ends.filter(e => rest.endsWith(e)).sort((a, b) => b.length - a.length).find(e => SUFFIX[t].test(rest.slice(0, rest.length - e.length))) || '';
     const body = rest.slice(0, rest.length - end.length), m = SUFFIX[t].exec(body);
-    const say = caseGloss({ pos: noun ? 'noun' : 'adj' }, cell, {});
+    const say = caseGloss({ pos: noun ? 'noun' : 'adj' }, cell, { eg });
     if (!m) return cutStem(rest);
     return cutStem(body.slice(0, m.index)).concat({ t: m[0], r: 'sfx', g: t === 'pp' ? '…-ed' : '…-ing' }, end || say ? { t: end, r: 'end', g: say } : []);
   }
