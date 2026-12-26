@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   data/dictionary.js — 6587 more common words, and tables for
+   data/dictionary.js — 6593 more common words, and tables for
    the 1046 family words that had none
 
    Written by tools/dictionary/build.py. Do not change it by hand:
@@ -74,9 +74,9 @@ vipf|ć|m sz 0 my cie ją|j jmy jcie|ł ła ło li ły|nie|ny|-|jąc
 nm3|0|0 u owi 0 em u u|e i om e ami ach e
 vpf|zić|zę zisz zi zimy zicie zą|ź źmy źcie|ził ziła ziło zili ziły|zenie|zony
 nm3|0|0 a owi 0 em ie ie|y ów om y ami ach y
+nn|ko|ko ka ku ko kiem ku ko|ka ek kom ka kami kach ka
 nm3|0|0 a owi 0 em u u|e y om e ami ach e
 nm3|0|0 u owi 0 em u u|e ów om e ami ach e
-nn|ko|ko ka ku ko kiem ku ko|ka ek kom ka kami kach ka
 a|ły li
 vipf|ywać|uję ujesz uje ujemy ujecie ują|uj ujmy ujcie|ywał ywała ywało ywali ywały|ywanie|ywany|ujący|ując
 vpf|cić|cę cisz ci cimy cicie cą|ć ćmy ćcie|cił ciła ciło cili ciły|cenie|cony
@@ -108,12 +108,12 @@ vpf|yć|ę ysz y ymy ycie ą|0 my cie|ył yła yło yli yły
 nm3|st|st stu stowi st stem ście ście|sty stów stom sty stami stach sty
 nm1|0|0 a owi a em u u|e ów om ów ami ach e
 nm3|ój|ój oju ojowi ój ojem oju oju|oje ojów ojom oje ojami ojach oje
+a|sty ści stszy
 vipf|ć|m sz 0 my cie ją|j jmy jcie|ł ła ło li ły|nie
 a|ony eni
 npt|y||y ów om y ami ach y
 nm2|0|0 a owi a em ie ie|y ów om y ami ach y
 nf|oda|oda ody odzie odę odą odzie odo|ody ód odom ody odami odach ody
-a|sty ści stszy
 vipf|ować|uję ujesz uje ujemy ujecie ują|uj ujmy ujcie|ował owała owało owali owały|owanie|-|-|ując
 vpf|nić|nię nisz ni nimy nicie nią|ń ńmy ńcie|nił niła niło nili niły|nienie|niony
 vpf|yć|ę ysz y ymy ycie ą|0 my cie|ył yła yło yli yły|enie
@@ -152,6 +152,7 @@ a|sny śni
 q|ście|ście;x/stu;v stu stu ście;x/stu;v stu/stoma stu ście;x/stu;v
 nm1|0|0 a owi a em u u|e i om i ami ach e
 vipf|ć|m sz 0 my cie ją|j jmy jcie|ł ła ło li ły|nie|ny
+nm2|ek|ek ka kowi ka kiem ku ku|ki ków kom ki kami kach ki
 nm3|iec|iec ca cowi iec cem cu cu|ce ców com ce cami cach ce
 a|ły li lejszy
 vipf|ywać|uję ujesz uje ujemy ujecie ują|uj ujmy ujcie|ywał ywała ywało ywali ywały|ywanie|ywany|-|ując
@@ -164,7 +165,6 @@ nf|nia|nia ni ni nię nią ni nio|nie ń niom nie niami niach nie
 a|ki cy szy
 a|ły li lszy
 vipf|yć|ę ysz y ymy ycie ą|0 my cie|ył yła yło yli yły|enie|-|ący|ąc|-|ono
-nm2|ek|ek ka kowi ka kiem ku ku|ki ków kom ki kami kach ki
 nm3|t|t ta towi t tem cie cie|ty tów tom ty tami tach ty
 vpf|ć|ję jesz je jemy jecie ją|j jmy jcie|ł ła ło li ły|cie
 vpf|ć|ję jesz je jemy jecie ją|j jmy jcie|ł ła ło li ły|cie|ty
@@ -489,6 +489,7 @@ vpf|dzieć|m sz 0 my cie dzą|dz dzmy dzcie|dział działa działo dzieli dział
 vpf|eść|odę edziesz edzie edziemy edziecie odą|edź edźmy edźcie|ódł odła odło edli odły|edzenie|edziony|-|-|odł
 nm3|t|t tu/ta towi t tem cie cie|ty tów tom ty tami tach ty
 vipf|ać|ię iesz ie iemy iecie ią|0 my cie|ał ała ało ali ały|-|-|iący|iąc
+vipf|eć|ę ysz y ymy ycie ą|yj yjmy yjcie|ał ała ało eli ały|enie|-|ący|ąc
 q|a|a;t/ie;f/óch;v/aj;v/u;v óch/u u/óm/om a;t/ie;f/óch;v/u;v oma/u/iema;f óch/u a;t/ie;f/óch;v/aj;v/u;v
 q|adzieścia|adzieścia;x/udziestu;v udziestu udziestu adzieścia;x/udziestu;v udziestu/udziestoma udziestu adzieścia;x/udziestu;v
 q|ieście|ieście;x/ustu;v ustu ustu ieście;x/ustu;v ustu ustu ieście;x/ustu;v
@@ -813,6 +814,7 @@ vpf|nić|nię nisz ni nimy nicie nią|ń ńmy ńcie|nił niła niło nili niły|
 vpf|ować|uję ujesz uje ujemy ujecie ują|uj ujmy ujcie|ował owała owało owali owały|-|-|-|-|-|owano
 vpf|oleć|olę olisz oli olimy olicie olą|ól ólmy ólcie|olał olała olało oleli olały
 vpf|nąć|- - nie - - -|- - -|- - ło - -
+vpf|eć|ę ysz y ymy ycie ą|yj yjmy yjcie|ał ała ało eli ały
 vipf|ywać|uję ujesz uje ujemy ujecie ują|uj ujmy ujcie|ywał ywała ywało ywali ywały|ywanie|ywany
 nm2|ąc|ąc ąca ącowi ąca ącem ącu ącu|ące ęcy/ąców ącom ące ącami ącach ące
 nn|e|e ego emu e em em e|e ych ym e ymi ych e
@@ -886,20 +888,20 @@ nm3|ep|ep pu powi ep pem pie pie|py pów pom py pami pach py
 `,
 words: `
 inny 0 other, another, different
-raz 657 time (as in three times), occasion; once
-lato 539 summer
+raz 658 time (as in three times), occasion; once
+lato 540 summer
 osoba 169 person
 każdy 325 every, each; everyone
 miejsce 64 place; seat; room (space)
 cały 55 whole, all; unharmed
 strona 6 side; page, website; party (to a deal)
-dwa 467 two
+dwa 468 two
 tama 6 dam
 lud 25 people, folk
 wiele 207 many, much
-Maja 550 a woman’s name
+Maja 551 a woman’s name
 drugi 244 second; the other
-kilka 516 a few, several
+kilka 517 a few, several
 koniec 252 end
 część 8 part, piece; some (of)
 działać 65 to work, to function; to act =zadziałać
@@ -908,15 +910,15 @@ sposób 167 way, manner, method
 grupa 6 group
 kolej|-ny 0 next, another, successive <kolej ~ADJ:ny
 żyto 103 rye
-cel 53 goal, purpose; target
+cel 54 goal, purpose; target
 temat 9 subject, topic, theme
 historia 1 story; history
 da|-ny 0 given, the one in question <dać ~PART:ny
 trzy 294 three
-mieść 557 to sweep (rare)
+mieść 558 to sweep (rare)
 własny 126 own, one’s own
 pewny 5 sure, certain; reliable
-dziać 470 (się) to happen, to be going on
+dziać 471 (się) to happen, to be going on
 tył 34 back, rear
 inform|-acja 1 information, piece of information <informować ~INTL:cja
 tyle 207 so much, so many
@@ -931,7 +933,7 @@ należeć 212 to belong (to: do); (należy) one should
 rząd 25 government; row, line
 sytuacja 1 situation
 projekt 9 project, plan, design; draft (of a law)
-pieniądz 605 money (usually pieniądze), currency
+pieniądz 606 money (usually pieniądze), currency
 chwila 69 moment, while
 firma 6 firm, company
 wynik 13 result, score, outcome <wynikać
@@ -952,13 +954,13 @@ brak 13 lack, shortage; there is no
 siła 119 strength, force, power
 jedyn|-y 0 only, sole <jeden
 działa|-nie 2 action, activity; effect (of a medicine) <działać ~NOM:vn
-kurwa 537 whore; as a curse: fuck! (vulgar)
+kurwa 538 whore; as a curse: fuck! (vulgar)
 wieko 59 lid (of a box or coffin)
 dobr|-o 458 good, goodness; (plural) goods <dobry
 prezydent 37 president; mayor (of a large city)
 głos 4 voice; vote
 fakt 9 fact
-częsty 91 frequent, common
+częsty 86 frequent, common
 pełny 5 full; complete
 wzgląd 230 consideration, regard, respect
 moment 9 moment
@@ -967,14 +969,14 @@ dziewczyna 6 girl; girlfriend
 na-|zw|-a 6 name (of a thing or place) <nazwać ~NOM:zero
 członek 67 member (of a group)
 bada|-nie 2 examination, test; (plural) research <badać ~NOM:vn
-stanowić 701 to be, to make up, to constitute
+stanowić 702 to be, to make up, to constitute
 walka 20 fight, struggle, battle
 zespół 200 team, group; band; syndrome
 seria 1 series, batch
 poziom 4 level, standard
 dotyczyć 243 to concern, to be about, to apply to
 środek 22 middle, centre; means, measure; agent
-wierz|-yć 141 to believe (in: w); to trust <wiara =uwierzyć #|(verb)
+wierz|-yć 142 to believe (in: w); to trust <wiara =uwierzyć #|(verb)
 społeczny 0 social, public, community
 Ida 28 a woman’s name
 klasa 6 class, year (at school); classroom
@@ -984,7 +986,7 @@ akcja 1 action, campaign; share (in a company)
 maj 180 May
 artykuł 34 article; item, product
 Europa 6 Europe
-tworzyć 732 to create, to form =stworzyć
+tworzyć 733 to create, to form =stworzyć
 ruch 72 movement, motion; traffic; exercise <ruszać
 policja 1 police
 szukać 7 to look for, to search =poszukać
@@ -1005,11 +1007,11 @@ prób|-ować 11 to try, to attempt; to taste <próba =spróbować ~VRB:ować
 tekst 83 text; lyrics
 minuta 19 minute
 rozwój 85 development, growth <rozwijać
-potrafić 628 to be able to, to know how to
-rzec 669 to say (literary)
+potrafić 629 to be able to, to know how to
+rzec 670 to say (literary)
 forma 6 form, shape; mould
 podobać 115 (się) to appeal to (podoba mi się: I like it) =spodobać
-patrzyć 141 to look (at: na) =popatrzyć
+patrzyć 142 to look (at: na) =popatrzyć
 wersja 1 version
 medium 58 medium (of communication); psychic
 ciało 290 body
@@ -1022,17 +1024,17 @@ para 24 pair, couple; steam
 na-|zwać 109 to call, name <zwać =nazywać #onto
 zaraz|-a 6 plague, pestilence, epidemic <zarazić
 na-|zywać 7 to call, name; (się) to be called <nazwać =nazwać ~ASP:ipf
-oba 577 both
+oba 578 both
 media 339 the media; utilities (gas, water)
 autor 31 author
 ogół 34 the whole; (w ogóle) at all; (na ogół) usually
 sta|-ły 55 constant, permanent, regular; solid <stać #|…-ed
 liczyć 77 to count; to rely (on: na); (się) to matter =policzyć
 internet|-owy 0 internet-, online, web- <internet ~ADJ:owy
-szansa 708 chance, opportunity
+szansa 709 chance, opportunity
 minister 228 minister (in government)
 za-|chować 33 to keep, to preserve; (się) to behave <chować =zachowywać #for keeps|keep
-komentarz 52 comment, commentary
+komentarz 53 comment, commentary
 warta 19 guard, guard duty
 s-|tworzyć 183 to create, to make <tworzyć =tworzyć ~ASP:pf
 cztery 294 four
@@ -1040,10 +1042,10 @@ cena 6 price
 budyn|-ek 21 building <budować ~NOM:ek
 twarz 74 face
 obecny 0 present, current
-tysiąc 734 thousand
-postać 627 form, shape; character, figure
+tysiąc 735 thousand
+postać 628 form, shape; character, figure
 s-|kończ|-yć 15 to finish, to end; (się) to end, run out <kończyć =kończyć ~ASP:pf
-rola 662 role, part; farmland, soil
+rola 663 role, part; farmland, soil
 starać 65 (się) to try; to apply (for: o) =postarać
 pozwolić 375 to allow, to let =pozwalać
 dziej|-e 202 history, the past <dziać
@@ -1052,7 +1054,7 @@ rana 6 wound, injury
 rosyj|-ski 12 Russian <Rosja ~ADJ:ski
 wykonać 33 to carry out, to perform, to make =wykonywać
 marzec 338 March
-walcz|-yć 141 to fight, to struggle <walka #|(verb)
+walcz|-yć 142 to fight, to struggle <walka #|(verb)
 ameryk|-ański 12 American <Ameryka ~ADJ:ski
 cieszyć 111 to please; (się) to be glad (about: z) =ucieszyć
 wy-|starczyć 82 to be enough, to suffice <starczyć =wystarczać #done
@@ -1062,7 +1064,7 @@ tytuł 34 title
 między-|narod|-owy 0 international <narodowy ~ADJ:owy #between|nation
 proces 4 process; trial, lawsuit
 wydarzyć 94 (się) to happen, to occur =wydarzać
-prosty 91 simple, easy; straight
+prosty 86 simple, easy; straight
 po-|jawić 147 (się) to appear, to turn up <jawić =pojawiać #done
 moż|-liwy 39 possible <móc #|(adjective)
 tłumacz|-yć 77 to explain; to translate <tłumacz =wytłumaczyć #|(verb)
@@ -1078,11 +1080,11 @@ stopień 220 degree; step, stair; mark, grade
 za-|kończ|-yć 15 to finish, to end, to complete <kończyć =kończyć #done
 Rosja 1 Russia
 suma 6 sum, total, amount
-nagrod|-a 90 prize, award, reward <nagrodzić
+nagrod|-a 91 prize, award, reward <nagrodzić
 szczęście 23 happiness; luck
 warunek 21 condition
 społecz|-eństwo 14 society <społeczny ~SFX:stwo
-styl 53 style
+styl 54 style
 z-|jednoczyć 15 to unite, to unify <jednoczyć =jednoczyć ~ASP:pf
 niem|-iec|-ki 12 German <Niemiec ~ADJ:ski
 wart|-ość 8 value, worth <wart ~SFX:osc
@@ -1104,7 +1106,7 @@ premier 31 prime minister
 studium 58 study (of a subject); training college
 chor|-oba 169 illness, disease <chory #|(noun)
 piosen|-ka 3 song <pieśń ~DIM:fn
-styczeń 706 January
+styczeń 707 January
 bez-|piecz|-eństwo 14 safety, security <bezpieczny ~SFX:stwo
 poł|-owa 76 half; middle <pół #|(noun)
 złot|-y 61 gold, golden; zloty (the currency) <złoto
@@ -1119,15 +1121,15 @@ region 4 region
 o-|siągnąć 106 to achieve, to reach, to attain <sięgnąć =osiągać #done
 świetny 5 great, excellent, brilliant
 gmina 6 commune, municipality (a local district)
-szkoda 90 harm, damage; a pity (szkoda!)
+szkoda 91 harm, damage; a pity (szkoda!)
 klub 4 club
 atak 13 attack; fit (of illness, rage)
 numer 26 number; issue (of a magazine)
 zawierać 7 to contain, to include; to conclude (a deal) <zawrzeć =zawrzeć
-zależeć 794 to depend (on: od); to matter (to someone)
+zależeć 796 to depend (on: od); to matter (to someone)
 bud|-owa 76 construction; building site; structure <budować #|(noun)
 wydarz|-enie 2 event <wydarzyć ~NOM:vn
-święt|-o 724 holiday, feast day, celebration <święty
+święt|-o 725 holiday, feast day, celebration <święty
 komisja 1 commission, committee, board
 pozycja 1 position; item (on a list)
 prywatny 5 private, personal
@@ -1142,7 +1144,7 @@ po-|z-|o-|sta|-ły 55 remaining, other, the rest of <pozostać #||||…-ed
 przekonać 33 to convince, to persuade; (się) to find out =przekonywać
 zdobyć 164 to win, to gain, to get; to conquer =zdobywać
 stosować 11 to use, to apply; (się) to comply (with: do) =zastosować
-wieczór 754 evening
+wieczór 755 evening
 sukces 4 success
 prze-|praszać 17 to apologise, to say sorry <przeprosić =przeprosić ~ASP:ipf
 twierdzić 379 to claim, to say, to maintain
@@ -1155,12 +1157,12 @@ szpital 125 hospital
 za-|chod|-ni 46 western, west <zachód #||(adjective)
 pięć 203 five
 jedn|-ost|-ka 3 unit; individual <jedność ~DIM:fn
-Jezus 508 Jesus
+Jezus 509 Jesus
 pań|-stw|-owy 0 state, state-owned, national <państwo ~ADJ:owy
 daleki 452 far, distant
 por 70 pore (in the skin); leek
 średni 46 average, medium, middle; secondary (school)
-piąć 604 (się) to climb (of plants, paths)
+piąć 605 (się) to climb (of plants, paths)
 bank 13 bank
 o-|bron|-a 6 defence <obronić ~NOM:zero
 doświadcz|-enie 2 experience; experiment <doświadczyć ~NOM:vn
@@ -1178,8 +1180,8 @@ z-|gadzać 65 (się) to agree; to match, to be right <zgodzić =zgodzić ~ASP:ip
 pora 251 time (of day); (pora roku) season
 dzisiej|-szy 113 today’s, present-day <dzisiaj #|of …
 ob-|raz|-a 6 insult, offence <obrazić ~NOM:zero
-wspaniały 140 wonderful, magnificent, splendid
-parę 599 a couple, a few
+wspaniały 141 wonderful, magnificent, splendid
+parę 600 a couple, a few
 o-|granicz|-yć 15 to limit, to restrict, to reduce <granica =ograniczać #around||(verb)
 ogrom|-ny 5 huge, enormous <ogrom ~ADJ:ny
 obszar 26 area, territory
@@ -1191,7 +1193,7 @@ francu|-ski 12 French <Francuz ~ADJ:ski
 ws-|chod|-ni 46 eastern, east <wschód #||(adjective)
 z-|niszczyć 15 to destroy, to ruin <niszczyć =niszczyć ~ASP:pf
 serial 49 TV series
-światło 722 light
+światło 723 light
 let|-ni 46 summer; lukewarm <lato #|(adjective)
 do-|wiedzieć 463 (się) to find out, to learn <wiedzieć =dowiadywać #as far as
 teza 6 thesis, claim, argument
@@ -1208,7 +1210,7 @@ stacja 1 station
 o-|głos|-ić 99 to announce, to declare <głosić =ogłaszać #all around
 facet 37 guy, bloke
 treść 8 content, contents
-zwykły 131 ordinary, usual, plain
+zwykły 132 ordinary, usual, plain
 okol|-ica 27 area, neighbourhood, surroundings <około #around|thing
 wrażenie 2 impression, sensation
 stos|-unek 21 attitude, relation; ratio; intercourse <stosować ~NOM:ek #relate
@@ -1219,7 +1221,7 @@ prezes 60 chairman, president (of a company)
 odpowied|-ni 229 suitable, appropriate, right <odpowiadać #|(adjective)
 kończ|-yć 77 to finish; (się) to end, run out <koniec =skończyć #|(verb)
 eduk|-acja 1 education <edukować ~INTL:cja
-wes-|przeć 746 to support, to help <przeć =wspierać #up
+wes-|przeć 747 to support, to help <przeć =wspierać #up
 za-|groz|-ić 97 to threaten, to endanger <grozić =zagrażać
 po-|czuć 144 to feel, to sense; to smell <czuć =czuć ~ASP:pf
 element 9 element, part
@@ -1235,7 +1237,7 @@ u-|czu|-cie 23 feeling, emotion <czuć ~NOM:vn #done
 s-|tracić 57 to lose; to waste <tracić =tracić ~ASP:pf
 s-|twierdzić 50 to state; to find, to establish <twierdzić =stwierdzać #done
 wy-|korzyst|-ywać 56 to use, to make use of; to exploit <wykorzystać =wykorzystać ~ASP:ipf
-kolej 524 turn (in a queue or game); railway
+kolej 525 turn (in a queue or game); railway
 bohater 116 hero; main character
 drużyna 6 team; (scout) troop
 produkt 9 product <produkować
@@ -1249,7 +1251,7 @@ pewn|-ość 8 certainty, confidence <pewny ~SFX:osc
 metoda 28 method
 traktować 11 to treat =potraktować
 po-|jawiać 17 (się) to appear, to turn up <pojawić =pojawić ~ASP:ipf
-sędz|-ia 680 judge; referee <sądzić #judge|one who
+sędz|-ia 681 judge; referee <sądzić #judge|one who
 chłop|-ak 16 boy, lad; boyfriend <chłop #|young …
 u-|ży|-cie 23 use <użyć ~NOM:vn #(faded)|use
 urząd 230 (government) office, authority; post
@@ -1257,7 +1259,7 @@ polecać 7 to recommend; to instruct, to order <polecić =polecić
 koło 327 wheel; circle
 po-|przed|-ni 46 previous, former <przed #(faded)||(adjective)
 zastanawiać 65 to puzzle; (się) to wonder, to think over <zastanowić =zastanowić
-pole 618 field; area
+pole 619 field; area
 kara 24 punishment, penalty, fine
 drzewo 14 tree; wood
 serwis 4 (repair) service; website; news bulletin
@@ -1272,7 +1274,7 @@ płyta 19 record, disc, album; slab, panel
 po-|przeć 184 to support, to back <przeć =popierać #along
 Ukraina 6 Ukraine
 wywiad 25 interview; intelligence (service)
-życzyć 141 to wish (someone something)
+życzyć 142 to wish (someone something)
 portal 49 website, web portal
 ból 284 pain, ache <boleć
 dyrektor 31 director, manager; head (of a school)
@@ -1283,7 +1285,7 @@ relacja 1 relationship; account, report
 gospodar|-czy 29 economic <gospodarka #manager|(adjective)
 ws-|par|-cie 23 support <wesprzeć ~NOM:vn #up
 marzyć 111 to dream (of: o), daydream
-służ|-yć 141 to serve; to be used (for: do) <sługa =posłużyć #|(verb)
+służ|-yć 142 to serve; to be used (for: do) <sługa =posłużyć #|(verb)
 wojsko 59 army, the military
 wojsk|-owy 0 military, army- <wojsko ~ADJ:owy
 uczestnik 16 participant
@@ -1302,9 +1304,9 @@ funkcja 1 function; post, role
 sądz|-ić 117 to think; to judge, to try (in court) <sąd #judgement|(verb)
 wiara 256 faith, belief
 baza 6 base, basis
-ciężki 139 heavy; hard; serious (of an illness)
+ciężki 140 heavy; hard; serious (of an illness)
 stan|-owy 0 state-, of a (US) state <stan ~ADJ:owy #state
-pełn|-ić 603 to perform (a duty), to hold (an office) <pełny ~VRB:ić
+pełn|-ić 604 to perform (a duty), to hold (an office) <pełny ~VRB:ić
 los 4 fate, lot; lottery ticket
 kampania 1 campaign
 ściana 6 wall
@@ -1333,7 +1335,7 @@ wynikać 115 to result, to follow (from: z) <wyniknąć =wyniknąć
 pół|noc|-ny 0 northern, north <północ ~ADJ:ny
 do-|da|-tk|-owy 0 additional, extra <dodatek ~ADJ:owy
 skutek 21 result, effect, consequence
-rosnąć 663 to grow, to rise, to increase =urosnąć
+rosnąć 664 to grow, to rise, to increase =urosnąć
 charakter 26 character, personality; nature
 po-|święc|-ić 57 to devote, to sacrifice; to consecrate <święcić =poświęcać
 dama 6 lady; queen (in cards)
@@ -1342,11 +1344,11 @@ pasować 11 to fit, to suit, to match
 Łódź 255 Łódź (city)
 łódź 255 boat
 test 83 test
-spojrzeć 698 to look, to glance (at: na) =spoglądać
+spojrzeć 699 to look, to glance (at: na) =spoglądać
 słaby 39 weak, poor
 po-|czu|-cie 23 feeling, sense (of) <poczuć ~NOM:vn
 z-|organizować 10 to organise, to arrange <organizować =organizować ~ASP:pf
-zwać 820 to call, to name
+zwać 822 to call, to name
 metr 70 metre
 Poznań 105 Poznań (city)
 opieka 20 care; custody, guardianship
@@ -1357,7 +1359,7 @@ mistrz 80 master, champion
 obóz 214 camp
 kanał 34 channel, canal; sewer
 polegać 17 to rely (on: na); to consist (in: na)
-liść 545 leaf
+liść 546 leaf
 zdarzyć 94 (się) to happen, to occur =zdarzać
 udo 276 thigh
 mina 6 expression, face; mine (explosive)
@@ -1365,7 +1367,7 @@ interes 4 business, deal; interest
 strefa 6 zone, area
 za-|pewn|-ić 41 to assure; to provide, to ensure <pewny =zapewniać ~VRB:ić #make
 za-|wod|-owy 0 professional, vocational, occupational <zawód ~ADJ:owy
-z-|god|-a 90 agreement, consent; harmony <zgodzić ~NOM:zero
+z-|god|-a 91 agreement, consent; harmony <zgodzić ~NOM:zero
 organizować 11 to organise, to arrange =zorganizować
 Londyn 4 London
 komputer 70 computer
@@ -1374,9 +1376,9 @@ chuj 235 dick (vulgar)
 medycz|-ny 0 medical <medycyna
 robot 307 robot; (kitchen) food processor
 kod 25 code
-nieco 570 a little, somewhat, slightly <co
+nieco 571 a little, somewhat, slightly <co
 przestrzeń 124 space, expanse
-osob|-isty 91 personal, private <osoba #|of …
+osob|-isty 86 personal, private <osoba #|of …
 gówno 192 shit, crap (vulgar)
 religia 1 religion
 có|-ż 442 well, oh well; what (emphatic) <co #what
@@ -1390,13 +1392,13 @@ lewy 0 left; fake, dodgy (informal)
 konstytucja 1 constitution
 fan 60 fan, admirer
 papież 32 pope
-zł|-o 816 evil, wrong, harm <zły
+zł|-o 818 evil, wrong, harm <zły
 obiekt 9 object; building, facility
 żart 9 joke
 szkol|-ny 0 school- (as in school year) <szkoła ~ADJ:ny
 s-|towarzysz|-yć 15 (się) to form an association <towarzysz #together||(verb)
 chronić 168 to protect (from: przed) =ochronić
-u-|lubi|-ony 742 favourite <lubić ~PART:ny #done
+u-|lubi|-ony 743 favourite <lubić ~PART:ny #done
 s-|towarzysz|-enie 2 association, society <stowarzyszyć ~NOM:vn
 Chiny 81 China
 mapa 6 map
@@ -1413,7 +1415,7 @@ akt 278 act; (birth) certificate; nude (in art)
 rzeka 20 river
 o-|puścić 79 to leave, to abandon; to lower; to skip <puścić =opuszczać #away
 produc|-ent 37 producer, manufacturer <produkować #|one who
-ksiądz 534 (Catholic) priest
+ksiądz 535 (Catholic) priest
 po-|szuk|-iwać 98 to search for, to seek <poszukać ~ASP:ipf
 bawić 414 to amuse; (się) to play, to have fun =pobawić
 głos|-owa|-nie 2 vote, voting <głosować ~NOM:vn
@@ -1436,14 +1438,14 @@ tradycja 1 tradition
 blog 419 blog
 sześć 203 six
 piąt|-ka 3 a five (number, school mark); high five <piąty #|thing
-powodzić 631 (się) to do well, to get on (in life) =powieść
+powodzić 632 (się) to do well, to get on (in life) =powieść
 opcja 1 option
 dół 200 bottom; hole; (na dole) downstairs
 lud|-n|-ość 8 population <ludny ~SFX:osc
 festiwal 49 festival
 konferencja 1 conference
 wyrok 13 sentence, verdict, judgement
-gośc|-ić 491 to host, to entertain; to be a guest <gość =ugościć #|(verb)
+gośc|-ić 492 to host, to entertain; to be a guest <gość =ugościć #|(verb)
 z-|głos|-ić 99 to report, to submit; (się) to come forward <głosić =zgłaszać #done
 czyn|-ić 168 to do, to make (formal) <czyn =uczynić #|(verb)
 katoli|-cki 12 Catholic <katolik ~ADJ:ski
@@ -1454,7 +1456,7 @@ od-|bywać 7 to do, to serve (a term); (się) to take place <odbyć =odbyć ~ASP
 widz|-enie 2 sight, vision (do widzenia: goodbye) <widzieć ~NOM:vn
 martwić 205 to worry; (się) to be worried =zmartwić
 niebo 14 sky, heaven
-Paweł 602 a first name
+Paweł 603 a first name
 album 4 album
 w-|czes|-ny 123 early <czas ~ADJ:ny #in
 sprawiedliw|-ość 8 justice, fairness <sprawiedliwy ~SFX:osc
@@ -1469,7 +1471,7 @@ nie-|wielki 12 small, slight <wielki ~ADJ:neg
 po-|równa|-nie 2 comparison <porównać ~NOM:vn
 konkret|-ny 5 specific, definite, concrete <konkret ~ADJ:ny
 lot 9 flight <lecieć
-śmiać 718 (się) to laugh (at: z) =zaśmiać
+śmiać 719 (się) to laugh (at: z) =zaśmiać
 palić 171 to smoke; to burn; (się) to burn, be on fire; to be on (a light) =zapalić
 spółka 3 company, partnership
 usta 319 mouth, lips
@@ -1478,7 +1480,7 @@ ogień 220 fire; a light (for a cigarette)
 masa 6 mass; lots, loads (of)
 nienawidzić 117 to hate =znienawidzić
 obserwować 11 to watch, observe; to follow (online) =zaobserwować
-szeroki 713 wide, broad
+szeroki 714 wide, broad
 Andrzej 84 a first name
 za-|kończ|-enie 2 ending, conclusion <zakończyć ~NOM:vn
 skóra 24 skin; leather, hide
@@ -1488,21 +1490,21 @@ po-|w-|sta|-ły 55 that has arisen, formed, resulting <powstać #|||…-ed
 u-|mieścić 79 to place, to put <mieścić =umieszczać #settled|place
 liga 47 league
 sport|-owy 0 sports, sporting; casual, sporty <sport ~ADJ:owy
-plac 53 square (in a town); yard, site
+plac 54 square (in a town); yard, site
 wy-|starczać 122 to be enough, to suffice <wystarczyć =wystarczyć ~ASP:ipf
 marz|-enie 2 dream, wish <marzyć ~NOM:vn
 termin 4 deadline, date, appointment; term (word)
-zemrzeć 808 to die, to pass away
+zemrzeć 810 to die, to pass away
 plus 51 plus; advantage
 u-|wierz|-yć 222 to believe, to come to believe <wierzyć =wierzyć ~ASP:pf
 Hiszpania 1 Spain
-wróg 767 enemy, foe
+wróg 768 enemy, foe
 hotel 49 hotel
 z-|więk|-sz|-yć 15 to increase <większy =zwiększać ~VRB:ić #make
 tło 118 background
 zwycię|-stwo 14 victory, win <zwyciężyć ~SFX:stwo
 wizyta 19 visit; appointment
-siedem 682 seven
+siedem 683 seven
 policj|-ant 37 policeman, police officer <policja #|one who
 seks 4 sex (sexual activity)
 miara 256 measure, measurement; extent
@@ -1512,7 +1514,7 @@ byt 9 existence, being; livelihood <być
 cał|-ość 8 the whole, entirety <cały ~SFX:osc
 za-|prosić 99 to invite <prosić =zapraszać #to a place
 rozwijać 7 to develop; to unroll, to unfold <rozwinąć =rozwinąć
-marsz 53 march
+marsz 54 march
 euro 63 euro
 powodz|-enie 2 success; good luck! <powodzić ~NOM:vn
 u-|rządz|-ić 50 to furnish, to arrange, to organise <rządzić =urządzać #into shape|order|(verb)
@@ -1569,7 +1571,7 @@ współ-|czes|-ny 123 contemporary, modern, present-day <czas ~ADJ:ny #together
 dług 13 debt
 powtarzać 7 to repeat; to revise (for a test) <powtórzyć =powtórzyć
 właściwy 39 right, proper, appropriate
-stopa 704 foot; rate (of interest, unemployment)
+stopa 705 foot; rate (of interest, unemployment)
 nie-|podleg|-ł|-ość 8 independence (of a country) <niepodległy ~SFX:osc
 natura 24 nature
 sprzęt 9 equipment, gear
@@ -1633,7 +1635,7 @@ dług|-ość 8 length <długi ~SFX:osc
 kamień 105 stone, rock
 obecn|-ość 8 presence, attendance <obecny ~SFX:osc
 start 9 start; take-off, launch
-Włoch|-y 762 Italy <Włoch
+Włoch|-y 763 Italy <Włoch
 złoto 103 gold
 klimat 9 climate; atmosphere, mood
 o-|siągnię|-cie 23 achievement <osiągnąć ~NOM:vn
@@ -1641,7 +1643,7 @@ standard 25 standard, norm
 nie-|zależ|-ny 0 independent <zależny ~ADJ:neg
 cud 443 miracle, wonder
 cecha 151 feature, trait, characteristic
-szkol|-ić 715 to train, to instruct <szkoła =wyszkolić #|(verb)
+szkol|-ić 716 to train, to instruct <szkoła =wyszkolić #|(verb)
 u-|rządz|-enie 2 device, appliance <urządzić ~NOM:vn #into shape|order
 rozum 4 reason, mind, intellect
 decydować 107 to decide; (się) to make up one’s mind =zdecydować
@@ -1689,7 +1691,7 @@ wiosna 384 spring (the season)
 świadom|-ość 8 awareness, consciousness <świadomy ~SFX:osc
 pokolenie 2 generation
 katastrofa 6 disaster, catastrophe, crash
-płeć 611 sex, gender
+płeć 612 sex, gender
 wątp|-liw|-ość 8 doubt <wątpliwy ~SFX:osc
 ton 4 tone, note
 uchodź|-ca 43 refugee <uchodzić ~SFX:agent
@@ -1716,26 +1718,26 @@ s-|kierować 10 to direct, to refer, to send <kierować =kierować ~ASP:pf
 wyrazić 97 to express =wyrażać
 kryzys 4 crisis
 czoło 450 forehead; front, head (of a line)
-z-|godzić 814 (się) to agree (to: na; with: z) <godzić =zgadzać #together
+z-|godzić 816 (się) to agree (to: na; with: z) <godzić =zgadzać #together
 gruby 39 thick, fat
 następ|-ujący 29 following <następować ~PART:acy
 inicjatywa 6 initiative
 perspektywa 6 prospect, outlook; perspective
 kość 328 bone; (plural) dice
-oczywisty 91 obvious, evident
+oczywisty 86 obvious, evident
 film|-ik 13 short video, clip <film ~DIM:m
 wykona|-nie 2 performance, execution <wykonać ~NOM:vn
-krzyczeć 533 to shout, scream =krzyknąć
+krzyczeć 534 to shout, scream =krzyknąć
 s-|tworz|-enie 2 creature; creation <stworzyć ~NOM:vn
 ekspert 37 expert
-słodki 139 sweet; cute
+słodki 140 sweet; cute
 odnaleźć 353 to find, to track down, to recover =odnajdywać
 z-|musić 99 to force, to make (someone do something) <musieć =zmuszać #make
 wyposażyć 15 to equip, to fit out (with: w) =wyposażać
 prze-|moc 74 violence, force <moc #over
 równy 5 equal; even, level, flat
 prezentować 11 to present, to show =zaprezentować
-handel 501 trade, commerce
+handel 502 trade, commerce
 bez-|po-|średni 229 direct, immediate; straightforward <pośredni ~ADJ:neg
 po-|bliż|-e 96 vicinity; (w pobliżu) nearby <bliski #by
 spory 213 sizeable, considerable, fairly big
@@ -1758,16 +1760,16 @@ region|-alny 0 regional <region ~INTL:alny
 oferta 19 offer; range (of goods, services)
 o-|toczyć 15 to surround, to encircle <toczyć =otaczać #around
 tom 4 volume (a book in a set)
-idiota 136 idiot
+idiota 137 idiot
 ruszyć 15 to set off, to start; to move, to touch =ruszać
-za-|sług|-iwać 797 to deserve (something: na) <zasłużyć =zasłużyć ~ASP:ipf
+za-|sług|-iwać 799 to deserve (something: na) <zasłużyć =zasłużyć ~ASP:ipf
 z-|niknąć 95 to disappear, to vanish <niknąć =znikać
-osiem 592 eight
+osiem 593 eight
 dach 72 roof
 zamierzać 258 to intend, to be going to
 spodziewać 7 (się) to expect
 szkol|-enie 2 training (course) <szkolić ~NOM:vn
-ucho 736 ear; handle (of a cup)
+ucho 737 ear; handle (of a cup)
 ofer|-ować 11 to offer <oferta =zaoferować ~VRB:ować
 pokonać 33 to defeat, to beat, to overcome =pokonywać
 wzór 73 pattern, design; model; formula
@@ -1778,13 +1780,13 @@ demokrat|-yczny 5 democratic <demokracja ~INTL:yczny
 status 4 status
 kłam|-stwo 14 lie, falsehood <kłamać ~SFX:stwo
 odwiedzić 50 to visit =odwiedzać
-u-|ciec 737 to run away, to escape <ciec =uciekać #away
+u-|ciec 738 to run away, to escape <ciec =uciekać #away
 teatr 26 theatre
 aktor 31 actor
 prędk|-ość 8 speed, velocity <prędki ~SFX:osc
 prze-|szkadzać 65 to disturb, to bother, to get in the way <przeszkodzić =przeszkodzić ~ASP:ipf
-sto 703 a hundred
-dziwić 475 to surprise; (się) to be surprised =zdziwić
+sto 704 a hundred
+dziwić 476 to surprise; (się) to be surprised =zdziwić
 Paula 1 a woman’s name
 nienawiść 8 hatred, hate <nienawidzić
 temperatura 24 temperature; fever
@@ -1792,7 +1794,7 @@ art|-yst|-yczny 0 artistic <artysta ~INTL:yczny
 o-|ceniać 7 to assess, judge; to grade <ocenić =ocenić ~ASP:ipf
 bok 13 side
 rośl|-ina 6 plant <rosnąć #|(noun)
-procent 638 per cent, percentage; interest
+procent 639 per cent, percentage; interest
 dzien|-nik 18 daily paper; diary; (school) register <dzień ~SFX:nik
 Izrael 125 Israel
 wspóln|-ota 19 community, commonwealth <wspólny
@@ -1803,14 +1805,14 @@ o-|kreśl|-enie 2 term, expression <określić ~NOM:vn
 czyn|-nik 18 factor; (chemical) agent <czynny ~SFX:nik
 ochota 19 wish, desire; (mieć ochotę) to feel like
 generalny 0 general, chief; complete, thorough
-pragnąć 637 to desire, to wish, to long for
+pragnąć 638 to desire, to wish, to long for
 planeta 19 planet
 o-|świadcz|-yć 222 to declare; (się) to propose marriage (to) <świadczyć =oświadczać #all around
 brytyj|-ski 12 British <Brytania ~ADJ:ski
 miejsc|-owy 0 local <miejsce ~ADJ:owy
 wojen|-ny 0 war-, wartime <wojna ~ADJ:ny
 ukraiń|-ski 12 Ukrainian <Ukraina ~ADJ:ski
-lekki 540 light (not heavy), slight, mild
+lekki 541 light (not heavy), slight, mild
 cykl 447 cycle; series
 pozbawić 44 to deprive (of something) =pozbawiać
 za-|angażować 10 to involve, to engage; (się) to get involved <angażować =angażować ~ASP:pf
@@ -1829,14 +1831,14 @@ jajo 248 egg; testicle (informal)
 cud|-owny 5 wonderful, marvellous; miraculous <cud ~ADJ:ny
 nos 51 nose
 gej 84 gay man
-krzyż 52 cross; lower back
+krzyż 53 cross; lower back
 po-|radz|-ić 299 to advise; (sobie) to cope, to manage <radzić =radzić ~ASP:pf
 ślad 25 trace, track, footprint
 Brytania 1 Britain (Wielka Brytania: Great Britain)
 myśl|-enie 2 thinking <myśleć ~NOM:vn
 imigr|-ant 37 immigrant <imigrować #|one who
 po-|siada|-nie 2 possession <posiadać ~NOM:vn
-gorący 490 hot; ardent, heartfelt
+gorący 491 hot; ardent, heartfelt
 zima 6 winter
 rezultat 9 result, outcome
 po-|ruszać 7 to move; to raise (a subject) <poruszyć =poruszyć ~ASP:ipf #done|move
@@ -1850,7 +1852,7 @@ przy-|gotowa|-nie 2 preparation <przygotować ~NOM:vn
 wstyd 25 shame, embarrassment
 przedsiębiorca 43 entrepreneur, business owner
 sugerować 11 to suggest, to imply =zasugerować
-plecy 88 back (of the body)
+plecy 89 back (of the body)
 szczegól|-ny 5 special, particular <szczegół ~ADJ:ny
 obywatel|-ski 12 civic, civil, citizen’s <obywatel ~ADJ:ski
 prze-|rwać 109 to interrupt, to break off, to stop <rwać =przerywać #through
@@ -1860,9 +1862,9 @@ o-|prac|-ować 10 to work out, to develop, to draw up <pracować =opracowywać #
 kar|-ny 0 penal, criminal; penalty- (in football) <kara ~ADJ:ny
 ciemny 5 dark; (informal) dim, ignorant
 tajemn|-ica 27 secret, mystery <tajemny #|thing
-głęboki 484 deep, profound
+głęboki 485 deep, profound
 różn|-ić 380 to make different; (się) to differ (from: od) <różny ~VRB:ić
-pusty 91 empty, hollow
+pusty 86 empty, hollow
 szereg 13 row, series; a number (of)
 dział|-acz 32 activist; (party, sports) official <działać ~SFX:agent
 polecić 57 to recommend; to instruct, to order =polecać
@@ -1891,8 +1893,8 @@ wy-|zwać 109 to challenge; to call names, to insult <zwać =wyzywać #out
 szanować 11 to respect; to look after (things) =uszanować
 solidarn|-ość 8 solidarity; (Solidarność) the trade union <solidarny ~SFX:osc
 zewnętrz|-ny 0 external, outer, outside <zewnątrz ~ADJ:ny
-turniej 53 tournament
-ząb 802 tooth
+turniej 54 tournament
+ząb 804 tooth
 płac|-a 27 pay, wages, salary <płacić
 wy-|buch 72 explosion, outbreak, eruption <wybuchnąć ~NOM:zero
 ekipa 6 team, crew
@@ -1903,7 +1905,7 @@ za-|pewniać 7 to assure; to provide, to ensure <zapewnić =zapewnić ~ASP:ipf
 lew|-o 14 left (w lewo: to the left) <lewy
 most 83 bridge
 ekran 4 screen
-przód 647 front
+przód 648 front
 zdarz|-enie 2 incident, occurrence <zdarzyć ~NOM:vn
 jezioro 209 lake
 Śląsk 18 Silesia
@@ -1923,9 +1925,9 @@ prąd 25 electricity, current; trend
 Michał 178 a first name
 Azja 1 Asia
 po-|byt 9 stay, visit <pobyć ~NOM:zero
-śmieć 719 piece of rubbish; scum (a person)
+śmieć 720 piece of rubbish; scum (a person)
 zwolennik 16 supporter, follower, advocate
-nie-|zły 573 not bad, pretty good <zły ~ADJ:neg
+nie-|zły 574 not bad, pretty good <zły ~ADJ:neg
 kredyt 9 loan, credit
 mylić 171 to confuse, mix up; (się) to be wrong =pomylić
 kocha|-nie 2 darling, love <kochać ~NOM:vn
@@ -1939,12 +1941,12 @@ straż 74 guard, watch; (fire) brigade
 wy-|brzeż|-e 96 coast, seaside, shore <brzeg #out
 atmosfera 24 atmosphere
 postępowa|-nie 2 conduct; (legal) proceedings <postępować ~NOM:vn
-owoc 53 fruit
+owoc 54 fruit
 u-|ratować 10 to save, to rescue <ratować =ratować ~ASP:pf
 Katowice 157 Katowice (a city)
 zdoln|-ość 8 ability, capacity, talent <zdolny ~SFX:osc
 pilot 37 pilot; tour guide; remote control
-scenariusz 52 script, screenplay; scenario <scena
+scenariusz 53 script, screenplay; scenario <scena
 informować 11 to inform =poinformować
 mail 282 email
 kręcić 159 to turn, spin; to shoot (a film); (się) to spin, go round =zakręcić
@@ -1957,9 +1959,9 @@ blok 13 block; block of flats; pad (of paper)
 żądać 7 to demand =zażądać
 za-|stosowa|-nie 2 application, use <zastosować ~NOM:vn
 istota 19 essence; being, creature
-groz|-ić 495 to threaten <groza =zagrozić #|(verb)
+groz|-ić 496 to threaten <groza =zagrozić #|(verb)
 drobny 5 small, fine; minor
-po-|rozumieć 625 (się) to reach an agreement, to communicate <rozumieć =porozumiewać #done
+po-|rozumieć 626 (się) to reach an agreement, to communicate <rozumieć =porozumiewać #done
 prze-|bywać 17 to stay, to be (in a place) <przebyć ~ASP:ipf #through|be
 za-|ufa|-nie 2 trust <zaufać ~NOM:vn
 pal|-iwo 14 fuel <palić #burn|(noun)
@@ -1981,7 +1983,7 @@ wizja 1 vision
 kupa 6 heap, pile; poo
 kojarzyć 77 to associate; to know, to recognise =skojarzyć
 od-|zyskać 33 to recover, to regain, to get back <zyskać =odzyskiwać #back
-wiatr 752 wind
+wiatr 753 wind
 życz|-enie 2 wish <życzyć ~NOM:vn
 towar 26 goods, product, commodity
 na-|uczać 7 to teach (formal) <nauczyć =nauczyć ~ASP:ipf
@@ -1997,9 +1999,9 @@ we-|zwać 109 to summon, to call <zwać =wzywać #up
 po-|wieść 8 novel <powiedzieć
 konstruk|-cja 1 construction, structure <konstruować ~INTL:cja
 Janusz 84 a man’s name
-koleś 525 bloke, dude; mate <kolega
+koleś 526 bloke, dude; mate <kolega
 zysk 13 profit, gain <zyskać
-pałac 53 palace
+pałac 54 palace
 tłum 4 crowd
 wideo 63 video
 narkotyk 13 (illegal) drug, narcotic
@@ -2017,14 +2019,14 @@ prasa 6 the press; (printing) press
 Indie 177 India
 poraż|-ka 3 defeat, failure <porazić ~NOM:ek #strike down
 koszul|-ka 3 T-shirt, sports shirt <koszula ~DIM:fn
-Węgr|-y 749 Hungary <Węgier
+Węgr|-y 750 Hungary <Węgier
 ratować 11 to save, to rescue =uratować
 Tomasz 80 a first name
 Australia 1 Australia
 ścieżka 3 path, track
 za-|bez-|piecz|-yć 15 to protect, to secure, to safeguard <bezpieczny =zabezpieczać ~VRB:ić #for keeps|without|care
 s-|pędzać 7 to spend (time) <spędzić =spędzić ~ASP:ipf
-węgiel 747 coal; carbon
+węgiel 748 coal; carbon
 popul|-arn|-ość 8 popularity <popularny ~SFX:osc
 Meksyk 13 Mexico; Mexico City
 wyrażać 7 to express <wyrazić =wyrazić
@@ -2040,7 +2042,7 @@ o-|pierać 7 to lean, to base (on: na); (się) to resist <oprzeć =oprzeć ~ASP:
 o-|czek|-iwa|-nie 2 expectation <oczekiwać ~NOM:vn
 kilometr 70 kilometre <metr
 wątpić 205 to doubt, to have doubts (about: w) =zwątpić
-Wisła 760 the Vistula (a river)
+Wisła 761 the Vistula (a river)
 s-|palić 40 to burn, to burn down <palić =spalać #down|burn
 wybaczyć 15 to forgive, to excuse =wybaczać
 sektor 70 sector
@@ -2070,7 +2072,7 @@ ran|-ny 0 wounded, injured; morning <rana ~ADJ:ny
 żydow|-ski 12 Jewish <Żyd ~ADJ:ski
 mas|-owy 0 mass, large-scale <masa ~ADJ:owy
 rys|-unek 21 drawing <rysować ~NOM:ek
-rzecz|pospolit|-a 670 republic (mainly of Poland), commonwealth <rzecz ~CMP:compound #thing|common
+rzecz|pospolit|-a 671 republic (mainly of Poland), commonwealth <rzecz ~CMP:compound #thing|common
 zwycięz|-ca 43 winner, victor <zwyciężyć ~SFX:agent
 generał 178 general (an army officer)
 tor 26 track, lane; path, course
@@ -2098,7 +2100,7 @@ po-|dwój|-ny 0 double, twofold <dwa ~ADJ:ny #(faded)
 talent 9 talent, gift
 puchar 26 cup (a trophy), goblet
 tragedia 1 tragedy
-podziać 615 to mislay; (się) to get to, to vanish =podziewać
+podziać 616 to mislay; (się) to get to, to vanish =podziewać
 kłamać 301 to lie, tell lies =skłamać
 organiz|-ator 31 organiser <organizować #|one who
 Julia 1 a first name
@@ -2124,14 +2126,14 @@ za-|bój|-stwo 14 murder, killing, homicide <zabójca ~SFX:stwo
 Białoruś 283 Belarus
 o-|płat|-a 19 fee, charge <opłacić ~NOM:zero
 u-|śmiech 72 smile <uśmiechnąć ~NOM:zero
-dziki 472 wild, savage
+dziki 473 wild, savage
 zyskać 33 to gain, to win; to profit =zyskiwać
 Berlin 51 Berlin
 o-|pór 73 resistance, opposition <oprzeć ~NOM:zero
 podlegać 17 to be subject to, to come under
 lina 6 rope, cable
 ob-|sług|-a 47 service, staff; operation (of a machine) <obsługiwać ~NOM:zero
-mieścić 556 to have room for; (się) to fit, be located =zmieścić
+mieścić 557 to have room for; (się) to fit, be located =zmieścić
 zrozum|-ienie 2 understanding <zrozumieć ~NOM:vn
 przywódca 43 leader
 z-|niszcz|-enie 2 destruction, damage <zniszczyć ~NOM:vn
@@ -2168,13 +2170,13 @@ na-|ucza|-nie 2 teaching <nauczać ~NOM:vn
 uniknąć 382 to avoid, to escape =unikać
 sam|-o-|bój|-stwo 14 suicide <samobójca ~SFX:stwo
 głup|-ota 19 stupidity, foolishness <głupi
-moda 90 fashion
+moda 91 fashion
 wnętrze 64 interior, inside
 izba 6 chamber, house (of parliament); room
 wier|-ny 5 faithful, loyal <wiara ~ADJ:ny
-zastanowić 798 to make (someone) think; (się) to think over =zastanawiać
+zastanowić 800 to make (someone) think; (się) to think over =zastanawiać
 ostatecz|-ny 5 final, ultimate <ostatek ~ADJ:ny #the last
-na-|piąć 565 to tighten, tense <piąć =napinać #|stretch
+na-|piąć 566 to tighten, tense <piąć =napinać #|stretch
 obaw|-a 6 fear, concern <obawiać
 za-|proponować 10 to suggest, to propose, to offer <proponować =proponować ~ASP:pf
 finanse 202 finance, finances
@@ -2184,7 +2186,7 @@ spodnie 157 trousers
 widz 80 viewer, spectator <widzieć
 mucha 151 fly (an insect); bow tie
 dostarczać 7 to deliver, to supply, to provide <dostarczyć =dostarczyć
-z-|łapać 133 to catch, to grab <łapać =łapać ~ASP:pf
+z-|łapać 134 to catch, to grab <łapać =łapać ~ASP:pf
 s-|podobać 146 (się) to appeal (to), to be liked <podobać =podobać ~ASP:pf
 emeryt|-ura 24 pension, retirement <emeryt #|-ure
 infra-|struktur|-a 24 infrastructure <struktura #below
@@ -2194,7 +2196,7 @@ prze-|krocz|-yć 15 to cross, to exceed, to go beyond <kroczyć =przekraczać #a
 redak|-tor 31 editor, journalist <redagować #|one who
 aborcja 1 abortion
 aspekt 9 aspect
-książę 535 prince, duke
+książę 536 prince, duke
 Brazylia 1 Brazil
 show 318 show, spectacle
 minim|-alny 0 minimal, minimum <minimum ~INTL:alny
@@ -2225,7 +2227,7 @@ info 63 info <informacja
 Grzegorz 80 a man’s name
 kontrakt 9 contract
 Lublin 51 Lublin (a city in eastern Poland)
-wiersz 52 poem, verse; line (of text)
+wiersz 53 poem, verse; line (of text)
 pizza 27 pizza
 Korea 1 Korea
 filozofia 1 philosophy
@@ -2239,13 +2241,13 @@ wiecz|-ny 0 eternal, everlasting <wiek ~ADJ:ny
 litera 24 letter (of the alphabet)
 nie-|zwykły 55 unusual, extraordinary <zwykły ~ADJ:neg
 kula 69 ball (sphere); bullet; crutch
-nóż 576 knife
+nóż 577 knife
 kryt|-yk 16 critic, reviewer <krytyka
 kieszeń 124 pocket
 szlak 13 trail, route
 butelka 3 bottle
 po-|mieścić 79 to hold, to accommodate, to fit <mieścić =mieścić #done
-szczery 710 sincere, honest, frank
+szczery 711 sincere, honest, frank
 znacz|-ący 29 significant, meaningful <znaczyć ~PART:acy #mean
 strój 85 outfit, dress, costume
 trend 25 trend
@@ -2258,13 +2260,13 @@ faza 6 phase, stage
 czyn 4 act, deed, action
 baba 6 (often rude) woman, old woman
 litera|-cki 12 literary <literat ~ADJ:ski
-żal 53 regret, sorrow; grudge
+żal 54 regret, sorrow; grudge
 biskup 60 bishop
 koment|-ować 11 to comment on <komentarz =skomentować ~VRB:ować
-modlić 562 (się) to pray =pomodlić
+modlić 563 (się) to pray =pomodlić
 za-|chęcać 7 to encourage <zachęcić =zachęcić ~ASP:ipf
 uroczyst|-ość 8 ceremony, celebration <uroczysty ~SFX:osc
-przyjazn|-y 648 friendly <przyjaźń
+przyjazn|-y 649 friendly <przyjaźń
 Marcin 45 a first name
 s-|krót 9 abbreviation; short cut; summary <skrócić ~NOM:zero
 psych|-iczny 0 mental, psychological <psychika ~INTL:yczny
@@ -2287,7 +2289,7 @@ kolekcja 1 collection
 cytat 9 quotation, quote <cytować
 po-|żar 26 fire, blaze <żar #all over
 o-|tocz|-enie 2 surroundings <otoczyć ~NOM:vn
-świeży 723 fresh, recent
+świeży 724 fresh, recent
 top 4 top (clothing); top (of a ranking)
 wy-|sił|-ek 21 effort, exertion <wysilić ~NOM:ek
 po-|sił|-ek 21 meal <posilić ~NOM:ek
@@ -2297,7 +2299,7 @@ pasażer 116 passenger
 prezyden|-cki 12 presidential <prezydent ~ADJ:ski
 duma 6 pride
 konieczn|-ość 8 necessity, need <konieczny ~SFX:osc
-wirus 135 virus
+wirus 136 virus
 gospodar|-stwo 14 farm; household <gospodarz ~SFX:stwo
 nastrój 85 mood, atmosphere <nastroić
 królew|-ski 12 royal, king’s <król ~ADJ:ski
@@ -2307,13 +2309,13 @@ departament 9 department (of a ministry)
 odwiedzać 7 to visit <odwiedzić =odwiedzić
 potencjal|-ny 0 potential <potencjał ~ADJ:ny
 śmiech 72 laughter, laugh <śmiać
-przygoda 90 adventure
+przygoda 91 adventure
 godny 5 worthy, dignified
 kąt 143 corner; angle
 propaganda 28 propaganda
 szok 13 shock
 legenda 28 legend; key (to a map)
-przyjaźn|-ić 649 (się) to be friends (with: z) <przyjaźń =zaprzyjaźnić #|(verb)
+przyjaźn|-ić 650 (się) to be friends (with: z) <przyjaźń =zaprzyjaźnić #|(verb)
 tempo 14 pace, speed, tempo
 cal 125 inch
 laska 3 walking stick, cane; babe (slang)
@@ -2337,7 +2339,7 @@ kopia 1 copy
 chłop 428 peasant; (informal) guy, bloke
 mag|-iczny 0 magic, magical <magia ~INTL:yczny
 glob|-alny 0 global, worldwide <glob ~INTL:alny
-miast|-eczko 54 small town <miasto ~DIM:fn
+miast|-eczko 52 small town <miasto ~DIM:fn
 wieża 27 tower; rook (in chess)
 za-|mieszkać 33 to settle, to move in, to come to live <mieszkać =zamieszkiwać #starting
 za-|trud|-n|-ienie 2 employment <zatrudnić ~NOM:vn
@@ -2345,7 +2347,7 @@ trzeć 302 to rub, to grate =zetrzeć
 szary 213 grey; drab, ordinary
 pokład 25 deck; (na pokładzie) on board; (coal) seam
 dziewięć 203 nine
-sms 691 text message
+sms 692 text message
 pozwol|-enie 2 permission, permit <pozwolić ~NOM:vn
 trafiać 17 to hit (a target); to get to, to end up <trafić =trafić
 na-|pię|-cie 23 tension; voltage <napiąć ~NOM:vn #|stretch
@@ -2372,7 +2374,7 @@ kompleks 4 complex
 nie-|spodzi|-anka 3 surprise <spodziewać ~NOM:ek #not
 strzał 34 shot <strzelić
 załoga 179 crew, staff, workforce
-po-|zbyć 633 (się) to get rid of <zbyć =pozbywać #done
+po-|zbyć 634 (się) to get rid of <zbyć =pozbywać #done
 Józef 45 a first name
 prokurat|-ura 24 public prosecutor’s office <prokurator #|-ure
 gratulacj|-e 177 congratulations <gratulować
@@ -2380,10 +2382,10 @@ rzecznik 16 spokesperson; ombudsman, advocate
 podłoga 179 floor
 klatka 3 cage; stairwell; frame (of a film)
 po-|da|-tk|-owy 0 tax, fiscal <podatek ~ADJ:owy
-ze-|trzeć 810 to wipe off, to rub out; to grate <trzeć =ścierać #off
+ze-|trzeć 812 to wipe off, to rub out; to grate <trzeć =ścierać #off
 emi|-sja 1 emission; broadcast; issue (of shares) <emitować ~INTL:cja
 koalicja 1 coalition
-złodziej 817 thief
+złodziej 819 thief
 bateria 1 battery; mixer tap
 wrog|-i 244 hostile, enemy <wróg
 front 9 front, front line
@@ -2394,8 +2396,8 @@ administrac|-yjny 0 administrative <administracja ~INTL:yjny
 wz-|rosnąć 396 to grow, to increase, to rise <rosnąć =wzrastać #up
 osob|-owy 0 personal; passenger (car, train) <osoba ~ADJ:owy
 Włoch 236 Italian (a man)
-dążyć 141 to strive (for: do), to aim (at: do)
-żreć 825 to scoff, to gobble; to eat (of animals) =zeżreć
+dążyć 142 to strive (for: do), to aim (at: do)
+żreć 827 to scoff, to gobble; to eat (of animals) =zeżreć
 wy-|jaśn|-ienie 2 explanation <wyjaśnić ~NOM:vn
 pośredni|-ctwo 14 mediation, agency; (za pośrednictwem) via <pośrednik ~SFX:stwo
 śnieg 13 snow
@@ -2405,7 +2407,7 @@ basen 4 swimming pool; basin (of a river)
 wątek 21 thread, plot, strand
 toczyć 77 to roll; to wage (war); (się) to go on =potoczyć
 róg 223 corner; horn
-krąg 529 circle, ring
+krąg 530 circle, ring
 temat|-yka 20 subject matter, themes <temat ~INTL:yka
 terapia 1 therapy, treatment
 miliard 341 billion (a thousand million)
@@ -2414,7 +2416,7 @@ chrześcijanin 170 a Christian
 rekord 25 record (best result)
 budow|-l|-any 0 building (as in building site) <budowla #||(adjective)
 wy-|nagrodz|-enie 2 pay, remuneration <wynagrodzić ~NOM:vn
-jaj|-ko 54 egg <jajo ~DIM:fn
+jaj|-ko 52 egg <jajo ~DIM:fn
 piętro 121 floor, storey
 ob-|jaw 4 symptom, sign <objawić ~NOM:zero
 depresja 1 depression
@@ -2434,7 +2436,7 @@ lokaliz|-acja 1 location, site; locating <lokalizować ~INTL:cja
 msza 181 mass (in church)
 nadzór 73 supervision, oversight
 za-|pach 72 smell, scent, fragrance <pachnieć ~NOM:zero #(faded)
-przeć 641 to push, to press (for: do)
+przeć 642 to push, to press (for: do)
 prezent|-acja 1 presentation <prezentować ~INTL:cja
 charakteryst|-yczny 5 characteristic, typical (of: dla) <charakter ~INTL:yczny
 matura 24 final secondary-school exam
@@ -2445,14 +2447,14 @@ prze-|wid|-ywać 56 to predict, to foresee; to provide for <przewidzieć =przewi
 gabinet 9 office, study; doctor’s surgery; cabinet
 kopać 154 to dig; to kick =wykopać
 ludz|-k|-ość 8 humanity, mankind <ludzki ~SFX:osc
-kilkadziesiąt 517 several dozen (20 to 99) <kilka
+kilkadziesiąt 518 several dozen (20 to 99) <kilka
 chemia 1 chemistry; chemicals; (informal) chemo
 Czechy 81 the Czech Republic, Czechia; Bohemia
 ocean 4 ocean
 zlecić 57 to commission, to assign, to order (work) =zlecać
 targ 13 market; (in the plural) trade fair
 kongres 4 congress, convention
-obydwa 579 both <dwa
+obydwa 580 both <dwa
 drog|-owy 0 road (as in road sign), traffic <droga ~ADJ:owy
 dziura 24 hole
 ży|-ci|-owy 0 life, of life; practical, down-to-earth <życie ~ADJ:owy
@@ -2463,7 +2465,7 @@ kapitał 34 capital (money)
 za-|palić 40 to light, to switch on; to have a smoke <palić =zapalać #starting|burn
 dol|-ina 6 valley <dół #|(noun)
 adwokat 37 lawyer, barrister
-rzeczyw|-isty 91 real, actual <rzecz #|(adjective)
+rzeczyw|-isty 86 real, actual <rzecz #|(adjective)
 inteligent|-ny 5 intelligent, clever <inteligencja ~ADJ:ny
 runda 28 round (in sport, of talks)
 blok|-ować 11 to block, to obstruct <blok =zablokować ~VRB:ować
@@ -2472,15 +2474,15 @@ u-|chwał|-a 119 resolution (a formal decision) <uchwalić ~NOM:zero
 sukien|-ka 3 dress <suknia ~DIM:fn
 dekada 28 decade
 regul|-acja 1 regulation, adjustment <regulować ~INTL:cja
-Jerzy 507 a first name
+Jerzy 508 a first name
 rejestr 26 register, record
 komplet|-ny 5 complete, total <komplet ~ADJ:ny
 obiet|-nica 27 promise <obiecać #|thing
 po-|rwać 109 to kidnap, to hijack; to sweep away; to tear <rwać =porywać
 ws-|kaź|-nik 18 indicator, pointer; index, rate <wskazać ~SFX:nik
-łza 548 tear, teardrop
+łza 549 tear, teardrop
 po-|mieszcz|-enie 2 room, space <pomieścić ~NOM:vn
-cmentarz 52 cemetery, graveyard
+cmentarz 53 cemetery, graveyard
 ranking 13 ranking, league table
 nomin|-acja 1 nomination, appointment <nominować ~INTL:cja
 edukac|-yjny 0 educational <edukacja ~INTL:yjny
@@ -2493,7 +2495,7 @@ na-|cisk 13 pressure; emphasis, stress <naciskać ~NOM:zero
 piekło 266 hell
 plik 13 (computer) file; bundle, wad
 u-|suwać 7 to remove, to delete <usunąć =usunąć ~ASP:ipf
-prać 636 to wash (clothes) =wyprać
+prać 637 to wash (clothes) =wyprać
 rejestr|-acja 1 registration; reception (at a clinic) <rejestrować ~INTL:cja
 cierp|-ienie 2 suffering <cierpieć ~NOM:vn
 wz-|moc|-n|-ić 41 to strengthen, to reinforce <mocny =wzmacniać ~VRB:ić #up
@@ -2521,7 +2523,7 @@ spojrz|-enie 2 look, glance <spojrzeć ~NOM:vn
 parafia 1 parish
 pas|-ek 22 belt, strap; stripe, strip <pas ~DIM:m
 parlament|-arny 0 parliamentary <parlament ~INTL:alny
-dwadzieścia 468 twenty
+dwadzieścia 469 twenty
 morder|-ca 43 murderer, killer <mordować ~SFX:agent
 u-|za-|sad|-n|-ić 41 to justify, to give reasons for <zasada =uzasadniać #make||||(verb)
 obiec|-ywać 347 to promise <obiecać =obiecać ~ASP:ipf
@@ -2533,9 +2535,9 @@ za-|burz|-yć 15 to disturb, upset <burzyć =zaburzać #done
 o-|drob|-ina 6 a little, a bit, a touch <drobny #(faded)||(noun)
 socjalny 0 social, welfare
 z-|god|-ny 5 consistent (with: z); harmonious, agreeable <zgoda ~ADJ:ny
-świnia 138 pig; swine (a person)
+świnia 139 pig; swine (a person)
 po-|łoż|-enie 2 location, position <położyć ~NOM:vn
-kół|-ko 54 small circle; wheel; (hobby) club <koło ~DIM:fn
+kół|-ko 52 small circle; wheel; (hobby) club <koło ~DIM:fn
 nie-|win|-ny 0 innocent <winny ~ADJ:neg
 milczeć 212 to be silent, say nothing
 reagować 38 to react, to respond (to: na) =zareagować
@@ -2551,7 +2553,7 @@ pod-|sum|-ować 10 to sum up, to summarise <sumować =podsumowywać #under
 cen|-ny 5 valuable, precious <cena ~ADJ:ny
 technikum 58 technical secondary school
 eksperyment 9 experiment
-ulec 741 to give in, to yield; to undergo =ulegać
+ulec 742 to give in, to yield; to undergo =ulegać
 brąz|-owy 0 brown; bronze <brąz ~ADJ:owy
 pokoj|-owy 0 peace, peaceful; room (temperature) <pokój ~ADJ:owy #peace; room
 o-|cen|-ić 93 to assess, judge; to grade <cenić =oceniać #all around
@@ -2574,10 +2576,10 @@ brawo 14 bravo, well done; applause
 wuj|-ek 67 uncle <wuj #|little, fondly
 głód 62 hunger, famine
 zawart|-ość 8 contents, content <zawrzeć ~SFX:osc #contain
-senat|-or 678 senator <senat #|one who
-łeb 547 head (of an animal); nut, head (informal)
+senat|-or 679 senator <senat #|one who
+łeb 548 head (of an animal); nut, head (informal)
 twór|-cz|-ość 8 creative work, output <twórczy ~SFX:osc
-płacz 53 crying, weeping <płakać
+płacz 54 crying, weeping <płakać
 krzywda 28 harm, wrong, injustice
 szyja 190 neck
 mniej|-sz|-ość 8 minority <mniejszy ~SFX:osc
@@ -2587,10 +2589,10 @@ u-|zbro|-ić 165 to arm; to equip <zbroić =uzbrajać #|arms, gear|(verb)
 autostrada 28 motorway
 frank 68 franc
 godn|-ość 8 dignity; surname (formal) <godny ~SFX:osc
-tłumić 137 to suppress, to stifle, to muffle =stłumić
+tłumić 138 to suppress, to stifle, to muffle =stłumić
 plot|-ka 3 rumour, piece of gossip <pleść ~NOM:ek
 urlop 4 holiday, leave (from work)
-u-|koch|-any 740 beloved, favourite <kochać ~PART:ny #done
+u-|koch|-any 741 beloved, favourite <kochać ~PART:ny #done
 s-|pytać 33 to ask <pytać =pytać #done
 potencjał 34 potential
 teledysk 13 music video
@@ -2599,7 +2601,7 @@ wy-|chowa|-nie 2 upbringing <wychować ~NOM:vn #to the end|rear
 po-|szukać 108 to look for, to have a look for <szukać =szukać ~ASP:pf
 osob|-ow|-ość 8 personality <osobowy ~SFX:osc
 z-|real|-izować 10 to carry out, to implement, to fulfil <realizować =realizować ~ASP:pf
-żal|-ić 821 (się) to complain, to pour out one’s grief <żal #|(verb)
+żal|-ić 823 (się) to complain, to pour out one’s grief <żal #|(verb)
 samot|-ny 5 lonely, solitary, single <sam ~ADJ:ny
 tym|czas|-owy 0 temporary, provisional <tymczasem ~ADJ:owy #this|time
 ignorować 11 to ignore =zignorować
@@ -2607,10 +2609,10 @@ tęsknić 380 to miss, to long (for: za) =zatęsknić
 Czech 236 a Czech
 zegar|-ek 22 watch, wristwatch <zegar ~DIM:m
 ob-|niż|-yć 15 to lower, reduce <niski =obniżać ~VRB:ić #make|low
-singiel 684 single person; single (record)
+singiel 685 single person; single (record)
 lis 314 fox; sly person
 z-|głaszać 7 to report, to submit; (się) to come forward <zgłosić =zgłosić ~ASP:ipf
-oblicze 578 face (literary); (w obliczu) in the face of
+oblicze 579 face (literary); (w obliczu) in the face of
 słychać 36 can be heard; (co słychać?) how are things? <słyszeć
 dziecięc|-y 29 children’s, child’s; childlike <dziecko
 róża 27 rose
@@ -2633,14 +2635,14 @@ remont 9 renovation, repairs, redecorating
 komiks 4 comic, comic book
 kobiec|-y 29 feminine, female, women’s <kobieta
 kwalifik|-acja 1 qualification <kwalifikować ~INTL:cja
-poeta 136 poet
+poeta 137 poet
 dystans 191 distance; detachment, reserve
 święt|-ować 11 to celebrate <święto ~VRB:ować
 u-|rodz|-enie 2 birth <urodzić ~NOM:vn
 obiecać 349 to promise =obiecywać
 Wojciech 80 a first name
 po-|grzeb 4 funeral <pogrzebać ~NOM:zero #done|bury
-z-|dążyć 804 to make it in time, to have time (to do) <dążyć =zdążać #done
+z-|dążyć 806 to make it in time, to have time (to do) <dążyć =zdążać #done
 błagać 17 to beg, to implore
 do-|jś|-cie 23 access, approach <dojść ~NOM:vn
 u-|kry|-cie 23 hiding, concealment <ukryć ~NOM:vn
@@ -2657,7 +2659,7 @@ akceptować 11 to accept, to approve =zaakceptować
 Francuz 60 Frenchman <Francja
 korzeń 105 root
 po-|z-|o-|staw|-ić 44 to leave, to leave behind <zostawić =pozostawiać #behind
-sól 695 salt
+sól 696 salt
 moralny 5 moral
 lokal 49 premises; bar, restaurant
 końc|-owy 0 final, closing <koniec ~ADJ:owy
@@ -2673,14 +2675,14 @@ u-|ży|-tek 21 use <użyć ~NOM:ek #(faded)|use
 wymaga|-nie 2 requirement <wymagać ~NOM:vn
 domagać 65 (się) to demand, to insist on
 grono 14 group, circle (of people); bunch of grapes
-zwyczaj 53 habit, custom
+zwyczaj 54 habit, custom
 sam|-o-|dziel|-ny 5 independent, self-reliant <sam ~CMP:compound #self||do
-za-|braknąć 790 to run out, to be missing <braknąć =brakować
+za-|braknąć 791 to run out, to be missing <braknąć =brakować
 kolor|-owy 39 colourful, coloured <kolor ~ADJ:owy
 dar 26 gift; talent
 puścić 79 to let go, to release; to play (music) =puszczać
 przy-|czyn|-ić 219 (się) to contribute (to: do) <czynić =przyczyniać #to
-torba 726 bag
+torba 727 bag
 Gdynia 30 Gdynia (a port city)
 do-|tykać 7 to touch; to affect <dotknąć =dotknąć ~ASP:ipf
 na-|rodz|-enie 2 birth (Boże Narodzenie: Christmas) <narodzić ~NOM:vn
@@ -2694,7 +2696,7 @@ bad|-awczy 29 research (as in team); searching (look) <badać #|(adjective)
 format 9 format, size
 epoka 20 epoch, era, age
 róż|-owy 39 pink <róża ~ADJ:owy
-prze-|szkod|-a 90 obstacle, hindrance <przeszkodzić ~NOM:zero
+prze-|szkod|-a 91 obstacle, hindrance <przeszkodzić ~NOM:zero
 wielkopols|-ki 12 of Greater Poland (Wielkopolska) <Wielkopolska ~ADJ:ski
 kosmos 4 outer space, cosmos
 akademi|-cki 12 academic, university <akademia ~ADJ:ski
@@ -2715,16 +2717,16 @@ Białystok 415 Białystok (a city in eastern Poland)
 biblia 1 the Bible
 żałos|-ny 123 pitiful, pathetic; miserable <żałość ~ADJ:ny
 likwid|-acja 1 closing down, liquidation, removal <likwidować ~INTL:cja
-lew 544 lion
+lew 545 lion
 za-|łoż|-yciel 128 founder <założyć ~SFX:agent
 za-|prosz|-enie 2 invitation <zaprosić ~NOM:vn
 nie-|ruch|-om|-ość 8 property, real estate <nieruchomy ~SFX:osc
 za-|projekt|-ować 10 to design, to plan <projektować =projektować ~ASP:pf
-olej 588 oil (for cooking, for an engine)
+olej 589 oil (for cooking, for an engine)
 równ|-ość 8 equality <równy ~SFX:osc
 elita 19 elite
 z-|muszać 7 to force, to make (someone do something) <zmusić =zmusić ~ASP:ipf
-przed-|się|wziąć 642 to undertake <wziąć #before|self|take
+przed-|się|wziąć 643 to undertake <wziąć #before|self|take
 strajk 13 strike (by workers)
 naczelny 0 chief, head, supreme
 marszałek 67 marshal; speaker (of parliament)
@@ -2742,14 +2744,14 @@ zbior|-nik 18 tank, container, reservoir <zbierać ~SFX:nik
 za-|angażowa|-nie 2 commitment, involvement <zaangażować ~NOM:vn
 o-|skarż|-enie 2 accusation, charge <oskarżyć ~NOM:vn
 publ|-iczn|-ość 8 audience, spectators, the public <publiczny ~SFX:osc
-nick 569 username, (online) nickname
+nick 570 username, (online) nickname
 grafik 16 graphic designer; rota, schedule (a thing) <grafika
 debil 128 (insulting) moron, idiot
 start|-ować 38 to start, to take off; to compete <start =wystartować ~VRB:ować
 aktualiz|-acja 1 update, updating <aktualizować ~INTL:cja
 nastolat|-ka 3 teenager (a girl) <nastolatek ~SFX:fem
 za-|służ|-yć 15 to deserve, to earn (something: na) <służyć =zasługiwać #for keeps
-szal|-ony 87 mad, crazy, wild <szaleć ~PART:ny
+szal|-ony 88 mad, crazy, wild <szaleć ~PART:ny
 przed-|się|wzię|-cie 23 undertaking, venture <przedsięwziąć ~NOM:vn
 u-|do-|stęp|-n|-iać 7 to make available, to share <udostępnić =udostępnić ~ASP:ipf #||||keep …ing
 profesjon|-alny 0 professional <profesja ~INTL:alny
@@ -2765,7 +2767,7 @@ delikatny 5 delicate, gentle
 osobny 0 separate
 u-|kraść 383 to steal <kraść =kraść ~ASP:pf
 ze-|rwać 109 to tear off; to pick; to break up (with: z) <rwać =zrywać #off
-świąt|-ynia 138 temple, shrine <święty ~SFX:place #holy|place
+świąt|-ynia 139 temple, shrine <święty ~SFX:place #holy|place
 w-|zywać 7 to call, to summon; to urge <wezwać =wezwać ~ASP:ipf
 lew|-ica 27 the left (in politics) <lewy #|thing
 gala 69 gala, awards ceremony
@@ -2775,13 +2777,13 @@ mit 9 myth
 u-|stanowić 166 to establish; to set (a record) <stanowić =ustanawiać #settled|lay down
 sam|-o-|rząd 25 local government, self-government <rząd ~CMP:compound #self||government
 logika 20 logic
-rocz|-ek 660 first birthday; a year old <rok ~DIM:m
-miecz 52 sword
+rocz|-ek 661 first birthday; a year old <rok ~DIM:m
+miecz 53 sword
 rol|-nicz|-y 29 agricultural, farming <rolnik
 szkod|-liwy 39 harmful <szkodzić ~ADJ:liwy
 med|-ialny 0 media, media-friendly <media ~INTL:alny
 komunikat 9 announcement, message <komunikować
-kalendarz 52 calendar, diary
+kalendarz 53 calendar, diary
 maksym|-alny 0 maximum, maximal <maksimum ~INTL:alny
 tyl|-ny 0 back, rear <tył ~ADJ:ny
 wy-|obraź|-nia 30 imagination <wyobrazić #||(noun)
@@ -2810,14 +2812,14 @@ obchód 62 round (of a ward); (plural) celebrations <obchodzić
 do-|rad|-ca 43 adviser, consultant <doradzić ~SFX:agent
 o-|par|-cie 23 back (of a chair); support <oprzeć ~NOM:vn
 z-|dziw|-ić 44 to surprise; (się) to be surprised <dziwić =dziwić ~ASP:pf
-sol|-ić 694 to salt <sól =posolić #|(verb)
+sol|-ić 695 to salt <sól =posolić #|(verb)
 Aleksandra 279 a first name
 cywilizacja 1 civilisation
 transmi|-sja 1 broadcast, transmission <transmitować ~INTL:cja
-kumpel 536 mate, pal
+kumpel 537 mate, pal
 reprezent|-ant 37 representative; (national) team player <reprezentować #|one who
 sław|-ny 5 famous <sława ~ADJ:ny
-prze-|widzieć 646 to predict, to foresee; to provide for <widzieć =przewidywać #beforehand
+prze-|widzieć 647 to predict, to foresee; to provide for <widzieć =przewidywać #beforehand
 alternatywa 6 alternative
 współ-|czuć 238 to feel sorry for, to sympathise with <czuć #together
 za-|baw|-ka 3 toy <zabawa #||thing
@@ -2857,7 +2859,7 @@ smak|-ować 38 to taste, to taste good <smak =posmakować ~VRB:ować
 Maciej 80 a first name
 architekt|-ura 24 architecture <architekt #|-ure
 bój 85 battle, combat
-papieros 89 cigarette <papier
+papieros 90 cigarette <papier
 s-|przeciw 4 objection, opposition <sprzeciwić ~NOM:zero
 wesel|-e 64 wedding reception, wedding <wesoły
 kwas 4 acid
@@ -2875,22 +2877,22 @@ zamknię|-cie 23 closing, closure <zamknąć ~NOM:vn
 po-|patrzyć 82 to look (at: na), to have a look <patrzyć =patrzyć ~ASP:pf
 archiwum 58 archive, archives
 dominować 38 to dominate, to prevail =zdominować
-laptop 135 laptop
-rzadki 139 rare; thin, runny, sparse
-kraść 528 to steal =ukraść
+laptop 136 laptop
+rzadki 140 rare; thin, runny, sparse
+kraść 529 to steal =ukraść
 za-|bronić 93 to forbid, to ban <bronić =zabraniać #shut
 zaleta 19 advantage, virtue, good point
 prawd|-o-|podob|-ny 5 probable, likely <prawda ~CMP:compound #truth||like
 gardło 118 throat
 pierścień 105 ring
-prysznic 639 shower (in a bathroom)
+prysznic 640 shower (in a bathroom)
 poezja 1 poetry
 star|-o-|żyt|-ny 0 ancient <stary ~CMP:compound #old||live
-nie-|poko|-ić 571 to worry, disturb; (się) to be anxious <niepokój =zaniepokoić #|peace|(verb)
+nie-|poko|-ić 572 to worry, disturb; (się) to be anxious <niepokój =zaniepokoić #|peace|(verb)
 strzel|-ić 40 to shoot, to fire; to score (a goal) <strzała =strzelać #|(verb)
 Ada 28 a woman’s name
 lustro 121 mirror
-po-|grzebać 133 to bury; to poke about, to rummage <grzebać =grzebać ~ASP:pf #|bury; rummage
+po-|grzebać 134 to bury; to poke about, to rummage <grzebać =grzebać ~ASP:pf #|bury; rummage
 inteligencja 1 intelligence; intelligentsia
 awans 191 promotion, advancement
 praw|-ic|-owy 0 right-wing <prawica ~ADJ:owy
@@ -2898,8 +2900,8 @@ kryt|-ycz|-ny 5 critical <krytyka ~ADJ:ny
 lew|-ic|-owy 0 left-wing <lewica ~ADJ:owy
 bieda 28 poverty; trouble
 smutek 21 sadness, sorrow
-kar|-ać 512 to punish <kara =ukarać #|(verb)
-zł|-ośc|-ić 818 to make angry; (się) to be angry (with: na) <złość =zezłościć #||(verb)
+kar|-ać 513 to punish <kara =ukarać #|(verb)
+zł|-ośc|-ić 820 to make angry; (się) to be angry (with: na) <złość =zezłościć #||(verb)
 nie-|wol|-nik 16 slave <niewola ~SFX:nik
 Tadeusz 84 a man’s name
 trój|-ka 3 three, number three; group of three <trzy #|thing
@@ -2917,7 +2919,7 @@ zł|-ość 8 anger, spite <zły ~SFX:osc
 za-|nie-|czyśc|-ić 79 to pollute, to contaminate <nieczysty =zanieczyszczać ~VRB:ić #all over|not
 z-|nikać 17 to disappear, to vanish <zniknąć =zniknąć ~ASP:ipf
 anime 63 anime (Japanese animation)
-sojusz 693 alliance
+sojusz 694 alliance
 kościel|-ny 0 church, ecclesiastical <kościół ~ADJ:ny
 pożycz|-ka 3 loan <pożyczyć ~NOM:ek
 puszcza 27 primeval forest, wilderness
@@ -2932,7 +2934,7 @@ koszula 69 shirt
 olbrzym|-i 46 huge, gigantic <olbrzym
 kolumna 6 column; loudspeaker
 szkodz|-ić 249 to harm, to be bad for <szkoda =zaszkodzić #|(verb)
-rad|-ny 656 councillor <rada ~ADJ:ny #council
+rad|-ny 657 councillor <rada ~ADJ:ny #council
 o-|strzec 242 to warn (of: przed) <strzec =ostrzegać #(faded)
 po-|gadać 108 to have a chat <gadać =gadać #a while
 szczegół|-owy 39 detailed <szczegół ~ADJ:owy
@@ -2948,7 +2950,7 @@ s-|kontakt|-ować 186 to put in touch; (się) to get in touch <kontaktować =kon
 o-|taczać 7 to surround <otoczyć =otoczyć ~ASP:ipf
 areszt 9 custody, arrest; detention centre
 po-|twierdz|-enie 2 confirmation <potwierdzić ~NOM:vn
-po-|sług|-iwać 626 (się) to use, to make use of <posłużyć =posłużyć ~ASP:ipf
+po-|sług|-iwać 627 (się) to use, to make use of <posłużyć =posłużyć ~ASP:ipf
 prze-|chow|-ywać 56 to store, to keep <przechować =przechować ~ASP:ipf #through|keep
 czołg 13 tank (military) <czołgać
 od-|szkod|-owanie 2 compensation, damages <szkoda #un-
@@ -2965,8 +2967,8 @@ rus|-ki 12 Russian (informal, often rude); Ruthenian <Ruś ~ADJ:ski
 kost|-ka 3 cube; ankle; dice <kość ~DIM:fn
 sfera 24 sphere, area
 trag|-iczny 5 tragic <tragedia ~INTL:yczny
-pieśń 608 song (solemn or traditional), hymn
-grosz 52 grosz (a hundredth of a zloty)
+pieśń 609 song (solemn or traditional), hymn
+grosz 53 grosz (a hundredth of a zloty)
 o-|prac|-owa|-nie 2 study, paper; working out <opracować ~NOM:vn
 Edward 155 a man’s name
 sprawować 11 to hold (power, office); (się) to behave
@@ -2982,7 +2984,7 @@ z-|głosz|-enie 2 application, report <zgłosić ~NOM:vn
 alternatyw|-ny 0 alternative <alternatywa ~ADJ:ny
 integr|-acja 1 integration <integrować ~INTL:cja
 Ukrain|-iec 208 Ukrainian (a man) <Ukraina ~SFX:inhab
-o-|rzec 590 to rule, to pronounce (in court) <rzec =orzekać #done
+o-|rzec 591 to rule, to pronounce (in court) <rzec =orzekać #done
 z-|walczać 7 to fight, to combat <zwalczyć =zwalczyć ~ASP:ipf
 kolonia 1 colony; summer camp (in the plural)
 komór|-k|-owy 0 mobile (of a phone); cellular, cell- <komórka ~ADJ:owy
@@ -3004,7 +3006,7 @@ technolog|-iczny 0 technological <technologia ~INTL:yczny
 plemię 267 tribe
 Rafał 178 a man’s name
 sprzątać 7 to clean, to tidy up, to clear away =posprzątać
-brzydki 139 ugly; nasty, bad
+brzydki 140 ugly; nasty, bad
 Iran 4 Iran
 legia 1 legion (as in the French Foreign Legion)
 u-|czc|-iwy 39 honest, fair <uczcić #||(adjective)
@@ -3027,7 +3029,7 @@ z-|badać 33 to examine, to investigate, to test <badać =badać ~ASP:pf
 prześladować 11 to persecute, to harass, to haunt
 po-|wietrz|-ny 0 air, aerial <powietrze ~ADJ:ny
 próg 223 threshold, doorstep
-Węgier 748 Hungarian (a man)
+Węgier 749 Hungarian (a man)
 sport|-owiec 114 sportsman, athlete <sportowy ~SFX:agent
 cytować 11 to quote, to cite =zacytować
 legalny 5 legal, lawful
@@ -3036,7 +3038,7 @@ liberal|-ny 5 liberal <liberał ~ADJ:ny
 ambasador 406 ambassador
 Irak 13 Iraq
 obręb 4 area, bounds; (w obrębie) within
-korytarz 52 corridor, hallway
+korytarz 53 corridor, hallway
 skała 119 rock, crag
 grzyb 314 mushroom, fungus
 od-|czuwać 7 to feel, to sense <odczuć =odczuć ~ASP:ipf
@@ -3045,7 +3047,7 @@ brud|-ny 5 dirty <brud ~ADJ:ny
 za-|tytuł|-ować 100 to title, to give a title to <tytułować =tytułować ~ASP:pf
 cola 1 cola
 do-|puścić 79 to allow, to admit; (się) to commit (a crime) <puścić =dopuszczać #as far as
-przywilej 53 privilege
+przywilej 54 privilege
 cen|-ić 427 to value, to think highly of <cena #|(verb)
 pop 4 pop (music)
 gór|-ski 12 mountain-, of the mountains <góra ~ADJ:ski
@@ -3080,7 +3082,7 @@ rocz|-nik 18 year group, vintage; yearbook <roczny ~SFX:nik
 waluta 19 currency
 domena 6 domain, field; (internet) domain
 gest 83 gesture
-gust 499 taste (what one likes)
+gust 500 taste (what one likes)
 ropa 6 crude oil, petroleum; pus
 po-|dziwiać 7 to admire <dziwić #(faded)|wonder
 wóz|-ek 22 pram, pushchair; trolley; wheelchair <wóz ~DIM:m
@@ -3094,7 +3096,7 @@ przepływ 4 flow <przepływać
 za-|głos|-ować 78 to vote <głosować =głosować ~ASP:pf
 staw 4 pond; joint (in the body)
 ob-|wód 62 circumference; circuit; district <obwodzić ~NOM:zero
-potwór 629 monster
+potwór 630 monster
 kształc|-ić 159 to educate, train <kształt =wykształcić #|(verb)
 współ-|prac|-ownik 16 co-worker, associate, collaborator <pracownik
 Beata 19 a woman’s name
@@ -3104,14 +3106,14 @@ przed|-ni 46 front, at the front <przód #|(adjective)
 zdrad|-a 28 betrayal, treason; infidelity <zdradzić
 łódz|-ki 12 of Łódź <Łódź ~ADJ:ski
 areszt|-owa|-nie 2 arrest <aresztować ~NOM:vn
-wisieć 759 to hang
+wisieć 760 to hang
 biznes|-owy 0 business (as in business plan) <biznes ~ADJ:owy
 wz-|górz|-e 64 hill <góra #up
 Litwa 6 Lithuania
 od-|czuć 145 to feel, to sense <czuć =odczuwać #back
 nerw 4 nerve
 kult 9 cult, worship
-van 89 van, people carrier
+van 90 van, people carrier
 końc|-ówka 3 ending, final part; tip <końcowy
 sprawiedliwy 39 just, fair
 ankieta 19 survey, questionnaire
@@ -3147,17 +3149,17 @@ za-|pal|-enie 2 inflammation <zapalić ~NOM:vn #starting|burn
 bank|-owy 0 bank (as in bank account), banking <bank ~ADJ:owy
 Szwajcaria 1 Switzerland
 spektakl 49 performance, show, play
-nagły 131 sudden, urgent
+nagły 132 sudden, urgent
 za-|mieszać 33 to stir, to mix; to involve (in: w) <mieszać =mieszać #done
 trawa 6 grass
 tendencja 1 tendency, trend
-wy-|buchnąć 772 to explode, to erupt, to break out <buchnąć =wybuchać #out
+wy-|buchnąć 773 to explode, to erupt, to break out <buchnąć =wybuchać #out
 dziewczę 104 girl (literary); (plural) girls
-przekon|-ywać 644 to persuade, to try to convince <przekonać =przekonać ~ASP:ipf
+przekon|-ywać 645 to persuade, to try to convince <przekonać =przekonać ~ASP:ipf
 randka 3 date (a romantic meeting)
-zazdrośc|-ić 801 to envy, to be jealous of <zazdrość =pozazdrościć #|(verb)
+zazdrośc|-ić 803 to envy, to be jealous of <zazdrość =pozazdrościć #|(verb)
 wart|-ości|-owy 39 valuable <wartość ~ADJ:owy
-orzeł 591 eagle; (orzeł czy reszka) heads
+orzeł 592 eagle; (orzeł czy reszka) heads
 Zbigniew 45 a man’s name
 świade|-ctwo 14 certificate, school report; testimony <świadek ~SFX:stwo
 meksyk|-ański 12 Mexican <Meksyk ~ADJ:ski
@@ -3217,8 +3219,8 @@ o-|la|-ć 262 to ignore, to not bother with (slang) <lać =olewać #all over
 za-|mieszk|-iwać 98 to inhabit, to live in <zamieszkać =zamieszkać ~ASP:ipf #(faded)
 krowa 76 cow
 transfer 26 transfer
-kilkaset 518 several hundred <kilka
-czu|-ły 140 tender; sensitive <czuć #|…-ed
+kilkaset 519 several hundred <kilka
+czu|-ły 141 tender; sensitive <czuć #|…-ed
 Sara 24 a woman’s name
 cenzura 24 censorship
 radykalny 5 radical, drastic
@@ -3236,7 +3238,7 @@ dyscyplina 6 discipline; branch (of sport, science)
 prze-|nies|-ienie 2 transfer <przenieść ~NOM:vn
 wy-|twarzać 7 to produce, to make, to generate <wytworzyć =wytworzyć ~ASP:ipf
 zapobiegać 17 to prevent <zapobiec =zapobiec
-wieści 757 news, tidings
+wieści 758 news, tidings
 suka 20 female dog; bitch (an insult)
 chaos 4 chaos
 piw|-nica 27 cellar, basement <piwo #|thing
@@ -3265,9 +3267,9 @@ za-|sad|-niczy 29 fundamental, basic, essential <zasada #||(adjective)
 po-|woła|-nie 2 vocation, calling; call-up <powołać ~NOM:vn
 o-|burz|-yć 15 to outrage; (się) to be outraged <burzyć =oburzać #(faded)
 ob-|alić 40 to overthrow, topple; to refute <walić =obalać #over|knock down
-miękki 139 soft
+miękki 140 soft
 Słowacja 1 Slovakia
-śmierdzieć 720 to stink, to smell bad
+śmierdzieć 721 to stink, to smell bad
 skutecz|-n|-ość 8 effectiveness <skuteczny ~SFX:osc
 szyba 6 window pane, sheet of glass
 Małgorzata 19 a first name
@@ -3278,7 +3280,7 @@ płuco 248 lung
 pod-|wyż|-ka 3 rise (in pay, in prices) <podwyższyć ~NOM:ek #up|high
 od-|set|-ek 22 percentage, proportion; (plural) interest (on money) <sto #from||thing
 płat|-ny 0 paid, payable, not free <płacić ~ADJ:alny
-wyzwolić 786 to liberate, to free, to release =wyzwalać
+wyzwolić 787 to liberate, to free, to release =wyzwalać
 bad|-acz 32 researcher, scholar <badać ~SFX:agent
 hit 9 hit, big success
 katedra 24 cathedral; university department
@@ -3299,7 +3301,7 @@ kardynał 178 cardinal
 notat|-ka 3 note, memo <notować ~NOM:ek
 o-|strzeż|-enie 2 warning <ostrzec ~NOM:vn
 kształt|-ować 11 to shape, form <kształt =ukształtować ~VRB:ować
-raj 53 paradise
+raj 54 paradise
 formuła 119 formula, set form of words
 log|-iczny 5 logical <logika ~INTL:yczny
 Austria 1 Austria
@@ -3339,7 +3341,7 @@ egzeku|-cja 1 execution; enforcement (of a debt) <egzekwować ~INTL:cja
 brazylij|-ski 12 Brazilian <Brazylia ~ADJ:ski
 team 4 team
 studen|-cki 12 student-, students’ <student ~ADJ:ski
-pudeł|-ko 54 box, small box <pudło ~DIM:fn
+pudeł|-ko 52 box, small box <pudło ~DIM:fn
 wy-|pełniać 7 to fill, to fill in; to fulfil <wypełnić =wypełnić ~ASP:ipf
 toreb|-ka 3 handbag; small bag, packet <torba ~DIM:fn
 o-|czyśc|-ić 79 to clean, to purify; to clear (of blame) <czyścić =oczyszczać #all over
@@ -3361,7 +3363,7 @@ manipul|-acja 1 manipulation <manipulować ~INTL:cja
 szkło 266 glass (the material)
 opona 6 tyre
 od-|czu|-cie 23 feeling, sensation <odczuć ~NOM:vn
-kosz 52 basket, bin; basketball (informal)
+kosz 53 basket, bin; basketball (informal)
 ciekaw|-ić 438 to interest, to intrigue <ciekawy =zaciekawić ~VRB:ić #curious
 świecić 326 to shine, to glow =zaświecić
 skromny 5 modest, humble
@@ -3400,7 +3402,7 @@ dzik 68 wild boar <dziki
 za-|rob|-ek 21 earnings, pay <zarobić ~NOM:ek
 witryna 6 website; shop window, display case
 potęga 47 power, might
-po-|godzić 616 to reconcile; (się) to make up, to accept <godzić =godzić ~ASP:pf
+po-|godzić 617 to reconcile; (się) to make up, to accept <godzić =godzić ~ASP:pf
 po-|rad|-a 28 advice, consultation <poradzić ~NOM:zero
 na-|razić 97 to expose (to: na), put at risk <razić =narażać #|strike
 na-|rod|-ow|-ość 8 nationality, ethnicity <narodowy ~SFX:osc
@@ -3410,7 +3412,7 @@ serb|-ski 12 Serbian <Serbia ~ADJ:ski
 duch|-owny 0 clergyman; clerical, of the clergy <duch ~ADJ:ny
 atom|-owy 0 atomic, nuclear <atom ~ADJ:owy
 opiek|-un 45 guardian, carer, supervisor <opieka #|one who
-Kamil|-a 510 a woman’s name <Kamil
+Kamil|-a 511 a woman’s name <Kamil
 kłócić 326 (się) to quarrel, argue =pokłócić
 meta 19 finishing line, finish
 tlen 4 oxygen
@@ -3418,8 +3420,8 @@ statystyk 16 statistician <statystyka
 socjal|-ist|-yczny 0 socialist <socjalista ~INTL:yczny #social
 prze-|sła|-nie 2 message (of a book, a film) <przesłać ~NOM:vn
 jama 6 pit, den, burrow; cavity
-wąż 745 snake; hose
-głąb 483 depth, interior
+wąż 746 snake; hose
+głąb 484 depth, interior
 moneta 19 coin
 grup|-owy 0 group-, collective <grupa ~ADJ:owy
 niedźwiedź 254 bear
@@ -3428,7 +3430,7 @@ s-|pełn|-ienie 2 fulfilment <spełnić ~NOM:vn
 Gabriel 80 Gabriel
 do-|rastać 17 to grow up; to measure up (to: do) <dorosnąć =dorosnąć ~ASP:ipf
 kraj|obraz 4 landscape, scenery <obraz ~CMP:compound #land|picture
-nie-|pokój 572 anxiety, concern; unrest <pokój ~ADJ:neg #not|peace
+nie-|pokój 573 anxiety, concern; unrest <pokój ~ADJ:neg #not|peace
 tatu|-aż 75 tattoo <tatuować #|-age
 rywal 128 rival
 jedn|-ość 8 unity, oneness <jeden ~SFX:osc
@@ -3443,7 +3445,7 @@ sprzyjać 17 to favour, to be good for
 teatr|-alny 0 theatre-, theatrical <teatr ~INTL:alny
 rywaliz|-acja 1 rivalry, competition <rywalizować ~INTL:cja
 po-|mijać 7 to leave out, to omit, to pass over <pominąć =pominąć ~ASP:ipf
-wąski 744 narrow, tight
+wąski 745 narrow, tight
 Artur 116 a man’s name
 blok|-ada 28 blockade, block; lock <blokować #|(noun)
 korek 22 cork, stopper; traffic jam
@@ -3459,12 +3461,12 @@ uczestni|-ctwo 14 participation <uczestnik ~SFX:stwo
 regulamin 4 rules, regulations
 słab|-ość 8 weakness <słaby ~SFX:osc
 etat 9 permanent post, full-time job
-swoboda 90 freedom, ease
+swoboda 91 freedom, ease
 słowa|-cki 12 Slovak <Słowak ~ADJ:ski
 intelekt|-ualny 0 intellectual <intelekt ~INTL:alny
 metal|-owy 0 metal, made of metal <metal ~ADJ:owy
 gniew 4 anger, wrath
-gniazdo 486 nest; electric socket
+gniazdo 487 nest; electric socket
 Kamil 84 Kamil
 autorytet 9 authority; a respected figure, role model
 do-|stosować 10 to adapt, to adjust (to: do) <stosować =dostosowywać #to fit
@@ -3485,7 +3487,7 @@ skrzyn|-ka 3 box, crate; letterbox, inbox <skrzynia ~DIM:fn
 oboje 246 both (a man and a woman)
 minus 4 minus; drawback
 z-|obo-|wiąza|-nie 2 commitment, obligation <zobowiązać ~NOM:vn
-trząść 729 to shake; (się) to shiver, to tremble =zatrząść
+trząść 730 to shake; (się) to shiver, to tremble =zatrząść
 pułk|-ownik 16 colonel <pułk ~SFX:nik
 szczebel 163 rung (of a ladder); level, rank
 mił|-oś|-nik 16 enthusiast, fan, lover (of something) <miłość ~SFX:nik
@@ -3497,11 +3499,11 @@ po-|mył|-ka 3 mistake; wrong number <pomylić ~NOM:ek
 stypendium 58 scholarship, grant
 tkwić 390 to be stuck, to stay; to lie (in: w)
 błęd|-ny 5 wrong, mistaken <błąd ~ADJ:ny
-skakać 685 to jump, to leap, to hop <skoczyć =skoczyć
-egzemplarz 52 copy (of a book), specimen
+skakać 686 to jump, to leap, to hop <skoczyć =skoczyć
+egzemplarz 53 copy (of a book), specimen
 rura 24 pipe, tube
 monitor|-ować 11 to monitor <monitor ~VRB:ować
-ze-|chcieć 806 to want, to be willing, to care to <chcieć =chcieć #done
+ze-|chcieć 808 to want, to be willing, to care to <chcieć =chcieć #done
 kciuk 18 thumb
 Laura 24 a woman’s name
 graf|-iczny 0 graphic, graphics- <grafika ~INTL:yczny
@@ -3509,28 +3511,28 @@ przy-|by|-cie 23 arrival <przybyć ~NOM:vn
 poczt|-owy 0 postal, post (office, van) <poczta ~ADJ:owy
 chować 7 to hide, to put away; to bury; (się) to hide =schować
 konfederacja 1 confederation, confederacy
-broda 90 beard; chin
+broda 91 beard; chin
 muzułmań|-ski 12 Muslim <muzułmanin ~ADJ:ski
 Kielce 157 Kielce (a city)
-fotel 478 armchair, seat
+fotel 479 armchair, seat
 zakazić 97 to infect, to contaminate =zakażać
 s-|krzyż|-owa|-nie 2 crossroads, junction <skrzyżować ~NOM:vn
 mechanika 20 mechanics
 strateg|-iczny 0 strategic <strategia ~INTL:yczny
 nie-|praw|-da 28 untruth, lie; (it is) not true <prawda ~ADJ:neg #not|right|(noun)
-juan 89 yuan (the Chinese currency)
+juan 90 yuan (the Chinese currency)
 za-|szkodz|-ić 215 to harm, to damage, to be bad for <szkodzić =szkodzić ~ASP:pf
 s-|kład|-ka 3 contribution, premium, membership fee <składać ~NOM:ek #together|put
 pysz|-ny 5 delicious; proud, haughty <pycha ~ADJ:ny
 stado 276 herd, flock
 dostrzec 242 to notice, to spot =dostrzegać
 narracja 1 narration, narrative
-pachnieć 598 to smell (of something), to smell nice
+pachnieć 599 to smell (of something), to smell nice
 śmiert|-elny 5 fatal, deadly, mortal <śmierć ~ADJ:ny
 o-|pak|-ować 10 to wrap up <pakować #all around
 part|-yjny 0 party, of a political party <partia ~INTL:yjny
 twierdz|-enie 2 claim; theorem <twierdzić ~NOM:vn
-zrozumia|-ły 140 understandable, clear <zrozumieć #|…-ed
+zrozumia|-ły 141 understandable, clear <zrozumieć #|…-ed
 fakt|-yczny 0 actual, real <fakt ~INTL:yczny
 z-|lokalizować 10 to locate, to pinpoint <lokalizować =lokalizować ~ASP:pf
 o-|rzecz|-enie 2 ruling; (grammar) predicate <orzec ~NOM:vn
@@ -3538,7 +3540,7 @@ amunicja 1 ammunition
 rozwoj|-owy 0 developmental, development <rozwój ~ADJ:owy
 roz-|czar|-ować 10 to disappoint; (się) to be disappointed <czarować =rozczarowywać #un-
 za-|działać 108 to work, to take effect; to act <działać =działać ~ASP:pf
-miś 558 teddy bear, bear
+miś 559 teddy bear, bear
 po-|święc|-enie 2 sacrifice, dedication <poświęcić ~NOM:vn
 cofnąć 106 to move or take back; (się) to step back <cofać =cofać
 czas|-owy 0 temporary; time (as in time zone) <czas ~ADJ:owy
@@ -3551,7 +3553,7 @@ prze-|dłuż|-yć 15 to extend, to prolong, to lengthen <długi =przedłużać ~
 sięgnąć 382 to reach (for: po; up to: do) =sięgać
 śled|-czy 29 investigative; investigating officer <śledzić #|(adjective)
 absolutny 0 absolute, complete
-penis 134 penis
+penis 135 penis
 ulga 47 relief; discount, (tax) allowance
 korupcja 1 corruption
 Kalifornia 1 California
@@ -3566,14 +3568,14 @@ kształc|-enie 2 education, training <kształcić ~NOM:vn
 o-|pak|-owa|-nie 2 packaging, packet, wrapping <opakować ~NOM:vn
 ślepy 0 blind
 Henryk 161 a man’s name
-wściek|-ły 131 furious, mad; rabid <wściec #|…-ed
-o-|krąg|-ły 131 round <krąg #all around||…-ed
+wściek|-ły 132 furious, mad; rabid <wściec #|…-ed
+o-|krąg|-ły 132 round <krąg #all around||…-ed
 żeń|-ski 12 female, women’s; feminine <żona ~ADJ:ski #woman
 na-|rodz|-iny 81 birth <narodzić #||(noun)
 program|-ować 66 to program <program =zaprogramować ~VRB:ować
 patriot|-yczny 0 patriotic <patriota ~INTL:yczny
 marn|-ować 11 to waste <marny =zmarnować ~VRB:ować
-ryż 53 rice
+ryż 54 rice
 kola 1 cola
 rozporządzenie 2 regulation, decree
 seminarium 58 seminar; seminary (for priests)
@@ -3582,14 +3584,14 @@ po-|dążać 17 to follow, to head (for), to proceed <podążyć =podążyć ~AS
 elimin|-acja 1 elimination; qualifiers (in the plural) <eliminować ~INTL:cja
 panika 20 panic
 gorącz|-ka 3 fever, temperature; frenzy <gorący #|thing
-pust|-ynia 138 desert <pusty ~SFX:place #empty|place
+pust|-ynia 139 desert <pusty ~SFX:place #empty|place
 brutalny 5 brutal, violent
 ład|-unek 21 load, cargo; (electric) charge <ładować ~NOM:ek
 regul|-ować 11 to regulate, to adjust; to settle (a bill) <reguła =uregulować ~VRB:ować
 zmagać 17 (się) to struggle, to grapple (with: z)
 groź|-ny 5 dangerous, threatening <groza ~ADJ:ny
 dokument|-acja 1 documentation, records <dokumentować ~INTL:cja
-ubogi 735 poor
+ubogi 736 poor
 wołać 7 to call, to shout =zawołać
 puszka 3 tin, can
 solidny 5 solid, sturdy; reliable
@@ -3606,7 +3608,7 @@ rower|-owy 0 bicycle, cycling <rower ~ADJ:owy
 homo|seksual|-izm 4 homosexuality <homoseksualny
 Częstochowa 6 Częstochowa (a city in Poland)
 asyst|-ent 37 assistant <asystować #|one who
-po-|ran|-ek 624 morning <ranek #(faded)
+po-|ran|-ek 625 morning <ranek #(faded)
 podejrz|-enie 2 suspicion <podejrzeć ~NOM:vn
 pomoc|-ny 0 helpful <pomoc ~ADJ:ny
 sekret 9 secret
@@ -3636,15 +3638,15 @@ Radom 265 Radom (a city in Poland)
 prze-|prosić 99 to apologise, to say sorry <prosić =przepraszać #(faded)
 po-|cał|-unek 21 kiss <pocałować ~NOM:ek
 płat|-ek 22 petal, flake; (płatki) cereal <płat ~DIM:m
-po-|w-|sta|-n|-iec 632 insurgent, fighter in an uprising <powstanie ~SFX:agent
+po-|w-|sta|-n|-iec 633 insurgent, fighter in an uprising <powstanie ~SFX:agent
 mord 25 murder
-zapobiec 795 to prevent =zapobiegać
-surow|-iec 130 raw material <surowy #|thing
-karmić 137 to feed; to breastfeed =nakarmić
+zapobiec 797 to prevent =zapobiegać
+surow|-iec 131 raw material <surowy #|thing
+karmić 138 to feed; to breastfeed =nakarmić
 fotka 3 photo, snap <fotografia
 nie-|z-|god|-ny 0 inconsistent, at odds (with: z) <zgodny ~ADJ:neg
-gałąź 479 branch, bough
-od-|dech 581 breath, breathing <oddychać ~NOM:zero
+gałąź 480 branch, bough
+od-|dech 582 breath, breathing <oddychać ~NOM:zero
 plec|-ak 18 rucksack, backpack <plecy #|thing
 komisarz 32 commissioner; police inspector
 ciężar 26 weight, load, burden <ciężki
@@ -3653,7 +3655,7 @@ terytori|-alny 0 territorial <terytorium ~INTL:alny
 nie-|cały 55 less than, not quite (a whole) <cały ~ADJ:neg
 o-|minąć 120 to go round, to avoid; to miss, to skip <minąć =omijać #around
 dwanaście 303 twelve
-ode-|zwać 582 (się) to speak up; to get in touch <zwać =odzywać #back
+ode-|zwać 583 (się) to speak up; to get in touch <zwać =odzywać #back
 prze-|kształc|-ić 57 to transform, to convert, to turn (into: w) <kształt =przekształcać #over again||(verb)
 form|-alny 5 formal, official <forma ~INTL:alny
 po-|woł|-ywać 56 to appoint, to set up; (się) to refer (to: na) <powołać =powołać ~ASP:ipf
@@ -3662,7 +3664,7 @@ testament 9 will (the document), testament
 australij|-ski 12 Australian <Australia ~ADJ:ski
 s-|chować 33 to hide, to put away; (się) to hide <chować =chować ~ASP:pf
 błoto 103 mud
-za-|gini|-ony 87 missing, lost <zaginąć ~PART:ny
+za-|gini|-ony 88 missing, lost <zaginąć ~PART:ny
 Waszyngton 4 Washington
 małopols|-ki 12 of Lesser Poland (the Kraków region) <Małopolska ~ADJ:ski
 ob-|liczyć 15 to calculate, work out <liczyć =obliczać #all around
@@ -3703,7 +3705,7 @@ zagadka 3 riddle, puzzle, mystery
 oszuk|-iwać 98 to cheat, to deceive, to trick <oszukać =oszukać ~ASP:ipf
 komora 251 chamber
 przy-|bywać 17 to arrive, to come; to increase <przybyć =przybyć ~ASP:ipf
-odległy 131 distant, remote
+odległy 132 distant, remote
 uraz 4 injury, trauma <urazić
 sankcja 1 sanction, penalty
 u-|pewn|-ić 354 to assure; (się) to make sure <pewny =upewniać ~VRB:ić #make
@@ -3726,7 +3728,7 @@ od-|różn|-ić 354 to distinguish, to tell apart <różnić =odróżniać #away
 za-|braniać 65 to forbid, to ban <zabronić =zabronić ~ASP:ipf
 wrocław|-ski 12 of Wrocław <Wrocław ~ADJ:ski
 ob-|ciążyć 15 to load, burden; to charge <ciążyć =obciążać #all over
-kat 515 executioner, torturer
+kat 516 executioner, torturer
 krem 4 cream (for the skin or in cakes)
 zeszyt 9 exercise book, notebook
 Kolumbia 1 Colombia
@@ -3736,36 +3738,36 @@ z-|łoż|-e 362 deposit (of ore, gas) <złożyć #together|lay
 u-|zupełn|-ić 41 to complete, to supplement, to top up <zupełny =uzupełniać ~VRB:ić #make
 moderniz|-acja 1 modernisation <modernizować ~INTL:cja
 wy-|eliminować 10 to eliminate, to get rid of <eliminować =eliminować ~ASP:pf
-po-|zew 634 lawsuit, writ <pozwać ~NOM:zero
+po-|zew 635 lawsuit, writ <pozwać ~NOM:zero
 zdradzić 50 to betray; to cheat on; to reveal =zdradzać
 dym 4 smoke
-ciast|-ko 54 (small) cake, pastry, biscuit <ciasto ~DIM:fn
+ciast|-ko 52 (small) cake, pastry, biscuit <ciasto ~DIM:fn
 lampa 6 lamp, light
 reżim 4 regime
 wahać 17 (się) to hesitate; to vary, to fluctuate =zawahać
 o-|chron|-ny 0 protective <ochrona ~ADJ:ny
-nasienie 567 seed; semen
+nasienie 568 seed; semen
 schemat 9 diagram, outline, pattern
 bez-|nadziej|-ny 0 hopeless, awful <nadzieja ~ADJ:ny
 kwatera 24 lodgings, quarters
 otwór 73 opening, hole <otworzyć
 terror|-yst|-yczny 0 terrorist-, of terrorism <terrorysta ~INTL:yczny
-bal 53 ball (a formal dance)
+bal 54 ball (a formal dance)
 rycerz 32 knight
 ryzyk|-ować 92 to risk, to take a risk <ryzyko =zaryzykować ~VRB:ować
 pieprz 75 pepper (the spice)
-woj 763 warrior (long ago)
+woj 764 warrior (long ago)
 kamien|-ny 0 stone-, stony <kamień ~ADJ:ny
 po-|miar 26 measurement <mierzyć ~NOM:zero #done
-półtora 635 one and a half <pół
-demon 89 demon
+półtora 636 one and a half <pół
+demon 90 demon
 prze-|mów|-ienie 2 speech <przemówić ~NOM:vn
 Magdalena 6 a woman’s name
 miss 306 beauty queen, Miss (as in Miss World)
 klęska 20 defeat, disaster
 klasyka 20 the classics
 boj|-owy 0 combat, battle; ready to fight <bój ~ADJ:owy
-wół 765 ox
+wół 766 ox
 po-|ran|-ny 0 morning (coffee, train) <poranek ~ADJ:ny
 o-|bron|-ny 0 defensive, defence <obrona ~ADJ:ny
 geo|-graf|-iczny 0 geographical <geografia ~INTL:yczny
@@ -3803,7 +3805,7 @@ ideał 34 ideal, perfect example
 miód 62 honey; mead
 ogon 51 tail
 klasyk 16 classic author; a classic (film, book)
-pasmo 600 band, strand; (mountain) range; series
+pasmo 601 band, strand; (mountain) range; series
 bab|-ka 3 grandmother; sponge cake; (informal) woman <baba ~DIM:fn
 zwiedzać 7 to visit, to tour, to see the sights <zwiedzić =zwiedzić
 u-|za-|sad|-n|-ienie 2 justification, grounds <uzasadnić ~NOM:vn
@@ -3863,7 +3865,7 @@ Wietnam 4 Vietnam
 wiza 6 visa
 wóz 214 cart, wagon; car
 baz|-ować 38 to be based (on: na), to rely (on: na) <baza ~VRB:ować
-tyć 733 to put on weight =przytyć
+tyć 734 to put on weight =przytyć
 refleksja 1 reflection, thought
 politechnika 20 technical university
 wydobyć 164 to extract, to get out; to mine =wydobywać
@@ -3879,16 +3881,16 @@ cioc|-ia 172 aunt, auntie <ciotka #|(noun)
 efekt|-ywny 5 effective, efficient <efekt ~ADJ:ny
 reportaż 75 feature, report, documentary
 sonda 28 probe; quick opinion poll
-bandyta 136 bandit, thug
+bandyta 137 bandit, thug
 kłót|-nia 30 quarrel, argument <kłócić #|(noun)
 u-|śmiech|-nąć 392 (się) to smile <śmiech =uśmiechać #(faded)||(verb)
 dzien|-nik|-ar|-ka 3 journalist (a woman) <dziennikarz ~SFX:fem
-biur|-ko 54 desk <biuro ~DIM:fn
+biur|-ko 52 desk <biuro ~DIM:fn
 chata 19 cottage, hut; (slang) home
 kontrowersja 1 controversy
 podziękowa|-nie 2 thanks <podziękować ~NOM:vn
 krw|-awy 39 bloody <krew #|full of …
-trup 89 corpse, dead body
+trup 90 corpse, dead body
 ciuch 152 (informal) garment; (plural) clothes
 za-|sila|-nie 2 power supply <zasilać ~NOM:vn
 kredyt|-owy 0 credit, loan <kredyt ~ADJ:owy
@@ -3913,7 +3915,7 @@ wy-|chow|-ywać 56 to bring up, to raise <wychować =wychować ~ASP:ipf #to the 
 mikrofon 4 microphone
 dyplomat|-yczny 0 diplomatic <dyplomacja ~INTL:yczny
 pióro 209 feather; fountain pen
-owca 596 sheep
+owca 597 sheep
 lord 155 lord
 nacjonal|-ista 42 nationalist <nacjonalizm ~INTL:ista
 certyfikat 9 certificate
@@ -3924,29 +3926,29 @@ przykry 356 unpleasant, upsetting, sad
 zakaż|-enie 2 infection <zakazić ~NOM:vn
 za-|miesza|-nie 2 confusion, commotion <zamieszać ~NOM:vn
 mił|-os|-ny 126 love, romantic <miłość ~ADJ:ny
-troll 727 troll
+troll 728 troll
 opiek|-ować 107 (się) to look after, to take care of <opieka =zaopiekować ~VRB:ować
 Chile 63 Chile
 tk|-anka 3 tissue (in the body) <tkać ~NOM:ek
 inwazja 1 invasion
 u-|jawniać 7 to reveal, to disclose <ujawnić =ujawnić ~ASP:ipf
-pod-|wyż|-sz|-yć 614 to raise, to increase <wyższy =podwyższać ~VRB:ić #up|high
+pod-|wyż|-sz|-yć 615 to raise, to increase <wyższy =podwyższać ~VRB:ić #up|high
 Bułgaria 1 Bulgaria
 mater|-ialny 0 material, financial <materia ~INTL:alny
-formularz 52 form (to fill in)
+formularz 53 form (to fill in)
 milcz|-enie 2 silence <milczeć ~NOM:vn
-jaskinia 138 cave
+jaskinia 139 cave
 obsesja 1 obsession
 od-|puścić 79 to let go, to give up; to forgive (sins) <puścić =odpuszczać #off
 przy-|puszczać 258 to suppose, to presume <przypuścić =przypuścić ~ASP:ipf
-banan 135 banana
+banan 136 banana
 za-|grażać 17 to threaten, to endanger <zagrozić =zagrozić ~ASP:ipf
 dąb 453 oak
 kore|-ański 12 Korean <Korea ~ADJ:ski
 wy-|rwać 109 to pull out, to tear out, to snatch <rwać =wyrywać #out
 orkiestra 24 orchestra, band
 za-|strzec 242 to reserve, to stipulate; to block (a card) <strzec =zastrzegać #in advance
-śmiesz|-yć 721 to amuse, to make (someone) laugh <śmiech =rozśmieszyć #|(verb)
+śmiesz|-yć 722 to amuse, to make (someone) laugh <śmiech =rozśmieszyć #|(verb)
 psuć 238 to break, to spoil; (się) to break down =zepsuć
 manga 47 manga (Japanese comics)
 s-|koment|-ować 10 to comment on <komentować =komentować ~ASP:pf
@@ -3956,7 +3958,7 @@ o-|świat|-a 19 education (as a public system) <oświecić ~NOM:zero
 jedyn|-ka 3 number one; the lowest school mark <jeden #|thing
 Chorwacja 1 Croatia
 siat|-ka 3 net; carrier bag <sieć ~DIM:fn #net
-żyw|-ić 137 to feed, to nourish; to harbour (a feeling) <żywy =wyżywić ~VRB:ić
+żyw|-ić 138 to feed, to nourish; to harbour (a feeling) <żywy =wyżywić ~VRB:ić
 oszus|-two 14 fraud, deception, cheating <oszust ~SFX:stwo
 emitować 11 to emit; to broadcast; to issue (shares) =wyemitować
 cyrk 13 circus
@@ -3985,7 +3987,7 @@ do-|wiad|-ywać 174 (się) to find out, to learn; to enquire <dowiedzieć =dowie
 cios 4 blow, punch
 propagować 11 to promote, to spread, to popularise =rozpropagować
 litr 70 litre
-mix 559 mix, mixture
+mix 560 mix, mixture
 za-|rządz|-ić 50 to order, to decree <rządzić =zarządzać #done
 po-|kry|-cie 23 cover, coating <pokryć ~NOM:vn
 za-|potrzebowa|-nie 2 demand, need <potrzebować ~NOM:vn #in advance
@@ -4006,7 +4008,7 @@ podob|-ieństwo 14 similarity, resemblance <podobny ~SFX:stwo
 prze-|myśl|-enie 2 reflection, thought <przemyśleć ~NOM:vn
 Leszek 67 a man’s name
 administr|-ator 31 administrator, manager <administrować #|one who
-płaszcz 52 coat, overcoat, cloak
+płaszcz 53 coat, overcoat, cloak
 ląd|-owa|-nie 2 landing <lądować ~NOM:vn
 ran|-ek 22 morning, early morning <rano #|thing
 prze-|piękny 0 gorgeous, very beautiful <piękny #very
@@ -4021,13 +4023,13 @@ symbol|-iczny 0 symbolic, token <symbol ~INTL:yczny
 wzmianka 3 mention, reference
 stal|-owy 0 steel, made of steel <stal ~ADJ:owy
 u-|miark|-ować 10 to moderate (umiarkowany: moderate) <miara ~VRB:ować #into shape
-psychiatr|-a 653 psychiatrist <psychiatria
-węzeł 750 knot; junction
+psychiatr|-a 654 psychiatrist <psychiatria
+węzeł 751 knot; junction
 laureat 37 prizewinner, laureate
 wykon|-awczy 29 executive <wykonać #|(adjective)
 podlas|-ki 12 of Podlasie (a region in the north-east) <Podlasie ~ADJ:ski
 Marian 45 a man’s name
-set 679 set (in tennis, volleyball)
+set 680 set (in tennis, volleyball)
 u-|sił|-ować 107 to try, to attempt <siła ~VRB:ować #(faded)
 kombin|-acja 1 combination <kombinować ~INTL:cja #combine
 przy-|cisk 13 button, push-button <przycisnąć ~NOM:zero
@@ -4049,9 +4051,9 @@ farma 6 farm
 poza-|rząd|-owy 0 non-governmental <rządowy ~ADJ:owy #outside
 olimpiada 28 Olympics; (school) subject competition
 kosmetyk 13 cosmetic, beauty product
-śmigł|-owiec 130 helicopter <śmigło
+śmigł|-owiec 131 helicopter <śmigło
 cebula 69 onion
-wściec 771 (się) to get furious =wściekać
+wściec 772 (się) to get furious =wściekać
 ode-|rwać 109 to tear off, to tear away <rwać =odrywać #off
 budżet|-owy 0 budget (as in budget cuts) <budżet ~ADJ:owy
 wy-|słuchać 33 to listen to, to hear out <słuchać =wysłuchiwać #to the end
@@ -4060,7 +4062,7 @@ naft|-owy 0 oil, petroleum <nafta ~ADJ:owy #petroleum
 jądr|-owy 0 nuclear <jądro ~ADJ:owy
 na-|być 164 to acquire, purchase (formal) <być =nabywać #(faded)
 o-|znacz|-enie 2 marking, label <oznaczyć ~NOM:vn
-kapelusz 52 hat (with a brim)
+kapelusz 53 hat (with a brim)
 egip|-ski 12 Egyptian <Egipt ~ADJ:ski
 tonąć 309 to drown; to sink =utonąć
 za-|plecz|-e 96 back room; facilities; backing, support <plecy #behind
@@ -4079,7 +4081,7 @@ bydło 118 cattle; (insulting) rabble
 od-|mow|-a 76 refusal <odmówić ~NOM:zero
 z-|jednocz|-enie 2 unification <zjednoczyć ~NOM:vn
 kilogram 51 kilogram <gram
-błogosławić 137 to bless =pobłogosławić
+błogosławić 138 to bless =pobłogosławić
 osłon|-a 6 cover, shield, protection <osłonić
 nie-|dziel|-ny 0 Sunday (as in Sunday lunch) <niedziela ~ADJ:ny
 ob-|jawić 44 to reveal; (się) to appear, show itself <jawić =objawiać #(faded)
@@ -4105,11 +4107,11 @@ Brytyj|-czyk 16 a Briton, a British man <Brytania ~SFX:inhab
 prestiż|-owy 0 prestigious <prestiż ~ADJ:owy
 przy-|stosować 10 to adapt, to adjust (to: do) <stosować =przystosowywać #to|fit
 manifest|-acja 1 demonstration, rally <manifestować ~INTL:cja
-po-|dwór|-ko 54 yard, courtyard <podwórze ~DIM:fn
+po-|dwór|-ko 52 yard, courtyard <podwórze ~DIM:fn
 tort 9 layer cake, birthday cake
 naz|-ista 42 Nazi <nazizm ~INTL:ista
 od-|dział|-ywać 218 to affect, to have an effect (on: na) <oddziałać =oddziałać ~ASP:ipf
-szczepić 709 to vaccinate; to graft (a plant) =zaszczepić
+szczepić 710 to vaccinate; to graft (a plant) =zaszczepić
 mięs|-ny 126 meat, made of meat <mięso ~ADJ:ny
 twór|-czy 29 creative <twórca #|(adjective)
 jasn|-ość 8 brightness, clarity <jasny ~SFX:osc
@@ -4128,12 +4130,12 @@ u-|względniać 7 to take into account, to allow for <uwzględnić =uwzględnić
 Wenezuela 1 Venezuela
 beka 20 (slang) a laugh, something hilarious
 sojusz|-nik 16 ally <sojusz ~SFX:nik
-tłuszcz 53 fat, grease <tłusty
+tłuszcz 54 fat, grease <tłusty
 przy-|spieszyć 15 to speed up, to accelerate; to bring forward <spieszyć =przyspieszać #extra
 pułapka 3 trap, snare
 wyzwol|-enie 2 liberation <wyzwolić ~NOM:vn
 za-|wdzięcz|-ać 112 to owe (something to someone) <wdzięczny #(faded)|thanks|(verb)
-patriota 136 patriot
+patriota 137 patriot
 po-|zdrow|-ienie 2 greeting, regards <pozdrowić ~NOM:vn
 żaba 6 frog
 narc|-iar|-ski 12 ski, skiing <narciarz ~ADJ:ski
@@ -4171,15 +4173,15 @@ kres 4 end, limit
 Palestyna 6 Palestine
 po-|da|-t|-nik 16 taxpayer <podatek ~SFX:nik
 naczel|-nik 16 head, chief (of an office) <naczelny ~SFX:nik
-Turek 731 Turk <Turcja
+Turek 732 Turk <Turcja
 piosen|-k|-ar|-ka 3 singer (a woman) <piosenkarz ~SFX:fem
 po-|zyskać 33 to win over, to gain, to obtain <zyskać =pozyskiwać #done
 awans|-ować 11 to be promoted; to promote <awans ~VRB:ować
-satelita 676 satellite
+satelita 677 satellite
 motocykl 125 motorcycle, motorbike
 innowac|-yjny 0 innovative <innowacja ~INTL:yjny
 wydoby|-cie 23 extraction, mining <wydobyć ~NOM:vn
-żelaz|-ny 822 iron <żelazo ~ADJ:ny
+żelaz|-ny 824 iron <żelazo ~ADJ:ny
 debiut 9 debut
 czc|-ić 448 to honour, to celebrate <cześć =uczcić #honour|(verb)
 eksport 9 export, exports
@@ -4199,14 +4201,14 @@ Julian 45 a man’s name
 wy-|skoczyć 94 to jump out, to pop out; to pop up <skoczyć =wyskakiwać #out
 powódź 255 flood
 za-|przeczać 17 to deny; to contradict <zaprzeczyć =zaprzeczyć ~ASP:ipf
-talerz 52 plate
-kropla 531 drop (of liquid)
+talerz 53 plate
+kropla 532 drop (of liquid)
 Bielsko 59 Bielsko (now part of Bielsko-Biała)
 łącz|-n|-ość 8 communication, contact, link <łączny ~SFX:osc
 szlachet|-ny 5 noble; precious (of metals, stones) <szlachta ~ADJ:ny
 komerc|-yjny 0 commercial <komercja ~INTL:yjny
 u-|tracić 57 to lose <tracić =tracić #away
-skrzynia 138 chest, crate; gearbox
+skrzynia 139 chest, crate; gearbox
 Peru 63 Peru
 mysz 286 mouse
 Budapeszt 9 Budapest
@@ -4228,7 +4230,7 @@ do-|puszczać 7 to allow, to admit; (się) to commit (a crime) <dopuścić =dopu
 rzek|-omy 0 alleged, supposed <rzec #|(adjective)
 garaż 75 garage
 wy-|kończ|-yć 15 to finish off; to wear out <kończyć =wykańczać #to the end
-wódz 764 chief, leader, commander
+wódz 765 chief, leader, commander
 merytoryczny 0 substantive, concerning the content
 za-|gwarantować 10 to guarantee <gwarantować =gwarantować ~ASP:pf
 poznań|-ski 12 of Poznań <Poznań ~ADJ:ski
@@ -4242,10 +4244,10 @@ budow|-la 1 building, structure <budować #|(noun)
 sąd|-ownictwo 14 judiciary, the courts <sądowy ~SFX:stwo
 tutej|-szy 113 local, from here <tutaj #|of …
 nakład 25 print run; (plural) expenditure <nakładać
-internauta 136 internet user <internet
+internauta 137 internet user <internet
 partner|-ski 12 partner, partnership; twin (town) <partner ~ADJ:ski
 z-|orientować 10 to orientate; (się) to realise, to work out <orientować =orientować ~ASP:pf
-Zakopane 793 Zakopane (a town in the Tatras)
+Zakopane 795 Zakopane (a town in the Tatras)
 za-|chwycić 57 to delight, to enchant, to thrill <chwycić =zachwycać #for keeps
 za-|baw|-ić 147 to entertain; to stay (for a time) <bawić =zabawiać #(faded)
 za-|prze-|sta|-ć 397 to stop, to cease <przestać =zaprzestawać #done
@@ -4260,7 +4262,7 @@ fantasy 306 fantasy (as a genre)
 beton 4 concrete
 o-|słab|-ić 44 to weaken <słaby =osłabiać ~VRB:ić #make
 s-|twarzać 7 to create, to give rise to <stworzyć =stworzyć ~ASP:ipf
-ujrzeć 739 to see, to catch sight of
+ujrzeć 740 to see, to catch sight of
 sanktuarium 58 shrine, sanctuary
 Angl|-ik 16 an Englishman <Anglia ~SFX:inhab
 płonąć 360 to burn, to blaze, to be on fire =spłonąć
@@ -4286,7 +4288,7 @@ po-|witać 33 to welcome, to greet <witać =witać ~ASP:pf
 za-|obserwować 10 to observe, to notice <obserwować =obserwować ~ASP:pf
 ws-|pomagać 7 to support, to assist, to aid <wspomóc =wspomóc ~ASP:ipf
 ilustr|-acja 1 illustration <ilustrować ~INTL:cja
-smartfon 135 smartphone
+smartfon 136 smartphone
 nominować 66 to nominate
 do-|nies|-ienie 2 report <donieść ~NOM:vn
 kit 9 putty; rubbish, lies (informal)
@@ -4309,8 +4311,8 @@ przy-|pomn|-ienie 2 reminder <przypomnieć ~NOM:vn
 hipokryzja 1 hypocrisy
 współ-|czu|-cie 23 compassion, sympathy <współczuć ~NOM:vn
 imponować 156 to impress =zaimponować
-rozległy 131 extensive, vast, wide-ranging
-Auschwitz 53 Auschwitz (the Nazi German camp)
+rozległy 132 extensive, vast, wide-ranging
+Auschwitz 54 Auschwitz (the Nazi German camp)
 procent|-owy 0 percentage, in per cent <procent ~ADJ:owy
 za-|przeczyć 15 to deny; to contradict <przeczyć =zaprzeczać
 wzorz|-ec 338 model, pattern, standard <wzór #|(noun)
@@ -4370,7 +4372,7 @@ kontuzja 1 injury (in sport)
 za-|inwestować 10 to invest <inwestować =inwestować ~ASP:pf
 absurd|-alny 5 absurd, ridiculous <absurd ~INTL:alny
 w-|ciel|-ić 40 to incorporate; (się) to play (a role) <ciało =wcielać #in||(verb)
-rościć 664 to claim, to lay claim (to: do)
+rościć 665 to claim, to lay claim (to: do)
 petycja 1 petition
 szan|-owny 0 respected; Dear (in formal letters) <szanować ~ADJ:ny
 parametr 26 parameter
@@ -4408,8 +4410,8 @@ o-|świetl|-ić 357 to light, to light up, to illuminate <światło =oświetlać
 urok 13 charm; spell
 czuwać 17 to keep watch (over: nad), to stay awake
 z-|de-|nerw|-ować 10 to annoy, to upset; (się) to get upset <denerwować =denerwować #done
-gęba 482 (informal) mouth, mug
-siać 681 to sow, to spread =posiać
+gęba 483 (informal) mouth, mug
+siać 682 to sow, to spread =posiać
 ciotka 3 aunt
 jedn|-o-|lit|-y 61 uniform, homogeneous <jeden ~CMP:compound #one||cast
 przestępcz|-ość 8 crime, crime rate <przestępczy ~SFX:osc
@@ -4429,20 +4431,20 @@ za-|skak|-ujący 29 surprising <zaskakiwać ~PART:acy
 wiary|god|-n|-ość 8 credibility, reliability <wiarygodny ~SFX:osc
 helikopter 70 helicopter
 dekor|-acja 1 decoration; (stage) scenery <dekorować ~INTL:cja
-tłusty 91 fatty, greasy, fat
+tłusty 86 fatty, greasy, fat
 nad-|u-|ży|-cie 23 abuse <nadużyć ~NOM:vn #too much|(faded)|use
 futbol 49 football
 pomoc|-nik 16 helper, assistant; midfielder <pomoc ~SFX:nik
 pretekst 83 pretext, excuse
 weteran 60 veteran
-narzeczony 87 fiancé; (narzeczona) fiancée
-ciast|-eczko 54 biscuit, little cake; (web) cookie <ciastko ~DIM:fn
+narzeczony 88 fiancé; (narzeczona) fiancée
+ciast|-eczko 52 biscuit, little cake; (web) cookie <ciastko ~DIM:fn
 brąz 4 brown (the colour); bronze
 seks|-owny 5 sexy <seks ~ADJ:ny
-jawić 506 (się) to appear (as)
+jawić 507 (się) to appear (as)
 perfumy 81 perfume
 rezygnować 107 to give up, to resign (from: z) =zrezygnować
-policzek 619 cheek; slap in the face
+policzek 620 cheek; slap in the face
 melodia 1 melody, tune
 prostytutka 3 prostitute
 bra|-ctwo 14 brotherhood, fraternity <brat ~SFX:stwo
@@ -4497,7 +4499,7 @@ definiować 11 to define =zdefiniować
 Agata 19 a woman’s name
 adapt|-acja 1 adaptation; conversion (of a building) <adaptować ~INTL:cja
 Japoń|-czyk 16 Japanese man <Japonia ~SFX:inhab
-ołtarz 52 altar
+ołtarz 53 altar
 u-|chwalić 40 to pass, to adopt (a law) <chwalić =uchwalać #settled|approve
 węgl|-owy 0 coal, carbon <węgiel ~ADJ:owy
 wolontariusz 32 volunteer
@@ -4510,7 +4512,7 @@ plastik 13 plastic
 racjonalny 5 rational, reasonable
 mgła 234 fog, mist
 rad|-os|-ny 123 joyful, cheerful, happy <radość ~ADJ:ny
-oszust 594 cheat, fraudster, con man
+oszust 595 cheat, fraudster, con man
 bluza 6 sweatshirt, hoodie
 na-|ruszać 7 to violate, breach; to disturb <naruszyć =naruszyć ~ASP:ipf #(faded)|touch, move
 o-|burz|-enie 2 outrage, indignation <oburzyć ~NOM:vn
@@ -4519,7 +4521,7 @@ roszcz|-enie 2 claim <rościć ~NOM:vn
 na-|głów|-ek 22 headline, heading <głowa #on||thing
 pysk 18 muzzle, snout; mouth, face (rude)
 współ-|czyn|-nik 18 coefficient, factor, rate <czynnik
-owad 595 insect
+owad 596 insect
 chirurg 288 surgeon
 pięćdziesiąt 176 fifty
 rondo 276 roundabout; brim (of a hat)
@@ -4537,7 +4539,7 @@ o-|czyszczać 7 to clean, to purify; to clear (of blame) <oczyścić =oczyścić
 cegła 234 brick
 deklarować 11 to declare, to pledge =zadeklarować
 mod|-ny 5 fashionable, trendy <moda ~ADJ:ny
-kocioł 522 boiler, cauldron
+kocioł 523 boiler, cauldron
 opozyc|-yjny 0 opposition (party, politician) <opozycja ~INTL:yjny
 śledź 254 herring
 u-|sprawiedliw|-ić 44 to justify, to excuse <sprawiedliwy =usprawiedliwiać ~VRB:ić #make
@@ -4545,10 +4547,10 @@ kwadrat|-owy 0 square <kwadrat ~ADJ:owy
 śmiet|-nik 18 rubbish bin, dustbin; dump <śmieć ~SFX:nik
 młot 143 sledgehammer
 wy-|kluczać 7 to exclude, to rule out <wykluczyć =wykluczyć ~ASP:ipf
-uroczysty 91 solemn, ceremonial, festive
+uroczysty 86 solemn, ceremonial, festive
 apartament 9 luxury flat; (hotel) suite
 migr|-acja 1 migration <migrować ~INTL:cja
-mini|-ony 87 past, last, bygone <minąć ~PART:ny
+mini|-ony 88 past, last, bygone <minąć ~PART:ny
 dziewica 27 virgin
 wy-|twór|-nia 30 factory; film studio, record label <wytworzyć ~SFX:place
 instruk|-tor 31 instructor <instruować #|one who
@@ -4566,7 +4568,7 @@ ob-|ciąż|-enie 2 load, burden <obciążyć ~NOM:vn
 Kazachstan 4 Kazakhstan
 plama 6 stain, spot
 Tarnów 206 Tarnów (a city)
-gołąb 489 pigeon, dove
+gołąb 490 pigeon, dove
 benzyna 6 petrol
 u-|sytuować 10 to situate, to locate <sytuować =sytuować ~ASP:pf
 komar 173 mosquito
@@ -4576,7 +4578,7 @@ korekta 19 correction, adjustment; proofreading
 nad-|mier|-ny 0 excessive <nadmiar ~ADJ:ny
 dozwolić 300 to allow, to permit (mostly: dozwolony) =dozwalać
 za-|jś|-cie 23 incident <zajść ~NOM:vn #(faded)
-wy-|rosnąć 780 to grow, to grow up; to grow out (of: z) <rosnąć =wyrastać #out
+wy-|rosnąć 781 to grow, to grow up; to grow out (of: z) <rosnąć =wyrastać #out
 pokon|-ywać 56 to defeat, to beat, to overcome <pokonać =pokonać ~ASP:ipf
 igła 234 needle
 Pakistan 4 Pakistan
@@ -4586,7 +4588,7 @@ program|-owy 0 programme, policy, curriculum <program ~ADJ:owy
 elektronika 20 electronics
 rob|-ot|-nicz|-y 29 workers’, working-class, labour <robotnik
 spot 9 advert, (TV or radio) spot
-czynsz 53 rent
+czynsz 54 rent
 do-|gadać 33 (się) to reach an agreement, to get on <gadać =dogadywać #as far as
 arcy-|biskup 60 archbishop <biskup
 kompania 1 company (of soldiers or friends)
@@ -4668,11 +4670,11 @@ po-|zysk|-iwać 98 to win over, to gain, to obtain <pozyskać =pozyskać ~ASP:ip
 szkl|-any 0 glass-, made of glass <szkło #|(adjective)
 potępić 44 to condemn =potępiać
 szał 34 frenzy, rage, craze
-tenis 135 tennis
+tenis 136 tennis
 narząd 25 organ (of the body)
 gigant|-yczny 0 gigantic, enormous <gigant ~INTL:yczny
 frakcja 1 faction, group (within a party)
-przysługiwać 652 to be due (to), to be someone’s right
+przysługiwać 653 to be due (to), to be someone’s right
 o-|grodz|-enie 2 fence <ogrodzić ~NOM:vn
 durny 5 (informal) stupid, dumb
 sałat|-ka 3 salad <sałata ~DIM:fn
@@ -4690,7 +4692,7 @@ z-|nudz|-ić 50 to bore; (się) to get bored <nudzić =nudzić ~ASP:pf
 diagnoza 6 diagnosis
 ucz|-en|-nica 27 pupil, student (a girl) <uczeń #||woman
 ogród|-ek 22 small garden; beer garden <ogród ~DIM:m
-Wiedeń 755 Vienna
+Wiedeń 756 Vienna
 kaplica 27 chapel
 ze-|jś|-cie 23 descent, way down <zejść ~NOM:vn
 dzwon|-ek 22 bell, doorbell; ring <dzwon ~DIM:m
@@ -4701,7 +4703,7 @@ po-|żegna|-nie 2 farewell <pożegnać ~NOM:vn
 partner|-ka 3 partner (a woman) <partner ~SFX:fem
 wz-|budzić 50 to arouse, to inspire, to cause <budzić =wzbudzać #up
 Sydney 63 Sydney
-gęsty 91 dense, thick (of soup, fog or hair)
+gęsty 86 dense, thick (of soup, fog or hair)
 pompa 6 pump; pomp
 skłon|-n|-ość 8 tendency, inclination <skłonny ~SFX:osc #incline
 prze-|rywać 7 to interrupt, to break off, to stop <przerwać =przerwać ~ASP:ipf
@@ -4710,7 +4712,7 @@ roz-|liczyć 15 to settle (accounts); (się) to settle up <liczyć =rozliczać #
 autonom|-iczny 0 autonomous <autonomia ~INTL:yczny
 odporn|-ość 8 resistance, immunity <odporny ~SFX:osc
 z-|walniać 7 to slow down; to sack; to release, to free <zwolnić =zwolnić ~ASP:ipf #make|free; slow
-baran 89 ram; (informal) idiot
+baran 90 ram; (informal) idiot
 skarb|-owy 0 tax, treasury, revenue <skarb ~ADJ:owy #treasury
 kark 13 back of the neck, nape
 wy-|przedz|-ić 50 to overtake, to get ahead of <przed =wyprzedzać #out||(verb)
@@ -4718,7 +4720,7 @@ wy-|lecz|-yć 15 to cure, to heal <leczyć =leczyć ~ASP:pf
 syryj|-ski 12 Syrian <Syria ~ADJ:ski
 prorok 16 prophet
 emigr|-ant 37 emigrant <emigrować #|one who
-demokrat|-a 136 democrat <demokracja
+demokrat|-a 137 democrat <demokracja
 prze-|mieszczać 7 to move, to shift; (się) to travel about <przemieścić =przemieścić ~ASP:ipf
 modyfik|-acja 1 modification <modyfikować ~INTL:cja
 gonić 168 to chase, to run after
@@ -4726,7 +4728,7 @@ orbita 19 orbit
 Mazury 81 Masuria (the lake region)
 miedź 253 copper
 browar 424 brewery; (slang) beer
-skraj 53 edge, brink, verge
+skraj 54 edge, brink, verge
 katar 26 runny nose, head cold
 komisariat 9 police station <komisarz
 s-|po-|żywać 7 to consume, to eat (formal) <spożyć =spożyć ~ASP:ipf
@@ -4759,14 +4761,14 @@ tęcz|-owy 0 rainbow-, rainbow-coloured <tęcza ~ADJ:owy
 nagrodzić 50 to reward, give a prize to =nagradzać
 zazdros|-ny 123 jealous, envious <zazdrość ~ADJ:ny
 łatw|-ość 8 ease, facility <łatwy ~SFX:osc
-tygrys 89 tiger
+tygrys 90 tiger
 ostrożn|-ość 8 caution, care <ostrożny ~SFX:osc
 ust|-ny 0 oral, spoken <usta ~ADJ:ny
 słuch 72 hearing; ear (for music) <słuchać
 prób|-ny 0 trial, test, mock, probationary <próba ~ADJ:ny #test
 małżonek 67 husband, spouse (formal)
 Maroko 59 Morocco
-win|-ić 758 to blame <wina #|(verb)
+win|-ić 759 to blame <wina #|(verb)
 wy-|marzyć 270 to dream of, to dream up <marzyć #out
 wy-|głos|-ić 99 to deliver (a speech), to give (a talk) <głosić =wygłaszać #out
 głębok|-ość 8 depth <głęboki ~SFX:osc
@@ -4818,11 +4820,11 @@ retoryka 20 rhetoric
 po-|gotowi|-e 64 ambulance service; standby, readiness <gotowy #(faded)
 sam|-o-|obron|-a 6 self-defence <obrona ~CMP:compound #self||defence
 od-|dział|-ywa|-nie 2 influence, interaction <oddziaływać ~NOM:vn
-grill 493 barbecue, grill
+grill 494 barbecue, grill
 zderz|-enie 2 collision <zderzyć ~NOM:vn
 roz-|po-|zna|-nie 2 diagnosis; recognition <rozpoznać ~NOM:vn
 spółdzielnia 30 cooperative, housing cooperative
-sługa 689 servant
+sługa 690 servant
 zgad|-ywać 174 to guess <zgadnąć =zgadnąć ~ASP:ipf
 klą|-twa 6 curse <kląć
 zapobiega|-nie 2 prevention <zapobiegać ~NOM:vn
@@ -4860,7 +4862,7 @@ kanadyj|-ski 12 Canadian <Kanada ~ADJ:ski
 z-|równoważyć 15 to balance, to offset <równoważyć =równoważyć ~ASP:pf
 fort 9 fort
 deficyt 9 deficit, shortage
-strzec 705 to guard, to protect; (się) to beware (of)
+strzec 706 to guard, to protect; (się) to beware (of)
 nie-|przy-|jem|-ny 0 unpleasant <przyjemny ~ADJ:neg
 czekolad|-owy 0 chocolate (as in chocolate cake) <czekolada ~ADJ:owy
 ś-|ciek 13 drain, sewer; sewage (in the plural) <ściekać ~NOM:zero
@@ -4886,7 +4888,7 @@ słowiań|-ski 12 Slavic, Slavonic <Słowianin ~ADJ:ski
 o-|grzewa|-nie 2 heating <ogrzewać ~NOM:vn
 wariat 37 madman, lunatic
 po-|stanawiać 112 to decide, to resolve <postanowić =postanowić ~ASP:ipf #done|decide
-Hiszpan 503 Spaniard <Hiszpania
+Hiszpan 504 Spaniard <Hiszpania
 Pacyfik 13 the Pacific
 import 9 import, imports
 uniwersyte|-cki 12 university- <uniwersytet ~ADJ:ski
@@ -4902,7 +4904,7 @@ litew|-ski 12 Lithuanian <Litwa ~ADJ:ski
 powtór|-ka 3 repeat, replay; revision (for a test) <powtórzyć ~NOM:ek
 socjal|-ista 42 socialist <socjalizm ~INTL:ista #social
 ignorancja 1 ignorance
-rów 667 ditch
+rów 668 ditch
 ekstra-|klas|-a 6 top division, premier league (in sport) <klasa #extra
 zmaga|-nie 2 struggle <zmagać ~NOM:vn
 służ|-b|-owy 0 business-, work-, official <służba ~ADJ:owy #serve
@@ -4968,7 +4970,7 @@ Danka 3 a woman’s name (short for Danuta)
 na-|stęp|-stwo 14 consequence, result <nastąpić ~SFX:stwo
 wz-|now|-ić 166 to resume, to renew <nowy =wznawiać ~VRB:ić #up
 klikać 35 to click =kliknąć
-pieróg 606 filled dumpling (as in pierogi)
+pieróg 607 filled dumpling (as in pierogi)
 Bartosz 84 a man’s name
 grup|-ka 3 small group <grupa ~DIM:fn
 mocz 75 urine
@@ -4977,7 +4979,7 @@ rap 4 rap (music)
 lot|-ni|-ctwo 14 aviation; air force <lotnik ~SFX:stwo
 bułka 3 bread roll
 po-|gard|-a 28 contempt, scorn <pogardzić ~NOM:zero
-gładki 139 smooth, even; plain (unpatterned)
+gładki 140 smooth, even; plain (unpatterned)
 patologia 1 pathology; (social) dysfunction
 skutk|-ować 156 to result (in), to have an effect <skutek =poskutkować ~VRB:ować
 dyrektywa 6 directive
@@ -4998,7 +5000,7 @@ prze-|wóz 214 transport, carriage <przewieźć ~NOM:zero
 inform|-ator 31 informer, informant; guide (a booklet) <informować #|one who
 dzwon 4 bell (big)
 Tatry 81 the Tatra Mountains, the Tatras
-szkic 53 sketch, draft, outline
+szkic 54 sketch, draft, outline
 po-|sprzątać 33 to tidy up, to clean up <sprzątać =sprzątać ~ASP:pf
 faktura 24 invoice; texture
 kusić 201 to tempt =skusić
@@ -5021,7 +5023,7 @@ sowa 76 owl
 Gorzów 206 Gorzów (a city)
 lektor 31 voice-over reader; language teacher
 po-|malować 10 to paint <malować =malować #done
-żółw 824 tortoise, turtle
+żółw 826 tortoise, turtle
 piramida 28 pyramid
 prze-|woź|-nik 16 carrier, transport company, haulier <przewozić ~SFX:nik
 ws-|kaza|-nie 2 indication <wskazać ~NOM:vn
@@ -5068,7 +5070,7 @@ u-|nie-|moż|-liw|-iać 17 to make impossible, to prevent <uniemożliwić =uniem
 korespond|-encja 1 correspondence, letters <korespondować ~INTL:cja
 filozof|-iczny 0 philosophical <filozofia ~INTL:yczny
 konsump|-cja 1 consumption <konsumować ~INTL:cja
-patriarcha 601 patriarch
+patriarcha 602 patriarch
 Armenia 1 Armenia
 s-|kojarz|-enie 2 association (of ideas) <skojarzyć ~NOM:vn
 ruch|-omy 0 moving, movable, mobile <ruch #|(adjective)
@@ -5079,15 +5081,15 @@ po-|żyw|-ienie 2 food, nourishment <żywić ~NOM:vn #(faded)
 nie-|do-|stęp|-ny 0 inaccessible, unavailable <dostępny ~ADJ:neg
 motyl 310 butterfly
 za-|sił|-ek 21 benefit, allowance (from the state) <zasilić ~NOM:ek
-u-|cierpieć 738 to suffer, to be harmed <cierpieć =cierpieć #done
+u-|cierpieć 739 to suffer, to be harmed <cierpieć =cierpieć #done
 niedobór 73 shortage, deficiency
 za-|gub|-ić 44 to lose, to mislay; (się) to get lost <gubić =gubić ~ASP:pf
 tanecz|-ny 0 dance-, dancing <taniec ~ADJ:ny
 waż|-n|-ość 8 importance; validity <ważny ~SFX:osc
 w-|liczać 48 to include, to count in <wliczyć =wliczyć ~ASP:ipf
-dron 135 drone
+dron 136 drone
 dyktator 31 dictator
-szachy 88 chess
+szachy 89 chess
 o-|świetl|-enie 2 lighting <oświetlić ~NOM:vn
 indeks 4 index; student’s record book
 drut 465 wire; knitting needle
@@ -5112,9 +5114,9 @@ skłon|-ny 5 inclined, willing, prone (to: do) <skłonić ~ADJ:ny #incline
 order 26 medal, order (a decoration)
 prze-|jś|-ci|-owy 0 temporary, transitional <przejście ~ADJ:owy
 koszt|-owny 5 expensive, costly <koszt ~ADJ:ny
-komp 89 computer (informal) <komputer
+komp 90 computer (informal) <komputer
 sporządzić 50 to draw up, to prepare, to make =sporządzać
-pluć 610 to spit =plunąć
+pluć 611 to spit =plunąć
 legion 4 legion
 za-|bez-|pieczać 7 to protect, to secure, to safeguard <zabezpieczyć =zabezpieczyć ~ASP:ipf
 komin 51 chimney
@@ -5127,9 +5129,9 @@ wice-|prezydent 37 vice-president; deputy mayor <prezydent #deputy
 dekret 9 decree
 za-|żądać 225 to demand <żądać =żądać ~ASP:pf
 wy-|pożyczyć 15 to borrow, to hire; to lend out <pożyczyć =wypożyczać #out
-lunch 53 lunch
+lunch 54 lunch
 spowiedź 187 confession (in church) <spowiadać
-wiać 751 to blow (of the wind) =powiać
+wiać 752 to blow (of the wind) =powiać
 apel|-ować 280 to appeal (to: do, for: o) <apel =zaapelować ~VRB:ować
 zł|-oś|-liwy 39 malicious, spiteful; malignant <złość ~ADJ:liwy
 byk 68 bull; (informal) spelling mistake
@@ -5144,7 +5146,7 @@ po-|bór 73 conscription; collection (of tolls); intake <pobrać ~NOM:zero
 łysy 0 bald
 dywizja 1 division (of an army)
 susz|-a 181 drought <suchy
-guz 134 bump, lump, tumour
+guz 135 bump, lump, tumour
 krw|-aw|-ić 205 to bleed <krwawy ~VRB:ić
 roz-|pad 25 break-up, disintegration, decay <rozpaść ~NOM:zero
 od-|żywiać 7 to nourish; (się) to eat (well, badly) <odżywić =odżywić ~ASP:ipf
@@ -5169,13 +5171,13 @@ impuls 4 impulse, stimulus
 z-|ignorować 10 to ignore <ignorować =ignorować ~ASP:pf
 u-|prośc|-ić 79 to simplify <prosty =upraszczać ~VRB:ić #make
 u-|mysł|-owy 0 mental, intellectual <umysł ~ADJ:owy
-wy-|czerpać 133 to exhaust, to use up <czerpać =wyczerpywać #to the end
+wy-|czerpać 134 to exhaust, to use up <czerpać =wyczerpywać #to the end
 supermarket 9 supermarket
 tweet|-ować 92 to tweet <tweet =zatweetować ~VRB:ować
 zakon|-nic|-a 27 nun <zakonnik
 atom 4 atom
 psychiatr|-yczny 0 psychiatric <psychiatria ~INTL:yczny
-dziad 471 (rude) old man; beggar; grandfather
+dziad 472 (rude) old man; beggar; grandfather
 chwil|-ka 3 a moment, a second <chwila ~DIM:fn
 hierarchia 1 hierarchy
 skocz|-ek 67 jumper; (skoczek narciarski) ski jumper <skoczyć #|one who
@@ -5201,7 +5203,7 @@ pod-|palić 40 to set fire to, to set alight <palić =podpalać #under|burn
 za-|spoko|-ić 165 to satisfy, to meet (a need) <spokój =zaspokajać #make||(verb)
 preferować 11 to prefer
 trylogia 1 trilogy
-pszczoła 654 bee
+pszczoła 655 bee
 u-|rodz|-in|-owy 0 birthday- <urodziny ~ADJ:owy
 rata 19 instalment
 motyw|-ować 11 to motivate; to justify <motyw =zmotywować ~VRB:ować
@@ -5213,7 +5215,7 @@ prowokować 11 to provoke =sprowokować
 za-|montować 10 to install, to fit, to mount <montować =montować ~ASP:pf
 grub|-ość 8 thickness <gruby ~SFX:osc
 ryzyk|-owny 5 risky <ryzyko ~ADJ:ny
-star|-ost|-a 702 district governor; class representative <stary #|-ness
+star|-ost|-a 703 district governor; class representative <stary #|-ness
 swo|-isty 71 distinctive, peculiar; a kind of <swój ~ADJ:aty
 ordynacja 1 (electoral) law, (tax) code
 londyń|-ski 12 London, of London <Londyn ~ADJ:ski
@@ -5285,14 +5287,14 @@ na-|rażać 7 to expose (to: na), put at risk <narazić =narazić ~ASP:ipf #|str
 sztywny 5 stiff, rigid
 komfort 9 comfort
 ob-|raź|-liwy 39 offensive, insulting <obrazić ~ADJ:liwy #(faded)|strike
-spieszyć 696 (się) to hurry =pospieszyć
+spieszyć 697 (się) to hurry =pospieszyć
 propagand|-owy 0 propaganda, propagandist <propaganda ~ADJ:owy
 cofać 17 to move back, to reverse; (się) to step back =cofnąć
 kombinować 66 to scheme, to wangle; to combine =skombinować
 nadzor|-czy 29 supervisory <nadzór #|(adjective)
 u-|częszcz|-ać 7 to attend (a school, a course) <częsty #(faded)||(verb)
 zombie 402 zombie
-zdobić 805 to decorate, to adorn =ozdobić
+zdobić 807 to decorate, to adorn =ozdobić
 architekton|-iczny 0 architectural <architektura ~INTL:yczny
 po-|szerz|-yć 15 to widen, to broaden, to expand <szeroki =poszerzać ~VRB:ić #make
 rekomend|-acja 1 recommendation <rekomendować ~INTL:cja
@@ -5316,21 +5318,21 @@ o-|podatk|-owa|-nie 2 taxation <opodatkować ~NOM:vn
 Rita 19 a woman’s name
 od-|głos 4 sound, noise <głos #back
 po-|karm 4 food, nourishment; breast milk <karmić ~NOM:zero #(faded)
-obyczaj 53 custom, tradition; (plural) morals
+obyczaj 54 custom, tradition; (plural) morals
 segment 9 segment, section; wall unit
 psychika 20 psyche, mind
 sekta 19 sect, cult
 po-|więk|-sz|-ać 7 to enlarge, to increase <powiększyć =powiększyć ~ASP:ipf #|||keep …ing
 mag 161 sorcerer, wizard
 Damian 45 a man’s name
-celebryta 136 celebrity
+celebryta 137 celebrity
 kurz 75 dust
 sens|-owny 5 sensible, reasonable, meaningful <sens ~ADJ:ny
 przy-|kład|-owy 0 sample, given as an example <przykład ~ADJ:owy
 rabat 9 discount
 nie-|pewny 0 uncertain, unsure <pewny ~ADJ:neg
 boks 4 boxing; stall, cubicle
-magister 549 holder of a master’s degree
+magister 550 holder of a master’s degree
 po-|ciągać 7 to attract, to appeal to; to pull (at: za) <pociągnąć =pociągnąć ~ASP:ipf #(faded)
 wy-|strzel|-ić 40 to fire, to shoot; to launch <strzelić =wystrzeliwać #out
 sobot|-ni 46 Saturday <sobota #|(adjective)
@@ -5339,7 +5341,7 @@ kaliber 323 calibre
 ryb|-ka 3 little fish <ryba ~DIM:fn
 ziem|-ny 0 earth, ground; natural (gas) <ziemia ~ADJ:ny
 na-|malować 10 to paint (a picture) <malować =malować ~ASP:pf
-gryźć 496 to bite, to chew; (się) to clash (colours) =pogryźć
+gryźć 497 to bite, to chew; (się) to clash (colours) =pogryźć
 czerń 124 black, blackness <czarny
 wał 34 embankment; shaft
 Borys 45 a man’s name
@@ -5374,7 +5376,7 @@ monopol 49 monopoly
 nadzor|-ować 11 to supervise, oversee <nadzór ~VRB:ować
 zachwycać 65 to delight; (się) to rave about =zachwycić
 u-|zbroj|-enie 2 arms, armament <uzbroić ~NOM:vn #|arms, gear
-godzić 488 to reconcile; (się) to agree (to: na) =pogodzić
+godzić 489 to reconcile; (się) to agree (to: na) =pogodzić
 po-|gar|-sz|-ać 17 to make worse; (się) to get worse <pogorszyć =pogorszyć ~ASP:ipf #|||keep …ing
 fikc|-yjny 0 fictional, fictitious <fikcja ~INTL:yjny
 ubó|-stwo 14 poverty <ubogi ~SFX:stwo
@@ -5500,7 +5502,7 @@ nie-|pewn|-ość 8 uncertainty <niepewny ~SFX:osc
 bez-|u-|ży|-tecz|-ny 0 useless <użyteczny ~ADJ:neg
 przeciw-|działa|-nie 2 counteraction <przeciwdziałać ~NOM:vn
 ława 6 bench; coffee table
-na-|po|-ić 566 to give a drink to, to water (animals) <poić =poić #full
+na-|po|-ić 567 to give a drink to, to water (animals) <poić =poić #full
 pierścion|-ek 22 ring (on a finger) <pierścień ~DIM:m
 z-|dziw|-ienie 2 surprise, astonishment <zdziwić ~NOM:vn
 mobiliz|-acja 1 mobilisation <mobilizować ~INTL:cja
@@ -5520,12 +5522,12 @@ warga 47 lip
 za-|kwalifikować 10 to qualify, to classify <kwalifikować =kwalifikować ~ASP:pf
 do-|tyk 13 touch <dotykać #as far as|touch
 prac|-ownicz|-y 29 workers’, staff- <pracownik #|the … one
-klon 521 maple (klonu); clone (klona)
+klon 522 maple (klonu); clone (klona)
 pluton 4 platoon; Pluto; plutonium
 u-|kształt|-ować 10 to shape, form <kształtować =kształtować ~ASP:pf
 wolontari|-at 9 voluntary work <wolontariusz #|(noun)
 o-|chronić 93 to protect (from: przed) <chronić =chronić ~ASP:pf
-zając 792 hare
+zając 794 hare
 form|-ować 11 to form, to shape <forma =uformować ~VRB:ować
 wielokrotny 0 multiple, repeated
 konserw|-acja 1 maintenance, conservation <konserwować ~INTL:cja
@@ -5544,7 +5546,7 @@ u-|biór 73 dress, clothing <ubrać #(faded)|take
 wy-|mierz|-yć 15 to measure out; to aim <mierzyć =wymierzać #out
 oszczędzić 50 to save; to spare =oszczędzać
 s-|płacić 57 to pay off, to repay <płacić =spłacać #down
-elegancki 477 elegant, smart
+elegancki 478 elegant, smart
 roz-|patrzyć 15 to consider, to examine (a matter) <patrzeć =rozpatrywać
 mróz 214 frost, freezing weather
 za-|brzmieć 400 to sound, to ring out <brzmieć =brzmieć #starting
@@ -5552,7 +5554,7 @@ luksus 4 luxury
 rockowy 0 rock (music)
 frustr|-acja 1 frustration <frustrować ~INTL:cja
 los|-owa|-nie 2 draw (of lots, a lottery) <losować ~NOM:vn #lot
-wygoda 90 comfort, convenience
+wygoda 91 comfort, convenience
 prze-|sł|-anka 3 premise, indication <przesłać #ahead|send|thing
 pryzmat 9 prism; (przez pryzmat) in the light of
 prze-|suwać 7 to move, to shift; to postpone <przesunąć =przesunąć ~ASP:ipf
@@ -5580,7 +5582,7 @@ ołów|-ek 22 pencil <ołów #|thing
 eliminować 11 to eliminate, to get rid of =wyeliminować
 hańba 6 disgrace, shame
 socjologia 1 sociology
-wy-|kopać 133 to dig up, to dig out <kopać =wykopywać #out
+wy-|kopać 134 to dig up, to dig out <kopać =wykopywać #out
 od-|twarzać 7 to recreate, to restore; to play back <odtworzyć =odtworzyć ~ASP:ipf
 prze-|wieźć 261 to transport <wieźć =przewozić #across
 garnek 22 pot, saucepan
@@ -5594,7 +5596,7 @@ w-|kraczać 17 to enter, to march in, to step in <wkroczyć =wkroczyć ~ASP:ipf
 pogod|-owy 0 weather- <pogoda ~ADJ:owy
 smażyć 296 to fry =usmażyć
 kapital|-izm 4 capitalism <kapitał ~INTL:ista
-o-|zdobić 597 to decorate, to adorn <zdobić =zdobić ~ASP:pf
+o-|zdobić 598 to decorate, to adorn <zdobić =zdobić ~ASP:pf
 u-|dokument|-ować 10 to document <dokumentować =dokumentować ~ASP:pf
 z-|dominować 10 to dominate, to prevail <dominować =dominować ~ASP:pf
 bój|-ka 3 fight, brawl <bić ~NOM:ek
@@ -5608,20 +5610,20 @@ prze-|gapić 44 to miss, to overlook <gapić =przegapiać #past
 s-|konstruować 10 to construct <konstruować =konstruować ~ASP:pf
 z-|łudz|-enie 2 illusion <łudzić ~NOM:vn #done
 harmonia 1 harmony; accordion
-ssać 700 to suck
+ssać 701 to suck
 u-|spokajać 17 to calm (down); (się) to calm down <uspokoić =uspokoić ~ASP:ipf
 kwartał 34 quarter (of a year)
 ekspansja 1 expansion
 głoś|-nik 18 loudspeaker <głośny ~SFX:nik
 kolczyk 18 earring
-drzew|-ko 54 small tree <drzewo ~DIM:fn
+drzew|-ko 52 small tree <drzewo ~DIM:fn
 wier|-n|-ość 8 faithfulness, loyalty <wierny ~SFX:osc
 prywatyz|-acja 1 privatisation <prywatyzować ~INTL:cja
 zbaw|-ienie 2 salvation <zbawić ~NOM:vn
 koncentr|-acja 1 concentration <koncentrować ~INTL:cja
 wydoby|-wać 7 to extract, to get out; to mine <wydobyć =wydobyć ~ASP:ipf #|keep …ing
 potom|-stwo 14 offspring <potomek ~SFX:stwo
-hrabia 505 count (nobleman)
+hrabia 506 count (nobleman)
 parter 26 ground floor
 po-|ży|-tek 21 benefit, use <żyć ~NOM:ek #(faded)|live
 o-|krąż|-enie 2 lap <okrążyć ~NOM:vn
@@ -5633,7 +5635,7 @@ motto 103 motto
 co|dzien|-n|-ość 8 everyday life <codzienny ~SFX:osc #every|day
 krzew 4 shrub
 po-|wrot|-ny 0 return (as in return ticket) <powrót ~ADJ:ny #|return
-płótno 612 canvas, linen
+płótno 613 canvas, linen
 karton 4 cardboard; carton
 szczer|-ość 8 sincerity, honesty <szczery ~SFX:osc
 prze-|wod|-ni 46 guiding, leading (theme) <przewodzić #through|lead|(adjective)
@@ -5649,12 +5651,12 @@ nie-|win|-n|-ość 8 innocence <niewinny ~SFX:osc
 tka|-nina 6 fabric <tkać #|(noun)
 po-|śpiech 72 hurry, haste <pospieszyć #(faded)|hurry
 przy-|mierz|-e 96 alliance, covenant #to|peace
-dwieście 469 two hundred
-zbro|-ić 803 to arm <zbroja =uzbroić #arms, gear|(verb)
+dwieście 470 two hundred
+zbro|-ić 805 to arm <zbroja =uzbroić #arms, gear|(verb)
 s-|kryt|-yk|-ować 10 to criticise <krytykować =krytykować ~ASP:pf
 dżungla 1 jungle
 przy-|tom|-n|-ość 8 consciousness <przytomny ~SFX:osc
-podły 131 mean, vile; foul, wretched
+podły 132 mean, vile; foul, wretched
 inger|-encja 1 interference, intervention <ingerować ~INTL:cja
 truskawka 3 strawberry
 kapusta 210 cabbage
@@ -5696,7 +5698,7 @@ s-|kręcać 7 to turn (left, right); to twist <skręcić =skręcić ~ASP:ipf
 instynkt 9 instinct
 potępiać 7 to condemn <potępić =potępić
 na-|boż|-eństwo 14 church service <nabożny ~SFX:stwo #on|God
-spostrzec 699 to notice, spot =spostrzegać
+spostrzec 700 to notice, spot =spostrzegać
 baner 281 banner (advertising)
 katolic|-yzm 4 Catholicism <katolik ~INTL:ista
 publicysta 42 journalist, commentator
@@ -5707,14 +5709,14 @@ adoptować 11 to adopt (a child, an animal)
 roz-|patr|-ywać 56 to consider, to examine (a matter) <patrzeć =rozpatrzyć ~ASP:ipf
 u-|ścisk 13 hug, grip; handshake <ściskać #(faded)|squeeze
 roz-|szerzać 7 to widen, to extend, to expand <rozszerzyć =rozszerzyć ~ASP:ipf
-rekin 89 shark
+rekin 90 shark
 lokomotywa 6 locomotive, engine
 hokej 317 ice hockey
 bank|-ow|-ość 8 banking <bankowy ~SFX:osc
 gwałcić 159 to rape =zgwałcić
 brednia 30 nonsense, rubbish
 piękn|-ość 8 beauty (a woman); beauty <piękny ~SFX:osc
-szum|-ieć 716 to hum, to rustle <szum #|(verb)
+szum|-ieć 717 to hum, to rustle <szum #|(verb)
 s-|pak|-ować 10 to pack, to wrap <pakować =pakować ~ASP:pf
 komplement 9 compliment
 przestępczy 29 criminal
@@ -5736,13 +5738,13 @@ konkurować 38 to compete
 uprzejmy 5 polite, kind
 wokalista 42 singer, vocalist
 młyn 51 mill
-skrzypce 687 violin
+skrzypce 688 violin
 glob 4 globe, the Earth
 s-|po-|gląda|-ć 17 to look, to glance (at: na) =spojrzeć #(faded)
 prze-|kręt 9 (informal) scam, swindle <przekręcić #past|turn
 wy-|cof|-ywać 56 to withdraw, to pull out <wycofać =wycofać ~ASP:ipf
 u-|rosnąć 396 to grow, to rise, to increase <rosnąć =rosnąć ~ASP:pf
-gwóźdź 500 nail (for a hammer)
+gwóźdź 501 nail (for a hammer)
 zadowol|-enie 2 satisfaction <zadowolić ~NOM:vn
 iskra 320 spark
 przebaczyć 15 to forgive =przebaczać
@@ -5753,7 +5755,7 @@ wąs 51 moustache (often plural: wąsy); whisker
 fikcja 1 fiction
 o-|słab|-ienie 2 weakness, weakening <osłabić ~NOM:vn
 apetyt 9 appetite
-krzak 532 bush
+krzak 533 bush
 jedn|-o-|czes|-ny 126 simultaneous <czas ~CMP:compound #one||time
 ster 26 rudder, helm
 gęst|-ość 8 density <gęsty ~SFX:osc
@@ -5776,7 +5778,7 @@ kolegium 58 college; panel, board
 święt|-ość 8 holiness; sacred thing <święty ~SFX:osc
 akadem|-ik 18 student hall of residence <akademia #|(noun)
 wybaczać 17 to forgive, to excuse <wybaczyć =wybaczyć
-przysiąc 651 to swear, to vow =przysięgać
+przysiąc 652 to swear, to vow =przysięgać
 żyw|-ot 143 life (literary) <żyć
 malina 6 raspberry
 sło|-ik 18 jar <słój ~DIM:m
@@ -5784,10 +5786,10 @@ u-|po-|rząd|-k|-ować 10 to tidy, to put in order <porządkować =porządkować
 przy-|puścić 79 to suppose; to launch (an attack) <puścić =przypuszczać #to
 alergia 1 allergy
 lakier 26 varnish, lacquer; (do włosów) hairspray
-ws-|pomóc 768 to support, to aid <pomóc =wspomagać #up
+ws-|pomóc 769 to support, to aid <pomóc =wspomagać #up
 z-|mierzch 72 dusk, twilight <zmierzchać #done|dark
 u-|walniać 7 to free, to release <uwolnić =uwolnić ~ASP:ipf #make|free
-wież|-owiec 130 tower block, high-rise <wieża
+wież|-owiec 131 tower block, high-rise <wieża
 harmonogram 4 timetable, schedule
 u-|świadamiać 7 to make aware; (sobie) to realise <uświadomić =uświadomić ~ASP:ipf
 u-|ruch|-am|-iać 7 to start (up), to launch <uruchomić =uruchomić ~ASP:ipf #|||keep …ing
@@ -5798,7 +5800,7 @@ ob-|jaw|-ienie 2 revelation <objawić ~NOM:vn
 dynastia 1 dynasty
 kibic|-ować 38 to support, to root for <kibic ~VRB:ować
 wy-|przeda|-ż 74 sale, clearance <wyprzedać #to the end|sell|(noun)
-nie-|u-|nik|-niony 87 inevitable <uniknąć #not|away|vanish
+nie-|u-|nik|-niony 88 inevitable <uniknąć #not|away|vanish
 dziekan 60 dean
 po-|wita|-nie 2 welcome, greeting <powitać ~NOM:vn
 trofeum 58 trophy
@@ -5824,10 +5826,10 @@ o-|gląd|-aln|-ość 8 viewing figures <oglądać ~SFX:osc #around|look|-able
 s-|kasować 10 to validate (a ticket); to delete <kasować =kasować ~ASP:pf
 sierżant 37 sergeant
 traf|-ny 5 apt, accurate <trafić ~ADJ:ny
-jagoda 90 bilberry, blueberry; berry
+jagoda 91 bilberry, blueberry; berry
 grawitacja 1 gravity
 s-|kierowa|-nie 2 referral <skierować ~NOM:vn
-nie-|s-|kończ|-ony 87 infinite, endless <skończyć ~PART:ny #not|done|end
+nie-|s-|kończ|-ony 88 infinite, endless <skończyć ~PART:ny #not|done|end
 stopni|-owy 0 gradual <stopień ~ADJ:owy
 widel|-ec 250 fork <widły #|little
 po-|ścig 13 chase, pursuit <ścigać #after|chase
@@ -5873,9 +5875,9 @@ Białorusin 60 a Belarusian <Białoruś
 za-|pomn|-ienie 2 oblivion <zapomnieć ~NOM:vn
 u-|nie-|moż|-liw|-ić 44 to make impossible, to prevent <niemożliwy =uniemożliwiać ~VRB:ić #make|not
 wy-|puszczać 7 to let out, to release; to drop <wypuścić =wypuścić ~ASP:ipf
-lizać 546 to lick
+lizać 547 to lick
 o-|żen|-ić 93 to marry off; (się) to get married (of a man) <żenić =żenić ~ASP:pf
-kaszel 513 cough
+kaszel 514 cough
 za-|przyjaźn|-ić 41 (się) to make friends (with: z) <przyjaźnić =zaprzyjaźniać #starting
 lojalny 5 loyal
 kac 235 hangover
@@ -5893,11 +5895,11 @@ u-|piec 386 to bake, to roast <piec =piec ~ASP:pf
 lew|-ak 16 leftie (disparaging) <lewy #|the … one
 pielgrzym 60 pilgrim
 z-|grup|-ować 10 to group, bring together <grupa ~VRB:ować #together
-słynąć 690 to be famous (for: z)
+słynąć 691 to be famous (for: z)
 zastanow|-ienie 2 reflection, thought <zastanowić ~NOM:vn
 loteria 1 lottery
 ferie 177 winter holidays (from school)
-grzać 497 to heat, to warm =ogrzać
+grzać 498 to heat, to warm =ogrzać
 fortepian 4 grand piano
 u-|łatw|-ienie 2 convenience, help <ułatwić ~NOM:vn
 pieczęć 358 seal, stamp
@@ -5931,7 +5933,7 @@ s-|prost|-ać 108 to live up to, to cope with <prosty #(faded)|straight|(verb)
 świn|-ka 3 little pig; mumps (the illness) <świnia ~DIM:fn
 łono 14 womb, lap (literary)
 bierny 5 passive
-wy-|naleźć 774 to invent <znaleźć =wynajdować #out
+wy-|naleźć 775 to invent <znaleźć =wynajdować #out
 u-|regul|-ować 10 to regulate, to adjust; to settle (a bill) <regulować =regulować ~ASP:pf
 zasłaniać 7 to cover, to block (a view) <zasłonić =zasłonić
 z-|bliż|-enie 2 close-up; rapprochement <zbliżyć ~NOM:vn
@@ -5941,7 +5943,7 @@ metropolia 1 metropolis
 człowiecz|-eństwo 14 humanity, being human <człowiek ~SFX:stwo
 twór 73 creation, formation <tworzyć
 interweniować 38 to intervene
-klawisz 52 key (of a keyboard or piano)
+klawisz 53 key (of a keyboard or piano)
 równoległy 55 parallel
 szampon 4 shampoo
 wy-|muszać 7 to force, to extort <wymusić =wymusić ~ASP:ipf
@@ -5959,10 +5961,10 @@ puls 4 pulse
 j|-eniec 208 prisoner of war <jąć #take|the … one
 wy-|prac|-owa|-nie 2 essay, composition (school) <wypracować ~NOM:vn
 po-|bawić 237 (się) to play (for a while) <bawić =bawić ~ASP:pf #a while|amuse
-kle|-ić 520 to glue, to stick <klej =skleić #|(verb)
+kle|-ić 521 to glue, to stick <klej =skleić #|(verb)
 Hawaje 202 Hawaii
-alimenty 88 child support, alimony
-wyniknąć 775 to result, to follow (from: z) =wynikać
+alimenty 89 child support, alimony
+wyniknąć 776 to result, to follow (from: z) =wynikać
 przy-|puszcz|-enie 2 supposition, guess <przypuścić ~NOM:vn
 sentyment 9 fondness, sentiment
 po-|słusz|-eństwo 14 obedience <posłuszny ~SFX:stwo
@@ -5974,7 +5976,7 @@ z-|grup|-owa|-nie 2 training camp; grouping <zgrupować ~NOM:vn
 stoł|-ek 22 stool <stół ~DIM:m
 żebro 121 rib
 o-|szacować 10 to estimate, to value <szacować =szacować ~ASP:pf
-wy-|trzyma|-ły 140 tough, durable <wytrzymać #||…-ed
+wy-|trzyma|-ły 141 tough, durable <wytrzymać #||…-ed
 Podlasie 64 Podlasie (a region in the east)
 łód|-ka 3 (small) boat <łódź ~DIM:fn
 ewakuować 66 to evacuate
@@ -5998,8 +6000,8 @@ feminizm 4 feminism
 nie-|prawidłow|-ość 8 irregularity <nieprawidłowy ~SFX:osc
 na-|suwać 115 (się) to come to mind; to slide on, to pull (a cap) down <nasunąć =nasunąć ~ASP:ipf
 ostrożny 5 careful
-wróbel 766 sparrow
-dziób 474 beak; (of a ship) bow
+wróbel 767 sparrow
+dziób 475 beak; (of a ship) bow
 wz-|ruszyć 15 to move, to touch (somebody’s feelings); (się) to be moved <ruszyć =wzruszać #up|move
 dobr|-o-|wol|-ny 0 voluntary <wola ~CMP:compound #good||will
 ilustrować 11 to illustrate =zilustrować
@@ -6008,7 +6010,7 @@ s-|płonąć 226 to burn down, to go up in flames <płonąć =płonąć ~ASP:pf
 w-|puszczać 48 to let in, to admit <wpuścić =wpuścić ~ASP:ipf
 teraź|-n|-iejsz|-ość 8 the present <teraźniejszy ~SFX:osc #||of …
 gmach 72 large building, edifice
-delfin 89 dolphin
+delfin 90 dolphin
 za-|rys 4 outline <rysować #starting|draw
 koordyn|-acja 1 coordination <koordynować ~INTL:cja
 traf|-ienie 2 hit <trafić ~NOM:vn
@@ -6037,7 +6039,7 @@ wy-|emitować 10 to emit; to broadcast; to issue (shares) <emitować =emitować 
 za-|ginię|-cie 23 disappearance <zaginąć ~NOM:vn
 szeryf 45 sheriff
 młot|-ek 22 hammer <młot ~DIM:m
-szwagier 717 brother-in-law
+szwagier 718 brother-in-law
 anty-|koncep|-cja 1 contraception <koncepcja ~INTL:cja #against|conceive
 uprzejm|-ość 8 politeness, courtesy <uprzejmy ~SFX:osc
 chwycić 433 to grab =chwytać
@@ -6055,10 +6057,10 @@ s-|po-|czyn|-ek 21 rest, repose <spocząć ~NOM:ek #down|(faded)|rest
 cisnąć 441 to press, to pinch
 prze-|budz|-enie 2 awakening <przebudzić ~NOM:vn
 z-|różn|-ic|-owa|-nie 2 diversity <zróżnicować ~NOM:vn
-szampan 134 champagne
+szampan 135 champagne
 grzebać 154 to rummage, to poke about; to bury =pogrzebać
 po-|jedn|-ać 33 to reconcile; (się) to make peace <jednać =jednać #make
-od-|now|-a 585 renewal, restoration <odnowić
+od-|now|-a 586 renewal, restoration <odnowić
 kotlet 143 cutlet, chop
 linij|-ka 3 ruler; line (of text) <linia ~DIM:fn
 po-|rywać 7 to kidnap, to hijack; to sweep away; to tear <porwać =porwać ~ASP:ipf
@@ -6070,12 +6072,12 @@ barykada 28 barricade
 szuflada 28 drawer
 śmietana 6 cream, sour cream
 żenada 28 (informal) embarrassment, cringe
-męka 555 torment
+męka 556 torment
 krewetka 3 prawn, shrimp
 w-|ciel|-enie 2 incarnation <wcielić ~NOM:vn
 przy-|sług|-a 47 favour (something done for someone) <przysłużyć #to|serve
 s-|treszcz|-enie 2 summary <streścić ~NOM:vn
-trawić 137 to digest =strawić
+trawić 138 to digest =strawić
 s-|pód|-nica 27 skirt <spód #||thing
 iron|-iczny 0 ironic <ironia ~INTL:yczny
 sznur 70 rope, string
@@ -6107,7 +6109,7 @@ po-|dyplom|-owy 0 postgraduate <dyplom ~ADJ:owy
 zezwalać 65 to permit, to allow <zezwolić =zezwolić
 wy-|płacać 7 to pay out; to withdraw (cash) <wypłacić =wypłacić ~ASP:ipf
 ras|-ista 42 racist <rasa ~INTL:ista
-kogut 523 cockerel, rooster
+kogut 524 cockerel, rooster
 aktyw|-ować 11 to activate <aktywny ~VRB:ować
 wściek|-ł|-ość 8 fury <wściekły ~SFX:osc
 w-|skoczyć 94 to jump in, hop on <skoczyć =wskakiwać #in
@@ -6119,9 +6121,9 @@ królewna 158 princess, king’s daughter <król
 przeziębić 41 (się) to catch a cold =przeziębiać
 misa 6 large bowl, basin
 atrakc|-yjn|-ość 8 attractiveness <atrakcyjny ~SFX:osc
-za-|boleć 789 to hurt, to ache <boleć =boleć #starting
+za-|boleć 790 to hurt, to ache <boleć =boleć #starting
 egzekwować 11 to enforce =wyegzekwować
-Holender 504 Dutchman
+Holender 505 Dutchman
 pokora 251 humility
 na-|głośn|-ić 41 to publicise; to amplify <głośny =nagłaśniać ~VRB:ić #make
 s-|chud|-nąć 381 to lose weight <chudnąć =chudnąć ~ASP:pf
@@ -6151,7 +6153,7 @@ s-|kopi|-ować 10 to copy <kopiować =kopiować ~ASP:pf
 po-|jedna|-nie 2 reconciliation <pojednać ~NOM:vn
 roz-|walać 17 to wreck, to smash, to knock down <rozwalić =rozwalić ~ASP:ipf
 po-|ślad|-ek 22 buttock <ślad #behind||thing
-kroić 530 to cut, to slice =pokroić
+kroić 531 to cut, to slice =pokroić
 za-|kwater|-ować 10 to accommodate, put up <kwatera ~VRB:ować #to a place
 prezenter 31 presenter (TV, radio)
 czworo 196 four (children, or a mixed group)
@@ -6164,14 +6166,14 @@ krw|-aw|-ienie 2 bleeding <krwawić ~NOM:vn
 próżny 5 vain; empty
 od-|zysk|-iwać 98 to recover, to regain, to get back <odzyskać =odzyskać ~ASP:ipf
 prestiż 75 prestige
-od-|lecieć 583 to fly away, to take off <lecieć =odlatywać
+od-|lecieć 584 to fly away, to take off <lecieć =odlatywać
 recepcja 1 reception (desk)
 wy-|rywać 7 to pull out, to tear out, to snatch <wyrwać =wyrwać ~ASP:ipf
 prze-|test|-ować 10 to test <testować =testować ~ASP:pf
 z-|u-|żywać 7 to use up, to consume; to wear out <zużyć =zużyć ~ASP:ipf #done|(faded)|use
-ołów 589 lead (the metal)
+ołów 590 lead (the metal)
 nie-|sprawiedliw|-ość 8 injustice <niesprawiedliwy ~SFX:osc
-dynia 138 pumpkin
+dynia 139 pumpkin
 otwar|-t|-ość 8 openness <otwarty ~SFX:osc
 bliźn|-i 418 fellow man, neighbour (in the Bible) <bliski #near
 kwalifikować 11 to qualify, to classify =zakwalifikować
@@ -6182,6 +6184,7 @@ toalet|-owy 0 toilet <toaleta ~ADJ:owy
 za-|strzyk 13 injection <strzykać #in
 atlas 4 atlas
 syndrom 4 syndrome
+drżeć 467 to tremble, to shiver =zadrżeć
 marynarz 32 sailor
 o-|świadczać 185 to declare; (się) to propose marriage (to) <oświadczyć =oświadczyć ~ASP:ipf
 kruch|-y 330 fragile, brittle; crumbly, crisp <kruszyć
@@ -6215,7 +6218,7 @@ ciec 437 to flow, to leak
 za-|palać 7 to light, to switch on; to have a smoke <zapalić =zapalić ~ASP:ipf #starting|burn
 pion 4 vertical; department
 pęknię|-cie 23 crack <pęknąć ~NOM:vn
-smuc|-ić 692 to sadden; (się) to be sad <smutny =zasmucić ~VRB:ić
+smuc|-ić 693 to sadden; (się) to be sad <smutny =zasmucić ~VRB:ić
 roze-|jm 4 truce #|take
 na-|ładować 10 to load; to charge (a battery) <ładować =ładować ~ASP:pf
 grad 25 hail
@@ -6224,7 +6227,7 @@ równ|-o-|u-|prawn|-ienie 2 equal rights <uprawnienie ~CMP:compound #equal|||rig
 przy-|darz|-yć 82 (się) to happen (to somebody) <darzyć =przydarzać #to somebody
 przy-|spiesz|-enie 2 acceleration <przyspieszyć ~NOM:vn
 za-|świadcz|-enie 2 certificate <zaświadczyć ~NOM:vn
-materac 552 mattress
+materac 553 mattress
 par|-ówka 3 frankfurter, thin sausage <para #steam
 zwiedzić 50 to visit, to tour =zwiedzać
 po-|więk|-sz|-enie 2 enlargement <powiększyć ~NOM:vn
@@ -6238,7 +6241,7 @@ instalować 66 to install =zainstalować
 s-|finans|-ować 10 to finance, to fund <finansować =finansować ~ASP:pf
 ś-|ciskać 7 to squeeze, to hug <ścisnąć =ścisnąć ~ASP:ipf
 za-|meldować 10 to report; to register (an address) <meldować =meldować ~ASP:pf
-wy-|miot|-y 88 vomiting <wymiotować #out|throw
+wy-|miot|-y 89 vomiting <wymiotować #out|throw
 ząb|-ek 22 little tooth; clove (of garlic) <ząb ~DIM:m
 prze-|słuch|-iwać 98 to question, to interrogate; to listen to <przesłuchać =przesłuchać ~ASP:ipf
 prze-|jawić 147 to display, to manifest <jawić =przejawiać #through
@@ -6265,12 +6268,12 @@ mentalny 0 mental
 obrzydzić 50 to put (someone) off =obrzydzać
 wał|-ek 22 roller; rolling pin <wał ~DIM:m #shaft, roller
 przy-|bliżać 7 to bring closer; to explain, to outline <przybliżyć =przybliżyć ~ASP:ipf
-wróżyć 141 to tell fortunes; to bode =powróżyć
+wróżyć 142 to tell fortunes; to bode =powróżyć
 żar 26 glow, heat, embers
 wy-|żyw|-ienie 2 board, food <wyżywić ~NOM:vn
 s-|płacać 7 to pay off, to repay <spłacić =spłacić ~ASP:ipf
 zamiłowanie 2 passion, fondness
-klej 53 glue
+klej 54 glue
 o-|słabiać 7 to weaken <osłabić =osłabić ~ASP:ipf
 cał|-o-|kształt 9 the whole, the entirety <kształt ~CMP:compound #whole||shape
 wy-|daj|-ny 5 efficient, productive <wydać ~ADJ:ny
@@ -6280,19 +6283,19 @@ za-|kręcić 57 to turn, to spin; to turn off (a tap) <kręcić =zakręcać #shu
 z-|nie-|czul|-ić 40 to anaesthetise, numb <nieczuły =znieczulać ~VRB:ić #make|not
 wy-|czerp|-ywać 218 to exhaust, to use up <wyczerpać =wyczerpać ~ASP:ipf
 trzeźwy 5 sober; clear-headed
-ananas 134 pineapple
+ananas 135 pineapple
 darz|-yć 296 to hold in (trust, affection); literally to gift with <dar #|(verb)
 precyzja 1 precision
 nie-|obecny 0 absent <obecny ~ADJ:neg
 pod-|kreśl|-enie 2 underlining; emphasis <podkreślić ~NOM:vn
-bocian 89 stork
+bocian 90 stork
 kielich 152 goblet, chalice
 syrop 4 syrup
 dyskryminować 175 to discriminate against
 rozstrzygać 7 to settle, to decide, to resolve <rozstrzygnąć =rozstrzygnąć
 roz-|przestrzen|-ić 93 to spread <przestrzeń =rozprzestrzeniać #outwards||(verb)
-po-|modlić 620 (się) to pray <modlić =modlić ~ASP:pf
-fałsz 53 falsehood
+po-|modlić 621 (się) to pray <modlić =modlić ~ASP:pf
+fałsz 54 falsehood
 łoś 334 elk, moose
 na-|kręcać 48 to shoot (a film); to wind up (a clock) <nakręcić =nakręcić ~ASP:ipf
 win|-o-|gron|-o 14 grape <wino ~CMP:compound #wine||cluster
@@ -6309,7 +6312,7 @@ gimnastycz|-ny 0 gymnastic, for gymnastics <gimnastyka ~ADJ:ny
 z-|nie-|czul|-enie 2 anaesthetic <znieczulić ~NOM:vn
 wz-|nies|-ienie 2 hill, rise <wznieść ~NOM:vn
 grusz|-ka 3 pear <grusza ~DIM:fn
-ocet 580 vinegar
+ocet 581 vinegar
 prze-|dłużać 7 to extend, to prolong, to lengthen <przedłużyć =przedłużyć ~ASP:ipf
 sześćdziesiąt 176 sixty
 przebyć 164 to cover (a distance), to go through =przebywać
@@ -6317,14 +6320,14 @@ powtórz|-enie 2 repetition <powtórzyć ~NOM:vn
 o-|szal|-eć 221 to go mad, to go crazy (about: na punkcie) <szaleć =szaleć ~ASP:pf
 aktual|-izować 11 to update <aktualny =zaktualizować ~VRB:ować
 skan 4 scan
-rzeź|-b|-ić 671 to sculpt, to carve <rzeźba =wyrzeźbić #||(verb)
+rzeź|-b|-ić 672 to sculpt, to carve <rzeźba =wyrzeźbić #||(verb)
 ob-|ciążać 7 to load, burden; to charge <obciążyć =obciążyć ~ASP:ipf
 dziewięć|-dziesiąt|-y 61 ninetieth <dziewięćdziesiąt
 przezięb|-ienie 2 cold (the illness) <przeziębić ~NOM:vn
 z-|mobilizować 10 to mobilise, to motivate <mobilizować =mobilizować ~ASP:pf
 za-|czerpnąć 106 to draw, to scoop; to take (a breath) <czerpać =zaczerpywać
 czternaście 127 fourteen
-po-|sypać 133 to sprinkle <sypać =posypywać #all over
+po-|sypać 134 to sprinkle <sypać =posypywać #all over
 rebelia 1 rebellion
 siedemnaście 127 seventeen
 lajk 285 like (on social media)
@@ -6361,6 +6364,7 @@ za-|opiek|-ować 186 (się) to look after, to take care of <opiekować =opiekowa
 wy-|ciec 273 to leak out <ciec =wyciekać #out
 kucyk 162 ponytail; pony
 łabędź 254 swan
+gryz 4 bite (of food) <gryźć
 błyskaw|-ica 27 flash of lightning <błyskać #|thing
 u-|zależ|-n|-iać 17 to make dependent; (się) to get addicted <uzależnić =uzależnić ~ASP:ipf #|||keep …ing
 po-|tocz|-ny 5 colloquial, everyday <potoczyć ~ADJ:ny #along|roll
@@ -6384,7 +6388,7 @@ u-|fundować 10 to fund; to treat (someone to) <fundować =fundować ~ASP:pf
 sporządzać 7 to draw up, to prepare, to make <sporządzić =sporządzić
 wy-|czerpa|-nie 2 exhaustion <wyczerpać ~NOM:vn
 rodzynka 3 raisin
-o-|gol|-ić 587 to shave <golić =golić ~ASP:pf
+o-|gol|-ić 588 to shave <golić =golić ~ASP:pf
 zakon|-nik 16 monk <zakon ~SFX:nik
 eksplodować 156 to explode
 szal|-ik 18 scarf <szal ~DIM:m
@@ -6420,7 +6424,7 @@ z-|równ|-ać 33 to level, to equate; (się) to draw level (with: z) <równać =
 sześć|-dziesiąt|-y 61 sixtieth <sześćdziesiąt
 kleszcz 199 tick (the insect)
 wy-|promować 10 to promote <promować =promować ~ASP:pf
-pod-|po-|wiedzieć 613 to prompt, to suggest <powiedzieć =podpowiadać #secretly
+pod-|po-|wiedzieć 614 to prompt, to suggest <powiedzieć =podpowiadać #secretly
 zadowalać 17 to satisfy, to please <zadowolić =zadowolić
 magnes 4 magnet
 za-|fascynować 10 to fascinate; (się) to be fascinated <fascynować =fascynować ~ASP:pf
@@ -6433,7 +6437,7 @@ trzysta 295 three hundred
 dyskretny 5 discreet
 wybacz|-enie 2 forgiveness <wybaczyć ~NOM:vn
 po-|ćwiczyć 82 to practise, to exercise, to train <ćwiczyć =ćwiczyć ~ASP:pf #a while|practise
-przy-|zwyczajać 86 to accustom; (się) to get used (to: do) <przyzwyczaić =przyzwyczaić ~ASP:ipf
+przy-|zwyczajać 87 to accustom; (się) to get used (to: do) <przyzwyczaić =przyzwyczaić ~ASP:ipf
 perfekcja 1 perfection
 ob-|służ|-yć 15 to serve (customers) <służyć =obsługiwać #all around
 prze-|tworzyć 183 to process, to convert <tworzyć =przetwarzać #over again
@@ -6444,13 +6448,13 @@ prze-|dyskutować 10 to discuss, to debate <dyskutować =dyskutować ~ASP:pf
 czel|-n|-ość 8 nerve, cheek (impudence) <czoło ~SFX:osc #forehead
 s-|późniać 17 (się) to be late (for: na) <spóźnić =spóźnić ~ASP:ipf
 roz-|różn|-ienie 2 distinction <rozróżnić ~NOM:vn
-prze-|kroić 645 to cut through, to cut in two <kroić #through
+prze-|kroić 646 to cut through, to cut in two <kroić #through
 edukować 11 to educate
 pędzel 163 paintbrush
 profesja 1 profession
 dogodny 5 convenient, suitable
 krzyż|-ówka 3 crossword; crossroads; cross (between breeds) <krzyż #cross
-król|-icz|-ek 142 bunny, little rabbit <królik ~DIM:m
+król|-icz|-ek 130 bunny, little rabbit <królik ~DIM:m
 dmuchać 7 to blow =dmuchnąć
 krocz|-yć 111 to stride <krok #|(verb)
 skromn|-ość 8 modesty <skromny ~SFX:osc
@@ -6464,15 +6468,15 @@ bigos 4 hunter’s stew (of cabbage and meat)
 weryfikować 11 to verify =zweryfikować
 genet|-yka 20 genetics <gen ~INTL:yka
 rozkosz 74 delight, bliss
-swędzieć 707 to itch
+swędzieć 708 to itch
 transmitować 11 to broadcast, to transmit
 łaźnia 30 public baths
 filiżanka 3 cup (for tea, coffee)
-widły 753 pitchfork
-leń 542 lazy person
+widły 754 pitchfork
+leń 543 lazy person
 ciężar|-owy 0 for freight <ciężar ~ADJ:owy
 szczotka 3 brush
-kwadrans 538 quarter of an hour
+kwadrans 539 quarter of an hour
 ob-|jaśn|-ić 41 to explain, clarify <jasny =objaśniać ~VRB:ić #make|clear
 drzem|-ka 3 nap <drzemać ~NOM:ek
 wiśnia 30 (sour) cherry, cherry tree
@@ -6481,18 +6485,18 @@ kreda 28 chalk
 klasyfikować 11 to classify =sklasyfikować
 zaległy 55 overdue
 konstruować 66 to construct =skonstruować
-ze-|mścić 809 (się) to take revenge <mścić =mścić ~ASP:pf
+ze-|mścić 811 (się) to take revenge <mścić =mścić ~ASP:pf
 gromada 28 group, bunch
 łosoś 334 salmon
 za-|o-|patr|-ywać 56 to supply, to provide, to equip (with: w) <zaopatrzyć =zaopatrzyć ~ASP:ipf
 zoologiczny 0 zoological
 s-|komponować 10 to compose <komponować =komponować ~ASP:pf
-gnić 487 to rot =zgnić
+gnić 488 to rot =zgnić
 nie-|regul|-arny 0 irregular <regularny ~ADJ:neg
 rzeź|-b|-iarz 32 sculptor <rzeźba ~SFX:arz
 za-|park|-ować 10 to park <parkować =parkować ~ASP:pf
 przeciw-|stawiać 7 to set against, to contrast; (się) to oppose, to stand up to <przeciwstawić =przeciwstawić ~ASP:ipf
-wy-|sypać 133 to spill, to tip out <sypać =wysypywać #out
+wy-|sypać 134 to spill, to tip out <sypać =wysypywać #out
 błyskawicz|-ny 0 lightning-fast, instant <błyskawica ~ADJ:ny
 wy-|równ|-ywać 56 to level, to even out; to equalise <wyrównać =wyrównać ~ASP:ipf
 wyzwalać 7 to liberate, to free, to release <wyzwolić =wyzwolić
@@ -6517,13 +6521,13 @@ w-|ręczać 7 to hand over, to present <wręczyć =wręczyć ~ASP:ipf
 puder 323 powder
 starczać 36 to be enough, to last <starczyć =starczyć
 topór 393 axe
-trampek 142 canvas shoe, trainer
+trampek 130 canvas shoe, trainer
 na-|bywać 7 to acquire, purchase (formal) <nabyć =nabyć ~ASP:ipf
 u-|tonąć 226 to drown <tonąć =tonąć #(faded)
 o-|grzać 262 to warm, to heat <grzać =ogrzewać
 dwukrotny 0 double, twofold
 chłód 62 chill, coolness
-gniazd|-ko 54 socket (for a plug); little nest <gniazdo ~DIM:fn
+gniazd|-ko 52 socket (for a plug); little nest <gniazdo ~DIM:fn
 tar|-cie 23 friction <trzeć ~NOM:vn
 po-|żał|-ować 78 to regret, to be sorry (for) <żałować =żałować ~ASP:pf
 sałata 19 lettuce
@@ -6532,7 +6536,7 @@ krawiec 114 tailor
 pod-|grzewać 7 to heat up <podgrzać =podgrzać ~ASP:ipf
 wy-|miot|-ować 92 to vomit <wymioty =zwymiotować ~VRB:ować
 pieczeń 124 roast, roast meat <piec
-wy-|schnąć 781 to dry up, to get dry <schnąć =schnąć #out
+wy-|schnąć 782 to dry up, to get dry <schnąć =schnąć #out
 kłaniać 35 (się) to bow; to greet =ukłonić
 spierać 272 (się) to argue
 piżama 6 pyjamas
@@ -6542,15 +6546,15 @@ sprząt|-aczka 3 cleaner (woman) <sprzątać #|woman
 prze-|szuka|-nie 2 search <przeszukać ~NOM:vn
 piszczeć 212 to squeak, to squeal =pisnąć
 u-|miark|-owa|-nie 2 moderation <umiarkować ~NOM:vn
-sandał 673 sandal
+sandał 674 sandal
 redukować 11 to reduce =zredukować
 u-|nie-|waż|-n|-ienie 2 annulment <unieważnić ~NOM:vn
 pielęgnować 11 to nurse, to tend
 sauna 6 sauna
 przeciw-|ciało 290 antibody <ciało
-kpić 526 to mock =zakpić
+kpić 527 to mock =zakpić
 owinąć 120 to wrap =owijać
-przezroczysty 91 transparent, see-through
+przezroczysty 86 transparent, see-through
 nafta 19 paraffin, kerosene
 wy-|łącz|-ny 0 exclusive <wyłączyć ~ADJ:ny
 noż|-yczk|-i 160 scissors <nożyce #knife|little
@@ -6560,12 +6564,12 @@ wy-|mieszać 33 to mix, to stir <mieszać =mieszać ~ASP:pf
 z-|mal|-eć 221 to grow smaller, to dwindle <maleć =maleć ~ASP:pf
 musztarda 28 mustard
 budyń 426 blancmange, custard-like pudding
-tłuc 725 to break, to smash (glass); to pound =stłuc
+tłuc 726 to break, to smash (glass); to pound =stłuc
 kelner|-ka 3 waitress <kelner ~SFX:fem
 komponować 11 to compose =skomponować
 wy-|syp|-ka 3 rash <wysypać ~NOM:ek #out|pour
 ateizm 4 atheism
-szeptać 712 to whisper =szepnąć
+szeptać 713 to whisper =szepnąć
 za-|żal|-enie 2 complaint <żalić #(faded)|complain|…-ing
 fach|-owy 0 professional, expert <fach ~ADJ:owy
 eksponować 11 to display, to emphasise =wyeksponować
@@ -6576,7 +6580,7 @@ fasol|-ka 3 beans (small), green beans <fasola ~DIM:fn
 z-|aktual|-izować 10 to update <aktualizować =aktualizować ~ASP:pf
 gaz|-ować 150 to carbonate (a drink); to gas <gaz ~VRB:ować
 sierp 51 sickle
-kapeć 511 slipper
+kapeć 512 slipper
 szpinak 13 spinach
 prze-|budować 10 to rebuild, to convert <budować =przebudowywać #over again
 w-|patr|-ywać 218 (się) to stare, to gaze (at: w) <patrzeć ~ASP:ipf #into
@@ -6585,7 +6589,7 @@ upośledzenie 2 disability, impairment
 furtka 3 gate, garden gate
 u-|pokarzać 7 to humiliate <upokorzyć =upokorzyć ~ASP:ipf
 po-|rozumiewać 35 (się) to communicate (with: z) <porozumieć =porozumieć ~ASP:ipf
-mech 554 moss
+mech 555 moss
 jabłoń 124 apple tree
 śpieszyć 243 (się) to be in a hurry (another spelling of spieszyć) =pośpieszyć
 za-|pragnąć 153 to feel a longing for, to start wanting <pragnąć #start
@@ -6596,7 +6600,7 @@ ob-|jaśn|-ienie 2 explanation <objaśnić ~NOM:vn #make|clear
 zbyt|-ni 46 excessive <zbyt #|(adjective)
 jaszczurka 3 lizard
 o-|truć 145 to poison <truć =truć ~ASP:pf
-za-|sypać 133 to cover, to bury (in snow, questions) <sypać =zasypywać #all over
+za-|sypać 134 to cover, to bury (in snow, questions) <sypać =zasypywać #all over
 gips 4 plaster (cast)
 z-|wlekać 272 to put off, to delay (with: z) <wlec #(faded)
 wy-|równa|-nie 2 levelling; equaliser <wyrównać ~NOM:vn
@@ -6608,14 +6612,14 @@ wieprz 199 hog
 osłaniać 7 to shield <osłonić =osłonić
 wy-|walać 35 to chuck out; to sack; (się) to fall over <wywalić =wywalić ~ASP:ipf #|dump, topple
 roze-|rwać 109 to tear apart; (się) to have some fun <rwać =rozrywać #apart
-sarna 675 roe deer
+sarna 676 roe deer
 u-|stabil|-izować 10 to stabilise <stabilizować =stabilizować ~ASP:pf
 potknąć 95 (się) to stumble, to trip (over: o) =potykać
 pier|-nik 18 gingerbread <pieprz #pepper|thing
 od-|wieźć 261 to drive (someone) to a place, to take home or back <wieźć =odwozić #back
-dżinsy 476 jeans
+dżinsy 477 jeans
 wy-|palać 48 to burn out; to smoke; to fire (a gun) <wypalić =wypalić ~ASP:ipf #|burn
-z-|gasnąć 813 to go out (of a light, a fire) <gasnąć =gasnąć #done
+z-|gasnąć 815 to go out (of a light, a fire) <gasnąć =gasnąć #done
 czar|-ować 38 to cast spells, to charm <czar =oczarować ~VRB:ować
 konsekwentny 5 consistent
 błękit 9 sky blue
@@ -6639,7 +6643,7 @@ pięćset 247 five hundred
 anonim 4 anonymous letter
 grosz|-ek 21 peas; polka dot <groch ~DIM:m
 na-|karmić 44 to feed; to breastfeed <karmić =karmić ~ASP:pf
-brzoskwinia 138 peach
+brzoskwinia 139 peach
 flak 18 gut; (plural) tripe
 aplikować 11 to apply (for: o)
 Ryga 47 Riga
@@ -6647,9 +6651,9 @@ karnacja 1 complexion
 kopyto 103 hoof
 wy-|hodować 10 to breed, to grow <hodować =hodować ~ASP:pf
 za-|wieszać 7 to hang up; to suspend <zawiesić =zawiesić ~ASP:ipf
-wy-|prać 777 to wash (clothes) <prać =prać ~ASP:pf
+wy-|prać 778 to wash (clothes) <prać =prać ~ASP:pf
 ogólnoświatowy 0 worldwide, global <światowy
-mop 134 mop
+mop 135 mop
 meldować 92 to report; to register (an address) =zameldować
 rzeź|-nik 16 butcher <rzeź ~SFX:nik
 z-|wątpić 147 to begin to doubt, to lose faith (in: w) <wątpić =wątpić ~ASP:pf
@@ -6657,13 +6661,13 @@ gaz|-owany 0 fizzy, sparkling <gazować
 z-|gas|-ić 99 to put out, to switch off (a light) <gasić =gasić #done
 drapać 301 to scratch =podrapać
 wy-|susz|-yć 15 to dry <suszyć =suszyć ~ASP:pf
-len 541 flax; linen
+len 542 flax; linen
 przy-|należeć 212 to belong, to be a member (of: do) <należeć
 o-|parz|-enie 2 burn, scald <oparzyć ~NOM:vn #|scald
 grzebień 105 comb
 sygnal|-izować 11 to signal <sygnał =zasygnalizować ~VRB:ować
 hydraulik 16 plumber
-gasnąć 481 to go out (of a light, a fire), to fade =zgasnąć
+gasnąć 482 to go out (of a light, a fire), to fade =zgasnąć
 za-|licz|-ka 3 advance payment, deposit <zaliczyć ~NOM:ek #beforehand|count
 siedemdziesiąt 176 seventy
 eksploatować 11 to exploit, to run (machines)
@@ -6676,10 +6680,10 @@ dokuczać 459 to tease, to bother; to trouble, to nag (of pain) <dokuczyć =doku
 u-|przedzać 185 to warn (in advance); to forestall <uprzedzić =uprzedzić ~ASP:ipf
 z-|bombard|-ować 10 to bomb, to bombard <bombardować =bombardować ~ASP:pf
 obłok 13 (small white) cloud
-rog|-al 661 croissant, crescent roll <róg #|(noun)
+rog|-al 662 croissant, crescent roll <róg #|(noun)
 wiercić 159 to drill; (się) to fidget =wywiercić
 za-|kwestion|-ować 10 to question, challenge <kwestionować =kwestionować ~ASP:pf
-miel|-ony 87 minced; (mielony) a minced-meat cutlet <mielić ~PART:ny
+miel|-ony 88 minced; (mielony) a minced-meat cutlet <mielić ~PART:ny
 fundować 66 to fund; to treat (someone to) =ufundować
 hulaj|nog|-a 179 scooter, kick scooter <noga ~CMP:compound #run wild!|leg
 żubr 173 bison (European)
@@ -6689,15 +6693,15 @@ od-|nawiać 7 to renew, to renovate <odnowić =odnowić ~ASP:ipf
 przy-|łączać 48 to attach, to connect; (się) to join in <przyłączyć =przyłączyć ~ASP:ipf
 wór 393 sack
 miot|-ła 342 broom <mieść #sweep|thing for
-wy-|po-|czą|-ć 776 to have a good rest =wypoczywać #to the end|(faded)|rest
+wy-|po-|czą|-ć 777 to have a good rest =wypoczywać #to the end|(faded)|rest
 krzyż|-ować 11 to cross <krzyż =skrzyżować ~VRB:ować
-wielbić 756 to adore, to worship
+wielbić 757 to adore, to worship
 za-|twierdzać 7 to approve, to confirm <zatwierdzić =zatwierdzić ~ASP:ipf #for keeps|make firm
 Ruś 283 Rus (the old East Slavic lands)
 suwerenny 0 sovereign
 nożyce 157 shears, large scissors <nóż
 lot|-nik 16 airman <lot ~SFX:nik
-od-|notow|-ywać 584 to note, to record <odnotować =odnotować ~ASP:ipf
+od-|notow|-ywać 585 to note, to record <odnotować =odnotować ~ASP:ipf
 biern|-ość 8 passivity <bierny ~SFX:osc
 teka 20 briefcase, portfolio
 pieczarka 3 button mushroom
@@ -6708,32 +6712,32 @@ wy-|trzeć 184 to wipe, to dry <trzeć =wycierać #off
 usprawn|-ienie 2 improvement (making something work better) <usprawnić ~NOM:vn
 groch 72 dried peas
 o-|czar|-ować 10 to enchant, to charm <czarować =czarować ~ASP:pf
-żółt|-ko 54 (egg) yolk <żółty #|thing
+żółt|-ko 52 (egg) yolk <żółty #|thing
 po-|kierować 10 to steer; to run for a while; to direct <kierować #done
 ob-|alać 7 to overthrow, topple; to refute <obalić =obalić ~ASP:ipf #over|knock down
 z-|modernizować 10 to modernise <modernizować =modernizować ~ASP:pf
 locha 151 sow
-płaz 89 amphibian
+płaz 90 amphibian
 manifest|-ować 38 to demonstrate, to show <manifest =zamanifestować ~VRB:ować
 meld|-unek 21 report; registration (of address) <meldować ~NOM:ek
 pępek 22 navel, belly button
-spocząć 697 to rest, to sit down =spoczywać
+spocząć 698 to rest, to sit down =spoczywać
 pozorny 0 apparent, seeming
-sanie 674 sleigh, sledge
+sanie 675 sleigh, sledge
 botaniczny 0 botanical
 arbuz 51 watermelon
-tulipan 135 tulip
+tulipan 136 tulip
 szczypta 19 a pinch (of salt)
 kasj|-er 31 cashier <kasa #|one who
 wy-|generować 10 to generate, to produce <generować =generować ~ASP:pf
-rwać 668 to tear, to pluck =porwać
-za-|apel|-ować 788 to appeal (to: do, for: o) <apelować =apelować ~ASP:pf
+rwać 669 to tear, to pluck =porwać
+za-|apel|-ować 789 to appeal (to: do, for: o) <apelować =apelować ~ASP:pf
 wy-|cier|-aczka 3 doormat; windscreen wiper <wycierać #off|rub|thing for
 ukłon 4 bow (of the head or body); (in the plural) regards
 osiem|-dziesiąt|-y 61 eightieth <osiemdziesiąt
 po-|dążyć 94 to follow, to head (for) <dążyć =podążać #off|head for
 rajstopy 81 tights
-na-|trafić 568 to come across, to hit upon (na) <trafić =natrafiać #onto
+na-|trafić 569 to come across, to hit upon (na) <trafić =natrafiać #onto
 na-|dążyć 82 to keep up (with: za) <dążyć =nadążać
 za-|bawiać 17 to entertain <zabawić =zabawić ~ASP:ipf
 w-|skak|-iwać 377 to jump in, hop on <wskoczyć =wskoczyć ~ASP:ipf
@@ -6741,7 +6745,7 @@ wanili|-owy 0 vanilla <wanilia ~ADJ:owy
 do-|równ|-ywać 198 to equal, to be a match for <dorównać =dorównać ~ASP:ipf
 Helsinki 160 Helsinki
 sygnaliz|-acja 1 signalling, signals; traffic lights <sygnalizować ~INTL:cja
-gołąb|-ek 142 little pigeon; (gołąbki) stuffed cabbage rolls <gołąb ~DIM:m
+gołąb|-ek 130 little pigeon; (gołąbki) stuffed cabbage rolls <gołąb ~DIM:m
 pasjon|-ować 204 to fascinate; (się) to be passionate about <pasja ~VRB:ować
 s-|klasyfikować 10 to classify <klasyfikować =klasyfikować ~ASP:pf
 ode-|tch|-nąć 95 to take a breath; to breathe a sigh of relief <dech =oddychać #(faded)|breath|(verb)
@@ -6752,18 +6756,18 @@ za-|sil|-ić 40 to power, to supply, to feed <siła =zasilać #make||(verb)
 po-|wierzać 7 to entrust <powierzyć =powierzyć ~ASP:ipf
 za-|protest|-ować 101 to protest <protestować =protestować ~ASP:pf
 wy-|los|-ować 10 to draw (lots), pick at random <losować =losować ~ASP:pf #|lot
-mścić 563 (się) to take revenge =zemścić
+mścić 564 (się) to take revenge =zemścić
 morela 1 apricot
 do-|równ|-ać 108 to equal, to match up to <równy =dorównywać #up to||(verb)
 mrugać 17 to blink, to wink =mrugnąć
-kichać 86 to sneeze =kichnąć
+kichać 87 to sneeze =kichnąć
 za-|skarż|-yć 15 to challenge (a ruling), to appeal against <skarżyć =zaskarżać
 siostrz|-enica 27 niece (a sister’s daughter) <siostra #sister|daughter of
 blondyn 60 blond man
 za-|mraż|-arka 3 freezer <zamrażać ~SFX:tool
 prze-|kręcić 57 to turn; to twist (words) <kręcić =przekręcać #past
 drwal 128 woodcutter, lumberjack
-wy-|kąp|-ać 773 to bath, to bathe; (się) to have a bath <kąpać =kąpać ~ASP:pf
+wy-|kąp|-ać 774 to bath, to bathe; (się) to have a bath <kąpać =kąpać ~ASP:pf
 liz|-ak 18 lollipop <lizać #|thing
 do-|piln|-ować 78 to see to it, to make sure (it gets done) <pilnować #done
 pasywny 5 passive
@@ -6772,7 +6776,7 @@ rozbój 85 robbery
 u-|czu|-l|-enie 2 allergy <uczulić ~NOM:vn
 po-|kłócić 365 (się) to quarrel, argue <kłócić =kłócić ~ASP:pf
 mandarynka 3 mandarin, tangerine
-strugać 86 to whittle; to peel
+strugać 87 to whittle; to peel
 dyrygent 37 conductor (of an orchestra)
 z-|manipulować 10 to manipulate <manipulować =manipulować ~ASP:pf
 meteor 26 meteor
@@ -6780,7 +6784,7 @@ plansz|-owy 0 board (of games) <plansza ~ADJ:owy
 mal|-ec 335 little boy, small child <mały ~SFX:agent
 gniew|-ać 36 to anger; (się) to be angry (with: na) <gniew #|(verb)
 Andersen 45 Andersen (a surname)
-s-|kłamać 686 to lie, tell lies <kłamać =kłamać ~ASP:pf
+s-|kłamać 687 to lie, tell lies <kłamać =kłamać ~ASP:pf
 wejrzenie 2 look, glance <spojrzenie
 pod-|palać 48 to set fire to, to set alight <podpalić =podpalić ~ASP:ipf #under|burn
 stabil|-izować 11 to stabilise <stabilny =ustabilizować ~VRB:ować
@@ -6789,7 +6793,7 @@ wy-|ssać 109 to suck out <ssać =wysysać
 po-|bieg|-ać 146 to run for a while, go for a run <biegać #for a while||(verb)
 Himalaje 202 the Himalayas
 wz-|rusz|-enie 2 emotion, being moved <wzruszyć ~NOM:vn
-za-|nie-|db|-ywać 132 to neglect <zaniedbać =zaniedbać ~ASP:ipf
+za-|nie-|db|-ywać 133 to neglect <zaniedbać =zaniedbać ~ASP:ipf
 integrować 11 to integrate =zintegrować
 toż|sam|-y 0 identical <sam ~CMP:compound #that very|same
 z-|wiast|-ować 38 to herald, to announce <wieść #(faded)|news
@@ -6821,22 +6825,22 @@ za-|demonstrować 10 to demonstrate <demonstrować =demonstrować ~ASP:pf
 po-|pytać 146 to ask around <pytać #one by one
 roz-|dziel|-czy 29 distributing, distribution (as in a control panel) <rozdzielić #||(adjective)
 po-|wiad|-am|-iać 7 to notify, to inform <powiadomić =powiadomić ~ASP:ipf #|||keep …ing
-melon 134 melon
+melon 135 melon
 chc|-iwy 39 greedy <chcieć #|(adjective)
 rekrutować 11 to recruit =zrekrutować
 pietruszka 3 parsley; parsley root
 migdał 34 almond
 gąsienica 27 caterpillar
-żen|-ić 823 (się) to get married (of a man) <żona =ożenić #|(verb)
+żen|-ić 825 (się) to get married (of a man) <żona =ożenić #|(verb)
 zlecać 7 to commission, to assign, to order (work) <zlecić =zlecić
 parz|-yć 77 to burn, to scald; to brew <para =oparzyć #steam|(verb)
 dekorować 11 to decorate =udekorować
-siedemset 683 seven hundred
+siedemset 684 seven hundred
 kłuć 211 to prick, to sting; (się) to prick oneself =ukłuć
 sporadyczny 0 sporadic, occasional
 prze-|chować 33 to store, to keep <chować =przechowywać #through|keep
 praw|-o-|sław|-ie 64 Orthodoxy (Eastern Church) <sława ~CMP:compound #right||glory|(noun)
-krasnoludek 527 dwarf (in fairy tales)
+krasnoludek 528 dwarf (in fairy tales)
 porażać 17 to paralyse, to shock (electricity) <porazić =porazić
 po-|dwórz|-e 96 yard, courtyard <dwór #by
 krów|-ka 3 little cow; a soft fudge <krowa ~DIM:fn
@@ -6851,11 +6855,11 @@ chlew 231 pigsty; (figurative) mess
 zarażać 17 to infect; (się) to catch (an illness) <zarazić =zarazić
 dorsz 199 cod
 osłonić 260 to shield =osłaniać
-wy-|przedać 778 to sell out, to sell off <sprzedać =wyprzedawać #to the end|sell
+wy-|przedać 779 to sell out, to sell off <sprzedać =wyprzedawać #to the end|sell
 pod-|wyż|-sz|-ać 7 to raise, to increase <podwyższyć =podwyższyć ~ASP:ipf #up|high||keep …ing
-szew|-c 714 shoemaker <szyć #sew|one who
+szew|-c 715 shoemaker <szyć #sew|one who
 przy-|tyć 144 to put on weight <tyć =tyć #on
-żeber|-ko 54 spare rib; little rib <żebro ~DIM:fn
+żeber|-ko 52 spare rib; little rib <żebro ~DIM:fn
 u-|praw|-n|-iać 115 to entitle, to authorise <uprawnić =uprawnić ~ASP:ipf #|||keep …ing
 s-|konsultować 10 to consult <konsultować =konsultować ~ASP:pf
 formuł|-ować 66 to formulate, to word <formuła =sformułować ~VRB:ować
@@ -6876,12 +6880,12 @@ od-|budow|-ywać 56 to rebuild, to restore <odbudować =odbudować ~ASP:ipf
 czesać 449 to comb; (się) to comb one’s hair =uczesać
 kisiel 284 thin fruit jelly, a starch dessert
 wy-|w-|nios|-k|-ować 100 to conclude, to infer <wnioskować =wnioskować ~ASP:pf
-pleść 609 to weave, to braid; to babble =zapleść
+pleść 610 to weave, to braid; to babble =zapleść
 wy-|negocjować 10 to negotiate <negocjować =negocjować ~ASP:pf
 czterysta 295 four hundred
-roz-|czarow|-ywać 665 to disappoint; (się) to be disappointed <rozczarować =rozczarować ~ASP:ipf
+roz-|czarow|-ywać 666 to disappoint; (się) to be disappointed <rozczarować =rozczarować ~ASP:ipf
 drzemać 466 to doze =zdrzemnąć
-ulżyć 743 to relieve, to bring relief to (ulżyło mi: I felt relieved) <lekki
+ulżyć 744 to relieve, to bring relief to (ulżyło mi: I felt relieved) <lekki
 u-|szkadzać 7 to damage, to injure <uszkodzić =uszkodzić ~ASP:ipf
 tankować 11 to fill up with petrol =zatankować
 łydka 3 calf (of the leg)
@@ -6914,7 +6918,7 @@ po-|lep|-sz|-ać 17 to improve <polepszyć =polepszyć ~ASP:ipf #|||keep …ing
 czter|-na-|-st|-y 71 fourteenth <czternaście
 pod-|grzać 262 to heat up <grzać =podgrzewać #up
 spryt 9 cleverness, cunning
-lepić 543 to mould, to shape (clay, snow, dumplings); (się) to stick =ulepić
+lepić 544 to mould, to shape (clay, snow, dumplings); (się) to stick =ulepić
 po-|rząd|-k|-ować 11 to tidy, to put in order <porządek =uporządkować ~VRB:ować #along|row|thing
 kufel 163 beer mug
 różn|-ic|-ować 11 to differentiate, to diversify <różnica =zróżnicować ~VRB:ować
@@ -6931,13 +6935,13 @@ plaster|-ek 22 thin slice; small plaster <plaster ~DIM:m #slice, plaster
 kuch|-ar|-ka 3 cook (a woman) <kucharz ~SFX:fem
 konserwatyzm 4 conservatism
 o-|świetlać 7 to light, to light up, to illuminate <oświetlić =oświetlić ~ASP:ipf
-tulić 730 to cuddle =przytulić
+tulić 731 to cuddle =przytulić
 roz-|rywać 7 to tear apart <rozerwać =rozerwać ~ASP:ipf
 fiolet 9 purple, violet
 z-|rekonstruować 10 to reconstruct <rekonstruować =rekonstruować ~ASP:pf
 woj|-ować 38 to wage war <woj ~VRB:ować
 roz-|śmiesz|-yć 82 to amuse, to make (someone) laugh <śmieszyć =śmieszyć ~ASP:pf
-po-|płakać 623 to cry for a while <płakać
+po-|płakać 624 to cry for a while <płakać
 kromka 3 slice (of bread)
 osiem|-na-|-st|-y 71 eighteenth <osiemnaście
 zbyć 164 to brush off; to sell off =zbywać
@@ -6946,11 +6950,11 @@ ropucha 151 toad
 za-|śmiać 371 (się) to laugh, to give a laugh <śmiać =śmiać #starting
 pęcz|-ek 22 bunch (of parsley, radishes) <pęk ~DIM:m
 zerkać 35 to glance, to peek =zerknąć
-rżnąć 672 to saw, to cut
+rżnąć 673 to saw, to cut
 asystować 38 to assist
 zwierzać 35 (się) to confide (in: DAT) <zwierzyć =zwierzyć
 po-|zywać 48 to sue, to take to court <pozwać =pozwać ~ASP:ipf
-po-|drapać 133 to scratch <drapać =drapać ~ASP:pf
+po-|drapać 134 to scratch <drapać =drapać ~ASP:pf
 s-|konfrontować 10 to confront, to compare <konfrontować =konfrontować ~ASP:pf
 wy-|nagradzać 7 to reward, to compensate, to make up for <wynagrodzić =wynagrodzić ~ASP:ipf
 z-|drzemnąć 153 (się) to have a nap <drzemać =drzemać
@@ -6979,11 +6983,11 @@ czub 51 crest, tuft
 piecząt|-ka 3 rubber stamp, stamp <pieczęć ~DIM:fn
 syn|-owa 188 daughter-in-law <syn #|(noun)
 ś-|cisnąć 182 to squeeze <cisnąć =ściskać #together
-żelaz|-ko 54 iron (for clothes) <żelazo ~DIM:fn
+żelaz|-ko 52 iron (for clothes) <żelazo ~DIM:fn
 od-|lat|-ywać 198 to fly away, to take off <odlecieć =odlecieć ~ASP:ipf
 czterdziest|-ka 3 forty; fortieth birthday <czterdzieści #forty|thing
 na-|kreślić 40 to sketch, to outline <kreślić =kreślić ~ASP:pf
-po-|gryźć 617 to bite (all over), to chew up <gryźć =gryźć ~ASP:pf
+po-|gryźć 618 to bite (all over), to chew up <gryźć =gryźć ~ASP:pf
 s-|puchnąć 264 to swell up <puchnąć =puchnąć ~ASP:pf
 po-|częstować 100 to offer (food, a drink) to <częstować =częstować #done
 sum|-ować 11 to add up <suma =zsumować ~VRB:ować
@@ -7006,10 +7010,10 @@ wz-|nawiać 48 to resume, to renew <wznowić =wznowić ~ASP:ipf
 ulotny 5 fleeting
 mdły 55 bland, insipid; sickly
 syty 148 full, not hungry any more
-komoda 90 chest of drawers
+komoda 91 chest of drawers
 wiert|-arka 3 drill <wiercić ~SFX:tool
 częstować 92 to offer (food, a drink) to; (się) to help oneself =poczęstować
-rodz|-ony 87 one’s own (brother, mother: by birth) <rodzić ~PART:ny
+rodz|-ony 88 one’s own (brother, mother: by birth) <rodzić ~PART:ny
 kruszyć 77 to crumble, to crush =pokruszyć
 czepek 22 cap (close-fitting, as for swimming), bonnet
 noc|-nik 18 chamber pot, potty <noc ~SFX:nik
@@ -7028,7 +7032,7 @@ wieprz|-owy 0 pork (made of) <wieprz ~ADJ:owy
 u-|bez-|pieczać 7 to insure <ubezpieczyć =ubezpieczyć ~ASP:ipf
 konsumować 66 to consume =skonsumować
 emigrować 156 to emigrate =wyemigrować
-osiemset 593 eight hundred
+osiemset 594 eight hundred
 wy-|sysać 7 to suck out <wyssać =wyssać ~ASP:ipf
 z-|ilustrować 10 to illustrate <ilustrować =ilustrować ~ASP:pf
 w-|kręcać 129 to screw in; (informal) to wind up <wkręcić =wkręcić ~ASP:ipf
@@ -7038,7 +7042,7 @@ wy-|silać 112 (się) to make an effort <wysilić =wysilić ~ASP:ipf
 po-|spieszyć 82 (się) to hurry <spieszyć =spieszyć ~ASP:pf
 za-|wahać 108 (się) to hesitate <wahać =wahać ~ASP:pf
 wy-|po-|czyw|-ać 185 to rest, to relax <wypocząć =wypocząć ~ASP:ipf #to the end|(faded)|rest|(verb)
-trud|-n|-ić 728 (się) to do for a living <trudny ~VRB:ić
+trud|-n|-ić 729 (się) to do for a living <trudny ~VRB:ić
 mobilizować 11 to mobilise, to motivate =zmobilizować
 przy-|wyk|-nąć 216 to get used to #to|used to|(verb)
 pąk 18 bud (of a flower)
@@ -7049,17 +7053,17 @@ s-|kontrol|-ować 10 to check, to control <kontrolować =kontrolować ~ASP:pf
 o-|puch|-lizna 110 swelling <opuchnąć #all around|swell|(noun)
 hoke|-ista 42 hockey player <hokej ~INTL:ista
 czop|-ek 22 suppository; little plug <czop ~DIM:m
-bakłażan 134 aubergine, eggplant
+bakłażan 135 aubergine, eggplant
 dotować 150 to subsidise
 za-|żart|-ować 101 to joke, to be kidding <żartować =żartować ~ASP:pf
-prosi|-acz|-ek 142 (little) piglet <prosiak ~DIM:m
+prosi|-acz|-ek 130 (little) piglet <prosiak ~DIM:m
 wy-|mierzać 7 to measure out; to aim <wymierzyć =wymierzyć ~ASP:ipf
-wy-|słuch|-iwać 783 to listen to, to hear out <wysłuchać =wysłuchać ~ASP:ipf
+wy-|słuch|-iwać 784 to listen to, to hear out <wysłuchać =wysłuchać ~ASP:ipf
 sznur|-ówka 3 shoelace <sznurować
 s-|koszt|-ować 78 to taste, to try (food) <kosztować #done
-słój 688 large jar; ring (in wood)
+słój 689 large jar; ring (in wood)
 od-|dzwon|-ić 219 to call back <dzwonić =oddzwaniać #back|ring|(verb)
-szczyc|-ić 711 (się) to pride oneself on, to boast <szczyt #|(verb)
+szczyc|-ić 712 (się) to pride oneself on, to boast <szczyt #|(verb)
 delektować 92 (się) to savour, to relish
 po-|machać 146 to wave (for a moment) <machać #for a while
 sześćset 247 six hundred
@@ -7083,43 +7087,43 @@ prze-|świetl|-enie 2 X-ray <prześwietlić ~NOM:vn
 nie-|słuszny 0 wrong, unjustified <słuszny ~ADJ:neg
 definitywny 0 definitive
 wyposażać 48 to equip, to fit out (with: w) <wyposażyć =wyposażyć
-za-|syp|-ywać 132 to cover, to bury (in snow, questions) <zasypać =zasypać ~ASP:ipf
+za-|syp|-ywać 133 to cover, to bury (in snow, questions) <zasypać =zasypać ~ASP:ipf
 schab 4 pork loin
-kaszl|-eć 514 to cough <kaszel #|(verb)
+kaszl|-eć 515 to cough <kaszel #|(verb)
 po-|wędrować 101 to wander, to hike <wędrować =wędrować ~ASP:pf
 od-|kurzać 35 to vacuum, to dust <odkurzyć =odkurzyć ~ASP:ipf
 brat|-anica 27 niece (a brother’s daughter) <brat #|daughter of
 równoważyć 77 to balance, to offset =zrównoważyć
 prze-|ceniać 48 to mark down; to overestimate <przecenić =przecenić ~ASP:ipf
-drap|-acz 52 scraper; (drapacz chmur) skyscraper <drapać ~SFX:tool
+drap|-acz 53 scraper; (drapacz chmur) skyscraper <drapać ~SFX:tool
 za-|nie-|czyszczać 7 to pollute, to contaminate <zanieczyścić =zanieczyścić ~ASP:ipf
 czereśnia 30 sweet cherry
 kożuch 152 sheepskin coat; skin (on milk)
 przy-|tom|-ny 5 conscious, alert ~ADJ:ny #at|that
-pieścić 607 to caress, to fondle =popieścić
+pieścić 608 to caress, to fondle =popieścić
 prze-|cen|-ić 93 to mark down; to overestimate <cenić =przeceniać #over again; too much
-w-|sypać 769 to pour in (flour, sugar) <sypać =wsypywać #in
+w-|sypać 770 to pour in (flour, sugar) <sypać =wsypywać #in
 od-|wilż 74 thaw <wilgoć #(faded)
-wlec 761 to drag
+wlec 762 to drag
 za-|mrażać 7 to freeze (something) <zamrozić =zamrozić ~ASP:ipf
 gośc|-ina 6 hospitality, staying as a guest <gość #|(noun)
 nie-|cierp|-liwy 0 impatient <cierpliwy ~ADJ:neg
 ostatek 22 remnant, the last of
 nie-|wątp|-liwy 0 undoubted <wątpliwy ~ADJ:neg
 z-|niżać 35 to lower <zniżyć =zniżyć ~ASP:ipf #down|low
-mdl|-eć 553 to faint, to feel faint <mdły =zemdleć ~VRB:eć #faint, weak
+mdl|-eć 554 to faint, to feel faint <mdły =zemdleć ~VRB:eć #faint, weak
 o-|krążać 17 to circle, go round <okrążyć =okrążyć ~ASP:ipf
 rzodkiew|-ka 3 radish <rzodkiew ~DIM:fn
 wy-|stygnąć 216 to cool down, go cold <stygnąć =stygnąć ~ASP:pf
-grzmieć 498 to thunder =zagrzmieć
+grzmieć 499 to thunder =zagrzmieć
 delegować 66 to delegate =oddelegować
 firanka 3 net curtain
 ulg|-owy 0 reduced-fare, discounted <ulga ~ADJ:owy #discount
-modernizować 561 to modernise =zmodernizować
-ze-|żreć 812 to scoff, to gobble up <żreć =żreć ~ASP:pf
+modernizować 562 to modernise =zmodernizować
+ze-|żreć 814 to scoff, to gobble up <żreć =żreć ~ASP:pf
 s-|kalecz|-yć 15 to cut, to hurt (a finger) <kaleczyć =kaleczyć ~ASP:pf
 ze-|skan|-ować 10 to scan <skanować =skanować #done
-puchnąć 655 to swell =spuchnąć
+puchnąć 656 to swell =spuchnąć
 igrać 35 to toy (with), to trifle <grać
 obrzydzać 36 to put (someone) off <obrzydzić =obrzydzić
 za-|smak|-ować 101 to taste good to (somebody); to get a taste of <smakować #start
@@ -7129,7 +7133,7 @@ s-|prywat|-yzować 10 to privatise <prywatyzować =prywatyzować ~ASP:pf
 spowiadać 35 to hear confession; (się) to confess =wyspowiadać
 przy-|śn|-ić 275 (się) to appear in a dream <śnić =śnić ~ASP:pf #|dream|(verb)
 wątrób|-ka 3 liver (as food) <wątroba ~DIM:fn
-gnać 485 to race, rush; to drive (cattle)
+gnać 486 to race, rush; to drive (cattle)
 kiwnąć 95 to nod (once), to beckon <kiwać =kiwać
 s-|komplet|-ować 10 to put together, to complete (a set) <kompletować =kompletować ~ASP:pf
 adaptować 11 to adapt, to convert
@@ -7150,15 +7154,16 @@ na-|pinać 7 to tighten, tense <napiąć =napiąć ~ASP:ipf #|stretch
 dom|-o-|fon 4 entryphone, intercom <dom ~CMP:compound #||sound
 margaryna 6 margarine
 po-|śpieszyć 82 to hurry, to make haste; (się) to hurry up <śpieszyć =śpieszyć #done
-my|-dl|-ić 564 to soap, to lather <mydło =namydlić #||(verb)
+my|-dl|-ić 565 to soap, to lather <mydło =namydlić #||(verb)
 czop 451 plug, bung
-kląć 519 to swear, to curse =zakląć
-kopyt|-ko 54 little hoof; (kopytka) potato dumplings <kopyto ~DIM:fn
-wy-|sil|-ić 782 (się) to make an effort <siła =wysilać #to the end||(verb)
+kląć 520 to swear, to curse =zakląć
+przeźroczysty 86 transparent, see-through (another spelling of przezroczysty)
+kopyt|-ko 52 little hoof; (kopytka) potato dumplings <kopyto ~DIM:fn
+wy-|sil|-ić 783 (się) to make an effort <siła =wysilać #to the end||(verb)
 przy-|trafiać 36 (się) to happen (to somebody) <przytrafić =przytrafić ~ASP:ipf
 korespondować 38 to correspond
 z-|redagować 10 to edit <redagować =redagować ~ASP:pf
-wściekać 86 (się) to get furious <wściec =wściec
+wściekać 87 (się) to get furious <wściec =wściec
 prze-|chow|-alnia 30 left-luggage office <przechować ~SFX:place #through|keep
 ob-|win|-ić 93 to blame, to accuse (of: o) <wina =obwiniać #(faded)||(verb)
 na-|ślad|-owa|-nie 346 imitation <naśladować ~NOM:vn
@@ -7170,27 +7175,27 @@ konserwować 11 to preserve, to maintain =zakonserwować
 u-|kłuć 144 to prick, to sting; (się) to prick oneself <kłuć =kłuć ~ASP:pf
 pod-|wieczor|-ek 363 afternoon tea, a snack before evening <wieczór #towards|evening|thing
 przy-|należ|-ny 0 belonging, due <przynależeć ~ADJ:ny
-marz|-nąć 551 to be freezing cold, to freeze <mróz =zmarznąć #frost|(verb)
+marz|-nąć 552 to be freezing cold, to freeze <mróz =zmarznąć #frost|(verb)
 czołgać 17 (się) to crawl
 rog|-al|-ik 162 croissant, crescent roll <rogal ~DIM:m #horn|thing
-z-|marz|-nąć 819 to get cold, to freeze <marznąć =marznąć #done
+z-|marz|-nąć 821 to get cold, to freeze <marznąć =marznąć #done
 soczewica 27 lentils
 zderzać 17 (się) to collide, to crash (with: z) <zderzyć =zderzyć
 prze-|noc|-ować 78 to stay the night; to put up for the night <nocować =nocować #through|night
 szwagier|-ka 3 sister-in-law <szwagier ~SFX:fem
 sytuować 11 to situate, to locate =usytuować
 lokalizować 11 to locate, to pinpoint =zlokalizować
-u-|czu|-l|-ony 87 allergic (to: na); sensitive <uczulić ~PART:ny
+u-|czu|-l|-ony 88 allergic (to: na); sensitive <uczulić ~PART:ny
 wydarzać 36 (się) to happen, to occur <wydarzyć =wydarzyć
 za-|tankować 10 to fill up with petrol <tankować =tankować ~ASP:pf
-hiacynt 502 hyacinth
+hiacynt 503 hyacinth
 odchylać 7 to tilt back; (się) to deviate <odchylić =odchylić
 kaleka 20 cripple (offensive), disabled person
 prosi|-ak 68 piglet <prosię #|thing
 za-|szok|-ować 100 to shock <szokować =szokować ~ASP:pf
 pod-|po-|rządkow|-ywać 174 to subordinate; (się) to submit, to comply <podporządkować =podporządkować ~ASP:ipf #under|along|row
 pęk 13 bundle, bunch
-dziob|-ać 473 to peck <dziób #|(verb)
+dziob|-ać 474 to peck <dziób #|(verb)
 chrzcić 430 to baptise <chrzest =ochrzcić
 Galia 1 Gaul
 dziewięćset 247 nine hundred
@@ -7198,10 +7203,10 @@ szczenię 104 pup, puppy
 po-|wiać 371 to blow (of the wind) <wiać =wiać ~ASP:pf
 w-|kręt 143 screw (for wood) <wkręcić #in|turn
 s-|charakter|-yzować 10 to characterise; (się) to be characterised by <charakteryzować =charakteryzować ~ASP:pf
-wy-|strzel|-iwać 784 to fire, to shoot; to launch <wystrzelić =wystrzelić ~ASP:ipf
-za-|świecić 799 to switch on (a light); to light up <świecić =zaświecać #starting
+wy-|strzel|-iwać 785 to fire, to shoot; to launch <wystrzelić =wystrzelić ~ASP:ipf
+za-|świecić 801 to switch on (a light); to light up <świecić =zaświecać #starting
 z-|bywać 259 to brush off; to sell off <zbyć =zbyć ~ASP:ipf #off|be
-niknąć 574 to fade, to disappear =zniknąć
+niknąć 575 to fade, to disappear =zniknąć
 prze-|czuwać 112 to sense, have a hunch <przeczuć =przeczuć ~ASP:ipf
 z-|nie-|czulać 115 to anaesthetise, numb <znieczulić =znieczulić ~ASP:ipf
 wy-|spowiadać 108 to hear confession; (się) to confess <spowiadać =spowiadać ~ASP:pf
@@ -7209,20 +7214,20 @@ galareta 19 aspic, jelly
 po-|gardzać 48 to scorn <pogardzić =pogardzić ~ASP:ipf
 targ|-ować 92 (się) to haggle, to bargain <targ ~VRB:ować
 za-|tęsknić 275 to start to miss (someone) <tęsknić =tęsknić #starting
-za-|trząść 800 to shake <trząść =trząść ~ASP:pf
+za-|trząść 802 to shake <trząść =trząść ~ASP:pf
 za-|komunikować 10 to announce, to communicate <komunikować =komunikować ~ASP:pf
 po-|trząsać 48 to shake (głową: one’s head) <potrząsnąć =potrząsnąć ~ASP:ipf
 tenis|-ówka 3 plimsoll, gym shoe <tenis
-kalecz|-yć 509 to cut, to hurt; to mangle (a language) <kaleka =skaleczyć #|(verb)
+kalecz|-yć 510 to cut, to hurt; to mangle (a language) <kaleka =skaleczyć #|(verb)
 spostrzegać 48 to notice, spot <spostrzec =spostrzec
 tytuł|-ować 66 to title, to give a title to <tytuł =zatytułować ~VRB:ować
-wy-|kop|-ywać 132 to dig up, to dig out <wykopać =wykopać ~ASP:ipf
+wy-|kop|-ywać 133 to dig up, to dig out <wykopać =wykopać ~ASP:ipf
 przy-|chylić 368 to tilt towards; (się) to agree, to grant (a request) <chylić #towards
 cielę 104 calf
 za-|strzegać 112 to reserve, to stipulate; to block (a card) <zastrzec =zastrzec ~ASP:ipf
-wy-|przedawać 779 to sell out, to sell off <wyprzedać =wyprzedać ~ASP:ipf
+wy-|przedawać 780 to sell out, to sell off <wyprzedać =wyprzedać ~ASP:ipf
 buchać 122 to burst out, to billow (of flames, smoke) =buchnąć
-grejpfrut 492 grapefruit
+grejpfrut 493 grapefruit
 z-|sum|-ować 10 to add up <sumować =sumować ~ASP:pf
 u-|bó|-stwi|-ać 36 to adore, to worship <bóstwo #|||(verb)
 po-|gardzić 215 to scorn <gardzić =pogardzać #done
@@ -7239,8 +7244,8 @@ z-|dążać 185 to head (for); to make it in time <zdążyć =zdążyć ~ASP:ipf
 komplet|-ować 66 to put together, to complete (a set) <komplet =skompletować ~VRB:ować
 grusza 27 pear tree
 w-|tyk|-ać 17 to stick in, to insert <wetknąć =wetknąć ~ASP:ipf #in|stick|(verb)
-mleć 560 to grind, to mince (in everyday speech often mielić) =zemleć
-prze-|budow|-ywać 132 to rebuild, to convert <przebudować =przebudować ~ASP:ipf
+mleć 561 to grind, to mince (in everyday speech often mielić) =zemleć
+prze-|budow|-ywać 133 to rebuild, to convert <przebudować =przebudować ~ASP:ipf
 pojemny 5 capacious, roomy
 sprzeczać 36 (się) to bicker
 humanistyka 20 the humanities
@@ -7252,10 +7257,10 @@ młyn|-arz 32 miller <młyn ~SFX:arz
 od-|kurz|-yć 15 to vacuum, to dust <kurz =odkurzać #away||(verb)
 za-|przyjaźniać 35 (się) to make friends <zaprzyjaźnić =zaprzyjaźnić ~ASP:ipf
 za-|sygnal|-izować 10 to signal <sygnalizować =sygnalizować ~ASP:pf
-schnąć 677 to get dry, to dry =wyschnąć
+schnąć 678 to get dry, to dry =wyschnąć
 bagietka 3 baguette
 chwiać 432 to shake, sway; (się) to wobble
-koł|-acz 52 round cake for feast days <koło ~SFX:tool
+koł|-acz 53 round cake for feast days <koło ~SFX:tool
 przy-|darzać 36 (się) to happen (to somebody) <przydarzyć =przydarzyć ~ASP:ipf
 o-|puchnąć 264 to swell up <puchnąć =puchnąć #all around
 przy-|puszcz|-alny 0 presumable, probable <przypuszczać ~ADJ:alny
@@ -7266,49 +7271,50 @@ hucz|-ny 5 grand, lively (of a party) <huk ~ADJ:ny #loud noise
 s-|treszczać 35 to summarise <streścić =streścić ~ASP:ipf
 kreślić 311 to draw, to sketch =nakreślić
 kefir 26 kefir (a fermented milk drink)
-po-|ganiać 86 to hurry (someone) along, to urge on <pogonić =pogonić ~ASP:ipf
+po-|ganiać 87 to hurry (someone) along, to urge on <pogonić =pogonić ~ASP:ipf
 po-|zmywać 349 to do the washing-up <zmywać =zmywać ~ASP:pf
 do-|praw|-ić 298 to season (food) <prawić =doprawiać #extra|make right|(verb)
 tró|-ja 337 a three at school (a C) <trzy #|(noun)
-o-|patr|-ywać 132 to dress (a wound) <opatrzyć =opatrzyć ~ASP:ipf
+o-|patr|-ywać 133 to dress (a wound) <opatrzyć =opatrzyć ~ASP:ipf
 wrzeciono 14 spindle
 mejl 125 e-mail
 u-|nie-|waż|-n|-iać 35 to annul, cancel <unieważnić =unieważnić ~ASP:ipf #||||keep …ing
 roz-|propagować 10 to promote, to spread, to popularise <propagować =propagować ~ASP:pf
 nie-|z-|włocz|-ny 0 immediate, prompt <zwlekać ~ADJ:ny
 u-|gośc|-ić 79 to entertain (guests) <gościć =gościć ~ASP:pf
-wy-|wieść 785 to derive; (się) to come (from: z) <wieść =wywodzić #out
+wy-|wieść 786 to derive; (się) to come (from: z) <wieść =wywodzić #out
 za-|kwitać 115 to come into bloom <zakwitnąć =zakwitnąć ~ASP:ipf
 za-|kręcać 35 to turn off (a tap), to screw shut; to turn, to bend <zakręcić =zakręcić ~ASP:ipf
 konfrontować 66 to confront, to compare =skonfrontować
 siemię 267 seed (flax, hemp)
 roz-|głaszać 48 to spread (news), to make public <rozgłosić =rozgłosić ~ASP:ipf
-wy-|pracow|-ywać 132 to work out, to develop <wypracować =wypracować ~ASP:ipf
+wy-|pracow|-ywać 133 to work out, to develop <wypracować =wypracować ~ASP:ipf
 z-|niż|-yć 94 to lower <niski =zniżać ~VRB:ić #down|low
 rekonstruować 66 to reconstruct =zrekonstruować
 bieg|-acz|-ka 3 runner (woman) <biegacz ~SFX:fem
 wnuczę 104 grandchild <wnuk
 przy-|mus|-ić 99 to force, to compel (to: do) <musieć =przymuszać #to|have to|(verb)
 naklejać 129 to stick on <nakleić =nakleić
-mak|-owiec 130 poppy-seed cake <mak #|thing
+mak|-owiec 131 poppy-seed cake <mak #|thing
 u-|tkać 33 to weave <tkać =tkać ~ASP:pf
 podziewać 36 (się) to get to, to be (where?) <podziać =podziać
-rdz|-ewieć 658 to rust <rdza =zardzewieć #rust
+rdz|-ewieć 659 to rust <rdza =zardzewieć #rust
 po-|ślubiać 112 to marry, to wed <poślubić =poślubić ~ASP:ipf
 za-|rekomendować 10 to recommend <rekomendować =rekomendować ~ASP:pf
 błyskać 122 to flash =błysnąć
 roz-|mieszczać 48 to place, distribute <rozmieścić =rozmieścić ~ASP:ipf #around|place
+za-|drżeć 792 to tremble, to shudder <drżeć =drżeć ~ASP:pf
 z-|równ|-ywać 174 to make level or equal; to equate <zrównać =zrównać ~ASP:ipf
-zbawiać 86 to save, to redeem <zbawić =zbawić
+zbawiać 87 to save, to redeem <zbawić =zbawić
 przełykać 35 to swallow =przełknąć
 wy-|egzekwować 78 to enforce <egzekwować =egzekwować ~ASP:pf
 z-|rehabilitować 10 to rehabilitate <rehabilitować =rehabilitować ~ASP:pf
-za-|walać 86 to mess up, to fail; (się) to collapse <zawalić =zawalić ~ASP:ipf #over|topple
+za-|walać 87 to mess up, to fail; (się) to collapse <zawalić =zawalić ~ASP:ipf #over|topple
 wy-|wiercić 57 to drill (a hole) <wiercić =wiercić #out
 przy-|piln|-ować 78 to guard, to watch over, to look after <pilnować =pilnować ~ASP:pf #|careful
-z-|gryźć 815 to bite through, to crack (a nut) <gryźć
-wz-|bronić 787 to forbid (formal) <bronić =wzbraniać #(faded)
-skunks 89 skunk
+z-|gryźć 817 to bite through, to crack (a nut) <gryźć
+wz-|bronić 788 to forbid (formal) <bronić =wzbraniać #(faded)
+skunks 90 skunk
 przy-|muszać 129 to force, to compel (to: do) <przymusić =przymusić ~ASP:ipf
 komercja 1 commercialism
 po-|instruować 100 to instruct <instruować =instruować ~ASP:pf
@@ -7316,19 +7322,19 @@ za-|konserwować 10 to preserve <konserwować =konserwować ~ASP:pf
 jagnię 104 lamb (the animal)
 od-|dzwan|-iać 36 to call back <dzwonić =oddzwonić #back|ring
 na-|sunąć 345 (się) to come to mind; to slide on, to pull (a cap) down <sunąć =nasuwać #onto
-za-|prze-|stawać 796 to stop, to cease <zaprzestać =zaprzestać ~ASP:ipf
+za-|prze-|stawać 798 to stop, to cease <zaprzestać =zaprzestać ~ASP:ipf
 żałość 8 sorrow, grief
 łasy 0 greedy, partial (to: na)
-powidła 630 plum butter, thick plum jam
-kąsać 86 to bite
+powidła 631 plum butter, thick plum jam
+kąsać 87 to bite
 na-|pędzić 215 to drive; to give (someone a fright) <pędzić =napędzać #|drive
-od-|wozić 586 to drive (someone) to a place, to take home or back <odwieźć =odwieźć ~ASP:ipf
+od-|wozić 587 to drive (someone) to a place, to take home or back <odwieźć =odwieźć ~ASP:ipf
 prze-|świetlać 129 to X-ray; to overexpose <prześwietlić =prześwietlić ~ASP:ipf
 jedn|-o-|głoś|-ny 0 unanimous <głos ~CMP:compound #one||voice
 za-|rdz|-ewieć 221 to go rusty <rdzewieć =rdzewieć #over
 żurawin|-owy 0 cranberry (juice, jelly) <żurawina ~ADJ:owy
 cykoria 1 chicory
-kiszony 87 sour, pickled in brine
+kiszony 88 sour, pickled in brine
 wy-|najd|-ować 313 to invent; to find <wynaleźć =wynaleźć ~ASP:ipf #||keep …ing
 przy-|słuch|-iwać 377 (się) to listen in, to listen closely <słuchać ~ASP:ipf #close by
 u-|zbrajać 48 to arm; to equip <uzbroić =uzbroić ~ASP:ipf #|arms, gear
@@ -7336,31 +7342,32 @@ przy-|szykować 100 to prepare, to get ready <szykować =szykować ~ASP:pf
 nie-|gaz|-owany 0 still (of water) <gazowany ~ADJ:neg
 wy-|ganiać 35 to banish, drive out <wygnać =wygnać ~ASP:ipf #|drive, chase
 z-|nowelizować 100 to amend (a law) <nowelizować =nowelizować ~ASP:pf
-garnąć 480 (się) to cling (to), to be drawn (to)
-grodzić 494 to fence =ogrodzić
+garnąć 481 (się) to cling (to), to be drawn (to)
+grodzić 495 to fence =ogrodzić
 za-|świadczać 122 to testify, certify <zaświadczyć =zaświadczyć ~ASP:ipf
 przestrzec 370 to warn (against: przed) =przestrzegać
 feminista 42 feminist (a man)
 we-|tk|-nąć 106 to stick in, to insert <tknąć =wtykać #in|stick|(verb)
 za-|tweet|-ować 101 to tweet <tweetować =tweetować ~ASP:pf
 sond|-ować 92 to probe, to sound out <sonda =wysondować ~VRB:ować
+skorek 130 earwig
 pn|-iak 18 tree stump <pień #|thing
 po-|kruszyć 270 to crumble, to crush <kruszyć =kruszyć ~ASP:pf
-prze-|dłuż|-acz 52 extension lead <przedłużać ~SFX:tool #past|long
+prze-|dłuż|-acz 53 extension lead <przedłużać ~SFX:tool #past|long
 po-|syp|-ywać 240 to sprinkle <posypać =posypać ~ASP:ipf
 tatuować 150 to tattoo =wytatuować
 własn|-o-|ręcz|-ny 0 done or written with one’s own hand (e.g. a signature) <własny ~CMP:compound #own||hand
 z-|operować 10 to operate (on) <operować =operować ~ASP:pf
 u-|lepić 298 to mould, to shape (and finish) <lepić =lepić ~ASP:pf
-prędki 139 quick
+prędki 140 quick
 agrest 83 gooseberry
-wz-|broni|-ony 87 forbidden (on signs) <wzbronić ~PART:ny
+wz-|broni|-ony 88 forbidden (on signs) <wzbronić ~PART:ny
 widny 5 bright, well lit
 instruować 150 to instruct =poinstruować
 wz-|gardzić 399 to scorn, to spurn <gardzić =gardzić ~ASP:pf
 wy-|kreślać 48 to cross out; to plot <wykreślić =wykreślić ~ASP:ipf
 żur 26 sour rye soup
-w-|syp|-ywać 770 to pour in (flour, sugar) <wsypać =wsypać ~ASP:ipf
+w-|syp|-ywać 771 to pour in (flour, sugar) <wsypać =wsypać ~ASP:ipf
 prosię 104 piglet
 pisnąć 359 to give a squeak <piszczeć =piszczeć
 wy-|prasować 100 to iron <prasować =prasować ~ASP:pf
@@ -7370,7 +7377,7 @@ dokuczyć 94 to tease, to annoy; to give trouble =dokuczać
 od-|żyw|-ić 44 to nourish <żywić =odżywiać #back
 roz-|mroz|-ić 97 to defrost, to thaw <mrozić =rozmrażać #un-
 ceber 194 tub, wooden pail
-o-|świecać 86 to enlighten; to light up <oświecić =oświecić ~ASP:ipf
+o-|świecać 87 to enlighten; to light up <oświecić =oświecić ~ASP:ipf
 przy-|patrzyć 82 (się) to take a close look at <patrzeć =przypatrywać #close by
 od-|radz|-ić 352 to advise against <radzić =odradzać #against
 na-|boż|-ny 5 pious <bóg ~ADJ:ny #on|God
@@ -7381,24 +7388,24 @@ wz-|braniać 36 to forbid; (się) to be reluctant <wzbronić =wzbronić ~ASP:ipf
 s-|kombinować 101 to wangle, to get hold of <kombinować =kombinować ~ASP:pf
 urażać 36 to offend, to hurt <urazić =urazić
 przy-|patr|-ywać 239 (się) to watch closely, to look at <patrzeć =przypatrzyć ~ASP:ipf #close by
-po-|pędzić 621 to rush off; to hurry (someone) <pędzić =pędzić ~ASP:pf #off|rush
+po-|pędzić 622 to rush off; to hurry (someone) <pędzić =pędzić ~ASP:pf #off|rush
 z-|rekrutować 10 to recruit <rekrutować =rekrutować ~ASP:pf
 lud|-ny 5 populous, crowded <lud ~ADJ:ny
 za-|telefon|-ować 101 to telephone, to call <telefonować =telefonować #done
 za-|po-|czątkow|-ywać 239 to start, to initiate <zapoczątkować =zapoczątkować ~ASP:ipf
 za-|mach|-nąć 153 (się) to swing (at) <machnąć #behind
 kas|-ownik 18 ticket validator <kasować ~SFX:nik
-na-|chylać 86 to bend over; (się) to lean over <nachylić =nachylić ~ASP:ipf
+na-|chylać 87 to bend over; (się) to lean over <nachylić =nachylić ~ASP:ipf
 prze-|ciec 273 to leak, to seep through <ciec =przeciekać #through
 nastrajać 36 to tune; to put in a mood <nastroić =nastroić
-prze-|kąsić 643 to have a bite, to snack <kąsać #a little
+prze-|kąsić 644 to have a bite, to snack <kąsać #a little
 ś-|ciekać 122 to drip, to run down <ściec =ściec ~ASP:ipf
-za-|gospodarow|-ywać 791 to develop (land), to put to use <zagospodarować =zagospodarować ~ASP:ipf
+za-|gospodarow|-ywać 793 to develop (land), to put to use <zagospodarować =zagospodarować ~ASP:ipf
 za-|manifest|-ować 78 to demonstrate, to show <manifestować =manifestować ~ASP:pf
 ob-|wiesić 350 to hang (something) all round, to deck <wieszać =obwieszać
 przy-|rastać 36 to grow, to increase; to grow onto, to stick <przyrosnąć =przyrosnąć ~ASP:ipf
 od-|cedzić 352 to strain, to drain (pasta) <cedzić =odcedzać #away
-roz-|głos|-ić 666 to spread (news), to make public <głosić =rozgłaszać #to many
+roz-|głos|-ić 667 to spread (news), to make public <głosić =rozgłaszać #to many
 za-|kpić 275 to mock <kpić =kpić ~ASP:pf
 u-|czu|-l|-ać 122 to make sensitive, to cause an allergy <uczulić =uczulić ~ASP:ipf #|||keep …ing
 zakażać 35 to infect, to contaminate <zakazić =zakazić
@@ -7409,16 +7416,16 @@ nie-|z-|mier|-ny 0 immense <zmierzyć ~ADJ:ny #not|done|measure|-able
 tempura 24 tempura
 separować 175 to separate =odseparować
 synoptyk 16 weather forecaster
-ze-|mleć 807 to grind (rare for zmielić) <mleć =mleć ~ASP:pf
+ze-|mleć 809 to grind (rare for zmielić) <mleć =mleć ~ASP:pf
 po-|sil|-ić 368 (się) to have a bite, to refresh oneself <siła =posilać #make||(verb)
 ukłon|-ić 364 (się) to bow; to greet <ukłon =kłaniać #|(verb)
 za-|meldowa|-nie 346 registration of residence <zameldować ~NOM:vn
 suwać 36 to slide, to shuffle
 sznur|-ować 150 to lace up <sznur =zasznurować ~VRB:ować
-roz-|mrażać 86 to defrost, to thaw <rozmrozić =rozmrozić ~ASP:ipf
+roz-|mrażać 87 to defrost, to thaw <rozmrozić =rozmrozić ~ASP:ipf
 buchnąć 153 to burst out, to billow (of flames, smoke) <buchać =buchać
-nowelizować 575 to amend (a law) =znowelizować
-rehabilitować 659 to rehabilitate =zrehabilitować
+nowelizować 576 to amend (a law) =znowelizować
+rehabilitować 660 to rehabilitate =zrehabilitować
 za-|grzmieć 400 to thunder (once), to boom <grzmieć =grzmieć #suddenly
 za-|ciekawiać 36 to interest, to intrigue <zaciekawić =zaciekawić ~ASP:ipf
 do-|kańczać 112 to finish, to complete <dokończyć =dokończyć ~ASP:ipf
@@ -7427,17 +7434,18 @@ za-|my|-dl|-ić 344 to cover with soap (zamydlić komuś oczy, to deceive) <mydl
 pełn|-o-|sprawn|-y 0 able-bodied <sprawny ~CMP:compound #full||able
 dozwalać 36 to allow, to permit <dozwolić =dozwolić
 strzykać 36 to squirt; to twinge
-ze-|złościć 811 to make angry; (się) to get angry (with: na) <złościć =złościć #done|make angry
+ze-|złościć 813 to make angry; (się) to get angry (with: na) <złościć =złościć #done|make angry
 plunąć 345 to spit <pluć =pluć
 do-|prawiać 129 to season (food) <doprawić =doprawić ~ASP:ipf
-za-|budow|-ywać 132 to build on, to develop; to build in <zabudować =zabudować ~ASP:ipf
-po-|pieścić 622 to caress <pieścić =pieścić ~ASP:pf
+za-|budow|-ywać 133 to build on, to develop; to build in <zabudować =zabudować ~ASP:ipf
+po-|pieścić 623 to caress <pieścić =pieścić ~ASP:pf
 wryty 61 (jak wryty) rooted to the spot
 za-|pleść 401 to braid, to weave <pleść =pleść ~ASP:pf
 po-|silać 36 (się) to have a bite, to refresh oneself <posilić =posilić ~ASP:ipf
-za-|skarżać 86 to appeal against, to challenge (in court) <zaskarżyć =zaskarżyć ~ASP:ipf
+za-|skarżać 87 to appeal against, to challenge (in court) <zaskarżyć =zaskarżyć ~ASP:ipf
 na-|wyk|-nąć 216 to get used to =nawykać #into the habit|used to|(verb)
-od-|cedzać 86 to strain, to drain (pasta) <odcedzić =odcedzić ~ASP:ipf
+kociątko 52 little kitten <kot
+od-|cedzać 87 to strain, to drain (pasta) <odcedzić =odcedzić ~ASP:ipf
 za-|sznur|-ować 100 to lace up <sznurować =sznurować ~ASP:pf
 darow|-ywać 239 to give as a gift, to let (somebody) off <darować =darować ~ASP:ipf
 o-|podatkow|-ywać 240 to tax, to impose a tax on <opodatkować =opodatkować ~ASP:ipf
@@ -7451,9 +7459,9 @@ od-|działać 146 to affect, to have an effect (on: na) <działać =oddziaływa�
 prze-|gapiać 36 to miss, to overlook <przegapić =przegapić ~ASP:ipf
 po-|wróżyć 82 to tell someone’s fortune <wróżyć =wróżyć ~ASP:pf
 prze-|budzać 36 to wake, to awaken <przebudzić =przebudzić ~ASP:ipf
-przy-|rosnąć 650 to grow, to increase; to grow onto, to stick <rosnąć =przyrastać #onto
+przy-|rosnąć 651 to grow, to increase; to grow onto, to stick <rosnąć =przyrastać #onto
 dżonka 3 junk (a Chinese boat)
-o-|gradzać 86 to fence, to fence in <ogrodzić =ogrodzić ~ASP:ipf
+o-|gradzać 87 to fence, to fence in <ogrodzić =ogrodzić ~ASP:ipf
 zaćmiewać 36 to eclipse, outshine <zaćmić =zaćmić
 o-|dzi|-ewać 36 to clothe, to dress (formal) <odziać =odziać ~ASP:ipf #around|dress|keep …ing
 za-|gotow|-ywać 227 to bring to the boil <zagotować =zagotować ~ASP:ipf
@@ -7463,9 +7471,9 @@ na-|wykać 36 to get used to <nawyknąć =nawyknąć ~ASP:ipf
 niejednokrotny 0 repeated
 ob-|wieszać 36 to hang (something) all round, to deck <obwiesić =obwiesić ~ASP:ipf
 ob-|wodz|-ić 233 to lead round, to outline <wodzić #around
-o-|sol|-ony 87 salted <sól #||(adjective)
+o-|sol|-ony 88 salted <sól #||(adjective)
 postrzec 370 to perceive =postrzegać
-prywat|-yzować 640 to privatise <prywatny =sprywatyzować ~VRB:ować
+prywat|-yzować 641 to privatise <prywatny =sprywatyzować ~VRB:ować
 przeważny 0 predominant
 przeziębiać 36 (się) to catch a cold <przeziębić =przeziębić
 rzezać 36 to cut, to carve (old word)
@@ -7479,7 +7487,7 @@ czwarty 61
 piąty 61
 szósty 71
 siódmy 0
-ósmy 826
+ósmy 828
 dziewiąty 61
 dziesiąty 61
 jedenasty 71
@@ -7550,8 +7558,8 @@ fabryka 20
 praktyka 20
 krytyka 20
 psychologia 1
-psycholog 827
-biolog 828
+psycholog 829
+biolog 830
 kardiolog 288
 geografia 1
 fotograf 45
@@ -7613,24 +7621,24 @@ dyskusyjny 0
 konstytucyjny 0
 wtorek 21
 czwartek 21
-luty 829
-kwiecień 830
-czerwiec 130
-lipiec 130
+luty 831
+kwiecień 832
+czerwiec 131
+lipiec 131
 sierpień 220
 wrzesień 340
 październik 18
 listopad 341
-grudzień 831
+grudzień 833
 wigilia 1
 opłatek 22
 kolęda 28
 pasterka 3
 choinka 3
-sylwester 832
+sylwester 834
 żyletka 3
-adidasy 88
-ksero 833
+adidasy 89
+ksero 835
 król 80
 krawat 268
 indyk 68
@@ -7646,7 +7654,7 @@ kalafior 70
 szlafrok 18
 wihajster 194
 rynek 21
-ratusz 52
+ratusz 53
 burmistrz 80
 kantor 26
 dywan 4
@@ -7670,7 +7678,7 @@ transparent 9
 magazyn 4
 recepta 19
 angina 6
-baton 834
+baton 836
 kran 4
 hazard 25
 konfident 37
@@ -7687,10 +7695,10 @@ wschód 62
 zachód 62
 przychód 62
 dochód 62
-schody 88
-obchody 88
+schody 89
+obchody 89
 chodnik 18
-przechodzień 835
+przechodzień 837
 pochodzenie 2
 wyjazd 102
 przyjazd 102
@@ -7709,7 +7717,7 @@ wniosek 21
 donos 4
 przenośnia 30
 przenośny 0
-nosze 836
+nosze 838
 podpis 4
 opis 4
 przepis 4
@@ -7730,7 +7738,7 @@ podanie 2
 dodatek 21
 wydatek 21
 sprzedaż 74
-dane 837
+dane 839
 sprzedawca 43
 nadawca 43
 podatek 21
@@ -7758,7 +7766,7 @@ zapowiedź 187
 mowa 76
 zmowa 76
 wymówka 3
-wybory 88
+wybory 89
 zbiór 73
 odbiór 73
 ubranie 2
@@ -7799,11 +7807,11 @@ zawód 62
 powód 62
 wprowadzenie 2
 przeprowadzka 3
-zawody 88
+zawody 89
 zawodnik 16
 wojewoda 405
 województwo 14
-myśl 838
+myśl 840
 pomysł 149
 wymysł 149
 przemysł 149
@@ -7814,7 +7822,7 @@ umysł 149
 bezmyślny 0
 przesyłka 3
 wysyłka 3
-poseł 839
+poseł 841
 płyn 4
 wpływ 4
 przypływ 4
@@ -7843,12 +7851,12 @@ przeglądarka 3
 pogląd 25
 światopogląd 25
 wgląd 25
-zakupy 88
+zakupy 89
 wykup 4
 kupiec 114
 przekupny 0
 okup 4
-uczeń 840
+uczeń 842
 nauka 20
 naukowiec 114
 uczelnia 30
@@ -7905,13 +7913,13 @@ zabieg 13
 obieg 13
 ubiegły 55
 biegacz 32
-biegły 131
+biegły 132
 biegun 51
 biegunka 3
 rzut 9
 rzutnik 18
 wyrzut 9
-odrzutowiec 130
+odrzutowiec 131
 zarzut 9
 narzuta 19
 przerzutka 3
@@ -7924,8 +7932,8 @@ spadek 21
 upadek 21
 wpadka 3
 napad 25
-odpady 88
-opady 88
+odpady 89
+opady 89
 spadochron 4
 powrót 189
 zwrot 9
@@ -7955,7 +7963,7 @@ wyjątek 21
 pojęcie 23
 pojemnik 18
 ujemny 0
-wynajem 841
+wynajem 843
 pokaz 4
 wskazówka 3
 okaz 4
@@ -7980,7 +7988,7 @@ związek 21
 rozwiązanie 2
 obowiązek 21
 obowiązkowy 0
-więzień 842
+więzień 844
 więzienie 2
 więź 187
 wiązanka 3
@@ -8048,7 +8056,7 @@ sprawa 6
 sprawca 43
 wyprawa 6
 przyprawa 6
-odprawa 843
+odprawa 845
 uprawa 6
 oprawa 6
 przeprawa 6
@@ -8056,14 +8064,14 @@ rozprawa 6
 wprawa 6
 ród 62
 odrodzenie 2
-rodzice 844
+rodzice 846
 rodzina 6
 rodzinny 0
 rodzeństwo 14
-rodzaj 53
+rodzaj 54
 naród 62
 narodowy 0
-przyroda 90
+przyroda 91
 uroda 28
 poród 62
 rodak 16
@@ -8103,10 +8111,10 @@ księgarnia 30
 księgowy 0
 księgowość 8
 lód 62
-lody 88
+lody 89
 lodowisko 59
 lodowaty 61
-lodowiec 130
+lodowiec 131
 lodziarnia 30
 wódka 3
 wodny 0
@@ -8117,28 +8125,28 @@ piekarz 32
 piekarnia 30
 piekarnik 18
 pieczywo 14
-pieczony 87
+pieczony 88
 lek 13
 lekarstwo 14
 młodość 8
 młodzież 74
 młodziutki 12
 starość 8
-starzec 845
+starzec 847
 staruszek 67
-czysty 91
+czysty 86
 czystość 8
 nieczysty 71
 biel 197
 białawy 0
-białko 54
-ziemia 846
+białko 52
+ziemia 848
 ziemniak 162
 ziemski 12
 podziemny 0
 cudzoziemiec 114
 słońce 64
-słoneczko 54
+słoneczko 52
 słoneczny 5
 słonecznik 18
 pracownik 16
@@ -8168,7 +8176,7 @@ schronisko 59
 środowisko 59
 psisko 59
 kocisko 59
-chłopisko 847
+chłopisko 849
 domisko 59
 psina 6
 pralka 3
@@ -8177,8 +8185,8 @@ drukarka 3
 koparka 3
 suszarka 3
 wyszukiwarka 3
-odkurzacz 52
-otwieracz 52
+odkurzacz 53
+otwieracz 53
 zapalniczka 3
 budzik 18
 czajnik 18
@@ -8220,18 +8228,18 @@ państwo 14
 małżeństwo 14
 sąsiedztwo 14
 lenistwo 14
-kotek 142
-piesek 142
+kotek 130
+piesek 130
 stolik 18
 kluczyk 18
 kwiatek 22
-okienko 54
-piwko 54
+okienko 52
+piwko 52
 kartka 3
 łyżeczka 3
-serduszko 54
-jabłuszko 54
-oczko 54
+serduszko 52
+jabłuszko 52
+oczko 52
 myszka 3
 Janek 67
 Gosia 172
@@ -8241,8 +8249,8 @@ Basia 172
 Zosia 172
 Wojtek 67
 Ania 172
-mamusia 848
-tatuś 849
+mamusia 850
+tatuś 851
 pomidorowa 277
 ogórkowa 277
 grzybowa 277
@@ -8265,8 +8273,8 @@ miesięczny 0
 brodaty 61
 skrzydlaty 61
 piaszczysty 71
-mglisty 91
-górzysty 91
+mglisty 86
+górzysty 86
 gadatliwy 39
 cierpliwy 39
 płaczliwy 39
@@ -8294,7 +8302,7 @@ latający 29
 pracujący 29
 zamknięty 61
 otwarty 61
-smażony 87
+smażony 88
 zepsuty 61
 listonosz 32
 śrubokręt 268
@@ -8303,7 +8311,7 @@ gwiazdozbiór 73
 językoznawca 43
 krwiodawca 43
 Wielkanoc 74
-wszechświat 850
+wszechświat 852
 popołudnie 64
 przedpołudnie 64
 przedwojenny 0
@@ -8325,12 +8333,12 @@ nadwaga 47
 nadgodziny 81
 przeciwbólowy 0
 mianownik 18
-dopełniacz 52
+dopełniacz 53
 celownik 18
 biernik 18
 narzędnik 18
 miejscownik 18
-wołacz 52
+wołacz 53
 rzeczownik 18
 czasownik 18
 przymiotnik 18
@@ -8367,7 +8375,7 @@ osiemnastka 3
 parapetówka 3
 śpioch 80
 leniuch 80
-łasuch 851
+łasuch 853
 maluch 245
 kłamczuch 80
 pieszczoch 80
@@ -8376,19 +8384,19 @@ brudas 60
 mądrala 1
 gaduła 119
 cwaniak 16
-dzieciak 852
+dzieciak 854
 biedak 16
 nudziarz 32
 szczęściarz 32
 pechowiec 114
-prośba 853
-groźba 854
+prośba 855
+groźba 856
 służba 6
 liczba 6
 wróżba 6
 rzeźba 6
 modlitwa 6
-bitwa 855
+bitwa 857
 gonitwa 6
 ratunek 21
 kierunek 21
@@ -8415,10 +8423,10 @@ kociak 68
 szczeniak 68
 kurczę 104
 kurczak 68
-kaczątko 54
-lwiątko 54
-słoniątko 54
-niedźwiadek 142
+kaczątko 52
+lwiątko 52
+słoniątko 52
+niedźwiadek 130
 pisklę 104
 zwierzę 104
 niemowlę 104
@@ -8468,32 +8476,32 @@ bywać 35
 miewać 36
 jadać 129
 sypiać 35
-pijać 856
+pijać 858
 czytywać 227
-widywać 132
+widywać 133
 chadzać 36
 siadywać 227
 wieszać 7
 powiesić 99
-sadzać 857
-poić 858
-topić 137
+sadzać 859
+poić 860
+topić 138
 gasić 201
-mrozić 859
+mrozić 861
 uśpić 41
-gubić 137
+gubić 138
 dorosły 389
 zmarły 55
 przyszły 55
 zeszły 55
 były 55
-dojrzały 140
+dojrzały 141
 zgniły 55
 zardzewiały 55
 ocalały 55
-trwały 140
+trwały 141
 upadły 55
-doskonały 140
+doskonały 141
 dwuletni 46
 pięcioletni 46
 jednorazowy 0
@@ -8503,7 +8511,7 @@ pięciogwiazdkowy 0
 pierwszorzędny 0
 trójkąt 143
 dwukropek 22
-półwysep 860
+półwysep 862
 południe 64
 północ 74
 stulecie 64
@@ -8519,7 +8527,7 @@ pędziwiatr 116
 pasikonik 68
 zawalidroga 179
 czyścibut 37
-mąciwoda 90
+mąciwoda 91
 `,
 verbs: `
 mieszkać imps=mieszkano
@@ -9239,37 +9247,38 @@ wszczynać pp=wszczynany
 alone: `
 apelować bazować bać biec biegać bieleć boleć braknąć brzmieć buchać być błyskać chodzić chorować chrapać chudnąć ciec ciemnieć ciążyć czerwienieć
 czołgać czuwać dbać delektować dobiec dobiegać dojechać dojeżdżać dojrzewać dojrzeć dojść dokuczać dokuczyć dolegać domagać domyślić dopomóc dopłynąć
-dopływać dorastać dorównywać dotyczyć dowiadywać dowiedzieć dozwalać drzemać działać dziękować dzwonić dążyć eksplodować emigrować funkcjonować gapić
-gasnąć ginąć gnić gospodarować graniczyć gratulować grozić grzmieć igrać imigrować imponować ingerować interweniować istnieć iść jawić jechać jeździć
-kaszleć kazać kibicować kichać konkurować korespondować korzystać kpić kroczyć krzyczeć krążyć kwitnąć kłaniać latać lecieć leżeć lądować maleć
-marznąć mawiać mdleć mieszkać migrować milczeć modlić mrugać musieć myśleć myślić móc młodnieć naczekać nadbiec nadbiegać nadchodzić nadejść nadjechać
-nadjeżdżać nadpłynąć nadpływać nadążać nadążyć najadać najść należeć namyślać namyślić napłynąć napływać narzekać nastawać nastać nastąpić następować
-natrafiać natrafić nawykać nawyknąć niknąć obawiać obejść ocaleć odbiec odbiegać odchodzić oddychać oddziałać oddziaływać oddzwaniać oddzwonić odejść
-odetchnąć odezwać odjechać odjeżdżać odlatywać odlecieć odpadać odpoczywać odpowiadać odpowiedzieć odpłynąć odpływać odzywać odżywać odżyć opiekować
-osiadać osiąść oszaleć ożywać ożyć pachnieć padać patrzeć patrzyć paść piszczeć piąć plunąć pluć pobiec pobiegać pobyć pochodzić poczekać podbiec
-podbiegać podchodzić podejść podjechać podjeżdżać podlegać podobać podpadać podpłynąć podpływać podróżować podskakiwać podskoczyć podziękować podążać
-podążyć pogadać pogratulować pograć pojawiać pojawić pojechać polecieć polegać polować pomachać pomagać pomodlić pomóc popadać popatrzeć popatrzyć
-popisywać popracować popłakać popłynąć porozmawiać porozumiewać porozumieć posiedzieć poskutkować postarać postąpić postępować posługiwać posłużyć
-potknąć potrwać powiać powracać powrócić powróżyć powstawać powstać powędrować pozbywać pozbyć pozostawać pozostać pozwalać pozwolić pracować
-promieniować przechodzić przeciekać przeciwdziałać przeczyć przejść przemawiać przemówić przepadać przepaść przesiadać przesiąść przestać przeszkadzać
-przeszkodzić przewodniczyć przybiec przybiegać przybywać przybyć przychodzić przydarzać przydarzyć przyglądać przyjaźnić przyjechać przyjeżdżać
-przyjrzeć przyjść przynależeć przypadać przypatrywać przypatrzyć przypaść przypłynąć przypływać przyrastać przystanąć przystawać przystać przystąpić
-przystępować przysłuchiwać przysługiwać przysłużyć przytrafiać przytrafić przytyć przywyknąć puchnąć pójść pękać płakać płonąć płynąć pływać rdzewieć
-reagować rezydować rezygnować rosnąć rozbiec rozbiegać rozchodzić rozejrzeć rozejść rozglądać rozkazać rozkazywać rozmawiać rozpadać rozpływać
-rozstawać rozstać rozumować rywalizować ryzykować schnąć schodzić schudnąć siadać siedzieć siwieć siąść sięgać sięgnąć skakać skoczyć skorzystać
-skutkować skłamać spacerować spadać spać spaść spoczywać spocząć spodobać spoglądać spojrzeć sprostać sprzeciwiać sprzeciwić sprzeczać sprzyjać
-spóźniać spłonąć spłynąć spływać stanąć starać starczać starczyć startować starzeć stawać stać strzykać stygnąć stąpać stąpić swędzieć szaleć szkodzić
-szumieć służyć słynąć tkwić tonąć towarzyszyć troszczyć trudnić trwać tweetować twierdzić tyć tęsknić uchodzić uciec uciekać uczestniczyć ufać ujść
-ukłonić ulec ulegać ulżyć umierać umieć umrzeć upadać upaść uporać upłynąć upływać usiąść usiłować ustawać ustać utonąć uwierzyć uśmiechać walczyć
-wbiec wbiegać wchodzić wejść wiać widnieć wierzyć wisieć wjechać wjeżdżać wkraczać wkroczyć wkupić wkupywać wojować woleć wpadać wpłynąć wpływać
-wschodzić wsiadać wsiąść wskakiwać wskoczyć współczuć współpracować wstawać wstać wstąpić wstępować wybiec wybiegać wybuchać wybuchnąć wychodzić
-wyciec wyciekać wydarzać wyemigrować wyjechać wyjść wylądować wymiotować wynikać wyniknąć wypadać wypaść wypłynąć wypływać wyrastać wysiadać wysiąść
-wyskakiwać wyskoczyć wystarczać wystarczyć wystartować wystąpić występować wysypiać wzbierać wzejść wzrastać wzrosnąć wątpić wędrować zaapelować
-zabiegać zaboleć zabraknąć zabrzmieć zachodzić zachorować zaczekać zadziałać zadzwonić zaginąć zaglądać zagrażać zagrzmieć zagłosować zaimponować
-zaistnieć zajrzeć zajść zakochiwać zakpić zakwitać zależeć zamachnąć zaopiekować zapadać zapanować zapobiec zapobiegać zaprzyjaźniać zardzewieć
-zareagować zaryzykować zasiadać zasiąść zasnąć zasypiać zaszkodzić zasługiwać zatelefonować zatroszczyć zatweetować zaufać zawahać zaśmiać zażartować
-zbiec zbiegać zdołać zdrzemnąć zdążać zdążyć zejść zemdleć zemrzeć zerkać zezwalać zezwolić zgadzać zgasnąć zginąć zgnić ziewać zjawiać zmaleć
-zmartwychwstać zmierzchać znikać zniknąć zostawać zostać zsiadać zżywać łysieć ściec ściekać śmiać śmierdzieć świecić żalić życzyć żyć
+dopływać dorastać dorównywać dotyczyć dowiadywać dowiedzieć dozwalać drzemać drżeć działać dziękować dzwonić dążyć eksplodować emigrować funkcjonować
+gapić gasnąć ginąć gnić gospodarować graniczyć gratulować grozić grzmieć igrać imigrować imponować ingerować interweniować istnieć iść jawić jechać
+jeździć kaszleć kazać kibicować kichać konkurować korespondować korzystać kpić kroczyć krzyczeć krążyć kwitnąć kłaniać latać lecieć leżeć lądować
+maleć marznąć mawiać mdleć mieszkać migrować milczeć modlić mrugać musieć myśleć myślić móc młodnieć naczekać nadbiec nadbiegać nadchodzić nadejść
+nadjechać nadjeżdżać nadpłynąć nadpływać nadążać nadążyć najadać najść należeć namyślać namyślić napłynąć napływać narzekać nastawać nastać nastąpić
+następować natrafiać natrafić nawykać nawyknąć niknąć obawiać obejść ocaleć odbiec odbiegać odchodzić oddychać oddziałać oddziaływać oddzwaniać
+oddzwonić odejść odetchnąć odezwać odjechać odjeżdżać odlatywać odlecieć odpadać odpoczywać odpowiadać odpowiedzieć odpłynąć odpływać odzywać odżywać
+odżyć opiekować osiadać osiąść oszaleć ożywać ożyć pachnieć padać patrzeć patrzyć paść piszczeć piąć plunąć pluć pobiec pobiegać pobyć pochodzić
+poczekać podbiec podbiegać podchodzić podejść podjechać podjeżdżać podlegać podobać podpadać podpłynąć podpływać podróżować podskakiwać podskoczyć
+podziękować podążać podążyć pogadać pogratulować pograć pojawiać pojawić pojechać polecieć polegać polować pomachać pomagać pomodlić pomóc popadać
+popatrzeć popatrzyć popisywać popracować popłakać popłynąć porozmawiać porozumiewać porozumieć posiedzieć poskutkować postarać postąpić postępować
+posługiwać posłużyć potknąć potrwać powiać powracać powrócić powróżyć powstawać powstać powędrować pozbywać pozbyć pozostawać pozostać pozwalać
+pozwolić pracować promieniować przechodzić przeciekać przeciwdziałać przeczyć przejść przemawiać przemówić przepadać przepaść przesiadać przesiąść
+przestać przeszkadzać przeszkodzić przewodniczyć przybiec przybiegać przybywać przybyć przychodzić przydarzać przydarzyć przyglądać przyjaźnić
+przyjechać przyjeżdżać przyjrzeć przyjść przynależeć przypadać przypatrywać przypatrzyć przypaść przypłynąć przypływać przyrastać przystanąć
+przystawać przystać przystąpić przystępować przysłuchiwać przysługiwać przysłużyć przytrafiać przytrafić przytyć przywyknąć puchnąć pójść pękać płakać
+płonąć płynąć pływać rdzewieć reagować rezydować rezygnować rosnąć rozbiec rozbiegać rozchodzić rozejrzeć rozejść rozglądać rozkazać rozkazywać
+rozmawiać rozpadać rozpływać rozstawać rozstać rozumować rywalizować ryzykować schnąć schodzić schudnąć siadać siedzieć siwieć siąść sięgać sięgnąć
+skakać skoczyć skorzystać skutkować skłamać spacerować spadać spać spaść spoczywać spocząć spodobać spoglądać spojrzeć sprostać sprzeciwiać sprzeciwić
+sprzeczać sprzyjać spóźniać spłonąć spłynąć spływać stanąć starać starczać starczyć startować starzeć stawać stać strzykać stygnąć stąpać stąpić
+swędzieć szaleć szkodzić szumieć służyć słynąć tkwić tonąć towarzyszyć troszczyć trudnić trwać tweetować twierdzić tyć tęsknić uchodzić uciec uciekać
+uczestniczyć ufać ujść ukłonić ulec ulegać ulżyć umierać umieć umrzeć upadać upaść uporać upłynąć upływać usiąść usiłować ustawać ustać utonąć
+uwierzyć uśmiechać walczyć wbiec wbiegać wchodzić wejść wiać widnieć wierzyć wisieć wjechać wjeżdżać wkraczać wkroczyć wkupić wkupywać wojować woleć
+wpadać wpłynąć wpływać wschodzić wsiadać wsiąść wskakiwać wskoczyć współczuć współpracować wstawać wstać wstąpić wstępować wybiec wybiegać wybuchać
+wybuchnąć wychodzić wyciec wyciekać wydarzać wyemigrować wyjechać wyjść wylądować wymiotować wynikać wyniknąć wypadać wypaść wypłynąć wypływać
+wyrastać wysiadać wysiąść wyskakiwać wyskoczyć wystarczać wystarczyć wystartować wystąpić występować wysypiać wzbierać wzejść wzrastać wzrosnąć wątpić
+wędrować zaapelować zabiegać zaboleć zabraknąć zabrzmieć zachodzić zachorować zaczekać zadrżeć zadziałać zadzwonić zaginąć zaglądać zagrażać zagrzmieć
+zagłosować zaimponować zaistnieć zajrzeć zajść zakochiwać zakpić zakwitać zależeć zamachnąć zaopiekować zapadać zapanować zapobiec zapobiegać
+zaprzyjaźniać zardzewieć zareagować zaryzykować zasiadać zasiąść zasnąć zasypiać zaszkodzić zasługiwać zatelefonować zatroszczyć zatweetować zaufać
+zawahać zaśmiać zażartować zbiec zbiegać zdołać zdrzemnąć zdążać zdążyć zejść zemdleć zemrzeć zerkać zezwalać zezwolić zgadzać zgasnąć zginąć zgnić
+ziewać zjawiać zmaleć zmartwychwstać zmierzchać znikać zniknąć zostawać zostać zsiadać zżywać łysieć ściec ściekać śmiać śmierdzieć świecić żalić
+życzyć żyć
 `,
 little: `
 absolutn|-ie absolutely, completely <absolutny ~ADV:o
