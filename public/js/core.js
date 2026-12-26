@@ -79,7 +79,9 @@ const PL = (() => {
 
   // Normalise a typed or stored answer for comparison:
   // lowercase, unify quotes/dashes, drop punctuation, collapse spaces.
+  const PLAIN = /^[a-ząćęłńóśźż]*$/;      // most of what comes in: nothing to do
   function norm(s) {
+    if (typeof s === 'string' && PLAIN.test(s)) return s;
     return String(s)
       .normalize('NFC')
       .toLocaleLowerCase('pl')
@@ -163,10 +165,11 @@ const PL = (() => {
   // PL.reasons({ 'GEN:nie-ma': ['nie ma: it isn’t there', 'none', ['NOM:subject', …]], … })
   //   why = the reason for the ending, eg = its gloss (or the prepositions that trigger it),
   //   not = rules whose reasons are tempting wrong answers
+  //   about = the word the question is about, if that is not the answer itself: się
   function reasons(map) {
-    Object.entries(map).forEach(([id, [why, eg, not]]) => {
+    Object.entries(map).forEach(([id, [why, eg, not, about]]) => {
       if (!rules[id]) { warn(`reasons: unknown rule "${id}"`); return; }
-      Object.assign(rules[id], { why: why || null, eg: eg || '', not: not || [] });
+      Object.assign(rules[id], { why: why || null, eg: eg || '', not: not || [], about: about || null });
     });
   }
 
@@ -312,6 +315,13 @@ const PL = (() => {
     if (d.pa) f.pa = d.pa.split('/');        // active participle: czytający
     if (d.pp) f.pp = d.pp.split('/');        // passive participle: czytany
     if (d.ap) f.ap = d.ap.split('/');        // adverbial participle: czytając
+    if (d.imps) f.imps = d.imps.split('/');  // impersonal past: czekano, for verbs that have no passive participle
+    return impersonal(f);
+  }
+
+  // The others make it from the participle: czytany → czytano, somebody read
+  function impersonal(f) {
+    if (f.pp && !f.imps) f.imps = f.pp.map(x => x.replace(/y$/, 'o'));
     return f;
   }
 
@@ -478,7 +488,7 @@ const PL = (() => {
     module, groups: groupList, rules: ruleSet, reasons, noun, pronoun, adj, verb, pattern, items, nest,
     phrases: phraseList, affixes,
     // helpers
-    norm, stripDiacritics, hash, esc, md, formLabel, formSense, adjForms, verbForms, graded,
+    norm, stripDiacritics, hash, esc, md, formLabel, formSense, adjForms, verbForms, impersonal, graded,
   };
 })();
 

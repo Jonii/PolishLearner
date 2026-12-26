@@ -188,12 +188,19 @@
     }
   }
 
+  // Uczę polskiego: "I teach". What the verb says without its się, or that there is no such verb.
+  function withoutSie(y, all) {
+    const V = all.find(z => z.sie && y.readings[0].beside === z.t), w = V && bare(read(V).word), L = w && PL.LEX[w];
+    const alone = L && !/^\(się\)/.test(L.m) ? PL.brief(L.m.replace(/;? ?\(się\).*$/, '')) : '';
+    return alone ? `A small word is missing. Without it the verb is ‘${alone}’.` : 'A small word is missing, one this verb never goes without.';
+  }
+
   function missingDiff(y, pairs, ours) {
     const w = norm(y.t), Y = words(ours), i = Y.indexOf(y), next = Y[i + 1], r = read(y);
     const out = (wrong, hint, rule = null) => ({ kind: 'missing', x: null, y, wrong, hint, rule });
     if (SUBJECT.test(w) && [next, Y[i + 2]].some(z => z && is.finite(read(z)))) return null;      // the verb says who
     if (w === 'czy' && i === 0) return null;
-    if (w === 'się') return out(true, 'A small word is missing: here the verb needs its *się*.');
+    if (w === 'się') return out(true, withoutSie(y, Y), y.readings[0].does);
     if (w === 'nie') return out(true, Y.some(z => /^(nikt|nic|nigdy|nigdzie|żaden|niczego|nikogo|nikomu)/.test(norm(z.t))) ? 'The verb still needs its ‘not’: in Polish the two go together.' : 'It should say ‘not’.');
     if (r.kind === 'prep') { const z = next && pairs.get(next); return out(true, `A preposition is missing${z ? ` before ${q(z.x)}` : ''}.`); }
     if (bare(r.word) === 'być' && is.finite(r)) return out(true, 'The verb is missing: Polish does not leave out ‘is’ and ‘are’.');

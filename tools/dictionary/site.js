@@ -24,7 +24,7 @@ function missing() {
     members[w] = m.pos;
   }));
   words.forEach(L => {
-    if (L.pos === 'verb') verbs[L.lemma] = [L.asp, ...['vn', 'pp', 'pa', 'ap'].filter(k => L.forms[k])];
+    if (L.pos === 'verb') verbs[L.lemma] = [L.asp, ...['vn', 'pp', 'pa', 'ap', 'imps'].filter(k => L.forms[k])];
     if (L.adv) adverbs.add(L.adv);
   });
   return {

@@ -45,6 +45,9 @@
       wrong = it.opts.slice(0, 4);
     } else if (it.type === 'why') {
       wrong = pickDistinct(it.opts, n, answers);
+    } else if (it.type === 'sense' && it.idKey === 'imps') {
+      // znaleziono: the -o looks like "it did it", and English would say "they"
+      wrong = pickDistinct(['past.3sg.n', 'past.3pl.v', 'past.3sg.m', 'inf'].map(k => PL.formSense(PL.LEX[it.lemma], k)), n, answers);
     } else if (it.type === 'sense') {
       // two other people in the same tense, and one other tense
       const L = PL.LEX[it.lemma];

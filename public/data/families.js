@@ -488,9 +488,10 @@ PL.nest({
   roots: { 'sta': 'stand', 'stan': 'stand', 'stój': 'standing' },
   intro: 'Standing, stopping, becoming. The prefixed perfectives conjugate like *stanąć* (*wstanę, dostanę, przestań!*). The odd one out is *dostać* (to get), originally “to reach”.',
   m: [
-    ['stać', 'sta|-ć', 'to stand', null, null, {
-      n: 'With *się* and the forms of *stanąć* it means “to happen, become”: *Co się stało?* (What happened?).' }],
+    ['stać', 'sta|-ć', 'to stand', null, null],
     ['stanąć', 'stan|-ąć', 'to stop, come to a halt; to (go and) stand somewhere', null, null, { ipf: 'stawać' }],
+    ['stać się', 'sta|-ć', 'to happen; to become', 'SIE:always', 'stać', { s: 'happen, become', lit: 'come to a stand', via: ['come to be'], ipf: 'stawać się', trap: 'to stand up', nobuild: true, noroot: true,
+      n: 'A verb of its own: the past is that of *stać*, the future that of *stanąć* (*stanie się*).' }],
     ['wstać', 'w-|sta|-ć', 'to get up, stand up', 'PFX:wz', 'stać', { p: 'up', ipf: 'wstawać',
       ex: [['O której dziś {wstałeś}?', 'What time did you get up today? (to a man)']],
       n: 'This *w-* is a worn-down *wz-* (up), not *w-* (in).' }],

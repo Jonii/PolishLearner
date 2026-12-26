@@ -87,7 +87,7 @@
     if (t === 'imp') return who !== '2sg' ? 'IMP:pl' : isListed('IMP:irr', L) ? 'IMP:irr' : 'IMP:sg';
     if (t === 'past') return isListed('PAST:irr', L) ? 'PAST:irr' : /pl$/.test(who) ? 'PAST:pl' : /eć$/.test(L.lemma) ? 'PAST:e-a' : 'PAST:sg';
     if (t === 'pres') return L.now ? null : L.asp === 'pf' ? 'FUT:pf' : presentRule(L);
-    return { pp: 'PART:ny', pa: 'PART:acy', ap: 'PART:acy', vn: 'NOM:vn' }[t] || null;
+    return { pp: 'PART:ny', pa: 'PART:acy', ap: 'PART:acy', vn: 'NOM:vn', imps: 'PAST:no' }[t] || null;
   }
 
   /* ── How the word is built ── */
@@ -114,10 +114,10 @@
     return L.asp === 'pf' && L.lemma.length > pair.length && L.lemma.endsWith(pair) ? 'ASP:pf' : null;
   }
 
-  function wordRule(r) {
-    const mem = r.member || (PL.MEMBER[r.word] || PL.MEMBER[`${r.word} się`] || [])[0] || PL.wordRow(r.word || '');
+  function wordRule(r, sie) {
+    const mem = r.member || (PL.MEMBER[r.word] || (sie && PL.MEMBER[`${r.word} się`]) || [])[0] || PL.wordRow(r.word || '');
     if (!mem) return partnerRule(PL.LEX[bare(r.word)]);
-    if (mem.rules[0]) return mem.rules[0];
+    if (mem.rules[0]) return /^SIE:/.test(mem.rules[0]) ? null : mem.rules[0];      // that is the się's to tell
     const pieces = mem.seg.split('|'), last = [...pieces].reverse().find(p => affixRule(p));
     if (mem.pos !== 'v') return /^(nie|bez)-$/.test(pieces[0]) ? 'ADJ:neg' : last ? affixRule(last) : null;
     const k = /^[^-].*-$/.test(pieces[0]) && PL.stampOf(pieces[0]);
@@ -130,11 +130,11 @@
     const r = x.readings && x.readings[0], out = { form: null, make: null, word: null };
     if (!r || !r.sure || r.kind === 'prep') return out;
     const L = PL.LEX[bare(r.word)], key = r.key;
-    out.word = r.fixed ? null : wordRule(r);
+    out.word = r.fixed ? null : r.does || wordRule(r, x.sie || !PL.LEX[r.word]);
     if (r.kind === 'little' || !L || !key) return known(out);
     const cell = r.slot || key, c = cell.split('.').pop();
     if (r.pos === 'verb') out.form = verbRule(L, key);
-    else if (/^(pp|pa|ap|vn|imps)/.test(key)) { out.form = c in PL.CASE_NAME && r.pos === 'noun' ? caseRule(x, r, c) : null; out.word = verbRule(L, key.split('.')[0]) || (key === 'imps' ? 'PART:ny' : null); }
+    else if (/^(pp|pa|ap|vn|imps)/.test(key)) { out.form = c in PL.CASE_NAME && r.pos === 'noun' ? caseRule(x, r, c) : null; out.word = verbRule(L, key.split('.')[0]); }
     else if (r.pos === 'adj') out.form = L.compOf || L.supOf ? 'ADJ:comp' : key === 'po' ? 'ADV:po' : cell === 'v.NOM' ? 'ADJ:virile' : 'ADJ:agree';
     else if (L.lemma === 'siebie') out.form = 'PRON:sie';
     else if (L.pos === 'pron' && /^(on|ona|ono|oni|one)$/.test(L.lemma) && c !== 'NOM') out.form = /^n/i.test(x.t) ? 'PRON:n-forms' : 'PRON:short';
@@ -183,8 +183,8 @@
     const by = {};
     text.tokens.filter(x => x.readings).forEach(x => {
       Object.values(whyOf(x)).filter(Boolean).forEach(id => {
-        const e = by[id] = by[id] || { rule: PL.RULES[id], words: [] };
-        if (!e.words.includes(x.t)) e.words.push(x.t);
+        const e = by[id] = by[id] || { rule: PL.RULES[id], words: [] }, r = x.readings[0], shown = r.does === id && r.beside ? `${r.beside} ${x.t}` : x.t;
+        if (!e.words.includes(shown)) e.words.push(shown);
       });
     });
     return Object.values(by);

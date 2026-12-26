@@ -164,7 +164,7 @@ const UI = (() => {
 
   function verbTables(L) {
     const has = t => Object.keys(L.forms).some(k => k.startsWith(`${t}.`));
-    const more = [['vn', 'the doing'], ['pa', 'doing'], ['ap', 'while doing'], ['pp', 'done']].filter(([k]) => L.forms[k]);
+    const more = [['vn', 'the doing'], ['pa', 'doing'], ['ap', 'while doing'], ['pp', 'done'], ['imps', 'somebody did it']].filter(([k]) => L.forms[k]);
     return `<div class="tenses">${TENSES.filter(([t]) => has(t)).map(([t]) => `<section><h3>${tenseName(L, t)}</h3>${tense(t, [L])}</section>`).join('')}
       ${more.length ? `<section><h3>As a noun or adjective</h3>${table('verb', null, more.map(([k, name]) => `<tr><th scope="row">${name}</th>${cell(L, k)}</tr>`))}</section>` : ''}</div>`;
   }

@@ -14,7 +14,7 @@
      PL.openWord('kanapka')   the same, by its dictionary form
 
    meet() also teaches FORM_INDEX the forms no table lists: zrobionego
-   (← zrobiony), czytaniem (← czytanie), zrobiono, najlepszych.
+   (← zrobiony), czytaniem (← czytanie), najlepszych.
 
      PL.find('borrow')        looks a word up: English, or any Polish form
 
@@ -78,8 +78,8 @@
     if (p.kind === 'q') return { forms: all(stem, p.cells[1]) };
     if (p.kind === 'v') {
       const [, pres, imp, past, ...rest] = p.cells;
-      const [vn, pp, pa, ap, past1] = rest.map(c => (c && c !== '-' ? put(stem, c) : null));
-      return { asp: p.sort === 'pf' ? 'pf' : 'impf', pres: all(stem, pres), imp: all(stem, imp), past: all(stem, past), vn, pp, pa, ap, past1 };
+      const [vn, pp, pa, ap, past1, imps] = rest.map(c => (c && c !== '-' ? put(stem, c) : null));
+      return { asp: p.sort === 'pf' ? 'pf' : 'impf', pres: all(stem, pres), imp: all(stem, imp), past: all(stem, past), vn, pp, pa, ap, past1, imps };
     }
     const [, vir, comp] = p.cells[0].split(' ');
     return { vir: put(stem, vir), comp: comp ? (comp[0] === '=' ? comp.slice(1) : put(stem, comp)) : null };
@@ -109,7 +109,9 @@
     lines(data.verbs).forEach(line => {
       const [w, ...cells] = line.split(' ');
       const L = PL.LEX[w.replace('_', ' ')];
-      if (L) cells.forEach(c => { const [k, v] = c.split('='); if (!L.forms[k]) L.forms[k] = v.split('/'); });
+      if (!L) return;
+      cells.forEach(c => { const [k, v] = c.split('='); if (!L.forms[k]) L.forms[k] = v.split('/'); });
+      PL.impersonal(L.forms);
     });
 
     const little = {}, grades = [];
@@ -194,7 +196,7 @@
     PL.indexForms(PL.LEX[w]);
   }
 
-  // zrobionego ← zrobiony, czytającej ← czytający, czytaniem ← czytanie, zrobiono ← zrobiony
+  // zrobionego ← zrobiony, czytającej ← czytający, czytaniem ← czytanie
   const ADJ = Object.entries(PL.adjForms('~y', '~i')).filter(([key]) => key !== 'v.NOM').flatMap(([key, vals]) => vals.map(v => [v.slice(1), key]));
   const VN = Object.entries({ 'sg.GEN': 'a', 'sg.DAT': 'u', 'sg.INS': 'em', 'sg.LOC': 'u', 'pl.NOM': 'a', 'pl.ACC': 'a', 'pl.DAT': 'om', 'pl.INS': 'ami', 'pl.LOC': 'ach' }).map(([key, e]) => [e, key]);
   const MEN = [[/eni$/, 'ony'], [/ni$/, 'ny'], [/ci$/, 'ty'], [/ący$/, 'ący']];
@@ -203,13 +205,12 @@
     const from = (base, kinds, key) => {
       if (base === k) return;
       meet(base);
-      (PL.FORM_INDEX[base] || []).filter(x => kinds.includes(x.key)).forEach(x => note(k, x.lemma, key === 'imps' ? key : `${x.key}.${key}`));
+      (PL.FORM_INDEX[base] || []).filter(x => kinds.includes(x.key)).forEach(x => note(k, x.lemma, `${x.key}.${key}`));
     };
     ADJ.forEach(([e, key]) => { const s = k.slice(0, k.length - e.length); if (k.endsWith(e) && s.length > 3 && /[ntc]$/.test(s)) from(`${s}y`, ['pp', 'pa'], key); });
     MEN.forEach(([re, y]) => { if (re.test(k)) from(k.replace(re, y), ['pp', 'pa'], 'v.NOM'); });
     VN.forEach(([e, key]) => { const s = k.slice(0, k.length - e.length); if (k.endsWith(e) && /[nc]i$/.test(s)) from(`${s}e`, ['vn'], key); });
     if (/[ńć]$/.test(k)) from(k.replace(/ń$/, 'nie').replace(/ć$/, 'cie'), ['vn'], 'pl.GEN');
-    if (/[nt]o$/.test(k)) from(k.replace(/o$/, 'y'), ['pp'], 'imps');
     if (/[sc]ku$/.test(k)) {       // po polsku
       const adj = k.replace(/u$/, 'i');
       meet(adj);

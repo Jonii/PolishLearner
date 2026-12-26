@@ -594,6 +594,7 @@ czerń	noun f	black, blackness	czarny	-	-
 czerpać	verb ipf	to draw, to get, to derive (from: z)	-	zaczerpnąć	-
 czerwiec	noun m3	June	-	-	-
 czerwono	adv	in red; red	czerwony	-	-
+czesać	verb ipf	to comb; (się) to comb one’s hair	-	uczesać	-
 czeski	adj	Czech	Czechy	-	-
 Częstochowa	noun f	Częstochowa (a city in Poland)	-	-	-
 częstotliwość	noun f	frequency	częsty	-	częstotliw|-ość
@@ -4721,6 +4722,7 @@ satelita	noun m2	satellite	-	-	-
 satelitarny	adj	satellite	satelita	-	-
 satysfakcja	noun f	satisfaction	-	-	-
 saudyjski	adj	Saudi, Saudi Arabian	-	-	-
+sauna	noun f	sauna	-	-	-
 sąd	noun m3	court (of law); judgement, opinion	-	-	-
 sądownictwo	noun n	judiciary, the courts	sądowy	-	-
 sądowy	adj	court-, judicial, legal	sąd	-	-
@@ -5135,6 +5137,7 @@ stereotyp	noun m3	stereotype	-	-	-
 sterować	verb ipf	to steer, to control	ster	-	-
 sterowanie	noun n	control	sterować	-	-
 stężenie	noun n	concentration (of a substance)	-	-	-
+stłuc	verb pf	to break, to smash (glass); (się) to get broken	tłuc	tłuc	s-:done|tłuc:smash
 stłumić	verb pf	to suppress, to stifle, to muffle	tłumić	tłumić	-
 sto	num	a hundred	-	-	-
 stocznia	noun f	shipyard	toczyć	-	s-:down|tocz:roll|-nia
@@ -5563,6 +5566,7 @@ tknąć	verb pf	to touch (at all)	-	-	-
 tkwić	verb ipf	to be stuck, to stay; to lie (in: w)	-	-	-
 tlen	noun m3	oxygen	-	-	-
 tło	noun n	background	-	-	-
+tłuc	verb ipf	to break, to smash (glass); to pound	-	stłuc	-
 tłum	noun m3	crowd	-	-	-
 tłumaczenie	noun n	translation; explanation	tłumaczyć	-	-
 tłumaczyć	verb ipf	to explain; to translate	tłumacz	wytłumaczyć	-
@@ -5744,6 +5748,7 @@ uczciwie	adv	honestly, fairly	uczciwy	-	-
 uczciwość	noun f	honesty	uczciwy	-	-
 uczciwy	adj	honest, fair	uczcić	-	-
 uczennica	noun f	pupil, student (a girl)	uczeń	-	ucz|-en|-nica:woman
+uczesać	verb pf	to comb; (się) to comb one’s hair	czesać	czesać	u-:done|czesać:comb
 uczestnictwo	noun n	participation	uczestnik	-	-
 uczestniczyć	verb ipf	to take part, to participate (in: w)	uczestnik	-	-
 uczestnik	noun m1	participant	-	-	-
@@ -6492,6 +6497,9 @@ wzrastać	verb ipf	to grow, to increase, to rise	wzrosnąć	wzrosnąć	-
 wzrok	noun m3	eyesight, sight; gaze	-	-	-
 wzrosnąć	verb pf	to grow, to increase, to rise	rosnąć	wzrastać	:up
 wzrost	noun m3	growth, increase; height (of a person)	wzrosnąć	-	-
+wzruszać	verb ipf	to move, to touch (somebody’s feelings); (się) to be moved	wzruszyć	wzruszyć	wz-:up|ruszać:move
+wzruszenie	noun n	emotion, being moved	wzruszyć	-	-
+wzruszyć	verb pf	to move, to touch (somebody’s feelings); (się) to be moved	ruszyć	wzruszać	wz-:up|ruszyć:move
 wzywać	verb ipf	to call, to summon; to urge	wezwać	wezwać	-
 zaakceptować	verb pf	to accept, to approve	akceptować	akceptować	-
 zaangażować	verb pf	to involve, to engage; (się) to get involved	angażować	angażować	-
@@ -6903,6 +6911,7 @@ zetrzeć	verb pf	to wipe off, to rub out; to grate	trzeć	ścierać	:off
 zewnątrz	prep	outside (in: na zewnątrz, z zewnątrz)	-	-	-
 zewnętrznie	adv	externally, outwardly	zewnętrzny	-	-
 zewnętrzny	adj	external, outer, outside	zewnątrz	-	-
+zezłościć	verb pf	to make angry; (się) to get angry (with: na)	złościć	złościć	ze-:done|złościć:make angry
 zezwalać	verb ipf	to permit, to allow	zezwolić	zezwolić	-
 zezwolenie	noun n	permit, licence	zezwolić	-	-
 zezwolić	verb pf	to permit, to allow	-	zezwalać	-
@@ -6957,6 +6966,7 @@ złamanie	noun n	fracture, break	złamać	-	-
 złapać	verb pf	to catch, to grab	łapać	łapać	-
 zło	noun n	evil, wrong, harm	zły	-	-
 złodziej	noun m1	thief	-	-	-
+złościć	verb ipf	to make angry; (się) to be angry (with: na)	złość	zezłościć	-
 złość	noun f	anger, spite	zły	-	-
 złośliwie	adv	maliciously, spitefully	złośliwy	-	-
 złośliwy	adj	malicious, spiteful; malignant	złość	-	-

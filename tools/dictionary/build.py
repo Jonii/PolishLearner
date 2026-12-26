@@ -35,7 +35,7 @@ UPPER = {'nom': 'NOM', 'gen': 'GEN', 'dat': 'DAT', 'acc': 'ACC', 'inst': 'INS', 
 # po_liczebniku: procent and not procentu, but only after a number, so only in the genitive plural.
 MARKED = ('po_liczebniku', 'char', 'rzad', 'daw', 'przest', 'arch', 'niepopr', 'gwar', 'reg', 'książk', 'pot', 'pogard', 'poet')
 MEN = ['m1', 'm2', 'm3']
-VERB = ('inf', 'fin', 'praet', 'impt', 'ger', 'pact', 'ppas', 'pcon', 'pant', 'bedzie')
+VERB = ('inf', 'fin', 'praet', 'impt', 'imps', 'ger', 'pact', 'ppas', 'pcon', 'pant', 'bedzie')
 # One word on the site, two in SGJP that decline differently: zamku of the castle, zamka of the lock.
 BOTH = {'zamek', 'klon', 'czoło'}
 # And where only one of them is meant, its genitive (nominative plural for names): the lion, not the Bulgarian lew.
@@ -149,13 +149,16 @@ def verb_cells(es):
         return form if any(fr(e[0]) for e in es if e[1].startswith(tag)) else []
 
     past, past1 = praet('sg', 'm1'), praet('sg', 'm1', True)
+    pp = used(g('ppas:sg:nom:m1'), 'ppas')
     return {
         'pres': [g(f'fin:{n}:{p}', f'bedzie:{n}:{p}') for n, p in persons],
         'imp': [g('impt:sg:sec'), g('impt:pl:pri'), g('impt:pl:sec')],
         'past': [past, praet('sg', 'f'), praet('sg', 'n'), praet('pl', 'm1'), praet('pl', 'f')],
-        'vn': used(g('ger:sg:nom'), 'ger'), 'pp': used(g('ppas:sg:nom:m1'), 'ppas'),
+        'vn': used(g('ger:sg:nom'), 'ger'), 'pp': pp,
         'pa': used(g('pact:sg:nom:m1'), 'pact'), 'ap': used(g('pcon'), 'pcon'),
         'past1': past1 if past1 != past else [],
+        # czekano: the site makes it from the participle (robiony, robiono) where there is one
+        'imps': [] if pp else used(g('imps'), 'imps'),
     }
 
 
@@ -163,7 +166,7 @@ def verb(word, es):
     v = verb_cells(es)
     if not any(v['pres']) and not any(v['past']):
         return None
-    groups = [v['pres'], v['imp'], v['past'], [v['vn']], [v['pp']], [v['pa']], [v['ap']], [v['past1']]]
+    groups = [v['pres'], v['imp'], v['past'], [v['vn']], [v['pp']], [v['pa']], [v['ap']], [v['past1']], [v['imps']]]
     stem = common_stem(word, [c for gr in groups for c in gr])
     text = '|'.join(' '.join(cell(stem, c) for c in gr) for gr in groups)
     pf = any('perf' in e[1].split(':') for e in es) and not any('imperf' in e[1].split(':') for e in es)
@@ -293,7 +296,7 @@ def main():
         if es and not passive(es):
             alone.add(word)
         v = verb_cells(es) if es else {}
-        extra = [f'{k}={"/".join(v[k])}' for k in ('vn', 'pp', 'pa', 'ap') if v.get(k) and k not in cells]
+        extra = [f'{k}={"/".join(v[k])}' for k in ('vn', 'pp', 'pa', 'ap', 'imps') if v.get(k) and k not in cells]
         if extra:
             fills.append(f'{word.replace(" ", "_")} {" ".join(extra)}')
 

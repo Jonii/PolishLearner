@@ -330,6 +330,8 @@
         }
         if (isVerb(r)) s += (gov ? -3 : verb || r.key === 'inf' ? 0.2 : 1.2) + (x.soleVerb && x.soleVerb(r) ? 2 : 0);
         if (isVerb(r) && nextUp && PL.norm(nextUp.t) === 'się') s += 2;
+        // stało się: happened; stało: stood
+        if (/ się$/.test(r.word) && x.readings.some(y => y.key === r.key && isVerb(y) && !/ się$/.test(y.word))) s += sieBy(words, i) ? 2.5 : -6;
         if (finite(r) && verb && verb.readings[0].key !== 'inf' && !words.slice(words.indexOf(verb) + 1, i).some(y => JOINS.test(PL.norm(y.t)))) s -= 2;      // Przypraw zupę solą
         // Łódź and łódź: a small letter is no city, a capital inside the sentence hardly a boat
         if (r.word && /^\p{Lu}/u.test(r.word)) s += /^\p{Lu}/u.test(x.t) ? (prev ? 2 : 0) : -3;
@@ -549,7 +551,7 @@
     const words = [];
     let gap = '';
     tokens.forEach(x => {
-      if (!/\p{L}/u.test(x.t) || /^[IVXL]{2,}$/.test(x.t)) { gap = x.t; return; }      // XIX wiek
+      if (!/\p{L}/u.test(x.t) || /^(?!li$|il$)[ivxl]{2,}$/i.test(x.t)) { gap = x.t; return; }      // XIX wiek
       x.readings = readingsOf(x.t);
       x.breaks = /[.,;:!?…()"„”\n/–—]| -|- /.test(gap);
       x.digits = /\d/.test(gap);      // 10 lat
@@ -584,8 +586,32 @@
       if (!near) return;
       near.sie = true;
       const r = near.readings[0], full = r.word && (PL.LEX[`${r.word} się`] || (PL.MEMBER[`${r.word} się`] || [])[0]);
-      if (full) r.m = full.m;
+      const rule = sieDoes(near, words);
+      if (full && rule !== 'SIE:one') r.m = full.m;
+      x.readings.unshift({ kind: 'little', word: 'się', m: rule === 'SIE:always' ? `goes with ${PL.norm(near.t)}` : (rule && PL.RULES[rule].eg) || 'oneself', does: rule || 'PRON:sie', beside: near.t, sure: true, score: 50 });
     });
+  }
+
+  // What się does beside this verb, as one of the rules about it; null where the sentence leaves it open.
+  let sieVerbs = null;      // myć → [SIE:self], from the sentences and pairs of those rules
+  function sieDoes(V, words) {
+    const r = V.readings[0], w = bare(r.word || ''), L = PL.LEX[w], [t, who, g] = (r.key || '').split('.');
+    if (!sieVerbs) {
+      sieVerbs = {};
+      PL.RULE_LIST.filter(rule => rule.about === 'się').forEach(rule => (PL.BY_RULE[rule.id] || []).filter(it => it.type === 'cloze' || it.nest === 'się').forEach(it => {
+        const v = bare(it.nest === 'się' ? it.word : it.lemma), list = sieVerbs[v] = sieVerbs[v] || [];
+        if (!list.includes(rule.id)) list.push(rule.id);
+      }));
+    }
+    if (/ się$/.test(r.word) || (L && /^\(się\)/.test(L.m))) return 'SIE:always';
+    const does = sieVerbs[w] || (L && (sieVerbs[bare(L.pair || '')] || sieVerbs[L.base])) || [], own = does.find(id => id !== 'SIE:one');
+    // mówi się, pisało się: he or it, and nobody there who could be meant
+    const at = words.indexOf(V), from = at - [...words.slice(0, at + 1)].reverse().findIndex(y => y.breaks), to = words.findIndex((y, k) => k > at && y.breaks);
+    const clause = words.slice(from > at ? 0 : from, to < 0 ? undefined : to);
+    const named = y => nominal(y.readings[0]) && caseIn(y.readings[0]) === 'NOM' && !(does.includes('SIE:one') && /^(to|co)$/.test(PL.norm(y.t)));      // Jak to się pisze?
+    if (who === '3sg' && (!g || g === 'n') && t !== 'imp' && !clause.some(named) && (!own || does.includes('SIE:one'))) return L && L.asp === 'pf' ? 'SIE:itself' : 'SIE:one';      // zrobiło się zimno
+    if (own === 'SIE:each' && !/pl$/.test(who || '') && !clause.some(y => y.had.gov && /^ze?$/.test(y.had.gov.word) && caseIn(y.readings[0]) === 'INS')) return null;      // zna się na tym
+    return own || null;
   }
 
   // Im dalej, tym gorzej: the further, the worse. Tym lepiej: so much the better.

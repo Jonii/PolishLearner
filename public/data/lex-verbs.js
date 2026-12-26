@@ -187,10 +187,10 @@ PL.verb('podróżować', { m: 'to travel', asp: 'impf', cls: 'v-uje',
   imp: 'podróżuj podróżujmy podróżujcie' });
 PL.verb('potrzebować', { m: 'to need', asp: 'impf', cls: 'v-uje',
   pres: 'potrzebuję potrzebujesz potrzebuje potrzebujemy potrzebujecie potrzebują', past: 'potrzebował potrzebowała potrzebowało potrzebowali potrzebowały' });
-PL.verb('interesować', { m: 'to interest (się: to be interested in)', asp: 'impf', cls: 'v-uje',
+PL.verb('interesować', { m: 'to interest; (się) to be interested (in)', asp: 'impf', cls: 'v-uje',
   pres: 'interesuję interesujesz interesuje interesujemy interesujecie interesują', past: 'interesował interesowała interesowało interesowali interesowały',
   imp: 'interesuj interesujmy interesujcie' });
-PL.verb('denerwować', { m: 'to annoy (się: to get nervous / annoyed)', asp: 'impf', cls: 'v-uje',
+PL.verb('denerwować', { m: 'to annoy; (się) to get nervous, to get annoyed', asp: 'impf', cls: 'v-uje',
   pres: 'denerwuję denerwujesz denerwuje denerwujemy denerwujecie denerwują', past: 'denerwował denerwowała denerwowało denerwowali denerwowały',
   imp: 'denerwuj denerwujmy denerwujcie' });
 PL.verb('rysować', { m: 'to draw', asp: 'impf', cls: 'v-uje',
@@ -229,7 +229,7 @@ PL.verb('widzieć', { m: 'to see', asp: 'impf', pair: 'zobaczyć', cls: 'v-isz',
   pres: 'widzę widzisz widzi widzimy widzicie widzą', past: 'widział widziała widziało widzieli widziały' });
 PL.verb('słyszeć', { m: 'to hear', asp: 'impf', pair: 'usłyszeć', cls: 'v-ysz',
   pres: 'słyszę słyszysz słyszy słyszymy słyszycie słyszą', past: 'słyszał słyszała słyszało słyszeli słyszały' });
-PL.verb('uczyć', { m: 'to teach (się: to learn)', asp: 'impf', pair: 'nauczyć', cls: 'v-ysz',
+PL.verb('uczyć', { m: 'to teach; (się) to learn', asp: 'impf', pair: 'nauczyć', cls: 'v-ysz',
   pres: 'uczę uczysz uczy uczymy uczycie uczą', past: 'uczył uczyła uczyło uczyli uczyły', imp: 'ucz uczmy uczcie' });
 PL.verb('tańczyć', { m: 'to dance', asp: 'impf', pair: 'zatańczyć', cls: 'v-ysz',
   pres: 'tańczę tańczysz tańczy tańczymy tańczycie tańczą', past: 'tańczył tańczyła tańczyło tańczyli tańczyły', imp: 'tańcz tańczmy tańczcie' });
@@ -256,6 +256,11 @@ PL.verb('siedzieć', { m: 'to sit, be sitting', asp: 'impf', cls: 'v-isz',
 PL.verb('stać', { m: 'to stand', asp: 'impf', cls: 'v-isz',
   pres: 'stoję stoisz stoi stoimy stoicie stoją', past: 'stał stała stało stali stały', imp: 'stój stójmy stójcie',
   note: 'Present *stoję, stoisz*; imperative *stój!* (stop!).' });
+PL.verb('stać się', { m: 'to happen; to become', asp: 'pf', pair: 'stawać się', cls: 'v-esz',
+  pres: 'stanę staniesz stanie staniemy staniecie staną', past: 'stał stała stało stali stały', imp: 'stań stańmy stańcie', vn: 'stanie',
+  note: 'A different verb from *stać* (to stand), although the past looks the same: *Co się stało?* (what happened?), *Stał się sławny* (he became famous).' });
+PL.verb('stawać się', { m: 'to become, be becoming', asp: 'impf', pair: 'stać się', cls: 'v-aje',
+  pres: 'staję stajesz staje stajemy stajecie stają', past: 'stawał stawała stawało stawali stawały', imp: 'stawaj stawajmy stawajcie', vn: 'stawanie' });
 PL.verb('bać się', { m: 'to be afraid', asp: 'impf', cls: 'v-isz',
   pres: 'boję boisz boi boimy boicie boją', past: 'bał bała bało bali bały', imp: 'bój bójmy bójcie',
   note: 'Always with *się*: *boję się* (I am afraid), *nie bój się!* (don’t be afraid!). Takes the genitive: *boję się psa*.' });

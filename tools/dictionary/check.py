@@ -23,7 +23,7 @@ CASE = {'NOM': 'nom', 'GEN': 'gen', 'DAT': 'dat', 'ACC': 'acc', 'INS': 'inst', '
 PERSON = {'1': 'pri', '2': 'sec', '3': 'ter'}
 # slot of an adjective or a past tense → number, genders
 SLOT = {'m': ('sg', ('m1', 'm2', 'm3')), 'f': ('sg', ('f',)), 'n': ('sg', ('n',)), 'v': ('pl', ('m1',)), 'p': ('pl', ('m2', 'm3', 'f', 'n'))}
-TAG = {'vn': 'ger:sg:nom', 'pp': 'ppas:sg:nom:m', 'pa': 'pact:sg:nom:m', 'ap': 'pcon', 'inf': 'inf'}
+TAG = {'vn': 'ger:sg:nom', 'pp': 'ppas:sg:nom:m', 'pa': 'pact:sg:nom:m', 'ap': 'pcon', 'inf': 'inf', 'imps': 'imps'}
 # SGJP has these under another word …
 UNDER = {
     'wszyscy': ['wszystek'], 'pieniądze': ['pieniądz'], 'pełen': ['pełny'], 'ona': ['on'], 'ono': ['on'], 'oni': ['on'], 'one': ['on'],

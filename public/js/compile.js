@@ -128,6 +128,7 @@
   function compileCloze(rule, d) {
     const b = parseBlank(d.s);
     if (!b) { PL.warn(`${rule}: no {blank} in "${d.s}"`); return; }
+    [d.lem, d.cue].forEach(w => { if (w && !PL.LEX[bare(w)] && !PL.LEX[w]) PL.openWord(w); });      // the dictionary may have it
     const alt = b.alt.concat(d.alt || []);
     const it = {
       type: 'cloze', fmt: 'type', rule,
@@ -139,8 +140,8 @@
     if (d.q) it.q = d.q;
     validateCloze(it, d);
     otherReadings(it);
-    // Film kończy się = Film się kończy. Only the start of a sentence is closed to się.
-    if (b.pre.trim()) [it.a].concat(it.alt).forEach(w => { const m = /^(\S+) (\S+)$/.exec(w); if (m && [m[1], m[2]].some(x => /^(się|sobie)$/.test(x))) it.alt.push(`${m[2]} ${m[1]}`); });
+    // Film kończy się = Film się kończy. Only the start of a sentence is closed to się, and the place after nie.
+    if (b.pre.trim() && !/(^|\s)nie\s*$/i.test(b.pre)) [it.a].concat(it.alt).forEach(w => { const m = /^(\S+) (\S+)$/.exec(w); if (m && [m[1], m[2]].some(x => /^(się|sobie)$/.test(x))) it.alt.push(`${m[2]} ${m[1]}`); });
     addItem(it);
     return it;
   }
@@ -311,8 +312,9 @@
     if (!form || it.type === 'say' || it.type === 'meaning' || it.type === 'respond') return null;
     if (memberOf(it)) return PL.parts(form, { nest: it.nest, member: it.member, lemma: lemmaOf(it), key: cellOf(it) });
     const [, before = '', w, after = ''] = /^((?:się|sobie) (?:nie )?|byle )?(.+?)( (?:się|sobie))?$/.exec(form);
-    const aside = t => (t ? [{ t, r: 'aside', g: t === 'byle ' ? PL.AFFIX.byle : '' }] : []);
-    return aside(before).concat(PL.parts(w, { lemma: lemmaOf(it), key: it.ipf ? null : cellOf(it), eg: endingSense(it) }), aside(after));
+    const rule = PL.RULES[it.rule];
+    const aside = t => (t ? [{ t, r: 'aside', g: t === 'byle ' ? PL.AFFIX.byle : rule.about && /się/.test(t) ? rule.eg : '' }] : []);
+    return aside(before).concat(PL.parts(w, { lemma: lemmaOf(it), key: it.ipf ? null : cellOf(it), eg: rule.about ? '' : endingSense(it) }), aside(after));
   }
 
   // A meaning short enough to stand under a word: 'to go (on foot), walk — now' → 'to go (on foot)'.
@@ -334,6 +336,13 @@
   // reading Polish, knowing the word "accusative" is not.
   const nominal = L => L.pos === 'noun' || L.pos === 'pron' || L.pos === 'adj';
 
+  // Of an answer in several words the one with forms; the rest goes back into the sentence: Dawno się nie |widzieliśmy|!
+  function formOnly(src, L) {
+    const words = src.a.split(' '), i = words.length > 1 ? words.findIndex(w => keysOf(L.lemma, w).length) : -1;
+    if (i < 0) return { pre: src.pre, word: src.a, post: src.post };
+    return { pre: src.pre + words.slice(0, i).map(w => `${w} `).join(''), word: words[i], post: words.slice(i + 1).map(w => ` ${w}`).join('') + src.post };
+  }
+
   function genReading() {
     ITEMS.filter(it => it.type === 'cloze' && it.hand).forEach(src => {
       const L = PL.LEX[src.lemma], rule = PL.RULES[src.rule];
@@ -342,15 +351,16 @@
         fmt: 'choice', rule: src.rule, src: src.id, pre: src.pre, word: src.a, post: src.post,
         tr: src.tr, lemma: src.lemma, note: src.note, c: src.c, num: src.num,
       };
-      if (rule.why && nominal(L)) {
+      if (rule.why && (nominal(L) || rule.about)) {
         const wrong = rule.not.map(id => PL.RULES[id] && PL.RULES[id].why).filter(Boolean);
         if (wrong.length < 3) PL.warn(`${rule.id}: needs 3+ rules with reasons in "not"`);
-        addItem({ type: 'why', ...shared, a: rule.why, opts: wrong, idCase: caseOf(src), q: `What is *${src.a}* doing here?` });
+        addItem({ type: 'why', ...shared, a: rule.why, opts: wrong, idCase: caseOf(src), q: `What is *${rule.about || src.a}* doing here?` });
       } else if (src.module === 'verbs' && L.pos === 'verb') {
         const keys = keysOf(L.lemma, src.a);
         const senses = [...new Set(keys.map(k => PL.formSense(L, k)))];
         if (senses.length !== 1 || keys[0] === 'inf') return;
-        addItem({ type: 'sense', ...shared, a: senses[0], idKey: keys[0], q: `What does the form *${src.a}* tell you?` });
+        const only = formOnly(src, L);
+        addItem({ type: 'sense', ...shared, ...only, a: senses[0], idKey: keys[0], q: `What does the form *${only.word}* tell you?` });
       }
     });
   }
@@ -380,19 +390,20 @@
       let rule = null;
       if (L.pos === 'noun' && nounRule) rule = nounRule.id;
       if (L.pos === 'verb') rule = (L.base && pverbRule) ? pverbRule.id : (verbRule ? verbRule.id : null);
-      if (!rule || !nontrivial(src.a, L.lemma)) return;
-      const key = `${PL.norm(src.a)}>${L.lemma}`;
+      const { pre, word, post } = formOnly(src, L);
+      if (!rule || !nontrivial(word, L.lemma)) return;
+      const key = `${PL.norm(word)}>${L.lemma}`;
       if (seen.has(key)) return;   // one item per form is plenty
       seen.add(key);
       // Reflexive verbs: accept the dictionary entry with or without "się".
       const alt = [];
       if (/ się$/.test(L.lemma)) alt.push(L.lemma.replace(/ się$/, ''));
-      else if (L.pos === 'verb' && /\bsię\b/.test(src.pre + src.post)) alt.push(L.lemma + ' się');
+      else if (L.pos === 'verb' && ` ${PL.norm(pre + post)} `.includes(' się ')) alt.push(L.lemma + ' się');
       addItem({
         type: 'lemma', fmt: 'type', rule, src: src.id,
-        pre: src.pre, word: src.a, post: src.post, tr: src.tr, c: caseOf(src), num: src.num,
+        pre, word, post, tr: src.tr, c: caseOf(src), num: src.num,
         a: L.lemma, alt, lemma: L.lemma,
-        q: `Which dictionary word is *${src.a}* a form of?`,
+        q: `Which dictionary word is *${word}* a form of?`,
         note: L.note || '',
       });
     });

@@ -69,6 +69,8 @@ const Practice = (() => {
     // While the meaning is being asked, only the root is explained.
     const rootOnly = () => UI.apart(parts.map(p => (p.r === 'root' ? p : { ...p, g: '' })));
     const mark = () => `<span class="mark">${UI.word(parts)}</span>`;
+    // "What is się doing here?" underlines that word and not the verb beside it.
+    const about = w => it.word.split(' ').map(t => (norm(t) === w ? `<span class="mark"><span class="w">${esc(t)}</span></span>` : esc(t))).join(' ');
     switch (it.type) {
       case 'cloze': return UI.sentence(it, done ? open() : blank(it));
       case 'build': return done ? open() : blank(it, 'wide');
@@ -78,7 +80,7 @@ const Practice = (() => {
         const w = done ? open() : rootOnly();
         return it.ctx ? UI.sentence(it, w) : w;
       }
-      case 'why': case 'sense': return UI.sentence(it, done ? open() : mark());
+      case 'why': case 'sense': return UI.sentence(it, done ? open() : PL.RULES[it.rule].about ? about(PL.RULES[it.rule].about) : mark());
       case 'lemma': {
         const line = it.root ? '' : UI.sentence(it, done ? open() : mark());
         const from = `<span class="from">${it.root ? (done ? open() : mark()) : pl(it.word)} <span class="says">${it.root ? 'is built from' : 'is a form of'}</span> ${
@@ -254,6 +256,8 @@ const Practice = (() => {
 
   /* ── What the wrong answer would have meant ── */
 
+  const hasSie = s => /(^| )się( |$)/.test(norm(s));
+
   const colour = (form, lemma, key) => UI.word(PL.parts(form, { lemma, key }));
   const meansLine = m => `${UI.member(m)} is ‘${esc(PL.brief(m.m))}’.`;
 
@@ -285,6 +289,7 @@ const Practice = (() => {
     PL.meet(v);      // the dictionary may know the word
     const hits = PL.FORM_INDEX[v] || [], L = lexOf(it);
     const own = L && hits.filter(h => h.lemma === L.lemma);
+    if (own && own.length && hasSie(it.a) && !hasSie(v)) return `Without ${pl('się')} it is ${UI.link(L.lemma)}, ${esc(PL.brief(L.m))}.`;
     if (own && own.length) {
       const labels = [...new Set(own.map(h => PL.formLabel(L, h.key)))].slice(0, 2);
       return `${colour(value.trim(), L.lemma, own[0].key)} is the ${esc(labels.join(' or '))}.`;
@@ -300,6 +305,10 @@ const Practice = (() => {
   function wrongReason(value) {
     const { it, rule } = cur, L = lexOf(it), key = PL.cellOf(it) || '';
     const other = rule.not.map(id => PL.RULES[id]).find(r => r.why === value);
+    if (rule.about && other) {
+      const eg = PL.BY_RULE[other.id].find(x => x.type === 'cloze');
+      return eg ? `That is what it does in ${pl(eg.pre + eg.a + eg.post)}` : 'Not this one.';
+    }
     const cell = other && key.replace(/[A-Z]+$/, other.kind);
     const form = cell && L.forms[cell] && L.forms[cell][0];
     if (!form) return 'Not this one.';
