@@ -42,7 +42,7 @@ const Ask = (() => {
 
   // draw(data, by) returns HTML for a checked answer; without it the text is shown as it is being written.
   // Resolves to the answer { raw, model, cost }, or null if nothing came of it.
-  async function run(box, q, { waiting = 'Claude is thinking', draw } = {}) {
+  async function run(box, q, { waiting = 'Claude is thinking', then = 'Claude is checking', draw } = {}) {
     const stop = new AbortController();
     box.innerHTML = `<div class="said" hidden></div>
       <p class="soft waiting" role="status">${esc(waiting)}<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> <button class="quiet" type="button">Stop</button></p>`;
@@ -52,8 +52,15 @@ const Ask = (() => {
     try {
       const a = await Claude.ask({ ...q, signal: stop.signal, onText: q.schema ? null : t => write(prose(t)) });
       const answer = { raw: q.schema ? a.data : a.text, model: a.model, cost: a.cost };
+      let made = q.clean ? q.clean(answer.raw) : answer.raw;
+      for (let p = q.next && q.next(made); p; p = p.next && p.next(made)) {      // a second question about the first answer
+        wait.firstChild.data = then;
+        const b = await Claude.ask({ ...p, signal: stop.signal });
+        answer.cost += b.cost;
+        made = p.clean(b.data);
+      }
       wait.remove();
-      if (draw) draw(q.clean ? q.clean(answer.raw) : answer.raw, answer);
+      if (draw) draw(made, answer);
       else write(prose(answer.raw) + signed(answer));
       return answer;
     } catch (e) {

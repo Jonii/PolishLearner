@@ -222,6 +222,29 @@ test('a new card is taken only if the site itself can vouch for it', () => {
   assert.equal(Tutor.fits(PL.RULES['LOC:w-na'], { cue: 'góry', sentence: 'Rodzice są w {górach}.', translation: 'My parents are in the mountains.' }).cue, 'góra');
 });
 
+test('new sentences are solved once more without the answers, and only what comes out the same stays', () => {
+  const q = Tutor.sentences(PL.RULES['GEN:negation'], { n: 4, fresh: ['parasol'] });
+  assert.match(q.user, /no sentence of the website has yet: parasol\./);
+  const card = (cue, sentence, translation, sure = true) => ({ cue, sentence, translation, sure });
+  const first = q.clean({ cards: [
+    card('parasol', 'Znowu nie wzięłaś {parasola}!', 'You didn’t take an umbrella again! (to a woman)'),
+    card('brat', 'Nie widziałam wczoraj {brata}.', 'I didn’t see my brother yesterday.'),
+    card('klucz', 'Nie mogę znaleźć {kluczem}.', 'I can’t find the key.'),
+    card('mleko', 'W lodówce nie ma {mleka}.', 'There’s no milk in the fridge.', false),
+  ] });
+  assert.equal(first.cards.length, 2);
+  assert.equal([...first.out].map(o => o.why).join(' | '), 'the reader sees another case in it: sg.INS | its author was not certain');
+  const blind = q.next(first);
+  assert.match(blind.user, /1 {2}Znowu nie wzięłaś ___! \| parasol \| You didn’t/);
+  assert.ok(!/parasola|brata/.test(blind.user), 'the answers are not in the question');
+  const v = (n, forms, more = {}) => ({ n, forms, natural: true, same: true, why: null, ...more });
+  const kept = solved => { const d = blind.clean({ solved }); return `${d.cards.map(c => c.s).join(' ')} / ${d.out.slice(2).map(o => o.why).join(' ')} / ${d.left}`; };
+  assert.equal(kept([v(1, ['parasola']), v(2, ['brata', 'braci', 'bratem', 'siostry'])]), 'Znowu nie wzięłaś {parasola}! Nie widziałam wczoraj {brata|braci|bratem}. /  / 2', 'other forms of the word are right too, other words are not taken');
+  assert.equal(kept([v(1, ['parasol']), v(2, ['brata'], { natural: false, why: 'odd' })]), ' / solved with parasol people would not say it: odd / 4');
+  assert.equal(kept([v(1, ['Parasola'], { same: false })]), ' / the translation says something else nobody solved it / 4');
+  assert.equal(q.next({ cards: [] }), null, 'nothing left to solve');
+});
+
 test('a conversation: the mistakes in the new line, then an answer to it', () => {
   const lines = Array.from({ length: 30 }, (_, i) => ({ by: i % 2 ? 'you' : 'claude', t: `Linia ${i}.` }));
   const q = Tutor.turn({ scene: 'A bakery.', lines, text: 'Poproszę dwa bułka i bread.' });

@@ -24,6 +24,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const { content } = require('./load');
+const { onPaper, connect } = require('./paper');
 
 const store = {};
 const { PL, ctx } = content({ extra: ['js/claude.js', 'js/tutor.js'], store, globals: { TextDecoder, fetch, setTimeout } });
@@ -102,11 +103,21 @@ const CASES = {
   'story-free': { q: () => Tutor.story({ rules: ['DAT:feel', 'PAST:e-a', 'SIE:feel'], pick: 0.18 }), look: d => [...polish(d.text), ...(d.lines.length < 6 || d.lines.length > 9 ? [`? ${count(d.lines.length, 'sentence')}`] : [])] },
   'cards-negation': { q: () => Tutor.sentences(PL.RULES['GEN:negation'], { known: ['parasol', 'śniadanie', 'pomysł'] }), look: d => [...(d.left ? [`? ${count(d.left, 'card')} did not hold up`] : []), ...d.cards.flatMap(c => polish(c.s.replace(/\{([^|}]*)[^}]*\}/, '$1')))] },
   'cards-place': { q: () => Tutor.sentences(PL.RULES['LOC:w-na']), look: d => [...(d.left ? [`? ${count(d.left, 'card')} did not hold up`] : []), ...d.cards.flatMap(c => polish(c.s.replace(/\{([^|}]*)[^}]*\}/, '$1')))] },
+  // solved blind: the first is fine; the second fits a woman as well; the others must not become cards
+  'cards-blind': { q: () => Tutor.solve({ cards: [
+    { cue: 'kawa', s: 'Nie piję {kawy} po południu.', t: 'I don’t drink coffee in the afternoon.' },
+    { cue: 'być', s: '{Byłem} wczoraj w kinie.', t: 'I was at the cinema yesterday.' },
+    { cue: 'szkoła', s: 'Dzieci idą do {szkoły}.', t: 'The children are coming back from school.' },
+    { cue: 'prysznic', s: 'Codziennie rano robię {prysznic}.', t: 'I have a shower every morning.' },
+    { cue: 'lekarz', s: 'Mój brat jest {lekarza}.', t: 'My brother is a doctor.' },
+  ] }), look: d => [
+    ...(d.cards.length === 2 && /kawy/.test(d.cards[0].s) ? [] : [`! kept ${d.cards.map(c => c.s).join(' ')}`]),
+    ...(d.cards.some(c => /\{Byłem\|Byłam\}/.test(c.s)) ? [] : ['! a woman could say it too']),
+  ] },
 };
 
-/* ── A question on paper, an answer on paper ── */
+/* ── Answers a person can read ── */
 
-const onPaper = q => `=== WHO YOU ARE ===\n${q.system}\n\n=== THE QUESTION ===\n${q.user}\n\n=== THE ANSWER ===\n${q.schema ? `One JSON object of this shape, and nothing else:\n${JSON.stringify(q.schema, null, 1)}` : 'Plain text, and nothing else.'}\n`;
 
 // Something a person can read: fixes, lines and lists instead of JSON.
 function readable(d) {
@@ -114,7 +125,7 @@ function readable(d) {
   const one = v => (v === null || v === undefined || v === '' ? '–' : Array.isArray(v) ? v.map(one).join(' + ') : typeof v !== 'object' ? String(v)
     : v.now !== undefined && v.was !== undefined ? `${v.was} → ${v.now || '(nothing)'} [${v.kind}, ${v.rule || 'no rule'}]\n      nudge: ${v.hint}\n      why: ${v.why}`
       : v.t && v.r ? `${v.t} (${v.r}${v.g ? `, ${v.g}` : ''})` : v.after ? v.en : v.token ? `${v.token.t}: ${v.base}, ${v.means}, ${v.form}; ${one(v.pieces)}${v.sure ? '' : ' (not sure)'}`
-        : v.words && v.text ? `${v.words.map(x => x.t).join(' ')}: ${v.text}` : v.s ? `${v.cue}: ${v.s} = ${v.t}` : Object.values(v).map(one).join(' = '));
+        : v.words && v.text ? `${v.words.map(x => x.t).join(' ')}: ${v.text}` : v.s ? (v.why ? `${v.s} (${v.why})` : `${v.cue}: ${v.s} = ${v.t}`) : Object.values(v).map(one).join(' = '));
   return Object.entries(d).filter(([k]) => !['words', 'text'].includes(k) || typeof d[k][0] === 'object')
     .map(([k, v]) => (Array.isArray(v) && k !== 'pieces' ? `${k}:${v.length ? v.map(x => `\n    ${one(x)}`).join('') : ' none'}` : `${k}: ${one(v)}`)).join('\n  ');
 }
@@ -159,9 +170,7 @@ function readAnswers(dir) {
 }
 
 async function live(dir) {
-  const key = process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN;
-  if (!key) { console.error('Set ANTHROPIC_API_KEY first (or ANTHROPIC_AUTH_TOKEN, from `ant auth print-credentials --access-token`).'); process.exit(1); }
-  Claude.set({ key, model: option('model', 'claude-opus-5-6'), limit: +option('limit', 1) });
+  connect(Claude, { model: option('model', 'claude-opus-5-6'), limit: +option('limit', 1) });
   fs.mkdirSync(dir, { recursive: true });
   const answers = {};
   // The first question alone, so that the others find its opening in the cache; then four at a time.

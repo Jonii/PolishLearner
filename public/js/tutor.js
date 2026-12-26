@@ -13,7 +13,7 @@
      Tutor.word(w, sentence)     a page about a word the dictionary lacks
      Tutor.card(card, asked)     a question about an exercise
      Tutor.check(text, about)    what the learner wrote
-     Tutor.sentences(rule)       new cards for a rule
+     Tutor.sentences(rule)       new cards for a rule; its `next` is the question that has them solved blind
      Tutor.story(wishes)         a short text to read, with the rules that need practice
      Tutor.turn(talk)            the next line of a conversation in Polish, and what was wrong in the learner's
 
@@ -343,7 +343,8 @@ Give a short title, and the text sentence by sentence, each with a natural Engli
   // Rules whose cards are sentences with a word to put into the right form.
   const canGrow = R => R.count > 0 && !/^(SW|ROOT|LEM):/.test(R.id) && (PL.BY_RULE[R.id] || []).some(it => it.type === 'cloze' && it.hand);
 
-  function sentences(R, { n = 6, known = [] } = {}) {
+  // known: words to come back to; fresh: common words that the site has no sentence with (tools/grow.js)
+  function sentences(R, { n = 6, known = [], fresh = [] } = {}) {
     const ours = (PL.BY_RULE[R.id] || []).filter(it => it.type === 'cloze' && it.hand);
     const line = it => `${it.cue} | ${it.pre}{${[it.a, ...it.alt].join('|')}}${it.post} | ${it.tr}`;
     return question({
@@ -361,7 +362,7 @@ Each exercise is a sentence with one word missing. The learner sees the dictiona
 - Only one answer can be right. If a second one is just as good, put it behind a bar: {a|b}.
 - The translation settles what the sentence leaves open: who speaks, one or many, once or often. “(a woman speaking)” or “(to a friend)” may stand behind it.
 - Mix the words: different cues, genders, persons, singular and plural, and also words that change their stem. Common words.
-${known.length ? `- Words the learner has met lately: ${known.join(', ')}. Use some of them.\n` : ''}`,
+${known.length ? `- Words the learner has met lately: ${known.join(', ')}. Use some of them.\n` : ''}${fresh.length ? `- Common words that no sentence of the website has yet: ${fresh.join(', ')}. About half of your sentences should bring one of them in, as the missing word or beside it. Take those that come naturally and leave the others.\n` : ''}`,
       schema: obj({
         cards: list(obj({
           cue: str('dictionary form of the missing word'),
@@ -370,33 +371,95 @@ ${known.length ? `- Words the learner has met lately: ${known.join(', ')}. Use s
           sure: yes('are you certain that the sentence is natural and that no other form fits?'),
         })),
       }),
+      // { cards, out: [{ s, why }], left: how many of them } — and then somebody has to solve them.
       clean(d) {
-        const cards = d.cards.filter(c => c.sure).map(c => fits(R, c)).filter(Boolean);
-        return { cards, left: d.cards.length - cards.length };
+        const seen = [], twin = card => seen.some(x => x.card && x.card.cue === card.cue && alike(PL.parseBlank(x.card.s), PL.parseBlank(card.s)) > 0.7);
+        d.cards.forEach(c => {
+          const x = c.sure ? tried(R, c) : { why: 'its author was not certain' };
+          seen.push({ s: squash(c.sentence), ...(x.card && twin(x.card) ? { why: 'too close to another of them' } : x) });
+        });
+        return sorted(seen);
+      },
+      next: d => (d.cards.length ? solve(d) : null),
+    });
+  }
+
+  const sorted = seen => { const out = seen.filter(x => !x.card).map(({ s, why }) => ({ s, why })); return { cards: seen.filter(x => x.card).map(x => x.card), out, left: out.length }; };
+
+  // The new sentences once more, with the word missing, for a reader who does not see the answers. A card stays if
+  // that reader finds the same form, would say the sentence, and reads in it what the translation says. Another form
+  // that is just as right is accepted from then on.
+  function solve({ cards, out = [] }) {
+    const blanks = cards.map(c => PL.parseBlank(c.s));
+    return question({
+      user: `Sentences with one word missing, written for learners of Polish. Nobody has checked them yet. After each comes the dictionary form of the missing word, and what the whole sentence is meant to say.
+
+${cards.map((c, i) => `${i + 1}  ${blanks[i].pre}___${blanks[i].post} | ${c.cue} | ${c.t}`).join('\n')}
+
+Solve them. Give for each
+- n: its number.
+- forms: every form of the given word that a careful native speaker would accept in the gap when the sentence is meant to say just this; the most natural one first. Empty if none fits.
+- natural: would people say this sentence? Judge it as an editor: collocation, aspect, word order, register.
+- same: does the sentence say what the translation says?
+- why: a few words if you had to say no to one of these, or null.`,
+      schema: obj({
+        solved: list(obj({
+          n: int('the number of the sentence'),
+          forms: list(str('one form of the word')),
+          natural: yes('false if people would not say it like that'),
+          same: yes('false if the translation says something else'),
+          why: maybe('what is wrong, or null'),
+        })),
+      }),
+      clean(d) {
+        const seen = cards.map((c, i) => {
+          const v = d.solved.find(x => x.n === i + 1), b = blanks[i], forms = v ? v.forms.map(f => PL.norm(squash(f))) : [];
+          const no = why => ({ s: c.s, why: v && v.why ? `${why}: ${squash(v.why)}` : why });
+          if (!v) return no('nobody solved it');
+          if (!v.natural) return no('people would not say it');
+          if (!v.same) return no('the translation says something else');
+          if (!forms.includes(PL.norm(b.a))) return no(forms.length ? `solved with ${forms.join(', ')}` : 'nothing fits');
+          const mine = [b.a, ...b.alt].map(PL.norm), more = forms.filter(f => !mine.includes(f) && PL.keysOf(c.cue, f).length);
+          const as = f => (/^\p{Lu}/u.test(b.a) ? f[0].toUpperCase() + f.slice(1) : f);      // at the start of a sentence
+          return { card: { ...c, s: `${b.pre}{${[b.a, ...b.alt, ...more.map(as)].join('|')}}${b.post}` } };
+        });
+        const { cards: kept, out: fell } = sorted(seen);
+        return { cards: kept, out: [...out, ...fell], left: out.length + fell.length };
       },
     });
   }
 
-  // Is it a sound card for this rule? The answer has to be a form of its word in the site's own tables, and
-  // the reader, given the whole sentence, has to see it the same way.
-  function fits(R, c) {
-    const b = PL.parseBlank(squash(c.sentence));
+  // How much of the shorter sentence is in the longer one, 0 to 1.
+  const wordsIn = s => new Set(PL.norm(typeof s === 'string' ? s : s.pre + s.a + s.post).match(/\p{L}+/gu) || []);
+  function alike(a, b) { const x = wordsIn(a), y = wordsIn(b); return [...x].filter(w => y.has(w)).length / Math.min(x.size, y.size); }
+
+  // Is it a sound card for this rule? The answer has to be a form of its word in the site's own tables, the reader,
+  // given the whole sentence, has to see it the same way, and the proofreader must have nothing against it.
+  // Returns { card } or { why }.
+  function tried(R, c) {
+    const b = PL.parseBlank(squash(c.sentence)), no = why => ({ why });
     let cue = squash(c.cue);
-    if (!b || !c.translation || /\s/.test(b.a) || /[{}|]/.test(b.pre + b.post)) return null;
+    if (!b || !c.translation || /\s/.test(b.a) || /[{}|]/.test(b.pre + b.post)) return no('not a sentence with one word missing');
     let L = PL.LEX[bare(cue)] || PL.openWord(bare(cue));
     // “góry” for the mountains: the site has them under *góra*
     if (!L) { L = PL.lemmasOf(cue).map(l => PL.LEX[l]).find(x => x && PL.keysOf(x.lemma, b.a).length); cue = L ? L.lemma : cue; }
-    if (!L || !PL.keysOf(L.lemma, b.a).length) return null;
+    if (!L) return no(`the site has no table for ${cue}`);
+    if (!PL.keysOf(L.lemma, b.a).length) return no(`${b.a} is not a form of ${cue}`);
     const text = `${b.pre}${b.a}${b.post}`, own = `${b.pre}{${[b.a, ...b.alt].join('|')}}${b.post}`;
-    if (PL.ITEMS.some(it => it.type === 'cloze' && `${it.pre}${it.a}${it.post}` === text)) return null;
+    if (PL.ITEMS.some(it => it.type === 'cloze' && `${it.pre}${it.a}${it.post}` === text)) return no('the site has this sentence');
+    const near = (PL.BY_RULE[R.id] || []).find(it => it.type === 'cloze' && PL.norm(it.a) === PL.norm(b.a) && alike(it, text) > 0.7);
+    if (near) return no(`too close to “${near.pre}${near.a}${near.post}”`);
     let at = 0;
-    const here = PL.analyze(text).tokens.find(x => { const from = at; at += x.t.length + (x.dot || '').length; return x.readings && from >= b.pre.length; });
-    if (!here || !here.readings[0].sure || bare(here.readings[0].word) !== bare(L.lemma)) return null;
+    const read = PL.analyze(text), here = read.tokens.find(x => { const from = at; at += x.t.length + (x.dot || '').length; return x.readings && from >= b.pre.length; });
+    if (!here || !here.readings[0].sure || bare(here.readings[0].word) !== bare(L.lemma)) return no(`the reader takes ${b.a} for a form of ${here ? here.readings[0].word : 'nothing'}`);
     // A rule about a case: the answer has to stand in that case.
     const cell = here.readings[0].slot || here.readings[0].key || '';
-    if (R.kind && PL.CASES.includes(R.kind) && !cell.endsWith(R.kind)) return null;
-    return { rule: R.id, cue, s: own, t: squash(c.translation) };
+    if (R.kind && PL.CASES.includes(R.kind) && !cell.endsWith(R.kind)) return no(`the reader sees another case in it: ${cell || 'none'}`);
+    const [odd] = PL.proof(read);
+    if (odd) return no(`the proofreader stumbles at “${odd.x.t}”${odd.now ? ` and would write “${odd.now}”` : ''}`);
+    return { card: { rule: R.id, cue, s: own, t: squash(c.translation) } };
   }
+  const fits = (R, c) => tried(R, c).card || null;
 
-  return { read, word, card, check, turn, story, inPlace, sentences, fits, canGrow, sentencesOf, pieces, about, LONGEST, LONGEST_LINE, set speaksFinnish(fn) { speaksFinnish = fn; } };
+  return { read, word, card, check, turn, story, inPlace, sentences, solve, tried, fits, canGrow, sentencesOf, pieces, about, LONGEST, LONGEST_LINE, set speaksFinnish(fn) { speaksFinnish = fn; } };
 })();

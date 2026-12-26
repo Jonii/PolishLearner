@@ -83,11 +83,12 @@ const Rules = (() => {
     const r = PL.RULES[button.dataset.more], box = button.closest('.grown'), again = button.parentElement.outerHTML;
     await Ask.run(box, Tutor.sentences(r, { known: SRS.lately() }), {
       waiting: 'Claude is writing',
+      then: 'Claude is solving them without seeing the answers',
       draw(d, by) {
         const made = SRS.addOwn(d.cards.map(c => ({ ...c, from: 'claude' }))), n = made.length, said = box.firstElementChild;
         said.hidden = false;
-        said.innerHTML = `<p>${!n ? 'None of the new sentences held up when the site checked them.' : `${n === 1 ? 'One new sentence is' : `${n} new sentences are`} among the cards of this rule now.`}
-          ${n && d.left ? `${d.left === 1 ? 'Another one' : `${d.left} others`} did not hold up when the site checked ${d.left === 1 ? 'it' : 'them'}.` : ''}</p>
+        said.innerHTML = `<p>${!n ? 'None of the new sentences held up when they were checked.' : `${n === 1 ? 'One new sentence is' : `${n} new sentences are`} among the cards of this rule now.`}
+          ${n && d.left ? `${d.left === 1 ? 'Another one' : `${d.left} others`} did not hold up when ${d.left === 1 ? 'it was' : 'they were'} checked.` : ''}</p>
           ${n ? `<details><summary>See ${n === 1 ? 'it' : 'them'} now, with the answers</summary><ul class="examples">${made.map(it => `<li><span class="pl" lang="pl">${UI.sentence(it, answerIn(it))}</span> <span class="soft">${esc(it.tr)}</span></li>`).join('')}</ul></details>` : ''}${Ask.signed(by)}`;
       },
     });
