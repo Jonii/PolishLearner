@@ -50,6 +50,10 @@ UNDER = {'przysiąc': 'przysięgnąć'}
 TAGS = {'noun': 'subst', 'verb': VERB, 'adj': 'adj', 'adv': 'adv', 'num': 'num', 'prep': 'prep'}
 # but these come second: moreli, pomarańczy
 SECOND = {'morel', 'pomarańcz', 'susz', 'col', 'kol'}
+# Men with a second plural, the one things have, that people use as much or more: chłopaki next to chłopacy, anioły next to
+# aniołowie. SGJP calls it "depreciative". With THINGS it is the accusative as well: grafiki, rotas; urodziła bliźniaki.
+AS_THINGS = {'chłopak', 'anioł', 'diabeł', 'ziomek', 'głupek', 'gigant', 'mięczak', 'błazen', 'cham', 'dziad', 'chłop'}
+THINGS = {'android', 'klasyk', 'grafik', 'osobnik', 'bliźniak', 'wnuk'}
 warnings = []
 
 
@@ -132,6 +136,11 @@ def noun(word, es, want=None):
         return list(dict.fromkeys(mine + pick(here)))[:2] if mine else pick(here, word=word)
 
     rows = [[forms(num, c) for c in CASES] for num in ('sg', 'pl')]
+    if word in AS_THINGS | THINGS:
+        other = [f for f, _, t, _, _ in morf.generate(word) if t.startswith('depr:pl:nom')]
+        for i, c in enumerate(CASES):
+            if c == CASES[0] or c.startswith('voc') or (c.startswith('acc') and word in THINGS):
+                rows[1][i] = sorted(dict.fromkeys(rows[1][i] + other), key=lambda f: -fr(f) * (3 if f in other else 1))[:2]      # but not the diabli of the expressions
     cells = rows[0] + rows[1]
     if not any(cells):
         return None

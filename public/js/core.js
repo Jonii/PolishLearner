@@ -217,6 +217,9 @@ const PL = (() => {
   }
 
   // Do its plural forms go with men? rodzice have no singular to show it, but their accusative is their genitive.
+  // Of such a noun, the plural that things have: te dzieciaki, te anioły, beside ci chłopcy.
+  const LIKE_THINGS = /[kg]i$|(ch|[tdrnbpwmłs])y$|[^rd]zy$/;
+  const asThings = (L, key, form) => /^pl\.(NOM|ACC|VOC)$/.test(key) && menOf(L) && LIKE_THINGS.test(norm(form));
   function menOf(L) {
     const [n, g, a] = ['NOM', 'GEN', 'ACC'].map(c => (L.forms[`pl.${c}`] || [])[0]);
     return L.g === 'm1' || (L.g === 'pt' && !!a && a === g && a !== n);
@@ -528,7 +531,7 @@ const PL = (() => {
     module, groups: groupList, rules: ruleSet, reasons, finnish, noun, pronoun, adj, verb, pattern, items, nest,
     phrases: phraseList, scenes: list => { PL.SCENES.push(...list); }, affixes,
     // helpers
-    norm, unnumbered, menOf, stripDiacritics, hash, esc, md, formLabel, goesWith, formSense, adjForms, verbForms, impersonal, graded,
+    norm, unnumbered, menOf, asThings, stripDiacritics, hash, esc, md, formLabel, goesWith, formSense, adjForms, verbForms, impersonal, graded,
   };
 })();
 

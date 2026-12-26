@@ -76,13 +76,14 @@
       const L = PL.LEX[lemma];
       if (L.hidden && !Object.values(TOGETHER).includes(lemma) && (PL.FORM_INDEX[k] || []).some(x => !PL.LEX[x.lemma].hidden)) return;
       const r = formReading(lemma, key);
+      if (L.pos === 'noun' && PL.asThings(L, key, k)) r.things = true;      // te dzieciaki
       if (L.goes && !/[ae]j$/.test(k)) r.men = PL.goesWith(L, key, k) === 'men';      // dwóch panów stoi, like pięć
       out.push(r, ...twice(r));
     });
     (PL.MEMBER[k] || []).forEach(m => {
       if (!out.some(r => r.word === bare(m.w))) out.push({ kind: 'family', word: m.w, key: null, pos: m.pos, m: m.m, member: m, sure: true });
     });
-    return out;
+    return out.some(counts) ? out.filter(r => !/^vn\.pl/.test(r.key || '')) : out;      // pięć: five, not many climbings
   }
 
   // spóźnienie, zepsuty (samochód): the same as the object
@@ -708,7 +709,7 @@
   }
 
   const genderOf = n => (PL.LEX[n.word] || {}).g || 'n';      // a noun of action has none of its own
-  const slotFor = n => { const [num] = (n.slot || n.key).split('.'), g = genderOf(n); return num === 'sg' ? SLOT[g] : PL.LEX[n.word] && PL.menOf(PL.LEX[n.word]) ? 'v' : 'p'; };
+  const slotFor = n => { const [num] = (n.slot || n.key).split('.'), g = genderOf(n); return num === 'sg' ? SLOT[g] : !n.things && PL.LEX[n.word] && PL.menOf(PL.LEX[n.word]) ? 'v' : 'p'; };
   function agree(words) {
     const isAdj = r => r.pos === 'adj' && !!(r.slot || r.key), isNoun = r => r.pos === 'noun';
     // na łasce srogiej burzy: an adjective with a noun after it belongs there

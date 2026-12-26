@@ -92,4 +92,26 @@ test('greetings', () => {
   fine(['Dzień dobry!', 'Dobry wieczór!', 'Dobry dzień na spacer.', 'Miłego dnia!']);
 });
 
-test('się finds its place', () => pairs({ 'Gdzie spotkamy się?': 'Gdzie się spotkamy?', 'Nie się martw.': 'Nie się martw.', 'On nie się uczy.': 'On się nie uczy.' }));
+test('się finds its place', () => pairs({ 'Gdzie spotkamy się?': 'Gdzie się spotkamy?', 'Nie się martw.': 'Nie martw się.', 'On nie się uczy.': 'On się nie uczy.' }));
+
+test('numbers have cases too, and what they number goes with them', () => {
+  pairs({
+    'Czekam tu od dziesięć minut.': 'Czekam tu od dziesięciu minut.',
+    'Mieszkam z dwie koleżanki.': 'Mieszkam z dwiema koleżankami.',
+    'Rozmawiałam z trzy nowi sąsiedzi.': 'Rozmawiałam z trzema nowymi sąsiadami.',
+    'Uczę się od trzydzieści pięć dni.': 'Uczę się od trzydziestu pięciu dni.',
+    'Byliśmy w cztery miasta.': 'Byliśmy w czterech miastach.',
+    'Zaprosiłem dwa koledzy.': 'Zaprosiłem dwóch kolegów.',
+  });
+  fine(['Wrócę za około dwie godziny.', 'Czekał z pięć minut.', 'To najlepszy z trzech filmów.', 'Przyszedł po dwóch dniach.', 'Mamy bilety na dwa koncerty.', 'Schudł o dwa kilo.', 'W dwa tysiące trzecim roku byłem mały.']);
+});
+
+test('a verb with its own preposition says which case comes after it', () => {
+  pairs({ 'Rozmawiamy o pogodę.': 'Rozmawiamy o pogodzie.', 'Poprosiła o pomocy.': 'Poprosiła o pomoc.', 'Rozmawiałem z twojego brata.': 'Rozmawiałem z twoim bratem.', 'Marzę o nowy rower.': 'Marzę o nowym rowerze.' });
+  fine(['Po wypadku chodził o kulach.', 'Rozmawiałam z jedną z sióstr.', 'Powiedział o jedno zdanie za dużo.', 'Opowiedz mi, proszę, o wakacjach.', 'Czekam na przystanku na autobus.']);
+});
+
+test('chłopaki and dzieciaki go with the words for things', () => {
+  pairs({ 'Ci dzieciaki są głośne.': 'Te dzieciaki są głośne.', 'Te studenci są zmęczeni.': 'Ci studenci są zmęczeni.' });
+  fine(['Te dzieciaki są głośne.', 'Chłopaki poszli na mecz.', 'Chłopaki poszły na mecz.', 'Moje wnuki mieszkają daleko.', 'Te anioły są z drewna.']);
+});

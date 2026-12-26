@@ -77,7 +77,7 @@
 
   const next = (words, i) => words[i + 1] && !words[i + 1].breaks;
   // chłopaki, dzieciaki: men who are spoken of like things, były as well as byli
-  const jolly = x => could(x).some(n => n.pos === 'noun' && /^pl\./.test(cell(n)) && PL.menOf(PL.LEX[n.word])) && /[kg]i$|(ch|[tdrnbpwmłs])y$|[^rd]zy$/.test(norm(x.t));
+  const jolly = x => could(x).some(n => n.things);
   // Right before a noun left in its dictionary form an adjective has only the cases the two can share. If they share
   // none, they do not match at all; and an adjective that brings a noun of its own is on its own: uznali go za winnego kradzieży.
   function casesHere(x, i, words) {
@@ -121,7 +121,7 @@
     const left = could(S).filter(n => { const c = caseOf(n); return c !== 'VOC' && !(c === 'ACC' && idle) && !(/GEN|DAT/.test(c) && ((idle && !partly) || lady)); });
     if (!left.length || !left.every(n => caseOf(n) === 'NOM')) return null;
     const title = before[0] && !S.breaks && norm(before[0].t) === 'pani';                                                 // pani doktor
-    const who = [...new Set(left.map(n => `${cell(n).startsWith('sg') ? '3sg' : '3pl'} ${slotOf(n)}`).concat(title ? ['3sg f'] : jolly(S) ? ['3pl p'] : []))].map(s => s.split(' '));
+    const who = [...new Set(left.map(n => `${cell(n).startsWith('sg') ? '3sg' : '3pl'} ${slotOf(n)}`).concat(title ? ['3sg f'] : jolly(S) ? ['3pl v'] : []))].map(s => s.split(' '));
     return { x: S, who, before };
   }
 
@@ -175,10 +175,23 @@
     return cs.length > 1 && !gov.own.length && /^(we?|na)$/.test(gov.word) && verb && PL.isMotion(verb.readings[0].word) ? ['ACC'] : cs;
   }
 
+  // All it can take. What a verb wants its preposition with is only one of the ways, for the phrase may say where or when
+  // instead: czekać na autobus, czekać na przystanku. But not with myśleć o, nor with a person after rozmawiać z.
+  function casesFor(x, i, words) {
+    const { gov, verb } = x.had, own = casesAfter(x, i, words), N = next(words, i) ? words[i + 1] : null;
+    if (!gov.own.length) return own;
+    let j = i - 1;
+    while (j > 0 && norm(words[j].t) !== gov.word) j--;
+    const at = verb ? words.indexOf(verb) : -1, right = at >= 0 && at < j && !words.slice(at + 1, j + 1).some(y => y.breaks || (y !== words[j] && !BETWEEN.test(norm(y.t))));
+    const loosely = right && (verb.readings[0].word === 'chodzić' || [x, words[i - 1]].some(y => ONE.test(norm(y.t))) || words.slice(0, at).some((y, k) => is.verb(y.readings[0]) && !words.slice(k + 1, at + 1).some(z => z.breaks)));      // chodzi o kulach; o jedno słowo za dużo; Opowiedz mi proszę o tym
+    const certain = right && !loosely && ![x, N].some(y => y && measures(y)) && (gov.word === 'o' || (/^ze?$/.test(gov.word) && own.join('') === 'INS' && PL.isPerson(N && !onlyNoun(x) ? N : x)));
+    return certain ? own : [...new Set([...own, ...gov.cases])];
+  }
+
   function afterPreposition(x, i, words) {
     const { gov } = x.had;
     if (!gov || !onlyNominal(x) || is.counts(x.readings[0])) return null;
-    const allowed = [...new Set([...casesAfter(x, i, words), ...(gov.own.length ? gov.cases : [])])];
+    const allowed = casesFor(x, i, words);
     if (allowed.some(c => casesHere(x, i, words).has(c))) return null;                                                   // na mój | brat: no accusative beside a person
     const N = next(words, i) ? words[i + 1] : null;
     if (PL.LITTLE[gov.word] || x.era || (N && N.era)) return null;                                                                   // stojący wokół ludzie: an adverb; za komunizmu
@@ -316,8 +329,9 @@
     const N = words[i + 1], P = x.breaks ? null : words[i - 1];
     if (!next(words, i) || !sure(x) || !onlyNoun(N) || loose(N) || capital(N) || N.digits) return null;
     // długi włosy: right before a noun that is no genitive it can hardly be a noun itself, debts
-    const mostly = x.readings[0].pos === 'adj' && !cases(N).has('GEN') ? could(x).filter(r => r.pos === 'adj') : could(x), one = ONE.test(norm(x.t)) && (x.had.gov || x.had.verb) && !(P && is.counts(P.readings[0]));      // trzydzieści jeden dni
-    if ((loose(x) && !points(x) && !one) || !mostly.every(r => r.pos === 'adj' && PL.LEX[bare(r.word)] && r.key !== 'po')) return null;
+    const those = x.starts && norm(x.t) === 'ci';      // Ci koty: at the start it is hardly "to you"
+    const mostly = those || (x.readings[0].pos === 'adj' && !cases(N).has('GEN')) ? could(x).filter(r => r.pos === 'adj') : could(x), one = ONE.test(norm(x.t)) && (x.had.gov || x.had.verb) && !(P && is.counts(P.readings[0]));      // trzydzieści jeden dni
+    if ((loose(x) && !points(x) && !one && !those) || !mostly.length || !mostly.every(r => r.pos === 'adj' && PL.LEX[bare(r.word)] && r.key !== 'po')) return null;
     if (x.had.be && !x.had.gov && caseOf(N.readings[0]) !== 'NOM') {      // Jest dobry lekarzem
       return only(N, ['INS']) && PL.isPerson(N) && none(x, ['INS']) && !FREE.test(x.readings[0].word) && !fromVerb(x.readings[0]) ? { kind: 'case', want: ['INS'], by: N.t, why: `It has to match *${N.t}*: ${CASE_NAME.INS}`, rule: 'INS:byc' } : null;
     }
@@ -453,6 +467,26 @@
     return { kind: 'count', want: ['GEN'], by: many.t, now: [...(amount ? forms['sg.GEN'] || [] : []), ...(forms['pl.GEN'] || [])].slice(0, 2), why: `After *${norm(many.t)}* comes ${amount ? 'the genitive' : 'the genitive plural'}`, rule: 'GEN:quantity' };
   }
 
+  // od pięć lat, z dwa siostry: a number has cases like any other word, and what it numbers follows it: od pięciu lat,
+  // z dwiema siostrami. With what is measured *z* is "about": z pięć minut; and *około* people use both ways.
+  function numberAfter(x, i, words) {
+    const { gov } = x.had, number = y => !!y && sure(y) && is.counts(y.readings[0]) && could(y).every(r => is.counts(r) || cell(r) === 'v.NOM') && !!PL.LEX[y.readings[0].word].goes;      // trzydzieści: the thirtieth men, too
+    if (!gov || x.breaks || !number(x) || ONE.test(norm(x.t)) || words[i - 1].readings[0].kind !== 'prep' || /^(około|ponad|plus|minus)$/.test(gov.word)) return null;
+    let k = i + 1;
+    while (words[k] && !words[k].breaks && number(words[k])) k++;
+    const from = k;
+    while (words[k] && !words[k].breaks && words[k].readings[0].pos === 'adj' && !FREE.test(words[k].readings[0].word)) k++;
+    const N = words[k], some = words.slice(from, k), numbers = words.slice(i, from), last = numbers[numbers.length - 1];
+    if (!N || N.breaks || N.digits || !onlyNoun(N) || N.name || BIG.test(N.readings[0].word) || (/^ze?$/.test(gov.word) && (measures(N) || (!gov.own.length && !FEW.test(norm(x.t)))))) return null;
+    if (casesFor(x, i, words).some(c => cases(x).has(c))) return null;
+    const [c] = likelyAfter(x, i, words), L = PL.LEX[N.readings[0].word], sex = { f: 'f', m1: 'v' }[L.g] || 't', cellOf = `${sex === 'v' ? 'v' : 'p'}.${c}`;
+    const shape = y => { const { forms, goes } = PL.LEX[y.readings[0].word]; return (forms[c] || []).find(f => goes[`${c}.${f}`] === sex) || (forms[c] || []).find(f => !goes[`${c}.${f}`]); };
+    const now = [...numbers.map(shape), ...some.map(y => ((PL.LEX[bare(y.readings[0].word)] || {}).forms || {})[cellOf]?.[0]), (L.forms[`pl.${c}`] || [])[0]];
+    if (now.some(f => !f)) return null;
+    const why = `Numbers have cases too: after *${gov.word}* comes the ${CASE_NAME[c]}`;
+    return { kind: 'case', want: [c], by: gov.word, now: [], why, rule: 'NUM:case', fix: norm(N.t) === now[now.length - 1] && !some.length ? { from: x, to: last, text: now.slice(0, numbers.length).join(' ') } : { from: x, to: N, text: now.join(' ') } };
+  }
+
   // dwa siostry, dwie koty, trzy książek. What stands before the number could be what it numbers: rozdział dwa.
   function few(x, i, words) {
     const N = next(words, i) ? words[i + 1] : null, before = x.breaks ? null : words[i - 1];
@@ -462,8 +496,8 @@
     const noun = PL.LEX[N.readings[0].word], fit = (L.forms.NOM || []).filter(f => { const g = L.goes[`NOM.${f}`]; return !g || g === sex[0] || (g === 'x' && sex[0] !== 'v'); });
     if (noun.lemma === 'dziecko') return { kind: 'count', now: [{ dwa: 'dwoje', dwie: 'dwoje', trzy: 'troje', cztery: 'czworo' }[norm(x.t)] || 'oboje'], by: N.t, why: 'Children are counted with *dwoje, troje, czworo*', rule: 'NUM:two' };
     if (!fit.includes(norm(x.t)) && sex[0] === 'v') {
-      // dwa studenci → dwaj; trzy brata → trzech braci
-      const all = could(N).some(r => cell(r) === 'pl.NOM'), now = fit.find(f => (all ? /j$/ : /(ch|u)$/).test(f));
+      // dwa studenci → dwaj; trzy brata → trzech braci; Mam dwa bracia → dwóch
+      const all = could(N).some(r => cell(r) === 'pl.NOM') && !wantedHere(x, i, words).some(c => c !== 'NOM'), now = fit.find(f => (all ? /j$/ : /(ch|u)$/).test(f));
       return now ? { kind: 'count', now: [now], by: N.t, why: `Men have a number form of their own${all ? '' : `: *${now} ${(noun.forms['pl.GEN'] || [''])[0]}*`}`, rule: 'NUM:two' } : null;
     }
     if (!fit.includes(norm(x.t))) return { kind: 'count', now: fit.slice(0, 1), by: N.t, why: `*${noun.lemma}* is ${sex[0] === 'f' ? 'feminine' : 'not feminine'}`, rule: 'NUM:two' };
@@ -522,7 +556,8 @@
 
   function place(x, i, words) {
     if (norm(x.t) !== 'się' || !i) return null;
-    if (norm(words[i - 1].t) === 'nie' && !x.breaks && words[i + 1] && !words[i + 1].breaks && is.finite(words[i + 1].readings[0])) return { kind: 'place', now: [], fix: { from: words[i - 1], to: words[i + 1], text: `się nie ${norm(words[i + 1].t)}` }, why: '*się* never comes straight after *nie*: it goes before it, or after the verb', rule: null };
+    const V = words[i + 1], order = !!V && /^imp/.test(V.readings[0].key || '');
+    if (norm(words[i - 1].t) === 'nie' && !x.breaks && V && !V.breaks && (order || is.finite(V.readings[0]))) return { kind: 'place', now: [], fix: { from: words[i - 1], to: V, text: order ? `nie ${norm(V.t)} się` : `się nie ${norm(V.t)}` }, why: '*się* never comes straight after *nie*: it goes before it, or after the verb', rule: null };
     const from = !words[i - 1].breaks && words[i - 2] && norm(words[i - 2].t) === 'nie' ? i - 2 : i - 1;
     return sieLast(words, i) === 'odd' ? { kind: 'place', now: [], fix: { from: words[from], to: x, text: ['się', ...words.slice(from, i).map(y => norm(y.t))].join(' ') }, why: '*się* does not like to come last: here it goes before the verb', rule: null } : null;
   }
@@ -549,9 +584,10 @@
     words.reduce((held, x) => { const on = (held && !x.starts) || (x.readings[0].kind === 'prep' && 'LOC' in (x.readings[0].cases || {})); x.placeless = !on; return on; }, false);
     return words.map((x, i) => {
       if (x.digits) return found(PL.typical(x, i, words), x);      // 10 lat: what the number asks for is not in the words
-      const f = letter(x) || sound(x, i, words) || PL.typical(x, i, words) || person(x, i, words) || comesAfter(x, i, words) || predicate(x, i, words) || pronoun(x, i, words) || afterPreposition(x, i, words) || matching(x, i, words) || counted(x, i, words) || few(x, i, words) || countedSubject(x, i, words) || adjective(x, i, words) || afterVerb(x, i, words) || joined(x, i, words) || which(x, i, words) || place(x, i, words);
+      const f = letter(x) || sound(x, i, words) || PL.typical(x, i, words) || person(x, i, words) || comesAfter(x, i, words) || predicate(x, i, words) || pronoun(x, i, words) || afterPreposition(x, i, words) || matching(x, i, words) || counted(x, i, words) || numberAfter(x, i, words) || few(x, i, words) || countedSubject(x, i, words) || adjective(x, i, words) || afterVerb(x, i, words) || joined(x, i, words) || which(x, i, words) || place(x, i, words);
       return found(f, x);
     }).filter(Boolean).filter((f, i, all) => all.findIndex(g => g.x === f.x) === i)      // one finding a word
+      .filter((f, i, all) => !all.some(g => g !== f && g.fix && !f.fix && words.indexOf(f.x) >= words.indexOf(g.fix.from) && words.indexOf(f.x) <= words.indexOf(g.fix.to)))      // that one puts it right already
       .map((f, i, all) => {
         // Jaki książka czytasz: the noun turns into książkę, and the adjective follows it.
         const g = f.noun && all.find(h => h.x === f.noun && h.want), L = PL.LEX[bare(f.x.readings[0].word)];
