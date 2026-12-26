@@ -104,6 +104,8 @@ PL.adj('twój', { m: 'your, yours (one person)', short: true, forms: {
   'p.NOM': 'twoje', 'p.GEN': 'twoich', 'p.DAT': 'twoim', 'p.ACC': 'twoje', 'p.INS': 'twoimi', 'p.LOC': 'twoich',
 } });
 
+PL.adj('nieupoważniony', { m: 'unauthorised', vir: 'nieupoważnieni', extra: true });      // the dictionary's source lacks it, and it is on every other door
+
 PL.adj('swój', { m: "one’s own (my/your/his… own)", short: true, forms: {
   'm.NOM': 'swój', 'm.GEN': 'swojego', 'm.DAT': 'swojemu', 'm.ACC': 'swój/swojego', 'm.INS': 'swoim', 'm.LOC': 'swoim',
   'f.NOM': 'swoja', 'f.GEN': 'swojej', 'f.DAT': 'swojej', 'f.ACC': 'swoją', 'f.INS': 'swoją', 'f.LOC': 'swojej',

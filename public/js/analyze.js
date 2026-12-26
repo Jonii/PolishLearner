@@ -465,6 +465,8 @@
       x.readings.forEach(r => {
         const c = caseIn(r), cell = r.slot || r.key || '';
         let s = { prep: 3.6, little: gov ? 1.6 : 3.6, form: 2, family: 1.6, prefixed: 1.4, guess: 0 }[r.kind] + (r.weight || 0) * 0.4 - (r.rank || 0) / 6000;
+        // wzbroniony, zagrożony: an adjective at least as common as its verb is a word of its own
+        if (r.rank > 4000 && /^pp(\.|$)/.test(r.key || '') && x.readings.some(y => y.pos === 'adj' && y.word !== r.word && y.rank && y.rank < r.rank + 500)) s -= 0.4;
         if (r.fixed) s += heldBy(x, nextUp) ? -6 : gov && gov.own.length ? 9 : 6;
         if (/^vn/.test(r.key || '')) s -= 0.6;      // spotkanie: a meeting, before "the act of meeting"
         // jej mąż: her husband; widzę ją / nie widzę jej: her, a pronoun
@@ -499,6 +501,7 @@
             if (r.pos === 'noun' && prev && isDoing(prev.readings[0]) && !!prev.readings[0].word && PL.takesObject(prev.readings[0].word) && !wantsObject(ASKS[prev.readings[0].word] || []) && !x.readings.some(y => y.pos === 'noun' && prev.readings.some(a => a.pos === 'adj' && (a.slot || a.key) === `${slotFor(y)}.${caseIn(y)}`))) s += { ACC: 1.5, NOM: -1 }[c] || 0;
             if (r.pos !== 'adj' && byWhich && byWhich.includes(c)) s += 2.5;      // ręce pełne roboty
             if (c === 'DAT' && r.pos === 'noun' && prev && prev.noun && caseIn(prev.readings[0]) === 'DAT') s -= 1.5;      // poddany transfuzji krwi
+            if (c === 'DAT' && /m$/.test(k) && clauseAt(words, i).some(y => /^(wz|za)broni/.test(PL.norm(y.t)))) s += 4;      // Nieupoważnionym wstęp wzbroniony: whom it is forbidden to
             // Położyłem na stole ciastka: what the verb still lacks. But: w centrum miasta
             if (ofNoun && c === 'ACC' && cell === 'pl.ACC' && prev.had.gov && verb && !object && !negated && !wantsObject(asks) && PL.takesObject(verb.readings[0].word || '') && KEEPS.test(prev.readings[0].word || '')) s += 0.6;
           }

@@ -38,8 +38,8 @@
 
   // Wrong answers for a phrase come from phrases of other kinds; for a picture (kupić kota w worku) from the other
   // pictures, which would stand out anywhere else.
-  const PICTURES = 'SW:idiom';
-  const otherPhrases = (it, en) => PL.PHRASES.filter(p => (it.rule === PICTURES ? p.rule === PICTURES && p !== it.phrase : p.rule !== it.rule && p.rule !== PICTURES) && unlike(p.en, en));
+  const shelf = rule => (rule === 'SW:idiom' ? 'pictures' : /^SIGN:/.test(rule) ? 'signs' : 'talk');
+  const otherPhrases = (it, en) => PL.PHRASES.filter(p => shelf(p.rule) === shelf(it.rule) && (shelf(it.rule) === 'pictures' ? p !== it.phrase : p.rule !== it.rule) && unlike(p.en, en));
 
   // Returns the options (answer included, shuffled) for an item, or null.
   function optionsFor(it) {

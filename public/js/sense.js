@@ -326,6 +326,7 @@
     od: (c, n) => (/^(moment|chwila)$/.test(lemma(n)) && c.words[c.words.indexOf(n) + 1] && inCase(c.words[c.words.indexOf(n) + 1], 'GEN') ? 'from' : ''),      // od momentu narodzin
     po: (c, n, k) => (k !== 'LOC' ? '' : ALONG.test(lemma(n)) ? 'along' : SURFACE.test(lemma(n)) ? 'over' : ''),
     za(c, n, k) {
+      if (k === 'INS') return /^(okazan|potwierdzen|pokwitowan|zgod|zezwolen|pozwolen|wynagrodzen)/.test(t(n)) ? 'on, with' : '';      // wstęp za okazaniem biletu, za zgodą lekarza
       if (k !== 'ACC') return '';
       if (isTime(best(n)) && c.before.some(y => MONEY.test(lemma(y)) || MONEY.test(t(y)))) return 'per';
       return c.clause.some(y => /^(brać|wziąć)$/.test(lemma(y))) && !BODY.test(lemma(n)) && !isTime(best(n)) ? 'for' : '';

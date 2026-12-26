@@ -260,6 +260,11 @@ PL.finnish({
   'SW:casual': '*fajny* is _kiva_, the everyday word for anything you like.',
   'SW:phone': '*Do usłyszenia!* is _Kuulemiin!_ piece by piece.',
   'SW:feel': '*Nie chce mi się* is _ei huvita_, *Wszystko mi jedno* _ihan sama_, *Brakuje mi ciebie* _minulla on sinua ikävä_.',
+  'SIGN:order': 'A Finnish door speaks to you: _Työnnä_, _Vedä_. A Polish one has the dictionary form of the verb: *Pchać*, *Ciągnąć*. And *Nie dotykać* is _Ei saa koskea_ without the _saa_.',
+  'SIGN:ban': '_Tupakointi kielletty_ and *Palenie wzbronione* are built alike. The ban itself goes the other way round: in _pysäköintikielto_ it comes last, in *zakaz parkowania* first. And _Asiattomilta pääsy kielletty_ takes the entry away from people, while *Nieupoważnionym wstęp wzbroniony* says to whom it is denied.',
+  'SIGN:way': 'Where Polish has a letter or two, Finnish has a whole word: _sisäänajo_ is *wjazd*, _ulosajo_ *wyjazd*, _läpiajo_ *przejazd*. The *-jazd* is the _ajo_ in all of them.',
+  'SIGN:door': '_Vapaa_ and _Varattu_ are *Wolne* and *Zajęte*, and _Vasta maalattu_ is *Świeżo malowane*. *Nieczynne* does for two: a lift is _epäkunnossa_, a shop _suljettu_.',
+  'SIGN:please': 'The *się* of these notices does what the passive does in Finnish: *uprasza się* is _pyydetään_, *zabrania się* _kielletään_, *nie uwzględnia się* _ei oteta huomioon_.',
 });
 
 /* ── Words the two languages share ──

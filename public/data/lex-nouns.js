@@ -341,6 +341,7 @@ PL.noun('Polska', { g: 'f', m: 'Poland', cls: 'n-f-a',
   sg: 'Polska Polski Polsce Polskę Polską Polsce Polsko' });
 PL.noun('Warszawa', { g: 'f', m: 'Warsaw', cls: 'n-f-a',
   sg: 'Warszawa Warszawy Warszawie Warszawę Warszawą Warszawie Warszawo' });
+PL.noun('niepalenie', { g: 'n', m: 'not smoking', sg: 'niepalenie niepalenia niepaleniu niepalenie niepaleniem niepaleniu niepalenie' });
 PL.noun('Tony', { g: 'm1', m: 'Tony (name)', cls: 'n-m-pers', extra: true, sg: 'Tony Tony’ego Tony’emu Tony’ego Tonym Tonym Tony' });
 PL.noun('Marie', { g: 'f', m: 'Marie (name)', cls: 'n-f-a', extra: true, sg: 'Marie Marie Marie Marie Marie Marie Marie' });
 PL.noun('Mary', { g: 'f', m: 'Mary (name)', cls: 'n-f-a', extra: true, sg: 'Mary Mary Mary Mary Mary Mary Mary' });
