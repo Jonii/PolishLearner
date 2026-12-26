@@ -102,7 +102,25 @@ const UI = (() => {
       PL.CASES.map((c, i) => `<tr>${caseHead(c)}${nums.map(n => cell(L, `${n}.${c}`, mark, others(n, i))).join('')}</tr>`));
   }
 
-  const pronTable = (L, mark) => table('pron', null, PL.CASES.filter(c => L.forms[c]).map(c => `<tr>${caseHead(c)}${cell(L, c, mark)}</tr>`));
+  const pronTable = (L, mark) => (L.goes && Object.keys(L.goes).length ? numTable(L, mark)
+    : table('pron', null, PL.CASES.filter(c => L.forms[c]).map(c => `<tr>${caseHead(c)}${cell(L, c, mark)}</tr>`)));
+
+  // dwa: what it counts decides, in some of the cases. Columns that say the same are one.
+  function numTable(L, mark) {
+    const sorts = { t: 'm. and n.', f: 'feminine', v: 'men' };
+    const fits = (c, s) => L.forms[c].filter(f => { const g = L.goes[`${c}.${f}`]; return !g || g === s || (g === 'x' && s !== 'v'); });
+    const split = Object.values(L.goes).some(g => g === 't' || g === 'f');
+    const cols = split ? ['t', 'f', 'v'] : ['t', 'v'];
+    return table('pron', ['', ...cols.map(s => (split ? sorts[s] : s === 'v' ? 'men' : 'all others'))], PL.CASES.filter(c => L.forms[c] && c !== 'VOC').map(c => {
+      const cells = [];
+      cols.forEach(s => {
+        const list = fits(c, s), last = cells[cells.length - 1];
+        if (last && last.list.join() === list.join()) last.n++;
+        else cells.push({ list, n: 1 });
+      });
+      return `<tr>${caseHead(c)}${cells.map(x => `<td${x.n > 1 ? ` colspan="${x.n}"` : ''}${c === mark ? ' class="here"' : ''}>${x.list.map(v => word(PL.parts(v, { lemma: L.lemma, key: c }))).join('<span class="or"> / </span>')}</td>`).join('')}</tr>`;
+    }));
+  }
 
   const ADJ_HEAD = { m: 'masculine', f: 'feminine', n: 'neuter', v: 'men, plural', p: 'others, plural' };
   const ADJ_SHORT = { m: 'm.', f: 'f.', n: 'n.', v: '<abbr title="plural, with at least one man">men</abbr>', p: '<abbr title="plural, women and things">pl.</abbr>' };
@@ -193,8 +211,8 @@ const UI = (() => {
 
   /* ── Pattern tables: how words of this kind behave, shown on other words ── */
 
-  // avoid: a word the card is asking for. rule: which part of a grid belongs to it.
-  function pattern(p, avoid, rule) {
+  // avoid: a word the card is asking for. rule: which part of a grid belongs to it; own: the card's word, if it is in there.
+  function pattern(p, avoid, rule, own) {
     const models = (p.models || []).filter(m => m !== avoid && PL.LEX[m]).map(m => PL.LEX[m]);
     const title = `<h2>${md(p.t)}</h2>`;
     const also = list => (list.length ? `<p class="soft">The same way: ${list.map(L => link(L.lemma)).join(', ')}.</p>` : '');
@@ -205,7 +223,7 @@ const UI = (() => {
       body = (n === 1 ? `<p class="soft">${link(models[0].lemma, lemmaWord(models[0]))}</p>` : '') + tense(t, models.slice(0, n)) + also(models.slice(n));
     } else if (p.kind === 'adj') body = `<p class="soft">On ${link(models[0].lemma)}:</p>${adjEndings(models[0])}`;
     else if (p.kind === 'pron') body = pronouns(models);
-    else if (p.kind === 'grid') body = grid(p, avoid, rule);
+    else if (p.kind === 'grid') body = grid(p, avoid, rule, own);
     else if (p.kind === 'list') body = table('changes', null, p.rows.map(([a, b]) => `<tr><th scope="row" class="pl">${esc(a)}</th><td>${md(b)}</td></tr>`));
     return title + body + (p.note ? `<p class="note">${md(p.note)}</p>` : '');
   }
@@ -214,10 +232,12 @@ const UI = (() => {
   const drawn = w => { const m = (PL.MEMBER[w] || [])[0], L = PL.LEX[w]; return m ? member(m) : L ? lemmaWord(L) : `<span class="w" lang="pl">${esc(w)}</span>`; };
 
   // Rows of words built alike: kto, ktoś, nikt … With a rule, its column alone, which fits beside a card.
-  function grid(p, avoid, rule) {
-    const own = p.rules.indexOf(rule), cols = own > 0 ? [own] : p.head.map((h, i) => i).slice(1);
+  function grid(p, avoid, rule, word) {
+    const mine = p.rules.map((r, i) => (r === rule ? i : 0)).filter(Boolean);
+    const own = mine.find(i => p.rows.some(r => (r[i + 1] || '').split(', ').includes(word))) || mine[0];
+    const cols = own ? [own] : p.head.map((h, i) => i).slice(1);
     const cell = list => (list || '').split(', ').filter(Boolean).map(w => (w === avoid ? '<span class="none">?</span>' : link(w, drawn(w)))).join('<br>');
-    return table(own > 0 ? 'grid narrow-grid' : 'grid', p.head.map(md).filter((h, i) => !i || cols.includes(i)),
+    return table(own ? 'grid narrow-grid' : 'grid', p.head.map(md).filter((h, i) => !i || cols.includes(i)),
       p.rows.filter(r => cols.some(i => r[i + 1])).map(r => `<tr><th scope="row">${link(r[0], drawn(r[0]))}<small>${esc(r[1])}</small></th>${cols.map(i => `<td>${cell(r[i + 1])}</td>`).join('')}</tr>`));
   }
 
@@ -254,7 +274,7 @@ const UI = (() => {
     if (g.key === 'PFX') return `<h2>What each prefix does</h2>${prefixes()}`;
     const rows = PL.RULE_LIST.filter(r => r.group === rule.group).map(r => {
       const eg = examples(r.id, 3, own);
-      return `<tr><th scope="row">${md(r.t)}</th><td>${eg.map(m => `${link(m.w, member(m))} ${esc(PL.brief(m.m))}`).join('<br>')}</td></tr>`;
+      return !eg.length ? '' : `<tr><th scope="row">${md(r.t)}</th><td>${eg.map(m => `${link(m.w, member(m))} ${esc(PL.brief(m.m))}`).join('<br>')}</td></tr>`;
     });
     return `<h2>${esc(g.t)}</h2><table class="words affixes"><tbody>${rows.join('')}</tbody></table>`;
   }

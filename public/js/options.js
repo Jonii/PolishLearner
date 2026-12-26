@@ -41,7 +41,7 @@
     const n = 3;
     let wrong = [];
     const answers = [it.a].concat(it.alt || []);
-    if (it.type === 'respond') {
+    if (it.type === 'respond' || it.type === 'read') {
       wrong = it.opts.slice(0, 4);
     } else if (it.type === 'why') {
       wrong = pickDistinct(it.opts, n, answers);

@@ -33,7 +33,7 @@ const Practice = (() => {
 
   const memberOf = it => (it.nest != null ? PL.NEST[it.nest].members[it.member] : null);
   const lexOf = it => PL.LEX[bare(it.ipf ? it.a : it.lemma)] || null;
-  const isPhrase = it => it.type === 'meaning' || it.type === 'say' || it.type === 'respond';
+  const isPhrase = it => /^(meaning|say|respond|read)$/.test(it.type);
 
   /* ── Drawing a card ── */
 
@@ -87,13 +87,13 @@ const Practice = (() => {
           done ? UI.link(it.a) : blank({ type: 'lemma' })}</span>`;
         return line + from;
       }
-      case 'meaning': return `<span lang="pl">${esc(it.word)}</span>`;
+      case 'meaning': case 'read': return `<span lang="pl">${UI.nl(it.word)}</span>`;
       default: return it.pre || it.post ? UI.sentence(it, done ? `<b>${esc(it.a)}</b>` : '<span class="gap" aria-label="missing"></span>') : done ? `<b lang="pl">${esc(it.a)}</b>` : '';
     }
   }
 
   // Would the translation give the answer away?
-  const secretTr = it => it.type === 'why' || it.type === 'sense' || (it.type === 'decode' && it.ctx) || (it.type === 'respond' && !it.showTr);
+  const secretTr = it => it.type === 'why' || it.type === 'sense' || it.type === 'read' || (it.type === 'decode' && it.ctx) || (it.type === 'respond' && !it.showTr);
   const question = it => it.q || (it.nest != null ? 'Which word of this family fits?' : 'Which form fits?');
   const translation = it => (it.type === 'decode' && !it.ctx ? '' : it.tr);
 
@@ -264,6 +264,7 @@ const Practice = (() => {
   function whyNot(value, picked) {
     const { it } = cur, v = norm(value);
     if (it.type === 'why') return wrongReason(value);
+    if (it.whyNot && it.whyNot[value]) return md(it.whyNot[value]);
     if (it.type === 'sense') {
       const L = lexOf(it), key = Object.keys(L.forms).find(k => k.includes('.') && PL.formSense(L, k) === value);
       return key ? `That would be ${colour(L.forms[key][0], L.lemma, key)}.` : 'Not this one.';
@@ -289,6 +290,8 @@ const Practice = (() => {
     PL.meet(v);      // the dictionary may know the word
     const hits = PL.FORM_INDEX[v] || [], L = lexOf(it);
     const own = L && hits.filter(h => h.lemma === L.lemma);
+    const goes = hits.map(h => PL.goesWith(PL.LEX[h.lemma], PL.cellOf(it), v)).find(Boolean);
+    if (goes) return `${colour(value.trim(), hits[0].lemma, PL.cellOf(it))} goes with ${goes}.`;
     if (own && own.length && hasSie(it.a) && !hasSie(v)) return `Without ${pl('się')} it is ${UI.link(L.lemma)}, ${esc(PL.brief(L.m))}.`;
     if (own && own.length) {
       const labels = [...new Set(own.map(h => PL.formLabel(L, h.key)))].slice(0, 2);
@@ -328,7 +331,7 @@ const Practice = (() => {
   const isGrid = rule => { const p = patternOf(rule); return !!p && p.kind === 'grid' && p.rules.includes(rule.id); };
 
   function tableKind(it) {
-    if (isPhrase(it)) return PL.PHRASES.some(p => p.rule === it.rule) ? 'phrases' : null;
+    if (isPhrase(it) && PL.PHRASES.some(p => p.rule === it.rule)) return 'phrases';
     if (it.type === 'lemma') return 'alternations';
     if (isGrid(cur.rule)) return 'grid';
     if (it.nest != null) return 'affixes';
@@ -340,7 +343,10 @@ const Practice = (() => {
       case 'phrases': return `<h2>${md(PL.RULES[it.rule].t)}</h2>${UI.phrases(PL.PHRASES.filter(p => p.rule === it.rule))}`;
       case 'alternations': return UI.pattern(PL.PATTERNS.alternations);
       case 'affixes': return UI.affixes(cur.rule, memberOf(it));
-      case 'grid': return UI.pattern(patternOf(cur.rule), it.type === 'decode' ? null : (memberOf(it) || {}).w || PL.norm(it.a), cur.rule.id);
+      case 'grid': {
+        const own = (memberOf(it) || {}).w || PL.norm(it.a);
+        return UI.pattern(patternOf(cur.rule), it.type === 'decode' ? null : own, cur.rule.id, own);
+      }
       default: return UI.pattern(PL.patternFor(it), bare(it.lemma));
     }
   }
@@ -545,10 +551,10 @@ const Practice = (() => {
 
   function addTrail(it, result) {
     const m = memberOf(it), parts = PL.cardParts(it);
-    const w = parts ? UI.word(parts) : `<span lang="pl">${esc(it.type === 'meaning' ? it.word : it.a)}</span>`;
+    const w = parts ? UI.word(parts) : `<span lang="pl">${esc(it.recog && it.word ? it.word : it.a)}</span>`;
     const inSentence = it.pre || it.post;
     const line = inSentence ? UI.sentence(it, w).replace(/<br>/g, ' ') : w;
-    const en = m && !inSentence ? m.m : it.type === 'meaning' ? it.a : it.tr;
+    const en = m && !inSentence ? m.m : it.type === 'meaning' || it.type === 'read' ? it.a : it.tr;
     $('trail').insertAdjacentHTML('afterbegin', `<li class="${result}"><i class="dot" role="img" aria-label="${result === 'wrong' ? 'missed' : 'right'}"></i><span class="pl" lang="pl">${line}</span><span class="soft">${esc((en || '').replace(/\n/g, ' '))}</span></li>`);
     while ($('trail').children.length > 12) $('trail').lastElementChild.remove();
   }

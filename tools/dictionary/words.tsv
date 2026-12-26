@@ -631,7 +631,6 @@ czuło	adv	affectionately	czuły	-	-
 czuły	adj	tender; sensitive	czuć	-	-
 czuwać	verb ipf	to keep watch (over: nad), to stay awake	-	-	-
 czwartek	noun m3	Thursday	czwarty	-	-
-czwarty	adj	fourth	cztery	-	-
 czworo	num	four (children, or a mixed group)	-	-	-
 czwórka	noun f	four, number four; group of four	cztery	-	czwór|-ka
 czyn	noun m3	act, deed, action	-	-	-
@@ -647,6 +646,7 @@ czyż	part	(emphatic) is it really so that …?	czy	-	czy:whether|-ż
 czyżby	interj	could it be that, really?	czy	-	-
 ćwiczenie	noun n	exercise	ćwiczyć	-	-
 ćwiczyć	verb ipf	to practise, to exercise, to train	-	poćwiczyć	-
+ćwierć	noun f	quarter, one fourth	-	-	-
 dach	noun m3	roof	-	-	-
 dal	noun f	the distance; (skok w dal) long jump	-	-	-
 daleki	adj	far, distant	-	-	-
@@ -873,10 +873,8 @@ dwieście	num	two hundred	-	-	-
 dwoje	num	two (children, or a man and a woman)	-	-	-
 dwójka	noun f	two, number two; pair	dwa	-	-
 dwór	noun m3	manor house; court; (na dworze) outside	-	-	-
-dwudziesty	adj	twentieth	dwadzieścia	-	dwudziest|-y
 dwukrotnie	adv	twice, twofold	dwukrotny	-	-
 dwukrotny	adj	double, twofold	-	-	-
-dwunasty	adj	twelfth	dwanaście	-	dwunast|-y
 dyktator	noun m1	dictator	-	-	-
 dyktatura	noun f	dictatorship	dyktator	-	-
 dylemat	noun m3	dilemma	-	-	-
@@ -933,12 +931,10 @@ dziennikarski	adj	journalistic, journalist’s	dziennikarz	-	-
 dziennikarstwo	noun n	journalism	dziennikarz	-	-
 dziennikarz	noun m1	journalist	dziennik	-	-
 dziesiątka	noun f	ten, number ten; (plural) dozens	dziesięć	-	-
-dziesiąty	adj	tenth	dziesięć	-	-
 dziesięć	num	ten	-	-	-
 dziewczę	noun n	girl (literary); (plural) girls	-	-	-
 dziewczyna	noun f	girl; girlfriend	-	-	-
 dziewczynka	noun f	little girl	dziewczyna	-	-
-dziewiąty	adj	ninth	dziewięć	-	-
 dziewica	noun f	virgin	-	-	-
 dziewięć	num	nine	-	-	-
 dziewięćdziesiąt	num	ninety	-	-	-
@@ -1593,7 +1589,6 @@ jawny	adj	open, public, not secret	-	-	-
 jazz	noun m3	jazz	-	-	-
 jądro	noun n	nucleus, core; testicle	-	-	-
 jądrowy	adj	nuclear	jądro	-	-
-jedenasty	adj	eleventh	jedenaście	-	-
 jedenaście	num	eleven	-	-	-
 jednać	verb ipf	to reconcile; to win over	jeden	pojednać	-
 jednakże	conj	however, nevertheless	jednak	-	-
@@ -1743,6 +1738,7 @@ kilkadziesiąt	num	several dozen (20 to 99)	kilka	-	-
 kilkakrotnie	adv	several times	kilka	-	kilk:several|-a-|krot:times|-n|-ie
 kilkanaście	num	a dozen or so (11 to 19)	kilka	-	-
 kilkaset	num	several hundred	kilka	-	-
+kilkoro	num	a few (children, or a mixed group)	kilka	-	-
 kilkukrotnie	adv	several times	kilka	-	kilk:several|-u-|krot:times|-n|-ie
 kilo	noun n	kilo	kilogram	-	!
 kilogram	noun m3	kilogram	gram	-	!
@@ -1992,6 +1988,7 @@ kraina	noun f	land, region	kraj	-	-
 krajobraz	noun m3	landscape, scenery	obraz	-	kraj:land|obraz:picture
 krajowy	adj	domestic, national	kraj	-	-
 kran	noun m3	tap	-	-	-
+krasnoludek	noun m2	dwarf (in fairy tales)	-	-	-
 kraść	verb ipf	to steal	-	ukraść	-
 krata	noun f	bars, grating; check (pattern)	-	-	-
 kratka	noun f	check (pattern), grid; grating	krata	-	-
@@ -2092,6 +2089,7 @@ kurz	noun m3	dust	-	-	-
 kusić	verb ipf	to tempt	-	skusić	-
 kuzyn	noun m1	cousin	-	-	-
 kuzynka	noun f	cousin (a woman)	kuzyn	-	-
+kwadrans	noun m3	quarter of an hour	-	-	-
 kwadrat	noun m3	square	-	-	-
 kwadratowy	adj	square	kwadrat	-	-
 kwalifikacja	noun f	qualification	kwalifikować	-	-
@@ -3340,7 +3338,6 @@ ozdobić	verb pf	to decorate, to adorn	zdobić	zdobić	-
 ozdobny	adj	decorative, ornamental	ozdoba	-	-
 oznaczenie	noun n	marking, label	oznaczyć	-	-
 ożenić	verb pf	(się) to get married (of a man)	żenić	żenić	-
-ósmy	adj	eighth	osiem	-	-
 ówczesny	adj	of that time, the then	czas	-	ów:that|czes:time|-ny
 ówcześnie	adv	at that time	ówczesny	-	-
 pa	interj	bye! (informal)	-	-	-
@@ -3462,7 +3459,6 @@ pianino	noun n	(upright) piano	-	-	-
 piasek	noun m3	sand	-	-	-
 piąć	verb ipf	(się) to climb (of plants, paths)	-	-	-
 piątka	noun f	a five (number, school mark); high five	piąty	-	-
-piąty	adj	fifth	pięć	-	-
 pieczarka	noun f	button mushroom	-	-	-
 pieczątka	noun f	rubber stamp, stamp	pieczęć	-	-
 pieczęć	noun f	seal, stamp	-	-	-
@@ -3488,15 +3484,14 @@ pieszy	adj	walking, on foot; pedestrian	-	-	-
 pieścić	verb ipf	to caress, to fondle	-	popieścić	-
 pieśń	noun f	song (solemn or traditional), hymn	-	-	-
 pietruszka	noun f	parsley; parsley root	-	-	-
+pięcioro	num	five (children, or a mixed group)	pięć	-	-
 pięć	num	five	-	-	-
 pięćdziesiąt	num	fifty	-	-	-
-pięćdziesiąty	adj	fiftieth	pięćdziesiąt	-	-
 pięćset	num	five hundred	-	-	-
 piękno	noun n	beauty	piękny	-	-
 piękność	noun f	beauty (a woman); beauty	piękny	-	-
 pięść	noun f	fist	-	-	-
 pięta	noun f	heel	-	-	-
-piętnasty	adj	fifteenth	piętnaście	-	-
 piętnaście	num	fifteen	-	-	-
 piętro	noun n	floor, storey	-	-	-
 pigułka	noun f	pill	-	-	-
@@ -4785,7 +4780,6 @@ seryjny	adj	serial; mass-produced	seria	-	-
 sesja	noun f	session; exam period; photo shoot	-	-	-
 set	noun m3	set (in tennis, volleyball)	-	-	-
 setka	noun f	hundred, group of a hundred	sto	-	-
-setny	adj	hundredth	sto	-	-
 sezon	noun m3	season (for sport, tourism, TV)	-	-	-
 sędzia	noun m1	judge; referee	sądzić	-	sędz:judge|-ia:one who
 sfera	noun f	sphere, area	-	-	-
@@ -4824,7 +4818,6 @@ siniak	noun m3	bruise	siny	-	sini:blue|-ak:thing
 siny	adj	blue, livid (from cold or a bruise)	-	-	-
 siostrzenica	noun f	niece (a sister’s daughter)	siostra	-	siostrz:sister|-enica:daughter of
 siostrzeniec	noun m1	nephew (a sister’s son)	siostra	-	siostrz:sister|-eniec:son of
-siódmy	adj	seventh	siedem	-	-
 skakać	verb ipf	to jump, to leap, to hop	skoczyć	skoczyć	-
 skala	noun f	scale, extent	-	-	-
 skaleczenie	noun n	cut, small wound	skaleczyć	-	-
@@ -5320,6 +5313,7 @@ szerokość	noun f	width, breadth; latitude	szeroki	-	-
 szerzyć	verb ipf	to spread, to propagate	szeroki	-	-
 szesnasty	adj	sixteenth	szesnaście	-	-
 szesnaście	num	sixteen	-	-	-
+sześcioro	num	six (children, or a mixed group)	sześć	-	-
 sześć	num	six	-	-	-
 sześćdziesiąt	num	sixty	-	-	-
 sześćdziesiąty	adj	sixtieth	sześćdziesiąt	-	-
@@ -5351,7 +5345,6 @@ sznurować	verb ipf	to lace up	sznur	zasznurować	-
 sznurówka	noun f	shoelace	sznurować	-	-
 szok	noun m3	shock	-	-	-
 szokować	verb ipf	to shock	szok	zaszokować	-
-szósty	adj	sixth	sześć	-	-
 szpilka	noun f	pin; stiletto heel	-	-	-
 szpinak	noun m3	spinach	-	-	-
 szpital	noun m3	hospital	-	-	-
@@ -5463,6 +5456,7 @@ szynka	noun f	ham	-	-	-
 świętować	verb ipf	to celebrate	święto	-	-
 święty	adj	holy, sacred; saint	-	-	-
 świnia	noun f	pig; swine (a person)	-	-	-
+świnka	noun f	little pig; mumps (the illness)	świnia	-	-
 świt	noun m3	dawn, daybreak	-	-	-
 tabela	noun f	table (of data), chart	-	-	-
 tabletka	noun f	tablet, pill	-	-	-
@@ -5661,7 +5655,6 @@ trybunał	noun m3	tribunal, court	-	-	-
 trylogia	noun f	trilogy	-	-	-
 trzaskać	verb ipf	to bang, to slam; to crack	-	trzasnąć	-
 trząść	verb ipf	to shake; (się) to shiver, to tremble	-	zatrząść	-
-trzeci	adj	third	trzy	-	-
 trzeć	verb ipf	to rub, to grate	-	zetrzeć	-
 trzeźwo	adv	soberly	trzeźwy	-	-
 trzeźwy	adj	sober; clear-headed	-	-	-
@@ -5721,7 +5714,6 @@ typ	noun m3	type, kind; guy (informal)	-	-	-
 typowo	adv	typically	typowy	-	-
 typowy	adj	typical	typ	-	-
 tysiąc	noun m3	thousand	-	-	-
-tysięczny	adj	thousandth	tysiąc	-	-
 tytuł	noun m3	title	-	-	-
 tytułować	verb ipf	to title, to give a title to	-	zatytułować	-
 ubezpieczać	verb ipf	to insure	ubezpieczyć	ubezpieczyć	-
@@ -6087,6 +6079,7 @@ wierzyć	verb ipf	to believe (in: w); to trust	wiara	uwierzyć	-
 Wietnam	noun m3	Vietnam	-	-	-
 wiewiórka	noun f	squirrel	-	-	-
 wieża	noun f	tower; rook (in chess)	-	-	-
+wieżowiec	noun m3	tower block, high-rise	wieża	-	-
 większość	noun f	majority, most	większy	-	-
 więzienny	adj	prison-	więzienie	-	-
 wigilia	noun f	Christmas Eve; eve (of)	-	-	-
@@ -6147,6 +6140,7 @@ włoski	adj	Italian	Włoch	-	-
 włókno	noun n	fibre	-	-	-
 wnętrze	noun n	interior, inside	-	-	-
 wnioskować	verb ipf	to conclude, to infer; to apply (for: o)	wniosek	wywnioskować	-
+wnuczę	noun n	grandchild	wnuk	-	-
 wnuczka	noun f	granddaughter	wnuk	-	-
 wnuk	noun m1	grandson, grandchild	-	-	-
 woj	noun m1	warrior (long ago)	-	-	-

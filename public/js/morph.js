@@ -358,7 +358,7 @@
       if (key) {
         if (L.pos === 'verb') out = verbParts(L, key, form, home, mem);
         else if (L.pos === 'noun' || L.pos === 'adj') out = nominalParts(L, key, form, home, mem, ctx);
-        else out = [{ t: form, r: 'root', g: pronounGloss(L, key) }];
+        else out = (L.num && numberParts(L, key, form, mem, ctx)) || [{ t: form, r: 'root', g: pronounGloss(L, key) }];
       }
     }
     if (!out && mem) out = memberForm(form, mem, home, ctx);
@@ -392,6 +392,19 @@
     if (end || (g && key === 'pl.GEN')) out.push({ t: end, r: 'end', g });
     else if (g && key !== 'sg.NOM') out.push({ t: '', r: 'end', g });
     return out;
+  }
+
+  // dwó|ch, trz|ema, pięci|u; dwu|na|st|u, dwu|dziest|u, trzy|st|u, pięciu|set. Null: this form shows no ending (dwa, dwie).
+  function numberParts(L, key, form, mem, ctx) {
+    const f = PL.norm(form), men = PL.goesWith(L, key, f) === 'men';
+    const g = men ? 'men' : caseGloss(L, key, ctx), root = (mem && mem.gl && mem.gl[0]) || gloss1(L.m);
+    const [, a, on, ten, end] = /^(.{3,})(na)(st)(u|oma)$/.exec(f) || /^(.{3,})()(dziest|dziesięci|st)(u|oma)$/.exec(f) || /^(.{3,}u)()(set)()$/.exec(f)
+      || /^(.+?)()()(ch|[óo]?m|i?e?ma|oma|[eo]?ch|u|j|g[au]|giem)$/.exec(f) || [];
+    if (!a || (!men && /NOM|ACC|VOC/.test(key))) return null;
+    let i = 0;
+    const say = ten === 'st' && !on ? 'hundreds' : ten === 'set' ? 'hundreds' : on ? 'ten' : 'tens';
+    return [[a, 'root', root], [on, 'link', 'on'], [ten, 'sfx', say], [end, 'end', g]].filter(p => p[0])
+      .map(([t, r, gl]) => { i += t.length; return { t: form.slice(i - t.length, i), r, g: gl }; });
   }
 
   // cieńsz|ych, najcieńsz|e: naj|cień|sz. The adjective they come from has the meaning.

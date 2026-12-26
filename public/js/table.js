@@ -8,7 +8,7 @@
      #table          the whole table
      #table/prze     one prefix: everything it does
      #table/pisac    one family: every word grown from one root
-     #table/questions   the other table: kto, ktoś, nikt …
+     #table/questions   the other table: kto, ktoś, nikt …; and #table/numbers: dwa, dwanaście, drugi …
 
    Depends on: PL, SRS, UI, Stamps
    Exports: Table (IIFE module)
@@ -57,7 +57,7 @@ const Table = (() => {
     el.innerHTML = `
       <h1>The table</h1>
       <p class="lead">${n} verbs from ${all.length} roots and 16 prefixes. You can work out the word in any square: it is the prefix and the verb. You cannot always work out the meaning, so that is what the squares show. A dot <span class="drift"><i></i></span> is one step away from the literal meaning.</p>
-      <p><a href="#table/questions">Question words have a table of their own</a>: <span class="pl" lang="pl">kto, ktoś, nikt, ktokolwiek</span>.</p>
+      <p><a href="#table/questions">Question words have a table of their own</a>: <span class="pl" lang="pl">kto, ktoś, nikt, ktokolwiek</span>. So do <a href="#table/numbers">numbers</a>: <span class="pl" lang="pl">dwa, dwanaście, dwadzieścia, drugi</span>.</p>
       <div class="phone-only">
         <h2>By prefix</h2>
         <ul class="stamp-list">${Stamps.ORDER.map(k => `<li><a href="#table/${k}">${Stamps.svg(k)}<b class="pfx pl" lang="pl">${PL.PREFIX_FAMILY[k][0]}-</b><span>${Stamps.SENSE[k]}</span></a></li>`).join('')}</ul>

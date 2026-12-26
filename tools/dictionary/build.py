@@ -200,16 +200,29 @@ def adj(word, es):
 
 
 def num(word, es):
-    """dwa: one row of cases; dwoje, troje (for children, mixed company) are words of their own."""
+    """dwa: one row of cases; dwoje, troje (for children, mixed company) are words of their own.
+    A form that not everything can be counted with says so: dwa;t (masculine and neuter), dwie;f, dwaj;v (men),
+    trzy;x (all but men)."""
     together = not es       # SGJP has them among the forms of dwa, trzy
     if together:
         lemma = next((le for _, _, (o, le, t, *_r) in morf.analyse(word) if t.startswith('num:') and t.endswith(':col')), None)
         es = [(f, t, l) for f, le, t, n, l in morf.generate(lemma.split(':')[0]) if le == lemma] if lemma else []
-    row = [pick([e for e in es if re.match(f'num:(sg|pl):{c}', e[1]) and e[1].endswith(':col') == together], 4) for c in CASES]
+    row, marks = [], []
+    for c in CASES:
+        here = [e for e in es if (t := e[1].split(':'))[0] == 'num' and c in t[2].split('.') and (t[-1] == 'col') == together]
+        by = {k: usual([e for e in here if set(g) & set(e[1].split(':')[3].split('.'))]) for k, g in (('t', ('m2', 'm3', 'n')), ('f', ('f',)), ('v', ('m1',)))}
+        row.append(list(dict.fromkeys(by['t'] + by['f'] + by['v'])))
+        marks.append({f: {'t': ';t', 'f': ';f', 'v': ';v', 'tf': ';x'}.get(''.join(k for k in 'tfv' if f in by[k]), '') for f in row[-1]})
     if not any(row):
         return None
     stem = common_stem(word, row)
-    return 'q', stem, f'{ending(word, stem)}|{" ".join(cell(stem, c) for c in row)}'
+    return 'q', stem, f'{ending(word, stem)}|{" ".join("/".join(ending(f, stem) + m[f] for f in r) or "-" for r, m in zip(row, marks))}'
+
+
+def usual(es):
+    """Of a number all current forms: dwoma, dwiema, dwu; pięciu, pięcioma."""
+    plain = [f for f, _, labels in es if not any(m in l for l in labels for m in MARKED)]
+    return sorted(dict.fromkeys(plain or [f for f, _, _ in es]), key=lambda f: -fr(f))[:3]
 
 
 TABLE = {'noun': noun, 'verb': verb, 'adj': adj, 'num': num}

@@ -171,8 +171,8 @@ PL.noun('tydzień', { g: 'm3', m: 'week', cls: 'n-m-soft',
   note: 'The stem changes completely outside the nominative: tygodnia, tygodniu.' });
 PL.noun('rok', { g: 'm3', m: 'year', cls: 'n-m-hard',
   sg: 'rok roku rokowi rok rokiem roku roku',
-  pl: 'lata lat latom lata latami latach lata',
-  note: 'The plural is a different word: *lata* (literally “summers”): dwa lata, pięć lat.' });
+  pl: 'lata lat latom lata latami/laty latach lata',
+  note: 'The plural is a different word: *lata* (literally “summers”): dwa lata, pięć lat. The old *laty* lives on in *przed laty* (years ago).' });
 PL.noun('pokój', { g: 'm3', m: 'room; peace', cls: 'n-m-soft',
   sg: 'pokój pokoju pokojowi pokój pokojem pokoju pokoju',
   pl: 'pokoje pokoi/pokojów pokojom pokoje pokojami pokojach pokoje',

@@ -66,6 +66,7 @@
       const L = PL.LEX[lemma];
       if (L.hidden && (PL.FORM_INDEX[k] || []).some(x => !PL.LEX[x.lemma].hidden)) return;
       const r = formReading(lemma, key);
+      if (L.goes && !/[ae]j$/.test(k)) r.men = PL.goesWith(L, key, k) === 'men';      // dwóch panów stoi, like pięć
       out.push(r);
       // spóźnienie, zepsuty (samochód): the same as the object
       if (L.pos === 'verb' && /^(vn|pp|pa)$/.test(key)) out.push({ ...r, slot: r.slot.replace('NOM', 'ACC') });
@@ -180,7 +181,8 @@
   const MANY = /^(dużo|mało|ile|tyle|wiele|więcej|mniej|trochę|mnóstwo|szklank[aęi]|kilo|butelk[aęi])$/;
   const FEW = /^(dwa|trzy|cztery|oba|obydwa)$/;
   const counts = r => r.kind === 'form' && !!PL.LEX[r.word].num;
-  const isNumber = r => counts(r) && !FEW.test(r.word);
+  const isFew = r => r.kind === 'form' && FEW.test(r.word) && !r.men;
+  const isNumber = r => counts(r) && !isFew(r);
   // śpi cały dzień, jeden dzień: an accusative after any verb at all
   const TIME = /^(poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela|weekend|sekunda|minuta|godzina|dzień|noc|tydzień|miesiąc|rok|chwila|moment|raz|kwadrans|doba|wieczór|ranek|święta|czas)$/;
   const isTime = r => TIME.test(r.word || '');
@@ -293,7 +295,7 @@
       const k = PL.norm(x.t), prev = x.breaks ? null : words[i - 1], nextUp = next(words, i);
       if (x.breaks) { gov = verb = null; asks = []; be = none = negated = subject = alone = false; }
       const many = prev && (MANY.test(PL.norm(prev.t)) || isNumber(prev.readings[0])) ? prev : null;
-      const few = prev && prev.readings[0].kind === 'form' && FEW.test(prev.readings[0].word) ? prev : null;
+      const few = prev && isFew(prev.readings[0]) ? prev : null;
       const ofNoun = prev && prev.noun && caseIn(prev.readings[0]) !== 'DAT';        // centrum miasta
       x.had = { gov, verb, asks, be, none, negated, many, ofNoun };
       x.readings.forEach(r => {
@@ -366,7 +368,7 @@
     objects(words);
     // dwie paczki: the number stands in the case of its noun
     words.forEach((x, i) => {
-      const r = x.readings[0], n = r.kind === 'form' && FEW.test(r.word) && words.slice(i + 1, i + 4).find((y, k, l) => y.readings[0].pos === 'noun' && !l.slice(0, k + 1).some(z => z.breaks));
+      const r = x.readings[0], n = isFew(r) && words.slice(i + 1, i + 4).find((y, k, l) => y.readings[0].pos === 'noun' && !l.slice(0, k + 1).some(z => z.breaks));
       const same = n && x.readings.find(y => y.word === r.word && caseIn(y) === caseIn(n.readings[0]));
       if (same && same !== r) { same.score = r.score + 0.1; rank(x); }
     });
@@ -475,6 +477,42 @@
     return r.pos === 'adj' ? x.readings.some(y => caseIn(y) === 'NOM') && !!PL.LEX[bare(r.word)] && !counts(r) && !/^(ten|mój|twój|swój|nasz|wasz|jeden|który|jaki|każdy|to)$/.test(r.word) : r.kind === 'little' && /[oe]$/.test(x.t) && !/^(to|tyle|ile|tego)$/.test(PL.norm(x.t));
   }
 
+  // o ósmej, przed szóstą: an hour, unless a noun follows that the number describes (o drugiej żonie).
+  const HOUR = { o: 'at', na: 'by, for', do: 'until', od: 'from', po: 'after', przed: 'before', około: 'around', koło: 'around', między: 'between', za: 'in' };
+  const ORDINAL = /^(pierwszy|drugi|trzeci|czwarty|piąty|szósty|siódmy|ósmy|dziewiąty|dziesiąty|(jede|dwu|trzy|czter|pięt|szes|siedem|osiem|dziewięt)nasty|dwudziesty)$/;
+  function hourAfter(words, i) {
+    const x = words[i + 1], hour = x && !x.breaks && x.readings.find(r => ORDINAL.test(r.word || '') && /^f\./.test(r.slot || r.key || ''));
+    if (!hour) return false;
+    for (let j = i + 2; j < words.length && !words[j].breaks; j++) {
+      const n = words[j].readings.filter(r => r.pos === 'adj' || r.pos === 'noun');
+      if (n.some(r => r.word === 'godzina')) return true;
+      if (n.some(r => caseIn(r) === caseIn(hour) && (r.pos === 'noun' ? (PL.LEX[r.word] || {}).g === 'f' : !ORDINAL.test(r.word) && /^f\./.test(r.slot || r.key || '')))) return false;
+      if (!n.some(r => ORDINAL.test(r.word))) return true;
+    }
+    return true;
+  }
+
+  // w piątek, za dwa dni, przez godzinę: with a word of time some prepositions say something else than with a place.
+  const AT_TIME = {
+    w: { ACC: 'on' }, we: { ACC: 'on' }, na: { ACC: 'for' }, za: { ACC: 'in' }, przez: { ACC: 'for' },
+    do: { GEN: 'until' }, od: { GEN: 'since' }, o: { LOC: 'at' },
+  };
+  const WHEN = /^(święto|styczeń|luty|marzec|kwiecień|maj|czerwiec|lipiec|sierpień|wrzesień|październik|listopad|grudzień|wiosna|lato|jesień|zima|północ|południe|świt|zmierzch|pora|kwartał|semestr|wakacje|ferie|dziś|jutra|jutro|teraz|wtedy|rano|zawsze)$/;
+  const LASTS = /^(sekunda|minuta|godzina|kwadrans|doba|tydzień|miesiąc|rok|chwila|moment)$/;
+  function timeAfter(words, i, r) {
+    const senses = AT_TIME[r.word];
+    for (let j = i + 1; senses && j < words.length && j < i + 5 && !words[j].breaks; j++) {
+      const n = words[j].readings[0], c = caseIn(n);
+      if ((isTime(n) && n.word !== 'czas') || WHEN.test(n.word || '')) {
+        const got = senses[r.case] || ((words[j].digits || n.kind === 'little') && Object.values(senses)[0]);      // za 10 minut, od jutra
+        if (got === 'on' && LASTS.test(n.word)) return 'in, within';                       // w piątek, but zrobić coś w godzinę
+        return got === 'since' && words.slice(j + 1, j + 3).some(y => PL.norm(y.t) === 'do') ? 'from' : got;      // od środy do piątku
+      }
+      if (!nominal(n) || (n.pos === 'noun' && c !== 'GEN')) break;
+    }
+    return null;
+  }
+
   const ASKING = /^(kto|co|jaki|który|czyj|gdzie|kiedy|jak|skąd|dokąd|ile|którędy)$/;
 
   // Which meaning of the preposition: "in" before a locative, "into" before an accusative.
@@ -490,6 +528,7 @@
         r.m = 'in the … way';
         return;
       }
+      if (HOUR[r.word] && hourAfter(words, i)) r.hour = HOUR[r.word];
       if (r.word === 'za' && next && tooMuch(words, i + 1)) {
         r.m = 'too';
         next.had.gov = null;
@@ -506,6 +545,7 @@
           if (!passes(n)) break;
         } else if (!nominal(n)) break;
       }
+      r.m = r.hour || timeAfter(words, i, r) || r.m;
       if (!r.m) r.m = Object.values(r.cases).join('; ');
     });
   }

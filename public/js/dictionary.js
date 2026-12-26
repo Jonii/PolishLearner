@@ -75,7 +75,12 @@
   // What PL.noun, PL.verb, PL.adj and PL.pronoun want to be told.
   function definition(p, stem) {
     if (p.kind === 'n') return { g: p.sort, sg: all(stem, p.cells[1]), pl: all(stem, p.cells[2]) };
-    if (p.kind === 'q') return { forms: all(stem, p.cells[1]) };
+    if (p.kind === 'q') {
+      // 'a;t/ie;f/óch;v': dwa for masculine and neuter things, dwie for feminine ones, dwóch for men
+      const goes = {};
+      p.cells[1].split(' ').forEach((c, i) => c.split('/').forEach(e => { const [end, sort] = e.split(';'); if (sort) goes[`${PL.CASES[i]}.${put(stem, end)}`] = sort; }));
+      return { forms: all(stem, p.cells[1].replace(/;[a-z]/g, '')), goes };
+    }
     if (p.kind === 'v') {
       const [, pres, imp, past, ...rest] = p.cells;
       const [vn, pp, pa, ap, past1, imps] = rest.map(c => (c && c !== '-' ? put(stem, c) : null));
@@ -90,7 +95,7 @@
     const d = Object.assign(definition(row.p, stemOf(row)), { m: row.m }, more);
     ({ n: PL.noun, v: PL.verb, a: PL.adj, q: PL.pronoun })[row.p.kind](row.w, d);
     const L = PL.LEX[row.w], comp = d.comp && PL.LEX[d.comp];
-    if (row.p.kind === 'q') L.num = true;
+    if (row.p.kind === 'q') Object.assign(L, { num: true, goes: d.goes });
     if (comp && comp.compOf === row.w) comp.extra = L.extra;
     return L;
   }

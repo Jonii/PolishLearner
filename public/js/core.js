@@ -413,6 +413,10 @@ const PL = (() => {
 
   /* ── Labels ── */
 
+  // What a form of a number is used with: dwa things, dwie with feminine words, dwóch for men. '' if that makes no difference.
+  const GOES = { t: 'masculine and neuter words', f: 'feminine words', v: 'men', x: 'all but men' };
+  const goesWith = (L, key, form) => (L && L.goes && GOES[L.goes[`${key}.${form}`]]) || '';
+
   function formLabel(L, key) {
     if (!L) return key;
     // zrobionego: a participle with an adjective's endings; czytaniem: a verbal noun with a noun's.
@@ -488,7 +492,7 @@ const PL = (() => {
     module, groups: groupList, rules: ruleSet, reasons, noun, pronoun, adj, verb, pattern, items, nest,
     phrases: phraseList, affixes,
     // helpers
-    norm, stripDiacritics, hash, esc, md, formLabel, formSense, adjForms, verbForms, impersonal, graded,
+    norm, stripDiacritics, hash, esc, md, formLabel, goesWith, formSense, adjForms, verbForms, impersonal, graded,
   };
 })();
 

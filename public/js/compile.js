@@ -31,7 +31,7 @@
   const NEST = {};           // nest id → nest
   const MEMBER = {};         // word → [{ nest, member }]
 
-  const RECOGNITION = new Set(['decode', 'why', 'sense', 'meaning', 'respond']);
+  const RECOGNITION = new Set(['decode', 'why', 'sense', 'meaning', 'respond', 'read']);
 
   function addItem(it) {
     if (!PL.RULES[it.rule]) { PL.warn(`item for unknown rule "${it.rule}": ${it.pre || ''}{${it.a}}${it.post || ''}`); return null; }
@@ -117,6 +117,8 @@
         compileSay(rule, entry);
       } else if (entry.type === 'choice') {
         compileChoice(rule, entry);
+      } else if (entry.type === 'read') {
+        compileRead(rule, entry);
       } else if (entry.type === 'gov') {
         compileGov(rule, entry);
       } else {
@@ -232,13 +234,24 @@
   }
 
   // Free multiple-choice item: { type:'choice', q, s (optional sentence with {blank}), a, o: [distractors], t, n }
+  // A distractor may bring its own comment: ['dwa ptaki', 'Then it would be *siedzą*.']
   function compileChoice(rule, d) {
-    const b = d.s ? parseBlank(d.s) : null;
+    const b = d.s ? parseBlank(d.s) : null, o = (d.o || []).map(x => [].concat(x));
     addItem({
       type: 'respond', fmt: 'choice', rule,
       pre: b ? b.pre : '', a: b ? b.a : d.a, alt: [], post: b ? b.post : '',
-      opts: d.o || [], tr: d.t || '', note: d.n || '', q: d.q || 'Choose the word that fits', hand: true,
+      opts: o.map(x => x[0]), whyNot: Object.fromEntries(o.filter(x => x[1])), tr: d.t || '', note: d.n || '', q: d.q || 'Choose the word that fits', hand: true,
       showTr: d.showTr !== false,   // fill-the-gap choices need the translation to be unambiguous
+    });
+  }
+
+  // What does it say?  { type:'read', q: 'What time is it?', s: 'Wpół do ósmej.', a: '7:30', o: [['8:30', 'wpół do dziewiątej'], …], t, n }
+  // Each wrong answer brings the Polish for it, which is what the learner gets to see on picking it.
+  function compileRead(rule, d) {
+    addItem({
+      type: 'read', fmt: 'choice', rule, word: d.s, a: d.a, alt: [], opts: d.o.map(x => x[0]),
+      whyNot: Object.fromEntries(d.o.map(([en, pl]) => [en, `That is *${pl}*.`])),
+      tr: d.t || '', note: d.n || '', q: d.q || 'What does it say?', hand: true,
     });
   }
 
@@ -290,16 +303,20 @@
   }
 
   function cellInSentence(it, lemma) {
-    const x = PL.analyze(`${it.pre}${wordOf(it)}${it.post}`).tokens;
-    let at = 0;
-    const here = x.find(t => { const hit = at >= it.pre.length; at += t.t.length + (t.dot || '').length; return hit && t.readings; });
-    const r = here && here.readings.find(y => y.word === lemma);
+    const here = tokenOf(it), r = here && here.readings.find(y => y.word === lemma);
     return r ? r.key : null;
+  }
+
+  // The card's word as the reader sees it among its neighbours.
+  function tokenOf(it) {
+    let at = 0;
+    return PL.analyze(`${it.pre}${wordOf(it)}${it.post}`).tokens.find(t => { const hit = at >= it.pre.length; at += t.t.length + (t.dot || '').length; return hit && t.readings; });
   }
 
   // What the case ending stands for in this sentence: "after do", or the rule's own gloss.
   function endingSense(it) {
     const eg = PL.RULES[it.rule].eg;
+    if (!eg && it.type === 'cloze') { const x = tokenOf(it); return x && x.asked === 'prep' ? x.eg : ''; }      // dla czterech osób
     if (!Array.isArray(eg)) return eg || '';
     const before = PL.norm(it.pre || '').split(' ').reverse();
     const hit = before.find(w => eg.includes(w));
@@ -424,7 +441,7 @@
       NEST[nest.id] = nest;
       nest.members = nest.m.map((row, i) => {
         const [w, seg, m, rule, from, extra] = row;
-        const mem = Object.assign({ w, seg, m, from: from || null, i }, extra || {});
+        const mem = Object.assign({ w, seg, m, from: from || null, i }, nest.pos ? { pos: nest.pos } : {}, extra || {});
         mem.rules = !rule ? [] : Array.isArray(rule) ? rule : [rule];
         mem.pos = memberPos(mem);
         mem.nest = nest.id;

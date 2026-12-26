@@ -9,7 +9,7 @@
      case     sklep after do, praca after szukać, czas after nie mam
      agree    nowy before książka
      person   idzie after ja, poszedł after Ania
-     count    koty after pięć
+     count    koty after pięć, dwa before siostry, czekały after pięć osób
      sound    w wtorek for we wtorek
      letter   zólty for żółty
    It speaks up only when nothing the word could be would fit. Much
@@ -104,6 +104,7 @@
     const allowed = [...new Set([...casesAfter(x, i, words), ...(gov.own.length ? gov.cases : [])])];
     if (!none(x, allowed)) return null;
     if (PL.LITTLE[gov.word]) return null;                                                                            // stojący wokół ludzie: an adverb
+    if (/^(tysiąc|milion)/.test(norm(x.t)) && next(words, i) && words[i + 1].readings.some(r => is.counts(r) || /^(NUM:ord)$/.test(((PL.MEMBER[r.word] || [])[0] || { rules: [] }).rules[0]))) return null;      // w tysiąc dziewięćset osiemdziesiątym roku
     if (capital(x) && !(could(x).every(r => /^\p{Lu}/u.test(r.word)) && !(next(words, i) && capital(words[i + 1])))) return null;      // names of my own only: w Warszawa
     let j = i - 1;
     for (; norm(words[j].t) !== gov.word; j--) {
@@ -230,6 +231,7 @@
     for (let k = j; k > 0 && !words[k].breaks; k--) before.push(norm(words[k - 1].t));
     if (before.some(w => /^(i|a|oraz|lub|albo|z|ze|ani|czy|niż|jak|jako|to|co|plus|gdyby)$/.test(w))) return null;
     const p = norm(S.t), r = x.readings[0], L = PL.LEX[r.word];
+    if (j > 0 && !S.breaks && is.counts(words[j - 1].readings[0])) return null;      // trzy kot śpią: the noun is wrong, not the verb
     let who = WHO[p];
     if (r.word === 'być' && !who && words.slice(0, j).some((y, k) => is.finite(y.readings[0]) && !words.slice(k + 1, j + 1).some(z => z.breaks))) return null;      // ludzie, którzy łamią prawo | są karani
     if (!who && onlyNoun(S) && !loose(S) && !measures(S) && only(S, r.word === 'być' ? ['NOM', 'ACC', 'VOC'] : ['NOM', 'VOC']) && cases(S).has('NOM') && could(S).every(y => /^sg\./.test(y.key)) && !S.had.gov) who = ['3sg', slotOf(S.readings[0])];
@@ -246,16 +248,53 @@
     return { kind: 'person', by: S.t, now, why: `It has to match *${S.t}*: ${PL.whoIs(who)}`, rule: PL.whyOf({ ...x, readings: [{ ...r, key: `${t}.${who[0]}${slot}` }] }).form };
   }
 
-  // pięć koty, dużo czas
+  // pięć koty, pięć książki, dużo czas
+  const FIVE_UP = /^(pięć|sześć|siedem|osiem|dziewięć|dziesięć|sto|parę|kilka.*|.+(naście|dzieścia|dzieści|dziesiąt|sta|ście|set))$/;
+  const counts = w => !!w && sure(w) && (FIVE_UP.test(w.readings[0].word) || !!w.readings[0].men) && is.counts(w.readings[0]) && could(w).some(r => caseOf(r) === 'NOM');      // pięć, dwóch
   function counted(x, i, words) {
     const { many } = x.had, amount = many && /^(dużo|mało|wiele|mnóstwo)$/.test(norm(many.t));
-    if (!many || !onlyNoun(x) || x.breaks || !only(x, ['NOM', 'ACC', 'VOC']) || capital(x) || loose(x)) return null;
+    const years = many && norm(x.t) === 'lata';                        // which is "flies" as well
+    const plural = many && !many.had.gov && counts(many) && (onlyNoun(x) || years) && !could(x).some(r => cell(r) === 'pl.GEN');
+    if (!many || !(onlyNoun(x) || years) || x.breaks || !(plural || only(x, ['NOM', 'ACC', 'VOC'])) || capital(x) || loose(x)) return null;
     if (!amount && !(sure(many) && is.number(many.readings[0]) && many.readings.every(r => !is.counts(r) || /NOM|ACC|VOC/.test(caseOf(r))))) return null;
+    if (words[i - 2] && !many.breaks && words[i - 2].readings[0].pos === 'noun') return null;      // metr osiemdziesiąt wzrostu
+    if (years && plural) return { kind: 'count', want: ['GEN'], by: many.t, now: ['lat'], why: `After *${norm(many.t)}* comes the genitive plural`, rule: 'NUM:form' };
     if (/^ob(oje|ydwoje)$/.test(norm(many.t)) || (!many.breaks && words[i - 2] && /^(nie|na|o)$/.test(norm(words[i - 2].t)))) return null;      // oboje rodzice; nie tyle brak …, co …
     const verb = next(words, i) && words[i + 1].readings[0];
     if (norm(many.t) === 'ile' && verb && /^(pres|past|fut|cond)\.3sg/.test(verb.key || '') && could(x).some(r => cell(r) === 'sg.NOM')) return null;      // Ile bilet kosztuje?
     const { forms } = PL.LEX[x.readings[0].word];
     return { kind: 'count', want: ['GEN'], by: many.t, now: [...(amount ? forms['sg.GEN'] || [] : []), ...(forms['pl.GEN'] || [])].slice(0, 2), why: `After *${norm(many.t)}* comes ${amount ? 'the genitive' : 'the genitive plural'}`, rule: 'GEN:quantity' };
+  }
+
+  // dwa siostry, dwie koty, trzy książek. What stands before the number could be what it numbers: rozdział dwa.
+  const FEW = /^(dwa|dwie|trzy|cztery|oba|obie|obydwa|obydwie)$/;
+  function few(x, i, words) {
+    const N = next(words, i) ? words[i + 1] : null, before = x.breaks ? null : words[i - 1];
+    if (!FEW.test(norm(x.t)) || !N || !onlyNoun(N) || capital(N) || loose(N) || could(N).some(r => r.word === 'procent') || only(N, ['INS']) || (before && before.readings[0].pos === 'noun')) return null;
+    const L = PL.LEX[x.readings[0].word], sex = [...new Set(could(N).map(r => ({ f: 'f', m1: 'v' }[PL.LEX[r.word].g] || 't')))];
+    if (sex.length > 1) return null;
+    const noun = PL.LEX[N.readings[0].word], fit = (L.forms.NOM || []).filter(f => { const g = L.goes[`NOM.${f}`]; return !g || g === sex[0] || (g === 'x' && sex[0] !== 'v'); });
+    if (noun.lemma === 'dziecko') return { kind: 'count', now: [{ dwa: 'dwoje', dwie: 'dwoje', trzy: 'troje', cztery: 'czworo' }[norm(x.t)] || 'oboje'], by: N.t, why: 'Children are counted with *dwoje, troje, czworo*', rule: 'NUM:two' };
+    if (!fit.includes(norm(x.t)) && sex[0] === 'v') {
+      // dwa studenci → dwaj; trzy brata → trzech braci
+      const all = could(N).some(r => cell(r) === 'pl.NOM'), now = fit.find(f => (all ? /j$/ : /(ch|u)$/).test(f));
+      return now ? { kind: 'count', now: [now], by: N.t, why: `Men have a number form of their own${all ? '' : `: *${now} ${(noun.forms['pl.GEN'] || [''])[0]}*`}`, rule: 'NUM:two' } : null;
+    }
+    if (!fit.includes(norm(x.t))) return { kind: 'count', now: fit.slice(0, 1), by: N.t, why: `*${noun.lemma}* is ${sex[0] === 'f' ? 'feminine' : 'not feminine'}`, rule: 'NUM:two' };
+    if (could(N).some(r => cell(r) === 'pl.NOM') || !noun.forms['pl.NOM']) return null;
+    return { x: N, kind: 'count', want: ['NOM'], now: noun.forms['pl.NOM'].slice(0, 1), by: x.t, why: `After *${norm(x.t)}* comes the ordinary plural`, rule: 'NUM:form' };
+  }
+
+  // Pięć osób czekały, Dwa koty śpi: a number for a subject. Only verbs that take no object, or it might be one.
+  const noObject = v => { const asks = PL.asksOf(v); return !PL.takesObject(v) || (asks.length > 0 && asks.every(a => / /.test(a))); };
+  function countedSubject(x, i, words) {
+    if (!sure(x) || !could(x).every(r => is.finite(r) && PL.LEX[r.word] && /\.3/.test(r.key) && noObject(r.word))) return null;
+    const S = x.breaks ? null : words[i - 1], num = S && !S.breaks ? words[i - 2] : null, r = x.readings[0], [t, p] = r.key.split('.');
+    if (!num || !onlyNoun(S) || measures(S) || num.had.gov || (words[i - 3] && !num.breaks)) return null;
+    const lump = counts(num) && could(S).some(n => cell(n) === 'pl.GEN'), several = FEW.test(norm(num.t)) && could(S).some(n => cell(n) === 'pl.NOM');
+    if (!(lump ? p === '3pl' : several && p === '3sg') || could(x).some(y => y.key.split('.')[1] !== p)) return null;
+    const now = PL.LEX[r.word].forms[`${t}.${lump ? '3sg' : '3pl'}`] || PL.LEX[r.word].forms[`${t}.${lump ? '3sg.n' : '3pl.p'}`];
+    return now && { kind: 'count', now: now.slice(0, 1), by: `${num.t} ${S.t}`, why: lump ? `*${num.t} ${S.t}* counts as one lump, so the verb is singular` : `*${num.t} ${S.t}* is plural`, rule: 'NUM:verb' };
   }
 
   /* ── Sounds and letters ── */
@@ -298,7 +337,7 @@
     const words = text.tokens.filter(x => x.readings);
     return words.map((x, i) => {
       if (x.digits) return null;      // 10 lat: what the number asks for is not in the words
-      const f = letter(x) || sound(x, i, words) || person(x, i, words) || afterPreposition(x, i, words) || matching(x, i, words) || counted(x, i, words) || adjective(x, i, words) || afterVerb(x, i, words);
+      const f = letter(x) || sound(x, i, words) || person(x, i, words) || afterPreposition(x, i, words) || matching(x, i, words) || counted(x, i, words) || few(x, i, words) || countedSubject(x, i, words) || adjective(x, i, words) || afterVerb(x, i, words);
       if (!f) return null;
       const y = f.x || x;
       return { now: f.now || f.want.flatMap(c => inCase(y, c)), ...f, x: y };
