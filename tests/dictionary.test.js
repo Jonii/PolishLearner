@@ -175,3 +175,27 @@ test('a prefix is seen on any verb the site or the dictionary knows, met before 
   assert.equal(r.kind, 'prefixed');
   assert.match(first('Dogotowała.').key || '', /^past\.3sg\.f$/);
 });
+
+test('two words with one spelling each have their own entry', () => {
+  const read = (s, w) => { const x = PL.analyze(s).tokens.find(y => PL.norm(y.t) === w); return `${x.readings[0].word} ${x.readings[0].key}`; };
+  assert.equal(read('W kuchni stoi kaflowy piec.', 'piec'), 'piec² sg.NOM');
+  assert.equal(read('Nauczę cię piec chleb.', 'piec'), 'piec inf');
+  assert.equal(read('Jak śmiesz!', 'śmiesz'), 'śmieć² pres.2sg');
+  assert.equal(read('Wynieś śmieci.', 'śmieci'), 'śmieć pl.ACC');
+  assert.equal(read('Długo się z tego śmiał.', 'śmiał'), 'śmiać past.3sg.m');
+  assert.equal(read('Będziesz się z tego śmiał.', 'śmiał'), 'śmiać past.3sg.m');
+  assert.equal(read('Zepsuła się i już nie działa.', 'działa'), 'działać pres.3sg');
+  assert.equal(read('Nikt nie śmiał się odezwać.', 'śmiał'), 'śmieć² past.3sg.m');
+  // the number stays inside: no form, no clue and no answer has it
+  assert.equal(PL.norm('Piec²'), 'piec');
+  PL.ITEMS.forEach(it => assert.ok(!/²/.test([it.a, it.cue, it.word, it.pre, it.post, ...(it.alt || [])].join(' ')), it.id));
+  Object.values(PL.LEX).forEach(L => assert.ok(!Object.values(L.forms || {}).flat().some(f => /²/.test(f)), L.lemma));
+});
+
+test('a verb nobody listed is declined like the others: its participle is an adjective, its noun of action a noun', () => {
+  const read = (s, w) => { const x = PL.analyze(s).tokens.find(y => PL.norm(y.t) === w); return [x.readings[0].kind, x.readings[0].pos, x.readings[0].slot].join(' '); };
+  assert.equal(PL.openWord('rozgotować'), null);
+  assert.equal(read('Po rozgotowaniu ryż nie smakuje.', 'rozgotowaniu'), 'prefixed noun sg.LOC');
+  assert.equal(read('Nie jem rozgotowanego makaronu.', 'rozgotowanego'), 'prefixed adj m.GEN');
+  assert.equal(read('Marchewka się rozgotowała.', 'rozgotowała'), 'prefixed v past.3sg.f');
+});

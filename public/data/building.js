@@ -279,7 +279,8 @@ PL.nest({
   roots: { 'piek': 'bake', 'piecz': 'bake', 'piec': 'bake' },
   intro: '*piec* is both “to bake” and “a stove”. Watch *c / k / cz*: *piec, piekę, pieczesz*.',
   m: [
-    ['piec', 'piec', 'to bake; a stove, oven', null, null],
+    ['piec', 'piec', 'to bake', null, null],
+    ['piec²', 'piec', 'stove, furnace; oven', null, 'piec'],
     ['piekarz', 'piek|-arz', 'baker', 'SFX:arz', 'piec'],
     ['piekarnia', 'piek|-arnia', 'bakery', 'SFX:place', 'piec', { ex: [['Chleb kupuję zawsze w tej {piekarni}.', 'I always buy bread at this bakery.']] }],
     ['piekarnik', 'piek|-arnik', 'oven', 'SFX:nik', 'piec'],

@@ -353,7 +353,7 @@ const Speech = (() => {
     say(text) {
       if (!voice || !text) return;
       synth.cancel();
-      const u = new SpeechSynthesisUtterance(text.replace(/[—–]/g, ',').replace(/\n/g, ' '));
+      const u = new SpeechSynthesisUtterance(PL.unnumbered(text).replace(/[—–]/g, ',').replace(/\n/g, ' '));
       u.voice = voice;
       u.lang = voice.lang;
       u.rate = 0.9;

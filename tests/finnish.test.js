@@ -53,11 +53,15 @@ test('the words that Finnish has too: a clue under the gap, and which one is its
   assert.equal(PL.filled(CARDS.find(it => it.a === 'śledzie'), 'śledzia').is, 'right', 'another form of the same word');
 });
 
-test('they are cards and nothing more: no family, and a table for each', () => {
+test('they are cards and nothing more: no family, and a table for each that changes', () => {
   assert.ok(!PL.NESTS.includes(NEST));
   assert.equal(PL.MEMBER.okno, undefined);
   assert.equal(PL.MEMBER['lekarz'][0].nest, 'lek');
-  NEST.members.forEach(m => assert.ok(PL.openWord(m.w), m.w));
+  NEST.members.filter(m => m.pos !== 'adv').forEach(m => assert.ok(PL.openWord(m.w), m.w));
+  // piec is to bake, piec² a stove: the relative is the stove
+  const stove = CARDS.filter(it => /^piec²$/.test(NEST.members[it.member].w));
+  assert.equal(stove.map(it => PL.wordOf(it)).join(), 'piec,piec');
+  assert.equal(PL.cellOf(stove.find(it => it.type === 'cloze')), 'sg.NOM');
 });
 
 test('who does not speak Finnish never sees any of it', () => {

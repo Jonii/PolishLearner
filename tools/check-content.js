@@ -92,7 +92,7 @@ PL.NESTS.forEach(n => n.members.forEach(m => {
   const spelt = m.seg.split('|').map(p => p.trim().replace(/^-|-$/g, '')).join('')
     .replace(/([ćśńź])i/g, (_, c) => SOFT[c] + 'i').replace(/się$/, '').replace(/ /g, '');
   const word = m.w.replace(/ się$/, '').replace(/ /g, '');
-  if (spelt.toLowerCase() !== word.toLowerCase()) warn(`nest ${n.id}: the parts ${m.seg} spell "${spelt}", not ${m.w}`);
+  if (spelt.toLowerCase() !== PL.unnumbered(word).toLowerCase()) warn(`nest ${n.id}: the parts ${m.seg} spell "${spelt}", not ${m.w}`);
   if (m.gl && m.gl.length !== m.seg.split('|').length) warn(`nest ${n.id}: ${m.w} has ${m.gl.length} glosses for ${m.seg.split('|').length} parts`);
 }));
 

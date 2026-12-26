@@ -74,7 +74,8 @@
   const ADJ_END = ['', 'y', 'i', 'a', 'e', 'ą', 'ę', 'ego', 'emu', 'ej', 'ym', 'im', 'ych', 'ich', 'ymi', 'imi'];
 
   // The dictionary form without its ending: kaw(a), okn(o), dom, now(y).
-  function nounStem(lemma, g) {
+  function nounStem(numbered, g) {
+    const lemma = PL.unnumbered(numbered);
     if (/um$/.test(lemma)) return lemma.slice(0, -2);
     if (g === 'n' || g === 'f' || /a$/.test(lemma)) return lemma.replace(/[aoeęiy]$/, '');
     if (g === 'pt') return lemma.replace(/[yaei]$/, '');

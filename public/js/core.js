@@ -88,9 +88,14 @@ const PL = (() => {
       .toLocaleLowerCase('pl')
       .replace(/[‘’`´]/g, "'")
       .replace(/[.,!?;:…"„”“«»()\[\]—–]/g, ' ')
+      .replace(/²/g, '')
       .replace(/\s+/g, ' ')
       .trim();
   }
+
+  // Two words may be spelt alike: piec is to bake, piec² a stove. Like a printed dictionary the lexicon numbers the
+  // second one, so that both have an entry and a table. The number is never part of a form, a clue or an answer.
+  const unnumbered = w => w.replace(/²/, '');
 
   // Small stable hash (FNV-1a) → base36, used for item ids.
   function hash(s) {
@@ -312,7 +317,7 @@ const PL = (() => {
   //   imp:   'czytaj czytajmy czytajcie'
   //   fut:   only for być: 'będę będziesz …'
   function verbForms(lemma, d) {
-    const f = { inf: [lemma] };
+    const f = { inf: [unnumbered(lemma)] };
     if (d.pres) splitTokens(d.pres, 6, `verb ${lemma} pres`).forEach((x, i) => { if (x.length) f[`pres.${PERSONS[i]}`] = x; });
     if (d.fut) splitTokens(d.fut, 6, `verb ${lemma} fut`).forEach((x, i) => { if (x.length) f[`fut.${PERSONS[i]}`] = x; });
     if (d.past) {
@@ -517,7 +522,7 @@ const PL = (() => {
     module, groups: groupList, rules: ruleSet, reasons, finnish, noun, pronoun, adj, verb, pattern, items, nest,
     phrases: phraseList, scenes: list => { PL.SCENES.push(...list); }, affixes,
     // helpers
-    norm, stripDiacritics, hash, esc, md, formLabel, goesWith, formSense, adjForms, verbForms, impersonal, graded,
+    norm, unnumbered, stripDiacritics, hash, esc, md, formLabel, goesWith, formSense, adjForms, verbForms, impersonal, graded,
   };
 })();
 

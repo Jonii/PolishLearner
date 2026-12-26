@@ -439,6 +439,11 @@ PL.verb('wybielić', { m: 'to whiten, bleach', asp: 'pf', cls: 'v-isz',
 [['młodnieć', 'to look younger, get younger'], ['starzeć', '(się) to grow old'], ['bieleć', 'to turn white'], ['czerwienieć', 'to turn red'],
   ['siwieć', 'to go grey (hair)'], ['ciemnieć', 'to get dark'], ['łysieć', 'to go bald']].forEach(([w, m]) => PL.verb(w, Object.assign({ m, asp: 'impf' }, PL.regular(w, 'eje'))));
 
+// Spelt like another word: piec and piec², a verb and a stove
+PL.verb('śmieć²', { m: 'to dare', asp: 'impf', cls: 'v-em', extra: true,
+  pres: 'śmiem śmiesz śmie śmiemy śmiecie śmieją/śmią', past: 'śmiał śmiała śmiało śmieli śmiały', imp: 'śmiej śmiejmy śmiejcie', ap: 'śmiejąc/śmiąc',
+  note: 'Mostly in reproaches and denials: *Jak śmiesz?* (how dare you?), *Nie śmiał zapytać* (he did not dare to ask). *Śmieć* is also a piece of rubbish.' });
+
 // The other half of verbs that the word families have only with się, or only without it
 PL.sie({
   without: {

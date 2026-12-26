@@ -18,7 +18,7 @@ test('the pieces of every form in the lexicon add up to the word', () => {
 
 test('every family word is cut into parts that spell it', () => {
   PL.NESTS.forEach(nest => nest.members.forEach(m => {
-    assert.equal(PL.wordParts(m).map(p => p.t).join(''), m.w.replace(/ się$/, ''), `${nest.id}: ${m.w}`);
+    assert.equal(PL.wordParts(m).map(p => p.t).join(''), PL.unnumbered(m.w).replace(/ się$/, ''), `${nest.id}: ${m.w}`);
   }));
 });
 

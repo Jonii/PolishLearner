@@ -191,6 +191,9 @@ PL.noun('Gdańsk', { g: 'm3', m: 'Gdańsk (city)', cls: 'n-m-hard',
 
 /* ── Masculine animate (animals) ── */
 
+PL.noun('piec²', { g: 'm3', m: 'stove, furnace; oven',
+  sg: 'piec pieca piecowi piec piecem piecu piecu', pl: 'piece pieców piecom piece piecami piecach piece',
+  note: 'Spelt like the verb *piec*, to bake, and named after what it does.' });
 PL.noun('pies', { g: 'm2', m: 'dog', cls: 'n-m-anim',
   sg: 'pies psa psu psa psem psie psie',
   pl: 'psy psów psom psy psami psach psy',

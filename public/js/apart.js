@@ -414,7 +414,7 @@ const Apart = (() => {
     const twin = L && PL.NESTS.flatMap(n => n.members).find(m => [m.ipf, m.pf].some(x => x && bare(x) === L.lemma));
     const family = mem || twin, nest = family && PL.NEST[family.nest];
     const name = mem ? mem.w : L.lemma;
-    const parts = PL.parts(name, mem ? { nest: mem.nest, member: mem.i, lemma: mem.w } : { lemma: L.lemma });
+    const parts = PL.parts(PL.unnumbered(name), mem ? { nest: mem.nest, member: mem.i, lemma: mem.w } : { lemma: L.lemma });
     // The lexicon's meaning where it says more. "(impf. of …)" is a note for a verb listed without its family.
     const reflexive = / się$/.test(name), { own, sie } = PL.bySie(L && L.m && !/^\(impf/.test(L.m) ? L.m : ''), [its, others] = reflexive ? [sie, own] : [own || sie, own && sie];
     const m = (its && (!mem || its.length >= mem.m.length) && its) || (mem && mem.m) || (twin && `${twin.m} (ongoing, or again and again)`) || its;
@@ -434,6 +434,7 @@ const Apart = (() => {
       ${sentences.length ? `<section class="sense"><h2>In sentences</h2><ul class="examples">${sentences.map(it => `<li><span class="pl" lang="pl">${UI.sentence(it, UI.word(PL.cardParts(it)))}</span> <span class="soft">${esc(it.tr)}</span></li>`).join('')}</ul></section>` : ''}
       ${built(name)}
       ${mem ? '' : otherwise(L)}
+      ${spelt(name)}
       ${near.length ? relatives(nest, near) : ''}
       ${L ? alsoSmall(norm(bare(name))) : ''}
       ${L && L.made ? offerPage() : ''}`;
@@ -524,6 +525,12 @@ const Apart = (() => {
   const cases = w => (PL.PREP[w] ? `<dl class="uses">${Object.entries(PL.PREP[w]).map(([c, m]) => `<dt>${esc(m)}</dt><dd>with the ${PL.CASE_NAME[c]}</dd>`).join('')}</dl>` : '');
 
   // koło is a wheel, and also "near".
+  // piec is to bake, piec² a stove: another word with the same spelling
+  function spelt(name) {
+    const w = PL.unnumbered(name), other = PL.openWord(name === w ? `${w}²` : w);
+    return other && !other.hidden && other.lemma !== name ? `<section class="sense"><h2>Spelt the same</h2><p>${UI.link(other.lemma)} <span class="soft">${esc(other.m)}</span></p></section>` : '';
+  }
+
   function alsoSmall(w) {
     const m = PL.PREP[w] ? cases(w) : PL.LITTLE[w] && PL.LITTLE[w] !== (PL.LEX[w] || {}).m ? `<p class="lead">${esc(PL.LITTLE[w])}</p>` : '';
     return m ? `<section class="sense"><h2>Also a small word</h2>${m}</section>` : '';

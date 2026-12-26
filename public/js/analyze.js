@@ -48,11 +48,13 @@
 
   // A participle is read like an adjective, a verbal noun like a noun: { pos, key } for the neighbours' vote.
   const DECLINED = /^(pp|pa|vn)\.(.+)$/;
+  function placed(key, pos) {
+    const [, form, cell] = DECLINED.exec(key) || /^(pp|pa|vn)$/.exec(key) || [];
+    return !form ? { key, slot: key, pos } : form === 'vn' ? { key, slot: cell || 'sg.NOM', pos: 'noun' } : { key, slot: cell || 'm.NOM', pos: 'adj' };
+  }
   function formReading(lemma, key) {
-    const L = PL.LEX[lemma], d = DECLINED.exec(key);
-    const pos = d || /^(pp|pa)$/.test(key) ? (key.startsWith('vn') ? 'noun' : 'adj') : key === 'vn' ? 'noun' : L.pos;
-    const slot = d ? d[2] : { pp: 'm.NOM', pa: 'm.NOM', vn: 'sg.NOM' }[key] || key;
-    return { kind: 'form', word: lemma, key, slot, pos, m: L.m, rank: L.row ? L.row.rank : 0, sure: true };
+    const L = PL.LEX[lemma];
+    return { kind: 'form', word: lemma, ...placed(key, L.pos), m: L.m, rank: L.row ? L.row.rank : 0, sure: true };
   }
 
   // name: it has a capital letter in the middle of a sentence
@@ -132,10 +134,10 @@
       (PL.FORM_INDEX[k.slice(p.length)] || []).forEach(({ lemma, key }) => {
         const L = PL.LEX[lemma];
         if (L.pos !== 'verb' || L.base || (L.hidden && out.length)) return;
-        out.push({ kind: 'prefixed', word: p + lemma, key, pos: 'v', prefix: p, base: lemma, asp: aspectWith(p, lemma), m: '', sure: false });
+        out.push({ kind: 'prefixed', word: p + lemma, ...placed(key, 'v'), prefix: p, base: lemma, asp: aspectWith(p, lemma), m: '', sure: false });
       });
     });
-    return out.slice(0, 3);
+    return out.slice(0, 4).flatMap(r => [r, ...twice(r)]);
   }
 
   /* ── Guessing from the shape alone ── */
@@ -462,7 +464,8 @@
         if (r.word && ((prev && TOGETHER[`${PL.norm(prev.t)} ${k}`] === r.word) || (nextUp && TOGETHER[`${k} ${PL.norm(nextUp.t)}`] === r.word))) s += 3;      // na liście: the list, not a letter; staw czoła: no pond
         if (r.word === 'były' && x.soleVerb) s -= 8;                       // "was", unless another verb leaves room for "former"
         if (r.kind === 'prep') s += nextUp ? 0.5 : -2;
-        if (r.key === 'inf' && verb && !gov && !object && WITH_INF.test(verb.readings[0].word || '')) s += 5;      // chcę wyjść: no exits
+        if (r.key === 'inf' && verb && !gov && WITH_INF.test(verb.readings[0].word || '') && (!object || /uczyć$/.test(verb.readings[0].word))) s += 5;      // chcę wyjść: no exits; nauczę cię piec
+        if (r.key === 'inf' && prev && /^(jak|gdzie|dokąd|kiedy|czy|czym)$/.test(PL.norm(prev.t)) && !finite(x.readings[0])) s += 3;      // jak piec ciasto: how to
         if (r.key === 'po') s += prev && PL.norm(prev.t) === 'po' ? 6 : -6;
         r.score = s;
       });
@@ -510,7 +513,7 @@
     });
   }
 
-  const WITH_INF = /^(chcieć|móc|musieć|powinien|woleć|umieć|potrafić|lubić|zamierzać|próbować|spróbować|zacząć|zaczynać|przestać|przestawać|zdążyć|pozwolić|kazać|bać)$/;
+  const WITH_INF = /^(chcieć|móc|musieć|powinien|woleć|umieć|potrafić|lubić|uwielbiać|zamierzać|próbować|spróbować|zacząć|zaczynać|przestać|przestawać|zdążyć|pozwolić|kazać|bać|uczyć|nauczyć|iść|pójść|pomóc|pomagać|śmieć²|obiecać|postanowić|zapomnieć)$/;
   const TELLS = /^(donosić|donieść|podawać|podać|twierdzić|mówić|pisać|informować|poinformować|pokazywać|wskazywać|wynikać|zauważyć|przewidywać|głosić|uczyć)$/;
 
   // After a verb that takes no object comes its subject: ustał wiatr, ułamał mi się ząb, stoi pięć książek. So it does in
@@ -611,7 +614,8 @@
     });
   }
 
-  const slotFor = n => { const [num] = (n.slot || n.key).split('.'), g = PL.LEX[n.word].g || 'n'; return num === 'sg' ? SLOT[g] : g === 'm1' ? 'v' : 'p'; };
+  const genderOf = n => (PL.LEX[n.word] || {}).g || 'n';      // a noun of action has none of its own
+  const slotFor = n => { const [num] = (n.slot || n.key).split('.'), g = genderOf(n); return num === 'sg' ? SLOT[g] : g === 'm1' ? 'v' : 'p'; };
   function agree(words) {
     const isAdj = r => r.pos === 'adj' && !!(r.slot || r.key), isNoun = r => r.pos === 'noun';
     words.forEach((N, i) => {
@@ -626,7 +630,7 @@
         let best = null;
         A.readings.filter(isAdj).forEach(a => N.readings.filter(isNoun).forEach(n => {
           const [slot, c] = (a.slot || a.key).split('.'), s = a.score + n.score;
-          if (slot === 'm' && c === 'ACC' && /ego$/.test(PL.norm(A.t)) !== /^m[12]$/.test(PL.LEX[n.word].g)) return;      // mojego brata, but mój dom
+          if (slot === 'm' && c === 'ACC' && /ego$/.test(PL.norm(A.t)) !== /^m[12]$/.test(genderOf(n))) return;      // mojego brata, but mój dom
           if (c === caseIn(n) && slot === slotFor(n) && (!best || s > best.s)) best = { a, n, s };
         }));
         if (!best) return;
@@ -902,7 +906,22 @@
   const withSie = r => !!(PL.LEX[`${r.word} się`] || PL.MEMBER[`${r.word} się`] || ASKS[`${r.word} się`]) || / się$/.test(r.word || '') || /\(się\)/.test(r.m || '');
 
   // A się nearby belongs to a verb: uczy się is "learns", not "teaches". Chcę się uczyć: to the verb that takes one.
+  const clauseAt = (words, i) => {
+    const from = i - words.slice(0, i + 1).reverse().findIndex(y => y.breaks), to = words.findIndex((y, k) => k > i && y.breaks);
+    return words.slice(from > i ? 0 : from, to < 0 ? undefined : to);
+  };
+  const neverWithout = r => (/ się$/.test(r.word || '') && !PL.LEX[bare(r.word)]) || /^\(się\)/.test(r.m || '');
+
   function reflexives(words) {
+    // śmiał się comes from śmiać, nie śmiał from śmieć: a verb that is never without its się needs one in its clause,
+    // and nobody nearer who has it (się zepsuła i nie działa) or who cannot do without it (nie śmiał się odezwać)
+    words.forEach((x, i) => {
+      const [r] = x.readings, two = isVerb(r) && x.readings.find(y => isVerb(y) && neverWithout(y) !== neverWithout(r) && r.score - y.score < 3);
+      if (!two) return;
+      const clause = clauseAt(words, i), at = clause.findIndex(y => PL.norm(y.t) === 'się'), far = Math.abs(clause.indexOf(x) - at);
+      const its = at >= 0 && !clause.some((y, j) => y !== x && isVerb(y.readings[0]) && y.readings[0].word !== 'być' && (Math.abs(j - at) < far || (y.readings[0].key === 'inf' && neverWithout(y.readings[0]))));
+      if (neverWithout(r) ? !its : its && !withSie(r)) x.readings = [two, ...x.readings.filter(y => y !== two)];
+    });
     words.forEach((x, i) => {
       if (PL.norm(x.t) !== 'się') return;
       const inside = j => words.slice(Math.min(i, j) + 1, Math.max(i, j) + 1).every(y => !y.breaks);
@@ -918,8 +937,7 @@
       }
       const ends = words.findIndex((y, k) => k > i && y.breaks), later = words.slice(i + 1, ends < 0 ? undefined : ends).find(y => isVerb(y.readings[0]) && withSie(y.readings[0]));
       // zaczyna mi się podobać: to the one that never goes without
-      const always = y => (/ się$/.test(y.readings[0].word || '') && !PL.LEX[bare(y.readings[0].word)]) || /^\(się\)/.test(y.readings[0].m || '');
-      const from = i - words.slice(0, i + 1).reverse().findIndex(y => y.breaks), clause = words.slice(from > i ? 0 : from, ends < 0 ? undefined : ends).map(y => y.readings[0]);
+      const always = y => neverWithout(y.readings[0]), clause = clauseAt(words, i).map(y => y.readings[0]);
       const turned = verbs.find(y => TURNS[y.readings[0].word] && TURNS[y.readings[0].word][0](y.readings[0], clause));
       const near = turned || verbs.find(always) || (later && always(later) && later) || verbs.find(y => withSie(y.readings[0])) || later || verbs[0];
       if (!near) return;
@@ -962,8 +980,7 @@
     if (/ się$/.test(r.word) || (L && /^\(się\)/.test(L.m))) return 'SIE:always';
     const does = sieVerbs[w] || (L && (sieVerbs[bare(L.pair || '')] || sieVerbs[L.base])) || [], own = does.find(id => id !== 'SIE:one');
     // mówi się, pisało się: he or it, and nobody there who could be meant
-    const at = words.indexOf(V), from = at - [...words.slice(0, at + 1)].reverse().findIndex(y => y.breaks), to = words.findIndex((y, k) => k > at && y.breaks);
-    const clause = words.slice(from > at ? 0 : from, to < 0 ? undefined : to);
+    const clause = clauseAt(words, words.indexOf(V));
     const named = y => nominal(y.readings[0]) && caseIn(y.readings[0]) === 'NOM' && !(does.includes('SIE:one') && /^(to|co)$/.test(PL.norm(y.t)));      // Jak to się pisze?
     // uda się, chce mi się: the verb means something of its own with się, and nothing happens by itself
     if (!own && !does.includes('SIE:one') && (PL.bySie((L || {}).m).sie || PL.LEX[`${w} się`])) return null;

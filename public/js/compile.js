@@ -570,7 +570,7 @@
       addItem({
         type: 'lemma', fmt: 'type', rule, src: src.id,
         pre, word, post, tr: src.tr, c: caseOf(src), num: src.num,
-        a: L.lemma, alt, lemma: L.lemma,
+        a: PL.unnumbered(L.lemma), alt, lemma: L.lemma,
         q: `Which dictionary word is *${word}* a form of?`,
         note: L.note || '',
       });
@@ -608,7 +608,7 @@
     every.forEach(nest => {
       nest.members.forEach(mem => {
         if (mem.from && !mem.fm && !meaningOf(mem.from, nest)) PL.warn(`nest ${nest.id}: base "${mem.from}" of ${mem.w} has no meaning (add fm, or add it to the nest or the lexicon)`);
-        const rule = mem.rules[0];
+        const rule = mem.rules[0], word = PL.unnumbered(mem.w);
         if (!rule || !PL.RULES[rule]) return;
         if (mem.from && !mem.nobuild) {
           const made = {
@@ -617,7 +617,7 @@
           };
           const slot = prefixSlot(mem, rule);
           addItem(slot ? { type: 'stamp', ...made, ...slot, q: 'Which prefix?' }
-            : { type: 'build', ...made, a: mem.w, alt: withoutSie(mem.w).concat(mem.alt || []), q: 'Build the word' });
+            : { type: 'build', ...made, a: word, alt: withoutSie(mem.w).concat(mem.alt || []), q: 'Build the word' });
         }
         // Perfective member with an imperfective partner: "make it imperfective".
         if (mem.ipf && PL.RULES['ASP:ipf']) {
@@ -631,12 +631,12 @@
         if (mem.fi) {
           addItem({
             type: 'decode', fmt: 'choice', rule, nest: nest.id, member: mem.i, kin: true,
-            word: mem.w, seg: mem.seg, a: `_${mem.fi}_`, tr: mem.m, q: 'Which Finnish word is its relative?', note: mem.n || '',
+            word, seg: mem.seg, a: `_${mem.fi}_`, tr: mem.m, q: 'Which Finnish word is its relative?', note: mem.n || '',
           });
         } else if (!mem.nodecode) {
           addItem({
             type: 'decode', fmt: 'choice', rule, nest: nest.id, member: mem.i,
-            word: mem.w, seg: mem.seg, a: mem.m, lit: mem.lit || '', trap: mem.trap || null,
+            word, seg: mem.seg, a: mem.m, lit: mem.lit || '', trap: mem.trap || null,
             q: 'What does it mean?', note: mem.n || '',
           });
         }
