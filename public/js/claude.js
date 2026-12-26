@@ -124,13 +124,15 @@ const Claude = (() => {
     ...more,
   });
 
-  function bodyOf({ system, user, schema, effort = 'medium', maxTokens = 16000 }, model) {
+  // image: { type: 'image/jpeg', data: base64 }, shown before the question
+  function bodyOf({ system, user, image, schema, effort = 'medium', maxTokens = 16000 }, model) {
+    const picture = image && { type: 'image', source: { type: 'base64', media_type: image.type, data: image.data } };
     return {
       model,
       max_tokens: maxTokens,
       stream: true,
       system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }],      // the same for every question, so it is cheap from the second one on
-      messages: [{ role: 'user', content: user }],
+      messages: [{ role: 'user', content: picture ? [picture, { type: 'text', text: user }] : user }],
       output_config: { effort, ...(schema ? { format: { type: 'json_schema', schema } } : {}) },
       ...(MODELS[model] && MODELS[model].again ? { fallbacks: 'default' } : {}),
     };

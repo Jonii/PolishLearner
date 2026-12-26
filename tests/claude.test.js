@@ -68,6 +68,12 @@ test('the key goes to Anthropic and nowhere else, and the request has nothing th
   assert.equal(log.asked[1].init.headers['anthropic-beta'], undefined);
 });
 
+test('a picture goes before the question, and only what the API knows of it', async () => {
+  const log = api(stream([start(), text('ok'), end()]));
+  await Claude.ask({ ...Q, image: { type: 'image/jpeg', data: 'QUJD', file: 'somewhere.jpg' } });
+  assert.deepEqual(JSON.parse(log.asked[0].init.body).messages, [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: 'QUJD' } }, { type: 'text', text: 'U' }] }]);
+});
+
 test('when another model steps in, its answer counts, at its own price', async () => {
   const usage = { output_tokens: 300, iterations: [{ ...USAGE, output_tokens: 100, model: 'claude-opus-5-6' }, { input_tokens: 6000, output_tokens: 200, model: 'claude-sonnet-5-6' }] };
   api(stream([start(), text('{"a":'), { type: 'content_block_start', index: 2, content_block: { type: 'fallback', to: { model: 'claude-sonnet-5-6' } } }, text('{"a":2}', 3), end('end_turn', usage)]));
@@ -157,7 +163,7 @@ const TEXT = PL.analyze('Frytkarz z naszej ulicy pojechał na urlop. Wraca jutro
 const CARD = PL.ITEMS.find(it => it.rule === 'GEN:negation' && it.type === 'cloze');
 
 test('every question has a sound shape, and the same opening, so that the cache can keep it', () => {
-  const all = { read: Tutor.read(TEXT), word: Tutor.word('frytkarz', 'Frytkarz wraca.'), card: Tutor.card({ it: CARD, tried: ['czas'] }, 'Why?'), check: Tutor.check('Nie mam czas.', { meant: 'I have no time.' }), turn: Tutor.turn({ scene: 'A bakery.', lines: [{ by: 'claude', t: 'Co podać?' }], text: 'Poproszę chleb.' }), story: Tutor.story({ about: 'a lost key', rules: ['GEN:negation', 'NO:pe'], words: ['klucz'] }), sentences: Tutor.sentences(PL.RULES['GEN:negation']) };
+  const all = { read: Tutor.read(TEXT), word: Tutor.word('frytkarz', 'Frytkarz wraca.'), card: Tutor.card({ it: CARD, tried: ['czas'] }, 'Why?'), check: Tutor.check('Nie mam czas.', { meant: 'I have no time.' }), turn: Tutor.turn({ scene: 'A bakery.', lines: [{ by: 'claude', t: 'Co podać?' }], text: 'Poproszę chleb.' }), story: Tutor.story({ about: 'a lost key', rules: ['GEN:negation', 'NO:pe'], words: ['klucz'] }), sentences: Tutor.sentences(PL.RULES['GEN:negation']), solve: Tutor.solve({ cards: [{ cue: 'czas', s: 'Nie mam {czasu}.', t: 'I have no time.' }] }), habits: Tutor.habits([{ it: CARD, given: 'czas' }]), photo: Tutor.photo({ type: 'image/jpeg', data: '' }) };
   Object.entries(all).forEach(([k, q]) => {
     assert.equal(q.system, Tutor.about());
     assert.ok(!/undefined|\[object|NaN/.test(q.system + q.user), k);
@@ -243,6 +249,13 @@ test('new sentences are solved once more without the answers, and only what come
   assert.equal(kept([v(1, ['parasol']), v(2, ['brata'], { natural: false, why: 'odd' })]), ' / solved with parasol people would not say it: odd / 4');
   assert.equal(kept([v(1, ['Parasola'], { same: false })]), ' / the translation says something else nobody solved it / 4');
   assert.equal(q.next({ cards: [] }), null, 'nothing left to solve');
+});
+
+test('the text from a picture: line by line, without loose spaces, with the doubtful words that are really in it', () => {
+  const d = Tutor.photo({ type: 'image/png', data: '' }).clean({ text: ' Uwaga! \n\n Zakaz  wstępu.\n', unsure: ['wstępu', 'psem', ''], what: 'A sign on a gate.' });
+  assert.equal(d.text, 'Uwaga!\nZakaz wstępu.');
+  assert.equal(d.unsure.join(), 'wstępu');
+  assert.equal(d.what, 'A sign on a gate');
 });
 
 test('what lies behind mistakes: only habits that explain two of them, and only rules that exist', () => {

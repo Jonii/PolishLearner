@@ -454,6 +454,10 @@ h1.big-word { font-size: 50px; }
 .asking { display: flex; gap: 10px; max-width: 40em; }
 .order { margin: -14px 0 34px; }
 .order p { margin: 10px 0 0; }
+.photo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.photo label { position: relative; overflow: hidden; }
+.photo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
+.photo label:focus-within { outline: 2px solid var(--cobalt); outline-offset: 2px; }
 
 /* A conversation, set like the dialogue in a Polish book */
 .talk { max-width: 46rem; margin-top: 30px; }

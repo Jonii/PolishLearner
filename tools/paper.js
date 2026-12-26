@@ -7,7 +7,7 @@
 
 'use strict';
 
-const onPaper = q => `=== WHO YOU ARE ===\n${q.system}\n\n=== THE QUESTION ===\n${q.user}\n\n=== THE ANSWER ===\n${q.schema ? `One JSON object of this shape, and nothing else:\n${JSON.stringify(q.schema, null, 1)}` : 'Plain text, and nothing around it.'}\n`;
+const onPaper = q => `=== WHO YOU ARE ===\n${q.system}\n\n${q.image ? `=== THE PICTURE ===\nin the file ${q.image.file}\n\n` : ''}=== THE QUESTION ===\n${q.user}\n\n=== THE ANSWER ===\n${q.schema ? `One JSON object of this shape, and nothing else:\n${JSON.stringify(q.schema, null, 1)}` : 'Plain text, and nothing around it.'}\n`;
 
 function connect(Claude, { model, limit }) {
   const key = process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN;

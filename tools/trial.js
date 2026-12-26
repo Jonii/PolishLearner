@@ -71,6 +71,7 @@ const talk = (scene, lines, text, right, more = () => []) => ({
   look: d => [...reply(d, right, text), ...more(d)],
 });
 const check = (text, right, about) => ({ q: () => Tutor.check(text, about), look: d => corrected(text, d, right) });
+const PHOTO = path.join(__dirname, 'trial-photo.jpg');
 const first = id => PL.SCENES.find(s => s.id === id).pl;
 const says = (re, d, what) => (re.test(d) ? [] : [`! ${what}`]);
 
@@ -103,6 +104,12 @@ const CASES = {
   'story-free': { q: () => Tutor.story({ rules: ['DAT:feel', 'PAST:e-a', 'SIE:feel'], pick: 0.18 }), look: d => [...polish(d.text), ...(d.lines.length < 6 || d.lines.length > 9 ? [`? ${count(d.lines.length, 'sentence')}`] : [])] },
   'cards-negation': { q: () => Tutor.sentences(PL.RULES['GEN:negation'], { known: ['parasol', 'śniadanie', 'pomysł'] }), look: d => [...(d.left ? [`? ${count(d.left, 'card')} did not hold up`] : []), ...d.cards.flatMap(c => polish(c.s.replace(/\{([^|}]*)[^}]*\}/, '$1')))] },
   'cards-place': { q: () => Tutor.sentences(PL.RULES['LOC:w-na']), look: d => [...(d.left ? [`? ${count(d.left, 'card')} did not hold up`] : []), ...d.cards.flatMap(c => polish(c.s.replace(/\{([^|}]*)[^}]*\}/, '$1')))] },
+  // a notice in a stairwell: capitals, words split at the end of a line, a slip of the pen to be kept, a phone number and English to be left out
+  photo: { q: () => Tutor.photo({ type: 'image/jpeg', data: fs.readFileSync(PHOTO).toString('base64'), file: PHOTO }), look: d => [
+    ...says(/^Szanowni mieszkańcy!/i, d.text, 'the heading'), ...says(/ciepłej wody\./, d.text, 'wo-dy put together'), ...says(/przepraszamy/, d.text, 'prze-praszamy put together'),
+    ...says(/zaopatrzenie sie w/, d.text, 'sie copied as it stands'), ...says(/^Prosimy nie blokować drzwi do piwnicy/m, d.text, 'capitals into ordinary letters'),
+    ...(/555|example|Sorry/.test(d.text) ? ['! something that is not Polish text'] : []), ...(d.unsure.length > 2 ? [`? unsure of ${d.unsure.join(', ')}`] : []), ...(d.what ? [] : ['! what it is']),
+  ] },
   // two habits among ten mistakes: the accusative stays after a negation, and no sound changes before -e; two slips besides
   habits: { q: () => Tutor.habits([
     ['GEN:negation', 'Nie znam tej', 'książkę'], ['LOC:w-na', 'Mleko jest', 'lodówke'], ['PL:nom', 'Te domy', 'doma'], ['GEN:negation', 'Nie piję kawy', 'kawę'], ['DAT:to-whom', 'Pożyczyłem', 'kolege'],

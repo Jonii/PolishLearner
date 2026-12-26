@@ -12,7 +12,8 @@
 
    With a key for Claude, a text can also be translated and what the
    dictionary does not know filled in, the learner's own Polish be
-   corrected, a text be written to order, and an unknown word gets a page.
+   corrected, a text be written to order or copied from a photo, and an
+   unknown word gets a page.
 
    Depends on: PL, UI, SRS, Speech, Practice, Ask, Claude, Tutor
    Exports: Apart (IIFE module), with panel() and keep() for one word of any analysed text (talk.js)
@@ -50,6 +51,7 @@ const Apart = (() => {
       <textarea id="text" lang="pl" rows="3" spellcheck="false" placeholder="${esc(SAMPLES[0])}" aria-label="Polish text">${esc(text)}</textarea>
       <p class="samples" id="samples">Or try: ${SAMPLES.map((s, i) => `<button class="quiet" type="button" data-sample="${i}" lang="pl">${esc(s.split(' ').slice(0, 3).join(' '))}…</button>`).join('')}</p>
       ${Claude.ready() ? `<div class="order"><form class="asking" id="order"><input type="text" maxlength="200" aria-label="What the text should be about" placeholder="About anything" autocomplete="off"><button class="btn plain" type="submit">Write me a text</button></form>
+        <p class="photo"><label class="btn plain">Read a photo<input type="file" id="photo" accept="image/*"></label> <span class="soft">A sign, a menu, a letter. You can also paste a picture into the field above.</span></p>
         <div id="writing"></div><p><a href="#talk">Talk with Claude in Polish</a></p></div>` : ''}
       <div class="desk"><div><div class="reading" id="reading" lang="pl"></div><section id="odd"></section><div id="byClaude"></div></div><aside class="margin" id="picked" aria-live="polite"></aside></div>
       <section class="at-work" id="atWork"></section>
@@ -64,6 +66,10 @@ const Apart = (() => {
     $('reading').addEventListener('click', e => { const b = e.target.closest('.tok'); if (b) pick(+b.dataset.i); });
     $('picked').addEventListener('click', e => { const b = e.target.closest('[data-keep]'); if (b) keep(b.parentElement, result, picked, english(result.tokens.indexOf(picked)), source()); });
     if ($('order')) $('order').addEventListener('submit', e => { e.preventDefault(); order(e.target.firstElementChild.value); });
+    if ($('photo')) {
+      $('photo').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) photo(f); });
+      $('text').addEventListener('paste', e => { const f = [...e.clipboardData.files].find(x => /^image\//.test(x.type)); if (f) { e.preventDefault(); photo(f); } });
+    }
     $('odd').addEventListener('click', e => { const b = e.target.closest('[data-odd]'); if (b) b.outerHTML = rightForm(result.places[+b.dataset.odd]); });
     $('atWork').addEventListener('click', e => {
       if (!e.target.closest('#bring')) return;
@@ -201,6 +207,34 @@ const Apart = (() => {
     $('text').value = text;
     read(text);
     $('text').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  /* ── A text from a photo ── */
+
+  const SIDE = 2000;      // pixels along the longer side: a page of print is still legible, and costs about two cents
+
+  async function shrunk(file) {
+    const img = await createImageBitmap(file), k = Math.min(1, SIDE / Math.max(img.width, img.height)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(img.width * k));
+    c.height = Math.max(1, Math.round(img.height * k));
+    const g = c.getContext('2d');
+    g.fillStyle = '#fff';      // where a screenshot is transparent
+    g.fillRect(0, 0, c.width, c.height);
+    g.drawImage(img, 0, 0, c.width, c.height);
+    return { type: 'image/jpeg', data: c.toDataURL('image/jpeg', 0.85).split(',')[1] };
+  }
+
+  async function photo(file) {
+    const box = $('writing');
+    let image, d;
+    try { image = await shrunk(file); } catch (e) { box.innerHTML = '<p class="soft">This browser cannot open that picture. A JPEG or PNG will do.</p>'; return; }
+    const answer = await Ask.run(box, Tutor.photo(image), { waiting: 'Claude is copying the text', draw: x => { d = x; } });
+    if (!answer || !$('writing')) return;
+    const by = `${esc(Claude.nameOf(answer.model))}, ${Claude.money(answer.cost)}`;
+    if (!d.text) { $('writing').innerHTML = `<p>There is no Polish to be read in this picture.</p><p class="signed">${by}. It can be wrong.</p>`; return; }
+    $('writing').innerHTML = `<p class="signed">${d.what ? `${esc(UI.cap(d.what))}. ` : ''}Copied by ${by}. It can be wrong${d.unsure.length ? `; hard to read: ${d.unsure.map(w => `<span class="pl" lang="pl">${esc(w)}</span>`).join(', ')}` : ''}.</p>`;
+    $('text').value = d.text;
+    read(d.text);
   }
 
   // Such a text brings its translation along, but reading comes first.
