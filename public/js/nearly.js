@@ -57,6 +57,7 @@
   [['ć', 'ci'], ['ś', 'si'], ['ź', 'zi'], ['ń', 'ni'], ['dź', 'dzi'], ['ci', 'cz'], ['si', 'sz'], ['zi', 'ż'], ['dzi', 'dż'], ['ć', 'cz'], ['ś', 'sz'], ['ź', 'ż'], ['trz', 'cz'], ['strz', 'szcz'], ['ci', 'czi'], ['si', 'szi'], ['zi', 'żi'], ['ks', 'x'], ['w', 'v'], ['j', 'y'], ['sz', 'sh'], ['cz', 'ch']].forEach(([a, b]) => both(a, b, 1.4));
   ['k', 'n', 's', 't', 'l', 'm', 'z', 'd'].forEach(c => both(c, c + c, 1.4));
   SWAPS.push(['łancz', 'łącz', 1], ['om', 'ą', 1, '$', '..'], ['on', 'ą', 1.5, '$', '..']);      // włanczać; mojom, piszom
+  SWAPS.push(['e', 'ę', 0.5, '$'], ['a', 'ą', 0.7, '$']);      // szkołe: only the tail is missing
   both('i', 'y', 1.6);
   // told apart only by those who grew up with it: a voiced letter and its voiceless one, sz and s; and ł, which sounds like the English w
   [['b', 'p'], ['d', 't'], ['g', 'k'], ['w', 'f'], ['s', 'sz'], ['c', 'cz'], ['ł', 'w'], ['ł', 'u']].forEach(([a, b]) => both(a, b, 1.9));
@@ -103,7 +104,7 @@
   const VOWEL = ['', 'a', 'e', 'i', 'y', 'ą', 'ę', 'ia', 'ie', 'ną', 'nę', 'owa', 'ywa', 'iwa'];
   const PRESENT = spread({
     'pres.1sg': 'ę am em iem ię uję aję eję owam iam', 'pres.2sg': 'asz esz isz ysz iesz ujesz ajesz owasz iasz ejesz', 'pres.3sg': 'a e ie i y uje aje owa ia eje',
-    'pres.1pl': 'amy emy imy ymy iemy ujemy owamy ajemy iamy', 'pres.2pl': 'acie ecie icie ycie iecie ujecie owacie ajecie', 'pres.3pl': 'ą ają eją ują owają ią iają',
+    'pres.1pl': 'amy emy imy ymy im ym iemy ujemy owamy ajemy iamy', 'pres.2pl': 'acie ecie icie ycie iecie ujecie owacie ajecie', 'pres.3pl': 'ą ają eją ują owają ią iają',
   });
   const PAST = Object.entries({ łem: '1sg.m', łam: '1sg.f', łeś: '2sg.m', łaś: '2sg.f', ł: '3sg.m', ła: '3sg.f', ło: '3sg.n', li: '3pl.v', ły: '3pl.p', liśmy: '1pl.v', łyśmy: '1pl.p', liście: '2pl.v', łyście: '2pl.p' })
     .flatMap(([e, k]) => VOWEL.map(v => [v + e, [`past.${k}`]]));
@@ -149,12 +150,12 @@
   }
 
   // Learners' own creations that no stem leads to
-  const ODD = { wziąść: ['wziąć', 'inf'], wziąśc: ['wziąć', 'inf'], możem: ['móc', 'pres.1sg', 'pres.1pl'], idłem: ['iść', 'past.1sg.m'], idłam: ['iść', 'past.1sg.f'], idł: ['iść', 'past.3sg.m'], idła: ['iść', 'past.3sg.f'], idli: ['iść', 'past.3pl.v'], roków: ['rok', 'pl.GEN'], roky: ['rok', 'pl.NOM'], roki: ['rok', 'pl.NOM'], latów: ['rok', 'pl.GEN'], jestę: ['być', 'pres.1sg'], jezdem: ['być', 'pres.1sg'], jezdeś: ['być', 'pres.2sg'], byłm: ['być', 'past.1sg.m'], tydzienie: ['tydzień', 'pl.NOM'], tydzieni: ['tydzień', 'pl.GEN'] };
+  const ODD = { wziąść: ['wziąć', 'inf'], wziąśc: ['wziąć', 'inf'], możem: ['móc', 'pres.1sg', 'pres.1pl'], idłem: ['iść', 'past.1sg.m'], idłam: ['iść', 'past.1sg.f'], idł: ['iść', 'past.3sg.m'], idła: ['iść', 'past.3sg.f'], idli: ['iść', 'past.3pl.v'], roków: ['rok', 'pl.GEN'], roky: ['rok', 'pl.NOM'], roki: ['rok', 'pl.NOM'], latów: ['rok', 'pl.GEN'], jestę: ['być', 'pres.1sg'], jezdem: ['być', 'pres.1sg'], jezdeś: ['być', 'pres.2sg'], zjadnę: ['zjeść', 'pres.1sg'], zjadnie: ['zjeść', 'pres.3sg'], uszów: ['ucho', 'pl.GEN'], byłm: ['być', 'past.1sg.m'], tydzienie: ['tydzień', 'pl.NOM'], tydzieni: ['tydzień', 'pl.GEN'] };
 
   // Words that do not follow from their neighbours: what people make of them, and what they are
   const NUMBERS = { cztery: ['Four', 'sztery szteri czteri'], sześć: ['Six', 'szejść szeźć sześc'], siedem: ['Seven', 'siedm śedem'], osiem: ['Eight', 'ośm ośem'], jedenaście: ['Eleven', 'jedynaście jednaście jedennaście'], czternaście: ['Fourteen', 'czterynaście czternajście'],
     piętnaście: ['Fifteen', 'pięćnaście'], szesnaście: ['Sixteen', 'sześćnaście sześnaście szejsnaście'], dziewiętnaście: ['Nineteen', 'dziewięćnaście'], dwadzieścia: ['Twenty', 'dwadzieście dwadzieści dwudzieścia'], trzydzieści: ['Thirty', 'trzydzieście trzydzieścia'], czterdzieści: ['Forty', 'czterydzieści czterdzieście czterdzieścia'],
-    siedemdziesiąt: ['Seventy', 'siedmdziesiąt'], osiemdziesiąt: ['Eighty', 'ośmdziesiąt'], dwieście: ['Two hundred', 'dwasto dwasta dwieste dwiesto'], trzysta: ['Three hundred', 'trzysto trzysty'], czterysta: ['Four hundred', 'czterysto'], pięćset: ['Five hundred', 'pięćsto pięćsta pięćsety'], sześćset: ['Six hundred', 'sześćsto sześćsta'] };
+    siedemdziesiąt: ['Seventy', 'siedmdziesiąt'], osiemdziesiąt: ['Eighty', 'ośmdziesiąt'], dwieście: ['Two hundred', 'dwasto dwasta dwieste dwiesto'], trzysta: ['Three hundred', 'trzysto trzysty'], czterysta: ['Four hundred', 'czterysto'], pięćset: ['Five hundred', 'pięćsto pięćsta pięćsety'], sześćset: ['Six hundred', 'sześćsto sześćsta szejset'] };
   const NUMBER = {};
   Object.entries(NUMBERS).forEach(([t, [en, list]]) => list.split(' ').forEach(w => { NUMBER[w] = { t, why: `${en} is *${t}*` }; }));
   // łatwszy, drogszy, dobrzejszy, ładnieszy: a “more” that was made up. The adjective is found by its stem.
@@ -202,7 +203,8 @@
   function split(w) {
     const known = JOINED[PL.stripDiacritics(w)], no = /^nie(.{2,})$/.exec(w);
     if (known) return [{ t: known, by: 'join', cost: 1 }];
-    if (no && exists(no[1]) && (PL.FORM_INDEX[no[1]] || []).some(f => /^(pres|past|fut|cond|imp)\./.test(f.key))) return [{ t: `nie ${no[1]}`, by: 'join', cost: 1 }];      // nielubię
+    const not = no && [no[1], ...PL.marked(no[1])].find(t => exists(t) && (PL.FORM_INDEX[t] || []).some(f => /^(pres|past|fut|cond|imp)\./.test(f.key)));
+    if (not) return [{ t: `nie ${not}`, by: 'join', cost: 1 }];      // nielubię, niemoge
     const p = /^(w|z|do|na)(....+)$/.exec(w);
     if (p && exists(p[2]) && (PL.FORM_INDEX[p[2]] || []).some(f => (PL.LEX[f.lemma] || {}).pos === 'noun' && rank(f.lemma) < 3000 && Object.keys(PL.PREP[p[1]]).includes(f.key.split('.').pop()))) return [{ t: `${p[1]} ${p[2]}`, by: 'join', cost: 2.4 }];      // wdomu
     return [];

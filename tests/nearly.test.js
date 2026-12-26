@@ -55,7 +55,7 @@ test('numbers, and the comparatives people make up', () => {
 });
 
 test('-om for -ą, and a stem without its vowel', () => {
-  meant({ mojom: 'moją', piszom: 'piszą', cukr: 'cukier', książk: 'książek', włanczać: 'włączać' });
+  meant({ mojom: 'moją', piszom: 'piszą', cukr: 'cukier', książk: 'książek', włanczać: 'włączać', szkołe: 'szkołę', chodzim: 'chodzimy', niemoge: 'nie mogę' });
 });
 
 test('a slip of the finger: a letter missing, doubled, changed or in the wrong place', () => {
