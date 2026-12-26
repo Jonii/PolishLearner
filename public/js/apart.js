@@ -74,6 +74,9 @@ const Apart = (() => {
 
   function read(text, example) {
     if (!example) try { localStorage.setItem(KEY, text); } catch (e) { /* not kept, still read */ }
+    const box = $('text');
+    box.style.height = 'auto';
+    box.style.height = `${Math.min(box.scrollHeight + 2, innerHeight * 0.5)}px`;
     result = PL.analyze(text || SAMPLES[0]);
     $('reading').innerHTML = result.tokens.map((x, i) => {
       if (!x.readings) return `<span class="gap-text">${UI.nl(x.t)}</span>`;
@@ -90,7 +93,7 @@ const Apart = (() => {
   // Which rules of the course this text uses: the least known first.
   function drawRules() {
     const all = PL.rulesAt(result).map(e => ({ ...e, l: SRS.level(e.rule.id) })).sort((a, b) => a.l - b.l || b.words.length - a.words.length);
-    const row = ({ rule, words, l }) => `<li><a href="#rules/${encodeURIComponent(rule.id)}">${UI.level(rule.id)} ${md(rule.t)}</a> <span class="soft pl" lang="pl">${words.slice(0, 4).map(esc).join(', ')}${words.length > 4 ? '…' : ''}</span></li>`;
+    const row = ({ rule, words }) => `<li>${ruleLink(rule.id)} <span class="soft pl" lang="pl">${words.slice(0, 4).map(esc).join(', ')}${words.length > 4 ? '…' : ''}</span></li>`;
     $('atWork').innerHTML = !all.length ? '' : `<h2>The rules at work here</h2><ul class="plain">${all.slice(0, 8).map(row).join('')}</ul>
       ${all.length > 8 ? `<details><summary>${all.length - 8} more</summary><ul class="plain">${all.slice(8).map(row).join('')}</ul></details>` : ''}
       ${all.some(e => e.l < 3) ? '<p><button class="btn" type="button" id="bring">Practise these first</button></p>' : ''}`;
@@ -165,8 +168,10 @@ const Apart = (() => {
 
   function rules(x) {
     const ids = [...new Set(Object.values(PL.whyOf(x)).filter(Boolean))];
-    return ids.length ? `<ul class="plain">${ids.map(id => `<li><a href="#rules/${encodeURIComponent(id)}">${UI.level(id)} ${md(PL.RULES[id].t)}</a></li>`).join('')}</ul>` : '';
+    return ids.length ? `<ul class="plain">${ids.map(id => `<li>${ruleLink(id)}</li>`).join('')}</ul>` : '';
   }
+
+  const ruleLink = id => `${UI.level(id)} <a href="#rules/${encodeURIComponent(id)}">${md(PL.RULES[id].t)}</a>`;
 
   /* ── One word ── */
 
@@ -185,7 +190,7 @@ const Apart = (() => {
     const name = mem ? mem.w : L.lemma;
     const parts = PL.parts(name, mem ? { nest: mem.nest, member: mem.i, lemma: mem.w } : { lemma: L.lemma });
     // The lexicon's meaning where it says more. "(się) …" and "(impf. of …)" are notes for a verb listed without its family.
-    const m = (L && !/^\((impf|się)/.test(L.m || '') && (!mem || L.m.length >= mem.m.length) && L.m) || (mem && mem.m) || (twin && `${twin.m} (ongoing, or again and again)`) || '';
+    const m = (L && !/^\((impf|się)/.test(L.m || '') && (!mem || L.m.length >= mem.m.length) && L.m) || (mem && mem.m) || (twin && `${twin.m} (ongoing, or again and again)`) || (L && L.m) || '';
     const near = nest ? nest.members.filter(x => x !== mem) : [];
     const sentences = [...new Map(PL.ITEMS.filter(it => it.type === 'cloze' && (it.lemma === name || (L && it.lemma === L.lemma) || (mem && it.nest === mem.nest && it.member === mem.i))).map(it => [it.pre + it.a + it.post, it])).values()].slice(0, 6);
     el.innerHTML = `
@@ -193,11 +198,12 @@ const Apart = (() => {
       <h1 class="big-word">${parts.length > 1 ? UI.apart(parts) : UI.word(parts)}</h1>
       <p class="lead">${esc(sieFirst(m))}</p>
       <p class="soft">${facts(L, mem, twin).join('. ')}${Speech.available ? ` <button class="quiet" type="button" id="hear">Listen</button>` : ''}</p>
-      ${family && family.way.length ? `<p class="text">${UI.cap(UI.way(family))}.</p>` : ''}${family && family.n ? `<p class="text">${md(family.n)}</p>` : ''}${L && L.note ? `<p class="text">${md(L.note)}</p>` : ''}
+      ${way(family, mem, L)}${family && family.n ? `<p class="text">${md(family.n)}</p>` : ''}${L && L.note ? `<p class="text">${md(L.note)}</p>` : ''}
       ${L ? `<section class="sense"><h2>All its forms</h2>${UI.paradigm(L)}</section>` : ''}
       ${sentences.length ? `<section class="sense"><h2>In sentences</h2><ul class="examples">${sentences.map(it => `<li><span class="pl" lang="pl">${UI.sentence(it, UI.word(PL.cardParts(it)))}</span> <span class="soft">${esc(it.tr)}</span></li>`).join('')}</ul></section>` : ''}
       ${built(name)}
-      ${near.length ? relatives(nest, near) : ''}`;
+      ${near.length ? relatives(nest, near) : ''}
+      ${L ? alsoSmall(norm(bare(name))) : ''}`;
     if ($('hear')) $('hear').addEventListener('click', () => Speech.say(name));
   }
 
@@ -209,16 +215,38 @@ const Apart = (() => {
 
   // Dictionary words that say they are built from this one.
   function built(w) {
-    const list = PL.builtFrom(w).map(PL.openWord).filter(Boolean).slice(0, 16);
+    const partner = B => B.pair && bare(B.pair) === bare(w);      // unieważniać is on the line above already
+    const list = PL.builtFrom(w).map(PL.openWord).filter(B => B && !partner(B)).slice(0, 16);
     return list.length ? `<section class="sense"><h2>Built from it</h2><table class="words"><tbody>${list.map(B => `<tr><th scope="row">${UI.link(B.lemma, UI.lemmaWord(B))}</th><td>${esc(PL.brief(sieFirst(B.m)))}</td></tr>`).join('')}</tbody></table></section>` : '';
+  }
+
+  // How the meaning got here; a word without steps of its own shows those of the word it is built from.
+  function way(family, mem, L) {
+    if (family && family.way.length) return `<p class="text">${UI.cap(UI.way(family))}.</p>`;
+    let from = (mem && mem.from) || (L && L.row && L.row.from);
+    for (let i = 0; from && i < 4; i++) {
+      const B = (PL.MEMBER[from] || PL.MEMBER[`${from} się`] || [])[0];
+      if (B && B.way.length) return `<p class="text">${UI.link(B.w)}: ${UI.way(B)}.</p>`;
+      const next = B ? B.from : (PL.wordRow(from) || {}).from;
+      from = next && next !== from ? next : null;
+    }
+    return '';
+  }
+
+  const cases = w => (PL.PREP[w] ? `<dl class="uses">${Object.entries(PL.PREP[w]).map(([c, m]) => `<dt>${esc(m)}</dt><dd>with the ${PL.CASE_NAME[c]}</dd>`).join('')}</dl>` : '');
+
+  // koło is a wheel, and also "near".
+  function alsoSmall(w) {
+    const m = PL.PREP[w] ? cases(w) : PL.LITTLE[w] && PL.LITTLE[w] !== (PL.LEX[w] || {}).m ? `<p class="lead">${esc(PL.LITTLE[w])}</p>` : '';
+    return m ? `<section class="sense"><h2>Also a small word</h2>${m}</section>` : '';
   }
 
   // Prepositions, linking words and others that never change.
   function smallWord(el, w) {
-    const cases = PL.PREP[w];
-    el.innerHTML = `<p class="up-link"><a href="#apart">Take apart</a></p><h1 lang="pl">${esc(w)}</h1>
-      ${cases ? `<dl class="uses">${Object.entries(cases).map(([c, m]) => `<dt>${esc(m)}</dt><dd>with the ${PL.CASE_NAME[c]}</dd>`).join('')}</dl>` : ''}
-      ${PL.LITTLE[w] ? `<p class="lead">${esc(PL.LITTLE[w])}</p>` : ''}<p class="soft">It never changes its form.</p>`;
+    const row = PL.wordRow(w);
+    el.innerHTML = `<p class="up-link"><a href="#apart">Take apart</a></p>${row ? `<h1 class="big-word">${UI.apart(PL.wordParts(row))}</h1>` : `<h1 lang="pl">${esc(w)}</h1>`}
+      ${cases(w)}
+      ${PL.LITTLE[w] ? `<p class="lead">${esc(PL.LITTLE[w])}</p>` : ''}<p class="soft">It never changes its form.${row && row.from ? ` ${from(row.from)}.` : ''}</p>${row ? way(null, row, null) : ''}${built(w)}`;
   }
 
   // What kind of word it is, in a few plain facts.
@@ -234,9 +262,23 @@ const Apart = (() => {
         if (pair) out.push(`${L.asp === 'pf' ? 'For ongoing or repeated' : 'For once and done'}: ${UI.link(pair)}`);
       }
     } else if (mem) out.push({ n: 'Noun', v: 'Verb', adj: 'Adjective', adv: 'Adverb' }[mem.pos] || '');
-    const from = (mem && mem.from) || (L && L.row && L.row.from);
-    if (from) out.push(`From ${UI.link(from)}`);
+    const asks = L && L.pos === 'verb' ? PL.asksOf((mem && mem.w) || L.lemma).concat(mem ? [] : PL.asksOf(`${L.lemma} się`).map(a => `się ${a}`)) : [];
+    if (asks.length) out.push(`Goes with ${asks.map(company).join(', or ')}`);
+    const base = (mem && mem.from) || (L && L.row && L.row.from);
+    if (base) out.push(from(base));
     return out.filter(Boolean);
+  }
+
+  // What a verb brings along: the genitive; na + accusative
+  function company(a) {
+    const words = a.split(' '), c = words.pop();
+    return words.length ? `<span class="pl" lang="pl">${esc(words.join(' '))}</span> + ${PL.CASE_NAME[c]}` : `the ${PL.CASE_NAME[c]}`;
+  }
+
+  // From rozwiązać, to untie; to solve
+  function from(w) {
+    const m = PL.brief(sieFirst(PL.glossOf(w)));
+    return `From ${UI.link(w)}${m ? `, ${esc(m)}` : ''}`;
   }
 
   return { show };

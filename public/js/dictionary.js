@@ -19,7 +19,7 @@
      PL.find('borrow')        looks a word up: English, or any Polish form
 
    Depends on: PL (core.js, morph.js, compile.js)
-   Adds to PL: dictionary(), siteTables(), meet(), openWord(), wordRow(), builtFrom(), find(), wordCount()
+   Adds to PL: dictionary(), siteTables(), meet(), openWord(), wordRow(), glossOf(), builtFrom(), find(), wordCount()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -28,14 +28,21 @@
   let data = null;           // the file as it came
   let unread = false;        // its word list has not been split yet
   const PATTERNS = [];
-  const WORDS = [];          // { w, p, m, from, pair, seg, rank }, the commonest first
-  const ROW = {};            // word → row
+  const WORDS = [];          // { w, seg, p, m, from, pair, rule, says, rank }, the commonest first
+  const ROW = {};            // word → row; those that never change have one too, without a pattern
   const STEMS = {};          // beginning of the word (lower case) → rows
   const MADE = {};           // word → words built from it
 
   const bare = w => w.replace(/ się$/, '');
   const lines = s => s.trim().split('\n').filter(Boolean);
   const lower = s => s.toLocaleLowerCase('pl');
+
+  // 'roz-|wiąza|-nie 12 solution <rozwiązać ~NOM:vn' and, for a word that never changes, the same without the number
+  const LINE = /^(\S+) (?:(\d+) )?(.*?)(?: <(\S+))?(?: =(\S+))?(?: ~(\S+))?(?: #(.*))?$/;
+  function rowOf(line, numbered) {
+    const [, seg, n, m, from, pair, rule, says] = LINE.exec(numbered ? line : line.replace(' ', ' 0 '));
+    return { w: seg.replace(/[|-]/g, ''), seg: /\|/.test(seg) ? seg : null, p: numbered ? PATTERNS[+n] : null, m, from, pair, rule, says };
+  }
 
   function dictionary(d) {
     data = d;
@@ -101,9 +108,11 @@
     const little = {};
     Object.keys(adverbs).forEach(w => { if (!meaning[w]) little[w] = adverbs[w]; });
     lines(data.little).forEach(line => {
-      const [, w, m] = /^(\S+) (.*)$/.exec(line);
-      const grade = /^=(com|sup) (.*)$/.exec(m);
-      little[w] = grade ? `${grade[1] === 'com' ? 'more' : 'most'} ${say(grade[2])}` : m;
+      const grade = /^(\S+) =(com|sup) (.*)$/.exec(line);
+      if (grade) { little[grade[1]] = `${grade[2] === 'com' ? 'more' : 'most'} ${say(grade[3])}`; return; }
+      const row = rowOf(line, false);
+      little[row.w] = row.m;
+      if (row.seg) ROW[row.w] = row;
     });
     Object.keys(little).forEach(w => { if (!PL.LITTLE[w]) PL.LITTLE[w] = little[w]; });
     Object.entries(data.prepositions).forEach(([w, cases]) => { if (!PL.PREP[w]) PL.prepositions({ [w]: cases }); });
@@ -115,13 +124,12 @@
     if (!unread) return;
     unread = false;
     lines(data.words).forEach((line, rank) => {
-      const [, w, n, m, from, pair, seg] = /^(\S+) (\d+) (.*?)(?: <(\S+))?(?: =(\S+))?(?: #(\S+))?$/.exec(line);
-      const row = { w, p: PATTERNS[+n], m, from, pair, seg, rank };
+      const row = Object.assign(rowOf(line, true), { rank });
       WORDS.push(row);
-      ROW[w] = row;
+      ROW[row.w] = row;
       const stem = lower(stemOf(row));
       (STEMS[stem] = STEMS[stem] || []).push(row);
-      if (from) (MADE[from] = MADE[from] || []).push(w);
+      if (row.from) (MADE[row.from] = MADE[row.from] || []).push(row.w);
     });
     // Comparatives with a stem of their own (=lepszy) cannot be found from the adjective's.
     WORDS.filter(r => r.p.kind === 'a' && / =/.test(r.p.cells[0])).forEach(open);
@@ -207,28 +215,63 @@
 
   /* ── How a dictionary word is built ── */
 
-  const senseOf = w => PL.gloss1(((PL.LEX[w] || ROW[w] || (PL.MEMBER[w] || [])[0]) || {}).m);
-  const baseOf = w => (ROW[w] && ROW[w].from) || ((PL.MEMBER[w] || [])[0] || {}).from || null;
+  const bareMember = w => (PL.MEMBER[w] || PL.MEMBER[`${w} się`] || [])[0] || null;
+  // Any word's meaning, from wherever the site knows it.
+  const glossOf = w => { read(); const b = bare(w); return (PL.LEX[w] || PL.LEX[b] || ROW[b] || bareMember(b) || {}).m || PL.LITTLE[b] || Object.values(PL.PREP[b] || {})[0] || ''; };
+  const senseOf = w => PL.gloss1(glossOf(w));
+  const role = p => (/^-.+-$/.test(p) ? 'link' : p.endsWith('-') ? 'pfx' : p[0] === '-' ? 'sfx' : 'root');
+
+  // Any word in pieces, each with its meaning; a word nobody took apart is all root.
+  function piecesOf(w) {
+    const mem = bareMember(w) || wordRow(w);
+    return mem ? PL.wordParts(mem) : [{ t: w, r: 'root', g: senseOf(w) }];
+  }
+
+  // What each piece says. The list has it where it is not obvious; otherwise a piece says what it
+  // says in the word this one is built from: roz- and wiąz- in rozwiązanie as in rozwiązać.
+  function meanings(row, raw) {
+    const own = (row.says || '').split('|'), base = bare(row.from || '');
+    const theirs = base ? piecesOf(base) : [], has = r => theirs.filter(p => p.r === r);
+    const same = { pfx: has('pfx').reverse(), root: has('root'), sfx: has('sfx') };
+    const mine = r => raw.map((p, i) => i).filter(i => role(raw[i]) === r);
+    const at = { pfx: mine('pfx').reverse(), root: mine('root'), sfx: mine('sfx') };
+    const L = PL.LEX[base], twin = row.pair === row.from || (L && L.pair && bare(L.pair) === row.w) || (ROW[base] && ROW[base].pair === row.w);
+    return raw.map((p, i) => {
+      const r = role(p);
+      if (own[i]) return own[i];
+      if (r === 'link') return '';
+      const q = same[r][at[r].indexOf(i)], last = i === raw.length - 1;
+      if (r === 'root') return q ? q.g : senseOf(row.w);
+      if (r === 'pfx') return q && PL.stampOf(q.t) === PL.stampOf(p) ? q.g : twin && row.p && row.p.kind === 'v' ? 'done' : PL.AFFIX[p] || '';
+      if (q && q.g && !(last && row.rule) && PL.wordDistance(q.t, p.slice(1)) < 2) return q.g;
+      if (last && !row.p && /^-(o|e|ie)$/.test(p)) return PL.AFFIX['ADV:o'];
+      return p in PL.AFFIX ? PL.AFFIX[p] : PL.AFFIX[(last && row.rule !== 'CMP:compound' && row.rule) || PL.affixRule(p)] || '';
+    });
+  }
 
   // The same shape as a word of a family, so that everything drawn from families works here too.
   function wordRow(word) {
     read();
-    const row = ROW[bare(word)];
+    const row = ROW[bare(word)] || adverb(bare(word));
     if (!row || !row.seg) return null;
     if (row.member) return row.member;
-    const raw = row.seg.split('|'), isPrefix = p => /^[^-].*-$/.test(p);
-    const first = isPrefix(raw[0]) ? raw[0].slice(0, -1) : '';
-    // The root says what the word under the prefix says: wyjazd ← wyjechać ← jechać, go.
-    let base = row.from;
-    while (first && base && base.startsWith(first) && baseOf(base) && baseOf(base) !== base) base = baseOf(base);
-    const plain = row.pair === row.from && !raw.slice(1).some(p => p.startsWith('-') && PL.AFFIX[p]);
-    const gl = raw.map(p => (isPrefix(p) ? (plain ? 'done' : PL.AFFIX[p] || '') : p.startsWith('-') ? PL.AFFIX[p] || '' : senseOf(base)));
-    row.member = {
-      w: row.w, seg: row.seg, gl, ps: Object.fromEntries(gl.map((g, i) => [i, g]).filter(([i]) => isPrefix(raw[i]))),
-      m: row.m, from: row.from, fm: '', rules: [], way: [], pos: { n: 'n', v: 'v', a: 'adj' }[row.p.kind],
+    const raw = row.seg.split('|');
+    const m = row.member = {
+      w: row.w, seg: row.seg, gl: raw.map(() => ''), m: row.m, from: row.from, fm: '', rules: row.rule ? [row.rule] : [], way: [],
+      pos: row.p ? { n: 'n', v: 'v', a: 'adj' }[row.p.kind] : 'adv',
     };
-    return row.member;
+    m.gl = meanings(row, raw);
+    m.ps = Object.fromEntries(m.gl.map((g, i) => [i, g]).filter(([i]) => role(raw[i]) === 'pfx'));
+    return m;
   }
+
+  // szybko ← szybki, for the site's own adjectives
+  function adverb(w) {
+    if (!ADVERB) { ADVERB = {}; Object.values(PL.LEX).forEach(L => { if (L.adv && !L.hidden) ADVERB[L.adv] = L.lemma; }); }
+    const from = ADVERB[w], cut = from && /^(.{2,}?)(ie|o|e)$/.exec(w);
+    return cut ? (ROW[w] = { w, seg: `${cut[1]}|-${cut[2]}`, m: PL.LITTLE[w] || '', from, rule: 'ADV:o' }) : null;
+  }
+  let ADVERB = null;
 
   /* ── Looking a word up ── */
 
@@ -279,9 +322,9 @@
       .slice(0, limit).map(x => x.e);
   }
 
-  const openWord = w => { read(); return ROW[bare(w)] ? open(ROW[bare(w)]) : PL.LEX[w] || PL.LEX[bare(w)] || null; };
+  const openWord = w => { read(); const row = ROW[bare(w)]; return row && row.p ? open(row) : PL.LEX[w] || PL.LEX[bare(w)] || null; };
   const builtFrom = w => { read(); return MADE[w] || []; };
   const wordCount = () => everything().length;
 
-  Object.assign(PL, { dictionary, siteTables, meet, openWord, wordRow, builtFrom, find, wordCount });
+  Object.assign(PL, { dictionary, siteTables, meet, openWord, wordRow, glossOf, builtFrom, find, wordCount });
 })();

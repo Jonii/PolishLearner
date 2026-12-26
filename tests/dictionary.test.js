@@ -1,0 +1,95 @@
+// The dictionary behind "Take apart", and the reader that picks a meaning for every word of a text.
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { PL } = require('../tools/load').content();
+
+const WORDS = fs.readFileSync(path.join(__dirname, '../tools/dictionary/words.tsv'), 'utf8').split('\n').filter(Boolean).map(l => l.split('\t')[0]);
+const read = text => PL.analyze(text).tokens.filter(x => x.readings);
+const cutOf = w => { const m = PL.wordRow(w); return m && PL.wordParts(m).map(p => p.t).join('|'); };
+const sensesOf = w => PL.wordRow(w).gl.filter(Boolean).join(' + ');
+const bare = w => (w || '').replace(/ się$/, '');
+
+test('dictionary words in pieces spell the word, and every prefix and root says what it means', () => {
+  let n = 0;
+  WORDS.forEach(w => {
+    const m = PL.wordRow(w);
+    if (!m) return;
+    n++;
+    assert.equal(PL.wordParts(m).map(p => p.t).join(''), w);
+    m.seg.split('|').forEach((p, i) => { if (!/^-/.test(p)) assert.ok(m.gl[i], `${w}: ${p} has no meaning`); });
+    m.rules.forEach(id => assert.ok(PL.RULES[id], `${w}: no rule ${id}`));
+  });
+  assert.ok(n > 3500, `only ${n} words come in pieces`);
+});
+
+test('dictionary words are cut where they were put together', () => {
+  assert.equal(cutOf('unieważnić'), 'u|nie|waż|n|i|ć');
+  assert.equal(sensesOf('unieważnić'), 'make + not + weigh + (adjective) + make');
+  assert.equal(cutOf('listopad'), 'list|o|pad');
+  assert.equal(sensesOf('listopad'), 'leaf + fall');
+  assert.equal(cutOf('szczególnie'), 'szczegól|n|ie');
+  // not a small sailor, not a place
+  assert.ok(!PL.wordRow('marynarka').rules.includes('DIM:fn'));
+  assert.ok(!PL.wordRow('kłótnia').rules.includes('SFX:place'));
+});
+
+test('every word in the site’s own sentences can be read', () => {
+  const unread = new Set();
+  PL.ITEMS.filter(it => it.type === 'cloze').forEach(it => read(it.pre + it.a + it.post).forEach(x => { if (!x.readings[0].sure) unread.add(x.t); }));
+  assert.deepEqual([...unread], []);
+});
+
+test('the reader takes the blanks of our cards the way the cards mean them', () => {
+  let n = 0, word = 0, cells = 0, cell = 0;
+  PL.ITEMS.filter(it => it.type === 'cloze' && it.lemma && it.hand && !/ /.test(bare(it.a))).forEach(it => {
+    let at = 0, here = null;
+    for (const t of PL.analyze(it.pre + it.a + it.post).tokens) { if (at >= it.pre.length && t.readings) { here = t; break; } at += t.t.length + (t.dot || '').length; }
+    if (!here) return;
+    const r = here.readings[0], right = bare(r.word) === bare(it.lemma), L = PL.LEX[bare(it.lemma)], want = PL.cellOf(it);
+    n++;
+    if (right) word++;
+    if (!want || !L || L.pos === 'verb') return;
+    const of = k => { const p = (k || '').split('.'); return `${L.pos === 'noun' ? p[0] : ''} ${p.pop()}`; };
+    cells++;
+    if (right && of(r.key) === of(want)) cell++;
+  });
+  assert.ok(word / n > 0.99, `right word in ${word} of ${n}`);
+  assert.ok(cell / cells > 0.99, `right case and number in ${cell} of ${cells}`);
+});
+
+test('every rule the reader names exists', () => {
+  PL.ITEMS.filter(it => it.type === 'cloze').forEach(it => read(it.pre + it.a + it.post).forEach(x => {
+    Object.values(PL.whyOf(x)).filter(Boolean).forEach(id => assert.ok(PL.RULES[id], `${x.t}: ${id}`));
+  }));
+});
+
+// [sentence, the word asked about, its dictionary word, its form]
+const READINGS = [
+  ['Szukam dobrego lekarza w centrum miasta.', 'centrum', 'centrum', 'sg.LOC'],
+  ['Wracam do centrum.', 'centrum', 'centrum', 'sg.GEN'],
+  ['Czekaj na mnie!', 'mnie', 'ja', 'ACC'],
+  ['Odznacz to na liście.', 'liście', 'lista', 'sg.LOC'],
+  ['Napisałem o tym w liście.', 'liście', 'list', 'sg.LOC'],
+  ['Zrób sobie przerwę.', 'przerwę', 'przerwa', 'sg.ACC'],
+  ['Mamy mały domek.', 'Mamy', 'mieć', 'pres.1pl'],
+  ['Mamy nie ma w domu.', 'Mamy', 'mama', 'sg.GEN'],
+  ['Nie ma się czego bać.', 'bać', 'bać się', 'inf'],
+  ['Osiedli na wsi pod Poznaniem.', 'Poznaniem', 'Poznań', 'sg.INS'],
+];
+test('words that could be several things are settled by their neighbours', () => {
+  READINGS.forEach(([text, word, lemma, key]) => {
+    const r = read(text).find(x => x.t === word).readings[0];
+    assert.equal(`${r.word} ${r.key}`, `${lemma} ${key}`, text);
+  });
+});
+
+test('looking up finds words by any form, without Polish letters, and by meaning', () => {
+  const found = q => PL.find(q).map(e => e.w);
+  assert.ok(found('rozwiązania').includes('rozwiązanie'));
+  assert.ok(found('zolty').includes('żółty'));
+  assert.ok(found('strawberry').includes('truskawka'));
+});

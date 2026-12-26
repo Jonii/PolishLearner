@@ -204,10 +204,18 @@ def compare(adverb, gloss, little):
 def main():
     site = json.loads(subprocess.run(['node', os.path.join(HERE, 'site.js')], capture_output=True, text=True, check=True).stdout)
     known = set(site['tables']) | set(site['lines'])
-    rows = [l.rstrip('\n').split('\t') for l in open(SRC, encoding='utf-8') if l.strip() and not l.startswith('#')]
-    words, families, fills, little, preps = [], [], [], {}, {}
+    cuts = json.loads(subprocess.run(['node', os.path.join(HERE, 'cut.js')], capture_output=True, text=True, check=True).stdout)
 
-    for word, kind, gloss, base, pair, seg in rows:
+    def line(word, middle, base, pair):
+        """roz-|wiąza|-nie 12 solution <rozwiązać ~NOM:vn #what the pieces mean"""
+        pieces, rule, meanings = cuts.get(word, (word, None, None))
+        extra = ''.join(f' {mark}{x}' for mark, x in (('<', base), ('=', pair), ('~', rule), ('#', meanings)) if x and x != '-')
+        return f'{pieces} {middle}{extra}'
+
+    rows = [l.rstrip('\n').split('\t') for l in open(SRC, encoding='utf-8') if l.strip() and not l.startswith('#')]
+    words, families, fills, little, about, preps = [], [], [], {}, {}, {}
+
+    for word, kind, gloss, base, pair, _ in rows:
         pos = kind.split()[0]
         # koło is on the site as "near"; the wheel still gets its table.
         if word in (site['tables'] if pos in TABLE else known):
@@ -219,14 +227,14 @@ def main():
             if not p:
                 warnings.append(f'{word}: no forms found for "{kind}"')
                 continue
-            extra = ''.join(f' {mark}{x}' for mark, x in (('<', base), ('=', pair), ('#', seg)) if x != '-')
-            words.append((sum(fr(f) for f in {e[0] for e in es}) or fr(word), word, number(p), gloss + extra))
+            words.append((sum(fr(f) for f in {e[0] for e in es}) or fr(word), word, number(p), (gloss, base, pair)))
         elif pos == 'prep':
             tags = [t for _, _, (o, le, t, *_r) in morf.analyse(word) if t.startswith('prep:')]
             for c in dict.fromkeys(c for t in tags for c in t.split(':')[1].split('.')):
                 preps.setdefault(word, {})[UPPER[c]] = gloss
         else:
             little[word] = gloss
+            about[word] = (gloss, base)
             if pos == 'adv':
                 compare(word, re.split('[,;]', gloss)[0], little)
 
@@ -280,19 +288,20 @@ def main():
 
    patterns   what each kind of word adds to its stem
               (0 nothing, - no such form, / variants)
-   words      word, pattern number, meaning, <base =aspect partner
-              #pieces; the commonest first
+   words      word in pieces, pattern number, meaning, <built from
+              =aspect partner ~rule of the site #what each piece means
+              here (empty: as elsewhere); the commonest first
    families   word, pattern number; the meaning is in the family
    verbs      participles for the site's own verbs
-   little     words that never change
+   little     words that never change, written the same way
    ═══════════════════════════════════════════════════════════════ */
 
 PL.dictionary({{
 patterns: {block(order)},
-words: {block(f"{w} {renum[n]} {g}" for _, w, n, g in words)},
+words: {block(line(w, f'{renum[n]} {gloss}', base, pair) for _, w, n, (gloss, base, pair) in words)},
 families: {block(f"{w} {renum[n]}" for w, n in families)},
 verbs: {block(fills)},
-little: {block(f"{w} {g}" for w, g in sorted(little.items()))},
+little: {block(line(w, g, about.get(w, (g, None))[1], None) for w, g in sorted(little.items()))},
 prepositions: {{
 {chr(10).join(prep_lines)}
 }},

@@ -13,7 +13,7 @@
    practising here.
 
    Depends on: PL (core.js, compile.js, morph.js, analyze.js)
-   Adds to PL: whyOf(), rulesAt()
+   Adds to PL: whyOf(), rulesAt(), affixRule()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -37,13 +37,11 @@
   const TIME = /^(poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela|weekend|sekunda|minuta|godzina|dzień|noc|tydzień|miesiąc|rok|chwila|moment|raz|kwadrans|doba|wieczór|ranek|święta|czas)$/;
   const ASKED = { many: 'GEN:quantity', of: 'GEN:of', be: 'INS:byc', none: 'GEN:nie-ma', not: 'GEN:negation' };
 
-  // w and na with the accusative answer "where to?" after a verb of movement; elsewhere they just belong to the verb (czekać na).
-  const MOVES = /(iść|jść|chodzić|jechać|jeżdżać|jeździć|nieść|nosić|wieźć|wozić|biec|biegać|lecieć|latać|latywać|płynąć|pływać|łożyć|kłaść|kładać|stawić|stawiać|siąść|siadać|wracać|wrócić|prowadzić|prowadzać|słać|syłać|rzucić|rzucać|wspinać|spieszyć)( się)?$/;
 
   function caseRule(x, r, c) {
     const L = PL.LEX[bare(r.word)] || {};
     if (c === 'ACC' && TIME.test(r.word) && (!x.asked || /^wo?e?$|^na$/.test(x.after || ''))) return 'ACC:time';
-    if (x.asked === 'prep' && c === 'ACC' && /^(we?|na)$/.test(x.after)) return x.had.verb && MOVES.test(x.had.verb.readings[0].word) ? 'ACC:motion' : 'ACC:prep';
+    if (x.asked === 'prep' && c === 'ACC' && /^(we?|na)$/.test(x.after)) return x.had.verb && PL.isMotion(x.had.verb.readings[0].word) ? 'ACC:motion' : 'ACC:prep';
     if (x.asked === 'prep') return prepRule(x.after, c);
     if (x.asked === 'verb') return `${c}:verbs`;
     if (x.asked) return ASKED[x.asked];
@@ -104,9 +102,16 @@
     return byAffix[piece] || null;
   }
 
+  // zapłacić ← płacić, a pair of the site's own verb tables
+  function partnerRule(L) {
+    const pair = L && L.pos === 'verb' && L.pair && bare(L.pair);
+    if (!pair) return null;
+    return L.asp === 'pf' && L.lemma.length > pair.length && L.lemma.endsWith(pair) ? 'ASP:pf' : null;
+  }
+
   function wordRule(r) {
     const mem = r.member || (PL.MEMBER[r.word] || PL.MEMBER[`${r.word} się`] || [])[0] || PL.wordRow(r.word || '');
-    if (!mem) return null;
+    if (!mem) return partnerRule(PL.LEX[bare(r.word)]);
     if (mem.rules[0]) return mem.rules[0];
     const pieces = mem.seg.split('|'), last = [...pieces].reverse().find(p => affixRule(p));
     if (mem.pos !== 'v') return /^(nie|bez)-$/.test(pieces[0]) ? 'ADJ:neg' : last ? affixRule(last) : null;
@@ -149,5 +154,5 @@
     return Object.values(by);
   }
 
-  Object.assign(PL, { whyOf, rulesAt });
+  Object.assign(PL, { whyOf, rulesAt, affixRule });
 })();

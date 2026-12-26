@@ -113,8 +113,15 @@
     return ['ać', 'ić', 'yć', 'nąć', 'eć'].some(e => PL.LEX[m[1] + e]) ? m[1] : '';
   }
 
-  // Split a verb stem into root + verb-making suffix: prac|owa, prac|uj, pis|ywa, pis|uje.
-  function stemParts(stem, plain, g) {
+  // Split a verb stem into root + verb-making suffix: prac|owa, prac|uj, pis|ywa, pis|uje. If the word
+  // has been taken apart, as it is there: łatw|i, waż|n|i.
+  function stemParts(stem, plain, g, mem, home) {
+    const ps = mem ? segParts(mem.seg, home, mem).filter(p => p.r !== 'pfx') : [];
+    if (ps.length > 2 && ps.map(p => p.t).join('') === plain) {
+      ps.pop();       // the ć
+      const last = ps.pop(), fixed = ps.map(p => p.t).join(''), rest = stem.slice(fixed.length);
+      if (PL.norm(stem).startsWith(PL.norm(fixed)) && rest.length <= last.t.length + 1) return recase(ps, stem).concat(rest ? { ...last, t: rest } : []);
+    }
     const yw = ywRoot(plain);
     if (yw && stem.startsWith(yw) && /^(yw|iw|uj)/.test(stem.slice(yw.length))) {
       return [{ t: yw, r: 'root', g }, { t: stem.slice(yw.length), r: 'sfx', g: 'keep …ing' }];
@@ -292,7 +299,7 @@
       if (r === 'sfx' && /^[aoeęyi]$/.test(t) && !(mem && mem.pos === 'adv')) { r = 'end'; if (!own) g = ''; }
       if (raw[i + 1] && /^-?i/.test(raw[i + 1]) && SOFT[t.slice(-1)]) t = t.slice(0, -1) + SOFT[t.slice(-1)];
       return { t, r, g };
-    }).filter(p => p.t && p.t !== 'się');
+    }).filter((p, i) => p.t && (p.t !== 'się' || i < raw.length - 1));      // przed|się|wziąć
     const last = list[list.length - 1];
     // Verbs: -ć is the ending, the vowel before it belongs to the stem (pod|pisa|ć, prze|pis|ywa|ć),
     // unless that vowel is what makes the verb (siw|ie|ć: grey, become, to).
@@ -407,8 +414,9 @@
     const g = rootGloss(L, B, home, mem);
     const [t, person] = key.split('.');
     const out = pre.map((p, i) => ({ t: p, r: 'pfx', g: prefixGloss(p, mem, i, L) }));
-    if (person && t in SUFFIX) return out.concat(declinedParts(rest, t, key.slice(t.length + 1), plain, g));
-    const stem = x => out.push(...stemParts(x, plain, g));
+    const cutStem = x => stemParts(x, plain, g, mem, home);
+    if (person && t in SUFFIX) return out.concat(declinedParts(rest, t, key.slice(t.length + 1), cutStem));
+    const stem = x => out.push(...cutStem(x));
     const end = (x, eg) => out.push({ t: x, r: 'end', g: eg });
     const ends = x => rest.endsWith(x) && rest.length > x.length;
 
@@ -464,13 +472,13 @@
 
   // zrobi|on|ego, czytaj|ąc|ej, czyta|ni|em: the participle's or verbal noun's suffix, then an ending.
   const SUFFIX = { pp: /(on|en|n|t|c)$/, pa: /(ąc)$/, vn: /(eni|ni|ci|eń|ń|ć)$/ };
-  function declinedParts(rest, t, cell, plain, g) {
+  function declinedParts(rest, t, cell, cutStem) {
     const noun = t === 'vn', ends = noun ? NOUN_END[cell] : ADJ_END;
     const end = ends.filter(e => rest.endsWith(e)).sort((a, b) => b.length - a.length).find(e => SUFFIX[t].test(rest.slice(0, rest.length - e.length))) || '';
     const body = rest.slice(0, rest.length - end.length), m = SUFFIX[t].exec(body);
     const say = caseGloss({ pos: noun ? 'noun' : 'adj' }, cell, {});
-    if (!m) return stemParts(rest, plain, g);
-    return stemParts(body.slice(0, m.index), plain, g).concat({ t: m[0], r: 'sfx', g: t === 'pp' ? '…-ed' : '…-ing' }, end || say ? { t: end, r: 'end', g: say } : []);
+    if (!m) return cutStem(rest);
+    return cutStem(body.slice(0, m.index)).concat({ t: m[0], r: 'sfx', g: t === 'pp' ? '…-ed' : '…-ing' }, end || say ? { t: end, r: 'end', g: say } : []);
   }
 
   // Base verbs can carry a prefix of their own (powiedzieć, prowadzić): drop it, it was peeled already.

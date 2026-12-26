@@ -379,7 +379,8 @@ textarea { display: block; margin: 22px 0 8px; font: 500 21px/1.45 var(--polish)
 .phrase-note { flex-basis: 100%; }
 .big-word { margin-bottom: 14px; font: 500 34px/1.25 var(--polish); }
 h1.big-word { font-size: 50px; }
-.margin .plain li { margin-bottom: 6px; }
+.margin .plain li, .at-work .plain li { margin-bottom: 8px; }
+.at-work p { margin-top: 22px; }
 .lookup { margin-top: 64px; }
 .lookup input { max-width: 26em; margin-bottom: 18px; }
 .uses { display: grid; grid-template-columns: max-content 1fr; gap: 4px 28px; margin-bottom: 18px; font-size: 20px; }

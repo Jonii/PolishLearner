@@ -505,7 +505,7 @@ PL.nest({
     ['zastać', 'za-|sta|-ć', 'to find (someone somewhere)', 'PFX:za', 'stać', { p: 'to a place', s: 'find (in)', ipf: 'zastawać',
       ex: [['Czy {zastałem|zastałam} pana dyrektora?', 'Is the director in? (lit. have I found him here?)']],
       n: 'A classic office and phone phrase: *Czy zastałem…?* (“Have I caught … in?”)' }],
-    ['zostać', 'z-|o-|sta|-ć', 'to stay (behind); to become', null, null, { p: 'done', s: 'stay; become', ipf: 'zostawać', gl: ['done', '', 'stand', ''],
+    ['zostać', 'z-|o-|sta|-ć', 'to stay (behind); to become', null, null, { p: 'done', s: 'stay; become', ipf: 'zostawać', gl: ['done', '(faded)', 'stand', ''],
       n: 'Two everyday meanings: *zostań!* (stay!) and *zostać lekarzem* (to become a doctor). Historically *z-* + *ostać* “to remain” (*o-* + *stać*).' }],
     ['przystanąć', 'przy-|stan|-ąć', 'to stop (for a moment)', 'PFX:przy', 'stanąć', { p: 'a little', s: 'pause', ipf: 'przystawać' }],
     ['przystać', 'przy-|sta|-ć', 'to agree to, accept (terms)', 'PFX:przy', 'stać', { p: 'close', s: 'agree to', lit: 'come to stand beside',
@@ -817,7 +817,7 @@ PL.nest({
 
 PL.nest({
   id: 'plyn', root: 'płyn- · pływ-', gloss: 'swim, sail, flow', cue: 'płynąć',
-  roots: { 'płyn': 'flow, swim', 'pływ': 'flow' },
+  roots: { 'płyn': 'flow, swim', 'pływ': 'flow, swim' },
   intro: 'Swimming and flowing, including time, which *upływa* (flows away), and influence, which *wpływa* (flows in).',
   m: [
     ['płynąć', 'płyn|-ąć', 'to swim, sail, flow (now, one way)', null, null],

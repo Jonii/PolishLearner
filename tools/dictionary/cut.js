@@ -12,9 +12,10 @@
      -             cut it automatically
      !             leave it whole
      :to fit       cut it automatically; here the prefix means “to fit”
-     a-|b|-c       cut it like this, a prefix may bring its meaning (a-:to fit|b|-c)
+     a-|b|-c       cut it like this. A piece may bring its meaning (a-:to fit|b|-c) and
+                   the cut its rule (list:leaf|-o-|pad:fall~CMP:compound)
 
-     node tools/dictionary/cut.js            JSON for build.py
+     node tools/dictionary/cut.js            JSON for build.py: { word: [pieces, rule, meanings] }
      node tools/dictionary/cut.js --list     every word with its pieces, the doubtful cuts last */
 
 'use strict';
@@ -75,35 +76,44 @@ function stems(w) {
 
 /* ── The suffixes, and which rule explains each ── */
 
-const woman = r => /\((a )?woman\)|\(female\)/.test(r.m);
+const woman = r => /\((a )?(woman|girl)\)|\(female\)|\b(woman|actress|waitress|princess|sister-in-law|granddaughter)\b/.test(r.m);
 const little = r => /\b(little|small|tiny)\b/.test(r.m);
 const place = w => /^[A-ZŁŚŻ]/.test(w || '');
 const able = r => /[ai]ble\b/.test(r.m);
+// sukienka, zegarek, miska: little ones once, the ordinary word today
+const person = w => (ROW[w] || PL.LEX[w] || {}).sort === 'm1' || (PL.LEX[w] || {}).g === 'm1';
+const small = (rule, r, b) => (little(r) || (b === 'noun' && r.sort !== 'm1' && !person(bare(r.from))) ? rule : b === 'verb' ? 'NOM:ek' : null);
 
-// [suffixes, the rule: an id, or a function of the word and the kind of word it comes from]
+// [suffixes, the rule: an id, or a function of the word and the kind of word it comes from,
+//  what the suffix says when no rule does; not needed if PL.AFFIX has the shape]
 const NOUN = [
-  ['-nie -enie -ienie -cie', (r, b) => (b === 'verb' ? 'NOM:vn' : null)],
+  ['-nie -enie -ienie -cie', (r, b) => (b === 'verb' ? 'NOM:vn' : null), '(noun)'],
   ['-ość', 'SFX:osc'],
-  ['-stwo -ctwo -two -ostwo -nictwo -ownictwo -estwo -arstwo', 'SFX:stwo'],
-  ['-ciel -yciel -iciel -ca -owca', r => (r.sort === 'm1' ? 'SFX:agent' : null)],
-  ['-ica -nica -ownica', null],
-  ['-ś -ż -że', null],
+  ['-stwo -ctwo -two -ostwo -nictwo -ownictwo -estwo -arstwo -eństwo -ieństwo', 'SFX:stwo'],
+  ['-ciel -yciel -iciel -ca -owca', r => (r.sort === 'm1' ? 'SFX:agent' : null), 'thing for'],
+  ['-ica -nica -ownica', null, 'thing'],
   ['-acz', r => (r.sort === 'm1' ? 'SFX:agent' : 'SFX:tool')],
-  ['-arz -iarz', 'SFX:arz'],
+  ['-arz -iarz -erz', 'SFX:arz'],
   ['-nik -ownik -owiec', 'SFX:nik'],
-  ['-anin -ianin -czyk -ijczyk -ejczyk -ańczyk', 'SFX:inhab'],
-  ['-ec -iec -ak -iak', r => (place(r.from) ? 'SFX:inhab' : r.sort === 'm1' ? 'SFX:agent' : null)],
+  ['-anin -ianin -czyk -ijczyk -ejczyk -ańczyk', r => (place(r.from) ? 'SFX:inhab' : null), 'one who'],
+  ['-ec -iec -ak -iak', r => (place(r.from) ? 'SFX:inhab' : r.sort === 'm1' ? 'SFX:agent' : null), 'thing'],
   ['-arnia -iarnia -alnia -ownia -nia -lnia', 'SFX:place'],
   ['-isko -owisko', 'SFX:isko'],
-  ['-arka -iarka -dło -idło', (r, b) => (woman(r) ? 'SFX:fem' : b === 'verb' ? 'SFX:tool' : null)],
-  ['-ówka', () => null],
-  ['-ka -anka -ini -yni -ynka', (r, b) => (woman(r) ? 'SFX:fem' : little(r) ? 'DIM:fn' : b === 'verb' ? 'NOM:ek' : null)],
-  ['-ko -eczka -eczko -uszko', r => (little(r) ? 'DIM:fn' : null)],
-  ['-ek -ik -yk', (r, b) => (little(r) ? 'DIM:m' : b === 'verb' ? 'NOM:ek' : null)],
-  ['-unek -tek', (r, b) => (b === 'verb' ? 'NOM:ek' : null)],
-  ['-owa', r => (woman(r) ? 'SFX:fem' : null)],
-  ['-ista -ysta -izm -yzm -acja -cja -ator -tor -or -er -ent -ant -ota -oba -ba -twa -izna -yzna -ina -yna -anie -aż -ura -nina -awa -ja -ia -yka -ika -la -iny -yny -iwo -ywo', null],
+  ['-arka -iarka -dło -idło', (r, b) => (woman(r) ? 'SFX:fem' : b === 'verb' ? 'SFX:tool' : null), 'thing'],
+  ['-ówka', null, 'thing'],
+  ['-ka -anka -ini -yni -ynka', (r, b) => (woman(r) ? 'SFX:fem' : small('DIM:fn', r, b)), 'thing'],
+  ['-ko -eczka -eczko -uszko', (r, b) => small('DIM:fn', r, b), 'thing'],
+  ['-ek -ik -yk', (r, b) => (place(r.from) && r.sort === 'm1' ? 'SFX:inhab' : small('DIM:m', r, b)), r => (r.sort === 'm1' ? 'one who' : 'thing')],
+  ['-unek -tek', (r, b) => (b === 'verb' ? 'NOM:ek' : null), 'thing'],
+  ['-owa', r => (woman(r) ? 'SFX:fem' : null), '(noun)'],
+  ['-ista -ysta -izm -yzm -acja -cja', null],      // PL.AFFIX has them
+  ['-ator -tor -or -er -ent -ant', null, r => (r.sort === 'm1' ? 'one who' : 'thing that')],
+  ['-yka -ika', null, '-ics'],
+  ['-ura', null, '-ure'],
+  ['-aż', null, '-age'],
+  ['-ja -ia -ota -oba -ba -twa -izna -yzna -ina -yna -nina -awa -la -iny -yny -iwo -ywo -ż', null, '(noun)'],
 ];
+const ADV = [['-o -e -ie', (r, b) => (b === 'adj' ? 'ADV:o' : null)]];
 const ADJ = [
   ['-owy', 'ADJ:owy'],
   ['-alny -elny -ialny -ualny -arny', (r, b) => (b === 'verb' && able(r) ? 'ADJ:alny' : 'ADJ:ny')],
@@ -111,23 +121,30 @@ const ADJ = [
   ['-ski -cki -ki -eński -ański -iański -yński -iński', 'ADJ:ski'],
   ['-aty -isty -ysty -asty', 'ADJ:aty'],
   ['-liwy -ity -owity', 'ADJ:liwy'],
-  ['-ony -any -ty -ęty', (r, b) => (b === 'verb' ? 'PART:ny' : null)],
+  ['-ony -any -ty -ęty', (r, b) => (b === 'verb' ? 'PART:ny' : null), r => (/\w(th|st)\b|second|third/.test(r.m) ? '-th' : '(adjective)')],
   ['-ący -ujący -ający', (r, b) => (b === 'verb' ? 'PART:acy' : null)],
-  ['-czy -niczy -awczy -ni -szy -ejszy -ły -awy -iwy -i -ś -że', null],
+  ['-ły', null, '…-ed'],
+  ['-czy -niczy -awczy -ni -awy -iwy -ywy -omy', null, '(adjective)'],
+  ['-szy -ejszy', null, 'of …'],
 ];
 const VERB = [
   ['-ować -izować -yzować', null],
-  ['-ić -yć', (r, b) => (b === 'verb' ? null : 'VRB:ić')],
-  ['-eć -ieć -nieć', (r, b) => (b === 'adj' ? 'VRB:eć' : null)],
-  ['-ać -nąć', null],
+  ['-ić -yć', (r, b) => (b === 'adj' ? 'VRB:ić' : null), '(verb)'],
+  ['-eć -ieć -nieć', (r, b) => (b === 'adj' ? 'VRB:eć' : null), '(verb)'],
+  ['-ać -nąć', null, '(verb)'],
 ];
-const table = list => list.flatMap(([s, rule]) => s.split(' ').map(x => ({ s: x.slice(1), rule })));
-const SUFFIX = { noun: table(NOUN), adj: table(ADJ), verb: table(VERB) };
+const table = list => list.flatMap(([s, rule, gloss]) => s.split(' ').map(x => ({ s: x.slice(1), rule, gloss })));
+const SUFFIX = { noun: table(NOUN), adj: table(ADJ), adv: table(ADV), verb: table(VERB) };
 const ruleOf = (x, r, b) => (typeof x.rule === 'function' ? x.rule(r, b) : x.rule) || null;
+// '-ka' → '-ka:thing', where no rule and no PL.AFFIX explains it
+const explained = (x, r, rule) => {
+  const g = typeof x.gloss === 'function' ? x.gloss(r) : x.gloss;
+  return `-${x.s}${g && !rule && !(`-${x.s}` in PL.AFFIX && !/szy$/.test(x.s)) ? `:${g}` : ''}`;
+};
 
 /* ── Cutting ── */
 
-const isPrefix = p => /^[^-].*-(:.*)?$/.test(p);
+const isPrefix = p => /^[^-:]+-(:.*)?$/.test(p);
 const text = p => p.replace(/:.*$/, '').replace(/^-|-$/g, '');
 const SHAPES = PL.PREFIX_SHAPES.concat('anty', 'super', 'arcy', 'ultra', 'wice', 'eks').sort((a, b) => b.length - a.length);
 const OTHER_SHAPES = { ode: 'od', od: 'ode', roze: 'roz', roz: 'roze', ze: 'z', z: 'ze', s: 'ze', we: 'w', w: 'we', pode: 'pod', pod: 'pode', obe: 'ob', ob: 'obe', nade: 'nad', nad: 'nade', wez: 'wz', wze: 'wz' };
@@ -147,13 +164,31 @@ function piecesOf(w) {
 function cut(r) {
   if (done[r.w]) return done[r.w];
   done[r.w] = { pieces: [r.w], rule: null, cost: 0 };      // while we are at it: no going round in circles
-  return (done[r.w] = find(r));
+  return (done[r.w] = aspect(r, find(r)));
+}
+
+// Between partners, the change only makes the verb perfective (za|tańczyć) or imperfective (wy|klucz|ać).
+function aspect(r, c) {
+  if (r.pos !== 'verb' || !r.from || bare(r.pair || '') !== bare(r.from) || c.pieces.length < 2 || /~/.test(r.cut)) return c;
+  if (r.sort === 'pf') return isPrefix(c.pieces[0]) && r.w.endsWith(bare(r.from)) && !/:/.test(c.pieces[0]) ? { ...c, rule: 'ASP:pf' } : c;
+  const last = c.pieces[c.pieces.length - 1];
+  return { ...c, rule: 'ASP:ipf', pieces: /^-.*ać$/.test(last) && !/^-[yi]wać$/.test(last) ? c.pieces.slice(0, -1).concat(`${last}:keep …ing`) : c.pieces };
+}
+
+function byHand(r) {
+  const [cuts, rule] = r.cut.split('~');
+  const pieces = cuts.split('|'), last = pieces[pieces.length - 1];
+  const known = last[0] === '-' && (SUFFIX[r.pos] || []).find(x => x.s === last.slice(1));
+  const roots = pieces.filter(p => !isPrefix(p) && p[0] !== '-').length;
+  const own = rule || (known && ruleOf(known, r, r.from ? kindOf(bare(r.from)) : null)) || null;
+  if (known) pieces[pieces.length - 1] = explained(known, r, own);
+  return { pieces, rule: roots > 1 ? 'CMP:compound' : own, cost: 0 };
 }
 
 function find(r) {
   const whole = { pieces: [r.w], rule: null, cost: 0 };
   if (r.cut === '!') return whole;
-  if (/\|/.test(r.cut)) return { pieces: r.cut.split('|'), rule: null, cost: 0, hand: true };
+  if (/\|/.test(r.cut)) return byHand(r);
   const sense = r.cut[0] === ':' ? r.cut.slice(1) : null;
   if (!r.from || !SUFFIX[r.pos]) return whole;
   const base = bare(r.from), from = piecesOf(base), kind = kindOf(base);
@@ -194,7 +229,7 @@ function find(r) {
     // zapis|ywać ← zapisać; dawać, wracać have no suffix worth showing
     if (r.pos === 'verb' && kind === 'verb') {
       const yw = /^(.{2,})([yi]wać|ować)$/.exec(way.rest);
-      if (yw && !/([yi]w|ow)ać$/.test(inside)) offer(way, yw[1], `-${yw[2]}`, near(yw[1]), null);
+      if (yw && !(yw[2] === 'ować' ? /([yi]w|ow)ać$/ : /[yi]wać$/).test(inside)) offer(way, yw[1], `-${yw[2]}`, near(yw[1]), yw[2] === 'ować' ? null : 'ASP:ipf');
       offer(way, way.rest, null, near(way.rest.replace(/([aeiyąu]|ie|wa)?ć$/, '')) + 0.01, null);
       return;
     }
@@ -202,11 +237,13 @@ function find(r) {
     const list = r.pos === 'noun' && /[yi]$/.test(r.w) ? SUFFIX.noun.concat(SUFFIX.adj) : SUFFIX[r.pos];
     list.forEach(x => {
       if (!way.rest.endsWith(x.s) || way.rest.length <= x.s.length) return;
+      if (x.s === 'nica' && kind === 'adj' && /ny$|ni$/.test(base)) return;      // różn|ica ← różny
       const root = way.rest.slice(0, -x.s.length);
       let cost = near(root) - x.s.length * 0.001;
       if (/^(cki|ctwo)$/.test(x.s)) cost = Math.min(cost, ...['t', 'k', 'c'].map(c => near(root + c)));      // student + ski
       if (/^(ski|stwo)$/.test(x.s)) cost = Math.min(cost, ...['z', 'ż', 'g', 'ch', 's', 'sz', 't'].map(c => near(root + c)));      // Norweg + ski
-      offer(way, root, `-${x.s}`, cost, ruleOf(x, r, kind));
+      const rule = ruleOf(x, r, kind);
+      offer(way, root, explained(x, r, rule), cost, rule);
     });
     // wyjazd ← wyjechać, rozmow|a ← rozmawiać, zł|y
     const open = r.pos === 'noun' || r.pos === 'adj' ? /^(.*?)([aeoyi]?)$/.exec(way.rest) : null;
@@ -243,13 +280,17 @@ rows.forEach(r => {
   all[r.w] = c;
 });
 
-const LIMIT = 0.75;
+const LIMIT = 1.36;      // beyond it the cuts are guesses: give such a word a cut of its own, or !
 if (process.argv.includes('--list')) {
   const line = r => { const c = all[r.w]; return `${c.cost.toFixed(2)}\t${r.w}\t${c.pieces.join('|')}\t${c.rule || ''}\t← ${r.from}\t${r.m}`; };
   const some = rows.filter(r => r.from);
   some.sort((a, b) => all[a.w].cost - all[b.w].cost).forEach(r => console.log(line(r)));
 } else {
   const out = {};
-  rows.forEach(r => { const c = all[r.w]; if (c.pieces.length > 1 && c.cost <= LIMIT) out[r.w] = [c.pieces.join('|'), c.rule || '-']; });
+  rows.forEach(r => {
+    const { pieces, rule, cost } = all[r.w];
+    if (pieces.length < 2 || cost > LIMIT) return;
+    out[r.w] = [pieces.map(p => p.replace(/:.*$/, '')).join('|'), rule, pieces.map(p => (/:/.test(p) ? p.replace(/^[^:]*:/, '') : '')).join('|').replace(/\|+$/, '')];
+  });
   process.stdout.write(JSON.stringify(out));
 }

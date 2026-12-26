@@ -20,7 +20,7 @@
    clause wants one verb. The word that asked is kept in x.after.
 
    Depends on: PL (core.js, morph.js, compile.js)
-   Adds to PL: analyze(), prepositions(), little(), abbreviations(), linking(), governs()
+   Adds to PL: analyze(), prepositions(), little(), abbreviations(), linking(), governs(), asksOf(), together()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -30,7 +30,8 @@
   const LITTLE = {};     // word → meaning
   const SHORT = new Set();   // abbreviations written with a dot
   const LINKED = {};     // żebym → { t: 'żeby', g: 'so that', who: 'I' }
-  const ASKS = {};       // szukać → ['GEN'], bać się → ['GEN']
+  const ASKS = {};       // szukać → ['GEN'], czekać → ['na ACC'], bać się → ['GEN', 'o ACC']
+  const TOGETHER = {};   // 'na liście' → 'lista'
   const bare = w => w.replace(/ się$/, '');
   const caseIn = r => { const cell = r.slot || r.key; return cell ? cell.split('.').pop() : ''; };
   const isCase = c => PL.CASES.includes(c);
@@ -163,6 +164,10 @@
   const nominal = r => r.pos === 'noun' || r.pos === 'adj' || r.pos === 'pron' || r.pos === 'n' || r.pos === 'a';
   const isVerb = r => r.pos === 'verb' || r.pos === 'v';
   const finite = r => isVerb(r) && /^(pres|past|fut|cond)\./.test(r.key || '');
+  // After these, w and na say "into, onto" (accusative); elsewhere they say "in, on" (locative).
+  const MOVES = /(iść|jść|chodzić|jechać|jeżdżać|jeździć|nieść|nosić|wieźć|wozić|biec|biegać|lecieć|latać|latywać|płynąć|pływać|łożyć|kłaść|kładać|stawić|stawiać|siąść|siadać|wracać|wrócić|prowadzić|prowadzać|słać|syłać|rzucić|rzucać|wspinać|spieszyć)( się)?$/;
+  // What lets a second verb into a clause: czyta i pisze.
+  const JOINS = /^(i|a|oraz|lub|albo|ani|czy|ale|że|bo|jak|gdy|co|kto|gdzie|kiedy|jeśli|to|niech)$/;
   const next = (words, i) => (words[i + 1] && !words[i + 1].breaks ? words[i + 1] : null);
 
   // Words that count something want it in the genitive: pięć kotów, dużo czasu. Not dwa, trzy, cztery.
@@ -173,12 +178,14 @@
   // What a preposition or a verb asks for goes on past these to the noun: z dwoma nowymi kolegami; not past na pięć | minut.
   const passes = r => r.pos === 'adj' || r.pos === 'a' || (counts(r) && !(isNumber(r) && /NOM|ACC/.test(caseIn(r))));
 
-  // What a verb asks for, with its się: bać się → GEN.
+  // What a verb asks for, with its się: bać się → GEN. With a preposition: czekać → na ACC.
   function askedBy(words, i, r) {
     const w = bare(r.word || '');
     for (let j = Math.max(0, i - 2); j <= i + 3 && j < words.length; j++) if (PL.norm(words[j].t) === 'się' && ASKS[`${w} się`]) return ASKS[`${w} się`];
     return ASKS[w] || [];
   }
+  const ownCases = (asks, prep) => asks.filter(a => a.startsWith(`${prep} `)).map(a => a.split(' ')[1]);
+  const wantsObject = asks => asks.some(isCase);
 
   // The only word of its clause that could be a verb probably is one: Mamy mały domek; Czy może mi pan pomóc?
   function markSoleVerbs(words) {
@@ -200,6 +207,10 @@
     let subject = false;
     for (let j = i - 1; j >= 0 && !words[j + 1].breaks; j--) {
       const x = words[j];
+      if (x.had.gov) {      // Na mnie nie licz.
+        const own = ownCases(asks, x.had.gov.word);
+        if (own.length) { x.readings.filter(nominal).forEach(r => { if (own.includes(caseIn(r))) r.score += 3; }); rank(x); }
+      }
       if (x.had.gov || x.had.verb) continue;
       const couldBeSubject = x.readings.some(r => caseIn(r) === 'NOM');
       x.readings.filter(nominal).forEach(r => {
@@ -209,6 +220,7 @@
         else if (asks.includes(c) && !couldBeSubject) r.score += 2.5;
       });
       rank(x);
+      if (nominal(x.readings[0]) && !couldBeSubject && asks.includes(caseIn(x.readings[0]))) x.asker = words[i];
       if (nominal(x.readings[0]) && caseIn(x.readings[0]) === 'NOM') subject = true;
     }
     return subject;
@@ -216,7 +228,8 @@
 
   function score(words) {
     markSoleVerbs(words);
-    // What has been said so far in this clause: the last preposition's cases, the verb and what it wants.
+    // What has been said so far in this clause: the last preposition with its cases (and the one the verb
+    // before it wants there), the verb and what it wants.
     let gov = null, verb = null, asks = [], be = false, none = false, negated = false, subject = false;
     words.forEach((x, i) => {
       const k = PL.norm(x.t), prev = x.breaks ? null : words[i - 1], nextUp = next(words, i);
@@ -232,13 +245,17 @@
         if (r.kind === 'little' && POSSESSIVE.test(k)) s += nextUp && nextUp.readings.some(nominal) ? 3 : -3;
         if (nominal(r) && isCase(c)) {
           s += PRIOR[c] - (cell.startsWith('pl') ? 0.15 : 0);
-          if (gov) s += gov.includes(c) ? 4 : -3;
+          if (gov) {
+            s += gov.cases.includes(c) ? 4 : -3;
+            if (gov.own.length) s += gov.own.includes(c) ? 3 : 0;                                                          // Czekaj na mnie.
+            else if (c === 'LOC' && gov.cases.includes('ACC') && !(verb && MOVES.test(verb.readings[0].word || ''))) s += 1.5;      // w centrum
+          }
           else {
             if (c === 'LOC') s -= 4;
             if (asks.includes(c)) s += 2.5;
             else if (none) s += { GEN: 2.2, NOM: -1, ACC: -2 }[c] || 0;
             else if (be) s += { NOM: 1, ACC: -2.5, INS: 1 }[c] || 0;
-            else if (verb) s += c === 'NOM' ? (subject ? -0.6 : 0.2) : c === 'ACC' ? (negated ? -1 : asks.length ? -0.8 : 0.7) : c === 'GEN' ? (negated ? 1.3 : -0.9) : 0;
+            else if (verb) s += c === 'NOM' ? (subject ? -0.6 : 0.2) : c === 'ACC' ? (negated ? -1 : wantsObject(asks) ? -0.8 : 0.7) : c === 'GEN' ? (negated ? 1.3 : -0.9) : 0;
             else if (c === 'NOM' && !subject) s += 0.8;
             else if (c === 'GEN' && !prev) s -= 0.8;
             if (r.pos === 'adj' && cell === 'm.ACC' && /ego$/.test(k)) s -= 0.6;     // only before a living noun
@@ -253,6 +270,10 @@
         }
         if (isVerb(r)) s += (gov ? -3 : verb || r.key === 'inf' ? 0.2 : 1.2) + (x.soleVerb && finite(r) ? 2 : 0);
         if (isVerb(r) && nextUp && PL.norm(nextUp.t) === 'się') s += 2;
+        if (finite(r) && verb && verb.readings[0].key !== 'inf' && !words.slice(words.indexOf(verb) + 1, i).some(y => JOINS.test(PL.norm(y.t)))) s -= 2;      // Przypraw zupę solą
+        // Łódź and łódź: a small letter is no city, a capital inside the sentence hardly a boat
+        if (r.word && /^\p{Lu}/u.test(r.word)) s += /^\p{Lu}/u.test(x.t) ? (prev ? 2 : 0) : -3;
+        if (prev && TOGETHER[`${PL.norm(prev.t)} ${k}`] === r.word) s += 3;                                              // na liście: the list, not a letter
         if (r.word === 'były' && x.soleVerb) s -= 8;                       // "was", unless another verb leaves room for "former"
         if (r.kind === 'prep') s += nextUp ? 0.5 : -2;
         if (r.key === 'po') s += prev && PL.norm(prev.t) === 'po' ? 6 : -6;
@@ -260,7 +281,7 @@
       });
       rank(x);
       const best = x.readings[0];
-      if (best.kind === 'prep') gov = Object.keys(best.cases);
+      if (best.kind === 'prep') gov = { word: best.word, cases: Object.keys(best.cases), own: ownCases(asks, best.word) };
       else if (isVerb(best)) {
         negated = (!!prev && PL.norm(prev.t) === 'nie') || (negated && !!verb && best.key === 'inf');
         be = best.word === 'być';
@@ -328,7 +349,8 @@
       // The adjective before it was asked first: szukam dobrego lekarza.
       const lead = prev && prev.readings[0].pos === 'adj' && caseIn(prev.readings[0]) === c ? prev : null;
       if (lead) { if (lead.asked) Object.assign(x, { asked: lead.asked, after: lead.after, eg: lead.eg }); return; }
-      if (c === 'GEN' && h.many) set('many', h.many);
+      if (x.asker) set('verb', x.asker, c === 'DAT' ? '' : `with ${x.asker.t}`);      // Czego się boisz?
+      else if (c === 'GEN' && h.many) set('many', h.many);
       else if (c === 'GEN' && h.ofNoun) set('of');
       else if (h.asks.includes(c)) set('verb', h.verb, c === 'DAT' ? '' : `after ${h.verb.t}`);
       else if (h.be && c === 'INS') set('be', h.verb, 'as');
@@ -406,11 +428,15 @@
     return { tokens, phrases: phrasesIn(words) };
   }
 
-  // A się nearby belongs to the verb: uczy się is "learns", not "teaches".
+  // Does the word take się: bać się, uczyć (się)?
+  const withSie = r => !!(PL.LEX[`${r.word} się`] || PL.MEMBER[`${r.word} się`] || ASKS[`${r.word} się`]) || / się$/.test(r.word || '') || /\(się\)/.test(r.m || '');
+
+  // A się nearby belongs to a verb: uczy się is "learns", not "teaches". Chcę się uczyć: to the verb that takes one.
   function reflexives(words) {
     words.forEach((x, i) => {
       if (PL.norm(x.t) !== 'się') return;
-      const near = [i - 1, i + 1, i - 2, i + 2].map(j => words[j]).find(y => y && isVerb(y.readings[0]));
+      const verbs = [i - 1, i + 1, i - 2, i + 2, i + 3].map(j => words[j]).filter(y => y && isVerb(y.readings[0]));
+      const near = verbs.find(y => withSie(y.readings[0])) || verbs[0];
       if (!near) return;
       near.sie = true;
       const r = near.readings[0], full = r.word && (PL.LEX[`${r.word} się`] || (PL.MEMBER[`${r.word} się`] || [])[0]);
@@ -427,6 +453,8 @@
     }
     const linked = r.kind === 'little' && LINKED[PL.norm(x.t)];
     if (linked) return [{ t: x.t.slice(0, linked.t.length), r: 'root', g: linked.g }, { t: x.t.slice(linked.t.length), r: 'end', g: linked.who }];
+    const built = r.kind === 'little' && !x.dot && PL.wordRow(PL.norm(x.t));      // szybk|o, szczegól|n|ie
+    if (built) { let i = 0; return PL.wordParts(built).map(p => { i += p.t.length; return { ...p, t: x.t.slice(i - p.t.length, i) }; }); }
     if (r.kind === 'prep' || r.kind === 'little') return [{ t: x.t + (x.dot || ''), r: 'root', g: PL.gloss1(r.m) }];
     if (r.kind === 'prefixed') {
       const rest = PL.parts(x.t.slice(r.prefix.length), { lemma: r.base, key: r.key });
@@ -436,7 +464,7 @@
   }
 
   Object.assign(PL, {
-    analyze, readingParts: partsOf, LITTLE, PREP,
+    analyze, readingParts: partsOf, LITTLE, PREP, isMotion: w => MOVES.test(w || ''),
     prepositions: map => Object.assign(PREP, map),
     little: map => Object.assign(LITTLE, map),
     abbreviations: map => { Object.assign(LITTLE, map); Object.keys(map).forEach(w => SHORT.add(w)); },
@@ -444,7 +472,11 @@
       LITTLE[t + end] = `${PL.gloss1(m)} ${who}`;
       LINKED[t + end] = { t, g: PL.gloss1(m), who };
     })),
-    // The cases some verbs ask for, instead of the accusative: { GEN: 'szukać, bać się' }
+    // Two words that settle each other's meaning: { 'na liście': 'lista' }
+    together: map => Object.assign(TOGETHER, map),
+    // What a verb asks for: ['GEN', 'o ACC'] for bać się
+    asksOf: w => ASKS[w] || [],
+    // The cases some verbs ask for instead of the accusative, and the prepositions they bring along: { GEN: 'szukać, bać się', 'na ACC': 'czekać' }
     governs: map => Object.entries(map).forEach(([c, list]) => list.split(',').forEach(w => { const v = w.trim(); (ASKS[v] = ASKS[v] || []).push(c); })),
   });
 })();

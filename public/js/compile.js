@@ -56,7 +56,7 @@
   function indexForms(L) {
     Object.entries(L.forms || {}).forEach(([key, vals]) => {
       vals.forEach(v => {
-        const k = PL.norm(v);
+        const k = PL.norm(v).replace(/ się$/, '');      // bać się: the się may stand elsewhere (nie ma się czego bać)
         const list = FORM_INDEX[k] = FORM_INDEX[k] || [];
         if (!list.some(x => x.lemma === L.lemma && x.key === key)) list.push({ lemma: L.lemma, key });
       });

@@ -118,7 +118,7 @@ PL.abbreviations({
 // The person ending can sit on the linking word: gdyby + m, "if I"; żeby + ś, "so that you".
 PL.linking({ żeby: 'so that', gdyby: 'if', aby: 'so that', jakby: 'as if', by: 'would, so that', choćby: 'even if', oby: 'may' });
 
-// Verbs that want another case than the accusative.
+// Verbs that want another case than the accusative, and verbs that come with a preposition of their own.
 PL.governs({
   GEN: `szukać, poszukać, słuchać, posłuchać, potrzebować, używać, użyć, nadużywać, uczyć się, nauczyć się, bać się, spodziewać się, życzyć, pilnować, przypilnować, dopilnować, unikać, uniknąć,
     wymagać, dotyczyć, żałować, pożałować, nienawidzić, znienawidzić, dotykać, dotknąć, próbować, spróbować, skosztować, oczekiwać, doczekać się, brakować, zabraknąć, napić się, najeść się,
@@ -130,7 +130,34 @@ PL.governs({
   INS: `interesować się, zainteresować się, zajmować się, zająć się, opiekować się, zaopiekować się, bawić się, martwić się, zmartwić się, cieszyć się, ucieszyć się, przejmować się, przejąć się,
     kierować, pokierować, rządzić, zarządzać, dysponować, gardzić, pogardzać, chwalić się, pochwalić się, posługiwać się, posłużyć się, stać się, stawać się, zostać, zostawać, pachnieć, dzielić się, podzielić się,
     władać, ryzykować, zaryzykować, denerwować się, zdenerwować się, zachwycać się, zachwycić się, różnić się, kończyć się, skończyć się, okazać się, okazywać się, czuć się, poczuć się, machać, pomachać`,
+
+  'na ACC': `czekać, poczekać, zaczekać, patrzeć, popatrzeć, spojrzeć, spoglądać, liczyć, odpowiadać, odpowiedzieć, zgadzać się, zgodzić się, narzekać, wpływać, wpłynąć, uważać, zasługiwać, zasłużyć,
+    chorować, zachorować, pozwalać, pozwolić, decydować się, zdecydować się, gniewać się, obrażać się, obrazić się, skarżyć się, polować, głosować, zagłosować, cierpieć, reagować, zareagować, wskazywać, wskazać,
+    zwracać, zwrócić, umawiać się, umówić się, namawiać, namówić, krzyczeć, krzyknąć, zapraszać, zaprosić, wydawać, wydać, przeznaczyć, natrafić, trafić, dzielić, podzielić, zamieniać, zamienić`,
+  'na LOC': 'polegać, grać, zagrać, znać się, zależeć, skupiać się, skupić się, koncentrować się, skoncentrować się, opierać się',
+  'o ACC': `prosić, poprosić, pytać, zapytać, spytać, martwić się, dbać, zadbać, walczyć, bać się, kłócić się, pokłócić się, starać się, postarać się, troszczyć się, zatroszczyć się, ubiegać się, oskarżyć, oskarżać,
+    potknąć się, potykać się, błagać, modlić się, pomodlić się, apelować, podejrzewać, oprzeć, opierać`,
+  'o LOC': `myśleć, pomyśleć, mówić, powiedzieć, rozmawiać, porozmawiać, opowiadać, opowiedzieć, marzyć, zapominać, zapomnieć, pamiętać, wiedzieć, słyszeć, usłyszeć, czytać, przeczytać, pisać, napisać,
+    decydować, zdecydować, śnić, dowiadywać się, dowiedzieć się, przypominać, przypomnieć, informować, poinformować, dyskutować, wspominać, wspomnieć, przekonywać, przekonać, świadczyć`,
+  'za ACC': 'dziękować, podziękować, płacić, zapłacić, przepraszać, przeprosić, odpowiadać, uważać, uznawać, uznać, karać, ukarać, trzymać, kupować, kupić, sprzedawać, sprzedać',
+  'za INS': 'tęsknić, zatęsknić, przepadać, stać, gonić',
+  'z GEN': `śmiać się, zaśmiać się, żartować, zażartować, rezygnować, zrezygnować, korzystać, skorzystać, składać się, cieszyć się, ucieszyć się, wynikać, wyniknąć, zwalniać, zwolnić, słynąć, pochodzić,
+    wysiadać, wysiąść, wracać, wrócić, wychodzić, wyjść`,
+  'z INS': `rozmawiać, porozmawiać, spotykać się, spotkać się, zgadzać się, zgodzić się, kłócić się, pokłócić się, żegnać się, pożegnać się, witać się, przywitać się, rozstawać się, rozstać się, łączyć, połączyć, wiązać się,
+    walczyć, umawiać się, umówić się, żenić się, ożenić się, przyjaźnić się, zaprzyjaźnić się, kojarzyć się, kontaktować się, skontaktować się, współpracować, porównywać, porównać, godzić się, pogodzić się, zapoznać się`,
+  'do GEN': `należeć, dzwonić, zadzwonić, przyzwyczajać się, przyzwyczaić się, przygotowywać się, przygotować się, zachęcać, zachęcić, nadawać się, pasować, dążyć, zmuszać, zmusić, przyznawać się, przyznać się,
+    zapisywać się, zapisać się, docierać, dotrzeć, dochodzić, dojść, namawiać, namówić, wracać, wrócić, prowadzić, doprowadzić, zapraszać, zaprosić`,
+  'od GEN': 'zależeć, odpoczywać, odpocząć, różnić się, pożyczać, pożyczyć, uciekać, uciec, zaczynać, zacząć, odróżniać, odróżnić, oddzielić, uzależnić się',
+  'w ACC': 'wierzyć, uwierzyć, grać, zagrać, zmieniać się, zmienić się, angażować się, zaangażować się, wątpić, inwestować, zainwestować, wpatrywać się, uderzyć, uderzać',
+  'w LOC': 'uczestniczyć, pomagać, pomóc, zakochać się, zakochiwać się, przeszkadzać, przeszkodzić, specjalizować się',
+  'nad INS': 'pracować, zastanawiać się, zastanowić się, panować, zapanować',
+  'przed INS': 'bronić, bronić się, ostrzegać, ostrzec, chronić, uciekać, uciec, ukrywać, ukryć',
+  'po ACC': 'iść, pójść, przyjść, przychodzić, dzwonić, zadzwonić, sięgać, sięgnąć',
+  'po LOC': 'spacerować, chodzić, jeździć, poznać, sprzątać, posprzątać',
 });
+
+// Two words that settle each other: a form that belongs to several words means the likelier one after this preposition.
+PL.together({ 'na liście': 'lista', 'na listach': 'lista', 'na dnie': 'dno', 'we śnie': 'sen', 'na wierzchu': 'wierzch', 'w pasie': 'pas' });
 
 /* ── Irregular everyday words ──
    Adjectives that lose or change something in the nominative: jeden, but jednego, jedna. */
