@@ -1,0 +1,305 @@
+#!/usr/bin/env python3
+"""Builds public/data/dictionary.js: words.tsv, plus what the site itself lacks.
+
+words.tsv says which words the dictionary has, what they mean and how they
+are built. The forms are not written by hand and not by a language model:
+they come from Morfeusz 2 and its data, the Grammatical Dictionary of
+Polish (SGJP, BSD licence).
+
+    pip install morfeusz2 wordfreq        for this tool only, not for the site
+    python3 tools/dictionary/build.py     needs node as well, for site.js
+
+wordfreq orders the words (common ones first) and picks between variants.
+Run it again after changing words.tsv, a word family or a verb table.
+"""
+import collections
+import json
+import os
+import re
+import subprocess
+import sys
+
+import morfeusz2
+import wordfreq
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, 'words.tsv')
+OUT = os.path.join(HERE, '..', '..', 'public', 'data', 'dictionary.js')
+
+morf = morfeusz2.Morfeusz(expand_tags=True)
+freq = wordfreq.get_frequency_dict('pl', 'best')
+CASES = ['nom', 'gen', 'dat', 'acc', 'inst', 'loc', 'voc']
+UPPER = {'nom': 'NOM', 'gen': 'GEN', 'dat': 'DAT', 'acc': 'ACC', 'inst': 'INS', 'loc': 'LOC'}
+# Marked in SGJP as characteristic of a region or style, rare, dated, incorrect …
+MARKED = ('char', 'rzad', 'daw', 'przest', 'arch', 'niepopr', 'gwar', 'reg', 'książk', 'pot', 'pogard', 'poet')
+VERB = ('inf', 'fin', 'praet', 'impt', 'ger', 'pact', 'ppas', 'pcon', 'pant', 'bedzie')
+# SGJP's headword, where people use another form as the dictionary form.
+UNDER = {'przysiąc': 'przysięgnąć'}
+TAGS = {'noun': 'subst', 'verb': VERB, 'adj': 'adj', 'adv': 'adv', 'num': 'num', 'prep': 'prep'}
+warnings = []
+
+
+def fr(form):
+    return freq.get(form.lower(), 0)
+
+
+def entries(word, kind):
+    """All (form, tag, labels) of the entry of this word that fits the kind; of homonyms the commonest."""
+    pos, *rest = kind.split()
+    by = collections.OrderedDict()
+    word = UNDER.get(word, word)
+    for form, lemma, tag, names, labels in morf.generate(word):
+        if not tag.startswith(TAGS[pos]) or tag.startswith(('adja', 'adjp', 'numcomp')):
+            continue
+        if lemma.split(':')[0] != word or tag.endswith(':neg'):
+            continue
+        by.setdefault(lemma, []).append((form, tag, labels))
+    if pos == 'noun' and rest:
+        by = {k: v for k, v in by.items() if any(rest[0] in t.split(':') for _, t, _ in v)} or by
+    if pos == 'verb' and rest and rest[0] in ('pf', 'ipf'):
+        a = {'pf': 'perf', 'ipf': 'imperf'}[rest[0]]
+        by = {k: v for k, v in by.items() if any(a in t.split(':') for _, t, _ in v)} or by
+    if not by:
+        return []
+    return max(by.values(), key=lambda v: sum(fr(f) for f in {x[0] for x in v}))
+
+
+def pick(forms, limit=2):
+    """The usual form first, then a real alternative if there is one."""
+    plain = [f for f, _, labels in forms if not any(m in l for l in labels for m in MARKED)]
+    cand = list(dict.fromkeys(plain or [f for f, _, _ in forms]))
+    if not cand:
+        return []
+    cand.sort(key=lambda f: -fr(f))
+    top = fr(cand[0])
+    return [f for i, f in enumerate(cand) if i == 0 or (fr(f) > 0.08 * top and i < limit)]
+
+
+def common_stem(word, cells):
+    """The longest beginning shared by the word and all its forms."""
+    return os.path.commonprefix([word] + [f for c in cells if c for f in c])
+
+
+def cell(stem, forms):
+    return '/'.join(f[len(stem):] or '0' for f in forms) if forms else '-'
+
+
+def ending(word, stem):
+    return word[len(stem):] or '0'
+
+
+# ── One word → (stem, pattern) ──
+
+def noun(word, es):
+    if not es:    # listed in SGJP under a singular: obchody, zarobki
+        lemma = next((le for _, _, (o, le, t, *_r) in morf.analyse(word) if t.startswith('subst:pl:nom')), None)
+        es = [(f, t, l) for f, le, t, n, l in morf.generate(lemma.split(':')[0]) if le == lemma and t.startswith('subst:pl')] if lemma else []
+    rows = [[pick([e for e in es if e[1].startswith(f'subst:{num}:{c}')]) for c in CASES] for num in ('sg', 'pl')]
+    cells = rows[0] + rows[1]
+    if not any(cells):
+        return None
+    stem = common_stem(word, cells)
+    side = [' '.join(cell(stem, c) for c in row) if any(row) else '' for row in rows]
+    tags = [e[1].split(':') for e in es]
+    gender = 'pt' if not any(rows[0]) else next((g for g in ('m1', 'm2', 'm3', 'f', 'n') if any(g in t for t in tags)), 'n')
+    return 'n' + gender, stem, f'{ending(word, stem)}|{side[0]}|{side[1]}'
+
+
+def verb_cells(es):
+    def g(*starts):
+        return pick([e for e in es if e[1].startswith(starts)])
+
+    def praet(num, gender, agl=False):
+        return pick([e for e in es if e[1].startswith(f'praet:{num}:{gender}') and e[1].endswith(':agl') == agl])
+
+    persons = [(n, p) for n in ('sg', 'pl') for p in ('pri', 'sec', 'ter')]
+    def used(form, tag):
+        """SGJP has a passive participle for nearly every verb (czekany); keep those people write."""
+        return form if any(fr(e[0]) for e in es if e[1].startswith(tag)) else []
+
+    past, past1 = praet('sg', 'm1'), praet('sg', 'm1', True)
+    return {
+        'pres': [g(f'fin:{n}:{p}', f'bedzie:{n}:{p}') for n, p in persons],
+        'imp': [g('impt:sg:sec'), g('impt:pl:pri'), g('impt:pl:sec')],
+        'past': [past, praet('sg', 'f'), praet('sg', 'n'), praet('pl', 'm1'), praet('pl', 'f')],
+        'vn': used(g('ger:sg:nom'), 'ger'), 'pp': used(g('ppas:sg:nom:m1'), 'ppas'),
+        'pa': used(g('pact:sg:nom:m1'), 'pact'), 'ap': used(g('pcon'), 'pcon'),
+        'past1': past1 if past1 != past else [],
+    }
+
+
+def verb(word, es):
+    v = verb_cells(es)
+    if not any(v['pres']) and not any(v['past']):
+        return None
+    groups = [v['pres'], v['imp'], v['past'], [v['vn']], [v['pp']], [v['pa']], [v['ap']], [v['past1']]]
+    stem = common_stem(word, [c for gr in groups for c in gr])
+    text = '|'.join(' '.join(cell(stem, c) for c in gr) for gr in groups)
+    pf = any('perf' in e[1].split(':') for e in es) and not any('imperf' in e[1].split(':') for e in es)
+    return 'v' + ('pf' if pf else 'ipf'), stem, f'{ending(word, stem)}|{re.sub(r"([|]-)+$", "", text)}'
+
+
+def adj(word, es):
+    vir = pick([e for e in es if e[1].startswith('adj:pl:nom:m1:pos')])
+    comp = pick([(f, t, l) for f, le, t, n, l in morf.generate(word) if t.startswith('adj:sg:nom:m1:com')], 1)
+    if not vir:   # not an adjective of its own in SGJP but a participle: otwarty, śpiący
+        for _, _, (form, lemma, tag, *_r) in morf.analyse(word):
+            if re.match(r'(ppas|pact):sg:nom:m1.*:aff', tag):
+                same = tag.split(':')[0]
+                vir = pick([(f, t, l) for f, le, t, n, l in morf.generate(lemma.split(':')[0]) if le == lemma and re.match(same + r':pl:nom:m1.*:aff', t)], 1)
+                break
+    if not vir and re.match('naj.*szy$', word):
+        vir = [word[:-3] + 'si']
+    if not vir:
+        return None
+    stem = common_stem(word[:-1], [vir])     # the last vowel says which kind of adjective it is
+    more = ''
+    if comp:
+        more = ' ' + (comp[0][len(stem):] if comp[0].startswith(stem) else f'={comp[0]}')
+    return 'a', stem, f'{ending(word, stem)} {cell(stem, vir)}{more}'
+
+
+def num(word, es):
+    """dwa: one row of cases; dwoje, troje (for children, mixed company) are words of their own."""
+    together = not es       # SGJP has them among the forms of dwa, trzy
+    if together:
+        lemma = next((le for _, _, (o, le, t, *_r) in morf.analyse(word) if t.startswith('num:') and t.endswith(':col')), None)
+        es = [(f, t, l) for f, le, t, n, l in morf.generate(lemma.split(':')[0]) if le == lemma] if lemma else []
+    row = [pick([e for e in es if re.match(f'num:(sg|pl):{c}', e[1]) and e[1].endswith(':col') == together], 4) for c in CASES]
+    if not any(row):
+        return None
+    stem = common_stem(word, row)
+    return 'q', stem, f'{ending(word, stem)}|{" ".join(cell(stem, c) for c in row)}'
+
+
+TABLE = {'noun': noun, 'verb': verb, 'adj': adj, 'num': num}
+
+
+# ── Everything ──
+
+patterns = {}
+
+
+def number(p):
+    """The pattern's number, counting how often it is used."""
+    kind, _, text = p
+    slot = patterns.setdefault(f'{kind}|{text}', [len(patterns), 0])
+    slot[1] += 1
+    return slot[0]
+
+
+def compare(adverb, gloss, little):
+    """szybko → szybciej, najszybciej"""
+    if 'adv' not in {t.split(':')[0] for _, le, t, _, _ in morf.generate(adverb)}:
+        return
+    for grade, more in (('com', 'more {}'), ('sup', 'most {}')):
+        f = pick([(f, t, l) for f, le, t, n, l in morf.generate(adverb) if t == f'adv:{grade}'], 1)
+        if f and fr(f[0]) > 1e-6:      # not niedalej, najzwyklej
+            little.setdefault(f[0], more.format(gloss) if gloss else f'={grade} {adverb}')
+
+
+def main():
+    site = json.loads(subprocess.run(['node', os.path.join(HERE, 'site.js')], capture_output=True, text=True, check=True).stdout)
+    known = set(site['tables']) | set(site['lines'])
+    rows = [l.rstrip('\n').split('\t') for l in open(SRC, encoding='utf-8') if l.strip() and not l.startswith('#')]
+    words, families, fills, little, preps = [], [], [], {}, {}
+
+    for word, kind, gloss, base, pair, seg in rows:
+        pos = kind.split()[0]
+        # koło is on the site as "near"; the wheel still gets its table.
+        if word in (site['tables'] if pos in TABLE else known):
+            warnings.append(f'{word}: the site has this word already')
+            continue
+        if pos in TABLE:
+            es = entries(word, kind)
+            p = TABLE[pos](word, es)
+            if not p:
+                warnings.append(f'{word}: no forms found for "{kind}"')
+                continue
+            extra = ''.join(f' {mark}{x}' for mark, x in (('<', base), ('=', pair), ('#', seg)) if x != '-')
+            words.append((sum(fr(f) for f in {e[0] for e in es}) or fr(word), word, number(p), gloss + extra))
+        elif pos == 'prep':
+            tags = [t for _, _, (o, le, t, *_r) in morf.analyse(word) if t.startswith('prep:')]
+            for c in dict.fromkeys(c for t in tags for c in t.split(':')[1].split('.')):
+                preps.setdefault(word, {})[UPPER[c]] = gloss
+        else:
+            little[word] = gloss
+            if pos == 'adv':
+                compare(word, re.split('[,;]', gloss)[0], little)
+
+    have = {w for _, w, _, _ in words}
+    for word, pos in site['members']:
+        if word in have or pos not in ('n', 'adj'):
+            continue
+        kinds = ['noun', 'adj'] if pos == 'n' else ['adj', 'noun']
+        # Warszawiak: a capital since the spelling reform of 2026; SGJP may still have the old spelling.
+        p = next(filter(None, (TABLE[k](w, entries(w, k)) for w in dict.fromkeys([word, word.lower()]) for k in kinds)), None)
+        if p:
+            families.append((word, number(p)))
+        else:
+            warnings.append(f'{word}: family word without a table')
+
+    # Participles the site's own verb tables leave out: mieć → mając, mający
+    for word, (asp, *cells) in site['verbs'].items():
+        es = entries(word.replace(' się', ''), f'verb {"pf" if asp == "pf" else "ipf"}')
+        v = verb_cells(es) if es else {}
+        extra = [f'{k}={"/".join(v[k])}' for k in ('vn', 'pp', 'pa', 'ap') if v.get(k) and k not in cells]
+        if extra:
+            fills.append(f'{word.replace(" ", "_")} {" ".join(extra)}')
+
+    for adverb in site['adverbs']:
+        compare(adverb, '', little)
+    for w in known:
+        little.pop(w, None)
+
+    # Often used patterns get the short numbers.
+    order = sorted(patterns, key=lambda k: -patterns[k][1])
+    renum = {patterns[k][0]: i for i, k in enumerate(order)}
+    words.sort(key=lambda x: -x[0])
+
+    def block(lines):
+        text = '\n'.join(lines)
+        assert '`' not in text and '${' not in text
+        return f'`\n{text}\n`'
+
+    prep_lines = [f'  {w}: {{ {", ".join(f"{c}: {json.dumps(g, ensure_ascii=False)}" for c, g in cs.items())} }},' for w, cs in sorted(preps.items())]
+    with open(OUT, 'w', encoding='utf-8') as f:
+        f.write(f'''/* ═══════════════════════════════════════════════════════════════
+   data/dictionary.js — {len(words)} more common words, and tables for
+   the {len(families)} family words that had none
+
+   Written by tools/dictionary/build.py. Do not change it by hand:
+   change tools/dictionary/words.tsv and build again.
+
+   Forms: Grammatical Dictionary of Polish (SGJP) through Morfeusz 2,
+   © Zygmunt Saloni, Włodzimierz Gruszczyński, Marcin Woliński,
+   Robert Wołosz, Danuta Skowrońska, Zbigniew Bronk; BSD licence.
+
+   patterns   what each kind of word adds to its stem
+              (0 nothing, - no such form, / variants)
+   words      word, pattern number, meaning, <base =aspect partner
+              #pieces; the commonest first
+   families   word, pattern number; the meaning is in the family
+   verbs      participles for the site's own verbs
+   little     words that never change
+   ═══════════════════════════════════════════════════════════════ */
+
+PL.dictionary({{
+patterns: {block(order)},
+words: {block(f"{w} {renum[n]} {g}" for _, w, n, g in words)},
+families: {block(f"{w} {renum[n]}" for w, n in families)},
+verbs: {block(fills)},
+little: {block(f"{w} {g}" for w, g in sorted(little.items()))},
+prepositions: {{
+{chr(10).join(prep_lines)}
+}},
+}});
+''')
+    print(f'{len(words)} words, {len(families)} family tables, {len(fills)} verbs completed, {len(order)} patterns, '
+          f'{len(little)} unchanging words, {len(preps)} prepositions, {os.path.getsize(OUT) // 1024} KB')
+    for w in warnings:
+        print('  !', w)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

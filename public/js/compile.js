@@ -49,13 +49,16 @@
 
   function finishLexicon() {
     PL.pendingDerived.forEach(lemma => PL.resolveDerived(lemma, 0));
-    Object.values(PL.LEX).forEach(L => {
-      Object.entries(L.forms || {}).forEach(([key, vals]) => {
-        vals.forEach(v => {
-          const k = PL.norm(v);
-          const list = FORM_INDEX[k] = FORM_INDEX[k] || [];
-          if (!list.some(x => x.lemma === L.lemma && x.key === key)) list.push({ lemma: L.lemma, key });
-        });
+    PL.siteTables();
+    Object.values(PL.LEX).forEach(indexForms);
+  }
+
+  function indexForms(L) {
+    Object.entries(L.forms || {}).forEach(([key, vals]) => {
+      vals.forEach(v => {
+        const k = PL.norm(v);
+        const list = FORM_INDEX[k] = FORM_INDEX[k] || [];
+        if (!list.some(x => x.lemma === L.lemma && x.key === key)) list.push({ lemma: L.lemma, key });
       });
     });
   }
@@ -141,7 +144,8 @@
     answers.forEach(ans => {
       const owners = lemmasOf(ans);
       if (!owners.length) {
-        if (cueL || PL.LEX[it.lemma]) PL.warn(`${it.rule}: "${ans}" is not a known form (cue "${it.cue}") in "${it.pre}{…}${it.post}"`);
+        // An alternative may be any Polish word; tools/check-content.js looks those up.
+        if (ans === it.a && (cueL || PL.LEX[it.lemma])) PL.warn(`${it.rule}: "${ans}" is not a known form (cue "${it.cue}") in "${it.pre}{…}${it.post}"`);
         return;
       }
       // Alternatives may come from a sibling word (Włóż / Załóż kurtkę); only the main answer
@@ -215,15 +219,30 @@
     return it.type === 'cloze' || it.type === 'build' || it.type === 'say' ? it.a : it.word;
   }
 
+  // The dictionary form of the word a card is about.
+  const memberOf = it => (it.nest != null && !it.ipf ? NEST[it.nest].members[it.member] : null);
+  const lemmaOf = it => { const mem = memberOf(it); return bare(mem ? mem.w : it.ipf ? it.a : it.lemma || ''); };
+
   // Which cell of its table the word sits in. One form often fills several (kawy: of coffee, or
   // coffees); the case the card is about decides, and `num` in the data where that is not enough.
+  // A card that is not about a case has its sentence read (or `cell` in the data says it).
   function cellOf(it) {
-    const L = PL.LEX[bare(it.lemma)];
+    const L = PL.LEX[lemmaOf(it)];
     if (!L || !L.forms) return null;
-    const keys = keysOf(L.lemma, wordOf(it)), cs = caseOf(it);
+    const keys = keysOf(L.lemma, wordOf(it)), cs = memberOf(it) ? null : caseOf(it);
+    if (it.cell) return it.cell;
+    if (!cs && L.pos !== 'verb' && keys.length > 1 && (it.pre || it.post)) return cellInSentence(it, L.lemma) || keys[0];
     const num = it.num || PL.RULES[it.rule].num;
     const fits = keys.filter(k => (!cs || k.split('.').pop() === cs) && (!num || k.startsWith(`${num}.`)));
     return fits[0] || keys[0] || null;
+  }
+
+  function cellInSentence(it, lemma) {
+    const x = PL.analyze(`${it.pre}${wordOf(it)}${it.post}`).tokens;
+    let at = 0;
+    const here = x.find(t => { const hit = at >= it.pre.length; at += t.t.length + (t.dot || '').length; return hit && t.readings; });
+    const r = here && here.readings.find(y => y.word === lemma);
+    return r ? r.key : null;
   }
 
   // What the case ending stands for in this sentence: "after do", or the rule's own gloss.
@@ -239,9 +258,8 @@
   function cardParts(it) {
     const form = wordOf(it);
     if (!form || it.type === 'say' || it.type === 'meaning' || it.type === 'respond') return null;
-    const mem = it.nest != null ? NEST[it.nest].members[it.member] : null;
-    if (mem && !it.ipf) return PL.parts(form, { nest: it.nest, member: it.member, lemma: mem.w });
-    return PL.parts(form, { lemma: it.ipf ? it.a : it.lemma, key: it.ipf ? null : cellOf(it), eg: endingSense(it) });
+    if (memberOf(it)) return PL.parts(form, { nest: it.nest, member: it.member, lemma: lemmaOf(it), key: cellOf(it) });
+    return PL.parts(form, { lemma: lemmaOf(it), key: it.ipf ? null : cellOf(it), eg: endingSense(it) });
   }
 
   // A meaning short enough to stand under a word: 'to go (on foot), walk — now' → 'to go (on foot)'.
@@ -384,13 +402,13 @@
           });
         }
         const exs = !mem.ex ? [] : Array.isArray(mem.ex[0]) ? mem.ex : [mem.ex];
-        exs.forEach(([text, tr]) => {
+        exs.forEach(([text, tr, cell]) => {
           const b = parseBlank(text);
           if (!b) { PL.warn(`nest ${nest.id}: example without {blank}: ${text}`); return; }
           // in context, read it …
           addItem({
             type: 'decode', fmt: 'choice', rule, nest: nest.id, member: mem.i, ctx: true,
-            pre: b.pre, word: b.a, post: b.post, tr, seg: mem.seg, a: mem.m, lit: mem.lit || '',
+            pre: b.pre, word: b.a, post: b.post, tr, cell, seg: mem.seg, a: mem.m, lit: mem.lit || '',
             q: `What does *${b.a}* mean here?`, note: mem.n || '', base: mem.w,
           });
           // … and produce it
@@ -398,7 +416,7 @@
             const it = {
               type: 'cloze', fmt: 'type', rule, nest: nest.id, member: mem.i,
               cue: rootCue(mem, nest), lemma: mem.w,
-              pre: b.pre, a: b.a, alt: b.alt, post: b.post, tr, note: mem.n || '', seg: mem.seg,
+              pre: b.pre, a: b.a, alt: b.alt, post: b.post, tr, cell, note: mem.n || '', seg: mem.seg,
             };
             if (lemmasOf(b.a).length) validateCloze(it, {});
             addItem(it);
@@ -560,7 +578,7 @@
   }
 
   Object.assign(PL, {
-    compile, ITEMS, ITEM, BY_RULE, FORM_INDEX, NEST, MEMBER,
+    compile, ITEMS, ITEM, BY_RULE, FORM_INDEX, NEST, MEMBER, indexForms,
     patternFor, formsOf, keysOf, lemmasOf, derivesFrom, parseBlank, nontrivial, meaningOf,
     caseOf, cellOf, wordOf, cardParts, brief,
   });

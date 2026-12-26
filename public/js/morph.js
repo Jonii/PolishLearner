@@ -141,7 +141,7 @@
       twins = {};
       PL.NESTS.forEach(n => n.members.forEach(m => [m.ipf, m.pf].filter(Boolean).forEach(x => { twins[bare(x)] = twins[bare(x)] || m; })));
     }
-    return (twins && twins[w]) || null;
+    return (twins && twins[w]) || PL.wordRow(w);
   }
 
   // The prefixes of a verb, each with the shapes it can take: rozebrać → [['roze', 'roz']].
@@ -319,6 +319,11 @@
   function parts(form, ctx = {}) {
     if (/ się$/i.test(form)) return parts(form.slice(0, -4), ctx).concat({ t: form.slice(-4), r: 'root', g: 'self' });
     const L = ctx.lemma ? PL.LEX[bare(ctx.lemma)] || PL.LEX[ctx.lemma] : null;
+    // jakiegoś, kimkolwiek: a question word with something added after its ending
+    const some = L && /^(kto|co|jaki|który|czyj)(ś|kolwiek)$/.exec(L.lemma);
+    if (some && form.endsWith(some[2])) {
+      return parts(form.slice(0, -some[2].length), { ...ctx, lemma: some[1] }).concat({ t: some[2], r: 'sfx', g: PL.AFFIX[`-${some[2]}`] });
+    }
     const nest = ctx.nest != null ? PL.NEST[ctx.nest] : null;
     let mem = nest && ctx.member != null ? nest.members[ctx.member] : null;
     if (!mem && ctx.lemma) mem = memberOf(ctx.lemma);
@@ -351,6 +356,7 @@
   }
 
   function nominalParts(L, key, form, home, mem, ctx) {
+    if (key === 'po') return [{ t: form.slice(0, -1), r: 'root', g: gloss1(L.m) }, { t: form.slice(-1), r: 'end', g: '' }];     // po polsk|u
     const ends = L.pos === 'noun' ? NOUN_END[key] || [''] : ADJ_END;
     let ref = L.pos === 'noun' ? nounStem(L.lemma, L.g) : adjStem(L.lemma);
     // człowiek / ludzie, rok / lata: compare plural forms with the plural stem
@@ -401,10 +407,18 @@
     const g = rootGloss(L, B, home, mem);
     const [t, person] = key.split('.');
     const out = pre.map((p, i) => ({ t: p, r: 'pfx', g: prefixGloss(p, mem, i, L) }));
+    if (person && t in SUFFIX) return out.concat(declinedParts(rest, t, key.slice(t.length + 1), plain, g));
     const stem = x => out.push(...stemParts(x, plain, g));
     const end = (x, eg) => out.push({ t: x, r: 'end', g: eg });
     const ends = x => rest.endsWith(x) && rest.length > x.length;
 
+    if (L.now) {      // powin|na|m
+      const [, r, a, b] = /^(powin)(ien|na|no|ni|ny)(.*)$/i.exec(rest) || [null, rest, '', ''];
+      stem(r);
+      if (a) end(a, { ien: 'he', na: 'she', no: 'it', ni: 'men', ny: 'no men' }[a]);
+      if (b) end(b, TAIL_GLOSS[b.replace(/^e(?=.)/, '')]);
+      return out;
+    }
     if (t === 'past' || t === 'cond') {
       const who = key.slice(5), tail = (t === 'past' ? PAST_TAIL : COND_TAIL)[who] || [];
       if (!tail.length || !ends(tail.join(''))) { stem(rest); return out; }
@@ -430,6 +444,11 @@
       return out;
     }
     if (t === 'inf') { stem(rest.slice(0, -1)); end(rest.slice(-1), 'to'); return out; }
+    if (t === 'imps') {       // zamknię|t|o: closed, by somebody
+      const m = /(on|n|t)o$/.exec(rest);
+      if (m) { stem(rest.slice(0, -m[0].length)); out.push({ t: m[1], r: 'sfx', g: '…-ed' }); end('o', 'by someone'); } else stem(rest);
+      return out;
+    }
     // verbal noun and participles: czyta|ni|e, zrobi|on|y, czytaj|ąc|y, czytaj|ąc
     const [re, sg] = {
       vn: [/(?:(en|n)(i)|(c)(i))(e)$/, '…-ing'], pp: [/(on|n|t)(y)$/, '…-ed'], pa: [/(ąc)(y)$/, '…-ing'], ap: [/(ąc)$/, 'while …-ing'],
@@ -441,6 +460,17 @@
     out.push({ t: v ? m[0].slice(0, -1) : m[0], r: 'sfx', g: sg });
     if (v) end(v, '');
     return out;
+  }
+
+  // zrobi|on|ego, czytaj|ąc|ej, czyta|ni|em: the participle's or verbal noun's suffix, then an ending.
+  const SUFFIX = { pp: /(on|en|n|t|c)$/, pa: /(ąc)$/, vn: /(eni|ni|ci|eń|ń|ć)$/ };
+  function declinedParts(rest, t, cell, plain, g) {
+    const noun = t === 'vn', ends = noun ? NOUN_END[cell] : ADJ_END;
+    const end = ends.filter(e => rest.endsWith(e)).sort((a, b) => b.length - a.length).find(e => SUFFIX[t].test(rest.slice(0, rest.length - e.length))) || '';
+    const body = rest.slice(0, rest.length - end.length), m = SUFFIX[t].exec(body);
+    const say = caseGloss({ pos: noun ? 'noun' : 'adj' }, cell, {});
+    if (!m) return stemParts(rest, plain, g);
+    return stemParts(body.slice(0, m.index), plain, g).concat({ t: m[0], r: 'sfx', g: t === 'pp' ? '…-ed' : '…-ing' }, end || say ? { t: end, r: 'end', g: say } : []);
   }
 
   // Base verbs can carry a prefix of their own (powiedzieć, prowadzić): drop it, it was peeled already.

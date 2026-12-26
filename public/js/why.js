@@ -1,0 +1,153 @@
+/* ═══════════════════════════════════════════════════════════════
+   why.js — Which of the site's rules is at work in a word of a text
+
+     const text = PL.analyze('Nie mam czasu.');
+     PL.whyOf(text.tokens[4])   → { form: 'GEN:negation', make: null, word: null }
+     PL.rulesAt(text)           → [{ rule, words: ['czasu'] }, …]
+
+   form   what asked for this form: the negated verb, the preposition …
+   make   how the form is made, where that has a rule of its own (plurals)
+   word   how the word itself is built: its prefix or suffix
+
+   This is what ties any Polish the learner brings to what they are
+   practising here.
+
+   Depends on: PL (core.js, compile.js, morph.js, analyze.js)
+   Adds to PL: whyOf(), rulesAt()
+   ═══════════════════════════════════════════════════════════════ */
+
+(() => {
+  'use strict';
+
+  const bare = w => (w || '').replace(/ się$/, '');
+
+  /* ── Cases ── */
+
+  // 'do GEN' → 'GEN:do-z-od', from the prepositions each rule names; the rest fall to the broadest rule of the case.
+  let byPrep = null;
+  const OTHER = { GEN: 'GEN:bez-dla', DAT: 'DAT:prep', ACC: 'ACC:prep', INS: 'INS:place', LOC: 'LOC:po-przy' };
+  function prepRule(prep, c) {
+    if (!byPrep) {
+      byPrep = {};
+      PL.RULE_LIST.forEach(r => { if (Array.isArray(r.eg) && PL.CASES.includes(r.kind)) r.eg.forEach(p => { const k = `${p} ${r.kind}`; byPrep[k] = byPrep[k] || r.id; }); });
+    }
+    return byPrep[`${prep} ${c}`] || OTHER[c] || null;
+  }
+
+  const TIME = /^(poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela|weekend|sekunda|minuta|godzina|dzień|noc|tydzień|miesiąc|rok|chwila|moment|raz|kwadrans|doba|wieczór|ranek|święta|czas)$/;
+  const ASKED = { many: 'GEN:quantity', of: 'GEN:of', be: 'INS:byc', none: 'GEN:nie-ma', not: 'GEN:negation' };
+
+  // w and na with the accusative answer "where to?" after a verb of movement; elsewhere they just belong to the verb (czekać na).
+  const MOVES = /(iść|jść|chodzić|jechać|jeżdżać|jeździć|nieść|nosić|wieźć|wozić|biec|biegać|lecieć|latać|latywać|płynąć|pływać|łożyć|kłaść|kładać|stawić|stawiać|siąść|siadać|wracać|wrócić|prowadzić|prowadzać|słać|syłać|rzucić|rzucać|wspinać|spieszyć)( się)?$/;
+
+  function caseRule(x, r, c) {
+    const L = PL.LEX[bare(r.word)] || {};
+    if (c === 'ACC' && TIME.test(r.word) && (!x.asked || /^wo?e?$|^na$/.test(x.after || ''))) return 'ACC:time';
+    if (x.asked === 'prep' && c === 'ACC' && /^(we?|na)$/.test(x.after)) return x.had.verb && MOVES.test(x.had.verb.readings[0].word) ? 'ACC:motion' : 'ACC:prep';
+    if (x.asked === 'prep') return prepRule(x.after, c);
+    if (x.asked === 'verb') return `${c}:verbs`;
+    if (x.asked) return ASKED[x.asked];
+    return {
+      NOM: x.toJest ? 'NOM:to-jest' : 'NOM:subject', GEN: 'GEN:of', DAT: 'DAT:to-whom', INS: 'INS:means', VOC: 'VOC:address',
+      ACC: (L.g === 'm1' || (L.g === 'm2' && r.key === 'sg.ACC')) ? 'ACC:anim' : 'ACC:object',
+    }[c] || null;
+  }
+
+  /* ── Verbs ── */
+
+  // Verbs a rule lists by hand (irregular pasts and commands, modals), and those built on them.
+  const listed = {};
+  function isListed(id, L) {
+    if (!listed[id]) listed[id] = new Set((PL.BY_RULE[id] || []).filter(it => it.type === 'cloze').map(it => bare(it.lemma)));
+    for (let B = L, i = 0; B && i < 4; B = PL.LEX[B.base], i++) if (listed[id].has(B.lemma)) return true;
+    return false;
+  }
+
+  // The present-tense class, from the word's table or, for a dictionary verb, from its forms.
+  function presentRule(L) {
+    const f = k => ((L.forms || {})[k] || [''])[0], i = f('pres.1sg'), you = f('pres.2sg');
+    if (/^(być|mieć)$/.test(L.lemma)) return 'PRES:byc-miec';
+    if (isListed('PRES:modal', L)) return 'PRES:modal';
+    if (/ować$/.test(L.lemma) && /uję$/.test(i)) return 'PRES:uje';
+    if (/awać$/.test(L.lemma) && /aję$/.test(i)) return 'PRES:aje';
+    if (/am$/.test(i)) return 'PRES:am';
+    if (/em$/.test(i)) return 'PRES:em';
+    if (/[iy]sz$/.test(you)) return /[szc](ić|ieć)$/.test(L.lemma) ? 'PRES:alt' : 'PRES:isz';      // proszę, but prosisz
+    return /esz$/.test(you) ? 'PRES:esz' : null;
+  }
+
+  function verbRule(L, key) {
+    const [t, who] = key.split('.');
+    if (t === 'inf') return null;
+    if (t === 'cond') return 'COND:by';
+    if (t === 'fut') return 'FUT:bede';
+    if (t === 'imp') return who !== '2sg' ? 'IMP:pl' : isListed('IMP:irr', L) ? 'IMP:irr' : 'IMP:sg';
+    if (t === 'past') return isListed('PAST:irr', L) ? 'PAST:irr' : /pl$/.test(who) ? 'PAST:pl' : /eć$/.test(L.lemma) ? 'PAST:e-a' : 'PAST:sg';
+    if (t === 'pres') return L.now ? null : L.asp === 'pf' ? 'FUT:pf' : presentRule(L);
+    return { pp: 'PART:ny', pa: 'PART:acy', ap: 'PART:acy', vn: 'NOM:vn' }[t] || null;
+  }
+
+  /* ── How the word is built ── */
+
+  // '-ość' → the rule most words with that piece belong to.
+  let byAffix = null;
+  function affixRule(piece) {
+    if (!byAffix) {
+      const votes = {};
+      PL.NESTS.forEach(n => n.members.forEach(m => {
+        if (!m.rules[0]) return;
+        m.seg.split('|').filter(p => /^-.{2,}/.test(p) && !p.endsWith('-')).forEach(p => { const v = votes[p] = votes[p] || {}; v[m.rules[0]] = (v[m.rules[0]] || 0) + 1; });
+      }));
+      byAffix = {};
+      Object.entries(votes).forEach(([p, v]) => { byAffix[p] = Object.keys(v).sort((a, b) => v[b] - v[a])[0]; });
+    }
+    return byAffix[piece] || null;
+  }
+
+  function wordRule(r) {
+    const mem = r.member || (PL.MEMBER[r.word] || PL.MEMBER[`${r.word} się`] || [])[0] || PL.wordRow(r.word || '');
+    if (!mem) return null;
+    if (mem.rules[0]) return mem.rules[0];
+    const pieces = mem.seg.split('|'), last = [...pieces].reverse().find(p => affixRule(p));
+    if (mem.pos !== 'v') return /^(nie|bez)-$/.test(pieces[0]) ? 'ADJ:neg' : last ? affixRule(last) : null;
+    const k = /^[^-].*-$/.test(pieces[0]) && PL.stampOf(pieces[0]);
+    return k && PL.RULES[`PFX:${k}`] ? `PFX:${k}` : null;
+  }
+
+  /* ── One word, and a whole text ── */
+
+  function whyOf(x) {
+    const r = x.readings && x.readings[0], out = { form: null, make: null, word: null };
+    if (!r || !r.sure || r.kind === 'prep' || r.kind === 'little') return out;
+    const L = PL.LEX[bare(r.word)], key = r.key;
+    out.word = wordRule(r);
+    if (!L || !key) return out;
+    const cell = r.slot || key, c = cell.split('.').pop();
+    if (r.pos === 'verb') out.form = verbRule(L, key);
+    else if (/^(pp|pa|ap|vn|imps)/.test(key)) { out.form = c in PL.CASE_NAME && r.pos === 'noun' ? caseRule(x, r, c) : null; out.word = verbRule(L, key.split('.')[0]) || (key === 'imps' ? 'PART:ny' : null); }
+    else if (r.pos === 'adj') out.form = L.compOf || L.supOf ? 'ADJ:comp' : key === 'po' ? 'ADV:po' : cell === 'v.NOM' ? 'ADJ:virile' : 'ADJ:agree';
+    else if (L.lemma === 'siebie') out.form = 'PRON:sie';
+    else if (L.pos === 'pron' && /^(on|ona|ono|oni|one)$/.test(L.lemma) && c !== 'NOM') out.form = /^n/i.test(x.t) ? 'PRON:n-forms' : 'PRON:short';
+    else if (PL.CASE_NAME[c]) {
+      out.form = caseRule(x, r, c);
+      if (r.pos === 'noun' && cell === 'pl.NOM') out.make = 'PL:nom';
+      if (r.pos === 'noun' && cell === 'pl.GEN') out.make = 'PL:gen';
+    }
+    ['form', 'make', 'word'].forEach(k => { if (out[k] && !(PL.RULES[out[k]] && PL.RULES[out[k]].count)) out[k] = null; });
+    return out;
+  }
+
+  // Every rule at work in a text, with the words that show it.
+  function rulesAt(text) {
+    const by = {};
+    text.tokens.filter(x => x.readings).forEach(x => {
+      Object.values(whyOf(x)).filter(Boolean).forEach(id => {
+        const e = by[id] = by[id] || { rule: PL.RULES[id], words: [] };
+        if (!e.words.includes(x.t)) e.words.push(x.t);
+      });
+    });
+    return Object.values(by);
+  }
+
+  Object.assign(PL, { whyOf, rulesAt });
+})();

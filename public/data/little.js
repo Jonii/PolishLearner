@@ -1,9 +1,10 @@
 /* ═══════════════════════════════════════════════════════════════
-   data/little.js — Words that never change, for reading free text
+   data/little.js — Small words, for reading free text
 
    Used by "Take apart" only: prepositions with the case each one
-   asks for, conjunctions, particles, adverbs, numbers. The exercises
-   do not depend on this file.
+   asks for, conjunctions, particles, adverbs, and the irregular
+   everyday words (one, every, somebody, should). The exercises do not
+   depend on this file, so the words with tables are marked `extra`.
 
    PL.prepositions({ word: { CASE: 'meaning with that case' } })
    PL.little({ word: 'meaning' })
@@ -67,20 +68,20 @@ PL.prepositions({
 PL.little({
   // joining words
   i: 'and', a: 'and, while', ale: 'but', lub: 'or', albo: 'or', czy: 'whether; (asks a yes/no question)', bo: 'because',
-  że: 'that', więc: 'so', jednak: 'however', jeśli: 'if', jeżeli: 'if', gdy: 'when', gdyby: 'if (it were so)', gdybym: 'if I', gdybyś: 'if you',
-  żeby: 'so that, to', żebym: 'so that I', żebyś: 'so that you', aby: 'in order to', by: 'so that; would', niż: 'than', jak: 'how; like, as', jako: 'as',
+  że: 'that', więc: 'so', jednak: 'however', jeśli: 'if', jeżeli: 'if', gdy: 'when', gdyby: 'if (it were so)', 
+  żeby: 'so that, to', aby: 'in order to', by: 'so that; would', niż: 'than', jak: 'how; like, as', jako: 'as',
   ponieważ: 'because', dlatego: 'that’s why', chociaż: 'although', choć: 'although', zanim: 'before', dopóki: 'as long as', oraz: 'and also',
-  ani: 'neither, nor', czyli: 'that is, so', natomiast: 'whereas', zatem: 'therefore', lecz: 'but', kiedy: 'when', podczas: 'during',
+  iż: 'that', jakby: 'as if', choćby: 'even if', ani: 'neither, nor', czyli: 'that is, so', natomiast: 'whereas', zatem: 'therefore', lecz: 'but', kiedy: 'when', podczas: 'during',
   // yes, no and the small colouring words
   tak: 'yes; so', nie: 'not, no', no: 'well, yeah', już: 'already, now', jeszcze: 'still, yet; more', tylko: 'only', też: 'also', także: 'also', również: 'also',
   nawet: 'even', właśnie: 'just, exactly', chyba: 'probably, I think', może: 'maybe', przecież: 'but, after all', prawie: 'almost', dopiero: 'only, not until',
-  aż: 'as much as, until', jeden: 'one', niech: 'let', oby: 'may it be', ależ: 'but, oh', akurat: 'just then; as it happens', raczej: 'rather',
+  aż: 'as much as, until', niech: 'let', oby: 'may it be', ależ: 'but, oh', akurat: 'just then; as it happens', raczej: 'rather',
   naprawdę: 'really', oczywiście: 'of course', niestety: 'unfortunately', podobno: 'apparently, they say', zresztą: 'besides, anyway', wreszcie: 'at last',
   około: 'about', prosto: 'straight', trzeba: 'one has to', można: 'one can', warto: 'it’s worth', wolno: 'one is allowed; slowly', szkoda: 'pity',
   // question words
-  gdzie: 'where', dokąd: 'where to', skąd: 'where from', dlaczego: 'why', ile: 'how much, how many', którędy: 'which way', czemu: 'why',
+  gdzie: 'where', dokąd: 'where to', skąd: 'where from', dlaczego: 'why', którędy: 'which way', czemu: 'why',
   // time
-  teraz: 'now', dziś: 'today', dzisiaj: 'today', jutro: 'tomorrow', wczoraj: 'yesterday', zawsze: 'always', nigdy: 'never', często: 'often', czasem: 'sometimes',
+  teraz: 'now', dziś: 'today', dzisiaj: 'today', jutro: 'tomorrow', jutra: 'tomorrow (after do, od)', wczoraj: 'yesterday', zawsze: 'always', nigdy: 'never', często: 'often', czasem: 'sometimes',
   czasami: 'sometimes', rzadko: 'rarely', zwykle: 'usually', wtedy: 'then', potem: 'then, later', później: 'later', zaraz: 'in a moment', wkrótce: 'soon',
   niedługo: 'soon', nagle: 'suddenly', ciągle: 'still, constantly', wciąż: 'still', długo: 'for a long time', dawno: 'long ago', wcześnie: 'early', wcześniej: 'earlier',
   późno: 'late', rano: 'in the morning', wieczorem: 'in the evening', codziennie: 'every day', kiedyś: 'once, some day', latem: 'in summer', zimą: 'in winter', natychmiast: 'at once', najpierw: 'first',
@@ -89,17 +90,91 @@ PL.little({
   niedaleko: 'not far', naprzeciwko: 'opposite', wewnątrz: 'inside', stąd: 'from here', stamtąd: 'from there', razem: 'together', osobno: 'separately',
   // how and how much
   bardzo: 'very', dużo: 'a lot', mało: 'little, few', trochę: 'a little', więcej: 'more', mniej: 'less', najbardziej: 'most', bardziej: 'more', dość: 'enough, quite',
-  dosyć: 'enough, quite', wiele: 'many', kilka: 'a few', parę: 'a couple', mnóstwo: 'loads of', tyle: 'so much', zbyt: 'too', całkiem: 'quite', zupełnie: 'completely',
+  dosyć: 'enough, quite', mnóstwo: 'loads of', zbyt: 'too', całkiem: 'quite', zupełnie: 'completely',
+  super: 'great', online: 'online', naraz: 'at once', piechotą: 'on foot', ciemno: 'dark, in the dark',
+  dwaj: 'two (men)', trzej: 'three (men)', czterej: 'four (men)', obaj: 'both (men)',
+  troszkę: 'a little bit', wieloma: 'many', szybciutko: 'quickly', rzędu: 'of the order of; row (rząd)', rzędzie: 'row (rząd)', rzędy: 'rows (rząd)', rzędów: 'rows (rząd)', rzędach: 'rows (rząd)',
   coraz: 'more and more', dobrze: 'well', źle: 'badly', lepiej: 'better', gorzej: 'worse', szybko: 'quickly', powoli: 'slowly', cicho: 'quietly',
-  pewnie: 'probably, surely', chętnie: 'gladly', inaczej: 'differently', sam: 'alone, by oneself', sama: 'alone, by oneself', sami: 'alone, by themselves', pół: 'half',
+  pewnie: 'probably, surely', chętnie: 'gladly', inaczej: 'differently', pół: 'half',
   // greetings and reactions
   cześć: 'hi; bye', dzięki: 'thanks', proszę: 'please; here you are', przepraszam: 'sorry, excuse me', dobranoc: 'good night', hej: 'hey', ojej: 'oh dear',
+  hehe: 'ha ha', haha: 'ha ha', oj: 'oh; ouch', ej: 'hey', oh: 'oh', ach: 'oh, ah',
   // whose: before a noun; otherwise these are the pronouns her, him, them
   jej: 'her', jego: 'his', ich: 'their', swego: 'one’s own', swej: 'one’s own', swym: 'one’s own', swych: 'one’s own', swe: 'one’s own', swą: 'one’s own', swa: 'one’s own',
   // the verb's little companion
   się: 'oneself; each other',
-  // numbers, as they stand in the dictionary
-  zero: 'zero', dwa: 'two', dwie: 'two', dwóch: 'two', trzy: 'three', trzech: 'three', cztery: 'four', czterech: 'four', pięć: 'five', pięciu: 'five', sześć: 'six', siedem: 'seven', osiem: 'eight',
-  dziewięć: 'nine', dziesięć: 'ten', jedenaście: 'eleven', dwanaście: 'twelve', piętnaście: 'fifteen', dwadzieścia: 'twenty', trzydzieści: 'thirty', czterdzieści: 'forty',
-  pięćdziesiąt: 'fifty', sto: 'a hundred', dwieście: 'two hundred', pięćset: 'five hundred', tysiąc: 'a thousand', oba: 'both', obie: 'both',
+  // shortened in writing, without a dot
+  wg: 'according to (według)', nr: 'number (numer)', dr: 'doctor (doktor)', mln: 'million (milion)', mld: 'billion (miliard)',
+  zł: 'zloty (złoty)', gr: 'grosz', kg: 'kilo (kilogram)', km: 'kilometre (kilometr)', cm: 'centimetre (centymetr)',
 });
+
+// Shortened with a dot: the last letter of the full word is missing.
+PL.abbreviations({
+  np: 'for example (na przykład)', itd: 'and so on (i tak dalej)', itp: 'and the like (i tym podobne)', tzn: 'that is (to znaczy)', tj: 'that is (to jest)', tzw: 'so-called (tak zwany)',
+  'm in': 'among others (między innymi)', ds: 'for … affairs (do spraw)', ok: 'about (około); OK', ul: 'street (ulica)', al: 'avenue (aleja)', pl: 'square (plac)', św: 'saint (święty)',
+  prof: 'professor (profesor)', godz: 'o’clock, hour (godzina)', min: 'minute (minuta)', tys: 'thousand (tysiąc)', tel: 'telephone (telefon)', r: 'year (rok)',
+});
+
+// The person ending can sit on the linking word: gdyby + m, "if I"; żeby + ś, "so that you".
+PL.linking({ żeby: 'so that', gdyby: 'if', aby: 'so that', jakby: 'as if', by: 'would, so that', choćby: 'even if', oby: 'may' });
+
+// Verbs that want another case than the accusative.
+PL.governs({
+  GEN: `szukać, poszukać, słuchać, posłuchać, potrzebować, używać, użyć, nadużywać, uczyć się, nauczyć się, bać się, spodziewać się, życzyć, pilnować, przypilnować, dopilnować, unikać, uniknąć,
+    wymagać, dotyczyć, żałować, pożałować, nienawidzić, znienawidzić, dotykać, dotknąć, próbować, spróbować, skosztować, oczekiwać, doczekać się, brakować, zabraknąć, napić się, najeść się,
+    pragnąć, zapragnąć, wstydzić się, domagać się, trzymać się, pozbyć się, pozbywać się, podjąć się, dokonać, dokonywać, doświadczyć, doświadczać, udzielić, udzielać, odmówić, odmawiać,
+    zazdrościć, przestrzegać, strzec, bronić, dożyć, żądać, zażądać, gratulować, pogratulować, dotrzymać, dowieść`,
+  DAT: `dziękować, podziękować, pomagać, pomóc, dopomóc, ufać, zaufać, wierzyć, uwierzyć, podobać się, spodobać się, smakować, zasmakować, przeszkadzać, przeszkodzić, zazdrościć, gratulować, pogratulować,
+    przyglądać się, przyjrzeć się, służyć, posłużyć, towarzyszyć, szkodzić, zaszkodzić, zapobiegać, zapobiec, odpowiadać, odpowiedzieć, przydać się, przydawać się, udać się, udawać się, dziwić się, zdziwić się,
+    życzyć, radzić, poradzić, wybaczyć, wybaczać, przebaczyć, grozić, zagrozić, sprzyjać, podlegać, ulegać, ulec, zaprzeczyć, zaprzeczać, kibicować, współczuć, dokuczać, imponować, zaimponować`,
+  INS: `interesować się, zainteresować się, zajmować się, zająć się, opiekować się, zaopiekować się, bawić się, martwić się, zmartwić się, cieszyć się, ucieszyć się, przejmować się, przejąć się,
+    kierować, pokierować, rządzić, zarządzać, dysponować, gardzić, pogardzać, chwalić się, pochwalić się, posługiwać się, posłużyć się, stać się, stawać się, zostać, zostawać, pachnieć, dzielić się, podzielić się,
+    władać, ryzykować, zaryzykować, denerwować się, zdenerwować się, zachwycać się, zachwycić się, różnić się, kończyć się, skończyć się, okazać się, okazywać się, czuć się, poczuć się, machać, pomachać`,
+});
+
+/* ── Irregular everyday words ──
+   Adjectives that lose or change something in the nominative: jeden, but jednego, jedna. */
+
+{
+  const extra = true;
+  PL.adj('jeden', { extra, m: 'one; a certain', like: 'jedny', vir: 'jedni', n: 'jedno' });
+  PL.adj('niejeden', { extra, m: 'more than one, many a', like: 'niejedny', vir: 'niejedni', n: 'niejedno' });
+  PL.adj('żaden', { extra, m: 'no, not any', like: 'żadny', vir: 'żadni', note: 'Always with *nie*: *Nie mam żadnych pytań*, I have no questions.' });
+  PL.adj('pewien', { extra, m: 'a certain, some', like: 'pewny', vir: 'pewni', note: '*pewnego dnia*, one day. *pewny* is another word: sure, certain.' });
+  PL.adj('sam', { extra, m: 'alone, by oneself; the very', like: 'samy', vir: 'sami', n: 'samo', note: '*Zrobiłam to sama*, I did it myself. With *ten*: *ten sam*, the same.' });
+  PL.adj('pełen', { extra, m: 'full (of)', like: 'pełny', vir: 'pełni' });
+  PL.adj('wart', { extra, m: 'worth', like: 'warty', vir: 'warci' });
+  PL.adj('ów', { extra, m: 'that (one), the said', like: 'owy', vir: 'owi', n: 'owo' });
+  PL.adj('tamten', { extra, m: 'that (one over there)', forms: Object.fromEntries(Object.entries({ ...PL.LEX.ten.forms, 'f.ACC': ['tą'] }).map(([k, v]) => [k, `tam${v.join('/tam')}`])) });
+  PL.adj('czyj', { extra, m: 'whose', forms: {
+    'm.NOM': 'czyj', 'm.GEN': 'czyjego', 'm.DAT': 'czyjemu', 'm.ACC': 'czyj/czyjego', 'm.INS': 'czyim', 'm.LOC': 'czyim',
+    'f.NOM': 'czyja', 'f.GEN': 'czyjej', 'f.DAT': 'czyjej', 'f.ACC': 'czyją', 'f.INS': 'czyją', 'f.LOC': 'czyjej',
+    'n.NOM': 'czyje', 'n.GEN': 'czyjego', 'n.DAT': 'czyjemu', 'n.ACC': 'czyje', 'n.INS': 'czyim', 'n.LOC': 'czyim',
+    'v.NOM': 'czyi', 'v.GEN': 'czyich', 'v.DAT': 'czyim', 'v.ACC': 'czyich', 'v.INS': 'czyimi', 'v.LOC': 'czyich',
+    'p.NOM': 'czyje', 'p.GEN': 'czyich', 'p.DAT': 'czyim', 'p.ACC': 'czyje', 'p.INS': 'czyimi', 'p.LOC': 'czyich',
+  } });
+
+  // Shaped like a past tense, and it means now.
+  PL.verb('powinien', { extra, now: true, m: 'should, ought to', asp: 'impf', past: 'powinien powinna powinno powinni powinny',
+    note: 'It has the endings of a past tense but means now: *powinienem*, I should. For the past add *być*: *powinienem był*, I should have.' });
+
+  // everyone and everything
+  PL.adj('wszyscy', { extra, m: 'everyone, all', note: 'Of men or mixed company *wszyscy*, of everything else *wszystkie*. The singular is *cały*, whole: *cały dzień*, all day.', forms: {
+    'v.NOM': 'wszyscy', 'v.GEN': 'wszystkich', 'v.DAT': 'wszystkim', 'v.ACC': 'wszystkich', 'v.INS': 'wszystkimi', 'v.LOC': 'wszystkich',
+    'p.NOM': 'wszystkie', 'p.GEN': 'wszystkich', 'p.DAT': 'wszystkim', 'p.ACC': 'wszystkie', 'p.INS': 'wszystkimi', 'p.LOC': 'wszystkich',
+  } });
+  PL.pronoun('wszystko', { extra, m: 'everything', forms: 'wszystko wszystkiego wszystkiemu wszystko wszystkim wszystkim -' });
+  PL.pronoun('nikt', { extra, m: 'nobody', forms: 'nikt nikogo nikomu nikogo nikim nikim -' });
+  PL.pronoun('nic', { extra, m: 'nothing', forms: 'nic niczego/nic niczemu nic niczym niczym -' });
+
+  // Question words with -ś, some…, and -kolwiek, any…: kto, ktoś, ktokolwiek.
+  [['ś', 'some'], ['kolwiek', 'any']].forEach(([end, en]) => {
+    const add = forms => Object.fromEntries(Object.entries(forms).map(([k, vals]) => [k, vals.map(v => v + end).join('/')]));
+    const row = L => PL.CASES.map(c => (L.forms[c] ? L.forms[c].map(v => v + end).join('/') : '-')).join(' ');
+    PL.pronoun(`kto${end}`, { extra, m: `${en}body, ${en}one`, forms: row(PL.LEX.kto) });
+    PL.pronoun(`co${end}`, { extra, m: `${en}thing`, forms: row(PL.LEX.co) });
+    PL.adj(`jaki${end}`, { extra, m: `some, ${en} kind of`, forms: add(PL.LEX.jaki.forms) });
+    PL.adj(`który${end}`, { extra, m: `${en} one of them`, forms: add(PL.LEX['który'].forms) });
+    PL.adj(`czyj${end}`, { extra, m: `${en}body’s`, forms: add(PL.LEX.czyj.forms) });
+  });
+}

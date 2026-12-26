@@ -15,15 +15,16 @@ const path = require('path');
 const vm = require('vm');
 
 const ROOT = path.join(__dirname, '..', 'public');
-const LOGIC = new Set(['js/core.js', 'js/morph.js', 'js/conjugate.js', 'js/compile.js', 'js/options.js', 'js/analyze.js']);
+const LOGIC = new Set(['js/core.js', 'js/morph.js', 'js/conjugate.js', 'js/compile.js', 'js/options.js', 'js/dictionary.js', 'js/analyze.js', 'js/why.js']);
 
 function pageScripts() {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   return [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
 }
 
-// extra: further page scripts to run (e.g. 'js/srs.js'); store: a plain object used as localStorage.
-function content({ extra = [], store = {}, globals = {} } = {}) {
+// extra: further page scripts to run (e.g. 'js/srs.js'); store: a plain object used as localStorage;
+// dictionary: false leaves out the generated dictionary (what builds it must not read it).
+function content({ extra = [], store = {}, globals = {}, dictionary = true } = {}) {
   const localStorage = {
     getItem: k => (k in store ? store[k] : null),
     setItem: (k, v) => { store[k] = String(v); },
@@ -32,6 +33,7 @@ function content({ extra = [], store = {}, globals = {} } = {}) {
   const ctx = vm.createContext(Object.assign({ console, localStorage }, globals));
   pageScripts()
     .filter(src => src.startsWith('data/') || LOGIC.has(src) || extra.includes(src))
+    .filter(src => dictionary || src !== 'data/dictionary.js')
     .forEach(src => vm.runInContext(fs.readFileSync(path.join(ROOT, src), 'utf8'), ctx, { filename: src }));
   const PL = vm.runInContext('PL', ctx);
   PL.compile();

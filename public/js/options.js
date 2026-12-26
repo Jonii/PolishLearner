@@ -13,6 +13,8 @@
 (() => {
   'use strict';
 
+  const cap = w => /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(w);
+
   function shuffle(a) {
     for (let i = a.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -71,7 +73,6 @@
     } else if (it.type === 'build') {
       const nest = PL.NEST[it.nest];
       const me = nest.members[it.member];
-      const cap = w => /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(w);
       const alike = x => x.pos === me.pos && x.w !== it.cue && cap(x.w) === cap(me.w);
       wrong = pickDistinct(nest.members.filter(x => x.i !== it.member && alike(x)).map(x => x.w), n, answers.concat([it.cue]));
       if (wrong.length < n) {
@@ -91,11 +92,11 @@
     } else if (it.type === 'lemma') {
       const L = PL.LEX[it.a];
       const pool = Object.values(PL.LEX)
-        .filter(x => x.pos === L.pos && !x.hidden && x.lemma !== L.lemma && x.lemma[0] === L.lemma[0])
+        .filter(x => x.pos === L.pos && !x.hidden && !x.extra && x.lemma !== L.lemma && x.lemma[0] === L.lemma[0])
         .map(x => x.lemma);
       wrong = pickDistinct(pool, n, answers.concat([it.word]));
       if (wrong.length < n) {
-        const more = Object.values(PL.LEX).filter(x => x.pos === L.pos && !x.hidden).map(x => x.lemma);
+        const more = Object.values(PL.LEX).filter(x => x.pos === L.pos && !x.hidden && !x.extra).map(x => x.lemma);
         wrong = wrong.concat(pickDistinct(more, n - wrong.length, answers.concat(wrong, [it.word])));
       }
     } else if (it.type === 'say') {
@@ -111,33 +112,16 @@
     return shuffle([it.a].concat(wrong.slice(0, n)));
   }
 
-  // A family word's siblings in the same form as the answer: the same table cell where the
-  // sibling has a table (położyłeś → włożyłeś), otherwise the answer's ending moved onto siblings
-  // that end the same way (przedmieście → przedmieściach, so przedszkole → przedszkolach).
+  // The siblings of a family word in the form the sentence asks for: położyłeś → włożyłeś,
+  // przedmieściach → przedszkolach. Names only among names.
+  const proper = w => /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(w);
   function siblingForms(it, me, nest) {
-    const bare = w => w.replace(/ się$/, '');
-    const L = PL.LEX[it.lemma];
-    const keys = L && L.forms ? PL.keysOf(L.lemma, it.a) : [];
-    const pool = [];
-    if (keys.length) {
-      nest.members.forEach(x => {
-        const XL = PL.LEX[bare(x.w)];
-        if (x.i !== it.member && XL && XL.forms && XL.pos === L.pos) keys.forEach(k => (XL.forms[k] || []).forEach(v => pool.push(v)));
-      });
-      if (pool.length >= 2) return pool;
-    }
-    const lemma = bare(me.w), ans = it.a;
-    let i = 0;
-    while (i < lemma.length && i < ans.length && lemma[i].toLowerCase() === ans[i].toLowerCase()) i++;
-    const lemEnd = lemma.slice(i), ansEnd = ans.slice(i);
-    if ((!lemEnd && !ansEnd) || i < 3) return pool;            // a dictionary form, or too different
-    const proper = /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(lemma);
-    nest.members.forEach(x => {
-      const w = bare(x.w);
-      if (x.i === it.member || x.pos !== me.pos || / /.test(w) || /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(w) !== proper) return;
-      if (w.endsWith(lemEnd) && w.length > lemEnd.length + 2) pool.push(w.slice(0, w.length - lemEnd.length) + ansEnd);
+    const L = PL.openWord(me.w), key = PL.cellOf(it);
+    if (!L || !key) return [];
+    return nest.members.filter(x => x.i !== it.member && proper(x.w) === proper(me.w)).flatMap(x => {
+      const X = PL.openWord(x.w);
+      return X && X.pos === L.pos && X.forms ? X.forms[key] || [] : [];
     });
-    return pool;
   }
 
   function clozeDistractors(it, n) {
@@ -159,12 +143,11 @@
       // 1. siblings in the same form; 2. the word's own dictionary form, if the answer is inflected;
       // 3. dictionary forms of words of the same kind — this family first, then the others.
       const bare = w => w.replace(/ się$/, '');
-      const cap = w => /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(w);
       const inflected = PL.norm(it.a) !== PL.norm(bare(me.w));
       let out = pickDistinct(siblingForms(it, me, nest), n, answers);
       if (out.length < n && inflected) out = out.concat(pickDistinct([bare(me.w)], 1, answers.concat(out)));
       if (out.length < n && (!inflected || out.length < 2)) {
-        const alike = x => x.pos === me.pos && !/ /.test(bare(x.w)) && cap(x.w) === cap(me.w);
+        const alike = x => x.pos === me.pos && !/ /.test(bare(x.w)) && proper(x.w) === proper(me.w);
         out = out.concat(pickDistinct(nest.members.filter(x => x.i !== it.member && alike(x)).map(x => bare(x.w)), n - out.length, answers.concat(out)));
         if (out.length < n && !inflected) {
           const more = [];

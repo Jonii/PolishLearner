@@ -1,11 +1,12 @@
 /* ═══════════════════════════════════════════════════════════════
    apart.js — Take any Polish apart
 
-     #apart                 paste a text, read it part by part
+     #apart                 paste a text, read it part by part; or look
+                            a word up, in Polish or English
      #apart/przepisać       everything about one word: its pieces, all
                             its forms, its relatives, sentences with it
 
-   Depends on: PL, UI, SRS, Speech
+   Depends on: PL, UI, SRS, Speech, Practice
    Exports: Apart (IIFE module)
    ═══════════════════════════════════════════════════════════════ */
 
@@ -41,16 +42,35 @@ const Apart = (() => {
       <textarea id="text" lang="pl" rows="3" spellcheck="false" placeholder="${esc(SAMPLES[0])}" aria-label="Polish text">${esc(text)}</textarea>
       <p class="samples" id="samples">Or try: ${SAMPLES.map((s, i) => `<button class="quiet" type="button" data-sample="${i}" lang="pl">${esc(s.split(' ').slice(0, 3).join(' '))}…</button>`).join('')}</p>
       <div class="desk"><div class="reading" id="reading" lang="pl"></div><aside class="margin" id="picked" aria-live="polite"></aside></div>
-      <details class="all-words"><summary>All ${Object.values(PL.LEX).filter(L => !L.hidden).length} words with full tables</summary><div id="allWords"></div></details>`;
+      <section class="at-work" id="atWork"></section>
+      <section class="lookup"><h2><label for="find">Look a word up</label></h2>
+        <input type="search" id="find" placeholder="In Polish, in any form, or in English" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <ul class="chips" id="found" aria-live="polite"></ul></section>`;
     $('text').addEventListener('input', () => read($('text').value));
     $('samples').addEventListener('click', e => {
       const b = e.target.closest('[data-sample]');
       if (b) { $('text').value = SAMPLES[+b.dataset.sample]; read($('text').value); }
     });
     $('reading').addEventListener('click', e => { const b = e.target.closest('.tok'); if (b) pick(+b.dataset.i); });
-    el.querySelector('.all-words').addEventListener('toggle', e => { if (!$('allWords').innerHTML) allWords($('allWords')); });
+    $('atWork').addEventListener('click', e => {
+      if (!e.target.closest('#bring')) return;
+      SRS.nudge(PL.rulesAt(result).filter(({ rule }) => SRS.level(rule.id) < 3).map(({ rule }) => rule.id));
+      Practice.refresh();
+      location.hash = '#practice';
+    });
+    $('find').addEventListener('input', lookUp);
+    lookUp();
     read(text || SAMPLES[0], !text);
   }
+
+  function lookUp() {
+    const q = $('find').value.trim(), hits = PL.find(q);
+    $('found').innerHTML = hits.map(e => `<li>${UI.link(e.w)} <span class="soft">${esc(PL.brief(sieFirst(e.m)))}</span></li>`).join('')
+      || `<li class="soft">${q ? 'Nothing found. Is it a name, or a word from another language?' : `${PL.wordCount().toLocaleString('en')} words, with every form they have.`}</li>`;
+  }
+
+  // "to shake; (się) to wobble": the meaning the verb has together with się.
+  const sieFirst = m => (m || '').replace(/^\(się\)\s*/, '').replace(/\(się\)\s*/g, 'with się: ');
 
   function read(text, example) {
     if (!example) try { localStorage.setItem(KEY, text); } catch (e) { /* not kept, still read */ }
@@ -62,13 +82,24 @@ const Apart = (() => {
       const ph = result.phrases.find(p => p.from === x);
       return `${ph ? `<span class="phrase-note">${esc(ph.phrase.en)}</span>` : ''}<button type="button" class="tok${r.sure ? '' : ' unsure'}" data-i="${i}">${UI.word(parts)}<span class="g" lang="en">${esc(mine) || '?'}</span><span class="g end" lang="en">${esc(ends)}</span></button>`;
     }).join('');
+    drawRules();
     const first = result.tokens.findIndex(x => x.readings && PL.readingParts(x).length > 2);
     pick(first >= 0 ? first : result.tokens.findIndex(x => x.readings), true);
+  }
+
+  // Which rules of the course this text uses: the least known first.
+  function drawRules() {
+    const all = PL.rulesAt(result).map(e => ({ ...e, l: SRS.level(e.rule.id) })).sort((a, b) => a.l - b.l || b.words.length - a.words.length);
+    const row = ({ rule, words, l }) => `<li><a href="#rules/${encodeURIComponent(rule.id)}">${UI.level(rule.id)} ${md(rule.t)}</a> <span class="soft pl" lang="pl">${words.slice(0, 4).map(esc).join(', ')}${words.length > 4 ? '…' : ''}</span></li>`;
+    $('atWork').innerHTML = !all.length ? '' : `<h2>The rules at work here</h2><ul class="plain">${all.slice(0, 8).map(row).join('')}</ul>
+      ${all.length > 8 ? `<details><summary>${all.length - 8} more</summary><ul class="plain">${all.slice(8).map(row).join('')}</ul></details>` : ''}
+      ${all.some(e => e.l < 3) ? '<p><button class="btn" type="button" id="bring">Practise these first</button></p>' : ''}`;
   }
 
   // One short meaning for the whole word (the parts have their own).
   function meaning(x, r) {
     if (r.kind === 'guess' || r.kind === 'prefixed') return '';
+    if (r.kind === 'little') return PL.readingParts(x, r)[0].g;
     const L = PL.LEX[bare(r.word)];
     if (L && L.pos === 'pron') return PL.readingParts(x, r)[0].g;
     return PL.gloss1(r.m) || (r.m ? r.m.replace(/[()]/g, '') : '');
@@ -94,27 +125,54 @@ const Apart = (() => {
   function label(r) {
     if (r.kind === 'prep') return `<span class="pl" lang="pl">${esc(r.word)}</span>, ${Object.entries(r.cases).map(([c, m]) => `${esc(m)} (+ ${PL.CASE_NAME[c]})`).join(', ')}`;
     if (r.kind === 'little') return `<span class="pl" lang="pl">${esc(r.word)}</span>, ${esc(r.m)}`;
-    const L = PL.LEX[bare(r.word || '')], key = r.key;
-    if (L) return `${UI.cap(PL.formLabel(L, key))} of ${UI.link(L.lemma)}, ${esc(PL.brief(r.m || L.m))}`;
-    if (r.kind === 'family') return `${r.key && PL.norm(r.word) !== '' ? `${UI.cap(PL.formLabel({ pos: 'noun' }, r.key))} of ` : ''}${UI.link(r.word)}, ${esc(PL.brief(r.m))}`;
-    return '';
+    const L = PL.LEX[bare(r.word || '')];
+    if (L) return `${UI.cap(PL.formLabel(L, r.key))} of ${UI.link(L.lemma)}, ${esc(PL.brief(sieFirst(r.m || L.m)))}`;
+    return r.kind === 'family' ? `${UI.link(r.word)}, ${esc(PL.brief(r.m))}` : '';
   }
 
   function about(x, r) {
     if (r.kind === 'guess') {
-      return `<p>Not in my dictionary, so this is read from its shape alone${r.pos ? `: it looks like ${{ v: 'a verb', n: 'a noun', a: 'an adjective' }[r.pos]}` : ''}.</p>`;
+      return x.name ? '<p>Not in my dictionary. The capital letter says it is a name, and Polish names take endings too.</p>'
+        : `<p>Not in my dictionary, so this is read from its shape alone${r.pos ? `: it looks like ${{ v: 'a verb', n: 'a noun', a: 'an adjective' }[r.pos]}` : ''}.</p>`;
     }
     if (r.kind === 'prefixed') return `<p>Not in my dictionary, but it is ${UI.link(r.base)}, ${esc(PL.brief(PL.LEX[r.base].m))}, with <span class="pfx pl" lang="pl">${esc(r.prefix)}-</span>.</p>`;
     const mem = r.member || (PL.MEMBER[r.word] || PL.MEMBER[`${r.word} się`] || [])[0];
-    const why = x.after && r.key ? `<p>After <span class="pl" lang="pl">${esc(x.after)}</span> comes the ${PL.CASE_NAME[r.key.split('.').pop()]} here.</p>` : '';
-    return `<p>${label(r)}.</p>${why}${mem && mem.way.length ? `<p>${UI.cap(UI.way(mem))}.</p>` : ''}
+    const typed = r.typed ? `<p>Typed without its marks. In full: <span class="pl" lang="pl">${esc(r.typed)}</span>.</p>` : '';
+    return `<p>${because(x, r)}<span class="soft">${label(r)}.</span></p>${typed}${mem && mem.way.length ? `<p>${UI.cap(UI.way(mem))}.</p>` : ''}
+      ${rules(x)}
       ${r.word && r.kind !== 'prep' && r.kind !== 'little' ? `<p><a href="${UI.wordHref(r.word)}">Everything about <span lang="pl">${esc(r.word)}</span></a></p>` : ''}`;
+  }
+
+  // Why this form: "After do comes the genitive.", "The verb is negated."
+  function because(x, r) {
+    const L = PL.LEX[bare(r.word || '')], why = PL.whyOf(x), rule = PL.RULES[why.form], c = (r.slot || r.key || '').split('.').pop();
+    const pl = w => `<span class="pl" lang="pl">${esc(w)}</span>`;
+    const say = !L || !r.key ? '' : x.asked === 'prep' ? `After ${pl(x.after)} comes the ${PL.CASE_NAME[c]}`
+      : x.asked === 'verb' ? `${pl(dictionaryForm(x.after))} wants the ${PL.CASE_NAME[c]}`
+        : r.pos === 'verb' && r.key !== 'inf' ? UI.cap(PL.formSense(L, r.key) || '')
+          : r.pos === 'adj' ? agreesWith(x) : rule && rule.why ? md(UI.cap(rule.why)) : '';
+    return say ? `<b>${say}.</b> ` : '';
+  }
+
+  const dictionaryForm = form => { const x = result.tokens.find(y => y.t === form && y.readings); return x ? `${x.readings[0].word}${x.sie ? ' się' : ''}` : form; };
+
+  // The noun an adjective took its form from: the one beside it.
+  function agreesWith(x) {
+    const words = result.tokens.filter(y => y.readings), i = words.indexOf(x), c = y => { const r = y.readings[0]; return (r.slot || r.key || '').split('.').pop(); };
+    const noun = [words[i + 1], words[i - 1], words[i + 2]].find(y => y && y.readings[0].pos === 'noun' && c(y) === c(x));
+    return noun ? `It takes its form from <span class="pl" lang="pl">${esc(noun.t)}</span>` : '';
+  }
+
+  function rules(x) {
+    const ids = [...new Set(Object.values(PL.whyOf(x)).filter(Boolean))];
+    return ids.length ? `<ul class="plain">${ids.map(id => `<li><a href="#rules/${encodeURIComponent(id)}">${UI.level(id)} ${md(PL.RULES[id].t)}</a></li>`).join('')}</ul>` : '';
   }
 
   /* ── One word ── */
 
   function wordPage(el, w) {
-    const L = PL.LEX[w] || PL.LEX[bare(w)], mem = (PL.MEMBER[w] || PL.MEMBER[`${w} się`] || PL.MEMBER[bare(w)] || [])[0];
+    const L = PL.openWord(w), mem = (PL.MEMBER[w] || PL.MEMBER[`${w} się`] || PL.MEMBER[bare(w)] || [])[0];
+    if (!L && !mem && (PL.PREP[norm(w)] || PL.LITTLE[norm(w)])) { smallWord(el, norm(w)); return; }
     if (!L && !mem) {
       const best = PL.analyze(w).tokens.find(x => x.readings);
       const r = best && best.readings[0];
@@ -132,14 +190,35 @@ const Apart = (() => {
     const sentences = [...new Map(PL.ITEMS.filter(it => it.type === 'cloze' && (it.lemma === name || (L && it.lemma === L.lemma) || (mem && it.nest === mem.nest && it.member === mem.i))).map(it => [it.pre + it.a + it.post, it])).values()].slice(0, 6);
     el.innerHTML = `
       <p class="up-link"><a href="#apart">Take apart</a></p>
-      <h1 class="big-word">${UI.apart(parts)}</h1>
-      <p class="lead">${esc(m)}</p>
+      <h1 class="big-word">${parts.length > 1 ? UI.apart(parts) : UI.word(parts)}</h1>
+      <p class="lead">${esc(sieFirst(m))}</p>
       <p class="soft">${facts(L, mem, twin).join('. ')}${Speech.available ? ` <button class="quiet" type="button" id="hear">Listen</button>` : ''}</p>
       ${family && family.way.length ? `<p class="text">${UI.cap(UI.way(family))}.</p>` : ''}${family && family.n ? `<p class="text">${md(family.n)}</p>` : ''}${L && L.note ? `<p class="text">${md(L.note)}</p>` : ''}
       ${L ? `<section class="sense"><h2>All its forms</h2>${UI.paradigm(L)}</section>` : ''}
       ${sentences.length ? `<section class="sense"><h2>In sentences</h2><ul class="examples">${sentences.map(it => `<li><span class="pl" lang="pl">${UI.sentence(it, UI.word(PL.cardParts(it)))}</span> <span class="soft">${esc(it.tr)}</span></li>`).join('')}</ul></section>` : ''}
-      ${near.length ? `<section class="sense"><h2>Relatives</h2>${UI.words(near.slice(0, 12))}<p><a href="#table/${nest.id}">The whole family of <span class="pl" lang="pl">${esc(nest.root)}</span></a></p></section>` : ''}`;
+      ${built(name)}
+      ${near.length ? relatives(nest, near) : ''}`;
     if ($('hear')) $('hear').addEventListener('click', () => Speech.say(name));
+  }
+
+  // The rest of its family, or, for words that only share a suffix, others made the same way.
+  function relatives(nest, near) {
+    const [title, more] = nest.kind === 'pattern' ? ['Made the same way', `All ${esc(nest.gloss)}`] : ['Relatives', `The whole family of <span class="pl" lang="pl">${esc(nest.root)}</span>`];
+    return `<section class="sense"><h2>${title}</h2>${UI.words(near.slice(0, 12))}${near.length > 12 || nest.kind !== 'pattern' ? `<p><a href="#table/${nest.id}">${more}</a></p>` : ''}</section>`;
+  }
+
+  // Dictionary words that say they are built from this one.
+  function built(w) {
+    const list = PL.builtFrom(w).map(PL.openWord).filter(Boolean).slice(0, 16);
+    return list.length ? `<section class="sense"><h2>Built from it</h2><table class="words"><tbody>${list.map(B => `<tr><th scope="row">${UI.link(B.lemma, UI.lemmaWord(B))}</th><td>${esc(PL.brief(sieFirst(B.m)))}</td></tr>`).join('')}</tbody></table></section>` : '';
+  }
+
+  // Prepositions, linking words and others that never change.
+  function smallWord(el, w) {
+    const cases = PL.PREP[w];
+    el.innerHTML = `<p class="up-link"><a href="#apart">Take apart</a></p><h1 lang="pl">${esc(w)}</h1>
+      ${cases ? `<dl class="uses">${Object.entries(cases).map(([c, m]) => `<dt>${esc(m)}</dt><dd>with the ${PL.CASE_NAME[c]}</dd>`).join('')}</dl>` : ''}
+      ${PL.LITTLE[w] ? `<p class="lead">${esc(PL.LITTLE[w])}</p>` : ''}<p class="soft">It never changes its form.</p>`;
   }
 
   // What kind of word it is, in a few plain facts.
@@ -148,28 +227,16 @@ const Apart = (() => {
     if (L) {
       if (L.pos === 'noun') out.push(`Noun, ${{ m1: 'masculine (a man)', m2: 'masculine (an animal)', m3: 'masculine (a thing)', f: 'feminine', n: 'neuter', pt: 'plural only' }[L.g] || ''}`);
       if (L.pos === 'adj') out.push('Adjective');
-      if (L.pos === 'pron') out.push('Pronoun');
-      if (L.pos === 'verb') {
+      if (L.pos === 'pron') out.push(L.num ? 'Number' : 'Pronoun');
+      if (L.pos === 'verb' && !L.now) {
         const pair = L.pair || (mem && (mem.ipf || mem.pf)) || (twin && twin.w);
         out.push(L.asp === 'pf' ? 'Perfective: the thing gets done' : 'Imperfective: ongoing, or again and again');
         if (pair) out.push(`${L.asp === 'pf' ? 'For ongoing or repeated' : 'For once and done'}: ${UI.link(pair)}`);
       }
     } else if (mem) out.push({ n: 'Noun', v: 'Verb', adj: 'Adjective', adv: 'Adverb' }[mem.pos] || '');
-    if (mem && mem.from) out.push(`From ${UI.link(mem.from)}`);
+    const from = (mem && mem.from) || (L && L.row && L.row.from);
+    if (from) out.push(`From ${UI.link(from)}`);
     return out.filter(Boolean);
-  }
-
-  /* ── The dictionary ── */
-
-  function allWords(box) {
-    const kinds = [['verb', 'Verbs'], ['noun', 'Nouns'], ['adj', 'Adjectives'], ['pron', 'Pronouns']];
-    const list = pos => Object.values(PL.LEX).filter(L => L.pos === pos && !L.hidden).sort((a, b) => a.lemma.localeCompare(b.lemma, 'pl'));
-    box.innerHTML = `<input type="search" id="find" placeholder="Find a word, in Polish or English" autocomplete="off">
-      ${kinds.map(([pos, t]) => `<section><h2>${t}</h2><ul class="chips">${list(pos).map(L => `<li data-find="${esc(PL.stripDiacritics(norm(`${L.lemma} ${L.m || ''}`)))}">${UI.link(L.lemma)} <span class="soft">${esc(PL.brief((L.m || '').replace(/^\((impf\. of .*)\)$/, '$1')))}</span></li>`).join('')}</ul></section>`).join('')}`;
-    $('find').addEventListener('input', e => {
-      const q = PL.stripDiacritics(norm(e.target.value)).replace(/^-/, '');
-      box.querySelectorAll('[data-find]').forEach(li => { li.hidden = q && !li.dataset.find.includes(q); });
-    });
   }
 
   return { show };

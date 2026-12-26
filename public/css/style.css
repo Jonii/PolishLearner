@@ -116,8 +116,9 @@ a:hover { text-decoration-thickness: 2px; }
 .pt .t { white-space: pre; }
 .pt .g {
   align-self: stretch; min-width: 1.6em; margin-top: 1px; padding: 5px 1px 0; border-top: 2.5px solid currentColor;
-  font: 400 14px/1.25 var(--plain); text-align: center; max-width: 9.5em;
+  font: 400 14px/1.25 var(--plain); text-align: center;
 }
+.pt .g > span { display: inline-block; max-width: 9.5em; }
 .pt .g:empty { min-width: 0; }
 .root > .g { color: var(--soft); border-color: var(--ink); }
 .zero { display: inline-block; width: .42em; height: .52em; border: 1.5px dashed var(--rust); border-radius: 2px; }
@@ -172,6 +173,7 @@ th { font-weight: 400; text-align: left; }
 .or, .none { color: var(--soft); font-weight: 400; }
 .ends-only td, .pronouns td { font-size: 17px; }
 .ends-only th, .ends-only td { padding-right: 8px; }
+.ends-only .end { white-space: nowrap; }
 abbr { text-decoration: none; }
 .changes td { font: 400 16px/1.4 var(--plain); }
 .changes tbody th { width: 1%; padding-right: 20px; color: var(--ink); font-size: 18px; white-space: nowrap; }
@@ -378,7 +380,10 @@ textarea { display: block; margin: 22px 0 8px; font: 500 21px/1.45 var(--polish)
 .big-word { margin-bottom: 14px; font: 500 34px/1.25 var(--polish); }
 h1.big-word { font-size: 50px; }
 .margin .plain li { margin-bottom: 6px; }
-.all-words { margin-top: 64px; }
+.lookup { margin-top: 64px; }
+.lookup input { max-width: 26em; margin-bottom: 18px; }
+.uses { display: grid; grid-template-columns: max-content 1fr; gap: 4px 28px; margin-bottom: 18px; font-size: 20px; }
+.uses dd { color: var(--soft); }
 
 /* ── 9 Rules and settings ── */
 
@@ -418,6 +423,7 @@ summary { cursor: pointer; }
   .wrap { padding-inline: 20px; }
   main { padding-block: 26px 48px; }
   .phone-only { display: block; }
+  .wide-only { display: none; }
   .matrix, .dock { display: none; }
   .scope { margin-bottom: 26px; }
   .desk, #view-practice .desk { display: block; min-height: 0; }
@@ -448,6 +454,9 @@ summary { cursor: pointer; }
   .trail .soft { grid-column: 2; }
   .group .body { padding-left: 0; }
   h1.big-word { font-size: 38px; }
+  .forms th, .forms td { padding-right: 9px; }
+  .forms.noun td { font-size: 17.5px; }
+  .forms.noun tbody th { width: 86px; }
   .past th, .past td { padding-right: 8px; }
   .past td { font-size: 15.5px; letter-spacing: -.01em; }
   .forms.past tbody th[lang=pl] { font-size: 14.5px; }

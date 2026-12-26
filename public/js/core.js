@@ -189,14 +189,14 @@ const PL = (() => {
     const forms = {};
     if (d.sg) splitTokens(d.sg, 7, `noun ${lemma} sg`).forEach((f, i) => { if (f.length) forms[`sg.${CASES[i]}`] = f; });
     if (d.pl) splitTokens(d.pl, 7, `noun ${lemma} pl`).forEach((f, i) => { if (f.length) forms[`pl.${CASES[i]}`] = f; });
-    addLex(lemma, { pos: 'noun', g: d.g, m: d.m, cls: d.cls || null, note: d.note || '', forms, hidden: !!d.hidden });
+    addLex(lemma, { pos: 'noun', g: d.g, m: d.m, cls: d.cls || null, note: d.note || '', forms, hidden: !!d.hidden, extra: !!d.extra });
   }
 
   // Pronouns use the same layout as nouns (sg = the only row).
   function pronoun(lemma, d) {
     const forms = {};
     splitTokens(d.forms, 7, `pronoun ${lemma}`).forEach((f, i) => { if (f.length) forms[CASES[i]] = f; });
-    addLex(lemma, { pos: 'pron', m: d.m, note: d.note || '', forms, hidden: !!d.hidden });
+    addLex(lemma, { pos: 'pron', m: d.m, note: d.note || '', forms, hidden: !!d.hidden, extra: !!d.extra });
   }
 
   // Adjective paradigm generated from the masc. nominative and the virile plural.
@@ -230,6 +230,7 @@ const PL = (() => {
 
   // PL.adj('dobry', { m: 'good', vir: 'dobrzy', comp: 'lepszy', adv: 'dobrze' })
   // or with an explicit table for irregular words (ten, mój): { forms: { 'm.NOM': 'ten', … } }
+  // or like another adjective but for the nominative (sam, samego, samo): { like: 'samy', vir: 'sami', n: 'samo' }
   function adj(lemma, d) {
     let forms;
     if (d.forms) {
@@ -237,11 +238,13 @@ const PL = (() => {
       Object.entries(d.forms).forEach(([k, v]) => { forms[k] = String(v).split('/'); });
     } else {
       if (!d.vir) warn(`adjective "${lemma}" needs vir (virile plural)`);
-      forms = adjForms(lemma, d.vir || lemma);
+      forms = adjForms(d.like || lemma, d.vir || lemma);
+      if (d.like) { forms['m.NOM'] = [lemma]; forms['m.ACC'][0] = lemma; }
+      if (d.n) forms['n.NOM'] = forms['n.ACC'] = [d.n];
     }
     addLex(lemma, {
       pos: 'adj', m: d.m, comp: d.comp || null, sup: d.comp ? 'naj' + d.comp : null,
-      adv: d.adv || null, note: d.note || '', forms, hidden: !!d.hidden,
+      adv: d.adv || null, note: d.note || '', forms, hidden: !!d.hidden, extra: !!d.extra,
     });
     if (d.comp && !lex[d.comp]) {
       // comparative: -szy → -si (lepszy → lepsi, ładniejszy → ładniejsi)
@@ -294,8 +297,9 @@ const PL = (() => {
   function verb(lemma, d) {
     const L = {
       pos: 'verb', m: d.m, asp: d.asp || null, pair: d.pair || null, cls: d.cls || null,
-      refl: !!d.refl, note: d.note || '', hidden: !!d.hidden, from: d.from || null,
+      refl: !!d.refl, note: d.note || '', hidden: !!d.hidden, extra: !!d.extra, from: d.from || null,
       base: d.base || null,      // for irregular prefixed verbs given in full (wyjść ← iść)
+      now: !!d.now,              // powinien: a past tense in shape, a present in meaning, and nothing else
     };
     if (d.from) {
       L.forms = null;
@@ -304,6 +308,7 @@ const PL = (() => {
       if (!L.cls) L.inheritCls = true;
     } else {
       L.forms = verbForms(lemma, d);
+      if (d.now) Object.keys(L.forms).forEach(k => { if (!k.startsWith('past')) delete L.forms[k]; });
     }
     addLex(lemma, L);
   }
@@ -375,12 +380,16 @@ const PL = (() => {
 
   function formLabel(L, key) {
     if (!L) return key;
+    // zrobionego: a participle with an adjective's endings; czytaniem: a verbal noun with a noun's.
+    const declined = /^(pp|pa|vn)\.(.+)$/.exec(key);
+    if (declined) return `${formLabel(L, declined[1])}, ${formLabel({ pos: declined[1] === 'vn' ? 'noun' : 'adj' }, declined[2])}`;
     if (L.pos === 'noun') {
       const [num, cs] = key.split('.');
       return `${CASE_NAME[cs]} ${num === 'sg' ? 'singular' : 'plural'}`;
     }
     if (L.pos === 'pron') return CASE_NAME[key] || key;
     if (L.pos === 'adj') {
+      if (key === 'po') return 'after po, “in the … way”';
       const [slot, cs] = key.split('.');
       return `${CASE_NAME[cs]}, ${ADJ_SLOT_EN[slot]}`;
     }
@@ -390,9 +399,11 @@ const PL = (() => {
       if (key === 'pa') return 'active participle (-ący)';
       if (key === 'pp') return 'passive participle';
       if (key === 'ap') return 'adverbial participle (-ąc)';
+      if (key === 'imps') return 'impersonal past';
       const [t, p, g] = key.split('.');
       let tense = { pres: 'present', fut: 'future', past: 'past', cond: 'conditional', imp: 'imperative' }[t];
       if (t === 'pres' && L.asp === 'pf') tense = 'future (perfective)';
+      if (L.now) tense = 'present';
       let who = PERSON_EN[p] || p;
       if (t === 'imp') who = { '2sg': 'you', '1pl': "let's", '2pl': 'you (pl.)' }[p];
       if (p === '3sg' && g) who = { m: 'he', f: 'she', n: 'it' }[g];

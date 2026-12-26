@@ -131,7 +131,7 @@ PL.rules('prefixes', 'PFX', {
   'PFX:roz': { o: 10, f: 2, t: '*roz- / roze-*: apart; to many; un-',
     x: '**Apart**: *rozejść się* (split up), *rozbić* (smash), *rozłożyć* (spread out), *rozebrać się* (undress). **To many**: *rozdać* (hand out), *rozesłać* (send out). **Around**, in every direction: *rozglądać się* (look around). **Getting going**, with *się*: *rozpłakać się* (burst into tears), *rozpisać się* (write on and on). **Un-**: *rozmyślić się* (change one’s mind).' },
   'PFX:pod': { o: 11, f: 2, t: '*pod- / pode-*: under; up to; on the sly',
-    x: '**Under**: *podpisać* (sign), *poddać się* (give up), *podłożyć* (put under). **Up** from below: *podnieść* (lift), *podciągnąć* (pull up). **Up to** someone or something: *podejść* (walk up to), *podjechać* (pull up). And what is done under cover, **on the sly**: *podglądać* (spy on), *podrobić* (forge), *podprowadzić* (nick).' },
+    x: '**Under**: *podpisać* (sign), *poddać się* (give up), *podłożyć* (put under). **Up** from below: *podnieść* (lift), *podciągnąć* (pull up). **Up to** someone or something: *podejść* (walk up to), *podjechać* (drive up to). And what is done under cover, **on the sly**: *podglądać* (spy on), *podrobić* (forge), *podprowadzić* (nick).' },
   'PFX:nad': { o: 15, f: 1, t: '*nad- / nade-*: over; approaching; extra',
     x: '**Over**, on top: *nadpisać* (overwrite). **Approaching**: *nadejść* (come, of spring or news), *nadjechać* (come, of a bus). **Extra**, beyond the measure: *nadłożyć drogi* (take a longer way), *nadrobić* (catch up on). Careful: *nadać* (send a parcel) is not one of these. It is *na-dać*.' },
   'PFX:o': { o: 12, f: 2, t: '*o- / ob- / obe-*: around; all over',
@@ -139,8 +139,8 @@ PL.rules('prefixes', 'PFX', {
   'PFX:u': { o: 13, f: 2, t: '*u-*: away; done; managing it',
     x: '**Away**: *ujść* (escape), *ukryć* (hide), *upłynąć* (go by, of time). **Done**, so that the result stays: *umyć* (wash), *ugotować* (cook), *ułożyć* (arrange). **Managing it**: *udać się* (work out), *unieść* (manage to lift).' },
   'PFX:na': { o: 14, f: 2, t: '*na-*: onto; a lot; one’s fill',
-    x: '**Onto**: *nałożyć* (put on top), *nakryć* (cover, lay the table), *namówić* (talk into). **A lot**: *narobić* (make a mess), *nakupić* (buy loads). With *się*, **one’s fill**: *najeść się* (eat one’s fill), *napić się* (have a drink), *nagadać się* (talk one’s fill).' },
-  'PFX:wz': { o: 16, f: 1, t: '*wz- / ws- / w-*: up',
+    x: '**Onto**: *nałożyć* (put on top), *nakryć* (cover, lay the table), *namówić* (talk into). **A lot**: *narobić hałasu* (make a lot of noise), *nakupić* (buy loads). With *się*, **one’s fill**: *najeść się* (eat one’s fill), *nagadać się* (talk one’s fill); in *napić się* (have a drink) it has faded.' },
+  'PFX:wz': { o: 16, f: 1, t: '*wz- / ws- / wze- / wez- / w-*: up',
     x: '**Up**: *wzejść* (rise, of the sun), *wznieść* (raise), *wezbrać* (swell, of a river). In *wstać* (get up) it has worn down to *w-*. And *wschód*, the east, is where the sun goes up.' },
 });
 
@@ -150,7 +150,7 @@ PL.rules('prefixes', 'ASP', {
   'ASP:choice': { o: 4.5, f: 3, t: 'Which aspect? Ongoing vs done',
     x: '**Imperfective** for actions in progress, repeated or habitual, or talked about in general: *Codziennie czytam. Czytałem, kiedy zadzwoniłeś.* **Perfective** for one complete action with a result, and for single future events: *Przeczytałem całą książkę. Jutro to zrobię.*' },
   'ASP:ipf': { o: 7.5, f: 2, t: 'Back to imperfective: -ywać, -iwać, -ać',
-    x: 'Once a prefix has made a new perfective verb, a suffix gives it an imperfective partner with the same meaning: *podpisać → podpisywać, zapisać → zapisywać, oddać → oddawać, wstać → wstawać, zamówić → zamawiać* (o → a). Verbs of motion switch to their “regular” twin instead: *wyjść → wychodzić* (chodzić), *przynieść → przynosić* (nosić).' },
+    x: 'Once a prefix has made a new perfective verb, a suffix gives it an imperfective partner with the same meaning: *podpisać → podpisywać, zapisać → zapisywać, oddać → oddawać, wstać → wstawać, zamówić → zamawiać* (ó → a). Verbs of motion usually switch to their “regular” twin instead: *wyjść → wychodzić* (chodzić), *przynieść → przynosić* (nosić); but *wyjechać → wyjeżdżać*.' },
   'ASP:pairs': { o: 9.5, f: 2, t: 'Pairs from different roots: brać / wziąć',
     x: 'A few everyday aspect pairs are two unrelated words: *brać / wziąć* (take), *mówić / powiedzieć* (say), *widzieć / zobaczyć* (see), *oglądać / obejrzeć* (watch), *kłaść / położyć* (put).' },
   'ASP:sie': { o: 14.5, f: 1, t: 'Prefix + *się*: najeść się, wyspać się',

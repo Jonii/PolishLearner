@@ -50,6 +50,11 @@ PL.ITEMS.forEach(it => {
       warn(`${it.rule}: "${it.a}" is ${keys.join('/')} of ${it.lemma}, not ${tense} — ${txt}`);
     }
   }
+  // Other accepted answers have to be Polish too.
+  if (it.type === 'cloze' && it.hand) (it.alt || []).filter(a => !/ /.test(a)).forEach(a => {
+    PL.meet(a);
+    if (!PL.FORM_INDEX[PL.norm(a)] && !PL.LITTLE[PL.norm(a)] && !PL.PREP[PL.norm(a)]) warn(`${it.rule}: the accepted answer "${a}" is not a form the dictionary knows — ${txt}`);
+  });
   // Sentences need a translation.
   if ((it.type === 'cloze' || it.type === 'respond') && it.hand && !it.tr) warn(`${it.rule}: no translation — ${txt}`);
   // Leftover braces or doubled spaces.

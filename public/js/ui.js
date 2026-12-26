@@ -21,13 +21,13 @@ const UI = (() => {
 
   /* ── Words ── */
 
-  // A whole word in its colours.
-  const word = parts => `<span class="w" lang="pl">${parts.map(p => `<span class="${p.r}">${esc(p.t)}</span>`).join('')}</span>`;
+  // A whole word in its colours. gap: what stands between the parts, e.g. a place where a long word may break.
+  const word = (parts, gap = '') => `<span class="w" lang="pl">${parts.map(p => `<span class="${p.r}">${esc(p.t)}</span>`).join(gap)}</span>`;
 
   // The same word taken apart, each part above its meaning. An ending can be nothing at all
   // (książek: "of, plural"); then the empty place is what carries the meaning, so it is drawn.
   const apart = parts => `<span class="open" lang="pl">${parts.map(p => (p.t.trim() || p.g
-    ? `<span class="pt ${p.r}"><span class="t">${p.t ? esc(p.t.trim()) : '<i class="zero"></i>'}</span><span class="g" lang="en">${esc(p.g)}</span></span>` : '')).join('')}</span>`;
+    ? `<span class="pt ${p.r}"><span class="t">${p.t ? esc(p.t.trim()) : '<i class="zero"></i>'}</span><span class="g" lang="en">${p.g ? `<span>${esc(p.g)}</span>` : ''}</span></span>` : '')).join('')}</span>`;
 
   // Let a drawn word come apart: the parts start where the whole word had them and slide outwards.
   function comeApart(el) {
@@ -63,7 +63,7 @@ const UI = (() => {
 
   function cell(L, key, mark, extra = '') {
     const vals = L.forms && L.forms[key];
-    const html = vals ? vals.map(v => word(PL.parts(v, { lemma: L.lemma, key }))).join('<span class="or"> / </span>') : '<span class="none">–</span>';
+    const html = vals ? vals.map(v => word(PL.parts(v, { lemma: L.lemma, key }), L.pos === 'adj' ? '' : '<wbr>')).join('<span class="or"> / </span>') : '<span class="none">–</span>';
     return `<td${key === mark ? ' class="here"' : ''}>${html}${extra}</td>`;
   }
 
@@ -80,9 +80,23 @@ const UI = (() => {
 
   const pronTable = (L, mark) => table('pron', null, PL.CASES.filter(c => L.forms[c]).map(c => `<tr>${caseHead(c)}${cell(L, c, mark)}</tr>`));
 
+  const ADJ_HEAD = { m: 'masculine', f: 'feminine', n: 'neuter', v: 'men, plural', p: 'others, plural' };
+  const ADJ_SHORT = { m: 'm.', f: 'f.', n: 'n.', v: '<abbr title="plural, with at least one man">men</abbr>', p: '<abbr title="plural, women and things">pl.</abbr>' };
+  const slotsOf = L => PL.ADJ_SLOTS.filter(s => L.forms[`${s}.NOM`]);
   function adjTable(L, mark) {
-    return table('adj', [''].concat(['masculine', 'feminine', 'neuter', 'men, plural', 'others, plural']),
-      PL.CASES.slice(0, 6).map(c => `<tr>${caseHead(c)}${PL.ADJ_SLOTS.map(s => cell(L, `${s}.${c}`, mark)).join('')}</tr>`));
+    const slots = slotsOf(L);
+    return table('adj', [''].concat(slots.map(s => ADJ_HEAD[s])),
+      PL.CASES.slice(0, 6).map(c => `<tr>${caseHead(c)}${slots.map(s => cell(L, `${s}.${c}`, mark)).join('')}</tr>`));
+  }
+
+  // Five columns do not fit a phone, but the endings do: "-ego replaces the -y". null: this one is not that regular.
+  function adjShort(L) {
+    const stem = L.lemma.replace(/[yi]$/, ''), men = (L.forms['v.NOM'] || [''])[0];
+    if (stem === L.lemma || Object.entries(L.forms).some(([k, vals]) => PL.ADJ_SLOTS.includes(k[0]) && k !== 'v.NOM' && vals.some(v => !v.startsWith(stem)))) return null;
+    const end = v => (v.startsWith(stem) ? `<span class="end">-${esc(v.slice(stem.length))}</span>` : '*');
+    return `<p class="soft">Each ending stands where <span class="end pl" lang="pl">-${esc(L.lemma.slice(stem.length))}</span> does.${men.startsWith(stem) ? '' : ` *About men the word changes: <span class="pl" lang="pl">${esc(men)}</span>.`}</p>
+      ${table('adj ends-only', [''].concat(slotsOf(L).map(s => ADJ_SHORT[s])),
+    PL.CASES.slice(0, 6).map(c => `<tr>${caseHead(c)}${slotsOf(L).map(s => `<td lang="pl">${(L.forms[`${s}.${c}`] || []).map(end).join('<br>')}</td>`).join('')}</tr>`))}`;
   }
 
   // The endings alone, for the narrow margin: every adjective shares them.
@@ -94,7 +108,7 @@ const UI = (() => {
       });
       return `<td${key === mark ? ' class="here"' : ''} lang="pl">${all.join('<br>')}</td>`;
     };
-    return table('adj ends-only', ['', 'm.', 'f.', 'n.', '<abbr title="plural, with at least one man">men</abbr>', '<abbr title="plural, women and things">pl.</abbr>'],
+    return table('adj ends-only', [''].concat(PL.ADJ_SLOTS.map(s => ADJ_SHORT[s])),
       PL.CASES.slice(0, 6).map(c => `<tr>${caseHead(c)}${PL.ADJ_SLOTS.map(s => end(`${s}.${c}`)).join('')}</tr>`));
   }
 
@@ -121,7 +135,8 @@ const UI = (() => {
   }
 
   const TENSES = [['pres', 'Present'], ['imp', 'Imperative'], ['past', 'Past'], ['cond', 'Conditional'], ['fut', 'Future']];
-  const tenseName = (L, t) => (t === 'pres' && L.asp === 'pf' ? 'Future' : TENSES.find(x => x[0] === t)[1]);
+  // Perfective verbs have no present: their "present" endings speak of the future. powinien is the other way round.
+  const tenseName = (L, t) => (L.now ? 'Present' : t === 'pres' && L.asp === 'pf' ? 'Future' : TENSES.find(x => x[0] === t)[1]);
 
   function verbTables(L) {
     const has = t => Object.keys(L.forms).some(k => k.startsWith(`${t}.`));
@@ -136,7 +151,8 @@ const UI = (() => {
     if (L.pos === 'pron') return pronTable(L);
     if (L.pos === 'verb') return verbTables(L);
     const extra = [L.comp && `more: ${link(L.comp)}`, L.sup && `most: <span lang="pl" class="pl">${esc(L.sup)}</span>`, L.adv && `adverb: <span lang="pl" class="pl">${esc(L.adv)}</span>`].filter(Boolean);
-    return adjTable(L) + (extra.length ? `<p class="soft">${cap(extra.join(', '))}</p>` : '');
+    const short = adjShort(L);
+    return (short ? `<div class="wide-only">${adjTable(L)}</div><div class="phone-only">${short}</div>` : adjTable(L)) + (extra.length ? `<p class="soft">${cap(extra.join(', '))}</p>` : '');
   }
 
   // The part of it that matters for one form, narrow enough for the margin.
