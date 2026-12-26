@@ -64,20 +64,22 @@ const UI = (() => {
     if (r.kind === 'little' || (L && L.pos === 'pron')) {
       // ktoś, potem: a word in several pieces means more than the first of them
       const parts = PL.readingParts(x, r).filter(p => p.r !== 'end');
-      return parts.length < 2 ? parts[0].g : r.kind === 'little' ? PL.gloss1(r.m) : PL.pronounGloss(L, r.key);
+      return parts.length < 2 ? parts[0].g : r.kind === 'little' ? PL.gloss1(r.m) : PL.pronounGloss(L, x.had && x.had.gov && r.key !== 'NOM' ? 'ACC' : r.key);
     }
     return PL.glossIn(r.m, said) || (r.m ? r.m.replace(/[()]/g, '') : '');
   }
 
   // The word in its colours, what it means, and what its endings say. lead, tail: the punctuation around it (PL.flow).
   function read(x, said, lead = '', tail = '') {
-    const parts = PL.readingParts(x), ends = atOnce(parts.filter(p => p.r === 'end' && p.g && p.g !== 'to').map(p => p.g));
+    const parts = PL.readingParts(x), made = { pp: '-ed', pa: '-ing', vn: '-ing', ap: 'while …-ing' }[(x.readings[0].key || '').split('.')[0]];
+    const ends = [made, atOnce(parts.filter(p => p.r === 'end' && p.g && p.g !== 'to').map(p => p.g))].filter(Boolean).join(', ');
     return `<span class="big">${esc(lead)}${word(parts)}${esc(tail)}</span><span class="g" lang="en">${esc(meaning(x, said)) || '?'}</span><span class="g end" lang="en">${esc(ends)}</span>`;
   }
 
   // The endings of a verb form as one phrase: past, he, I → past: I (a man); past, she, would, I → I would (a woman).
-  const SEX = { he: ' (a man)', she: ' (a woman)', 'no men': ' (no men)' };
+  const SEX = { he: ' (a man)', she: ' (a woman)', 'no men': ' (no men)' }, PERSONAL = { ...SEX, men: '' };
   function atOnce(list) {
+    if (list.length === 2 && list[0] in PERSONAL) return `${list[1]}${PERSONAL[list[0]]}`;      // powinieneś: you (a man)
     if (list[0] !== 'past') return list.join(', ');
     const rest = list.slice(1).filter(g => g !== 'would'), who = rest[rest.length - 1] || '', sex = rest.length > 1 ? SEX[rest[0]] || '' : '';
     return list.includes('would') || /would$/.test(who) ? `${who.replace(/ would$/, '')} would${sex}` : `past: ${who}${sex}`;
@@ -270,7 +272,7 @@ const UI = (() => {
   // Words with their meanings; `now` marks the one the card is about.
   const words = (members, now) => `<table class="words"><tbody>${members.map(m => `<tr${m === now ? ' class="here"' : ''}><th scope="row">${link(m.w, member(m))}</th><td>${m.fi ? `${md(`_${m.fi}_`)}, ` : ''}${esc(PL.brief(m.m))}</td></tr>`).join('')}</tbody></table>`;
 
-  const phrases = (list, now) => `<table class="words phrases"><tbody>${list.map(p => `<tr${p === now ? ' class="here"' : ''}><th scope="row" lang="pl">${esc(p.pl)}</th><td>${esc(p.en)}${p.lit ? `<small>literally: ${esc(p.lit)}</small>` : ''}</td></tr>`).join('')}</tbody></table>`;
+  const phrases = (list, now) => `<table class="words phrases"><tbody>${list.map(p => `<tr${p === now ? ' class="here"' : ''}><th scope="row" lang="pl">${esc(p.pl)}</th><td>${esc(p.en)}${p.lit ? `<small>literally: ${esc(p.lit)}</small>` : ''}${p.fi && SRS.state.prefs.finnish ? `<small>in Finnish: ${md(p.fi)}</small>` : ''}</td></tr>`).join('')}</tbody></table>`;
 
   // How Finnish does it (data/finnish.js). Nothing for those who have switched it off, and nothing beside
   // a card that it would give away.

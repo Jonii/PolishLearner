@@ -98,9 +98,13 @@ const Apart = (() => {
   }
 
   function draw(keep) {
-    $('reading').innerHTML = PL.flow(result.tokens).map(({ x, i, lead, tail, turn }) => {
-      const ph = result.phrases.find(p => p.from === x);
-      return `${turn ? '<span class="turn"></span>' : ''}${ph ? `<span class="phrase-note"><span class="pl" lang="pl">${esc(ph.phrase.pl.toLocaleLowerCase('pl').replace(/[.!?…]+$/, ''))}</span> ${esc(ph.phrase.en)}</span>` : ''}<button type="button" class="tok${x.readings[0].sure ? '' : ' unsure'}${result.odd.some(f => f.x === x) ? ' odd' : ''}" data-i="${i}">${UI.read(x, english(i), lead, tail)}</button>${translated(x)}`;
+    const flow = PL.flow(result.tokens);
+    let met = [];      // the expressions of a sentence, explained below it: first its words, then what they mean together
+    $('reading').innerHTML = flow.map(({ x, i, lead, tail, turn }, n) => {
+      met.push(...result.phrases.filter(p => p.from === x));
+      const next = flow[n + 1], notes = !next || next.turn || /[.!?…]/.test(tail) ? met : [], kind = [x.readings[0].sure ? '' : ' unsure', inPhrases(result, x).length ? ' tied' : '', result.odd.some(f => f.x === x) ? ' odd' : ''].join('');
+      if (notes.length) met = [];
+      return `${turn ? '<span class="turn"></span>' : ''}<button type="button" class="tok${kind}" data-i="${i}">${UI.read(x, english(i), lead, tail)}</button>${notes.length ? `<ul class="plain expressions">${notes.map(p => `<li>${expression(p)}</li>`).join('')}</ul>` : ''}${translated(x)}`;
     }).join('');
     drawOdd();
     drawRules();
@@ -108,6 +112,15 @@ const Apart = (() => {
     // Open on what may be wrong, or else on a word with something to see.
     const first = [x => result.odd.length && x === result.odd[0].x, x => PL.readingParts(x).length > 2, () => true].map(test => result.tokens.findIndex(x => x.readings && test(x))).find(i => i >= 0);
     pick(first == null ? -1 : first, true);
+  }
+
+  // zwrócić uwagę (na coś): to pay attention to, notice
+  const expression = ({ phrase: p }) => `<span class="pl" lang="pl">${esc(p.pl.toLocaleLowerCase('pl').replace(/[.!?…]+$/, ''))}</span> ${esc(p.en)}${p.lit ? ` <span class="lit">literally ‘${esc(p.lit)}’</span>` : ''}`;
+
+  // The expressions a word is part of, whether their words stand together or apart.
+  function inPhrases(res, x) {
+    const at = y => res.tokens.indexOf(y);
+    return res.phrases.filter(p => (p.words ? p.words.includes(x) : at(p.from) <= at(x) && at(x) <= at(p.to)));
   }
 
   const translated = x => { const t = (result.translations || []).find(y => y.after === x); return t ? `<p class="whole" lang="en">${esc(t.en)}</p>` : ''; };
@@ -251,8 +264,8 @@ const Apart = (() => {
 
   // Everything there is to say about one word of an analysed text.
   function panel(res, x) {
-    const [r, ...others] = x.readings, odd = (res.odd || []).find(f => f.x === x);
-    return `<section><div class="big-word">${UI.apart(PL.readingParts(x))}</div>${odd ? `<p class="odd-note">${nudge(odd)}</p>` : ''}${about(res, x, r)}${cardOf(res, x) ? '<div><button class="quiet" type="button" data-keep>Keep the sentence as a card</button></div>' : ''}</section>
+    const [r, ...others] = x.readings, odd = (res.odd || []).find(f => f.x === x), whole = inPhrases(res, x);
+    return `${whole.length ? `<section class="whole-phrase"><h2>Part of an expression</h2>${whole.map(p => `<p>${expression(p)}${p.phrase.fi && SRS.state.prefs.finnish ? `<br><span class="soft">In Finnish: ${md(p.phrase.fi)}</span>` : ''}</p>`).join('')}</section>` : ''}<section><div class="big-word">${UI.apart(PL.readingParts(x))}</div>${odd ? `<p class="odd-note">${nudge(odd)}</p>` : ''}${about(res, x, r)}${cardOf(res, x) ? '<div><button class="quiet" type="button" data-keep>Keep the sentence as a card</button></div>' : ''}</section>
       ${others.length && r.sure ? `<section><h2>It could also be</h2><ul class="plain">${dedupe(others, r).slice(0, 5).map(o => `<li>${label(o)}</li>`).join('')}</ul></section>` : ''}`;
   }
 

@@ -29,7 +29,7 @@ PL.nest({
   m: [
     ['iść', 'iść', 'to go (on foot), walk (now, one way)', null, null, { pos: 'v' }],
     ['chodzić', 'chodz|-ić', 'to go (regularly), walk around', null, null],
-    ['wyjść', 'wy-|jść', 'to go out, leave', 'PFX:wy', 'iść', { p: 'out', s: 'go out', ipf: 'wychodzić',
+    ['wyjść', 'wy-|jść', 'to go out, leave; to come out (a book, a film)', 'PFX:wy', 'iść', { p: 'out', s: 'go out', ipf: 'wychodzić',
       ex: [['Wczoraj {wyszłam} z domu o siódmej.', 'Yesterday I (f.) left home at seven.']] }],
     ['wejść', 'we-|jść', 'to go in, enter', 'PFX:w', 'iść', { p: 'in', ipf: 'wchodzić', ex: [['Proszę {wejść|wchodzić}!', 'Please come in!']] }],
     ['przyjść', 'przy-|jść', 'to come, arrive (on foot)', 'PFX:przy', 'iść', { p: 'arriving', ipf: 'przychodzić',

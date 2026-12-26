@@ -420,7 +420,10 @@ a.tok { color: inherit; text-decoration: none; }
 #odd { margin-top: 26px; }
 #odd h2 { font-size: 22px; }
 .turn { flex-basis: 100%; }
-.phrase-note { flex-basis: 100%; }
+.tok.tied .w { text-decoration: underline 1.5px var(--soft); text-underline-offset: .24em; }
+.expressions { flex-basis: 100%; margin: -4px 0 16px 7px; }
+.expressions .lit, .whole-phrase .lit { color: var(--soft); }
+.whole-phrase { padding-bottom: 4px; }
 .big-word { margin-bottom: 14px; font: 500 34px/1.25 var(--polish); }
 h1.big-word { font-size: 50px; }
 .margin .plain li, .at-work .plain li { margin-bottom: 8px; }

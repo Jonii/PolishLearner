@@ -36,6 +36,11 @@
     return out;
   }
 
+  // Wrong answers for a phrase come from phrases of other kinds; for a picture (kupić kota w worku) from the other
+  // pictures, which would stand out anywhere else.
+  const PICTURES = 'SW:idiom';
+  const otherPhrases = (it, en) => PL.PHRASES.filter(p => (it.rule === PICTURES ? p.rule === PICTURES && p !== it.phrase : p.rule !== it.rule && p.rule !== PICTURES) && unlike(p.en, en));
+
   // Returns the options (answer included, shuffled) for an item, or null.
   function optionsFor(it) {
     const n = 3;
@@ -63,8 +68,7 @@
       wrong = decodeDistractors(it, n);
       if (it.trap) wrong = [it.trap].concat(wrong.slice(0, n - 1));      // what the word looks like: aktualny is not ‘actual’
     } else if (it.type === 'meaning') {
-      const pool = PL.PHRASES.filter(p => p.rule !== it.rule && unlike(p.en, it.a)).map(p => p.en);
-      wrong = pickDistinct(pool, n, answers);
+      wrong = pickDistinct(otherPhrases(it, it.a).map(p => p.en), n, answers);
     } else if (it.type === 'cloze') {
       wrong = clozeDistractors(it, n);
     } else if (it.type === 'build' && it.ipf) {
@@ -106,9 +110,7 @@
         wrong = wrong.concat(pickDistinct(more, n - wrong.length, answers.concat(wrong, [it.word])));
       }
     } else if (it.type === 'say') {
-      const pool = it.opts && it.opts.length ? it.opts
-        : PL.PHRASES.filter(p => p.rule !== it.rule && unlike(p.en, it.tr)).map(p => p.pl);
-      wrong = pickDistinct(pool, n, answers);
+      wrong = pickDistinct(it.opts && it.opts.length ? it.opts : otherPhrases(it, it.tr).map(p => p.pl), n, answers);
     }
     if (!wrong.length) return null;
     // An answer that starts the sentence is capitalised; the wrong options must be too.

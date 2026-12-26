@@ -1169,7 +1169,7 @@ PL.nest({
     ['prawda', 'praw|-da', 'truth', null, 'prawy', { n: 'At the end of a sentence it asks for a yes: *Ładnie tu, prawda?* (It’s nice here, isn’t it?)' }],
     ['prawnik', 'praw|-nik', 'lawyer', 'SFX:nik', 'prawo', {
       ex: [['Muszę porozmawiać z {prawnikiem|adwokatem}.', 'I need to talk to a lawyer.']] }],
-    ['poprawić', 'po-|praw|-ić', 'to correct, improve', 'PFX:po', 'prawić', { p: 'done', ipf: 'poprawiać',
+    ['poprawić', 'po-|praw|-ić', 'to improve; to correct', 'PFX:po', 'prawić', { p: 'done', ipf: 'poprawiać',
       ex: [['Proszę {poprawić|naprawić} te błędy.', 'Please correct these mistakes.']] }],
     ['naprawić', 'na-|praw|-ić', 'to repair, fix', 'PFX:na', 'prawić', { p: 'done', lit: 'put right', ipf: 'naprawiać',
       ex: [['Kto {naprawi|zreperuje} kran?', 'Who will fix the tap?']] }],
@@ -1188,7 +1188,7 @@ PL.nest({
       ex: [['Chcę {oprawić} to zdjęcie.', 'I want to have this photo framed.']] }],
     ['przeprawić się', 'prze-|praw|-ić', 'to get across (a river)', 'PFX:prze', 'prawić', { p: 'across', s: 'get across', ipf: 'przeprawiać się',
       ex: [['{Przeprawili} się przez rzekę.', 'They got across the river.']] }],
-    ['wprawić', 'w-|praw|-ić', 'to fit in (a window pane); to put (into a mood)', 'PFX:w', 'prawić', { p: 'in', s: 'fix in', ipf: 'wprawiać' }],
+    ['wprawić', 'w-|praw|-ić', 'to put (into a mood, a state); to fit in (a window pane)', 'PFX:w', 'prawić', { p: 'in', s: 'fix in', ipf: 'wprawiać' }],
     ['uprawiać', 'u-|praw|-iać', 'to grow (crops); to practise (a sport)', 'PFX:u', null, { p: 'into shape', asp: 'impf', s: 'grow; practise', lit: 'put (the land) into shape',
       ex: [['Czy {uprawiasz} jakiś sport?', 'Do you do any sport?']] }],
     ['poprawny', 'po-|praw|-ny', 'correct', 'ADJ:ny', 'poprawić', {

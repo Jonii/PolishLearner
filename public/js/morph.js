@@ -102,8 +102,8 @@
   };
   // "men": a group with at least one man in it
   const TAIL_GLOSS = { m: 'I', ś: 'you', śmy: 'we', ście: 'you all', by: 'would', a: 'she', e: 'he', o: 'it', i: 'men', y: 'no men' };
-  const WHO = { '1sg': 'I', '2sg': 'you', '3sg': 'he, she', '1pl': 'we', '2pl': 'you all', '3pl': 'they' };
-  const WHO_WILL = { '1sg': 'I’ll', '2sg': 'you’ll', '3sg': 'he’ll, she’ll', '1pl': 'we’ll', '2pl': 'you’ll all', '3pl': 'they’ll' };
+  const WHO = { '1sg': 'I', '2sg': 'you', '3sg': 'he, she, it', '1pl': 'we', '2pl': 'you all', '3pl': 'they' };
+  const WHO_WILL = { '1sg': 'I’ll', '2sg': 'you’ll', '3sg': 'he, she, it will', '1pl': 'we’ll', '2pl': 'you’ll all', '3pl': 'they’ll' };
 
   // Is this an "again and again" verb in -ywać / -iwać built on another verb (pisywać ← pisać)?
   // Returns the root, or ''. Not pływać, bywać: there the -yw- is part of the root.
@@ -254,7 +254,7 @@
   function caseGloss(L, key, ctx) {
     const [num, cs] = L.pos === 'pron' ? ['', key] : key.split('.');
     const g = ctx.eg || CASE_GLOSS[cs] || '';
-    if (L.pos === 'adj') return [SLOT_GLOSS[num], g].filter(Boolean).join(', ');
+    if (L.pos === 'adj') return [num === 'v' && !/NOM|ACC|VOC/.test(cs) ? 'plural' : SLOT_GLOSS[num], g].filter(Boolean).join(', ');      // młodych: men or not
     if (num === 'pl') return g ? `${g}, plural` : 'plural';
     return g;
   }
@@ -334,7 +334,8 @@
 
   /* ── The main entry ── */
 
-  // ctx: { lemma, key, nest, member, eg (what the case ending means in this sentence) }
+  // ctx: { lemma, key, nest, member, eg (what the case ending means in this sentence), held (a preposition stands before it),
+  // moved (the person of będę or żebyś, where the time and the person are said by another word) }
   function parts(form, ctx = {}) {
     if (/ się$/i.test(form)) return parts(form.slice(0, -4), ctx).concat({ t: form.slice(-4), r: 'root', g: 'self' });
     const L = ctx.lemma ? PL.LEX[bare(ctx.lemma)] || PL.LEX[ctx.lemma] : null;
@@ -356,9 +357,9 @@
     else if (L && L.forms) {
       const key = ctx.key || (PL.keysOf(L.lemma, form)[0] || null);
       if (key) {
-        if (L.pos === 'verb') out = verbParts(L, key, form, home, mem);
+        if (L.pos === 'verb') out = verbParts(L, key, form, home, mem, ctx.moved);
         else if (L.pos === 'noun' || L.pos === 'adj') out = nominalParts(L, key, form, home, mem, ctx);
-        else out = (L.num && numberParts(L, key, form, mem, ctx)) || [{ t: form, r: 'root', g: pronounGloss(L, key) }];
+        else out = (L.num && numberParts(L, key, form, mem, ctx)) || [{ t: form, r: 'root', g: pronounGloss(L, ctx.held && key !== 'NOM' ? 'ACC' : key) }];
       }
     }
     if (!out && mem) out = memberForm(form, mem, home, ctx);
@@ -445,7 +446,7 @@
     return out;
   }
 
-  function verbParts(L, key, form, home, mem) {
+  function verbParts(L, key, form, home, mem, moved) {
     const { pre, rest } = peel(form, L);
     const B = pre.length ? plainVerb(L) : L;
     const plain = pre.length ? stripKnown(B) : bare(B.lemma);
@@ -471,7 +472,8 @@
       stem(rest.slice(0, rest.length - tail.join('').length));
       tail.forEach((x, i) => {
         const alone = i === tail.length - 1 && person[0] === '3';      // no person ending: he / they
-        if (i === 0) end(x, tail.length === 1 ? 'past: he' : 'past');
+        if (moved) end(x, i < tail.length - 1 ? '' : (moved === '3' ? { m: 'he', f: 'she', n: 'it', v: 'they (men)', p: 'they (no men)' } : { m: 'a man', f: 'a woman', n: '', v: 'men', p: 'no men' })[who.slice(-1)]);
+        else if (i === 0) end(x, tail.length === 1 ? 'past: he' : 'past');
         else if (x === 'by') end(x, who === '3sg.m' ? 'he would' : who.startsWith('3pl') ? 'they would' : 'would');
         else end(x, alone && who === '3pl.v' ? 'they (men)' : alone && who === '3pl.p' ? 'they (no men)' : TAIL_GLOSS[x]);
       });
@@ -492,7 +494,7 @@
     if (t === 'inf') { stem(rest.slice(0, -1)); end(rest.slice(-1), 'to'); return out; }
     if (t === 'imps') {       // zamknię|t|o: closed, by somebody
       const m = /(on|n|t)o$/.exec(rest);
-      if (m) { stem(rest.slice(0, -m[0].length)); out.push({ t: m[1], r: 'sfx', g: '…-ed' }); end('o', 'by someone'); } else stem(rest);
+      if (m) { stem(rest.slice(0, -m[0].length)); out.push({ t: m[1], r: 'sfx', g: '…-ed' }); end('o', 'past, by someone'); } else stem(rest);
       return out;
     }
     // verbal noun and participles: czyta|ni|e, zrobi|on|y, czytaj|ąc|y, czytaj|ąc

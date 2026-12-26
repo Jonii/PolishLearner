@@ -48,6 +48,8 @@ LIKE = {'lew': 'lwa', 'bal': 'balu', 'marsz': 'marszu', 'Małopolska': 'Małopol
 # SGJP's headword, where people use another form as the dictionary form.
 UNDER = {'przysiąc': 'przysięgnąć'}
 TAGS = {'noun': 'subst', 'verb': VERB, 'adj': 'adj', 'adv': 'adv', 'num': 'num', 'prep': 'prep'}
+# but these come second: moreli, pomarańczy
+SECOND = {'morel', 'pomarańcz', 'susz', 'col', 'kol'}
 warnings = []
 
 
@@ -85,9 +87,13 @@ def entries(word, kind):
     return max(by.values(), key=lambda v: sum(fr(f) for f in {x[0] for x in v}))
 
 
-def pick(forms, limit=2):
+def pick(forms, limit=2, word=''):
     """The usual form first, then a real alternative if there is one."""
     plain = [f for f, t, labels in forms if not any(m in l for l in labels for m in MARKED[t.startswith('subst:pl:gen'):])]
+    # fal, not fali: "char." is the genitive plural that looks like no other form, and with feminine nouns the usual one
+    own = [f for f, t, labels in forms if t.startswith('subst:pl:gen:f') and any('char' in l for l in labels) and f not in SECOND]
+    if own and plain and re.search('^[^A-Z].*la$', word):
+        return list(dict.fromkeys(own + plain))[:limit]
     cand = list(dict.fromkeys(plain or [f for f, _, _ in forms]))
     if not cand:
         return []
@@ -123,7 +129,7 @@ def noun(word, es, want=None):
         # ogórek: the usual ogórka first, then ogórek, which people also say. By frequency alone the
         # second would win, because it is the dictionary form too.
         mine = pick([e for e in here if want in e[1].split(':')]) if want in ('m2', 'm3') else []
-        return list(dict.fromkeys(mine + pick(here)))[:2] if mine else pick(here)
+        return list(dict.fromkeys(mine + pick(here)))[:2] if mine else pick(here, word=word)
 
     rows = [[forms(num, c) for c in CASES] for num in ('sg', 'pl')]
     cells = rows[0] + rows[1]

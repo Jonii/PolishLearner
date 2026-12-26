@@ -116,12 +116,12 @@
   const PAST = { m: 'I', ś: 'you', śmy: 'we', ście: 'you all' };
   const SHAPES = [
     ['v', /^(.{2,}?)(ł|l)(a|o|i|y)?(by)(m|śmy|ś|ście)?$/, 5, g => [[g[2], 'past'], g[3] && [g[3], { a: 'she', o: 'it', i: 'men', y: 'no men' }[g[3]]], ['by', 'would'], g[5] && [g[5], PAST[g[5]]]]],
-    ['v', /^(.{2,}?)(ł|l)(a|i|y)(m|śmy|ś|ście)$/, 5, g => [[g[2], 'past'], [g[3], { a: 'she', i: 'men', y: 'no men' }[g[3]]], [g[4], PAST[g[4]]]]],
+    ['v', /^(.{2,}?)(?=ła[mś]$|(?:ły|li)(?:śmy|ście)$)(ł|l)(a|i|y)(m|śmy|ś|ście)$/, 5, g => [[g[2], 'past'], [g[3], { a: 'she', i: 'men', y: 'no men' }[g[3]]], [g[4], PAST[g[4]]]]],
     ['v', /^(.*[aeiouyąęó])(ł)(e)(m|ś)$/, 3, g => [['ł', 'past'], ['e', 'he'], [g[4], PAST[g[4]]]]],
     ['v', /^(.*[aeiyąęu])(ł)(a|o)?$/, 2.2, g => [['ł', g[3] ? 'past' : 'past: he'], g[3] && [g[3], { a: 'she', o: 'it' }[g[3]]]]],
     ['v', /^(.*[aeiyąęu])(l)(i)$/, 2.2, () => [['l', 'past'], ['i', 'they (men)']]],
     ['v', /^(.*[aeiyąęu])(ł)(y)$/, 1.8, () => [['ł', 'past'], ['y', 'they (no men)']]],
-    ['v', /^(.{2,})(uj)(ę|ą|e|esz|emy|ecie)$/, 4, g => [[g[2], '(verb)', 'sfx'], [g[3], { ę: 'I', ą: 'they', e: 'he, she', esz: 'you', emy: 'we', ecie: 'you all' }[g[3]]]]],
+    ['v', /^(.{2,})(uj)(ę|ą|e|esz|emy|ecie)$/, 4, g => [[g[2], '(verb)', 'sfx'], [g[3], { ę: 'I', ą: 'they', e: 'he, she, it', esz: 'you', emy: 'we', ecie: 'you all' }[g[3]]]]],
     ['v', /^(.{2,})(owa)(ć)$/, 5, () => [['owa', '(verb)', 'sfx'], ['ć', 'to']]],
     ['v', /^(.{2,}[aeiyąu])(ć)$/, 3, () => [['ć', 'to']]],
     ['v', /^(.{2,}(?:aj|[^aeiouyąęó]ij|yj))(cie|my)$/, 4, g => [[g[2], g[2] === 'my' ? 'let’s' : 'you all!']]],
@@ -178,6 +178,9 @@
   const finite = r => isVerb(r) && /^(pres|past|fut|cond)\./.test(r.key || '');
   // After these, w and na say "into, onto" (accusative); elsewhere they say "in, on" (locative).
   const MOVES = /(iść|jść|chodzić|jechać|jeżdżać|jeździć|nieść|nosić|wieźć|wozić|biec|biegać|lecieć|latać|latywać|płynąć|pływać|łożyć|kłaść|kładać|stawić|stawiać|siąść|siadać|wracać|wrócić|prowadzić|prowadzać|słać|syłać|rzucić|rzucać|wspinać|spieszyć)( się)?$/;
+  // What an infinitive goes with, and what turns "please" into "I ask": proszę o kawę, proszę go.
+  const MODAL = /^(móc|musieć|chcieć|woleć|umieć|potrafić|zacząć|zaczynać|przestać|przestawać|powinien|zamierzać|próbować|spróbować|lubić|wypadać|wystarczyć|wystarczać|udać|zdążyć|boleć|pozwolić|pozwalać|kazać|pomóc|pomagać)$/;
+  const ASKED_FOR = /^(o|cię|ciebie|go|ją|was|ich|jego)$/;
   // What lets a second verb into a clause: czyta i pisze.
   const JOINS = /^(i|a|oraz|lub|albo|ani|czy|ale|że|bo|jak|gdy|co|kto|gdzie|kiedy|jeśli|to|niech)$/;
   const next = (words, i) => (words[i + 1] && !words[i + 1].breaks ? words[i + 1] : null);
@@ -314,8 +317,16 @@
       || (x.readings.some(r => r.pos === 'noun') && nouns.every(n => caseIn(n) === 'GEN'));
   }
 
+  const AND = /^(i|oraz|lub|albo|ani)$/, HIM = /^(on|ona|ono|oni|one)$/;
+
   // Pronouns that own nothing: dla mnie czasu is no "time of me".
   const SELF = /^(ja|ty|on|ona|ono|my|wy|oni|one|siebie|się)$/;
+
+  // zwrócić na to uwagę, nie mieć na to czasu: *to* does not go with the noun after it. It was all that the preposition had.
+  function byItself(prev, x) {
+    return !!prev && /^(to|tego|temu|tym|co|czego|czym)$/.test(PL.norm(prev.t)) && !!prev.had.gov && x.readings.some(r => r.pos === 'noun')
+      && !x.readings.some(r => r.pos === 'noun' && prev.readings.some(a => a.pos === 'adj' && (a.slot || a.key) === `${slotFor(r)}.${caseIn(r)}`));
+  }
 
   function score(words) {
     markSoleVerbs(words);
@@ -325,11 +336,13 @@
     words.forEach((x, i) => {
       const k = PL.norm(x.t), prev = x.breaks ? null : words[i - 1], nextUp = next(words, i);
       if (x.breaks) { gov = verb = null; name = ''; asks = []; be = none = negated = subject = alone = object = false; }
+      if (gov && byItself(prev, x) && verb && !object && PL.takesObject(verb.readings[0].word || '') && x.readings.some(r => r.pos === 'noun' && caseIn(r) === (negated ? 'GEN' : 'ACC'))) gov = null;
       const many = prev && (MANY.test(PL.norm(prev.t)) || isNumber(prev.readings[0])) ? prev : null;
       const few = prev && isFew(prev.readings[0]) ? prev : null;
       // centrum miasta. But in: nie widzę w lodówce mleka, the milk is what I don't see
       const denied = negated && !object && prev && prev.had.gov && !prev.had.gov.own.length && !!verb.readings[0].word && (none || (PL.takesObject(verb.readings[0].word) && !wantsObject(asks)));
       const ofNoun = prev && prev.noun && !denied && caseIn(prev.readings[0]) !== 'DAT';
+      const joined = prev && AND.test(PL.norm(prev.t)) && words[i - 2] && nominal(words[i - 2].readings[0]) && words[i - 2].readings[0].pos !== 'adj' ? words[i - 2] : null;
       x.had = { gov, verb, name, asks, be, none, negated, many, ofNoun };
       x.readings.forEach(r => {
         const c = caseIn(r), cell = r.slot || r.key || '';
@@ -337,11 +350,12 @@
         if (r.fixed) s += heldBy(x, nextUp) ? -6 : 6;
         if (/^vn/.test(r.key || '')) s -= 0.6;      // spotkanie: a meeting, before "the act of meeting"
         // jej mąż: her husband; widzę ją / nie widzę jej: her, a pronoun
-        if (r.kind === 'little' && POSSESSIVE.test(k)) s += nextUp && nextUp.readings.some(nominal) ? 3 : -3;
+        // na jego film: "him" would be niego there
+        if (r.kind === 'little' && POSSESSIVE.test(k)) s += prev && prev.readings[0].kind === 'prep' ? 7 : nextUp && nextUp.readings.some(nominal) ? 3 : -3;
         if (nominal(r) && isCase(c)) {
           s += PRIOR[c] - (/^vn\.pl/.test(r.key || '') ? 1.5 : cell.startsWith('pl') ? 0.15 : 0);
           if (gov) {
-            s += gov.cases.includes(c) ? 4 : -3;
+            s += gov.cases.includes(c) || (c === 'GEN' && gov.word === 'za' && ERA.test(r.word || '')) ? 4 : -3;
             if (gov.own.length) s += gov.own.includes(c) ? 3 : 0;                                                          // Czekaj na mnie.
             else if (c === 'LOC' && gov.cases.includes('ACC') && !(verb && MOVES.test(verb.readings[0].word || ''))) s += 1.5;      // w centrum
           }
@@ -358,13 +372,20 @@
           }
           if (few && r.pos !== 'pron') s += /^p[l]?\.|^v\./.test(cell) && c === caseIn(few.readings[0]) ? 3 : -1;      // dwa koła
           if (many && c === 'GEN') s += 3 + (/^pl?\./.test(cell) ? 0.5 : 0);
-          if (r.word === 'ten' && cell === 'v.NOM' && !(nextUp && nextUp.readings.some(nominal))) s -= 4;     // ci: to you
+          if (r.word === 'ten' && cell === 'v.NOM' && !(nextUp && nextUp.readings.some(y => /^(pl|v)\.NOM$/.test(y.slot || y.key || '')))) s -= 4;     // ci: to you
+          if (k === 'nie' && !(prev && prev.readings[0].kind === 'prep')) s -= 8;                               // "them" only right after a preposition
+          if (k === 'mamy' && !gov && !none && !ofNoun) s -= prev && PL.norm(prev.t) === 'nie' ? 6 : nextUp && PL.norm(nextUp.t) === 'nie' ? 0 : 1.5;      // we have, more often than “of Mum”; but: Mamy nie ma
+          if (gov && HIM.test(r.word || '') && k[0] !== 'n') s -= 8;                                           // na jego film: “him” would be niego there
+          if (joined && r.pos !== 'adj' && c === caseIn(joined.readings[0])) s += 1.5;                           // psów i ludzi
+          if (c === 'NOM' && prev && PL.norm(prev.t) === 'jak' && r.pos === 'noun') s += 1;                      // jak gnój na polu
           if (cell === 'sg.VOC' && nextUp && nextUp.readings.every(y => /VOC|LOC/.test(caseIn(y)))) s += 5;     // panie doktorze
           if (r.word === 'ono' && c === 'ACC') s -= 0.3;                                                        // je: them, more often than it
           if (verb && c === 'NOM') s -= mismatch(verb.readings[0], r);
         }
         if (isVerb(r)) s += (gov ? -3 : verb || r.key === 'inf' ? 0.2 : 1.2) + (x.soleVerb && x.soleVerb(r) ? 2 : 0);
         if (isVerb(r) && nextUp && PL.norm(nextUp.t) === 'się') s += 2;
+        if (r.key === 'inf' && verb && MODAL.test(verb.readings[0].word || '')) s += 2;      // nie mogę odkryć
+        if (k === 'proszę') s += (r.kind === 'little') === !(nextUp && ASKED_FOR.test(PL.norm(nextUp.t))) ? 3 : -3;      // please; but proszę o ciszę, proszę cię
         // stało się: happened; stało: stood
         if (/ się$/.test(r.word) && x.readings.some(y => y.key === r.key && isVerb(y) && !/ się$/.test(y.word))) s += sieBy(words, i) ? 2.5 : -6;
         if (finite(r) && verb && verb.readings[0].key !== 'inf' && !words.slice(words.indexOf(verb) + 1, i).some(y => JOINS.test(PL.norm(y.t)))) s -= 2;      // Przypraw zupę solą
@@ -383,7 +404,8 @@
       else if (best.kind === 'prep') {
         // ochota na, zadowolony z: the word right before it may want it, or else the verb
         const near = prev && nominal(prev.readings[0]) ? listedAs(words, i - 1, prev.readings[0]) : '', own = ownCases(ASKS[near] || [], best.word);
-        gov = { word: best.word, cases: Object.keys(best.cases), ...(own.length ? { own, by: prev, name: near } : { own: ownCases(asks, best.word), by: verb, name }) };
+        const usual = Object.keys(best.cases).filter(c => c !== 'GEN' || best.word !== 'za');      // za komuny: only with such words, see ERA
+        gov = { word: best.word, cases: usual, ...(own.length ? { own, by: prev, name: near } : { own: ownCases(asks, best.word), by: verb, name }) };
       }
       else if (isVerb(best)) {
         negated = (!!prev && PL.norm(prev.t) === 'nie') || (negated && !!verb && best.key === 'inf');
@@ -408,18 +430,23 @@
     objects(words);
     // dwie paczki: the number stands in the case of its noun
     words.forEach((x, i) => {
-      const r = x.readings[0], n = isFew(r) && words.slice(i + 1, i + 4).find((y, k, l) => y.readings[0].pos === 'noun' && !l.slice(0, k + 1).some(z => z.breaks));
-      const same = n && x.readings.find(y => y.word === r.word && caseIn(y) === caseIn(n.readings[0]));
+      const r = x.readings[0], n = (isFew(r) || isNumber(r)) && words.slice(i + 1, i + 4).find((y, k, l) => y.readings[0].pos === 'noun' && !l.slice(0, k + 1).some(z => z.breaks));
+      const same = n && (isFew(r) || /DAT|INS|LOC/.test(caseIn(n.readings[0]))) && x.readings.find(y => y.word === r.word && caseIn(y) === caseIn(n.readings[0]));
       if (same && same !== r) { same.score = r.score + 0.1; rank(x); }
     });
   }
 
-  // After a verb that takes no object comes its subject: ustał wiatr, ułamał mi się ząb, stoi pięć książek.
+  const TELLS = /^(donosić|donieść|podawać|podać|twierdzić|mówić|pisać|informować|poinformować|pokazywać|wskazywać|wynikać|zauważyć|przewidywać|głosić|uczyć)$/;
+
+  // After a verb that takes no object comes its subject: ustał wiatr, ułamał mi się ząb, stoi pięć książek. So it does in
+  // jak donoszą gazety, and in jak mają na imię twoje dzieci.
   function subjects(words) {
     words.forEach((V, i) => {
       const v = V.readings[0];
       if (!finite(v) || !/\.3/.test(v.key) || !v.word) return;
-      const comes = COMES.test(v.word), never = !PL.takesObject(v.word) || sieBy(words, i);
+      const opens = words.slice(0, i + 1).reverse().find(y => y.breaks || y === words[0]);
+      const said = (PL.norm(opens.t) === 'jak' && TELLS.test(v.word)) || (v.word === 'mieć' && words.slice(i, i + 4).some(y => PL.norm(y.t) === 'imię'));
+      const comes = COMES.test(v.word), never = said || !PL.takesObject(v.word) || sieBy(words, i);
       if (!never && !comes) return;
       const cut = words.findIndex((y, k) => k > i && y.breaks), rest = words.slice(i + 1, cut < 0 ? undefined : cut);
       const from = i - words.slice(0, i + 1).reverse().findIndex(y => y.breaks), clause = words.slice(from > i ? 0 : from, i).concat(rest);
@@ -499,6 +526,7 @@
       // The adjective before it was asked first: szukam dobrego lekarza.
       const lead = prev && prev.readings[0].pos === 'adj' && caseIn(prev.readings[0]) === c ? prev : null;
       if (lead) { if (lead.asked) Object.assign(x, { asked: lead.asked, after: lead.after, eg: lead.eg }); return; }
+      if (prev && x.with === prev) { if (prev.asked) Object.assign(x, { asked: prev.asked, after: prev.after, eg: prev.eg }); return; }      // językami obcymi
       if (x.asker) set('verb', x.asker, c === 'DAT' ? '' : `with ${x.asker.t}`);      // Czego się boisz?
       else if (c === 'GEN' && h.many) set('many', h.many);
       else if (c === 'GEN' && x.denied) set(x.denied.how, x.denied.by, x.denied.how === 'none' ? 'none' : 'not any');
@@ -572,6 +600,18 @@
     return en === '' ? `goes with ${PL.norm(gov.by.t)}` : en;
   }
 
+  // What else stands in that case with the noun at j: the adjective behind it, and more of the same after "and":
+  // w kategoriach materialnych, na mokrą i mglistą.
+  function alsoHeld(words, j, c) {
+    const out = [], here = k => words[k] && !words[k].breaks && nominal(words[k].readings[0]) && caseIn(words[k].readings[0]) === c;
+    for (let k = j + 1; k < words.length && k < j + 8; k++) {
+      if (here(k) && (words[k].with === words[k - 1] || out.includes(words[k - 1]))) out.push(words[k]);
+      else if (words[k].breaks || !/^(i|oraz|lub|albo|ani)$/.test(PL.norm(words[k].t)) || !here(k + 1)) break;
+      else { k++; out.push(words[k]); }
+    }
+    return out;
+  }
+
   // Which meaning of the preposition: "in" before a locative, "into" before an accusative.
   function settlePrepositions(words) {
     words.forEach((x, i) => {
@@ -593,9 +633,11 @@
         rank(next);
         return;
       }
-      let own = null;
-      for (let j = i + 1; j < words.length && j < i + 5 && !words[j].breaks; j++) {
-        const n = words[j].readings[0], c = caseIn(n);
+      let own = null, held = null;      // held: the noun it stands with
+      const byIt = y => Object.assign(y, { asked: 'prep', after: PL.norm(x.t), eg: `after ${PL.norm(x.t)}` });
+      for (let j = i + 1; j < words.length && j < i + 6 && !words[j].breaks; j++) {
+        const n = words[j].readings[0], c = caseIn(n), up = words[j + 1];
+        if (r.word === 'około' && c !== 'GEN' && (counts(n) || ORDINAL.test(n.word || ''))) break;      // około jedną trzecią powierzchni
         if (r.word === 'za' && c === 'GEN' && ERA.test(n.word)) {
           Object.assign(r, { case: c, hour: n.word === 'dzień' ? 'by' : 'in the days of' });
           Object.assign(words[j], { asked: 'prep', after: 'za', eg: 'after za', era: true });
@@ -605,11 +647,15 @@
           r.case = c;
           r.m = r.cases[c];
           own = broughtAlong(r.word, words[j]);
-          Object.assign(words[j], { asked: 'prep', after: PL.norm(x.t), eg: `after ${PL.norm(x.t)}` });
-          if (!passes(n)) break;
-        } else if (!nominal(n)) break;
+          byIt(words[j]);
+          held = words[j];
+          if (!passes(n)) { alsoHeld(words, j, c).forEach(byIt); break; }
+        } else if (!nominal(n) && !(up && !up.breaks && /^(little|family)$/.test(n.kind) && n.word !== 'nie' && up.readings[0].pos === 'adj')) break;      // po tak długim marszu
       }
-      r.m = r.hour || timeAfter(words, i, r) || own || r.m;
+      if (held && passes(held.readings[0])) alsoHeld(words, words.indexOf(held), r.case).forEach(byIt);
+      const special = r.hour || timeAfter(words, i, r) || own;
+      Object.assign(r, { plain: !special, noun: held });      // for sense.js: nothing but the case has spoken
+      r.m = special || r.m;
       if (!r.m) r.m = Object.values(r.cases).join('; ');
     });
   }
@@ -627,7 +673,7 @@
       phraseIndex = {};
       PL.PHRASES.forEach(p => {
         const ws = PL.norm(p.pl).split(' ');
-        if (ws.length > 1) (phraseIndex[ws[0]] = phraseIndex[ws[0]] || []).push({ ws, p });
+        if (ws.length > 1 && p.rule !== 'SW:idiom') (phraseIndex[ws[0]] = phraseIndex[ws[0]] || []).push({ ws, p });
       });
       Object.values(phraseIndex).forEach(l => l.sort((a, b) => b.ws.length - a.ws.length));
     }
@@ -640,9 +686,11 @@
   }
 
   // Words and what stands between them. The dot of an abbreviation (np., ul., m.in.) belongs to it and ends no sentence.
+  const NTH = '\\d+-?(?:go|ego|tego|szego|giego|ciego|mu|emu|ty|ta|te|tej|ej|ą|tą|my|ma|ci|cia|cie|szy|sza|sze|szej|gi|ga|gie|giej|tym|ym|szym|gim|cim|tych|ych|tka|tki|tkę)(?!\\p{L})';      // 25go, 5-ty
+  const TOKEN = new RegExp(`m\\.in(?!\\p{L})|${NTH}|[\\p{L}\\p{M}]+(?:-[\\p{L}\\p{M}]+)*|(?:(?!(?<!\\d)${NTH})[^\\p{L}\\p{M}])+`, 'gu');
   function tokenize(text) {
     const out = [];
-    (String(text).normalize('NFC').match(/m\.in(?!\p{L})|[\p{L}\p{M}]+(?:-[\p{L}\p{M}]+)*|[^\p{L}\p{M}]+/gu) || []).forEach(t => {
+    (String(text).normalize('NFC').match(TOKEN) || []).forEach(t => {
       const last = out[out.length - 1];
       if (t[0] === '.' && last && SHORT.has(PL.norm(last.t))) { last.dot = '.'; t = t.slice(1); }
       if (t) out.push({ t });
@@ -655,15 +703,24 @@
     const words = [];
     let gap = '';
     tokens.forEach(x => {
-      if (!/\p{L}/u.test(x.t) || /^(?!li$|il$)[ivxl]{2,}$/i.test(x.t)) { gap = x.t; return; }      // XIX wiek
+      if (!/\p{L}/u.test(x.t) || /^\d/.test(x.t) || /^(?!li$|il$)[ivxl]{2,}$/i.test(x.t)) { gap += x.t; return; }      // XIX wiek, 25go grudnia
       x.readings = readingsOf(x.t);
       x.breaks = /[.,;:!?…()"„”\n/–—]| -|- /.test(gap);
       x.digits = /\d/.test(gap);      // 10 lat
       x.starts = !words.length || /[.!?…\n„"]/.test(gap);
       x.anew = !words.length || /[.!?…\n]/.test(gap);      // the same without the quotation marks
       x.name = !x.readings[0].sure && /^\p{Lu}/u.test(x.t) && words.length > 0 && !/[.!?…\n]/.test(gap);
+      x.gap = gap.trim();
       gap = '';
       words.push(x);
+    });
+    // ?, ! or . : what the sentence around the word ends in
+    for (let i = tokens.length - 1, mark = ''; i >= 0; i--) if (tokens[i].readings) tokens[i].mark = mark; else mark = (/[.!?…]/.exec(tokens[i].t) || [/\n/.test(tokens[i].t) ? '' : mark])[0];
+    // poważnym, ogólnoświatowym problemem: two adjectives of one noun, no new clause
+    words.forEach((x, i) => {
+      const N = x.gap === ',' && i && words.slice(i).find(y => !y.readings.some(r => r.pos === 'adj'));
+      const cells = y => y.readings.filter(r => r.pos === 'adj').map(r => r.slot || r.key);
+      if (N && !words.slice(i + 1, words.indexOf(N) + 1).some(y => y.breaks) && N.readings.some(r => r.pos === 'noun') && cells(words[i - 1]).some(c => cells(x).includes(c))) x.breaks = false;
     });
     markClauses(words);
     const frozen = markFixed(words);
@@ -672,12 +729,14 @@
     reflexives(words);
     settlePrepositions(words);
     askers(words);
+    PL.senses(words);
     const phrases = phrasesIn(words);
     frozen.forEach(({ e, i }) => {
       const [from, to] = [words[i], words[i + e.words.length - 1]];
       if (e.m && (!e.g || to.readings[0].fixed) && !phrases.some(p => words.indexOf(p.from) <= i && words.indexOf(p.to) >= i)) phrases.push({ from, to, phrase: { pl: e.words.join(' '), en: e.m, of: e.of } });
     });
-    return { tokens, phrases };
+    PL.expressions(words).forEach(e => { if (!phrases.some(p => p.from === e.from && !p.words)) phrases.push(e); });
+    return { tokens, phrases: phrases.sort((a, b) => words.indexOf(a.from) - words.indexOf(b.from)) };
   }
 
   // Does the word take się: bać się, uczyć (się)?
@@ -688,18 +747,22 @@
     words.forEach((x, i) => {
       if (PL.norm(x.t) !== 'się') return;
       const verbs = [i - 1, i + 1, i - 2, i + 2, i + 3].map(j => words[j]).filter(y => y && isVerb(y.readings[0]));
-      const near = verbs.find(y => withSie(y.readings[0])) || verbs[0];
+      const ends = words.findIndex((y, k) => k > i && y.breaks), later = words.slice(i + 1, ends < 0 ? undefined : ends).find(y => isVerb(y.readings[0]) && withSie(y.readings[0]));
+      const near = verbs.find(y => withSie(y.readings[0])) || later || verbs[0];
       if (!near) return;
       near.sie = true;
       const r = near.readings[0], full = r.word && (PL.LEX[`${r.word} się`] || (PL.MEMBER[`${r.word} się`] || [])[0]);
       const rule = sieDoes(near, words);
       const { own, sie } = PL.bySie(r.m);
       r.m = rule === 'SIE:one' && own ? own : full ? full.m : sie || r.m;
-      x.readings.unshift({ kind: 'little', word: 'się', m: rule === 'SIE:always' || (!rule && (full || sie)) ? `goes with ${PL.norm(near.t)}` : (rule && PL.RULES[rule].eg) || 'oneself', does: rule || (full || sie ? null : 'PRON:sie'), beside: near.t, sure: true, score: 50 });
+      x.readings.unshift({ kind: 'little', word: 'się', m: rule === 'SIE:always' || (!rule && (full || sie)) ? `goes with ${PL.norm(near.t)}` : (rule && !(rule === 'SIE:itself' && someone(near, words)) && PL.RULES[rule].eg) || 'oneself', does: rule || (full || sie ? null : 'PRON:sie'), beside: near.t, sure: true, score: 50 });
     });
     // Without a się it is the other meaning: przedstawić plan is to present it.
     words.filter(x => !x.sie).forEach(x => x.readings.forEach(r => { if (/\(się\)/.test(r.m || '') && !/ się$/.test(r.word || '')) r.m = PL.bySie(r.m).own || r.m; }));
   }
+
+  // zatrzymaliśmy się, chłopiec się przewrócił: people do that, no door does it “by itself”
+  const someone = (V, words) => /\.[12]|3pl\.v/.test(V.readings[0].key || '') || words.some(y => !y.had.gov && caseIn(y.readings[0]) === 'NOM' && ((PL.LEX[y.readings[0].word] || {}).g === 'm1' || /^(kto|on|ona)$/.test(y.readings[0].word || '')));
 
   // What się does beside this verb, as one of the rules about it; null where the sentence leaves it open.
   let sieVerbs = null;      // myć → [SIE:self], from the sentences and pairs of those rules
@@ -742,7 +805,7 @@
       return partsOf({ ...x, t: r.typed }, { ...r, typed: null }).map(p => { i += p.t.length; return { ...p, t: x.t.slice(i - p.t.length, i) }; });
     }
     const linked = r.kind === 'little' && LINKED[PL.norm(x.t)];
-    if (linked) return [{ t: x.t.slice(0, linked.t.length), r: 'root', g: linked.g }, { t: x.t.slice(linked.t.length), r: 'end', g: linked.who }];
+    if (linked) return [{ t: x.t.slice(0, linked.t.length), r: 'root', g: r.link || linked.g }, { t: x.t.slice(linked.t.length), r: 'end', g: linked.who }];
     if (r.kind === 'little' && !x.dot) {      // szybk|o, szczegól|n|ie, gdzie|ś
       const k = PL.norm(x.t), mem = (PL.MEMBER[k] || [])[0], built = !mem && PL.wordRow(k);
       const ps = mem ? PL.parts(k, { nest: mem.nest, member: mem.i, lemma: k }) : built && PL.wordParts(built);
@@ -753,7 +816,7 @@
       const rest = PL.parts(x.t.slice(r.prefix.length), { lemma: r.base, key: r.key });
       return [{ t: x.t.slice(0, r.prefix.length), r: 'pfx', g: PL.AFFIX[`${r.prefix}-`] || '' }, ...rest];
     }
-    return PL.parts(x.t, { lemma: r.word, key: r.key, eg: x.eg || '', ...(r.member ? { nest: r.member.nest, member: r.member.i } : {}) });
+    return PL.parts(x.t, { lemma: r.word, key: r.key, eg: x.eg || '', moved: x.moved, held: !!(x.had && x.had.gov), ...(r.member ? { nest: r.member.nest, member: r.member.i } : {}) });
   }
 
   Object.assign(PL, {

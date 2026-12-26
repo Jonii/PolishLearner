@@ -16,24 +16,24 @@ PL.prepositions({
   we: { LOC: 'in, at', ACC: 'into; on (a day)' },
   na: { LOC: 'on, at', ACC: 'onto, to; for' },
   do: { GEN: 'to, into; until' },
-  z: { INS: 'with', GEN: 'from, out of' },
-  ze: { INS: 'with', GEN: 'from, out of' },
+  z: { INS: 'with', GEN: 'from, out of; of (jeden z nas, z drewna)' },
+  ze: { INS: 'with', GEN: 'from, out of; of' },
   od: { GEN: 'from, since; than' },
   ode: { GEN: 'from' },
-  o: { LOC: 'about; at (a time)', ACC: 'for, about (asking, caring)' },
-  po: { LOC: 'after; around', ACC: 'for (to fetch); up to' },
-  za: { INS: 'behind, beyond', ACC: 'for; in (a time from now)' },
-  przez: { ACC: 'through, across; for (a time); by' },
+  o: { LOC: 'about; at (a time)', ACC: 'for, about (asking, caring); by (o rok starszy); against (oprzeć o ścianę)' },
+  po: { LOC: 'after; around, along', ACC: 'for (to fetch); up to; at … each (po dwa złote)' },
+  za: { INS: 'behind, beyond', ACC: 'for; in (a time from now); (to) behind', GEN: 'in the days of (za komuny)' },
+  przez: { ACC: 'through, across; for (a time); by; because of (przez ciebie)' },
   dla: { GEN: 'for' },
   bez: { GEN: 'without' },
   beze: { GEN: 'without' },
   u: { GEN: 'at someone’s; near' },
   przy: { LOC: 'by, near, at' },
-  pod: { INS: 'under', ACC: '(to) under; up to' },
+  pod: { INS: 'under; near, outside (pod Warszawą, pod domem)', ACC: '(to) under; up to' },
   pode: { INS: 'under' },
   nad: { INS: 'over; by (water)', ACC: 'to (the water); over' },
   nade: { INS: 'over' },
-  przed: { INS: 'before, in front of', ACC: '(to) in front of' },
+  przed: { INS: 'before, in front of; ago (przed rokiem)', ACC: '(to) in front of' },
   przede: { INS: 'before' },
   między: { INS: 'between, among', ACC: '(to) between' },
   pomiędzy: { INS: 'between', ACC: '(to) between' },
@@ -56,7 +56,7 @@ PL.prepositions({
   spod: { GEN: 'from under' },
   znad: { GEN: 'from above; from (the water)' },
   zza: { GEN: 'from behind' },
-  sprzed: { GEN: 'from before' },
+  sprzed: { GEN: 'from before; from in front of (sprzed domu)' },
   spośród: { GEN: 'from among' },
   poniżej: { GEN: 'below, under' },
   powyżej: { GEN: 'above, over' },
@@ -72,13 +72,13 @@ PL.little({
   // joining words
   i: 'and', a: 'and, while', ale: 'but', lub: 'or', albo: 'or', czy: 'whether; (asks a yes/no question)', bo: 'because',
   że: 'that', więc: 'so', jednak: 'however', jeśli: 'if', jeżeli: 'if', gdy: 'when', gdyby: 'if (it were so)', 
-  żeby: 'so that, to', aby: 'in order to', by: 'so that; would', niż: 'than', jak: 'how; like, as', jako: 'as',
+  żeby: 'so that, that; in order to', aby: 'in order to, so that', by: 'so that; would', niż: 'than', jak: 'how; like, as', jako: 'as',
   ponieważ: 'because', dlatego: 'that’s why', chociaż: 'although', choć: 'although', zanim: 'before', dopóki: 'as long as', oraz: 'and also',
   iż: 'that', jakby: 'as if', choćby: 'even if', ani: 'neither, nor', czyli: 'that is, so', natomiast: 'whereas', zatem: 'therefore', lecz: 'but', kiedy: 'when', podczas: 'during',
   // yes, no and the small colouring words
   tak: 'yes; so', nie: 'not, no', no: 'well, yeah', już: 'already, now', jeszcze: 'still, yet; more', tylko: 'only', też: 'also', także: 'also', również: 'also',
   nawet: 'even', właśnie: 'just, exactly', chyba: 'probably, I think', może: 'maybe', przecież: 'but, after all', prawie: 'almost', dopiero: 'only, not until',
-  aż: 'as much as, until', niech: 'let', oby: 'may it be', ależ: 'but, oh', akurat: 'just then; as it happens', raczej: 'rather',
+  aż: 'as much as, until', niech: 'let, may', oby: 'if only, I hope', ależ: 'but, oh', akurat: 'just then; as it happens', raczej: 'rather',
   naprawdę: 'really', oczywiście: 'of course', niestety: 'unfortunately', podobno: 'apparently, they say', zresztą: 'besides, anyway', wreszcie: 'at last',
   około: 'about', prosto: 'straight', trzeba: 'one has to', można: 'one can', warto: 'it’s worth', wolno: 'one is allowed; slowly', szkoda: 'pity',
   // question words
@@ -124,10 +124,10 @@ PL.abbreviations({
 });
 
 // The person ending can sit on the linking word: gdyby + m, "if I"; żeby + ś, "so that you".
-PL.linking({ żeby: 'so that', gdyby: 'if', aby: 'so that', jakby: 'as if', by: 'would, so that', choćby: 'even if', oby: 'may' });
+PL.linking({ żeby: 'so that', gdyby: 'if', aby: 'so that', jakby: 'as if', by: 'would, so that', choćby: 'even if', oby: 'if only' });
 
 // Two words that settle each other: a form that belongs to several words means the likelier one after this preposition.
-PL.together({ 'na liście': 'lista', 'na listach': 'lista', 'na dnie': 'dno', 'we śnie': 'sen', 'na wierzchu': 'wierzch', 'w pasie': 'pas' });
+PL.together({ 'do metra': 'metro', 'stacja metra': 'metro', 'stacji metra': 'metro', 'stację metra': 'metro', 'stacją metra': 'metro', 'stacje metra': 'metro', 'linia metra': 'metro', 'linii metra': 'metro', 'na liście': 'lista', 'na listach': 'lista', 'na dnie': 'dno', 'we śnie': 'sen', 'na wierzchu': 'wierzch', 'w pasie': 'pas' });
 
 // Frozen expressions. Many keep a way of declining adjectives that Polish has otherwise lost: like nouns, z daleka as z domu.
 PL.fixed({
@@ -139,7 +139,7 @@ PL.fixed({
   'od jak dawna': 'since | how | long ago | for how long, since when | dawny',
   'od bardzo dawna': 'since | very | long ago | for a very long time | dawny',
   'z tak daleka': 'from | so | far | from so far away | daleki',
-  'od niedawna': 'since | recently | only recently | niedawny',
+  'od niedawna': 'since | recently | not for long (until now) | niedawny',
   'do niedawna': 'until | recently | until recently | niedawny',
   'do późna': 'until | late | until late | późny',
   'od nowa': 'from | new | all over again | nowy',
@@ -210,6 +210,10 @@ PL.fixed({
   'do upadłego': 'until | fallen | until one drops | upadły',
   'na ty': 'on | you | on first-name terms (saying ty, not pan or pani) | ty',
   'nade wszystko': 'over | everything | more than anything | wszystko',
+  'innymi słowy': 'with other | words | in other words | słowo',
+  'jako tako': 'somehow | so | so-so, tolerably',
+  'tak czy siak': 'this way | or | that way | either way, anyway',
+  'z nudów': 'out of | boredom | out of boredom | nuda',
 });
 
 /* ── Irregular everyday words ──

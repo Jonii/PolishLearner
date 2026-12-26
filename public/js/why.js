@@ -133,6 +133,9 @@
 
   /* ── One word, and a whole text ── */
 
+  // będzie grał, żebyś zagrał, gdybym zagrał: the -ł form belongs to the word before it.
+  const NO_PAST = [[/^będ/, 'FUT:bede'], [/^ż?eby|^aby/, 'SEN:zeby'], [/^gdyby/, 'SEN:gdyby']];
+
   function whyOf(x) {
     const r = x.readings && x.readings[0], out = { form: null, make: null, word: null };
     if (!r || !r.sure || r.kind === 'prep') return out;
@@ -140,7 +143,7 @@
     out.word = r.fixed ? null : r.does || wordRule(r, x.sie || !PL.LEX[r.word]);
     if (r.kind === 'little' || !L || !key) return known(out);
     const cell = r.slot || key, c = cell.split('.').pop();
-    if (r.pos === 'verb') out.form = verbRule(L, key);
+    if (r.pos === 'verb') out.form = x.moved ? (NO_PAST.find(([before]) => before.test(x.after)) || [])[1] : verbRule(L, key);
     else if (/^(pp|pa|ap|vn|imps)/.test(key)) { out.form = c in PL.CASE_NAME && r.pos === 'noun' ? caseRule(x, r, c) : null; out.word = verbRule(L, key.split('.')[0]); }
     else if (r.pos === 'adj') out.form = L.compOf || L.supOf ? 'ADJ:comp' : key === 'po' ? 'ADV:po' : cell === 'v.NOM' ? 'ADJ:virile' : 'ADJ:agree';
     else if (L.lemma === 'siebie') out.form = 'PRON:sie';
@@ -176,6 +179,7 @@
       return gov && gov.own.includes(c) ? `*${gov.name} ${x.after}* wants the ${name}` : `After *${x.after}* comes the ${name}`;
     }
     if (x.asked === 'verb') { const v = words.find(y => y.t === x.after); return `*${v ? dictionaryForm(v) : x.after}* wants the ${name}`; }
+    if (x.moved) return `*${x.after}* says when and who, and wants the form in *-ł*`;
     if (r.pos === 'verb') return r.key === 'inf' ? '' : PL.formSense(L, r.key) || '';
     if (r.pos === 'adj') {
       // the noun it took its form from: the one beside it
@@ -234,7 +238,7 @@
     const r = x.readings[0], L = PL.LEX[bare(r.word)], why = whyOf(x), rule = why.form || why.make;
     if (!L || !rule || r.typed || r.fixed || PL.norm(x.t) === PL.norm(L.lemma)) return null;
     const at = y => text.tokens.indexOf(y);
-    if (text.phrases.some(p => at(p.from) <= at(x) && at(x) <= at(p.to))) return null;      // w końcu: one expression, not an ending
+    if (text.phrases.some(p => !p.words && at(p.from) <= at(x) && at(x) <= at(p.to))) return null;      // w końcu: one expression, not an ending
     const { pre, post, words } = sentenceAt(text, x);
     if (words.length < 2 || words.length > 20 || /[{}|]/.test(pre + post)) return null;
     return { rule, cue: L.lemma, s: `${pre}{${x.t}}${post}`, from: 'text' };

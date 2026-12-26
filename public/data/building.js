@@ -47,7 +47,7 @@ PL.affixes({
   '-em': '',   // a case ending that froze: tymczasem
   'przed-': 'before', 'współ-': 'together', 'pra-': 'long ago', 'arcy-': 'supreme', 'przeciw-': 'against', 'naj-': 'the most',
   'VRB:eć': 'become', 'VRB:ić': 'make',
-  'NOM:vn': '…-ing', 'NOM:ek': 'thing', 'SFX:arz': 'one who', 'SFX:nik': 'the … one', 'SFX:agent': 'one who', 'SFX:fem': 'woman', 'SFX:inhab': 'one from',
+  'NOM:vn': '…-ing', 'NOM:ek': 'thing', 'SFX:arz': 'one who', 'SFX:nik': 'the … one', 'SFX:agent': 'one who', 'SFX:fem': 'female', 'SFX:inhab': 'one from',
   'SFX:place': 'place for', 'SFX:isko': 'ground', 'SFX:tool': 'thing for', 'SFX:osc': '-ness', 'SFX:stwo': '-hood, -dom',
   'DIM:m': 'little', 'DIM:fn': 'little', 'DIM:pet': 'dear', 'DIM:aug': 'big, rough',
   'ADJ:owy': 'of …', 'ADJ:ny': 'of …', 'ADJ:ski': 'of …', 'ADJ:aty': 'full of …', 'ADJ:liwy': 'given to …', 'ADJ:alny': '-able', 'ADJ:neg': '(adjective)',
@@ -177,7 +177,7 @@ PL.nest({
   m: [
     ['dom', 'dom', 'house, home', null, null],
     ['domek', 'dom|-ek', 'little house, cottage', 'DIM:m', 'dom', { ex: [['Mamy mały {domek} nad jeziorem.', 'We have a little cottage by the lake.']] }],
-    ['domowy', 'dom|-owy', 'home-made; domestic, household', 'ADJ:owy', 'dom', { n: '*ciasto domowe* = home-made cake; *zadanie domowe* = homework.' }],
+    ['domowy', 'dom|-owy', 'domestic, household; home-made', 'ADJ:owy', 'dom', { n: '*ciasto domowe* = home-made cake; *zadanie domowe* = homework.' }],
     ['domownik', 'dom|-ownik', 'member of the household', 'SFX:nik', 'dom'],
     ['bezdomny', 'bez-|dom|-ny', 'homeless', 'ADJ:neg', 'dom', { pos: 'adj' }],
     ['domator', 'dom|-ator', 'homebody', 'SFX:agent', 'dom', { n: 'Someone who prefers to stay at home.' }],

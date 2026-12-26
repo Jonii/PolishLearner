@@ -344,7 +344,7 @@ const Practice = (() => {
   const isGrid = rule => { const p = patternOf(rule); return !!p && p.kind === 'grid' && p.rules.includes(rule.id); };
 
   function tableKind(it) {
-    if (isPhrase(it) && PL.PHRASES.some(p => p.rule === it.rule)) return 'phrases';
+    if (isPhrase(it)) return it.type !== 'meaning' && PL.PHRASES.some(p => p.rule === it.rule) ? (it.type === 'say' ? 'among' : 'phrases') : null;
     if (it.type === 'lemma') return 'alternations';
     if (isGrid(cur.rule)) return 'grid';
     if (it.nest != null) return /:STORY$/.test(cur.rule.group) ? null : 'affixes';      // no pattern to show there
@@ -354,6 +354,7 @@ const Practice = (() => {
   function tableHTML(it) {
     switch (tableKind(it)) {
       case 'phrases': return `<h2>${md(PL.RULES[it.rule].t)}</h2>${UI.phrases(PL.PHRASES.filter(p => p.rule === it.rule))}`;
+      case 'among': return `<h2>One of these</h2><ul class="plain pl" lang="pl">${among(it).map(p => `<li>${esc(p.pl)}</li>`).join('')}</ul>`;
       case 'alternations': return UI.pattern(PL.PATTERNS.alternations);
       case 'affixes': return UI.affixes(cur.rule, memberOf(it));
       case 'grid': {
@@ -364,16 +365,21 @@ const Practice = (() => {
     }
   }
 
-  const TABLE_IS = { phrases: 'the phrases of this kind', alternations: 'sounds that change', affixes: 'what each piece does', grid: 'others made the same way', pattern: 'how words like it change' };
+  // The phrase among others of its kind, without what they mean. Once drawn, the list stays as it is.
+  const among = it => (cur.among = cur.among || PL.shuffle([it.phrase, ...PL.shuffle(PL.PHRASES.filter(p => p.rule === it.rule && p !== it.phrase)).slice(0, 8)]));
+
+  const TABLE_IS = { phrases: 'the phrases of this kind', among: 'a few phrases, and it is one of them', alternations: 'sounds that change', affixes: 'what each piece does', grid: 'others made the same way', pattern: 'how words like it change' };
 
   // Knowing that the prefix means "over again" here narrows it down without giving the word away.
   // Not when the cue shows the prefix already (przepisać → przepis).
   const prefixHelps = it => { const m = memberOf(it); return !!m && !!m.p && !it.ipf && it.type !== 'lemma' && (it.type !== 'build' || /^(PFX|ASP):/.test(it.rule)); };
 
-  // “The sultan’s council, the room where it met …”: the road a word has come, up to the last step.
+  // “The sultan’s council, the room where it met …”: the road a word has come, up to the last step. For a phrase, what it
+  // says word for word. Not where that is the answer.
+  const roadOf = it => (isPhrase(it) ? (it.lit ? [it.lit] : []) : it.type === 'decode' && memberOf(it) ? memberOf(it).way : []);
   const roadHelps = it => {
-    const m = it.type === 'decode' && memberOf(it), a = norm(PL.brief(it.a)).replace(/^(to|a|an|the) /, '');
-    return !!m && m.way.length > 0 && !m.way.some(w => norm(w).includes(a));
+    const a = norm(isPhrase(it) ? PL.gloss1(it.phrase ? it.phrase.en : it.a) : PL.brief(it.a)).replace(/^(to|a|an|the) /, ''), way = roadOf(it);
+    return way.length > 0 && !way.some(w => norm(w).includes(a));
   };
 
   // The steps this card offers, smallest help first.
@@ -385,7 +391,7 @@ const Practice = (() => {
     }
     return [
       prefixHelps(it) && ['prefix', 'Prefix', 'what it adds here'],
-      roadHelps(it) && ['road', 'Literally', 'what it said at first'],
+      roadHelps(it) && ['road', 'Literally', isPhrase(it) ? 'what it says word for word' : 'what it said at first'],
       !isNew && it.type !== 'why' && it.type !== 'stamp' && ['rule', 'Rule', 'what to look for'],
       kind && ['table', 'Table', TABLE_IS[kind]],
       (it.type === 'why' || it.type === 'sense') && ['tr', 'Translation', 'what the sentence says'],
@@ -402,7 +408,7 @@ const Practice = (() => {
     $('help').innerHTML = `
       ${used.words && cur.whole ? `<section><h2>The words</h2>${Whole.words(it)}<label class="pin"><input type="checkbox" id="pinWords"${SRS.state.prefs.words ? ' checked' : ''}> Always show the words</label></section>` : ''}
       ${used.prefix ? `<section><h2>What the prefix adds here</h2><p><b class="pfx">${esc(memberOf(it).p)}</b></p></section>` : ''}
-      ${used.road ? `<section><h2>Literally</h2><p>${memberOf(it).way.map(w => `‘${esc(w)}’`).join(', then ')}</p></section>` : ''}
+      ${used.road ? `<section><h2>Literally</h2><p>${roadOf(it).map(w => `‘${esc(w)}’`).join(', then ')}</p></section>` : ''}
       ${used.rule ? `<section><h2>${md(rule.t)}</h2><p>${md(rule.x)}</p>${UI.finnish(rule, it)}</section>` : ''}
       ${used.table ? `<section class="hint-table">${tableHTML(it)}${pinnable ? `<label class="pin"><input type="checkbox" id="pin"${SRS.state.prefs.table ? ' checked' : ''}> Keep tables like this open</label>` : ''}</section>` : ''}
       <ul class="ladder">${left.map(([id, name, what]) => `<li><button type="button" data-step="${id}"><b>${name}</b> <span>${what}</span></button></li>`).join('')}</ul>`;
@@ -520,6 +526,7 @@ const Practice = (() => {
       lines.push(`<p>${whole} <span class="soft">${UI.cap(bits.join(', '))}${bits.length ? '.' : ''}</span></p>`);
     } else if (isPhrase(it)) {
       if (it.lit) lines.push(`<p>Literally ‘${esc(it.lit)}’.</p>`);
+      if (it.phrase && it.phrase.fi && SRS.state.prefs.finnish) lines.push(`<p class="fi">In Finnish: ${md(it.phrase.fi)}</p>`);
     } else if (L && key) {
       const cs = PL.caseOf(it), verb = L.pos === 'verb';
       const why = it.type === 'why' || it.type === 'lemma' ? '' : verb ? PL.formSense(L, key) : rule.why;
@@ -546,7 +553,7 @@ const Practice = (() => {
     }
     if (isPhrase(it)) {
       const list = PL.PHRASES.filter(p => p.rule === it.rule);
-      return list.length ? `<section><h2>${md(rule.t)}</h2>${UI.phrases(PL.shuffle(list.filter(p => p !== it.phrase)).slice(0, 5).concat(it.phrase || []), it.phrase)}</section>` : '';
+      return list.length ? `<section><h2>${md(rule.t)}</h2>${UI.phrases(PL.shuffle(list.filter(p => p !== it.phrase)).slice(0, it.lit && list.length > 20 ? 3 : 5).concat(it.phrase || []), it.phrase)}</section>` : '';
     }
     if (!L) return '';
     const table = UI.around(L, PL.cellOf(it));

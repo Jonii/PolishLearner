@@ -47,7 +47,7 @@ PL.verb('chorować', { m: 'to be ill', asp: 'impf', cls: 'v-uje',
   pres: 'choruję chorujesz choruje chorujemy chorujecie chorują', past: 'chorował chorowała chorowało chorowali chorowały' });
 
 // iść family — irregular, so given in full.
-PL.verb('wyjść', { m: 'to go out, leave', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'wyjdę wyjdziesz wyjdzie wyjdziemy wyjdziecie wyjdą', past: 'wyszedł wyszła wyszło wyszli wyszły', imp: 'wyjdź wyjdźmy wyjdźcie' });
+PL.verb('wyjść', { m: 'to go out, leave; to come out (a book, a film)', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'wyjdę wyjdziesz wyjdzie wyjdziemy wyjdziecie wyjdą', past: 'wyszedł wyszła wyszło wyszli wyszły', imp: 'wyjdź wyjdźmy wyjdźcie' });
 PL.verb('wejść', { m: 'to go in, enter', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'wejdę wejdziesz wejdzie wejdziemy wejdziecie wejdą', past: 'wszedł weszła weszło weszli weszły', imp: 'wejdź wejdźmy wejdźcie' });
 PL.verb('przyjść', { m: 'to come, arrive', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'przyjdę przyjdziesz przyjdzie przyjdziemy przyjdziecie przyjdą', past: 'przyszedł przyszła przyszło przyszli przyszły', imp: 'przyjdź przyjdźmy przyjdźcie' });
 PL.verb('odejść', { m: 'to walk away, leave', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'odejdę odejdziesz odejdzie odejdziemy odejdziecie odejdą', past: 'odszedł odeszła odeszło odeszli odeszły', imp: 'odejdź odejdźmy odejdźcie' });

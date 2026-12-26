@@ -312,7 +312,7 @@ PL.verb('jechać', { m: 'to go by vehicle (one trip, one direction); to ride, dr
 PL.verb('pić', { m: 'to drink', asp: 'impf', pair: 'wypić', cls: 'v-esz',
   pres: 'piję pijesz pije pijemy pijecie piją', past: 'pił piła piło pili piły', imp: 'pij pijmy pijcie',
   vn: 'picie', pa: 'pijący', ap: 'pijąc' });
-PL.verb('móc', { m: 'to be able to, can', asp: 'impf', cls: 'v-esz',
+PL.verb('móc', { m: 'can, to be able to', asp: 'impf', cls: 'v-esz',
   pres: 'mogę możesz może możemy możecie mogą', past: 'mógł mogła mogło mogli mogły', past1: 'mogł',
   note: 'g / ż alternation: mogę but możesz; past *mógł* but *mogłem, mogła*.' });
 PL.verb('chcieć', { m: 'to want', asp: 'impf', cls: 'v-esz',
