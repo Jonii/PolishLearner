@@ -33,7 +33,6 @@ Agnieszka	noun f	a first name	-	-	-
 agresja	noun f	aggression	-	-	-
 agrest	noun m3	gooseberry	-	-	-
 agresywnie	adv	aggressively	agresywny	-	agres|-ywn:of …|-ie
-agresywny	adj	aggressive	agresja	-	agres|-ywny~ADJ:ny
 aha	interj	aha, I see; oh yes	-	-	-
 akademia	noun f	academy, university; (school) ceremony	-	-	-
 akademicki	adj	academic, university	akademia	-	-
@@ -48,11 +47,9 @@ aktorka	noun f	actress	aktor	-	-
 aktualizacja	noun f	update, updating	aktualizować	-	-
 aktualizować	verb ipf	to update	aktualny	zaktualizować	-
 aktualnie	adv	currently, at present	aktualny	-	-
-aktualny	adj	current, up to date, valid	-	-	-
 aktywista	noun m1	activist	aktywny	-	-
 aktywnie	adv	actively	aktywny	-	-
 aktywność	noun f	activity, being active	aktywny	-	-
-aktywny	adj	active	-	-	-
 akwarium	noun n	aquarium, fish tank	-	-	-
 Alan	noun m1	a man’s name	-	-	-
 alarm	noun m3	alarm, alert	-	-	-
@@ -88,7 +85,6 @@ Andersen	noun m1	Andersen (a surname)	-	-	-
 android	noun m1	android (robot); Android (phone system)	-	-	-
 Andrzej	noun m1	a first name	-	-	-
 angażować	verb ipf	to engage, to hire; (się) to get involved	-	zaangażować	-
-angina	noun f	tonsillitis	-	-	-
 Anglia	noun f	England	-	-	-
 Anglik	noun m1	an Englishman	Anglia	-	-
 anglojęzyczny	adj	English-speaking, English-language	język	-	angl:English|-o-|języcz:language|-ny
@@ -135,7 +131,6 @@ Armenia	noun f	Armenia	-	-	-
 armia	noun f	army	-	-	-
 Artur	noun m1	a man’s name	-	-	-
 artykuł	noun m3	article; item, product	-	-	-
-artysta	noun m1	artist, performer	-	-	-
 artystka	noun f	artist, performer (a woman)	artysta	-	-
 artystycznie	adv	artistically	artystyczny	-	-
 artystyczny	adj	artistic	artysta	-	-
@@ -157,7 +152,6 @@ atrakcyjnie	adv	attractively	atrakcyjny	-	-
 atrakcyjność	noun f	attractiveness	atrakcyjny	-	-
 atrakcyjny	adj	attractive	atrakcja	-	-
 audio	adj	audio	-	-	-
-audycja	noun f	(radio) programme, broadcast	-	-	-
 aukcja	noun f	auction	-	-	-
 Auschwitz	noun m3	Auschwitz (the Nazi German camp)	-	-	-
 Australia	noun f	Australia	-	-	-
@@ -183,7 +177,6 @@ awansować	verb both	to be promoted; to promote	awans	-	-
 awantura	noun f	row, scene	-	-	-
 awaria	noun f	breakdown, failure, outage	-	-	-
 awaryjnie	adv	in an emergency	awaryjny	-	-
-awaryjny	adj	emergency (as in exit), backup	awaria	-	-
 Azja	noun f	Asia	-	-	-
 azjatycki	adj	Asian	Azja	-	azjaty|-cki
 azyl	noun m3	asylum	-	-	-
@@ -299,7 +292,7 @@ bliźniak	noun m1	twin	bliźni	-	bliźni:near|-ak:the … one
 blog	noun m2	blog	-	-	-
 blok	noun m3	block; block of flats; pad (of paper)	-	-	-
 blokada	noun f	blockade, block; lock	blokować	-	blok|-ada:(noun)
-blokować	verb ipf	to block, to obstruct	-	zablokować	-
+blokować	verb ipf	to block, to obstruct	blok	zablokować	-
 blondyn	noun m1	blond man	-	-	-
 blondynka	noun f	blonde, fair-haired woman	blondyn	-	-
 bluza	noun f	sweatshirt, hoodie	-	-	-
@@ -317,7 +310,7 @@ błoto	noun n	mud	-	-	-
 błyskać	verb ipf	to flash	-	błysnąć	-
 błyskawica	noun f	flash of lightning	błyskać	-	-
 błyskawicznie	adv	in a flash, instantly	błyskawiczny	-	-
-błyskawiczny	adj	lightning-fast, instant	błyskawica	-	-
+błyskawiczny	adj	lightning-fast, instant	błyskawica	-	błyskawicz|-ny~ADJ:ny
 bocian	noun m2	stork	-	-	-
 boczek	noun m3	bacon	bok	-	-
 boczny	adj	side (as in side street)	bok	-	-
@@ -404,10 +397,8 @@ Bułgaria	noun f	Bulgaria	-	-	-
 bułka	noun f	bread roll	-	-	-
 bunt	noun m3	rebellion, revolt, mutiny	-	-	-
 burak	noun m2	beetroot; (insulting) yokel, lout	-	-	-
-burmistrz	noun m1	mayor (of a town)	-	-	-
 burza	noun f	storm, thunderstorm	-	-	-
 burzyć	verb ipf	to demolish; to stir up	burza	zburzyć	-
-but	noun m3	shoe, boot	-	-	-
 butelka	noun f	bottle	-	-	-
 buzia	noun f	(affectionate) face, mouth; kiss	-	-	-
 Bydgoszcz	noun f	Bydgoszcz (a city in Poland)	-	-	-
@@ -459,7 +450,6 @@ charytatywny	adj	charity, charitable	-	-	-
 chata	noun f	cottage, hut; (slang) home	-	-	-
 chemia	noun f	chemistry; chemicals; (informal) chemo	-	-	-
 chemicznie	adv	chemically	chemiczny	-	-
-chemiczny	adj	chemical	chemia	-	-
 chęć	noun f	wish, desire, willingness	chcieć	-	-
 chętny	adj	willing, eager, keen	chęć	-	-
 Chicago	noun n	Chicago	-	-	-
@@ -476,10 +466,10 @@ chłopak	noun m1	boy, lad; boyfriend	chłop	-	chłop|-ak:young …
 chłód	noun m3	chill, coolness	-	-	-
 chmura	noun f	cloud	-	-	-
 chociażby	conj	even if; at least, for example	chociaż	-	-
-choinka	noun f	Christmas tree	-	-	-
 cholera	noun f	damn!; cholera	-	-	-
 cholernie	adv	damn, bloody (as in bloody good)	cholerny	-	-
 cholerny	adj	damn, bloody	cholera	-	-
+Chopin	noun m1	Chopin	-	-	!
 choroba	noun f	illness, disease	chory	-	-
 Chorwacja	noun f	Croatia	-	-	-
 chować	verb ipf	to hide, to put away; to bury	-	schować	-
@@ -563,6 +553,7 @@ cyfra	noun f	digit, figure	-	-	-
 cyfrowo	adv	digitally	cyfrowy	-	-
 cyfrowy	adj	digital	cyfra	-	-
 cykl	noun m3	cycle; series	-	-	-
+cykoria	noun f	chicory	-	-	-
 cyrk	noun m3	circus	-	-	-
 cytat	noun m3	quotation, quote	cytować	-	!
 cytować	verb ipf	to quote, to cite	-	zacytować	-
@@ -584,6 +575,7 @@ cząstka	noun f	particle, small part	część	-	-
 czcić	verb ipf	to honour, to celebrate	cześć	uczcić	czc:honour|-ić
 Czech	noun m1	a Czech	-	-	-
 Czechy	noun n plural only	the Czech Republic, Czechia; Bohemia	-	-	-
+czek	noun m3	cheque	-	-	-
 czekolada	noun f	chocolate	-	-	-
 czekoladowy	adj	chocolate (as in chocolate cake)	czekolada	-	-
 czelność	noun f	nerve, cheek (impudence)	czoło	-	czel:forehead|-n|-ość
@@ -592,7 +584,6 @@ czepić	verb pf	(się) to latch on to, to cling (to)	-	czepiać	-
 czereśnia	noun f	sweet cherry	-	-	-
 czerń	noun f	black, blackness	czarny	-	-
 czerpać	verb ipf	to draw, to get, to derive (from: z)	-	zaczerpnąć	-
-czerwiec	noun m3	June	-	-	-
 czerwono	adv	in red; red	czerwony	-	-
 czesać	verb ipf	to comb; (się) to comb one’s hair	-	uczesać	-
 czeski	adj	Czech	Czechy	-	-
@@ -630,7 +621,6 @@ czule	adv	tenderly, affectionately	czuły	-	-
 czuło	adv	affectionately	czuły	-	-
 czuły	adj	tender; sensitive	czuć	-	-
 czuwać	verb ipf	to keep watch (over: nad), to stay awake	-	-	-
-czwartek	noun m3	Thursday	czwarty	-	-
 czworo	num	four (children, or a mixed group)	-	-	-
 czwórka	noun f	four, number four; group of four	cztery	-	czwór|-ka
 czyn	noun m3	act, deed, action	-	-	-
@@ -644,6 +634,7 @@ czystka	noun f	purge	czysty	-	-
 czytelnie	adv	legibly, clearly	czytelny	-	-
 czyż	part	(emphatic) is it really so that …?	czy	-	czy:whether|-ż
 czyżby	interj	could it be that, really?	czy	-	-
+ćwiartka	noun f	quarter	ćwierć	-	-
 ćwiczenie	noun n	exercise	ćwiczyć	-	-
 ćwiczyć	verb ipf	to practise, to exercise, to train	-	poćwiczyć	-
 ćwierć	noun f	quarter, one fourth	-	-	-
@@ -661,7 +652,6 @@ dar	noun m3	gift; talent	-	-	-
 Dariusz	noun m1	a man’s name	-	-	-
 darmo	adv	(za darmo) for free; (na darmo) in vain	-	-	-
 darmowy	adj	free, free of charge	darmo	-	-
-data	noun f	date (day, month, year)	-	-	-
 Dawid	noun m1	a man’s name	-	-	-
 dawka	noun f	dose	dawać	-	-
 dawny	adj	former, old, of long ago	-	-	-
@@ -674,7 +664,6 @@ debil	noun m1	(insulting) moron, idiot	-	-	-
 debiut	noun m3	debut	-	-	-
 dech	noun m3	breath	-	-	-
 decydować	verb ipf	to decide; (się) to make up one’s mind	-	zdecydować	-
-decyzja	noun f	decision	decydować	-	-
 deficyt	noun m3	deficit, shortage	-	-	-
 definicja	noun f	definition	definiować	-	-
 definiować	verb ipf	to define	-	zdefiniować	-
@@ -686,7 +675,6 @@ deklarować	verb both	to declare, to pledge	-	zadeklarować	-
 dekoracja	noun f	decoration; (stage) scenery	dekorować	-	-
 dekorować	verb ipf	to decorate	-	udekorować	-
 dekret	noun m3	decree	-	-	-
-delegacja	noun f	delegation; business trip	delegować	-	-
 delegować	verb ipf	to delegate	-	oddelegować	-
 delfin	noun m2	dolphin	-	-	-
 delikatnie	adv	gently, delicately	delikatny	-	-
@@ -700,7 +688,6 @@ demokratyczny	adj	democratic	demokracja	-	-
 demon	noun m2	demon	-	-	-
 demonstracja	noun f	demonstration, protest	demonstrować	-	-
 demonstrować	verb ipf	to demonstrate	-	zademonstrować	-
-dentysta	noun m1	dentist	-	-	-
 departament	noun m3	department (of a ministry)	-	-	-
 depresja	noun f	depression	-	-	-
 deser	noun m3	dessert	-	-	-
@@ -849,6 +836,7 @@ drukarnia	noun f	printing house	drukować	-	-
 drukować	verb ipf	to print	druk	wydrukować	-
 drut	noun m3	wire; knitting needle	-	-	-
 drużyna	noun f	team; (scout) troop	-	-	-
+drwal	noun m1	woodcutter, lumberjack	-	-	-
 drzemać	verb ipf	to doze	-	zdrzemnąć	-
 drzemka	noun f	nap	drzemać	-	-
 drzewko	noun n	small tree	drzewo	-	-
@@ -889,17 +877,15 @@ dyplom	noun m3	diploma, degree certificate	-	-	-
 dyplomacja	noun f	diplomacy	-	-	-
 dyplomatycznie	adv	diplomatically	dyplomatyczny	-	-
 dyplomatyczny	adj	diplomatic	dyplomacja	-	-
-dyrekcja	noun f	management, head office	dyrektor	-	-
 dyrektor	noun m1	director, manager; head (of a school)	-	-	-
 dyrektywa	noun f	directive	-	-	-
+dyrygent	noun m1	conductor (of an orchestra)	-	-	-
 dyscyplina	noun f	discipline; branch (of sport, science)	-	-	-
 dysk	noun m3	disk, hard drive; discus	-	-	-
 dyskretnie	adv	discreetly	dyskretny	-	-
 dyskretny	adj	discreet	-	-	-
 dyskryminacja	noun f	discrimination	dyskryminować	-	-
 dyskryminować	verb ipf	to discriminate against	-	-	-
-dyskusja	noun f	discussion, debate	dyskutować	-	-
-dyskusyjny	adj	debatable; discussion-	dyskusja	-	-
 dyskutować	verb ipf	to discuss, to debate	-	przedyskutować	-
 dysponować	verb ipf	to have at one’s disposal	-	-	-
 dyspozycja	noun f	disposal (as in at your disposal); order	dysponować	-	dyspozy|-cja
@@ -907,7 +893,6 @@ dystans	noun m3	distance; detachment, reserve	-	-	-
 dystrybucja	noun f	distribution	dystrybuować	-	-
 dystrybuować	verb ipf	to distribute	-	-	-
 dystrykt	noun m3	district	-	-	-
-dywan	noun m3	carpet, rug	-	-	-
 dywizja	noun f	division (of an army)	-	-	-
 dziać	verb ipf	(się) to happen, to be going on	-	-	-
 dziad	noun m1	(rude) old man; beggar; grandfather	-	-	-
@@ -956,6 +941,7 @@ dźwięk	noun m3	sound	-	-	-
 dźwiękowy	adj	sound (as in sound effects), audio	dźwięk	-	-
 dżem	noun m3	jam	-	-	-
 dżinsy	noun	jeans	-	-	-
+dżonka	noun f	junk (a Chinese boat)	-	-	-
 dżungla	noun f	jungle	-	-	-
 echo	noun n	echo	-	-	-
 edukacja	noun f	education	edukować	-	-
@@ -979,10 +965,8 @@ egzystencja	noun f	existence	-	-	-
 ekipa	noun f	team, crew	-	-	-
 ekologia	noun f	ecology, environmentalism	-	-	-
 ekologicznie	adv	in an eco-friendly way	ekologiczny	-	-
-ekologiczny	adj	ecological, eco-friendly, organic	ekologia	-	-
 ekonomia	noun f	economics	-	-	-
 ekonomicznie	adv	economically	ekonomiczny	-	-
-ekonomiczny	adj	economic, economical	ekonomia	-	-
 ekonomista	noun m1	economist	ekonomia	-	-
 ekosystem	noun m3	ecosystem	system	-	eko-:eco|system
 ekran	noun m3	screen	-	-	-
@@ -1011,8 +995,6 @@ elektroniczny	adj	electronic	elektronika	-	-
 elektronika	noun f	electronics	-	-	-
 elektrownia	noun f	power station, power plant	elektryczny	-	elektr|-ownia
 elektrycznie	adv	electrically	elektryczny	-	-
-elektryczny	adj	electric, electrical	-	-	-
-elektryk	noun m1	electrician	-	-	-
 element	noun m3	element, part	-	-	-
 elewacja	noun f	façade	-	-	-
 eliminacja	noun f	elimination; qualifiers (in the plural)	eliminować	-	-
@@ -1052,11 +1034,9 @@ europejski	adj	European	Europa	-	-
 ewakuacja	noun f	evacuation	ewakuować	-	-
 ewakuować	verb ipf	to evacuate	-	-	-
 ewentualnie	conj	possibly, if need be, or alternatively	ewentualny	-	-
-ewentualny	adj	possible, potential	-	-	-
 ewidentnie	adv	clearly, obviously	ewidentny	-	-
 ewidentny	adj	evident, obvious	-	-	-
 ewolucja	noun f	evolution	-	-	-
-fabryka	noun f	factory	-	-	-
 fabuła	noun f	plot, story (of a film or book)	-	-	-
 facet	noun m1	guy, bloke	-	-	-
 fach	noun m3	trade, profession	-	-	-
@@ -1077,7 +1057,6 @@ fan	noun m1	fan, admirer	-	-	-
 fanatyk	noun m1	fanatic	-	-	-
 fanka	noun f	fan (a woman)	fan	-	-
 fantastycznie	adv	fantastically, wonderfully	fantastyczny	-	-
-fantastyczny	adj	fantastic, wonderful; imaginary	-	-	-
 fantasy	noun f	fantasy (as a genre)	-	-	-
 fantazja	noun f	fantasy, imagination; flair	-	-	-
 farba	noun f	paint, dye	-	-	-
@@ -1087,7 +1066,6 @@ fasola	noun f	beans	-	-	-
 fasolka	noun f	beans (small), green beans	fasola	-	-
 faszyzm	noun m3	fascism	-	-	-
 fatalnie	adv	terribly, disastrously	fatalny	-	-
-fatalny	adj	awful, disastrous, ill-fated	-	-	-
 faza	noun f	phase, stage	-	-	-
 federacja	noun f	federation	-	-	-
 federalny	adj	federal	federacja	-	feder|-alny
@@ -1122,11 +1100,10 @@ firana	noun f	net curtain (large)	firanka	-	-
 firanka	noun f	net curtain	-	-	!
 firma	noun f	firm, company	-	-	-
 fizycznie	adv	physically	fizyczny	-	-
-fizyczny	adj	physical; manual (of work)	fizyka	-	-
-fizyka	noun f	physics	-	-	-
 flaga	noun f	flag	-	-	-
 Floryda	noun f	Florida	-	-	-
 flota	noun f	fleet	-	-	-
+fontanna	noun f	fountain	-	-	-
 forma	noun f	form, shape; mould	-	-	-
 formacja	noun f	formation; unit, group	formować	-	-
 formalnie	adv	formally, officially	formalny	-	-
@@ -1135,13 +1112,12 @@ format	noun m3	format, size	-	-	-
 formować	verb ipf	to form, to shape	forma	uformować	-
 formularz	noun m3	form (to fill in)	-	-	-
 formuła	noun f	formula, set form of words	-	-	-
-formułować	verb ipf	to formulate, to word	-	sformułować	-
+formułować	verb ipf	to formulate, to word	formuła	sformułować	-
 fort	noun m3	fort	-	-	-
 fortuna	noun f	fortune	-	-	-
 forum	noun n	forum	-	-	-
 fotel	noun m3	armchair, seat	-	-	-
 fotka	noun f	photo, snap	fotografia	-	!
-fotograf	noun m1	photographer	fotografia	-	-
 fotografia	noun f	photograph, photography	-	-	-
 fotograficzny	adj	photographic	fotografia	-	-
 fragment	noun m3	part, fragment; excerpt	-	-	-
@@ -1152,7 +1128,6 @@ Francja	noun f	France	-	-	-
 francuski	adj	French	Francuz	-	-
 Francuz	noun m1	Frenchman	Francja	-	!
 frank	noun m2	franc	-	-	-
-frekwencja	noun f	attendance, turnout	-	-	-
 front	noun m3	front, front line	-	-	-
 frustracja	noun f	frustration	frustrować	-	-
 frustrować	verb ipf	to frustrate	-	sfrustrować	-
@@ -1216,9 +1191,7 @@ genetycznie	adv	genetically	genetyczny	-	-
 genetyczny	adj	genetic	genetyka	-	-
 genetyka	noun f	genetics	gen	-	-
 genialnie	adv	brilliantly	genialny	-	-
-genialny	adj	brilliant, of genius	geniusz	-	geni|-alny
 geniusz	noun m1	genius	-	-	-
-geografia	noun f	geography	-	-	-
 geograficznie	adv	geographically	geograficzny	-	-
 geograficzny	adj	geographical	geografia	-	-
 Georgia	noun f	Georgia (the US state)	-	-	-
@@ -1331,7 +1304,6 @@ grób	noun m3	grave, tomb	-	-	-
 grubo	adv	thickly; (grubo ponad) well over	gruby	-	-
 grubość	noun f	thickness	gruby	-	-
 gruby	adj	thick, fat	-	-	-
-grudzień	noun m3	December	-	-	-
 grunt	noun m3	ground, land, soil	-	-	-
 Grunwald	noun m3	Grunwald (a village; the battle of 1410)	-	-	-
 grupa	noun f	group	-	-	-
@@ -1371,6 +1343,7 @@ gwiazdka	noun f	little star, asterisk; Christmas	gwiazda	-	-
 gwiezdny	adj	star-, stellar, starry	gwiazda	-	-
 gwóźdź	noun m3	nail (for a hammer)	-	-	-
 hajs	noun m3	cash, dough (informal)	-	-	-
+haker	noun m1	hacker	-	-	-
 hala	noun f	large hall, sports hall; mountain pasture	-	-	-
 hall	noun m3	hall, lobby	-	-	-
 hałas	noun m3	noise, din	-	-	-
@@ -1381,6 +1354,7 @@ handlowo	adv	commercially	handlowy	-	-
 handlowy	adj	commercial, trade-, shopping-	handel	-	-
 Hanna	noun f	a first name	-	-	-
 hańba	noun f	disgrace, shame	-	-	-
+harcerz	noun m1	scout	-	-	-
 harmonia	noun f	harmony; accordion	-	-	-
 harmonogram	noun m3	timetable, schedule	-	-	-
 hasło	noun n	password; slogan; dictionary entry	-	-	-
@@ -1399,9 +1373,7 @@ hipokryzja	noun f	hypocrisy	-	-	-
 hipoteza	noun f	hypothesis	-	-	-
 historia	noun f	history; story	-	-	-
 historycznie	adv	historically	historyczny	-	-
-historyczny	adj	historical, historic	historia	-	-
 historyjka	noun f	short story, anecdote	historia	-	historyj:story|-ka
-historyk	noun m1	historian	historia	-	-
 Hiszpan	noun m1	Spaniard	Hiszpania	-	-
 Hiszpania	noun f	Spain	-	-	-
 hiszpański	adj	Spanish	Hiszpania	-	-
@@ -1409,6 +1381,8 @@ hit	noun m3	hit, big success	-	-	-
 hobby	noun n	hobby	-	-	-
 hodować	verb ipf	to breed, to grow	-	wyhodować	-
 hodowla	noun f	breeding, rearing, growing	hodować	-	-
+hokeista	noun m1	hockey player	hokej	-	-
+hokej	noun m3	ice hockey	-	-	-
 Holandia	noun f	the Netherlands, Holland	-	-	-
 Holender	noun m1	Dutchman	-	-	-
 holenderski	adj	Dutch	Holender	-	-
@@ -1438,7 +1412,6 @@ hymn	noun m3	anthem, hymn	-	-	-
 Ida	noun f	a woman’s name	-	-	-
 idea	noun f	idea, concept	-	-	-
 idealnie	adv	perfectly, ideally	idealny	-	-
-idealny	adj	ideal, perfect	ideał	-	-
 ideał	noun m3	ideal, perfect example	-	-	-
 identycznie	adv	identically	identyczny	-	-
 identyczny	adj	identical	-	-	-
@@ -1473,7 +1446,6 @@ Indiana	noun f	Indiana (a US state)	-	-	-
 Indie	noun n plural only	India	-	-	-
 Indonezja	noun f	Indonesia	-	-	-
 indyjski	adj	Indian (of India)	Indie	-	-
-indyk	noun m2	turkey	-	-	-
 indywidualnie	adv	individually	indywidualny	-	-
 indywidualny	adj	individual	-	-	-
 indziej	adv	else (gdzie indziej: elsewhere)	-	-	-
@@ -1481,11 +1453,8 @@ infekcja	noun f	infection	-	-	-
 inflacja	noun f	inflation	-	-	-
 info	noun n	info	informacja	-	!
 informacja	noun f	information, piece of information	informować	-	-
-informacyjny	adj	information-, news-	informacja	-	-
 informator	noun m1	informer, informant; guide (a booklet)	informować	-	-
 informatyczny	adj	IT-, computing-	informatyka	-	-
-informatyk	noun m1	IT specialist, computer scientist	informatyka	-	-
-informatyka	noun f	computer science, IT	-	-	-
 informować	verb ipf	to inform	-	poinformować	-
 infrastruktura	noun f	infrastructure	struktura	-	infra-:below|struktur|-a
 ingerencja	noun f	interference, intervention	ingerować	-	-
@@ -1501,7 +1470,6 @@ inspirować	verb ipf	to inspire	-	zainspirować	-
 instalacja	noun f	installation; wiring, pipework	instalować	-	-
 instalować	verb ipf	to install	-	zainstalować	-
 instancja	noun f	level (of a court or office), authority	-	-	-
-instrukcja	noun f	instructions, manual	instruować	-	-
 instruktor	noun m1	instructor	instruować	-	-
 instrument	noun m3	instrument	-	-	-
 instruować	verb ipf	to instruct	-	poinstruować	-
@@ -1518,7 +1486,6 @@ inteligentnie	adv	intelligently	inteligentny	-	-
 inteligentny	adj	intelligent, clever	inteligencja	-	-
 intencja	noun f	intention	-	-	-
 intensywnie	adv	intensively, intensely	intensywny	-	-
-intensywny	adj	intensive, intense	-	-	-
 interakcja	noun f	interaction	akcja	-	inter-:between|akcj|-a
 interes	noun m3	business, deal; interest	-	-	-
 interfejs	noun m3	interface	-	-	-
@@ -1634,7 +1601,6 @@ kaczka	noun f	duck	-	-	-
 kadencja	noun f	term of office	-	-	-
 kadra	noun f	staff, personnel; national team	-	-	-
 kakao	noun n	cocoa	-	-	-
-kalafior	noun m3	cauliflower	-	-	-
 kaleczyć	verb ipf	to cut, to hurt; to mangle (a language)	kaleka	skaleczyć	-
 kaleka	noun f	cripple (offensive), disabled person	-	-	-
 kalendarz	noun m3	calendar, diary	-	-	-
@@ -1642,7 +1608,6 @@ kaliber	noun m3	calibre	-	-	-
 Kalifornia	noun f	California	-	-	-
 kaloria	noun f	calorie	-	-	-
 kałuża	noun f	puddle	-	-	-
-kamera	noun f	video camera, film camera	-	-	-
 kamienica	noun f	town house, old block of flats	kamień	-	-
 kamienny	adj	stone-, stony	kamień	-	-
 kamień	noun m3	stone, rock	-	-	-
@@ -1653,7 +1618,6 @@ Kanada	noun f	Canada	-	-	-
 kanadyjski	adj	Canadian	Kanada	-	kanadyj|-ski
 kanał	noun m3	channel, canal; sewer	-	-	-
 kanapa	noun f	sofa, couch	-	-	-
-kanapka	noun f	sandwich	-	-	-
 kancelaria	noun f	law firm, office; chancellery	-	-	-
 kanclerz	noun m1	chancellor	-	-	-
 kandydat	noun m1	candidate, applicant	-	-	-
@@ -1702,7 +1666,6 @@ katolicki	adj	Catholic	katolik	-	-
 katolicyzm	noun m3	Catholicism	katolik	-	-
 katolik	noun m1	Catholic (a person)	-	-	-
 Katowice	noun n plural only	Katowice (a city)	-	-	-
-kaucja	noun f	deposit (for a flat), bail	-	-	-
 kawał	noun m3	large piece; joke	-	-	-
 kawałek	noun m3	piece, bit; track (a song)	kawał	-	-
 Kazachstan	noun m3	Kazakhstan	-	-	-
@@ -1745,6 +1708,7 @@ kilogram	noun m3	kilogram	gram	-	!
 kilometr	noun m3	kilometre	metr	-	!
 Kinga	noun f	a woman’s name	-	-	-
 kisiel	noun m3	thin fruit jelly, a starch dessert	-	-	-
+kiszony	adj	sour, pickled in brine	-	-	-
 kit	noun m3	putty; rubbish, lies (informal)	-	-	-
 kiwi	noun n	kiwi fruit	-	-	-
 klamka	noun f	door handle	-	-	-
@@ -1753,7 +1717,6 @@ klapek	noun m3	flip-flop, slider	-	-	-
 klasa	noun f	class, year (at school); classroom	-	-	-
 klasowy	adj	class- (at school or in society)	klasa	-	-
 klasycznie	adv	classically	klasyczny	-	-
-klasyczny	adj	classical, classic	klasyka	-	-
 klasyfikacja	noun f	classification; ranking (in sport)	klasyfikować	-	-
 klasyfikować	verb ipf	to classify	-	sklasyfikować	-
 klasyk	noun m1	classic author; a classic (film, book)	-	-	-
@@ -1798,7 +1761,6 @@ kogut	noun m2	cockerel, rooster	-	-	-
 kojarzyć	verb ipf	to associate; to know, to recognise	-	skojarzyć	-
 koktajl	noun m3	cocktail; milkshake, smoothie	-	-	-
 kola	noun f	cola	-	-	-
-kolacja	noun f	supper, evening meal	-	-	-
 kolano	noun n	knee	-	-	-
 kolczyk	noun m3	earring	-	-	-
 kolegium	noun n	college; panel, board	-	-	-
@@ -1825,9 +1787,9 @@ kombinować	verb ipf	to scheme, to wangle; to combine	-	skombinować	-
 komedia	noun f	comedy	-	-	-
 komenda	noun f	command; police headquarters	-	-	-
 komendant	noun m1	commander, chief (of police)	komenda	-	-
-komentarz	noun m3	comment, commentary	komentować	-	koment|-arz:(noun)
+komentarz	noun m3	comment, commentary	-	-	-
 komentator	noun m1	commentator	komentować	-	-
-komentować	verb ipf	to comment on	-	skomentować	-
+komentować	verb ipf	to comment on	komentarz	skomentować	koment|-ować~VRB:ować
 komercja	noun f	commercialism	-	-	-
 komercyjnie	adv	commercially	komercyjny	-	-
 komercyjny	adj	commercial	komercja	-	-
@@ -1852,6 +1814,7 @@ kompletny	adj	complete, total	komplet	-	-
 komplikować	verb ipf	to complicate	-	skomplikować	-
 komponować	verb ipf	to compose	-	skomponować	-
 kompozycja	noun f	composition	komponować	-	kompozy|-cja
+kompozytor	noun m1	composer	komponować	-	-
 kompromis	noun m3	compromise	-	-	-
 komputer	noun m3	computer	-	-	-
 komputerowo	adv	by computer	komputerowy	-	-
@@ -1864,7 +1827,6 @@ komunikat	noun m3	announcement, message	komunikować	-	!
 komunikować	verb ipf	to communicate, to announce	-	zakomunikować	-
 komunista	noun m1	communist	komunizm	-	-
 komunistyczny	adj	communist	komunista	-	-
-komunizm	noun m3	communism	-	-	-
 koncentracja	noun f	concentration	koncentrować	-	-
 koncentracyjny	adj	concentration- (of a camp)	koncentracja	-	koncentrac:concentrate|-yjny
 koncentrować	verb ipf	to focus; (się) to concentrate (on: na)	-	skoncentrować	-
@@ -1873,7 +1835,6 @@ koncern	noun m3	large corporation, group	-	-	-
 koncertowo	adv	in concert; brilliantly	koncertowy	-	-
 koncertowy	adj	concert-	koncert	-	-
 konduktor	noun m1	ticket inspector, train guard	-	-	-
-kondycja	noun f	physical condition, fitness	-	-	-
 konfederacja	noun f	confederation, confederacy	-	-	-
 konferencja	noun f	conference	-	-	-
 konflikt	noun m3	conflict	-	-	-
@@ -1888,7 +1849,6 @@ konieczny	adj	necessary, essential	-	-	-
 konkret	noun m3	hard fact, specific detail	-	-	-
 konkretnie	adv	specifically, to be precise	konkretny	-	-
 konkretny	adj	specific, definite, concrete	konkret	-	-
-konkurencja	noun f	competition, rivals; event (in sport)	konkurować	-	-
 konkurować	verb ipf	to compete	-	-	-
 konkurs	noun m3	contest, competition	-	-	-
 Konrad	noun m1	a man’s name	-	-	-
@@ -1905,7 +1865,6 @@ konstrukcja	noun f	construction, structure	konstruować	-	-
 konstruować	verb ipf	to construct	-	skonstruować	-
 konstytucja	noun f	constitution	-	-	-
 konstytucyjnie	adv	constitutionally	konstytucyjny	-	-
-konstytucyjny	adj	constitutional	konstytucja	-	-
 konsultacja	noun f	consultation	konsultować	-	-
 konsultant	noun m1	consultant, adviser	konsultować	-	-
 konsultować	verb ipf	to consult	-	skonsultować	-
@@ -1913,7 +1872,7 @@ konsument	noun m1	consumer	konsumować	-	-
 konsumować	verb ipf	to consume	-	skonsumować	-
 konsumpcja	noun f	consumption	konsumować	-	-
 kontakt	noun m3	contact; electric socket (informal)	-	-	-
-kontaktować	verb ipf	to put in touch; (się) to get in touch	-	skontaktować	-
+kontaktować	verb ipf	to put in touch; (się) to get in touch	kontakt	skontaktować	-
 kontekst	noun m3	context	-	-	-
 konto	noun n	account (at a bank or online)	-	-	-
 kontrakt	noun m3	contract	-	-	-
@@ -1961,7 +1920,6 @@ korzystny	adj	favourable, advantageous	korzyść	-	-
 korzyść	noun f	benefit, advantage	-	-	-
 kosmetyk	noun m3	cosmetic, beauty product	-	-	-
 kosmicznie	adv	(colloquially) insanely, out of this world	kosmiczny	-	-
-kosmiczny	adj	space, cosmic	kosmos	-	kosm|-iczny
 kosmos	noun m3	outer space, cosmos	-	-	-
 kostium	noun m3	costume; swimsuit; woman’s suit	-	-	-
 kostka	noun f	cube; ankle; dice	kość	-	-
@@ -1987,12 +1945,10 @@ kradzież	noun f	theft, stealing	kraść	-	kradz|-ież:(noun)
 kraina	noun f	land, region	kraj	-	-
 krajobraz	noun m3	landscape, scenery	obraz	-	kraj:land|obraz:picture
 krajowy	adj	domestic, national	kraj	-	-
-kran	noun m3	tap	-	-	-
 krasnoludek	noun m2	dwarf (in fairy tales)	-	-	-
 kraść	verb ipf	to steal	-	ukraść	-
 krata	noun f	bars, grating; check (pattern)	-	-	-
 kratka	noun f	check (pattern), grid; grating	krata	-	-
-krawat	noun m3	tie, necktie	-	-	-
 krawędź	noun f	edge, brink	-	-	-
 krawiec	noun m1	tailor	-	-	-
 krąg	noun m3	circle, ring	-	-	-
@@ -2013,6 +1969,7 @@ krew	noun f	blood	-	-	-
 krewetka	noun f	prawn, shrimp	-	-	-
 krewny	adj	relative, relation	krew	-	-
 kręcić	verb ipf	to turn, spin; to shoot (a film)	-	zakręcić	-
+kręgle	noun n plural only	ninepins, bowling	-	-	-
 kręgosłup	noun m3	spine, backbone	słup	-	kręg:vertebra|-o-|słup:pillar
 kroczyć	verb ipf	to stride	krok	-	-
 kroić	verb ipf	to cut, to slice	-	pokroić	-
@@ -2022,7 +1979,6 @@ kronika	noun f	chronicle	-	-	-
 kropka	noun f	dot, spot; full stop	-	-	-
 kropla	noun f	drop (of liquid)	-	-	-
 krowa	noun f	cow	-	-	-
-król	noun m1	king	-	-	-
 królewski	adj	royal, king’s	król	-	-
 królik	noun m2	rabbit	król	-	król|-ik:little
 krótko	adv	briefly, for a short time	krótki	-	-
@@ -2038,7 +1994,6 @@ kryterium	noun n	criterion	-	-	-
 krytycznie	adv	critically	krytyczny	-	-
 krytyczny	adj	critical	krytyka	-	-
 krytyk	noun m1	critic, reviewer	krytyka	-	-
-krytyka	noun f	criticism, critique	-	-	-
 krytykować	verb ipf	to criticise	krytyka	skrytykować	-
 kryzys	noun m3	crisis	-	-	-
 krzak	noun m3	bush	-	-	-
@@ -2070,7 +2025,6 @@ kulka	noun f	small ball, bullet	kula	-	-
 kult	noun m3	cult, worship	-	-	-
 kultura	noun f	culture; good manners	-	-	-
 kulturalnie	adv	politely, in a civilised way; culturally	kulturalny	-	-
-kulturalny	adj	cultural; cultured, well-mannered	kultura	-	-
 kulturowo	adv	culturally	kulturowy	-	-
 kulturowy	adj	cultural (heritage, differences)	kultura	-	-
 kum	noun m1	godfather of one’s child; crony	-	-	-
@@ -2100,7 +2054,6 @@ kwatera	noun f	lodgings, quarters	-	-	-
 kwestia	noun f	question, issue, matter	-	-	-
 kwestionować	verb ipf	to question, challenge	kwestia	zakwestionować	-
 kwiat	noun m3	flower	-	-	-
-kwiecień	noun m3	April	kwiat	-	!
 kwitnąć	verb ipf	to bloom, flower; to flourish	-	zakwitnąć	-
 kwota	noun f	amount, sum (of money); quota	-	-	-
 laboratorium	noun n	laboratory, lab	-	-	-
@@ -2125,14 +2078,12 @@ ledwo	conj	barely, hardly, only just	-	-	-
 legalnie	adv	legally	legalny	-	-
 legalny	adj	legal, lawful	-	-	-
 legenda	noun f	legend; key (to a map)	-	-	-
-legendarny	adj	legendary	legenda	-	-
 legia	noun f	legion (as in the French Foreign Legion)	-	-	-
 legion	noun m3	legion	-	-	-
 lekarski	adj	medical, doctor’s	lekarz	-	-
 lekki	adj	light (not heavy), slight, mild	-	-	-
 lekko	adv	lightly, slightly	lekki	-	-
 lektor	noun m1	voice-over reader; language teacher	-	-	-
-lektura	noun f	reading; set book (at school)	-	-	-
 leniwie	adv	lazily	leniwy	-	-
 leniwy	adj	lazy	leń	-	-
 leń	noun m1	lazy person	-	-	-
@@ -2168,10 +2119,8 @@ liniowy	adj	linear; flat-rate (tax)	linia	-	-
 link	noun m3	link (on the web)	-	-	-
 linka	noun f	thin rope, cable	lina	-	-
 lipa	noun f	lime tree; (slang) fake, dud	-	-	-
-lipiec	noun m3	July	lipa	-	lip|-iec:the … one
 lis	noun m2	fox; sly person	-	-	-
 lista	noun f	list	-	-	-
-listopad	noun m3	November	liść	-	list:leaf|-o-|pad:fall
 liść	noun m3	leaf	-	-	-
 litera	noun f	letter (of the alphabet)	-	-	-
 literacki	adj	literary	literat	-	litera|-cki
@@ -2194,7 +2143,6 @@ lokal	noun m3	premises; bar, restaurant	-	-	-
 lokalizacja	noun f	location, site; locating	lokalizować	-	-
 lokalizować	verb ipf	to locate, to pinpoint	-	zlokalizować	-
 lokalnie	adv	locally	lokalny	-	-
-lokalny	adj	local	-	-	-
 lokata	noun f	bank deposit, investment; place in a ranking	lokować	-	lokat|-a
 lokator	noun m1	tenant, resident	lokować	-	-
 lokomotywa	noun f	locomotive, engine	-	-	-
@@ -2225,7 +2173,6 @@ luksus	noun m3	luxury	-	-	-
 luksusowy	adj	luxury, luxurious	luksus	-	-
 lunch	noun m3	lunch	-	-	-
 lustro	noun n	mirror	-	-	-
-luty	noun m3	February	-	-	-
 luz	noun m3	slack, play; relaxed manner	-	-	-
 luźno	adv	loosely; casually	luźny	-	-
 luźny	adj	loose; relaxed, casual	luz	-	-
@@ -2277,7 +2224,6 @@ Madagaskar	noun m3	Madagascar	-	-	-
 Madryt	noun m3	Madrid	-	-	-
 mafia	noun f	mafia	-	-	-
 mag	noun m1	sorcerer, wizard	-	-	-
-magazyn	noun m3	warehouse, storeroom; magazine	-	-	-
 Magda	noun f	a first name	-	-	-
 Magdalena	noun f	a woman’s name	-	-	-
 magia	noun f	magic	-	-	-
@@ -2315,7 +2261,7 @@ manewr	noun m3	manoeuvre	-	-	-
 manga	noun f	manga (Japanese comics)	-	-	-
 manifest	noun m3	manifesto	-	-	-
 manifestacja	noun f	demonstration, rally	manifestować	-	-
-manifestować	verb ipf	to demonstrate, to show	-	zamanifestować	-
+manifestować	verb ipf	to demonstrate, to show	manifest	zamanifestować	-
 manipulacja	noun f	manipulation	manipulować	-	-
 manipulować	verb ipf	to manipulate	-	zmanipulować	-
 mapa	noun f	map	-	-	-
@@ -2380,9 +2326,8 @@ mebel	noun m3	piece of furniture	-	-	-
 mech	noun m3	moss	-	-	-
 mechanicznie	adv	mechanically	mechaniczny	-	-
 mechaniczny	adj	mechanical	mechanika	-	-
-mechanik	noun m1	mechanic	mechanika	-	-
 mechanika	noun f	mechanics	-	-	-
-mechanizm	noun m3	mechanism	-	-	-
+mechanizm	noun m3	mechanism	mechanika	-	-
 meczet	noun m3	mosque	-	-	-
 medal	noun m3	medal	-	-	-
 media	noun n plural only	the media; utilities (gas, water)	-	-	-
@@ -2408,6 +2353,7 @@ merytoryczny	adj	substantive, concerning the content	-	-	-
 meta	noun f	finishing line, finish	-	-	-
 metal	noun m3	metal; heavy-metal fan (slang)	-	-	-
 metalowy	adj	metal, made of metal	metal	-	-
+meteor	noun m3	meteor	-	-	-
 metoda	noun f	method	-	-	-
 metr	noun m3	metre	-	-	-
 metro	noun n	underground, metro	-	-	-
@@ -2436,7 +2382,7 @@ mierzyć	verb ipf	to measure; to try on; to aim (at: do)	miara	zmierzyć	-
 miesięcznie	adv	monthly, per month	miesięczny	-	-
 mieszać	verb ipf	to mix, stir; (się) to meddle (in: do)	-	wymieszać	-
 mieszanka	noun f	mixture, blend	mieszać	-	-
-mieszkalny	adj	residential, for living in	mieszkać	-	-
+mieszkalny	adj	residential, for living in	mieszkać	-	mieszk|-alny~ADJ:ny
 mieszkaniowy	adj	housing	mieszkanie	-	-
 mieścić	verb ipf	to have room for; (się) to fit, be located	-	zmieścić	-
 mieść	verb ipf	to sweep (rare)	-	-	-
@@ -2569,8 +2515,6 @@ musztarda	noun f	mustard	-	-	-
 muzułmanin	noun m1	Muslim	-	-	-
 muzułmański	adj	Muslim	muzułmanin	-	muzułmań|-ski
 muzycznie	adv	musically	muzyczny	-	-
-muzyczny	adj	musical, music	muzyka	-	-
-muzyk	noun m1	musician	muzyka	-	-
 mylić	verb ipf	to confuse, mix up; (się) to be wrong	-	pomylić	-
 mysz	noun f	mouse	-	-	-
 myślenie	noun n	thinking	myśleć	-	-
@@ -2683,7 +2627,6 @@ Natalia	noun f	a woman’s name	-	-	-
 natężenie	noun n	intensity	-	-	-
 natura	noun f	nature	-	-	-
 naturalnie	adv	naturally, of course	naturalny	-	-
-naturalny	adj	natural	natura	-	-
 natychmiastowo	adv	instantly	natychmiastowy	-	-
 natychmiastowy	adj	immediate, instant	natychmiast	-	-
 nauczać	verb ipf	to teach (formal)	nauczyć	nauczyć	-
@@ -2705,7 +2648,6 @@ nazwać	verb pf	to call, name	zwać	nazywać	:onto
 nazwisko	noun n	surname, last name	nazwa	-	na-|zw|-isko:(noun)
 nazywać	verb ipf	to call, name; (się) to be called	nazwać	nazwać	-
 negatywnie	adv	negatively	negatywny	-	-
-negatywny	adj	negative	-	-	-
 negocjacje	noun n plural only	negotiations, talks	negocjować	-	negocj|-acj:-tion|-e
 negocjować	verb ipf	to negotiate	-	wynegocjować	-
 Nepal	noun m3	Nepal	-	-	-
@@ -2755,7 +2697,6 @@ niejednokrotny	adj	repeated	-	-	-
 niekiedy	adv	sometimes, at times	kiedy	-	nie-:some|kiedy
 niekoniecznie	adv	not necessarily	koniecznie	-	-
 nielegalnie	adv	illegally	nielegalny	-	-
-nielegalny	adj	illegal	legalny	-	-
 nieliczny	adj	few, not many	liczny	-	-
 niemal	part	almost, nearly	-	-	-
 niemalże	part	almost, nearly	niemal	-	-
@@ -2867,7 +2808,7 @@ nos	noun m3	nose	-	-	-
 nota	noun f	mark, score; (diplomatic) note	-	-	-
 notatka	noun f	note, memo	notować	-	-
 notes	noun m3	notebook	-	-	-
-notować	verb ipf	to note down, take notes; to record	-	zanotować	-
+notować	verb ipf	to note down, take notes; to record	nota	zanotować	-
 nowelizacja	noun f	amendment (of a law)	nowelizować	-	-
 nowelizować	verb ipf	to amend (a law)	-	znowelizować	-
 nowo	adv	newly	nowy	-	-
@@ -2907,7 +2848,7 @@ obiecać	verb pf	to promise	-	obiecywać	-
 obiecywać	verb ipf	to promise	obiecać	obiecać	-
 obiekt	noun m3	object; building, facility	-	-	-
 obiektywnie	adv	objectively	obiektywny	-	-
-obiektywny	adj	objective	-	-	-
+obiektywny	adj	objective	obiekt	-	-
 obietnica	noun f	promise	obiecać	-	-
 objaśniać	verb ipf	to explain, clarify	objaśnić	objaśnić	ob-:make|jaśniać:clear
 objaśnić	verb pf	to explain, clarify	jasny	objaśniać	ob-:make|jaśn:clear|-ić
@@ -2951,7 +2892,6 @@ obrzydliwy	adj	disgusting, revolting	obrzydzić	-	-
 obrzydzać	verb ipf	to put (someone) off	obrzydzić	obrzydzić	-
 obrzydzenie	noun n	disgust	obrzydzić	-	-
 obrzydzić	verb pf	to put (someone) off	-	obrzydzać	-
-obserwacja	noun f	observation	obserwować	-	-
 obserwator	noun m1	observer	obserwować	-	-
 obserwować	verb ipf	to watch, observe; to follow (online)	-	zaobserwować	-
 obsesja	noun f	obsession	-	-	-
@@ -3108,12 +3048,11 @@ odzywać	verb ipf	(się) to speak, to speak up; to get in touch	odezwać	odezwa�
 odżywiać	verb ipf	to nourish; (się) to eat (well, badly)	odżywić	odżywić	-
 odżywianie	noun n	nutrition, diet	odżywiać	-	-
 odżywić	verb pf	to nourish	żywić	odżywiać	:back
-oferować	verb ipf	to offer	-	zaoferować	-
+oferować	verb ipf	to offer	oferta	zaoferować	-
 oferta	noun f	offer; range (of goods, services)	-	-	-
 ofiara	noun f	victim; sacrifice, offering	-	-	-
 oficer	noun m1	officer (military, police)	-	-	-
 oficjalnie	adv	officially	oficjalny	-	-
-oficjalny	adj	official, formal	-	-	-
 ogarnąć	verb pf	to overcome, to seize; to grasp, to sort out	garnąć	ogarniać	o-:all around|garnąć:gather
 ogarniać	verb ipf	to overcome, to seize; to grasp, to sort out	ogarnąć	ogarnąć	o-:all around|garniać:gather
 ogień	noun m3	fire; a light (for a cigarette)	-	-	-
@@ -3127,7 +3066,6 @@ ogólnie	adv	generally, in general	ogólny	-	-
 ogólnopolski	adj	nationwide, all-Poland	polski	-	ogóln:general|-o-|pol:Poland|-ski
 ogólny	adj	general, overall	ogół	-	-
 ogół	noun m3	the whole; (w ogóle) at all; (na ogół) usually	-	-	-
-ogórek	noun m2	cucumber, gherkin	-	-	-
 ogradzać	verb ipf	to fence, to fence in	ogrodzić	ogrodzić	:around
 ograniczać	verb ipf	to limit, to restrict, to reduce	ograniczyć	ograniczyć	-
 ograniczenie	noun n	restriction, limit	ograniczyć	-	-
@@ -3142,11 +3080,10 @@ ogrzać	verb pf	to warm, to heat	grzać	ogrzewać	-
 ogrzewać	verb ipf	to heat, to warm	ogrzać	ogrzać	-
 ogrzewanie	noun n	heating	ogrzewać	-	-
 ojczysty	adj	native (land, language)	ojciec	-	ojcz|-ysty:of …
-okazja	noun f	opportunity, occasion; bargain	-	-	-
 okej	adj	OK, fine	-	-	-
 okolica	noun f	area, neighbourhood, surroundings	około	-	okol:around|-ica
 okoliczność	noun f	circumstance	okoliczny	-	okol:around|-iczn|-ość
-okoliczny	adj	local, nearby, neighbouring	okolica	-	okol:around|-iczny
+okoliczny	adj	local, nearby, neighbouring	okolica	-	okolicz|-ny~ADJ:ny
 okrągło	adv	roundly; (na okrągło) round the clock	okrągły	-	-
 okrągły	adj	round	krąg	-	:all around
 okrążać	verb ipf	to circle, go round	okrążyć	okrążyć	-
@@ -3163,7 +3100,6 @@ okropnie	adv	terribly, awfully	okropny	-	-
 okropny	adj	terrible, awful, horrible	-	-	-
 okrutnie	adv	cruelly	okrutny	-	-
 okrutny	adj	cruel	-	-	-
-okulista	noun m1	eye doctor	-	-	-
 okupacja	noun f	occupation (by an army)	okupować	-	-
 okupować	verb ipf	to occupy	-	-	-
 olać	verb pf	to ignore, to not bother with (slang)	lać	olewać	:all over
@@ -3195,9 +3131,7 @@ opatrywać	verb ipf	to dress (a wound)	opatrzyć	opatrzyć	-
 opatrzyć	verb pf	to dress (a wound)	patrzeć	opatrywać	:all around
 opcja	noun f	option	-	-	-
 opera	noun f	opera; opera house	-	-	-
-operacja	noun f	operation, surgery	operować	-	-
 operacyjnie	adv	surgically; operationally	operacyjny	-	-
-operacyjny	adj	operating, operational, surgical	operacja	-	-
 operator	noun m1	operator (of a machine, a camera, a network)	operować	-	-
 operować	verb ipf	to operate (on)	-	zoperować	-
 opieka	noun f	care; custody, guardianship	-	-	-
@@ -3227,7 +3161,6 @@ opracowanie	noun n	study, paper; working out	opracować	-	-
 opracowywać	verb ipf	to work out, to develop, to draw up	opracować	opracować	-
 oprogramowanie	noun n	software	program	-	o-:put on|program:(computer) program|-owanie
 oprzeć	verb pf	to lean, to base (on: na); (się) to resist	przeć	opierać	:against
-optymizm	noun m3	optimism	-	-	-
 opublikować	verb pf	to publish	publikować	publikować	-
 opuchlizna	noun f	swelling	opuchnąć	-	o-:all around|puch:swell|-lizna:(noun)
 opuchnąć	verb pf	to swell up	puchnąć	puchnąć	:all around
@@ -3239,17 +3172,14 @@ ordynacja	noun f	(electoral) law, (tax) code	-	-	-
 organ	noun m3	organ (of the body); authority, body	-	-	-
 organicznie	adv	organically	organiczny	-	-
 organiczny	adj	organic	organ	-	-
-organizacja	noun f	organisation	organizować	-	-
 organizacyjnie	adv	in terms of organisation	organizacyjny	-	-
 organizacyjny	adj	organisational	organizacja	-	-
 organizator	noun m1	organiser	organizować	-	-
-organizm	noun m3	organism, body	organ	-	-
 organizować	verb ipf	to organise, to arrange	-	zorganizować	-
 orientacja	noun f	orientation; sense of direction	orientować	-	-
 orientować	verb ipf	to orientate; (się) to know about, to find one’s way around	-	zorientować	-
 orkiestra	noun f	orchestra, band	-	-	-
 oryginalnie	adv	in an original way; originally	oryginalny	-	-
-oryginalny	adj	original, authentic	oryginał	-	-
 oryginał	noun m3	original	-	-	-
 orzec	verb pf	to rule, to pronounce (in court)	rzec	orzekać	:done
 orzech	noun m3	nut	-	-	-
@@ -3285,6 +3215,7 @@ osobnik	noun m1	individual, specimen	osobny	-	-
 osobny	adj	separate	-	-	-
 osobowość	noun f	personality	osobowy	-	-
 osobowy	adj	personal; passenger (car, train)	osoba	-	-
+osolony	adj	salted	sól	-	o-|sol|-ony
 ostatecznie	adv	finally, in the end, ultimately	ostateczny	-	ostatecz:the last|-n|-ie
 ostateczność	noun f	last resort; extreme	ostateczny	-	ostatecz:the last|-n|-ość
 ostateczny	adj	final, ultimate	ostatek	-	ostatecz:the last|-ny
@@ -3349,7 +3280,7 @@ pająk	noun m2	spider	-	-	-
 paka	noun f	crate; (slang) gang, jail	-	-	-
 pakiet	noun m3	package, packet, bundle	-	-	-
 Pakistan	noun m3	Pakistan	-	-	-
-pakować	verb ipf	to pack, to wrap	-	spakować	-
+pakować	verb ipf	to pack, to wrap	paka	spakować	-
 palec	noun m3	finger; toe	-	-	-
 Palestyna	noun f	Palestine	-	-	-
 palić	verb ipf	to smoke; to burn	-	zapalić	-
@@ -3370,11 +3301,9 @@ para	noun f	pair, couple; steam	-	-	-
 paradoks	noun m3	paradox	-	-	-
 parafia	noun f	parish	-	-	-
 parafialny	adj	parish (church, priest)	parafia	-	-
-paragon	noun m3	receipt (from a till)	-	-	-
 paragraf	noun m3	section, paragraph (of a law)	-	-	-
 parametr	noun m3	parameter	-	-	-
 parapet	noun m3	windowsill	-	-	-
-parasol	noun m3	umbrella, sunshade	-	-	-
 parę	num	a couple, a few	-	-	-
 parking	noun m3	car park	-	-	-
 parlament	noun m3	parliament	-	-	-
@@ -3396,7 +3325,6 @@ pasek	noun m3	belt, strap; stripe, strip	pas	-	-
 pasja	noun f	passion	-	-	-
 pasmo	noun n	band, strand; (mountain) range; series	-	-	-
 pasować	verb both	to fit, to suit, to match	-	-	-
-pasta	noun f	paste (as in toothpaste), spread; polish	-	-	-
 paszport	noun m3	passport	-	-	-
 patelnia	noun f	frying pan	-	-	-
 patent	noun m3	patent; (informal) clever trick	-	-	-
@@ -3405,7 +3333,6 @@ patriarcha	noun m1	patriarch	-	-	-
 patriota	noun m1	patriot	-	-	-
 patriotycznie	adv	patriotically	patriotyczny	-	-
 patriotyczny	adj	patriotic	patriota	-	-
-patriotyzm	noun m3	patriotism	patriota	-	-
 patrol	noun m3	patrol	-	-	-
 patron	noun m1	patron, patron saint	-	-	-
 patronat	noun m3	patronage, auspices	patron	-	patron|-at:(noun)
@@ -3414,7 +3341,6 @@ patrzyć	verb ipf	to look (at: na)	-	popatrzyć	-
 Paula	noun f	a woman’s name	-	-	-
 Paweł	noun m1	a first name	-	-	-
 paznokieć	noun m3	nail (on a finger or toe)	-	-	-
-październik	noun m3	October	-	-	-
 pączek	noun m3	doughnut; bud (of a flower)	pąk	-	-
 pąk	noun m3	bud (of a flower)	-	-	-
 pchać	verb ipf	to push	-	pchnąć	-
@@ -3428,7 +3354,6 @@ pełno	adv	plenty, lots (of); full	pełny	-	-
 pełnosprawny	adj	able-bodied	sprawny	-	pełn:full|-o-|sprawn:able|-y
 pełny	adj	full; complete	-	-	-
 penis	noun m3	penis	-	-	-
-pensja	noun f	salary, pay	-	-	-
 perfekcja	noun f	perfection	-	-	-
 perfekcyjnie	adv	perfectly	perfekcyjny	-	-
 perfekcyjny	adj	perfect, flawless	perfekcja	-	-
@@ -3437,7 +3362,7 @@ perkusja	noun f	drums, drum kit	-	-	-
 perła	noun f	pearl	-	-	-
 peron	noun m3	platform (at a station)	-	-	-
 personalnie	adv	personally, by name	personalny	-	-
-personalny	adj	personal; personnel, staff	-	-	-
+personalny	adj	personal; personnel, staff	personel	-	person|-alny~INTL:alny
 personel	noun m3	staff, personnel	-	-	-
 perspektywa	noun f	prospect, outlook; perspective	-	-	-
 Peru	noun n	Peru	-	-	-
@@ -3571,6 +3496,7 @@ płynnie	adv	fluently, smoothly	płynny	-	-
 płyta	noun f	record, disc, album; slab, panel	-	-	-
 płytka	noun f	tile, small plate	płyta	-	płyt:slab|-ka
 pobawić	verb pf	(się) to play (for a while)	bawić	bawić	po-:a while|bawić:amuse~ASP:pf
+pobiegać	verb pf	to run for a while, go for a run	biegać	-	po-:for a while|bieg|-ać
 pobliski	adj	nearby, neighbouring	bliski	-	:by
 pobliże	noun n	vicinity; (w pobliżu) nearby	bliski	-	po-:by|bliż|-e
 pobłogosławić	verb pf	to bless	błogosławić	błogosławić	-
@@ -3700,14 +3626,10 @@ polepszenie	noun n	improvement	polepszyć	-	-
 polepszyć	verb pf	to improve	lepszy	polepszać	:make
 policja	noun f	police	-	-	-
 policjant	noun m1	policeman, police officer	policja	-	-
-policyjny	adj	police (car, officer)	policja	-	-
 policzek	noun m3	cheek; slap in the face	-	-	-
 policzyć	verb pf	to count, to calculate; to charge	liczyć	liczyć	-
 politechnika	noun f	technical university	-	-	-
 politycznie	adv	politically	polityczny	-	-
-polityczny	adj	political	polityka	-	-
-polityk	noun m1	politician	polityka	-	-
-polityka	noun f	politics; policy	-	-	-
 polka	noun f	polka (the dance)	-	-	-
 polować	verb ipf	to hunt (for: na)	-	upolować	-
 polowanie	noun n	hunt, hunting	polować	-	-
@@ -3720,7 +3642,6 @@ pomalować	verb pf	to paint	malować	malować	:done
 pomarańcza	noun f	orange (the fruit)	-	-	-
 pomarańczowy	adj	orange (colour, juice)	pomarańcza	-	-
 pomiar	noun m3	measurement	mierzyć	-	:done
-pomidor	noun m2	tomato	-	-	-
 pomieszczenie	noun n	room, space	pomieścić	-	-
 pomieścić	verb pf	to hold, to accommodate, to fit	mieścić	mieścić	:done
 pomijać	verb ipf	to leave out, to omit, to pass over	pominąć	pominąć	-
@@ -3764,7 +3685,6 @@ poprzez	prep	through, by means of	przez	-	-
 populacja	noun f	population	-	-	-
 popularnie	adv	popularly, commonly	popularny	-	-
 popularność	noun f	popularity	popularny	-	-
-popularny	adj	popular	-	-	-
 popyt	noun m3	demand (for: na)	popytać	-	-
 popytać	verb pf	to ask around	pytać	-	:one by one
 por	noun m3	pore (in the skin); leek	-	-	-
@@ -3821,7 +3741,6 @@ posmakować	verb pf	to taste; to be to one’s liking	smakować	smakować	-
 posolić	verb pf	to salt	solić	solić	-
 pospieszyć	verb pf	(się) to hurry	spieszyć	spieszyć	-
 posprzątać	verb pf	to tidy up, to clean up	sprzątać	sprzątać	-
-post	noun m3	(internet) post; fast, fasting	-	-	-
 postać	noun f	character, figure; form	-	-	-
 postanawiać	verb ipf	to decide, to resolve	postanowić	postanowić	po-:done|stanawiać:decide
 postanowić	verb pf	to decide, to resolve	stanowić	postanawiać	po-:done|stanowić:decide
@@ -3894,6 +3813,7 @@ powiadomienie	noun n	notification	powiadomić	-	-
 powiat	noun m3	county, district	-	-	-
 powiatowy	adj	county, district	powiat	-	-
 powiązanie	noun n	link, connection	powiązać	-	-
+powidła	noun n plural only	plum butter, thick plum jam	-	-	-
 powiedzenie	noun n	saying	powiedzieć	-	-
 powieka	noun f	eyelid	wieko	-	po-:over|wiek:lid|-a
 powierzać	verb ipf	to entrust	powierzyć	powierzyć	-
@@ -3983,8 +3903,6 @@ Praga	noun f	Prague; also a district of Warsaw	-	-	-
 pragnąć	verb ipf	to desire, to wish, to long for	-	-	-
 pragnienie	noun n	desire, wish; thirst	pragnąć	-	-
 praktycznie	adv	practically, virtually; in practice	praktyczny	-	-
-praktyczny	adj	practical	praktyka	-	-
-praktyka	noun f	practice; internship, work placement	-	-	-
 pranie	noun n	laundry, washing	prać	-	-
 prasa	noun f	the press; (printing) press	-	-	-
 prasować	verb ipf	to iron	-	wyprasować	-
@@ -4025,7 +3943,6 @@ prezent	noun m3	present, gift	-	-	-
 prezentacja	noun f	presentation	prezentować	-	-
 prezenter	noun m1	presenter (TV, radio)	-	-	-
 prezentować	verb ipf	to present, to show	-	zaprezentować	-
-prezerwatywa	noun f	condom	-	-	-
 prezes	noun m1	chairman, president (of a company)	-	-	-
 prezydencki	adj	presidential	prezydent	-	-
 prezydent	noun m1	president; mayor (of a large city)	-	-	-
@@ -4044,7 +3961,7 @@ proch	noun m3	dust; gunpowder	-	-	-
 producent	noun m1	producer, manufacturer	produkować	-	-
 produkcja	noun f	production, output	produkować	-	-
 produkcyjny	adj	production, manufacturing	produkcja	-	-
-produkować	verb ipf	to produce, to make, to manufacture	-	wyprodukować	-
+produkować	verb ipf	to produce, to make, to manufacture	produkt	wyprodukować	-
 produkt	noun m3	product	produkować	-	-
 profesja	noun f	profession	-	-	-
 profesjonalista	noun m1	professional, expert	profesjonalny	-	profesjonal:professional|-ista
@@ -4054,7 +3971,6 @@ profesor	noun m1	professor; secondary-school teacher	-	-	-
 profil	noun m3	profile	-	-	-
 prognoza	noun f	forecast, prediction	-	-	-
 program	noun m3	programme, schedule; computer program	-	-	-
-programista	noun m1	computer programmer, software developer	program	-	-
 programować	verb ipf	to program	program	zaprogramować	-
 programowo	adv	as a matter of principle	programowy	-	-
 programowy	adj	programme, policy, curriculum	program	-	-
@@ -4067,15 +3983,12 @@ prom	noun m3	ferry; (space) shuttle	-	-	-
 promieniować	verb ipf	to radiate	promień	-	-
 promieniowanie	noun n	radiation	promieniować	-	-
 promień	noun m3	ray, beam; radius	-	-	-
-promocja	noun f	special offer; promotion	promować	-	-
-promocyjny	adj	promotional, special-offer	promocja	-	-
 promować	verb ipf	to promote	-	wypromować	-
 propaganda	noun f	propaganda	-	-	-
 propagandowy	adj	propaganda, propagandist	propaganda	-	-
 propagować	verb ipf	to promote, to spread, to popularise	-	rozpropagować	-
 proponować	verb ipf	to suggest, to propose, to offer	-	zaproponować	-
 proporcja	noun f	proportion, ratio	-	-	-
-propozycja	noun f	suggestion, proposal, offer	proponować	-	propozy|-cja
 prorok	noun m1	prophet	-	-	-
 prosty	adj	simple, easy; straight	-	-	-
 prostytutka	noun f	prostitute	-	-	-
@@ -4174,6 +4087,8 @@ przekształcenie	noun n	transformation	przekształcić	-	-
 przekształcić	verb pf	to transform, to convert, to turn (into: w)	kształt	przekształcać	:over again
 przelatywać	verb ipf	to fly over, to fly through, to fly past	przelecieć	przelecieć	-
 przelecieć	verb pf	to fly over, to fly past	lecieć	przelatywać	:across
+przełknąć	verb pf	to swallow	-	przełykać	-
+przełykać	verb ipf	to swallow	-	przełknąć	-
 przemieszczać	verb ipf	to move, to shift; (się) to travel about	przemieścić	przemieścić	-
 przemieścić	verb pf	to move, to shift	miejsce	przemieszczać	:across
 przemoc	noun f	violence, force	moc	-	:over
@@ -4334,15 +4249,12 @@ psychiatryczny	adj	psychiatric	psychiatria	-	-
 psychicznie	adv	mentally, psychologically	psychiczny	-	-
 psychiczny	adj	mental, psychological	psychika	-	-
 psychika	noun f	psyche, mind	-	-	-
-psycholog	noun m1	psychologist	psychologia	-	-
-psychologia	noun f	psychology	-	-	-
 psychologicznie	adv	psychologically	psychologiczny	-	-
 psychologiczny	adj	psychological	psychologia	-	-
 pszczoła	noun f	bee	-	-	-
 publicysta	noun m1	journalist, commentator	-	-	-
 publicznie	adv	publicly, in public	publiczny	-	-
 publiczność	noun f	audience, spectators, the public	publiczny	-	-
-publiczny	adj	public	-	-	-
 publikacja	noun f	publication	publikować	-	-
 publikować	verb ipf	to publish	-	opublikować	-
 puchar	noun m3	cup (a trophy), goblet	-	-	-
@@ -4405,19 +4317,16 @@ raport	noun m3	report	-	-	-
 rasa	noun f	race (of people); breed	-	-	-
 rasista	noun m1	racist	rasa	-	-
 rasistowski	adj	racist	rasista	-	ras|-ist|-owski~ADJ:ski
-rasizm	noun m3	racism	rasa	-	-
 rasowy	adj	racial; pedigree, purebred	rasa	-	-
 rata	noun f	instalment	-	-	-
 ratować	verb ipf	to save, to rescue	-	uratować	-
 ratunkowy	adj	rescue, emergency	ratunek	-	-
-ratusz	noun m3	town hall	-	-	-
 raz	noun m3	time (as in three times), occasion; once	-	-	-
 razić	verb both	to dazzle; to offend, to jar	-	-	-
 rdza	noun f	rust	-	-	-
 rdzeń	noun m3	core; (spinal) cord; root (of a word)	-	-	-
 rdzewieć	verb ipf	to rust	rdza	zardzewieć	rdz:rust|-ewieć
 reagować	verb ipf	to react, to respond (to: na)	-	zareagować	-
-reakcja	noun f	reaction, response	reagować	-	-
 realia	noun n plural only	realities, real conditions	-	-	-
 realizacja	noun f	carrying out, implementation, execution	realizować	-	-
 realnie	adv	realistically; in real terms	realny	-	-
@@ -4426,7 +4335,6 @@ rebelia	noun f	rebellion	-	-	-
 rebeliant	noun m1	rebel, insurgent	rebelia	-	-
 recenzja	noun f	review (of a book, a film)	-	-	-
 recepcja	noun f	reception (desk)	-	-	-
-recepta	noun f	prescription; recipe (for success)	-	-	-
 redagować	verb ipf	to edit	-	zredagować	-
 redakcja	noun f	editorial office, editors; editing	redagować	-	-
 redaktor	noun m1	editor, journalist	redagować	-	-
@@ -4442,8 +4350,7 @@ regionalny	adj	regional	region	-	-
 regulacja	noun f	regulation, adjustment	regulować	-	-
 regulamin	noun m3	rules, regulations	-	-	-
 regularnie	adv	regularly	regularny	-	-
-regularny	adj	regular	reguła	-	-
-regulować	verb ipf	to regulate, to adjust; to settle (a bill)	-	uregulować	-
+regulować	verb ipf	to regulate, to adjust; to settle (a bill)	reguła	uregulować	-
 reguła	noun f	rule, principle	-	-	-
 rehabilitacja	noun f	rehabilitation, physiotherapy	rehabilitować	-	-
 rehabilitować	verb ipf	to rehabilitate	-	zrehabilitować	-
@@ -4454,7 +4361,6 @@ rejon	noun m3	area, district, region	-	-	-
 rejonowy	adj	district, local	rejon	-	-
 rejs	noun m3	cruise, voyage; (scheduled) flight	-	-	-
 reklama	noun f	advertisement, advert; advertising	-	-	-
-reklamacja	noun f	complaint (about goods)	reklamować	-	reklam:complain|-acja
 reklamować	verb ipf	to advertise; to complain about (goods)	reklama	-	-
 reklamowy	adj	advertising, promotional	reklama	-	-
 reklamówka	noun f	plastic carrier bag; advert	reklama	-	-
@@ -4471,7 +4377,6 @@ relatywnie	adv	relatively	relatywny	-	-
 relatywny	adj	relative (not absolute)	-	-	-
 religia	noun f	religion	-	-	-
 religijnie	adv	religiously	religijny	-	-
-religijny	adj	religious	religia	-	-
 remis	noun m3	draw, tie (in sport)	-	-	-
 remont	noun m3	renovation, repairs, redecorating	-	-	-
 reportaż	noun m3	feature, report, documentary	-	-	-
@@ -4483,15 +4388,13 @@ reprezentować	verb ipf	to represent	-	-	-
 republika	noun f	republic	-	-	-
 reputacja	noun f	reputation	-	-	-
 resort	noun m3	ministry, government department	-	-	-
-restauracja	noun f	restaurant	-	-	-
 reszta	noun f	the rest, remainder; change (money)	-	-	-
 resztka	noun f	leftover, remnant, scrap	reszta	-	-
 retoryka	noun f	rhetoric	-	-	-
 rewolucja	noun f	revolution	-	-	-
-rewolucyjny	adj	revolutionary	rewolucja	-	-
 rezerwa	noun f	reserve; reservation (coolness)	-	-	-
 rezerwat	noun m3	nature reserve; reservation	-	-	-
-rezerwować	verb ipf	to book, to reserve	-	zarezerwować	-
+rezerwować	verb ipf	to book, to reserve	rezerwa	zarezerwować	-
 rezultat	noun m3	result, outcome	-	-	-
 rezydencja	noun f	residence, mansion	rezydować	-	-
 rezydować	verb ipf	to reside	-	-	-
@@ -4525,7 +4428,6 @@ rolny	adj	agricultural, farm	rola	-	rol:farmland|-ny
 Roman	noun m1	a man’s name	-	-	-
 romans	noun m3	love affair; romance (novel)	-	-	-
 romantycznie	adv	romantically	romantyczny	-	-
-romantyczny	adj	romantic	-	-	-
 rondo	noun n	roundabout; brim (of a hat)	-	-	-
 ropa	noun f	crude oil, petroleum; pus	-	-	-
 ropucha	noun f	toad	-	-	-
@@ -4619,7 +4521,7 @@ równy	adj	equal; even, level, flat	-	-	-
 róża	noun f	rose	-	-	-
 różaniec	noun m3	rosary	róża	-	róż:rose|-aniec:thing
 różnica	noun f	difference	różny	-	-
-różnicować	verb ipf	to differentiate, to diversify	-	zróżnicować	-
+różnicować	verb ipf	to differentiate, to diversify	różnica	zróżnicować	-
 różnić	verb ipf	to make different; (się) to differ (from: od)	różny	-	-
 różnie	adv	differently, in various ways	różny	-	-
 różnorodność	noun f	diversity, variety	różnorodny	-	-
@@ -4646,8 +4548,8 @@ rybak	noun m1	fisherman	ryba	-	-
 rybka	noun f	little fish	ryba	-	-
 rycerz	noun m1	knight	-	-	-
 ryć	verb ipf	to dig, to root; to carve	-	-	-
+Ryga	noun f	Riga	-	-	-
 ryj	noun m3	snout (of a pig); mug, face (rude)	ryć	-	-
-rynek	noun m3	market; market square	-	-	-
 rynkowy	adj	market	rynek	-	-
 rynna	noun f	gutter (on a roof)	-	-	-
 rys	noun m3	feature, trait; outline	-	-	-
@@ -4776,7 +4678,6 @@ sernik	noun m3	cheesecake	ser	-	-
 serwer	noun m3	server (computer)	-	-	-
 serwis	noun m3	(repair) service; website; news bulletin	-	-	-
 seryjnie	adv	in series, serially	seryjny	-	-
-seryjny	adj	serial; mass-produced	seria	-	-
 sesja	noun f	session; exam period; photo shoot	-	-	-
 set	noun m3	set (in tennis, volleyball)	-	-	-
 setka	noun f	hundred, group of a hundred	sto	-	-
@@ -4803,7 +4704,6 @@ siedlisko	noun n	habitat, homestead	-	-	siedl:settle|-isko
 siema	interj	(slang) hi	mieć	-	!
 sierota	noun f	orphan	-	-	-
 sierp	noun m3	sickle	-	-	-
-sierpień	noun m3	August	sierp	-	!
 sierżant	noun m1	sergeant	-	-	-
 sięgać	verb ipf	to reach (for: po; up to: do)	sięgnąć	sięgnąć	-
 sięgnąć	verb pf	to reach (for: po; up to: do)	-	sięgać	-
@@ -4963,7 +4863,7 @@ solo	adv	solo, alone	-	-	-
 solowy	adj	solo	solo	-	-
 sonda	noun f	probe; quick opinion poll	-	-	-
 sondaż	noun m3	opinion poll, survey	sondować	-	-
-sondować	verb ipf	to probe, to sound out	-	wysondować	-
+sondować	verb ipf	to probe, to sound out	sonda	wysondować	-
 Sopot	noun m3	Sopot (a seaside resort in Poland)	-	-	-
 sorry	interj	sorry	-	-	-
 sos	noun m3	sauce, gravy, dressing	-	-	-
@@ -4977,14 +4877,11 @@ spalać	verb ipf	to burn, to burn up (fuel, calories)	spalić	spalić	s-:down|pa
 spalić	verb pf	to burn, to burn down	palić	spalać	s-:down|palić:burn
 spaliny	noun	exhaust fumes	spalić	-	s-:up|pal:burn|-iny
 spam	noun m3	spam (junk email)	-	-	-
-specjalista	noun m1	specialist, expert	specjalny	-	-
 specjalistyczny	adj	specialist, specialised	specjalista	-	-
 specjalizować	verb ipf	(się) to specialise (in: w)	specjalny	wyspecjalizować	-
 specjalnie	adv	specially, on purpose	specjalny	-	-
 specjalność	noun f	speciality, specialism	specjalny	-	-
-specjalny	adj	special	-	-	-
 specyficznie	adv	in a peculiar way	specyficzny	-	-
-specyficzny	adj	peculiar, distinctive, specific	-	-	-
 spektakl	noun m3	performance, show, play	-	-	-
 spełniać	verb ipf	to fulfil, to satisfy; (się) to come true	spełnić	spełnić	-
 spełnić	verb pf	to fulfil, to satisfy; (się) to come true	pełnić	spełniać	:done
@@ -5233,14 +5130,12 @@ Sydney	noun n	Sydney	-	-	-
 sygnalizacja	noun f	signalling, signals; traffic lights	sygnalizować	-	-
 sygnalizować	verb ipf	to signal	sygnał	zasygnalizować	-
 sygnał	noun m3	signal; tone (on the phone)	-	-	-
-sylwetka	noun f	figure, silhouette; profile	-	-	-
 symbol	noun m3	symbol	-	-	-
 symbolicznie	adv	symbolically	symboliczny	-	-
 symboliczny	adj	symbolic, token	symbol	-	-
 symbolizować	verb ipf	to symbolise	symbol	-	-
 sympatia	noun f	liking, fondness; sweetheart	-	-	-
 sympatycznie	adv	pleasantly, nicely	sympatyczny	-	-
-sympatyczny	adj	nice, likeable	sympatia	-	-
 syndrom	noun m3	syndrome	-	-	-
 synek	noun m1	little son, sonny	syn	-	-
 synonim	noun m3	synonym	-	-	-
@@ -5310,6 +5205,7 @@ szereg	noun m3	row, series; a number (of)	-	-	-
 szeroki	adj	wide, broad	-	-	-
 szeroko	adv	wide, widely	szeroki	-	-
 szerokość	noun f	width, breadth; latitude	szeroki	-	-
+szeryf	noun m1	sheriff	-	-	-
 szerzyć	verb ipf	to spread, to propagate	szeroki	-	-
 szesnasty	adj	sixteenth	szesnaście	-	-
 szesnaście	num	sixteen	-	-	-
@@ -5335,8 +5231,6 @@ szkolnictwo	noun n	education system, schools	szkolny	-	-
 szkolny	adj	school- (as in school year)	szkoła	-	-
 szlachetnie	adv	nobly	szlachetny	-	-
 szlachetny	adj	noble; precious (of metals, stones)	szlachta	-	-
-szlachta	noun f	the nobility	-	-	-
-szlafrok	noun m3	dressing gown	-	-	-
 szlak	noun m3	trail, route	-	-	-
 szmata	noun f	rag, cloth	-	-	-
 sznur	noun m3	rope, string	-	-	-
@@ -5353,7 +5247,6 @@ sztandar	noun m3	banner, flag	-	-	-
 sztuczka	noun f	trick	sztuka	-	-
 sztucznie	adv	artificially	sztuczny	-	-
 sztuczny	adj	artificial, fake, false	sztuka	-	-
-sztuka	noun f	art; play (in a theatre); piece, item	-	-	-
 sztywno	adv	stiffly	sztywny	-	-
 sztywny	adj	stiff, rigid	-	-	-
 szuflada	noun f	drawer	-	-	-
@@ -5407,7 +5300,7 @@ szynka	noun f	ham	-	-	-
 śmierć	noun f	death	-	-	-
 śmierdzieć	verb ipf	to stink, to smell bad	-	-	-
 śmiertelnie	adv	fatally, deadly, mortally	śmiertelny	-	-
-śmiertelny	adj	fatal, deadly, mortal	śmierć	-	-
+śmiertelny	adj	fatal, deadly, mortal	śmierć	-	śmiert|-elny~ADJ:ny
 śmiesznie	adv	comically, ridiculously	śmieszny	-	-
 śmieszny	adj	funny, ridiculous	śmiech	-	-
 śmieszyć	verb ipf	to amuse, to make (someone) laugh	śmiech	rozśmieszyć	-
@@ -5500,7 +5393,6 @@ teatr	noun m3	theatre	-	-	-
 teatralny	adj	theatre-, theatrical	teatr	-	-
 technicznie	adv	technically	techniczny	-	-
 techniczny	adj	technical	technika	-	-
-technika	noun f	technology; technique	-	-	-
 technikum	noun n	technical secondary school	-	-	-
 technologia	noun f	technology	-	-	-
 technologicznie	adv	technologically	technologiczny	-	-
@@ -5511,11 +5403,9 @@ teka	noun f	briefcase, portfolio	-	-	-
 tekst	noun m3	text; lyrics	-	-	-
 teledysk	noun m3	music video	-	-	-
 telefonicznie	adv	by phone	telefoniczny	-	-
-telefoniczny	adj	telephone-, by phone	telefon	-	-
 telekomunikacja	noun f	telecommunications	komunikacja	-	tele-:far|komunik:communicate|-acja
 telewizja	noun f	television, TV	-	-	-
 telewizor	noun m3	television set, TV	telewizja	-	-
-telewizyjny	adj	television-, TV-	telewizja	-	-
 temat	noun m3	subject, topic, theme	-	-	-
 tematyczny	adj	thematic, themed	temat	-	-
 tematyka	noun f	subject matter, themes	temat	-	-
@@ -5523,6 +5413,8 @@ temperatura	noun f	temperature; fever	-	-	-
 tempo	noun n	pace, speed, tempo	-	-	-
 tendencja	noun f	tendency, trend	-	-	-
 tenis	noun m2	tennis	-	-	-
+tenisówka	noun f	plimsoll, gym shoe	tenis	-	-
+tenor	noun m1	tenor (singer)	-	-	-
 tenże	adj	the same, that very (formal)	ten	-	ten|-że
 teoretycznie	adv	theoretically, in theory	teoretyczny	-	-
 teoretyczny	adj	theoretical	teoria	-	-
@@ -5600,7 +5492,6 @@ tożsamy	adj	identical	sam	-	toż:that very|sam:same|-y
 tracić	verb ipf	to lose; to waste	-	stracić	-
 tradycja	noun f	tradition	-	-	-
 tradycyjnie	adv	traditionally, as usual	tradycyjny	-	-
-tradycyjny	adj	traditional	tradycja	-	-
 trafiać	verb ipf	to hit (a target); to get to, to end up	trafić	trafić	-
 trafić	verb pf	to hit (a target); to get to, to end up	-	trafiać	-
 trafienie	noun n	hit	trafić	-	-
@@ -5638,6 +5529,7 @@ tron	noun m3	throne	-	-	-
 trop	noun m3	trail, track; clue, lead	-	-	-
 troska	noun f	care, concern, worry	-	-	-
 troszczyć	verb ipf	(się) to care (for: o), to look after	troska	zatroszczyć	-
+trója	noun f	a three at school (a C)	trzy	-	-
 trójka	noun f	three, number three; group of three	trzy	-	trój|-ka
 truć	verb ipf	to poison	-	otruć	-
 trud	noun m3	effort, toil, hardship	-	-	-
@@ -5715,7 +5607,7 @@ typowo	adv	typically	typowy	-	-
 typowy	adj	typical	typ	-	-
 tysiąc	noun m3	thousand	-	-	-
 tytuł	noun m3	title	-	-	-
-tytułować	verb ipf	to title, to give a title to	-	zatytułować	-
+tytułować	verb ipf	to title, to give a title to	tytuł	zatytułować	-
 ubezpieczać	verb ipf	to insure	ubezpieczyć	ubezpieczyć	-
 ubezpieczenie	noun n	insurance	ubezpieczyć	-	-
 ubezpieczyć	verb pf	to insure	bezpieczny	ubezpieczać	u-:make|bez-:without|piecz:care|-yć
@@ -5964,7 +5856,6 @@ wariant	noun m3	variant, option	-	-	-
 wariat	noun m1	madman, lunatic	-	-	-
 warstwa	noun f	layer; (social) class	-	-	-
 warszawski	adj	of Warsaw, Warsaw-	Warszawa	-	-
-warsztat	noun m3	workshop; (repair) garage	-	-	-
 warta	noun f	guard, guard duty	-	-	-
 wartościowy	adj	valuable	wartość	-	-
 wartość	noun f	value, worth	wart	-	-
@@ -6011,6 +5902,7 @@ wewnętrznie	adv	internally, inwardly	wewnętrzny	-	-
 wewnętrzny	adj	internal, inner	wewnątrz	-	-
 wezwać	verb pf	to summon, to call	zwać	wzywać	:up
 wezwanie	noun n	call, summons	wezwać	-	-
+wędkarz	noun m1	angler	-	-	-
 wędrować	verb ipf	to wander, to hike	-	powędrować	-
 wędrówka	noun f	hike, trek, wandering	wędrować	-	wędr|-ówka:(activity)
 węgiel	noun m3	coal; carbon	-	-	-
@@ -6082,7 +5974,6 @@ wieża	noun f	tower; rook (in chess)	-	-	-
 wieżowiec	noun m3	tower block, high-rise	wieża	-	-
 większość	noun f	majority, most	większy	-	-
 więzienny	adj	prison-	więzienie	-	-
-wigilia	noun f	Christmas Eve; eve (of)	-	-	-
 wilgoć	noun f	damp, moisture	-	-	-
 wilgotność	noun f	humidity	wilgotny	-	-
 wilgotny	adj	damp, moist	wilgoć	-	-
@@ -6109,7 +6000,7 @@ wiza	noun f	visa	-	-	-
 wizerunek	noun m3	image, likeness	-	-	-
 wizja	noun f	vision	-	-	-
 wizualnie	adv	visually	wizualny	-	-
-wizualny	adj	visual	-	-	-
+wizualny	adj	visual	wizja	-	-
 wizyta	noun f	visit; appointment	-	-	-
 wkraczać	verb ipf	to enter, to march in, to step in	wkroczyć	wkroczyć	-
 wkręcać	verb ipf	to screw in; (informal) to wind up	wkręcić	wkręcić	-
@@ -6187,7 +6078,6 @@ wróbel	noun m2	sparrow	-	-	-
 wróg	noun m1	enemy, foe	-	-	-
 wróżyć	verb ipf	to tell fortunes; to bode	-	powróżyć	-
 wryty	adj	(jak wryty) rooted to the spot	-	-	-
-wrzesień	noun m3	September	-	-	-
 wschodni	adj	eastern, east	wschód	-	-
 wskakiwać	verb ipf	to jump in, hop on	wskoczyć	wskoczyć	-
 wskazanie	noun n	indication	wskazać	-	-
@@ -6229,7 +6119,6 @@ wściekać	verb ipf	(się) to get furious	wściec	wściec	-
 wściekle	adv	furiously; terribly	wściekły	-	-
 wściekłość	noun f	fury	wściekły	-	-
 wściekły	adj	furious, mad; rabid	wściec	-	-
-wtorek	noun m3	Tuesday	-	-	-
 wtyczka	noun f	plug; plug-in	wtykać	-	w-:in|tycz:stick|-ka
 wtykać	verb ipf	to stick in, to insert	wetknąć	wetknąć	w-:in|tyk:stick|-ać
 wuj	noun m1	uncle	-	-	-
@@ -6335,7 +6224,7 @@ wymiar	noun m3	dimension, size, measurement	wymierzyć	-	-
 wymierzać	verb ipf	to measure out; to aim	wymierzyć	wymierzyć	-
 wymierzyć	verb pf	to measure out; to aim	mierzyć	wymierzać	:out
 wymieszać	verb pf	to mix, to stir	mieszać	mieszać	-
-wymiotować	verb ipf	to vomit	-	zwymiotować	-
+wymiotować	verb ipf	to vomit	wymioty	zwymiotować	-
 wymioty	noun	vomiting	wymiotować	-	wy-:out|miot:throw|-y
 wymóg	noun m3	requirement	wymagać	-	-
 wymusić	verb pf	to force, to extort	musieć	wymuszać	:out
@@ -6513,6 +6402,7 @@ zabezpieczyć	verb pf	to protect, to secure, to safeguard	bezpieczny	zabezpiecza
 zablokować	verb pf	to block, to jam, to lock	blokować	blokować	-
 zaboleć	verb pf	to hurt, to ache	boleć	boleć	:starting
 zabójstwo	noun n	murder, killing, homicide	zabójca	-	-
+zabór	noun m3	annexation; the part of Poland taken by Russia, Prussia or Austria (1795–1918)	-	-	-
 zabraknąć	verb pf	to run out, to be missing	braknąć	brakować	-
 zabraniać	verb ipf	to forbid, to ban	zabronić	zabronić	-
 zabronić	verb pf	to forbid, to ban	bronić	zabraniać	:shut
@@ -7102,7 +6992,6 @@ Zyta	noun f	a woman’s name	-	-	-
 żądanie	noun n	demand	żądać	-	-
 żeberko	noun n	spare rib; little rib	żebro	-	-
 żebro	noun n	rib	-	-	-
-żegnać	verb ipf	to say goodbye (to), to see off	-	pożegnać	-
 żelazko	noun n	iron (for clothes)	żelazo	-	-
 żelazny	adj	iron	żelazo	-	-
 żelazo	noun n	iron	-	-	-

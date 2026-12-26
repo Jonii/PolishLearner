@@ -203,7 +203,7 @@ Write the page about it. Common meanings first, as a small dictionary would. If 
     return question({
       user: `The learner has just done an exercise and asks about it. The answer is on their screen now.
 
-${it.q ? `Task: ${plain(it.q)}\n` : ''}${gap ? `Polish: ${gap.replace(/\n/g, ' / ')}\n` : ''}${it.cue ? `Word to use: ${it.cue}\n` : ''}Right answer: ${it.a}${also}
+${it.q ? `Task: ${plain(it.q)}\n` : ''}${gap ? `Polish: ${gap.replace(/\n/g, ' / ')}\n` : ''}${it.cue ? `Word to use: ${it.cue}\n` : it.like ? `Clue: ${plain(it.like)}\n` : ''}Right answer: ${it.a}${also}
 ${it.tr ? `English: ${plain(it.tr).replace(/\n/g, ' / ')}\n` : ''}Rule: ${plain(R.t)}. ${plain(R.x)}
 ${tried.length ? `The learner tried first: ${tried.join(', ')}\n` : ''}${before.length ? `\nAsked before about the same exercise:\n${before.map(b => `Learner: ${b.q}\nYou: ${b.a}`).join('\n')}\n` : ''}
 The learner asks:

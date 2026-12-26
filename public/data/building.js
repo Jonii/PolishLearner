@@ -292,7 +292,7 @@ PL.nest({
   id: 'lek', root: 'lek- · lecz-', gloss: 'medicine, cure',
   roots: { 'lek': 'medicine', 'lecz': 'heal', 'lekar': 'doctor' },
   m: [
-    ['lek', 'lek', 'medicine, drug', null, null],
+    ['lek', 'lek', 'medicine, drug', null, null, { g: 'm3' }],
     ['lekarz', 'lek|-arz', 'doctor', 'SFX:arz', 'lek', { lit: 'the medicine-man' }],
     ['lekarka', 'lekar|-ka', 'doctor (woman)', 'SFX:fem', 'lekarz'],
     ['lekarstwo', 'lek|-arstwo', 'medicine (a remedy)', 'SFX:stwo', 'lekarz', { gl: ['medicine', 'thing'] }],
@@ -358,7 +358,7 @@ PL.nest({
   roots: { 'ziem': 'earth', 'cudz': 'another’s' },
   m: [
     ['ziemia', 'ziem|-ia', 'earth, ground, land; the Earth', null, null, { n: 'The planet is written with a capital letter: *Ziemia*.' }],
-    ['ziemniak', 'ziem|-niak', 'potato', 'SFX:nik', 'ziemia', { lit: 'the earth-thing', n: 'Modelled on German *Erdapfel*, “earth apple”. French *pomme de terre* is the same picture.' }],
+    ['ziemniak', 'ziem|-niak', 'potato', 'SFX:nik', 'ziemia', { g: 'm3', lit: 'the earth-thing', n: 'Modelled on German *Erdapfel*, “earth apple”. French *pomme de terre* is the same picture.' }],
     ['ziemski', 'ziem|-ski', 'earthly, of the Earth', 'ADJ:ski', 'ziemia', { pos: 'adj' }],
     ['podziemny', 'pod-|ziem|-ny', 'underground', 'ADJ:ny', 'ziemia', { p: 'under', pos: 'adj', n: '*przejście podziemne* = underpass.' }],
     ['cudzoziemiec', 'cudz|-o-|ziem|-iec', 'foreigner', 'CMP:compound', null, { lit: 'one from another’s land', n: '*cudzy* = someone else’s.' }],
@@ -372,7 +372,7 @@ PL.nest({
     ['słońce', 'słońc|-e', 'sun', null, null],
     ['słoneczko', 'słonecz|-ko', 'little sun; sweetheart', 'DIM:fn', 'słońce', { n: 'Also a term of endearment, like “sunshine”.' }],
     ['słoneczny', 'słonecz|-ny', 'sunny; solar', 'ADJ:ny', 'słońce', { pos: 'adj', n: '*Układ Słoneczny* = the Solar System.' }],
-    ['słonecznik', 'słonecz|-nik', 'sunflower', 'SFX:nik', 'słońce'],
+    ['słonecznik', 'słonecz|-nik', 'sunflower', 'SFX:nik', 'słońce', { g: 'm3' }],
   ],
 });
 
@@ -471,7 +471,7 @@ PL.nest({
     ['kocisko', 'koc|-isko', 'big old cat', 'DIM:aug', 'kot', { n: 't → c before *-isko*.' }],
     ['chłopisko', 'chłop|-isko', 'big fellow; (poor / good old) chap', 'DIM:aug', 'chłop', { fm: 'man, bloke (colloquial)' }],
     ['domisko', 'dom|-isko', 'huge (ugly) house', 'DIM:aug', 'dom'],
-    ['psina', 'ps|-ina', 'poor doggy', 'DIM:aug', 'pies', { gl: ['dog', 'poor, dear'], n: '*-ina* adds pity or tenderness: *biedna psina* = the poor little dog.' }],
+    ['psina', 'ps|-ina', 'poor doggy', 'DIM:aug', 'pies', { g: 'f', gl: ['dog', 'poor, dear'], n: '*-ina* adds pity or tenderness: *biedna psina* = the poor little dog.' }],
   ],
 });
 
@@ -563,7 +563,7 @@ PL.nest({
     ['piesek', 'pies|-ek', 'doggy, little dog', 'DIM:m', 'pies', { n: 'The *ie* stays here (*piesek*), though it drops in *psa*.' }],
     ['stolik', 'stol|-ik', 'little table; table (in a café)', 'DIM:m', 'stół', { n: 'ó → o and ł → l: *stół → stolik*. *Stolik dla dwóch osób* = a table for two.' }],
     ['kluczyk', 'klucz|-yk', 'small key; car key', 'DIM:m', 'klucz'],
-    ['kwiatek', 'kwiat|-ek', 'little flower', 'DIM:m', 'kwiat', { fm: 'flower' }],
+    ['kwiatek', 'kwiat|-ek', 'little flower', 'DIM:m', 'kwiat', { g: 'm3', fm: 'flower' }],
     ['okienko', 'okien|-ko', 'little window; ticket window, counter', 'DIM:fn', 'okno', { n: 'At the post office you queue for the counter (*kolejka do okienka*) and are served *przy okienku*.' }],
     ['piwko', 'piw|-ko', 'a (nice) beer', 'DIM:fn', 'piwo', { n: 'Friendly rather than small: *Idziemy na piwko?*' }],
     ['kartka', 'kart|-ka', 'sheet of paper; card', 'DIM:fn', 'karta', { n: '*kartka z życzeniami* = greeting card.' }],

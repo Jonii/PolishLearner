@@ -34,7 +34,7 @@ const Whole = (() => {
       at += x.t.length;
       if (!x.readings) return;
       if (from < it.pre.length + it.a.length && at > it.pre.length) {
-        if (!asked) rows.push({ names: it.cue.split(' / '), family: it.nest != null && bare(it.cue) !== bare(it.lemma) });
+        if (!asked) rows.push(it.like ? { names: [''], like: it.like } : { names: it.cue.split(' / '), family: it.nest != null && bare(it.cue) !== bare(it.lemma) });
         asked = true;
         return;
       }
@@ -47,7 +47,8 @@ const Whole = (() => {
 
   const tableOf = w => PL.openWord(bare(w));
   function words(it) {
-    return `<ul class="wordlist">${wordsOf(it).map(({ names, m, family }) => {
+    return `<ul class="wordlist">${wordsOf(it).map(({ names, m, family, like }) => {
+      if (like) return `<li><span class="soft">${PL.md(like)}</span></li>`;
       const L = names.map(tableOf).filter(Boolean), means = m || (L[0] && L[0].m) || PL.glossOf(names[0]) || '';
       const line = `<span class="pl" lang="pl">${names.map(n => esc(UI.cite(n))).join(' / ')}</span> <span class="soft">${esc(PL.brief(means))}${family ? '; a word of its family is needed' : ''}</span>`;
       return `<li>${L.length ? `<details data-words="${esc(names.join('/'))}"><summary>${line}</summary></details>` : line}</li>`;

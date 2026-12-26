@@ -36,3 +36,9 @@ test('every word of a family that has an example sentence is asked for in writin
   assert.ok(due.length > 500, `only ${due.length} words looked at`);
   assert.equal(due.filter(([n, m]) => !asked.has(`${n.id} ${m.i}`)).map(([n, m]) => `${n.id}: ${m.w}`).join('\n'), '');
 });
+
+// “dywan · sztuka” is the name of a collection, not a clue. “-cja · -sja · -zja” is one.
+test('the clue under a gap says something', () => {
+  const empty = PL.ITEMS.filter(it => it.type === 'cloze' && !it.like && /^[^-].* · /.test(it.cue));
+  assert.equal(empty.map(it => `${it.pre}{${it.a}}${it.post} (${it.cue})`).join('\n'), '');
+});

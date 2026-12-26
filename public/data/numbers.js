@@ -36,7 +36,7 @@ PL.pattern('numbers', {
   note: 'Then *tysiąc* (1,000) and *milion*, which are ordinary nouns: *dwa tysiące, pięć tysięcy, dwa miliony, pięć milionów*. Bigger numbers are said one after the other, without “and”: 1,234 is *tysiąc dwieście trzydzieści cztery*.',
 });
 PL.pattern('num-form', {
-  t: 'How many there are decides the form', kind: 'list',
+  t: 'How many there are decides the form', kind: 'list', en: true,
   rows: [
     ['1', '*jeden kot, jedna lampa, jedno jajko*'],
     ['2, 3, 4', '*dwa koty, trzy lampy, cztery jajka*'],
@@ -47,27 +47,27 @@ PL.pattern('num-form', {
   ],
 });
 PL.pattern('num-two', {
-  t: 'Two of what?', kind: 'list',
+  t: 'Two of what?', kind: 'list', en: true,
   rows: [
-    ['dwa', 'masculine and neuter: *dwa koty, dwa jajka*'],
-    ['dwie', 'feminine: *dwie lampy, dwie noce*'],
-    ['dwóch', 'men: *dwóch aktorów*; on paper also *dwaj aktorzy*'],
-    ['dwoje', 'children, young animals, a man and a woman: *dwoje kociąt, dwoje turystów*'],
+    ['*dwa*', 'masculine and neuter: *dwa koty, dwa jajka*'],
+    ['*dwie*', 'feminine: *dwie lampy, dwie noce*'],
+    ['*dwóch*', 'men: *dwóch aktorów*; on paper also *dwaj aktorzy*'],
+    ['*dwoje*', 'children, young animals, a man and a woman: *dwoje kociąt, dwoje turystów*'],
     ['3 and 4', '*trzy, cztery* for all things; men *trzech, czterech*; children *troje, czworo*'],
   ],
   note: 'Words that only have a plural are counted with *dwoje* too: *dwoje drzwi, troje skrzypiec*.',
 });
 PL.pattern('num-verb', {
-  t: 'What the verb does', kind: 'list',
+  t: 'What the verb does', kind: 'list', en: true,
   rows: [
     ['2, 3, 4', '*Dwa ptaki śpiewają. Dwa ptaki śpiewały.*'],
     ['5 and up', '*Pięć ptaków śpiewa. Pięć ptaków śpiewało.*'],
     ['men, from 2 up', '*Dwóch aktorów śpiewa. Dwóch aktorów śpiewało.*'],
-    ['kilka, wiele, dużo', '*Kilka ptaków śpiewa. Wiele ptaków śpiewało.*'],
+    ['*kilka, wiele, dużo*', '*Kilka ptaków śpiewa. Wiele ptaków śpiewało.*'],
   ],
 });
 PL.pattern('num-hour', {
-  t: 'Telling the time', kind: 'list',
+  t: 'Telling the time', kind: 'list', en: true,
   rows: [
     ['it is six', '*Jest szósta.*'],
     ['at, from, after six', '*o szóstej, od szóstej, po szóstej*'],
@@ -79,7 +79,7 @@ PL.pattern('num-hour', {
   ],
 });
 PL.pattern('num-date', {
-  t: 'Days and years', kind: 'list',
+  t: 'Days and years', kind: 'list', en: true,
   rows: [
     ['it is …', '*Dziś jest drugi czerwca.*'],
     ['on …', '*Przyjeżdżam drugiego czerwca.*'],
@@ -89,7 +89,7 @@ PL.pattern('num-date', {
   ],
 });
 PL.pattern('num-case', {
-  t: 'Numbers with endings', kind: 'list',
+  t: 'Numbers with endings', kind: 'list', en: true,
   rows: [
     ['of, for, from, about, in', '*dwóch, trzech, czterech, pięciu, sześciu, dwudziestu, stu*'],
     ['to', '*dwóm, trzem, czterem, pięciu, sześciu, dwudziestu, stu*'],

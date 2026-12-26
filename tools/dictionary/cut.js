@@ -107,9 +107,11 @@ const NOUN = [
   ['-ek -ik -yk', (r, b) => (place(r.from) && r.sort === 'm1' ? 'SFX:inhab' : small('DIM:m', r, b)), r => (r.sort === 'm1' ? 'one who' : 'thing')],
   ['-unek -tek', (r, b) => (b === 'verb' ? 'NOM:ek' : null), 'thing'],
   ['-owa', r => (woman(r) ? 'SFX:fem' : null), '(noun)'],
-  ['-ista -ysta -izm -yzm -acja -cja', null],      // PL.AFFIX has them
+  ['-ista -ysta -izm -yzm', 'INTL:ista'],
+  ['-acja -cja -sja -zja -encja -ancja -ycja', 'INTL:cja', '-tion'],
   ['-ator -tor -or -er -ent -ant', null, r => (r.sort === 'm1' ? 'one who' : 'thing that')],
-  ['-yka -ika', null, '-ics'],
+  ['-yka -ika -logia -grafia', 'INTL:yka', '-ics'],
+  ['-log -graf', 'INTL:yka', 'who does it'],
   ['-ura', null, '-ure'],
   ['-aż', null, '-age'],
   ['-ja -ia -ota -oba -ba -twa -izna -yzna -ina -yna -nina -awa -la -iny -yny -iwo -ywo -ż', null, '(noun)'],
@@ -117,8 +119,11 @@ const NOUN = [
 const ADV = [['-o -e -ie', (r, b) => (b === 'adj' ? 'ADV:o' : null)]];
 const ADJ = [
   ['-owy', 'ADJ:owy'],
-  ['-alny -elny -ialny -ualny -arny', (r, b) => (b === 'verb' && able(r) ? 'ADJ:alny' : 'ADJ:ny')],
-  ['-ny -iczny -yczny -yjny -ny -enny -owny', (r, b) => (b === 'verb' && able(r) ? 'ADJ:alny' : 'ADJ:ny')],
+  ['-alny -elny -ialny -ualny -arny', (r, b) => (b === 'verb' && able(r) ? 'ADJ:alny' : 'INTL:alny')],
+  ['-ywny', 'INTL:alny'],
+  ['-iczny -yczny', 'INTL:yczny'],
+  ['-yjny -ijny', 'INTL:yjny'],
+  ['-ny -enny -owny', (r, b) => (b === 'verb' && able(r) ? 'ADJ:alny' : 'ADJ:ny')],
   ['-ski -cki -ki -eński -ański -iański -yński -iński', 'ADJ:ski'],
   ['-aty -isty -ysty -asty', 'ADJ:aty'],
   ['-liwy -ity -owity', 'ADJ:liwy'],
@@ -129,7 +134,7 @@ const ADJ = [
   ['-szy -ejszy', null, 'of …'],
 ];
 const VERB = [
-  ['-ować -izować -yzować', null],
+  ['-ować -izować -yzować', (r, b) => (b === 'noun' || b === 'adj' ? 'VRB:ować' : null), '(verb)'],
   ['-ić -yć', (r, b) => (b === 'adj' ? 'VRB:ić' : null), '(verb)'],
   ['-eć -ieć -nieć', (r, b) => (b === 'adj' ? 'VRB:eć' : null), '(verb)'],
   ['-ać -nąć', null, '(verb)'],

@@ -29,8 +29,7 @@ test('dictionary words in pieces spell the word, and every prefix and root says 
 test('dictionary words are cut where they were put together', () => {
   assert.equal(cutOf('unieważnić'), 'u|nie|waż|n|i|ć');
   assert.equal(sensesOf('unieważnić'), 'make + not + weigh + (adjective) + make');
-  assert.equal(cutOf('listopad'), 'list|o|pad');
-  assert.equal(sensesOf('listopad'), 'leaf + fall');
+  assert.equal(cutOf('rekonstrukcja'), 'rekonstruk|cj|a');
   assert.equal(cutOf('szczególnie'), 'szczegól|n|ie');
   // not a small sailor, not a place
   assert.ok(!PL.wordRow('marynarka').rules.includes('DIM:fn'));
@@ -91,6 +90,16 @@ test('words that could be several things are settled by their neighbours', () =>
     const r = read(text).find(x => x.t === word).readings[0];
     assert.equal(`${r.word} ${r.key}`, `${lemma} ${key}`, text);
   });
+});
+
+// SGJP also knows a parasol that is an animal, because people talk that way: biorę parasola.
+test('things in the families are things, not animals', () => {
+  for (const w of ['parasol', 'pomidor', 'lek', 'but', 'czerwiec', 'słonecznik']) {
+    PL.openWord(w);
+    assert.equal(PL.LEX[w].forms['sg.ACC'][0], w);
+  }
+  PL.openWord('indyk');
+  assert.equal(PL.LEX.indyk.forms['sg.ACC'][0], 'indyka');
 });
 
 test('looking up finds words by any form, without Polish letters, and by meaning', () => {

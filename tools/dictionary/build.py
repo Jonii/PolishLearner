@@ -290,9 +290,15 @@ def main():
 
     have = {w for _, w, _, _ in words}
     for word, pos in site['members']:
+        pos, *sex = pos.split()
         if word in have or pos not in ('n', 'adj', 'v'):
             continue
         kinds = {'n': ['noun', 'adj'], 'adj': ['adj', 'noun'], 'v': ['verb']}[pos]
+        if sex:
+            p = noun(word, entries(word, f'noun {sex[0]}'), sex[0])
+            if p:
+                families.append((word, number(p)))
+                continue
         # Warszawiak: a capital since the spelling reform of 2026; SGJP may still have the old spelling.
         p = next(filter(None, (TABLE[k](w, entries(w, k)) for w in dict.fromkeys([word, word.lower()]) for k in kinds)), None)
         if p:

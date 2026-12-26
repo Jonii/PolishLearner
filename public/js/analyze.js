@@ -498,6 +498,8 @@
     do: { GEN: 'until' }, od: { GEN: 'since' }, o: { LOC: 'at' },
   };
   const WHEN = /^(święto|styczeń|luty|marzec|kwiecień|maj|czerwiec|lipiec|sierpień|wrzesień|październik|listopad|grudzień|wiosna|lato|jesień|zima|północ|południe|świt|zmierzch|pora|kwartał|semestr|wakacje|ferie|dziś|jutra|jutro|teraz|wtedy|rano|zawsze)$/;
+  // za komuny, za czasów szkolnych, za życia: with the genitive of a time, za is “in the days of”
+  const ERA = /^(czas|życie|dzień|komuna|komunizm|okupacja|zabór|rząd|panowanie|kadencja|młodość)$/;
   const LASTS = /^(sekunda|minuta|godzina|kwadrans|doba|tydzień|miesiąc|rok|chwila|moment)$/;
   function timeAfter(words, i, r) {
     const senses = AT_TIME[r.word];
@@ -538,6 +540,11 @@
       }
       for (let j = i + 1; j < words.length && j < i + 5 && !words[j].breaks; j++) {
         const n = words[j].readings[0], c = caseIn(n);
+        if (r.word === 'za' && c === 'GEN' && ERA.test(n.word)) {
+          Object.assign(r, { case: c, hour: n.word === 'dzień' ? 'by' : 'in the days of' });
+          Object.assign(words[j], { asked: 'prep', after: 'za', eg: 'after za', era: true });
+          break;
+        }
         if (nominal(n) && r.cases[c]) {
           r.case = c;
           r.m = r.cases[c];

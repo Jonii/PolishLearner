@@ -411,7 +411,7 @@ PL.nest({
     ['wyrzut', 'wy-|rzut', 'reproach', 'NOM:zero', 'wyrzucić', { lit: 'something thrown out, into someone’s face',
       ex: [['Mam {wyrzuty} sumienia.', 'I feel guilty.']],
       n: '*wyrzuty sumienia* = pangs of conscience: your own conscience does the throwing.' }],
-    ['odrzutowiec', 'od-|rzut|-owiec', 'jet (plane)', 'SFX:agent', 'odrzucić', { lit: 'a throwing-back, a recoil', via: ['the one driven by recoil'],
+    ['odrzutowiec', 'od-|rzut|-owiec', 'jet (plane)', 'SFX:agent', 'odrzucić', { g: 'm3', lit: 'a throwing-back, a recoil', via: ['the one driven by recoil'],
       ex: [['Nad miastem przeleciał {odrzutowiec}.', 'A jet flew over the town.']],
       n: '*Odrzut* is recoil, the kick of a gun: the hot gas shoots back and kicks the plane forward. English *jet* comes from French *jeter*, “to throw”.' }],
     ['zarzut', 'za-|rzut', 'accusation, charge', 'NOM:zero', 'zarzucić', {

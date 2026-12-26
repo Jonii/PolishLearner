@@ -103,7 +103,7 @@
     if (!gov || !onlyNominal(x) || is.counts(x.readings[0])) return null;
     const allowed = [...new Set([...casesAfter(x, i, words), ...(gov.own.length ? gov.cases : [])])];
     if (!none(x, allowed)) return null;
-    if (PL.LITTLE[gov.word]) return null;                                                                            // stojący wokół ludzie: an adverb
+    if (PL.LITTLE[gov.word] || x.era) return null;                                                                   // stojący wokół ludzie: an adverb; za komunizmu
     if (/^(tysiąc|milion)/.test(norm(x.t)) && next(words, i) && words[i + 1].readings.some(r => is.counts(r) || /^(NUM:ord)$/.test(((PL.MEMBER[r.word] || [])[0] || { rules: [] }).rules[0]))) return null;      // w tysiąc dziewięćset osiemdziesiątym roku
     if (capital(x) && !(could(x).every(r => /^\p{Lu}/u.test(r.word)) && !(next(words, i) && capital(words[i + 1])))) return null;      // names of my own only: w Warszawa
     let j = i - 1;

@@ -2,7 +2,7 @@
 /* What the site already has, for build.py: so that the dictionary can add
    what is missing and nothing twice.
 
-     members   family words without a table: [word, pos]
+     members   family words without a table: [word, pos], a noun with its gender if the row gives one: lek, 'n m3'
      verbs     verb → its aspect and the participle cells its table has
      adverbs   words that may have a comparative: szybko → szybciej
      tables    every word that has a table
@@ -21,7 +21,7 @@ function missing() {
     const w = m.w.replace(/ się$/, '');
     if (PL.LEX[w] || PL.LITTLE[w] || / /.test(w)) return;
     if (m.pos === 'adv') adverbs.add(w);
-    members[w] = m.pos;
+    members[w] = m.g ? `${m.pos} ${m.g}` : m.pos;
   }));
   words.forEach(L => {
     if (L.pos === 'verb') verbs[L.lemma] = [L.asp, ...['vn', 'pp', 'pa', 'ap', 'imps'].filter(k => L.forms[k])];

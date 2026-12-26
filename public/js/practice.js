@@ -58,7 +58,8 @@ const Practice = (() => {
   };
 
   const blank = (it, size = '') => {
-    const cue = it.cue && it.type !== 'say' && it.type !== 'stamp' ? `<span class="under">${pl(UI.cite(it.cue))} ${esc(cueMeaning(it))}</span>` : '';
+    const cue = it.like ? `<span class="under">${md(it.like)}</span>`
+      : it.cue && it.type !== 'say' && it.type !== 'stamp' ? `<span class="under">${pl(UI.cite(it.cue))} ${esc(cueMeaning(it))}</span>` : '';
     return `<span class="slot ${size}"><input id="answer" type="text" lang="pl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Your answer">${cue}</span>`;
   };
 
@@ -67,7 +68,9 @@ const Practice = (() => {
     const parts = PL.cardParts(it);
     const open = () => UI.apart(parts);
     // While the meaning is being asked, only the root is explained.
-    const rootOnly = () => UI.apart(parts.map(p => (p.r === 'root' ? p : { ...p, g: '' })));
+    // What the root means, unless that is all there is to it: kran, tap
+    const tells = p => p.r === 'root' && !(parts.every(q => q === p || q.r === 'end') && norm(it.a).includes(norm(p.g)));
+    const rootOnly = () => UI.apart(parts.map(p => (tells(p) ? p : { ...p, g: '' })));
     const mark = () => `<span class="mark">${UI.word(parts)}</span>`;
     // "What is się doing here?" underlines that word and not the verb beside it.
     const about = w => it.word.split(' ').map(t => (norm(t) === w ? `<span class="mark"><span class="w">${esc(t)}</span></span>` : esc(t))).join(' ');
@@ -94,7 +97,7 @@ const Practice = (() => {
 
   // Would the translation give the answer away?
   const secretTr = it => it.type === 'why' || it.type === 'sense' || it.type === 'read' || (it.type === 'decode' && it.ctx) || (it.type === 'respond' && !it.showTr);
-  const question = it => it.q || (it.nest != null ? 'Which word of this family fits?' : 'Which form fits?');
+  const question = it => it.q || (it.nest == null ? 'Which form fits?' : PL.NEST[it.nest].kind === 'pattern' ? 'Which word fits?' : 'Which word of this family fits?');
   const translation = it => (it.type === 'decode' && !it.ctx ? '' : it.tr);
 
   function draw() {
@@ -334,7 +337,7 @@ const Practice = (() => {
     if (isPhrase(it) && PL.PHRASES.some(p => p.rule === it.rule)) return 'phrases';
     if (it.type === 'lemma') return 'alternations';
     if (isGrid(cur.rule)) return 'grid';
-    if (it.nest != null) return 'affixes';
+    if (it.nest != null) return /:STORY$/.test(cur.rule.group) ? null : 'affixes';      // no pattern to show there
     return PL.patternFor(it) ? 'pattern' : null;
   }
 
@@ -357,6 +360,12 @@ const Practice = (() => {
   // Not when the cue shows the prefix already (przepisać → przepis).
   const prefixHelps = it => { const m = memberOf(it); return !!m && !!m.p && !it.ipf && it.type !== 'lemma' && (it.type !== 'build' || /^(PFX|ASP):/.test(it.rule)); };
 
+  // “The sultan’s council, the room where it met …”: the road a word has come, up to the last step.
+  const roadHelps = it => {
+    const m = it.type === 'decode' && memberOf(it), a = norm(PL.brief(it.a)).replace(/^(to|a|an|the) /, '');
+    return !!m && m.way.length > 0 && !m.way.some(w => norm(w).includes(a));
+  };
+
   // The steps this card offers, smallest help first.
   function steps() {
     const { it, isNew } = cur, kind = tableKind(it);
@@ -366,6 +375,7 @@ const Practice = (() => {
     }
     return [
       prefixHelps(it) && ['prefix', 'Prefix', 'what it adds here'],
+      roadHelps(it) && ['road', 'Literally', 'what it said at first'],
       !isNew && it.type !== 'why' && it.type !== 'stamp' && ['rule', 'Rule', 'what to look for'],
       kind && ['table', 'Table', TABLE_IS[kind]],
       (it.type === 'why' || it.type === 'sense') && ['tr', 'Translation', 'what the sentence says'],
@@ -381,6 +391,7 @@ const Practice = (() => {
     $('help').innerHTML = `
       ${used.words && cur.whole ? `<section><h2>The words</h2>${Whole.words(it)}<label class="pin"><input type="checkbox" id="pinWords"${SRS.state.prefs.words ? ' checked' : ''}> Always show the words</label></section>` : ''}
       ${used.prefix ? `<section><h2>What the prefix adds here</h2><p><b class="pfx">${esc(memberOf(it).p)}</b></p></section>` : ''}
+      ${used.road ? `<section><h2>Literally</h2><p>${memberOf(it).way.map(w => `‘${esc(w)}’`).join(', then ')}</p></section>` : ''}
       ${used.rule ? `<section><h2>${md(rule.t)}</h2><p>${md(rule.x)}</p></section>` : ''}
       ${used.table ? `<section class="hint-table">${tableHTML(it)}${pinnable ? `<label class="pin"><input type="checkbox" id="pin"${SRS.state.prefs.table ? ' checked' : ''}> Keep tables like this open</label>` : ''}</section>` : ''}
       <ul class="ladder">${left.map(([id, name, what]) => `<li><button type="button" data-step="${id}"><b>${name}</b> <span>${what}</span></button></li>`).join('')}</ul>`;

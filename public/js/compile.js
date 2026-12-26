@@ -206,7 +206,7 @@
       // has to belong to the cue.
       if (ans !== it.a) return;
       const lem = (it.lemma || '').replace(/ się$/, '');
-      const related = o => o === it.cue || derivesFrom(o, it.cue) || o === lem || (PL.LEX[o] && PL.LEX[o].compOf === it.cue);
+      const related = o => o === it.cue || derivesFrom(o, it.cue) || PL.norm(o) === PL.norm(lem) || (PL.LEX[o] && PL.LEX[o].compOf === it.cue);
       if (cueL && !owners.some(related)) {
         PL.warn(`${it.rule}: "${ans}" is a form of ${owners.join('/')}, not of cue "${it.cue}"`);
       }
@@ -216,7 +216,7 @@
       const owners = lemmasOf(it.a);
       const lem = (it.lemma || '').replace(/ się$/, '');
       const best = owners.find(o => o === lem) || owners.find(o => o === it.cue) || owners.find(o => derivesFrom(o, it.cue)) || owners[0];
-      if (best) it.lemma = best;
+      if (best && PL.norm(best) !== PL.norm(lem)) it.lemma = best;      // finka (a knife) is not Finka (a Finn)
     }
   }
 
@@ -497,7 +497,7 @@
           if (!mem.nobuild && bare(cue) !== bare(mem.w)) {
             const it = {
               type: 'cloze', fmt: 'type', rule, nest: nest.id, member: mem.i,
-              cue, lemma: mem.w,
+              cue: mem.like || nest.like ? '' : cue, like: mem.like || nest.like || '', lemma: mem.w,
               pre: b.pre, a: b.a, alt: b.alt, post: b.post, tr, cell, note: mem.n || '', seg: mem.seg,
             };
             if (lemmasOf(b.a).length) validateCloze(it, {});

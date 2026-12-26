@@ -53,11 +53,11 @@ PL.rules('verbs', 'PAST', {
 });
 
 PL.pattern('v-no', {
-  t: 'From the participle to *-no, -to*', kind: 'list',
+  t: 'From the participle to *-no, -to*', kind: 'list', en: true,
   rows: [
-    ['-ty → -to', '*umyty → umyto, zdjęty → zdjęto, przyjęty → przyjęto*'],
-    ['-ny → -no', '*sprzedany → sprzedano, napisany → napisano, wydany → wydano*'],
-    ['-ony → -ono', '*kupiony → kupiono, zmieniony → zmieniono, zaproszony → zaproszono*'],
+    ['*-ty → -to*', '*umyty → umyto, zdjęty → zdjęto, przyjęty → przyjęto*'],
+    ['*-ny → -no*', '*sprzedany → sprzedano, napisany → napisano, wydany → wydano*'],
+    ['*-ony → -ono*', '*kupiony → kupiono, zmieniony → zmieniono, zaproszony → zaproszono*'],
     ['no participle', '*czekać → czekano, rozmawiać → rozmawiano*: it works for these too'],
   ],
 });
