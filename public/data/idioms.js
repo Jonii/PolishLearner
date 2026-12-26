@@ -575,14 +575,23 @@ PL.sayings({
 
 // stać mnie na to: “it stands me”, I can afford it. And co ci jest?, what is the matter with you?
 PL.sayings(Object.fromEntries([['mnie', 'I'], ['cię', 'you'], ['go', 'he'], ['ją', 'she'], ['nas', 'we'], ['was', 'you'], ['ich', 'they'], ['kogoś', 'somebody'], ['pana', 'you'], ['panią', 'you'], ['państwa', 'you']]
-  .flatMap(([whom, who]) => [`stać ${whom} na`, `${whom} stać na`, `${whom} stać`].map(k => [k, `${who} can afford`]).concat([[`nie stać ${whom} na`, `${who} cannot afford`], [`${whom} nie stać na`, `${who} cannot afford`], [`nie stać ${whom}`, `${who} cannot afford (it)`], [`${whom} nie stać`, `${who} cannot afford (it)`]]))));
+  .flatMap(([whom, who]) => [`stać ${whom} na`, `${whom} stać na`, `${whom} stać`].map(k => [k, `${who} can afford; ${who} can manage`]).concat([[`nie stać ${whom} na`, `${who} cannot afford`], [`${whom} nie stać na`, `${who} cannot afford`], [`nie stać ${whom}`, `${who} cannot afford (it)`], [`${whom} nie stać`, `${who} cannot afford (it)`]]))));
 PL.sayings(Object.fromEntries([['mi', 'me'], ['ci', 'you'], ['mu', 'him'], ['jej', 'her'], ['wam', 'you'], ['im', 'them'], ['panu', 'you'], ['pani', 'you'], ['państwu', 'you']]
-  .map(([whom, who]) => [`co ${whom} jest`, `what is the matter with ${who}`])));
+  .map(([whom, who]) => [`co ${whom} jest`, { 'next potrzebny|potrzebne|potrzebna|winny|winien|winna|wiadomo|pisany|pisane': '', else: `what is the matter with ${who}` }])));
 
 PL.compounds({
   'straż pożarna': 'fire brigade',
   'żyła złota': 'a gold mine (something that brings in a lot of money)',
   'prawo jazdy': 'driving licence',
+  'dom szeregowy': 'terraced house',
+  'rozmowa kwalifikacyjna': 'job interview',
+  'podróż poślubna': 'honeymoon',
+  'zdjęcie profilowe': 'profile picture',
+  'film fabularny': 'feature film',
+  'punkt zwrotny': 'turning point',
+  'wata cukrowa': 'candyfloss',
+  'aneks kuchenny': 'kitchenette',
+  'skocznia narciarska': 'ski jump',
   'dowód osobisty': 'identity card',
   'panna młoda': 'bride',
   'pan młody': 'bridegroom',

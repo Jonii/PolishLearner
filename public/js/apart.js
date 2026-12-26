@@ -88,8 +88,13 @@ const Apart = (() => {
   function lookUp() {
     const q = $('find').value.trim(), hits = PL.find(q);
     $('found').innerHTML = hits.map(e => `<li>${UI.link(e.w)} <span class="soft">${esc(PL.brief(sieFirst(e.m)))}</span></li>`).join('')
+      || meantBy(q).map(f => `<li>Perhaps ${UI.link(f.lemma || f.t, pl(f.t))}. <span class="soft">${md(PL.nearlyWhy(q, f))}.</span></li>`).join('')
       || `<li class="soft">${q ? 'Nothing found. Is it a name, or a word from another language?' : `${PL.wordCount().toLocaleString('en')} words, with every form they have.`}</li>`;
   }
+
+  // hodzić, sklepa, wogóle: no such words, but it is not hard to say what was meant (nearly.js)
+  const meantBy = w => { const all = / /.test(w) ? [] : PL.nearly(w); return all.filter(f => f.cost < Math.min(2.4, all[0].cost + 0.9)).slice(0, 3); };
+  const pl = w => `<span class="pl" lang="pl">${esc(w)}</span>`;
 
   // "to shake; (się) to wobble": the meaning the verb has together with się.
   const sieFirst = m => (m || '').replace(/^\(się\)\s*/, '').replace(/\(się\)\s*/g, 'with się: ');
@@ -382,6 +387,7 @@ const Apart = (() => {
   }
 
   function about(res, x, r) {
+    if (r.split) return `<p>There is no ${pl(x.t)}. ${md(PL.nearlyWhy(x.t, { by: 'join', t: r.split }))}.</p>`;
     if (r.kind === 'guess') {
       return x.name ? '<p>Not in my dictionary. The capital letter says it is a name, and Polish names take endings too.</p>'
         : `<p>Not in my dictionary, so this is read from its shape alone${r.pos ? `: it looks like ${{ v: 'a verb', n: 'a noun', a: 'an adjective' }[r.pos]}` : ''}.</p>`;
@@ -389,6 +395,10 @@ const Apart = (() => {
     if (r.kind === 'claude') return `<p class="soft">${label(r)}.</p><p class="signed">Explained by Claude${r.sure ? '' : ', who is not certain about it'}.</p>${everything(r.word)}`;
     if (r.kind === 'prefixed') return prefixedVerb(r);
     if (r.made) return workedOut(res, x, r);
+    if (r.near) {
+      const said = (res.odd || []).some(f => f.x === x);      // the note above has the reason already
+      return `<p>There is no ${pl(x.t)}, so it is read as ${pl(r.near.t)}${said ? '' : `. ${md(PL.nearlyWhy(x.t, r.near))}`}.</p>${joint(x)}<p>${because(res, x)}<span class="soft">${label(r)}.</span></p>${rules(x)}${everything(r.word)}`;
+    }
     const mem = r.member || (PL.MEMBER[r.word] || PL.MEMBER[`${r.word} się`] || [])[0];
     const typed = r.typed ? `<p>Typed without its marks. In full: <span class="pl" lang="pl">${esc(r.typed)}</span>.</p>` : '';
     return `${joint(x)}<p>${because(res, x)}<span class="soft">${label(r)}.</span></p>${typed}${mem && mem.way.length ? `<p>${UI.cap(UI.way(mem))}.</p>` : ''}
@@ -464,7 +474,9 @@ const Apart = (() => {
   function unknownWord(el, w) {
     const before = Ask.recall('word', w);
     if (before) { claudePage(el, w, before); return; }
-    el.innerHTML = `<p class="up-link"><a href="#apart">Take apart</a></p><h1 lang="pl">${esc(w)}</h1><p class="lead">This word is not in the dictionary.</p>${offerPage()}`;
+    const meant = meantBy(w);
+    el.innerHTML = `<p class="up-link"><a href="#apart">Take apart</a></p><h1 lang="pl">${esc(w)}</h1><p class="lead">This word is not in the dictionary.</p>
+      ${meant.length ? `<section class="sense"><h2>Perhaps you mean</h2><ul class="plain">${meant.map(f => `<li>${UI.link(f.lemma || f.t, pl(f.t))}. <span class="soft">${md(PL.nearlyWhy(w, f))}.</span></li>`).join('')}</ul></section>` : ''}${offerPage()}`;
     pageByClaude(el, w);
   }
 

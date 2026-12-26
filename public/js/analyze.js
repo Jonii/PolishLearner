@@ -63,8 +63,10 @@
     if (!out.length) out.push(...unmarked(w));
     if (!out.length && !name) out.push(...prefixed(PL.norm(w)));
     if (!out.length) out.push(...meant(w, name, true));
+    if (!out.length) out.push(...joined(w, 1));
     if (!out.length) out.push(...worked(PL.norm(w), name));
     if (!out.length) out.push(...meant(w, name));
+    if (!out.length) out.push(...joined(w));
     if (!out.length) out.push(...guesses(w));
     return out;
   }
@@ -112,6 +114,17 @@
     });
   }
   const FAR = 1.7;
+
+  // niewiem, wogóle: two words in one. A guess all the same, with the pieces of the two and the form of the last.
+  function joined(w, cost = 3) {
+    const f = PL.nearly(w).find(g => g.by === 'join' && g.cost <= cost);
+    if (!f || f.t.replace(/ /g, '').length !== w.length) return [];
+    const { tokens, phrases } = analyze(f.t), words = tokens.filter(y => y.readings), r = words[words.length - 1].readings[0];
+    let i = 0;
+    const parts = words.flatMap(y => partsOf(y)).map(p => { i += p.t.length; return { ...p, t: w.slice(i - p.t.length, i) }; });
+    const [own] = phrases, m = own ? PL.gloss1(own.phrase.en) : words.map(y => (y === words[0] ? partsOf(y)[0].g : PL.gloss1(y.readings[0].m || ''))).join(' ');
+    return [{ kind: 'guess', word: null, key: own ? null : r.key || null, pos: own ? '' : { verb: 'v', noun: 'n', adj: 'a' }[r.pos] || '', m, parts, split: f.t, weight: 0, sure: false }];
+  }
 
   // Typed without the marks, as people do on a phone: sie → się, zeby → żeby, bedziesz → będziesz.
   const MARKS = { a: ['ą'], c: ['ć'], e: ['ę'], l: ['ł'], n: ['ń'], o: ['ó'], s: ['ś'], z: ['ż', 'ź'] };

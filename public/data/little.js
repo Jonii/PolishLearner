@@ -97,6 +97,8 @@ PL.little({
   dosyć: 'enough, quite', mnóstwo: 'loads of', zbyt: 'too', całkiem: 'quite', zupełnie: 'completely',
   poniżej: 'below', powyżej: 'above',
   serio: 'seriously', plus: 'plus', minus: 'minus',
+  któż: 'who on earth, whoever (literary)', gdzież: 'where on earth (literary)', niechaj: 'let, may (literary, for niech)', trza: 'one has to (countryside speech, for trzeba)',
+  byleby: 'as long as; just so that', aniżeli: 'than (bookish, for niż)', ot: 'just (ot tak: just like that)', toż: 'but surely, why (it is …)',
   naraz: 'at once', piechotą: 'on foot', ciemno: 'dark, in the dark',
   tenże: 'the same, that very (formal)', tegoż: 'of that very (tenże)', temuż: 'to that very (tenże)', tymże: 'that very (tenże)', tejże: 'that very (tenże)',
   wszystek: 'all, the whole (old-fashioned)', wszystka: 'all, the whole (old-fashioned)',
@@ -107,19 +109,27 @@ PL.little({
   // greetings and reactions
   cześć: 'hi; bye', dzięki: 'thanks', proszę: 'please; here you are', przepraszam: 'sorry, excuse me', dobranoc: 'good night', hej: 'hey', ojej: 'oh dear',
   hehe: 'ha ha', haha: 'ha ha', oj: 'oh; ouch', ej: 'hey', oh: 'oh', ach: 'oh, ah',
+  aj: 'ouch; oh no', au: 'ouch', ha: 'ha', hm: 'hm', ba: 'indeed, what is more', hurra: 'hooray', łał: 'wow', phi: 'pooh', tfu: 'ugh (the sound of spitting)',
+  puk: 'knock (puk, puk: knock, knock)', bum: 'bang, boom', hop: 'hop, up you go', pozdro: 'cheers, bye (slang, for pozdrawiam)',
   // whose: before a noun; otherwise these are the pronouns her, him, them
   jej: 'her', jego: 'his', ich: 'their',
   // the verb's little companion
   się: 'oneself; each other',
   // shortened in writing, without a dot
   wg: 'according to (według)', nr: 'number (numer)', dr: 'doctor (doktor)', mln: 'million (milion)', mld: 'billion (miliard)',
-  zł: 'zloty (złoty)', gr: 'grosz', kg: 'kilo (kilogram)', km: 'kilometre (kilometr)', cm: 'centimetre (centymetr)',
+  zł: 'zloty (złoty)', gr: 'grosz', kg: 'kilo (kilogram)', km: 'kilometre (kilometr)', cm: 'centimetre (centymetr)', ml: 'millilitre (mililitr)', dag: 'ten grams (dekagram)',
+  pkt: 'point (punkt)', mgr: 'M.A., M.Sc. (magister)', płk: 'colonel (pułkownik)', mjr: 'major', ww: 'the above-mentioned (wyżej wymieniony)',
+  tv: 'TV', wc: 'toilet', wf: 'PE (wychowanie fizyczne)', bhp: 'health and safety at work (bezpieczeństwo i higiena pracy)', pesel: 'PESEL (the number every resident of Poland has)', nip: 'NIP (the tax number)',
 });
 
 // Shortened with a dot: the last letter of the full word is missing.
 PL.abbreviations({
   np: 'for example (na przykład)', itd: 'and so on (i tak dalej)', itp: 'and the like (i tym podobne)', tzn: 'that is (to znaczy)', tj: 'that is (to jest)', tzw: 'so-called (tak zwany)',
   'm in': 'among others (między innymi)', ds: 'for … affairs (do spraw)', ok: 'about (około); OK', ul: 'street (ulica)', al: 'avenue (aleja)', pl: 'square (plac)', św: 'saint (święty)',
+  ks: 'Father (ksiądz: before the name of a priest)', bp: 'bishop (biskup)', abp: 'archbishop (arcybiskup)', inż: 'engineer (inżynier)', kpt: 'captain (kapitan)', red: 'editor, edited by (redaktor, redakcja)', reż: 'directed by (reżyseria)',
+  hab: '(dr hab.) holder of the degree above a doctorate', lic: 'B.A., B.Sc. (licencjat)', ur: 'born (urodzony)', zm: 'died (zmarły)', ang: 'English (angielski)', art: 'article (artykuł)', str: 'page (strona)', zob: 'see (zobacz)',
+  woj: 'province (województwo)', pow: 'district (powiat)', gm: 'municipality (gmina)', kl: 'class, year at school (klasa)', szt: 'piece, item (sztuka)', opak: 'pack (opakowanie)', br: 'this year (bieżącego roku)', tyg: 'week (tydzień)',
+  pn: 'Monday (poniedziałek)', pon: 'Monday (poniedziałek)', wt: 'Tuesday (wtorek)', śr: 'Wednesday (środa)', czw: 'Thursday (czwartek)', pt: 'Friday (piątek)', sob: 'Saturday (sobota)', niedz: 'Sunday (niedziela)', nd: 'Sunday (niedziela)',
   prof: 'professor (profesor)', godz: 'o’clock, hour (godzina)', min: 'minute (minuta)', tys: 'thousand (tysiąc)', tel: 'telephone (telefon)', r: 'year (rok)',
   fifa: 'FIFA', ue: 'EU (Unia Europejska)', usa: 'USA', pkp: 'the Polish railways (Polskie Koleje Państwowe)', prl: 'communist Poland (Polska Rzeczpospolita Ludowa)', onz: 'UN (Organizacja Narodów Zjednoczonych)', tvp: 'Polish state television (Telewizja Polska)',
 });
@@ -148,6 +158,21 @@ PL.fixed({
   'do niedawna': 'until | recently | until recently | niedawny',
   'do późna': 'until | late | until late | późny',
   'od nowa': 'from | new | all over again | nowy',
+  'za młodu': 'in | youth | in one’s youth | młody',
+  'na wznak': 'on | the back | on one’s back, face up',
+  'na domiar złego': 'on top of | the measure | of bad | to make matters worse | zły',
+  'na przekór': 'in | defiance | in defiance of (+ dative)',
+  'po omacku': 'by | feel | groping in the dark',
+  'za bezcen': 'for | next to nothing | dirt cheap',
+  'o dziwo': 'oh | wonder | strangely enough',
+  'a propos': 'à | propos | by the way; on the subject of',
+  'w mig': 'in | a blink | in no time',
+  'po trochu': 'bit | by bit | little by little',
+  'z poważaniem': 'with | respect | Yours sincerely (at the end of a letter) | poważanie',
+  'na stojąco': 'on | standing | standing up | stojąco',
+  'na siedząco': 'on | sitting | sitting down | siedząco',
+  'na leżąco': 'on | lying | lying down | leżąco',
+  'za kulisami': 'behind | the wings | behind the scenes | kulisa',
   'na nowo': '(how) | new | anew, again | nowy',
   'z wolna': '(how) | slow | slowly, little by little | wolny',
   'z rzadka': '(how) | rare | now and then | rzadki',

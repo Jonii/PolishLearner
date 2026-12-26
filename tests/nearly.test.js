@@ -38,3 +38,12 @@ test('the reader reads what was meant, and says that it is not sure', () => {
   assert.equal(x.readings[0].word, 'chleb');
   assert.ok(x.readings[0].near && !x.readings[0].sure);
 });
+
+test('two words written as one are read as the two they are', () => {
+  const read = w => { const x = PL.analyze(w).tokens[0], [r] = x.readings; return [r.split, r.m, PL.readingParts(x).map(p => p.t).join('|')].join(' / '); };
+  assert.equal(read('niewiem'), 'nie wiem / not know / nie|wie|m');
+  assert.equal(read('Napewno'), 'na pewno / certainly / Na|pewn|o');
+  // and a word that begins like one of them is left whole
+  assert.ok(!PL.analyze('niedawno').tokens[0].readings[0].split);
+  assert.ok(!PL.analyze('nadzieja').tokens[0].readings[0].split);
+});

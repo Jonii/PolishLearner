@@ -625,6 +625,7 @@ PL.noun('dziadek', { g: 'm1', m: 'grandad', cls: 'n-m-pers',
 PL.noun('wieść²', { g: 'f', m: 'a piece of news, tidings (bookish)', extra: true,
   sg: 'wieść wieści wieści wieść wieścią wieści wieści', pl: 'wieści wieści wieściom wieści wieściami wieściach wieści',
   note: 'Mostly in the plural: *dobre wieści*, good news. Another word than the old verb *wieść*, to lead; it is related to *wiedzieć*, to know.' });
+PL.noun('bis', { g: 'm3', m: 'encore', extra: true, rank: 6000, sg: 'bis bisu bisowi bis bisem bisie bisie', pl: 'bisy bisów bisom bisy bisami bisach bisy' });
 PL.noun('grill', { g: 'm3', m: 'barbecue, grill', extra: true,
   sg: 'grill grilla grillowi grill/grilla grillem grillu grillu', pl: 'grille grillów/grilli grillom grille grillami grillach grille',
   note: 'In everyday talk it is often treated like something alive: *zrobić grilla*, to have a barbecue.' });

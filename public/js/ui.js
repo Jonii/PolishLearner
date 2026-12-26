@@ -62,10 +62,11 @@ const UI = (() => {
   function meaning(x, said) {
     const r = x.readings[0];
     if (x.root) return x.root;      // whose, his own (joints.js)
-    if (r.kind === 'guess') return '';
+    if (r.kind === 'guess') return r.split ? `${r.m}?` : '';      // niewiem: not know?
     if (r.kind === 'prefixed') return `${PL.glossIn(PL.LEX[r.base].m, said) || PL.gloss1(PL.LEX[r.base].m)}?`;      // podkopać: dig?
     if (r.kind === 'claude') return r.m;
     if (r.made) return `${PL.brief(r.m)}?`;      // piernikarz: gingerbread person?
+    if (r.near) return `${PL.glossIn(r.m, said) || PL.gloss1(r.m || '')}?`;      // sklepa: shop?
     const L = PL.LEX[(r.word || '').replace(/ się$/, '')];
     if (r.kind === 'little' || (L && L.pos === 'pron')) {
       // ktoś, potem: a word in several pieces means more than the first of them

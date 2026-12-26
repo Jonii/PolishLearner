@@ -189,6 +189,7 @@
     }
     superlative(k);
     declined(k);
+    twofold(k);
   }
 
   // najlepszych ← lepszy
@@ -202,6 +203,23 @@
     PL.adj(w, { vir: w.replace(/szy$/, 'si'), m: PL.graded(PL.LEX[L.compOf].m, true), hidden: true });
     PL.LEX[w].supOf = L.compOf;
     PL.indexForms(PL.LEX[w]);
+  }
+
+  // polsko-angielskiego: two adjectives side by side. The first ends in -o, the second is declined for both.
+  function twofold(k) {
+    const [, first, second] = /^(\p{L}{2,}o)-(\p{L}{3,})$/u.exec(k) || [];
+    if (!first) return;
+    const adjective = w => { meet(w); return (PL.LEX[w] || {}).pos === 'adj' ? PL.LEX[w] : null; }, stem = first.slice(0, -1);
+    const A = adjective(`${stem}y`) || adjective(`${stem}i`);
+    meet(second);
+    if (A) [...new Set((PL.FORM_INDEX[second] || []).map(x => x.lemma))].map(w => PL.LEX[w]).filter(B => B.pos === 'adj' && !B.hidden).forEach(B => {
+      const w = `${first}-${B.lemma}`, [a, b] = [A, B].map(L => PL.gloss1(L.m));
+      if (PL.LEX[w]) return;
+      const m = /^(północ|połud)/.test(first) && /^(wsch|zach)/.test(B.lemma) ? `${a.replace(/ern$/, '')}-${b}` : /^\p{Lu}/u.test(a) && /^\p{Lu}/u.test(b) ? `${a}-${b}` : `${a} and ${b}`;
+      PL.adj(w, { vir: `${first}-${B.forms['v.NOM'][0]}`, m, extra: true });
+      ROW[w] = { w, m, p: { kind: 'a' }, from: B.lemma, seg: `${stem}|-o--|${B.lemma}`, says: `${a}||${b}`, rule: 'CMP:compound' };
+      PL.indexForms(PL.LEX[w]);
+    });
   }
 
   // zrobionego ← zrobiony, czytającej ← czytający, czytaniem ← czytanie

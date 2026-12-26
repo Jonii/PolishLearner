@@ -161,6 +161,14 @@ test('things in the families are things, not animals', () => {
   assert.equal(PL.LEX.indyk.forms['sg.ACC'][0], 'indyka');
 });
 
+test('two adjectives joined by a hyphen are one word, and the second is declined', () => {
+  const read = w => { const x = PL.analyze(w).tokens[0], [r] = x.readings; return `${r.word} ${r.key}: ${r.m}`; };
+  assert.equal(read('polsko-angielskiego'), 'polsko-angielski m.ACC: Polish-English');
+  assert.equal(read('Północno-wschodnia'), 'północno-wschodni f.NOM: north-eastern');
+  assert.equal(read('czarno-białych'), 'czarno-biały v.ACC: black and white');
+  assert.equal(PL.readingParts(PL.analyze('biało-czerwoną').tokens[0]).map(p => p.t).join('|'), 'biał|o-|czerwon|ą');
+});
+
 test('how common a word is does not count what its forms mean elsewhere', () => {
   const at = Object.fromEntries(PL.rows().map(r => [r.w, r.rank]));
   for (const [common, rare] of [['maj', 'żyto'], ['złość', 'złościć'], ['pora', 'por'], ['danie', 'statystyk'], ['zachwycony', 'zachwycić'], ['pewny', 'wieko']]) assert.ok(at[common] < at[rare], `${common} ${at[common]}, ${rare} ${at[rare]}`);
