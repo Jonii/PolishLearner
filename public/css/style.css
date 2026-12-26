@@ -247,6 +247,11 @@ abbr { text-decoration: none; }
 }
 .slot.wide input { width: min(100%, 340px); }
 .slot.pfx input { width: 96px; text-align: right; }
+@supports (field-sizing: content) {      /* a long answer pushes the sentence on */
+  .slot input { width: auto; min-width: 210px; max-width: 100%; field-sizing: content; }
+  .slot.wide input { width: auto; min-width: min(100%, 340px); }
+  .slot.pfx input { width: auto; min-width: 96px; }
+}
 .slot input:focus { outline: none; border-color: var(--cobalt); }
 .slot input.wrong { border-bottom-style: dashed; }
 /* As wide as what it stands under, so that the sentence stays closed up. */

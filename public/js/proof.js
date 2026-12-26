@@ -11,6 +11,7 @@
      person   idzie after ja, poszedł after Ania
      count    koty after pięć, dwa before siostry, czekały after pięć osób
      sound    w wtorek for we wtorek
+     place    Jak nazywasz się? for Jak się nazywasz?
      letter   zólty for żółty
    It speaks up only when nothing the word could be would fit. Much
    goes unnoticed that way, but a learner is never told that good
@@ -18,7 +19,7 @@
    the site.
 
    Depends on: PL (core.js, morph.js, compile.js, analyze.js, why.js)
-   Adds to PL: proof()
+   Adds to PL: proof(), sieLast(), whoIs()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -336,6 +337,27 @@
     return { kind: 'sound', by: N.t, now: [`${x.t}e`], why: `Before *${N.t}* it is easier to say with an *e*`, rule: null };
   }
 
+  // Jak nazywasz się? A się at the very end, though the word before the verb could have carried it. After one of these,
+  // which want it at once, that is 'odd'. Elsewhere it is only a little 'stiff': Kawa skończyła się.
+  const WANTS_SIE = new RegExp(`^(${[
+    'jak|gdzie|skąd|dokąd|kiedy|dlaczego|czemu|kto|co|kogo|komu|kim|czego|czym|czy|ile|jak[iaą]|jakie|któr[yaą]|które|której|którego|którym|których',
+    'gdy|jeśli|jeżeli|żeby|aby|zanim|niż|gdyby|bo|że|aż', 'mi|ci|mu|go|ją|jej|im|nam|wam|cię|mnie|nic|nikt|to|tego|tu|tak',
+    'już|jeszcze|bardzo|nigdy'].join('|')})$`);
+  function sieLast(words, i) {
+    if (i < 2 || norm(words[i].t) !== 'się' || words[i].breaks || (words[i + 1] && !words[i + 1].anew) || !is.finite(words[i - 1].readings[0])) return null;
+    let k = i - 1;
+    if (!words[k].breaks && norm(words[k - 1].t) === 'nie') k--;
+    if (k < 1 || words[k].breaks || /^(i|a|ale|oraz|lub|albo|więc|czyli)$/.test(norm(words[k - 1].t))) return null;      // Usiadł i uśmiechnął się: no better place there
+    const before = words[k - 1], w = norm(before.t);
+    return WANTS_SIE.test(w) && (w !== 'czy' || before.anew) ? 'odd' : 'stiff';      // Pracujesz czy uczysz się?
+  }
+
+  function place(x, i, words) {
+    if (norm(x.t) !== 'się' || !i) return null;
+    if (norm(words[i - 1].t) === 'nie' && !x.breaks && words[i + 1] && !words[i + 1].breaks && is.finite(words[i + 1].readings[0])) return { kind: 'place', now: [], why: '*się* never comes straight after *nie*: it goes before it, or after the verb', rule: null };
+    return sieLast(words, i) === 'odd' ? { kind: 'place', now: [], why: '*się* does not like to come last: here it goes before the verb', rule: null } : null;
+  }
+
   // Some of its Polish letters are there, others are not: ksiażka. (With none of them, the reader has found the word already.)
   const MARKED = { a: 'aą', c: 'cć', e: 'eę', l: 'lł', n: 'nń', o: 'oó', s: 'sś', z: 'zźż', ą: 'ąa', ć: 'ćc', ę: 'ęe', ł: 'łl', ń: 'ńn', ó: 'óo', ś: 'śs', ź: 'źżz', ż: 'żźz' };
   function marked(w) {
@@ -359,7 +381,7 @@
     const words = text.tokens.filter(x => x.readings);
     return words.map((x, i) => {
       if (x.digits) return null;      // 10 lat: what the number asks for is not in the words
-      const f = letter(x) || sound(x, i, words) || person(x, i, words) || afterPreposition(x, i, words) || matching(x, i, words) || counted(x, i, words) || few(x, i, words) || countedSubject(x, i, words) || adjective(x, i, words) || afterVerb(x, i, words);
+      const f = letter(x) || sound(x, i, words) || person(x, i, words) || afterPreposition(x, i, words) || matching(x, i, words) || counted(x, i, words) || few(x, i, words) || countedSubject(x, i, words) || adjective(x, i, words) || afterVerb(x, i, words) || place(x, i, words);
       if (!f) return null;
       const y = f.x || x;
       return { now: f.now || [...new Set(f.want.flatMap(c => inCase(y, c, next(words, words.indexOf(y)) ? words[words.indexOf(y) + 1] : null)))], ...f, x: y };
@@ -375,5 +397,5 @@
   // "she", "I", "they (men)": who a verb form is about
   const whoIs = ([p, g]) => (p === '3sg' && g ? { m: 'he', f: 'she', n: 'it' }[g] : { '1sg': 'I', '2sg': 'you', '3sg': 'he or she', '1pl': 'we', '2pl': 'you all', '3pl': 'they' }[p]);
 
-  Object.assign(PL, { proof, whoIs, ADJ_SLOT_WORDS: { m: 'masculine', f: 'feminine', n: 'neuter', v: 'men, plural', p: 'plural' } });
+  Object.assign(PL, { proof, sieLast, whoIs, ADJ_SLOT_WORDS: { m: 'masculine', f: 'feminine', n: 'neuter', v: 'men, plural', p: 'plural' } });
 })();

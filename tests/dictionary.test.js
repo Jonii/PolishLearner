@@ -104,6 +104,20 @@ test('words that could be several things are settled by their neighbours', () =>
 });
 
 // SGJP also knows a parasol that is an animal, because people talk that way: biorę parasola.
+test('a verb means one thing with its się and another without it', () => {
+  const cases = [
+    ['Chciałbym przedstawić mój plan.', 'przedstawić', 'to introduce'], ['Chciałbym się przedstawić.', 'przedstawić', 'to introduce oneself'],
+    ['Rozebrał zegarek.', 'rozebrać', 'to take apart'], ['Rozebrał się.', 'rozebrać', 'to undress'],
+    ['Udał, że mnie nie widzi.', 'udać', 'to pretend'], ['To mu się udało.', 'udać', 'to succeed'],
+    ['Okazał nam serce.', 'okazać', 'to show (feelings'], ['Okazało się, że to prawda.', 'okazać', 'to turn out'],
+    ['Umówiłem wizytę u lekarza.', 'umówić', 'to arrange (a meeting'], ['Umówiłem się z Anią.', 'umówić', 'to arrange to meet'],
+    ['Uczy dzieci polskiego.', 'uczyć', 'to teach'], ['Uczy się polskiego.', 'uczyć', 'to learn'],
+  ];
+  assert.equal(cases.map(([text, w, m]) => { const r = read(text).map(x => x.readings[0]).find(y => bare(y.word) === w); return `${text} ${r && r.m.startsWith(m) ? m : r && r.m}`; }).join('\n'), cases.map(([text, , m]) => `${text} ${m}`).join('\n'));
+  // Nowhere may the note for the two together be taken for a meaning.
+  assert.equal(Object.values(PL.LEX).filter(L => /without się|\(się\).*\(się\)/.test(L.m || '')).map(L => L.lemma).join(), '');
+});
+
 test('things in the families are things, not animals', () => {
   for (const w of ['parasol', 'pomidor', 'lek', 'but', 'czerwiec', 'słonecznik']) {
     PL.openWord(w);

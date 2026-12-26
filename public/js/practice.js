@@ -97,7 +97,7 @@ const Practice = (() => {
 
   // Would the translation give the answer away?
   const secretTr = it => it.type === 'why' || it.type === 'sense' || it.type === 'read' || (it.type === 'decode' && it.ctx) || (it.type === 'respond' && !it.showTr);
-  const question = it => it.q || (it.nest == null ? 'Which form fits?' : PL.NEST[it.nest].kind === 'pattern' ? 'Which word fits?' : 'Which word of this family fits?');
+  const question = it => it.q || (it.type === 'cloze' && PL.RULES[it.rule].q) || (it.nest == null ? 'Which form fits?' : PL.NEST[it.nest].kind === 'pattern' ? 'Which word fits?' : 'Which word of this family fits?');
   const translation = it => (it.type === 'decode' && !it.ctx ? '' : it.tr);
 
   function draw() {
@@ -187,27 +187,12 @@ const Practice = (() => {
     if (!cur || cur.state !== 'ask' || !norm(value)) return;
     if (cur.whole) { checkWhole(value); return; }
     if (cur.it.type === 'stamp') { checkStamp(norm(value)); return; }
-    if (isRight(value)) { cur.mine = value.trim(); finish(); return; }
-    const plain = PL.stripDiacritics(norm(value));
-    if (!cur.near && answers(cur.it).some(a => PL.stripDiacritics(norm(a)) === plain)) {
-      almost('Only the Polish letters differ. Look again at ą ę ó ł ś ć ń ź ż.');
-      return;
-    }
-    if (!cur.near && isCue(cur.it, norm(value))) {
-      almost(`That is where it starts from. This card is after a word made from ${pl(cur.it.cue)}.`);
-      return;
-    }
+    const { is, hint } = PL.filled(cur.it, value);
+    if (is === 'right') { cur.mine = value.trim(); finish(); return; }
+    if (is === 'also') { say('Też dobrze.', md(hint)); $('answer').select(); return; }      // costs nothing, and the card goes on
+    if (is !== 'wrong' && !cur.near) { almost(md(hint)); return; }
     cur.tried.push(value);
-    miss(whyNot(value, false), true);
-  }
-
-  // The word under the gap itself, or a form of it: good Polish perhaps, but not what the card is about.
-  function isCue(it, v) {
-    if (it.type !== 'cloze' || it.nest == null || !it.cue) return false;
-    const cue = norm(bare(it.cue));
-    if (v === cue) return true;
-    PL.meet(v);
-    return PL.lemmasOf(v).some(w => norm(bare(w)) === cue) && norm(bare(it.lemma)) !== cue;
+    miss(is === 'order' ? md(hint) : whyNot(value, false), true);
   }
 
   // A whole sentence. The rule is judged by its own word; what goes wrong around it is worth half a point,
@@ -215,6 +200,7 @@ const Practice = (() => {
   function checkWhole(text) {
     const j = PL.judge(cur.it, text), wrong = j.diffs.filter(d => d.wrong), letters = wrong.every(d => d.kind === 'letters');
     cur.judged = j;
+    if (j.also) { alsoWhole(j.also); return; }
     if (!wrong.length && !j.diffs.some(d => d.wrong === null)) { finish(); return; }
     if (!cur.tried.includes(text.trim())) cur.tried.push(text.trim());
     if (!wrong.length) { otherWords(j); return; }
@@ -226,6 +212,12 @@ const Practice = (() => {
     }
     say(letters ? 'Prawie!' : 'Jeszcze raz.', Whole.marked(j));
     $('answer').focus({ preventScroll: true });
+  }
+
+  // Right, but without what the card is about. The learner may leave it at that.
+  function alsoWhole(hint) {
+    say('Też dobrze.', `${md(hint)}<p class="ctl"><button class="btn plain" id="keep" type="button">Keep it and see ours</button></p>`);
+    $('keep').addEventListener('click', () => { cur.other = true; finish(); });
   }
 
   // No mistake in it, but not our words: does it say the same? The learner may leave it at that.
@@ -495,6 +487,10 @@ const Practice = (() => {
   function alsoRight() {
     const { it, mine } = cur;
     if (!mine || it.type !== 'cloze' || norm(mine) === norm(it.a)) return '';
+    if (PL.inOrder(mine) === PL.inOrder(it.a)) {
+      return / się$/.test(norm(mine)) && /^\s*([.,;:!?…]|$)/.test(it.post) ? `<p>Yours is possible too, but ${pl('się')} would rather go before the verb.</p>` : `<p>Yours is just as right: ${pl('się')} can stand on either side of the verb here.</p>`;
+    }
+    if (/(^| )pani?( |$)/.test(norm(mine)) && !/(^| )pani?( |$)/.test(norm(it.a))) return '<p>Yours is just as right, and polite: it is what you say to a stranger.</p>';
     PL.meet(norm(mine));
     const L = lexOf(it), hits = PL.FORM_INDEX[norm(mine)] || [], own = hits.find(h => L && h.lemma === L.lemma), hit = own || hits[0];
     if (!hit) return '<p>Yours is just as right.</p>';

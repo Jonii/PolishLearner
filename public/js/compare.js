@@ -1,5 +1,8 @@
 /* ═══════════════════════════════════════════════════════════════
-   compare.js — The learner's sentence beside ours
+   compare.js — The learner's answer beside ours
+
+     PL.filled(card, 'nazywasz się')   what was typed into the gap
+       → { is: 'order', hint: 'The words are right, but …' }   is: right, also, letters, order, start, wrong
 
      PL.compare(PL.analyze('Nie mam czas.'), PL.analyze('Nie mam czasu.'))
        → [{ kind: 'form', x, y, wrong: true, hint: 'After *nie* …', rule: 'GEN:negation' }]
@@ -14,6 +17,7 @@
      PL.judge(card, 'Nie mam czas')   the same for a card, against every answer it takes
        → { mine, ours, diffs, blank, own }   blank: the card's own words in ours; own: did they come out right?
                                 'right', 'near' (its marks only), 'wrong', or null: not there to judge
+          also: a hint, where the sentence is right as well but without what the card is about
      PL.canWrite(card)   is it a sentence to write whole?
 
    Words are paired by what they are, not by where they stand, because
@@ -22,7 +26,7 @@
    the pen, and last whatever stands in the same place.
 
    Depends on: PL (core.js, morph.js, compile.js, analyze.js, why.js, proof.js)
-   Adds to PL: compare(), judge(), canWrite()
+   Adds to PL: compare(), judge(), canWrite(), filled(), inOrder()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -31,6 +35,7 @@
   const { norm, CASE_NAME } = PL;
   const is = PL.is, caseOf = is.caseOf;
   const bare = w => (w || '').replace(/ się$/, '');
+  const lex = w => PL.LEX[bare(w)] || PL.LEX[w];      // the lexicon has bać się under both words
   const plain = x => PL.stripDiacritics(norm(x.t));
   const read = x => x.readings[0];
   const words = text => text.tokens.filter(x => x.readings);
@@ -53,7 +58,7 @@
   const asForm = (x, y) => { const w = bare(read(y).word); return w && read(y).key ? x.readings.find(r => r.key && bare(r.word) === w) : null; };
   // robić and zrobić, lepszy and dobry
   function partners(w) {
-    const L = PL.LEX[bare(w)] || {}, m = (PL.MEMBER[w] || PL.MEMBER[`${bare(w)} się`] || [])[0] || {};
+    const L = lex(w) || {}, m = (PL.MEMBER[w] || PL.MEMBER[`${bare(w)} się`] || [])[0] || {};
     return [L.pair, m.ipf, m.pf].filter(Boolean).map(bare);
   }
   const asPartner = (x, y) => (read(y).pos === 'verb' ? x.readings.find(r => r.pos === 'verb' && r.word && (partners(r.word).includes(bare(read(y).word)) || partners(read(y).word).includes(bare(r.word)))) : null);
@@ -125,11 +130,11 @@
   const HANDS = /^(kupić|dać|podać|nalać|dolać|dodać|dosypać|przynieść|wziąć|napić się|zjeść|pożyczyć|poprosić|prosić)$/;
   const someOf = (r, s, y) => r.key === 'sg.GEN' && s.key === 'sg.ACC' && PORTION.test(s.word) && y.had.verb && !y.had.gov && HANDS.test(read(y.had.verb).word);
 
-  const unchanged = r => /^(sg\.|m\.)?NOM$/.test(cell(r)) || (/^(sg|m)\.ACC$/.test(cell(r)) && PL.LEX[bare(r.word)].forms[cell(r)].includes(norm(PL.LEX[bare(r.word)].lemma)));
+  const unchanged = r => /^(sg\.|m\.)?NOM$/.test(cell(r)) || (/^(sg|m)\.ACC$/.test(cell(r)) && lex(r.word).forms[cell(r)].includes(norm(lex(r.word).lemma)));
 
   // Why our word has the form it has, and what the learner's form is instead.
   function formHint(r, y, ours) {
-    const s = read(y), L = PL.LEX[bare(s.word)], mine = (PL.LEX[bare(r.word)] || L), Y = words(ours);
+    const s = read(y), L = lex(s.word), mine = (lex(r.word) || L), Y = words(ours);
     if (s.pos === 'verb') {
       if (s.key === 'inf') return `Here the verb stays in its dictionary form. ${cap(verbSays(r, mine) ? `yours says ${verbSays(r, mine)}` : 'yours is another form')}.`;
       if (r.key === 'inf') return `The verb has to say who does it, and when. Here: ${verbSays(s, L)}.`;
@@ -168,7 +173,7 @@
         return out(true, formHint(r, y, ours), { rule: makeRule(r, y) });
       }
       case 'partner': {
-        const r = asPartner(x, y), s = read(y), pf = (PL.LEX[bare(r.word)] || {}).asp === 'pf', who = z => (z.key || '').replace(/^(pres|fut)\b/, 'now').split('.').slice(0, 2).join('.');
+        const r = asPartner(x, y), s = read(y), pf = (lex(r.word) || {}).asp === 'pf', who = z => (z.key || '').replace(/^(pres|fut)\b/, 'now').split('.').slice(0, 2).join('.');
         if (who(r) !== who(s) && !(who(r).startsWith('now') && /^now|^inf/.test(who(s)) && s.key !== 'inf')) return out(true, formHint(r, y, ours), { rule: makeRule(r, y) });
         return out(null, `${cap(q(x))} is the ${pf ? 'perfective: it speaks of one whole action, done or to be done' : 'imperfective: it speaks of something going on, or done again and again'}. Ours is its partner.`, { rule: 'ASP:choice' });
       }
@@ -179,7 +184,7 @@
         const mine = means(x), pp = kindOf(y) === 'prep' && kindOf(x) === 'prep';
         if (!known(x)) return out(true, 'Not a word I know.');
         if (pp && CLOSED.test(norm(x.t)) && CLOSED.test(norm(y.t))) return out(true, `Another preposition belongs here. ${cap(q(x))} is ${mine}.`);
-        const [M, O] = [x, y].map(z => PL.LEX[bare(read(z).word)] || {});
+        const [M, O] = [x, y].map(z => lex(read(z).word) || {});
         if (alike(x, y)) return M.g !== O.g && [M.g, O.g].includes('m1') && [M.g, O.g].includes('f')
           ? out(GENDERED.test(said) || null, `${cap(q(x))} is ${M.g === 'f' ? 'a woman' : 'a man'}. Here it is ${O.g === 'f' ? 'a woman' : 'a man'}.`)
           : out(null, `${cap(q(x))} is ${mine} as well, so it may be just as good. We have another word here.`);
@@ -229,6 +234,9 @@
       if (norm(Y[i].t) === 'nie' && k !== j + 1) return out(X[j], true, '*nie* stands right before the word it denies.');
       if (read(Y[i]).kind === 'prep' && (k < j || k > j + 2)) return out(X[j], true, `${cap(q(X[j]))} has to stand before its noun.`);
     }
+    // Jak nazywasz się?
+    const sie = Y.findIndex(y => norm(y.t) === 'się'), late = sie >= 0 && at(Y[sie]) > 0 && PL.sieLast(X, at(Y[sie]));
+    if (late && (!sie || at(Y[sie - 1]) !== at(Y[sie]) - 1)) return out(X[at(Y[sie])], late === 'odd', '*się* does not like to come last: it goes before the verb.');
     const line = Y.map(at).filter(k => k >= 0);
     return line.some((k, i) => i && k < line[i - 1]) ? out(null, false, 'Your order is not ours. Polish is free here, and most orders work.') : null;
   }
@@ -255,6 +263,44 @@
     return diffs.sort((a, b) => place(a) - place(b));
   }
 
+  /* ── A gap filled in ── */
+
+  // What is this answer? { is, hint }, where is = right
+  //   also      right as well, but not what the card is about: Znaleźli, where it is after znaleziono
+  //   letters   only the Polish letters differ
+  //   order     our words, in an order nobody uses: Jak nazywasz się?
+  //   start     the word the card starts from, where one made from it is wanted
+  //   wrong     anything else; practice.js says what it would mean
+  const answers = it => [it.a].concat(it.alt || []);
+  const inOrder = s => norm(s).split(' ').sort().join(' ');
+  const alsoHint = it => `That is right as well. This card is after ${PL.RULES[it.rule].wants || 'another way to say it'}.`;
+  function filled(it, typed) {
+    const v = norm(typed), plain = PL.stripDiacritics(v);
+    if (answers(it).some(a => norm(a) === v)) return { is: 'right', hint: '' };
+    if ((it.also || []).some(a => norm(a) === v)) return { is: 'also', hint: alsoHint(it) };
+    if (answers(it).some(a => PL.stripDiacritics(norm(a)) === plain)) return { is: 'letters', hint: 'Only the Polish letters differ. Look again at ą ę ó ł ś ć ń ź ż.' };
+    if (v.includes(' ') && answers(it).some(a => inOrder(a) === inOrder(v))) return { is: 'order', hint: orderHint(it, v.split(' ')) };
+    if (startsFrom(it, v)) return { is: 'start', hint: `That is where it starts from. This card is after a word made from *${it.cue}*.` };
+    return { is: 'wrong', hint: '' };
+  }
+
+  function orderHint(it, said) {
+    const before = it.pre.trim(), but = 'The words are right, but *się*';
+    if (said[0] === 'się' && /(^|\s)nie$/i.test(before)) return `${but} never comes straight after *nie*.`;
+    if (said[0] === 'się' && (!before || /[.,;:!?…–—]$/.test(before))) return `${but} never comes first.`;
+    if (said[said.length - 1] === 'się') return `${but} does not like to come last. Here it goes before the verb.`;
+    return 'The words are right. Try them in another order.';
+  }
+
+  // The word under the gap itself, or a form of it: good Polish perhaps, but not what the card is about.
+  function startsFrom(it, v) {
+    if (it.type !== 'cloze' || it.nest == null || !it.cue) return false;
+    const cue = norm(bare(it.cue));
+    if (v === cue) return true;
+    PL.meet(v);
+    return PL.lemmasOf(v).some(w => norm(bare(w)) === cue) && norm(bare(it.lemma)) !== cue;
+  }
+
   /* ── A card written as a whole sentence ── */
 
   // Its English has to say what to write, and nobody writes ten words to practise one.
@@ -269,6 +315,7 @@
 
   function judge(it, typed) {
     const mine = PL.analyze(typed);
+    if ((it.also || []).some(a => norm(it.pre + a + it.post) === norm(typed))) return { mine, ours: PL.analyze(it.pre + it.a + it.post), a: it.a, diffs: [], blank: [], own: null, also: alsoHint(it) };
     const tries = [it.a].concat(it.alt || []).map(a => {
       const ours = PL.analyze(it.pre + a + it.post);
       return { ours, a, diffs: compare(mine, ours, it.tr) };
@@ -292,5 +339,5 @@
     return null;
   }
 
-  Object.assign(PL, { compare, judge, canWrite });
+  Object.assign(PL, { compare, judge, canWrite, filled, inOrder });
 })();

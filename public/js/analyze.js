@@ -660,6 +660,7 @@
       x.breaks = /[.,;:!?…()"„”\n/–—]| -|- /.test(gap);
       x.digits = /\d/.test(gap);      // 10 lat
       x.starts = !words.length || /[.!?…\n„"]/.test(gap);
+      x.anew = !words.length || /[.!?…\n]/.test(gap);      // the same without the quotation marks
       x.name = !x.readings[0].sure && /^\p{Lu}/u.test(x.t) && words.length > 0 && !/[.!?…\n]/.test(gap);
       gap = '';
       words.push(x);
@@ -692,9 +693,12 @@
       near.sie = true;
       const r = near.readings[0], full = r.word && (PL.LEX[`${r.word} się`] || (PL.MEMBER[`${r.word} się`] || [])[0]);
       const rule = sieDoes(near, words);
-      if (full && rule !== 'SIE:one') r.m = full.m;
-      x.readings.unshift({ kind: 'little', word: 'się', m: rule === 'SIE:always' ? `goes with ${PL.norm(near.t)}` : (rule && PL.RULES[rule].eg) || 'oneself', does: rule || 'PRON:sie', beside: near.t, sure: true, score: 50 });
+      const { own, sie } = PL.bySie(r.m);
+      r.m = rule === 'SIE:one' && own ? own : full ? full.m : sie || r.m;
+      x.readings.unshift({ kind: 'little', word: 'się', m: rule === 'SIE:always' || (!rule && (full || sie)) ? `goes with ${PL.norm(near.t)}` : (rule && PL.RULES[rule].eg) || 'oneself', does: rule || (full || sie ? null : 'PRON:sie'), beside: near.t, sure: true, score: 50 });
     });
+    // Without a się it is the other meaning: przedstawić plan is to present it.
+    words.filter(x => !x.sie).forEach(x => x.readings.forEach(r => { if (/\(się\)/.test(r.m || '') && !/ się$/.test(r.word || '')) r.m = PL.bySie(r.m).own || r.m; }));
   }
 
   // What się does beside this verb, as one of the rules about it; null where the sentence leaves it open.

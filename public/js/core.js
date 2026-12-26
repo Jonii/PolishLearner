@@ -154,6 +154,8 @@ const PL = (() => {
         kind: d.kind || null,     // e.g. the case a case-rule belongs to
         num: d.num || null,       // 'pl' for rules about plural forms
         pattern: d.pattern || null,
+        q: d.q || '',             // the question on its sentences, if not the usual one
+        wants: d.wants || '',     // said to an answer that is right too: "this card is after …"
         // teaching order inside the module: o if given, else declaration order
         ord: d.o != null ? d.o : 100 + ruleList.length,
       };
@@ -469,7 +471,7 @@ const PL = (() => {
   function formSense(L, key) {
     const be = L.lemma === 'być';      // which is no doing
     const other = (be ? { inf: 'to be', vn: 'being, as a thing', pa: 'the one being it', ap: 'while being' }
-      : { inf: 'to do it', vn: 'the doing of it, as a thing', pa: 'the one doing it', pp: 'the one it was done to', ap: 'while doing it', imps: 'someone did it; who, is not said' })[key];
+      : { inf: 'to do it', vn: 'the doing of it, as a thing', pa: 'the one doing it', pp: 'the one it was done to', ap: 'while doing it', imps: 'someone did it, but we are not told who' })[key];
     if (other) return other;
     const [t, p, g] = key.split('.');
     if (t === 'imp') { const act = be ? 'be' : 'do it'; return { '2sg': `${act}!`, '1pl': `let’s ${act}!`, '2pl': `${act}, all of you!` }[p]; }

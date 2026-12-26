@@ -51,18 +51,18 @@ PL.pattern('num-two', {
   rows: [
     ['*dwa*', 'masculine and neuter: *dwa koty, dwa jajka*'],
     ['*dwie*', 'feminine: *dwie lampy, dwie noce*'],
-    ['*dwóch*', 'men: *dwóch aktorów*; on paper also *dwaj aktorzy*'],
+    ['*dwóch*', 'men: *dwóch aktorów*; also *dwaj aktorzy*, mostly in writing'],
     ['*dwoje*', 'children, young animals, a man and a woman: *dwoje kociąt, dwoje turystów*'],
     ['3 and 4', '*trzy, cztery* for all things; men *trzech, czterech*; children *troje, czworo*'],
   ],
-  note: 'Words that only have a plural are counted with *dwoje* too: *dwoje drzwi, troje skrzypiec*.',
+  note: 'Some words that only have a plural are counted with *dwoje* too: *dwoje drzwi, troje skrzypiec*. Trousers, glasses and scissors come in pairs: *dwie pary spodni*.',
 });
 PL.pattern('num-verb', {
   t: 'What the verb does', kind: 'list', en: true,
   rows: [
-    ['2, 3, 4', '*Dwa ptaki śpiewają. Dwa ptaki śpiewały.*'],
+    ['2, 3, 4, also 22, 33 …', '*Dwa ptaki śpiewają. Dwa ptaki śpiewały.*'],
     ['5 and up', '*Pięć ptaków śpiewa. Pięć ptaków śpiewało.*'],
-    ['men, from 2 up', '*Dwóch aktorów śpiewa. Dwóch aktorów śpiewało.*'],
+    ['men and children, from 2 up', '*Dwóch aktorów śpiewa. Dwoje dzieci śpiewało.*'],
     ['*kilka, wiele, dużo*', '*Kilka ptaków śpiewa. Wiele ptaków śpiewało.*'],
   ],
 });
@@ -104,17 +104,17 @@ PL.rules('cases', 'NUM', {
   'NUM:ord': { o: 21, f: 2, t: 'First, second, third: *pięć → piąty*',
     x: 'From five on, the ordinal is the number with the ending of an adjective, and like one it agrees with its noun: *piąty raz, piąta klasa*. The middle often shifts: ę → ą, and a vowel drops out. In compound numbers the tens and the units both change, the hundreds do not: *sto dwudziesty piąty*.' },
   'NUM:form': { o: 21.5, f: 3, pattern: 'num-form', t: 'Two, three, four and then five: *dwa koty, pięć kotów*',
-    x: 'With 2, 3 and 4, and with numbers that end in them, the thing counted stands in the ordinary plural: *dwa koty, 23 koty*. From 5 up it goes into the genitive plural, “five **of** cats”: *pięć kotów, sto kotów*. 12, 13 and 14 belong with the big ones. The word for year has a plural of its own: *rok, lata, lat*.' },
+    x: 'With 2, 3 and 4, and with numbers that end in them, the thing counted stands in the ordinary plural: *dwa koty, 23 koty*. (Men and children are counted in a way of their own, which is the next rule.) From 5 up it goes into the genitive plural, “five **of** cats”: *pięć kotów, sto kotów*. 12, 13 and 14 belong with the big ones. The word for year has a plural of its own: *rok, lata, lat*.' },
   'NUM:two': { o: 22, f: 3, pattern: 'num-two', t: 'Two is four words: *dwa, dwie, dwóch, dwoje*',
-    x: 'The number looks at what it counts. *dwa* goes with masculine and neuter words, *dwie* with feminine ones. Men need *dwóch* and the genitive: *dwóch aktorów*. Children, young animals and a man together with a woman take *dwoje*, also with the genitive: *dwoje kociąt*. 3 and 4 treat only men (*trzech*) and children (*troje*) apart. *oba, obie* (both) go like *dwa, dwie*.' },
+    x: 'The number looks at what it counts. *dwa* goes with masculine and neuter words, *dwie* with feminine ones. Men need *dwóch* and the genitive: *dwóch aktorów*. Children, young animals and a man together with a woman take *dwoje*, also with the genitive: *dwoje kociąt*. 3 and 4 treat only men (*trzech*) and children (*troje*) apart. *oba, obie* (both) go like *dwa, dwie*, and for people there are *obaj* and *oboje*, like *dwaj* and *dwoje*.' },
   'NUM:verb': { o: 22.5, f: 2, pattern: 'num-verb', t: 'Five birds sings: *pięć ptaków śpiewa*',
-    x: 'Two, three or four things make an ordinary plural subject: *Dwa ptaki śpiewają*. From five up the verb stands in the “it” form, as if the number were one single lump “of birds”: *Pięć ptaków śpiewa*, in the past *śpiewało*. The same after *kilka, wiele* and *dużo*, and whenever men are counted: *Dwóch aktorów śpiewało*.' },
+    x: 'Two, three or four things, and numbers that end in them (22, 33, but not 12 to 14), make an ordinary plural subject: *Dwa ptaki śpiewają*. From five up the verb stands in the “it” form, as if the number were one single lump “of birds”: *Pięć ptaków śpiewa*, in the past *śpiewało*. The same after *kilka, wiele* and *dużo*, and whenever men or children are counted: *Dwóch aktorów śpiewało, dwoje dzieci śpiewało*.' },
   'NUM:hour': { o: 23, f: 3, pattern: 'num-hour', t: 'At what time: *o szóstej*',
     x: 'Hours are ordinals, “the sixth hour”, and feminine because *godzina* is: *Jest szósta*. After *o, od, do* and *po* they end in *-ej*, after *przed* and *na* in *-ą*: *o szóstej, przed szóstą*. Half past looks ahead to the hour that is coming: *wpół do szóstej* is half past **five**. Timetables count to 24.' },
   'NUM:date': { o: 23.5, f: 2, pattern: 'num-date', t: 'Dates: *drugi czerwca, drugiego czerwca*',
-    x: 'The day is an ordinal and the month stands in the genitive, “the second **of** June”: *Dziś jest drugi czerwca*. For something that happens **on** that day the ordinal takes the genitive as well: *Przyjeżdżam drugiego czerwca*. In a year only the last two digits are ordinals: *w tysiąc dziewięćset dziewięćdziesiątym ósmym roku*.' },
+    x: 'The day is an ordinal and the month stands in the genitive, “the second **of** June”: *Dziś jest drugi czerwca*. For something that happens **on** that day the ordinal takes the genitive as well: *Przyjeżdżam drugiego czerwca*. In a year only the last two digits are ordinals: *w tysiąc dziewięćset dziewięćdziesiątym ósmym roku*. The year 2000 has a word of its own: *w dwutysięcznym roku*.' },
   'NUM:case': { o: 24, f: 1, pattern: 'num-case', t: 'Numbers have cases too: *dla czterech osób*',
-    x: 'After a preposition, or a verb that wants a case, the number takes an ending, and what it counts stands in the same case. Most of the endings are alike: *-ch* for 2, 3 and 4, *-u* for nearly everything else (*pięciu, dziesięciu, stu*), and *-ma* for “with”: *dwoma, trzema, pięcioma*.' },
+    x: 'Where a preposition or a verb asks for the genitive, dative, instrumental or locative, the number takes an ending, and what it counts stands in the same case. (With the accusative nothing changes: *za pięć minut, na dwa dni*.) Most of the endings are alike: *-ch* for 2, 3 and 4, *-u* for nearly everything else (*pięciu, dziesięciu, stu*), and *-ma* for “with”: *dwoma, trzema, pięcioma*.' },
 });
 
 /* ══ How they are built ══ */
@@ -216,14 +216,14 @@ PL.items('NUM:two', [
   ['dwa', 'Poproszę {dwa} piwa.', 'Two beers, please.'],
   ['dwa', 'Mam {dwie} siostry.', 'I have two sisters.'],
   ['dwa', 'Mam {dwóch} braci.', 'I have two brothers.', { alt: ['dwu'] }],
-  ['dwa', 'Mają {dwoje} dzieci.', 'They have two children.', { lem: 'dwoje' }],
-  ['dwa', 'Na ławce siedziało {dwoje} ludzi, chłopak i dziewczyna.', 'Two people were sitting on the bench, a boy and a girl.', { lem: 'dwoje', alt: ['dwóch'] }],
+  ['dwa', 'Mają {dwoje} dzieci.', 'They have two children.', { lem: 'dwoje', alt: ['dwójkę'] }],
+  ['dwa', 'Na ławce siedziało {dwoje} ludzi, chłopak i dziewczyna.', 'Two people were sitting on the bench, a boy and a girl.', { lem: 'dwoje' }],
   ['dwa', '{Dwóch} studentów nie zdało egzaminu.', 'Two students (men) failed the exam.', { alt: ['Dwu'], n: 'In print you will also meet *Dwaj studenci nie zdali*, with an ordinary plural.' }],
   ['dwa', 'Czekam już {dwa} dni.', 'I’ve been waiting for two days.'],
   ['dwa', 'Mamy {dwie} godziny.', 'We have two hours.'],
   ['trzy', 'Szafę niosło {trzech} mężczyzn.', 'Three men were carrying the wardrobe.'],
-  ['trzy', 'Sąsiadka ma {troje} wnucząt.', 'My neighbour has three grandchildren.', { lem: 'troje' }],
-  ['cztery', 'W tej drużynie jest {czterech} Polaków.', 'There are four Poles in this team.'],
+  ['trzy', 'Sąsiadka ma {troje} wnucząt.', 'My neighbour has three grandchildren.', { lem: 'troje', alt: ['trójkę'] }],
+  ['cztery', 'W tej drużynie jest {czterech} Polaków.', 'There are four Poles in this team. (men)'],
   ['oba', '{Obie} siostry mieszkają w Gdańsku.', 'Both sisters live in Gdańsk.', { alt: ['Obydwie'] }],
   ['oba', 'Umyj {obie} ręce.', 'Wash both hands.', { alt: ['obydwie'] }],
   ['oba', '{Oba} filmy są nudne.', 'Both films are boring.', { alt: ['Obydwa'] }],
@@ -291,10 +291,10 @@ PL.items('NUM:date', [
   ['piąty', 'Czekamy do {piątego} marca.', 'We’ll wait until the fifth of March.'],
   ['ósmy', 'Dzień Kobiet jest {ósmego} marca.', 'Women’s Day is on the eighth of March.'],
   ['osiemdziesiąty', 'Urodził się w tysiąc dziewięćset {osiemdziesiątym} roku.', 'He was born in 1980.'],
-  ['dziesiąty', 'Poznaliśmy się w dwa tysiące {dziesiątym} roku.', 'We met in 2010.', { alt: ['dziesiątego'], n: 'The thousands stay as they are. Without a preposition it is the genitive: *dwa tysiące dziesiątego roku*.' }],
+  ['dziesiąty', 'Poznaliśmy się w dwa tysiące {dziesiątym} roku.', 'We met in 2010.', { n: 'The thousands stay as they are. After a day and a month the year stands in the genitive, without *w*: *piątego maja dwa tysiące dziesiątego roku*.' }],
   { type: 'read', q: 'When is it?', s: 'jedenastego listopada', a: 'on 11 November', o: [['on 12 November', 'dwunastego listopada'], ['on 11 October', 'jedenastego października'], ['on 1 November', 'pierwszego listopada']], n: 'Independence Day: Poland came back on 11 November 1918, after 123 years.' },
   { type: 'read', q: 'When is it?', s: 'trzydziestego pierwszego marca', a: 'on 31 March', o: [['on 13 March', 'trzynastego marca'], ['on 31 May', 'trzydziestego pierwszego maja'], ['on 30 March', 'trzydziestego marca']] },
-  { type: 'read', q: 'Which year is it?', s: 'w tysiąc czterysta dziesiątym roku', a: 'in 1410', o: [['in 1440', 'w tysiąc czterysta czterdziestym roku'], ['in 1910', 'w tysiąc dziewięćset dziesiątym roku'], ['in 1014', 'w tysiąc czternastym roku']], n: 'The battle of Grunwald, the one date every Pole knows.' },
+  { type: 'read', q: 'Which year is it?', s: 'w tysiąc czterysta dziesiątym roku', a: 'in 1410', o: [['in 1440', 'w tysiąc czterysta czterdziestym roku'], ['in 1910', 'w tysiąc dziewięćset dziesiątym roku'], ['in 1014', 'w tysiąc czternastym roku']], n: 'The battle of Grunwald, a date every Pole knows.' },
 ]);
 
 /* ══ With an ending ══ */
@@ -310,7 +310,7 @@ PL.items('NUM:case', [
   ['sto', 'Brakuje mi {stu} złotych.', 'I’m a hundred zlotys short.'],
   ['siedem', 'Znasz bajkę o {siedmiu} krasnoludkach?', 'Do you know the tale of the seven dwarfs?'],
   ['trzy', 'Opowiedz mi bajkę o {trzech} świnkach.', 'Tell me the story of the three little pigs.'],
-  ['dwa', 'Pomogłem {dwóm} turystom.', 'I helped two tourists. (a man)', { alt: ['dwu', 'dwom'] }],
-  ['dziesięć', 'Pokój ma mniej niż {dziesięć} metrów.', 'The room is less than ten metres.'],
+  ['dwa', 'Pomogłem {dwóm} turystom.', 'I helped two tourists. (a man)', { alt: ['dwu', 'dwom', 'dwojgu'] }],
+  ['dziesięć', 'Pokój ma mniej niż {dziesięć} metrów.', 'The room is less than ten square metres.'],
   ['kilka', 'Byłam tam przed {kilkoma} laty.', 'I was there a few years ago. (a woman)', { alt: ['kilku'] }],
 ]);

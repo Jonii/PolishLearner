@@ -341,14 +341,16 @@ const Apart = (() => {
     const family = mem || twin, nest = family && PL.NEST[family.nest];
     const name = mem ? mem.w : L.lemma;
     const parts = PL.parts(name, mem ? { nest: mem.nest, member: mem.i, lemma: mem.w } : { lemma: L.lemma });
-    // The lexicon's meaning where it says more. "(się) …" and "(impf. of …)" are notes for a verb listed without its family.
-    const m = (L && !/^\((impf|się)/.test(L.m || '') && (!mem || L.m.length >= mem.m.length) && L.m) || (mem && mem.m) || (twin && `${twin.m} (ongoing, or again and again)`) || (L && L.m) || '';
+    // The lexicon's meaning where it says more. "(impf. of …)" is a note for a verb listed without its family.
+    const reflexive = / się$/.test(name), { own, sie } = PL.bySie(L && L.m && !/^\(impf/.test(L.m) ? L.m : ''), [its, others] = reflexive ? [sie, own] : [own || sie, own && sie];
+    const m = (its && (!mem || its.length >= mem.m.length) && its) || (mem && mem.m) || (twin && `${twin.m} (ongoing, or again and again)`) || its;
     const near = nest ? nest.members.filter(x => x !== mem) : [];
     const sentences = [...new Map(PL.ITEMS.filter(it => it.type === 'cloze' && (it.lemma === name || (L && it.lemma === L.lemma) || (mem && it.nest === mem.nest && it.member === mem.i))).map(it => [it.pre + it.a + it.post, it])).values()].slice(0, 6);
     el.innerHTML = `
       <p class="up-link"><a href="#apart">Take apart</a></p>
       <h1 class="big-word">${parts.length > 1 ? UI.apart(parts) : UI.word(parts)}</h1>
-      <p class="lead">${esc(sieFirst(m))}</p>
+      <p class="lead">${esc(m)}</p>
+      ${others ? `<p>${reflexive ? 'Without' : 'With'} <span class="pl" lang="pl">się</span>: ${esc(others)}</p>` : ''}
       <p class="soft">${facts(L, mem, twin).join('. ')}${Speech.available ? ` <button class="quiet" type="button" id="hear">Listen</button>` : ''}</p>
       ${way(family, mem, L)}${family && family.n ? `<p class="text">${md(family.n)}</p>` : ''}${L && L.note ? `<p class="text">${md(L.note)}</p>` : ''}
       ${company(name)}

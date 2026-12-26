@@ -1024,7 +1024,7 @@ twarz 72 face
 obecny 0 present, current
 tysiąc 717 thousand
 postać 610 character, figure; form
-s-|kończ|-yć 15 to finish, to end <kończyć =kończyć ~ASP:pf
+s-|kończ|-yć 15 to finish, to end; (się) to end, run out <kończyć =kończyć ~ASP:pf
 rola 645 role, part; farmland, soil
 starać 65 (się) to try; to apply (for: o) =postarać
 pozwolić 363 to allow, to let =pozwalać
@@ -1452,7 +1452,7 @@ po-|równa|-nie 2 comparison <porównać ~NOM:vn
 konkret|-ny 5 specific, definite, concrete <konkret ~ADJ:ny
 lot 9 flight <lecieć
 śmiać 700 (się) to laugh (at: z) =zaśmiać
-palić 168 to smoke; to burn =zapalić
+palić 168 to smoke; to burn; (się) to burn, be on fire; to be on (a light) =zapalić
 spółka 3 company, partnership
 usta 310 mouth, lips
 demokracja 1 democracy
@@ -1929,7 +1929,7 @@ pilot 36 pilot; tour guide; remote control
 scenariusz 58 script, screenplay; scenario <scena
 informować 11 to inform =poinformować
 mail 535 email
-kręcić 154 to turn, spin; to shoot (a film) =zakręcić
+kręcić 154 to turn, spin; to shoot (a film); (się) to spin, go round =zakręcić
 atak|-ować 11 to attack <atak =zaatakować ~VRB:ować
 okol|-iczn|-ość 8 circumstance <okoliczny ~SFX:osc #around
 rozwinąć 127 to develop; to unroll, to unfold =rozwijać
@@ -2994,7 +2994,7 @@ konwencja 1 convention
 wy-|puścić 77 to let out, to release; to drop <puścić =wypuszczać #out
 głod|-ny 5 hungry <głód ~ADJ:ny
 aktor|-ka 3 actress <aktor ~SFX:fem
-ze-|psuć 142 to break, to spoil, to ruin <psuć =psuć ~ASP:pf
+ze-|psuć 142 to break, to spoil, to ruin; (się) to break down; to go off (food) <psuć =psuć ~ASP:pf
 kra|-ina 6 land, region <kraj #|(noun)
 za-|silać 7 to power, to supply, to feed <zasilić =zasilić ~ASP:ipf
 pod-|sum|-owa|-nie 2 summary <podsumować ~NOM:vn
@@ -3300,7 +3300,7 @@ emocjon|-alny 0 emotional <emocja ~INTL:alny
 promieni|-owa|-nie 2 radiation <promieniować ~NOM:vn
 Serbia 1 Serbia
 un|-ijny 0 EU-, of the European Union <unia ~INTL:yjny
-po-|żegn|-ać 33 to say goodbye to <żegnać =żegnać ~ASP:pf
+po-|żegn|-ać 33 to say goodbye to; (się) to say goodbye (to: z) <żegnać =żegnać ~ASP:pf
 czerpać 149 to draw, to get, to derive (from: z) =zaczerpnąć
 Arab 43 an Arab
 Barcelona 6 Barcelona
@@ -3488,7 +3488,7 @@ Laura 24 a woman’s name
 graf|-iczny 0 graphic, graphics- <grafika ~INTL:yczny
 przy-|by|-cie 22 arrival <przybyć ~NOM:vn
 poczt|-owy 0 postal, post (office, van) <poczta ~ADJ:owy
-chować 7 to hide, to put away; to bury =schować
+chować 7 to hide, to put away; to bury; (się) to hide =schować
 konfederacja 1 confederation, confederacy
 broda 86 beard; chin
 muzułmań|-ski 12 Muslim <muzułmanin ~ADJ:ski
@@ -3604,7 +3604,7 @@ nerw|-owy 0 nervous, tense <nerw ~ADJ:owy
 do-|cen|-ić 91 to appreciate, to value <cenić =doceniać #as far as
 demonstr|-acja 1 demonstration, protest <demonstrować ~INTL:cja
 architekt 36 architect
-u-|spoko|-ić 161 to calm (down) <spokój =uspokajać #make||(verb)
+u-|spoko|-ić 161 to calm (down); (się) to calm down <spokój =uspokajać #make||(verb)
 anonim|-owy 0 anonymous <anonim ~ADJ:owy #anonymous person
 koncern 4 large corporation, group
 namiot 9 tent
@@ -3641,7 +3641,7 @@ po-|woł|-ywać 59 to appoint, to set up; (się) to refer (to: na) <powołać =p
 sponsor 31 sponsor
 testament 9 will (the document), testament
 australij|-ski 12 Australian <Australia ~ADJ:ski
-s-|chować 33 to hide, to put away <chować =chować ~ASP:pf
+s-|chować 33 to hide, to put away; (się) to hide <chować =chować ~ASP:pf
 błoto 105 mud
 za-|gini|-ony 83 missing, lost <zaginąć ~PART:ny
 Waszyngton 4 Washington
@@ -4354,7 +4354,7 @@ rościć 647 to claim, to lay claim (to: do)
 petycja 1 petition
 szan|-owny 0 respected; Dear (in formal letters) <szanować ~ADJ:ny
 parametr 26 parameter
-roz-|walić 39 to wreck, to smash, to knock down <walić =rozwalać #apart
+roz-|walić 39 to wreck, to smash, to knock down; (się) to fall apart; to sprawl <walić =rozwalać #apart
 swobod|-ny 5 free, unrestricted; relaxed, casual <swoboda ~ADJ:ny
 plastik|-owy 0 plastic, made of plastic <plastik ~ADJ:owy
 kaczka 3 duck
@@ -5583,7 +5583,7 @@ prze-|gapić 42 to miss, to overlook <gapić =przegapiać #past
 s-|konstruować 10 to construct <konstruować =konstruować ~ASP:pf
 z-|łudz|-enie 2 illusion <łudzić ~NOM:vn #done
 harmonia 1 harmony; accordion
-u-|spokajać 17 to calm (down) <uspokoić =uspokoić ~ASP:ipf
+u-|spokajać 17 to calm (down); (się) to calm down <uspokoić =uspokoić ~ASP:ipf
 kwartał 34 quarter (of a year)
 ekspansja 1 expansion
 głoś|-nik 18 loudspeaker <głośny ~SFX:nik
@@ -5805,7 +5805,7 @@ paka 20 crate; (slang) gang, jail
 z-|wiast|-un 51 trailer (of a film); herald <zwiastować #(faded)|news|one who
 paradoks 4 paradox
 za-|kląć 386 to swear; to cast a spell on <kląć =kląć ~ASP:pf
-prze-|strasz|-yć 15 to frighten, to scare <straszyć =straszyć ~ASP:pf
+prze-|strasz|-yć 15 to frighten, to scare; (się) to get frightened <straszyć =straszyć ~ASP:pf
 nie-|spodziew|-any 0 unexpected <spodziewać #not|expect|…-ed
 róż|-aniec 247 rosary <róża #rose|thing
 patelnia 30 frying pan
@@ -5841,7 +5841,7 @@ za-|pomn|-ienie 2 oblivion <zapomnieć ~NOM:vn
 u-|nie-|moż|-liw|-ić 42 to make impossible, to prevent <niemożliwy =uniemożliwiać ~VRB:ić #make|not
 wy-|puszczać 7 to let out, to release; to drop <wypuścić =wypuścić ~ASP:ipf
 lizać 531 to lick
-o-|żen|-ić 91 (się) to get married (of a man) <żenić =żenić ~ASP:pf
+o-|żen|-ić 91 to marry off; (się) to get married (of a man) <żenić =żenić ~ASP:pf
 kaszel 501 cough
 za-|przyjaźn|-ić 45 (się) to make friends (with: z) <przyjaźnić =zaprzyjaźniać #starting
 lojalny 5 loyal
@@ -8480,6 +8480,7 @@ zrozumieć vn=zrozumienie pp=zrozumiany
 podziękować vn=podziękowanie imps=podziękowano
 zagrać pp=zagrany
 polubić vn=polubienie pp=polubiony
+umówić vn=umówienie pp=umówiony
 pomyśleć vn=pomyślenie pp=pomyślany
 usłyszeć vn=usłyszenie pp=usłyszany
 zadzwonić vn=zadzwonienie imps=zadzwoniono
@@ -8536,7 +8537,6 @@ wyprowadzić vn=wyprowadzenie pp=wyprowadzony
 przeprowadzić vn=przeprowadzenie pp=przeprowadzony
 padać imps=padano
 kazać imps=kazano
-umówić vn=umówienie pp=umówiony
 wychodzić vn=wychodzenie ap=wychodząc imps=wychodzono
 wchodzić vn=wchodzenie ap=wchodząc imps=wchodzono
 przychodzić vn=przychodzenie ap=przychodząc

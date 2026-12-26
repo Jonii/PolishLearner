@@ -40,7 +40,7 @@
   function optionsFor(it) {
     const n = 3;
     let wrong = [];
-    const answers = [it.a].concat(it.alt || []);
+    const answers = [it.a].concat(it.alt || [], it.also || []);
     if (it.type === 'respond' || it.type === 'read') {
       wrong = it.opts.slice(0, 4);
     } else if (it.type === 'why') {
@@ -130,7 +130,7 @@
 
   const PREPOSITIONS = ['na', 'o', 'za', 'w', 'z', 'od', 'do', 'nad', 'przed', 'po'];
   function clozeDistractors(it, n) {
-    const answers = [it.a].concat(it.alt || []);
+    const answers = [it.a].concat(it.alt || [], it.also || []);
     if (it.opts && it.opts.length) return pickDistinct(it.opts, n, answers);
     if (it.gov) {
       const takes = PL.asksOf(it.gov).map(x => x.split(' ')[0]), trap = it.trap ? [it.trap] : [];

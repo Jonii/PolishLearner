@@ -704,7 +704,7 @@ PL.nest({
       ex: [['Czy może mi pan {wskazać|pokazać} drogę na dworzec?', 'Could you show me the way to the station? (to a man)']] }],
     ['okazać się', 'o-|kaz|-ać', 'to turn out (to be)', 'PFX:o', 'kazać', { p: '(faded)', s: 'turn out', lit: 'show itself', ipf: 'okazywać się',
       ex: [['{Okazało} się, że to nieprawda.', 'It turned out not to be true.']],
-      n: 'Without *się* it is simply to show, in official language: *Proszę okazać bilet* (please show your ticket).' }],
+      n: '*Proszę okazać bilet*, without *się*, is what the inspector says: please show your ticket.' }],
     ['wykazać', 'wy-|kaz|-ać', 'to show, demonstrate, prove', 'PFX:wy', 'kazać', { p: 'out', lit: 'show (to the outside)', ipf: 'wykazywać',
       ex: [['Badania {wykazały|pokazały}, że kawa jest zdrowa.', 'Studies have shown that coffee is good for you.']] }],
     ['przekazać', 'prze-|kaz|-ać', 'to pass on, hand over', 'PFX:prze', 'kazać', { p: 'across', ipf: 'przekazywać',

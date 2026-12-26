@@ -12,6 +12,49 @@ test('“you” may be one person or several, “we” may be women, where the c
   assert.ok(accepts('Kiedy przyjdziesz?', 'przyjdziecie'));
 });
 
+test('“you” may also be a stranger', () => {
+  assert.ok(accepts('Czego się boisz?', 'się pan boi'));
+  assert.ok(accepts('Kiedy przyjdziesz?', 'pani przyjdzie'));
+  assert.ok(accepts('Usiądź obok mnie.', 'Proszę usiąść'));
+  assert.ok(accepts('O której dziś wstałeś?', 'pan wstał'));
+  assert.ok(!accepts('O której dziś wstałeś?', 'pani wstała'));
+  assert.ok(!accepts('Nie martw się, wszystko będzie dobrze.', 'proszę się martwić'));
+});
+
+test('a group that the sentence shows to be men stays men', () => {
+  assert.ok(!accepts('Wszyscy przywitali się i usiedli.', 'przywitały się'));
+  assert.ok(accepts('Dawno się nie widzieliśmy!', 'się nie widziałyśmy'));
+});
+
+// What was typed into a gap: right, or one of the ways of being nearly right that cost nothing the first time.
+test('nearly right answers are told apart', () => {
+  const is = (text, typed) => { const it = find(text); assert.ok(it, text); return PL.filled(it, typed).is; };
+  const cases = [
+    ['Jak się nazywasz?', 'się nazywasz', 'right'],
+    ['Jak się nazywasz?', 'nazywasz się', 'order'],
+    ['Jak się nazywasz?', 'sie nazywasz', 'letters'],
+    ['Kawa się skończyła.', 'skończyła się', 'right'],
+    ['Siostry dobrze się rozumieją.', 'rozumieją się', 'order'],
+    ['Uczę się polskiego od roku.', 'Się uczę', 'order'],
+    ['Nie martw się, wszystko będzie dobrze.', 'się martw', 'order'],
+    ['Muszę się zważyć.', 'zważyć się', 'right'],
+    ['Wojna zaczęła się we wrześniu.', 'się zaczęła', 'right'],
+    ['Zamknięto drogę do Krakowa.', 'zamknęli', 'also'],
+    ['Zamknięto drogę do Krakowa.', 'zamknął', 'wrong'],
+  ];
+  assert.equal(cases.map(([text, typed]) => `${typed}: ${is(text, typed)}`).join('\n'), cases.map(([, typed, want]) => `${typed}: ${want}`).join('\n'));
+  // The word the card starts from, in any of its forms, is no mistake either.
+  const family = PL.ITEMS.find(it => it.type === 'cloze' && it.nest != null && it.cue === 'jeść' && it.lemma !== 'jeść');
+  assert.equal(PL.filled(family, 'jeść').is, 'start');
+  assert.equal(PL.filled(family, 'jem').is, 'start');
+});
+
+test('an answer that is right for another reason is never offered as a wrong choice', () => {
+  const bad = PL.ITEMS.filter(it => it.also).filter(it => { const o = PL.optionsFor(it) || []; return it.also.some(a => o.some(x => PL.norm(x) === PL.norm(a))); });
+  assert.equal(bad.map(it => it.pre + it.a + it.post).join('\n'), '');
+  assert.ok(PL.ITEMS.filter(it => it.also).every(it => PL.RULES[it.rule].wants), 'a rule whose cards have `also` says what it `wants`');
+});
+
 test('a sentence that speaks to one person keeps its singular', () => {
   assert.ok(!accepts('Zawiąż buty, bo się przewrócisz.', 'Zawiążcie'));
   assert.ok(!accepts('Wyłącz telewizor i idź spać.', 'Wyłączcie'));

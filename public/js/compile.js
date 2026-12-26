@@ -140,12 +140,32 @@
       hand: true,
     };
     if (d.q) it.q = d.q;
+    if (d.also) it.also = d.also;      // right too, but not what the card is about
+    // For the rules on się: what it says here, if not what the rule says; no question about it; reasons one could argue for
+    ['sie', 'why', 'arguable'].forEach(k => { if (d[k] != null) it[k] = d[k]; });
     validateCloze(it, d);
     otherReadings(it);
-    // Film kończy się = Film się kończy. Only the start of a sentence is closed to się, and the place after nie.
-    if (b.pre.trim() && !/(^|\s)nie\s*$/i.test(b.pre)) [it.a].concat(it.alt).forEach(w => { const m = /^(\S+) (\S+)$/.exec(w); if (m && [m[1], m[2]].some(x => /^(się|sobie)$/.test(x))) it.alt.push(`${m[2]} ${m[1]}`); });
+    bothOrders(it);
     return addItem(it);
   }
+
+  // Film kończy się nagle = Film się kończy nagle. But się opens no clause and never follows nie, and it comes last only
+  // after a noun, or where no word could carry it. Kawa skończyła się, trzeba rozebrać się: that will do. Jak nazywasz się? will not.
+  function bothOrders(it) {
+    const before = clauseOf(it.pre).replace(/(^|\s)(i|a|ale|oraz|lub|albo|więc|czyli)$/i, ''), ends = /^\s*([.,;:!?…]|$)/.test(it.post);
+    const pair = /^((się|sobie) \S+|\S+ (się|sobie))$/, all = [it.a].concat(it.alt).filter(w => pair.test(w));
+    if (!all.length) return;
+    const is = (w, test) => { PL.meet(w); return (FORM_INDEX[PL.norm(w)] || []).some(x => test(x, PL.LEX[x.lemma])); };
+    const last = before.split(' ').pop(), carried = ends && before && (PL.LITTLE[PL.norm(last)] || !is(last, (x, L) => L.pos === 'noun'));
+    if (!clauseOf(it.pre) || /(^|\s)nie$/i.test(before)) return;
+    all.forEach(w => {
+      const m = w.split(' ');
+      if (m[0] === 'się' && carried && !is(m[1], x => /^(inf|imp\.)/.test(x.key))) return;
+      it.alt.push(`${m[1]} ${m[0]}`);
+    });
+  }
+  // What stands before the blank in its own clause.
+  const clauseOf = pre => pre.split(/[.,;:!?…–—„”]/).pop().trim();
 
   /* ── Cards of the learner's own ── */
 
@@ -193,29 +213,50 @@
 
   /* ── What the English leaves open ── */
 
-  // "You" can be one person or several, "we" and "they" men or women. A Polish verb has to choose; the
-  // English does not say. Where the card is not about that choice, every reading of it is right.
+  // "You" can be one person or several, a friend or a stranger, "we" and "they" men or women. A Polish verb has
+  // to choose; the English does not say. Where the card is not about that choice, every reading of it is right.
   const ABOUT_THE_FORM = /^(PRES|PAST|FUT|IMP|COND|PRON|VOC|IMPS):/;
   const TO_ONE = /^(ty|ci|cię|ciebie|tobie|tobą|twój|twoj\p{L}*|twoi\p{L}*|twym|sam|sama)$/u;
   const speaksToOne = text => (PL.norm(text).match(/\p{L}+/gu) || [])
     .some(w => TO_ONE.test(w) || (FORM_INDEX[w] || []).some(x => /2sg/.test(x.key)));
 
+  // usiedli, wszyscy: the rest of the sentence has chosen already
+  const saysMen = text => (PL.norm(text).match(/\p{L}+/gu) || [])
+    .some(w => /^(wszyscy|oni|obaj|sami)$/.test(w) || ((FORM_INDEX[w] || []).length && FORM_INDEX[w].every(x => /^(past|cond)\.\dpl\.v$/.test(x.key))));
+
+  // To a stranger "you" is pan or pani, with the "he, she" form: Czego się pan boi?
+  function politely(it, L, own) {
+    const key = own.find(k => /^((pres|fut|imp)\.2sg|(past|cond)\.2sg\.[mf])$/.test(k)), opens = !clauseOf(it.pre);
+    if (!key || (key === 'imp.2sg' && !opens) || /\(to (one|a friend)\b/.test(it.tr)) return [];
+    const sie = /(^| )się( |$)/.test(PL.norm(it.a)), who = /m$/.test(key) ? ['pan'] : /f$/.test(key) ? ['pani'] : ['pan', 'pani'];
+    const form = k => ((L.forms[k] || [])[0] || '').replace(/ się$/, ''), v = form(key === 'imp.2sg' ? 'pres.3sg' : key.replace('2sg', '3sg'));
+    if (!v) return [];
+    if (key === 'imp.2sg') return [`Proszę ${sie ? 'się ' : ''}${bare(L.lemma)}`].concat(...who.map(p => (sie ? [`Niech się ${p} ${v}`, `Niech ${p} się ${v}`] : [`Niech ${p} ${v}`])));
+    return [].concat(...who.map(p => (sie ? [`${p} się ${v}`, opens ? `${v} się ${p}` : `się ${p} ${v}`] : opens ? [`${p} ${v}`, `${v} ${p}`] : [`${p} ${v}`])));
+  }
+
   function otherReadings(it) {
-    const L = PL.LEX[bare(it.lemma || '')];
+    const L = PL.LEX[bare(it.lemma || '')] || PL.LEX[it.lemma];
     if (!L || L.pos !== 'verb' || ABOUT_THE_FORM.test(it.rule)) return;
     const own = keysOf(L.lemma, it.a), rest = `${it.pre} ${it.post}`;
+    const polite = speaksToOne(rest) ? [] : politely(it, L, own);
+    manyOrWomen(it, own, rest);
+    it.alt.push(...polite);
+  }
+
+  function manyOrWomen(it, own, rest) {
     let from, to, spelt;
     if (own.some(k => /^(pres|fut|imp)\.2sg$/.test(k)) && !speaksToOne(rest) && !/\(to (a|one)\b/.test(it.tr)) {
       from = /^(pres|fut|imp)\.2sg$/; to = k => k.replace('2sg', '2pl');
       spelt = w => (/sz$/.test(w) ? w.replace(/sz$/, 'cie') : `${w}cie`);
-    } else if (own.some(k => /^past\.[12]pl\.v$/.test(k)) || (own.includes('past.3pl.v') && /\bthey\b/i.test(it.tr))) {
+    } else if (!saysMen(rest) && (own.some(k => /^past\.[12]pl\.v$/.test(k)) || (own.includes('past.3pl.v') && /\bthey\b/i.test(it.tr)))) {
       from = /^past\.[123]pl\.v$/; to = k => k.replace(/v$/, 'p');
       spelt = w => (/li(śmy|ście)?$/.test(w) ? w.replace(/li(śmy|ście)?$/, 'ły$1').replace(/eły(śmy|ście)?$/, 'ały$1') : null);
     } else return;
     const others = [it.a].concat(it.alt).map(all => {
       const [, before = '', w, after = ''] = /^((?:się|sobie) )?(.+?)( (?:się|sobie))?$/.exec(all);
       const hits = FORM_INDEX[PL.norm(w)] || [], hit = hits.find(x => from.test(x.key));
-      const form = hit ? (PL.LEX[hit.lemma].forms[to(hit.key)] || [])[0] : hits.length ? null : spelt(w);
+      const form = hit ? ((PL.LEX[hit.lemma].forms[to(hit.key)] || [])[0] || '').replace(/ się$/, '') : hits.length ? null : spelt(w);
       return form && before + (/^\p{Lu}/u.test(w) ? form[0].toUpperCase() + form.slice(1) : form) + after;
     });
     others.forEach(w => { if (w && w !== it.a && !it.alt.includes(w)) it.alt.push(w); });
@@ -361,7 +402,7 @@
     if (memberOf(it)) return PL.parts(form, { nest: it.nest, member: it.member, lemma: lemmaOf(it), key: cellOf(it) });
     const [, before = '', w, after = ''] = /^((?:się|sobie) (?:nie )?|byle )?(.+?)( (?:się|sobie))?$/.exec(form);
     const rule = PL.RULES[it.rule];
-    const aside = t => (t ? [{ t, r: 'aside', g: t === 'byle ' ? PL.AFFIX.byle : rule.about && /się/.test(t) ? rule.eg : '' }] : []);
+    const aside = t => (t ? [{ t, r: 'aside', g: t === 'byle ' ? PL.AFFIX.byle : rule.about && /się/.test(t) ? it.sie || rule.eg : '' }] : []);
     return aside(before).concat(PL.parts(w, { lemma: lemmaOf(it), key: it.ipf ? null : cellOf(it), eg: rule.about ? '' : endingSense(it) }), aside(after));
   }
 
@@ -399,8 +440,9 @@
         fmt: 'choice', rule: src.rule, src: src.id, pre: src.pre, word: src.a, post: src.post,
         tr: src.tr, lemma: src.lemma, note: src.note, c: src.c, num: src.num,
       };
+      if (src.why === false) return;
       if (rule.why && (nominal(L) || rule.about)) {
-        const wrong = rule.not.map(id => PL.RULES[id] && PL.RULES[id].why).filter(Boolean);
+        const wrong = rule.not.filter(id => !(src.arguable || []).includes(id)).map(id => PL.RULES[id] && PL.RULES[id].why).filter(Boolean);
         if (wrong.length < 3) PL.warn(`${rule.id}: needs 3+ rules with reasons in "not"`);
         addItem({ type: 'why', ...shared, a: rule.why, opts: wrong, idCase: caseOf(src), q: `What is *${rule.about || src.a}* doing here?` });
       } else if (src.module === 'verbs' && L.pos === 'verb') {

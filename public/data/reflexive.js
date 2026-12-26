@@ -29,11 +29,11 @@ PL.pattern('sie', {
     ['spotkać', 'meet, run into → *spotkać się* meet up'],
     ['mówić', 'say → *mówi się* people say'],
   ],
-  note: '*się* comes early in the sentence, but never first, and never straight after *nie*: *Jak się nazywasz? Uczę się. Nie martw się.*',
+  note: '*się* comes early in the sentence, but never first, and never straight after *nie*. It stands last only where no other word could carry it: *Jak się nazywasz?*, but *Uczę się* and *Nie martw się*.',
 });
 
 PL.rules('verbs', 'SIE', {
-  'SIE:self': { o: 9.2, f: 3, t: 'Done to oneself: *uczyć → uczyć się*',
+  'SIE:self': { o: 9.2, f: 3, wants: 'a form with *się*', t: 'Done to oneself: *uczyć → uczyć się*',
     x: '*Myję psa* is “I wash the dog”, *Myję się* is “I wash”. With *się* the action stays with the one who does it, and the word is the same for every person: *myję się, myjesz się, myją się*. English often has a different verb for this: *uczyć* teach → *uczyć się* learn, *nazywać* call → *nazywać się* be called, *położyć* put down → *położyć się* lie down.' },
   'SIE:always': { o: 9.3, f: 3, t: 'Never without it: *bać się, śmiać się*',
     x: 'Some verbs have no version without *się*, so learn the two words as one: *bać się* (be afraid), *śmiać się* (laugh), *starać się* (try), *spodziewać się* (expect), *podobać się* (please: *Podoba mi się*, I like it). In a dictionary they stand under the verb all the same. The *się* can be a few words away from its verb: *Czego się tak boisz?*' },
@@ -43,12 +43,12 @@ PL.rules('verbs', 'SIE', {
     x: '*Otwieram drzwi*: I open the door. *Drzwi się otwierają*: the door opens. English uses the same verb for both (open, end, change, stop, break), Polish adds *się* when nobody is doing it: *Film się kończy. Nic się nie zmieniło.* It is also the tactful way to own up: *Szklanka się stłukła* (the glass got broken).' },
   'SIE:each': { o: 15.2, f: 2, t: 'Each other: *Znamy się*',
     x: 'Where there are two sides, *się* is “each other”: *Znamy się od lat* (we’ve known each other for years), *Moi rodzice się kochają* (my parents love each other), *Spotkajmy się!* (let’s meet). If only one side is the subject, the other joins with *z*: *Spotykam się z Anią*.' },
-  'SIE:one': { o: 18.5, f: 2, t: 'You, one, people: *Jak się to mówi?*',
+  'SIE:one': { o: 18.5, f: 2, wants: 'a form with *się*', t: 'You, one, people: *Jak się to mówi?*',
     x: 'The “he, she” form with *się* and no subject is about people in general: *mówi się* (they say), *Jak się to pisze?* (how do you spell it?), *Tu się nie pali* (no smoking here). In the past it ends in *-ło*: *Dawniej pisało się listy* (people used to write letters). Add somebody in the dative and it is about how it goes for them: *Dobrze mi się tu pracuje* (I like working here, “it works well to me here”).' },
 });
 
 PL.rules('verbs', 'PAST', {
-  'PAST:no': { o: 19.5, f: 2, pattern: 'v-no', t: 'Somebody did it: *sprzedano, umyto*',
+  'PAST:no': { o: 19.5, f: 2, pattern: 'v-no', q: 'Which form in *-no* or *-to* fits?', wants: 'the form in *-no* or *-to*', t: 'Somebody did it: *sprzedano, umyto*',
     x: 'Give the passive participle a last *-o* (*sprzedany → sprzedano, umyty → umyto*) and it says that somebody did it, without a word about who. It is always past, it never changes, and what it was done to stays an object: *Sprzedano fabrykę* (the factory has been sold). You will meet it in the news, on notices and in history books. In conversation people say “they” instead: *Sprzedali fabrykę*.' },
 });
 
@@ -80,7 +80,7 @@ PL.items('SIE:self', [
   ['uczyć', 'Kasia {uczy się} grać na skrzypcach.', 'Kasia is learning to play the violin.'],
   ['myć', 'Kot {myje się} po obiedzie.', 'The cat is having a wash after lunch.'],
   ['bawić', 'Dziecko {bawi się} w ogrodzie.', 'The child is playing in the garden.', { n: '*bawić* is to amuse somebody. Amusing yourself is playing, or, for grown-ups, having a good time: *Baw się dobrze!*' }],
-  ['nazywać', 'Jak {się nazywasz}?', 'What’s your name?', { n: '“How do you call yourself?” It asks for the surname, or the whole name. For the first name it is *Jak masz na imię?*' }],
+  ['nazywać', 'Jak {się nazywasz}?', 'What’s your name?', { why: false, n: '“How do you call yourself?” It asks for the surname, or the whole name. For the first name it is *Jak masz na imię?*' }],
   ['ubierać', 'Ola zawsze {ubiera się} na czarno.', 'Ola always dresses in black.'],
   ['golić', 'Tata {goli się} codziennie rano.', 'Dad shaves every morning.'],
   ['czesać', 'Mama {czesze się} przed lustrem.', 'Mum is combing her hair in front of the mirror.'],
@@ -88,12 +88,12 @@ PL.items('SIE:self', [
   ['położyć', '{Połóż się} na chwilę.', 'Lie down for a moment.'],
   ['schować', 'Kot {schował się} pod łóżkiem.', 'The cat has hidden under the bed.'],
   ['przygotować', '{Przygotuj się} na najgorsze.', 'Prepare for the worst.'],
-  ['rozebrać', 'Przed sauną trzeba {się rozebrać}.', 'You have to undress before the sauna.'],
+  ['rozebrać', 'Przed sauną trzeba {się rozebrać}.', 'You have to undress before the sauna.', { arguable: ['SIE:one'] }],
   ['skaleczyć', '{Skaleczyłem się} w palec.', 'I’ve cut my finger. (a man)'],
   ['zważyć', 'Muszę {się zważyć}.', 'I need to weigh myself.'],
   ['chwalić', 'On ciągle {się chwali}.', 'He’s always boasting.', { n: '*chwalić* is to praise: he keeps praising himself.' }],
   ['kąpać', 'Latem {kąpię się} w jeziorze.', 'In summer I bathe in the lake.'],
-  ['oszukiwać', 'Nie {oszukuj się}.', 'Don’t fool yourself.'],
+  ['oszukiwać', 'Nie {oszukuj się}.', 'Don’t fool yourself.', { also: ['oszukuj siebie', 'oszukujcie siebie', 'oszukuj samego siebie', 'oszukuj samej siebie'] }],
 ]);
 
 /* ══ Never without it ══ */
@@ -129,14 +129,14 @@ PL.items('SIE:feel', [
   ['interesować', 'Mój brat {interesuje się} historią.', 'My brother is interested in history.', { n: 'What the interest is “by” stands in the instrumental.' }],
   ['dziwić', '{Dziwię się}, że jeszcze pracujesz.', 'I’m surprised you’re still working.'],
   ['przestraszyć', 'Pies {przestraszył się} burzy.', 'The dog was frightened by the storm.'],
-  ['obrazić', 'Mam nadzieję, że {się nie obraziłaś}.', 'I hope you’re not offended. (to a woman)', { alt: ['nie obraziłaś się'] }],
+  ['obrazić', 'Mam nadzieję, że {się nie obraziłaś}.', 'I hope you’re not offended. (to a woman)'],
   ['zdenerwować', 'Szef bardzo {się zdenerwował}.', 'The boss got very annoyed.'],
   ['ucieszyć', 'Babcia {ucieszyła się} na nasz widok.', 'Grandma was pleased to see us.'],
   ['złościć', 'Nie {złość się} na mnie.', 'Don’t be angry with me.'],
   ['męczyć', 'W górach szybko {się męczę}.', 'In the mountains I get tired quickly.'],
   ['wzruszyć', 'Na tym filmie {wzruszyłam się} do łez.', 'That film moved me to tears. (a woman)'],
   ['uspokoić', '{Uspokój się}!', 'Calm down!'],
-  ['zdziwić', 'Szef {zdziwił się}, kiedy zadzwoniłam.', 'The boss was surprised when I rang.'],
+  ['zdziwić', 'Szef {się zdziwił}, kiedy zadzwoniłam.', 'The boss was surprised when I rang.'],
 ]);
 
 /* ══ It just happens ══ */
@@ -147,7 +147,7 @@ PL.items('SIE:itself', [
   ['zepsuć', 'Winda {zepsuła się} wczoraj.', 'The lift broke down yesterday.'],
   ['stłuc', 'Szklanka {stłukła się} w zmywarce.', 'A glass got broken in the dishwasher.'],
   ['zmieniać', 'Pogoda {zmienia się} co godzinę.', 'The weather changes every hour.'],
-  ['zmienić', 'Nic {się nie zmieniło}.', 'Nothing has changed.', { alt: ['nie zmieniło się'] }],
+  ['zmienić', 'Nic {się nie zmieniło}.', 'Nothing has changed.'],
   ['gotować', 'Woda już {się gotuje}.', 'The water is already boiling.'],
   ['zgubić', 'Moje klucze gdzieś {się zgubiły}.', 'My keys have got lost somewhere.'],
   ['kręcić', 'Ziemia {kręci się} wokół Słońca.', 'The Earth goes round the Sun.'],
@@ -165,9 +165,9 @@ PL.items('SIE:each', [
   ['znać', '{Znamy się} od dziecka.', 'We’ve known each other since childhood.'],
   ['spotkać', 'Gdzie {się spotkamy}?', 'Where shall we meet?'],
   ['widzieć', '{Widzimy się} jutro!', 'See you tomorrow!', { n: '“We see each other tomorrow.”' }],
-  ['widzieć', 'Dawno {się nie widzieliśmy}!', 'We haven’t seen each other for ages!', { alt: ['nie widzieliśmy się'] }],
+  ['widzieć', 'Dawno {się nie widzieliśmy}!', 'We haven’t seen each other for ages!'],
   ['kochać', 'Moi rodzice bardzo {się kochają}.', 'My parents love each other very much.'],
-  ['kłócić', 'Sąsiedzi znowu {się kłócą}.', 'The neighbours are arguing again.'],
+  ['kłócić', 'Sąsiedzi znowu {się kłócą}.', 'The neighbours are arguing again.', { arguable: ['SIE:always'] }],
   ['spotykać', '{Spotykamy się} w każdy piątek.', 'We meet every Friday.'],
   ['rozumieć', 'Siostry dobrze {się rozumieją}.', 'The sisters understand each other well.'],
   ['bić', 'Chłopcy {biją się} o piłkę.', 'The boys are fighting over a ball.'],
@@ -183,44 +183,44 @@ PL.items('SIE:each', [
 /* ══ People in general ══ */
 
 PL.items('SIE:one', [
-  ['pisać', 'Jak {się pisze} to słowo?', 'How do you spell this word?'],
+  ['pisać', 'Jak {się pisze} to słowo?', 'How do you spell this word? (people in general)'],
   ['mówić', 'Jak {się mówi} po fińsku „dziękuję”?', 'How do you say “thank you” in Finnish?'],
-  ['mówić', '{Mówi się}, że to będzie ostra zima.', 'They say it’s going to be a harsh winter.'],
-  ['palić', 'Tu {się nie pali}.', 'No smoking here.'],
+  ['mówić', '{Mówi się}, że to będzie ostra zima.', 'They say it’s going to be a harsh winter.', { also: ['Mówią', 'Ludzie mówią'] }],
+  ['palić', 'Tu {się nie pali}.', 'No smoking here.', { also: ['nie wolno palić', 'nie palimy'] }],
   ['mieszkać', 'Tutaj dobrze {się mieszka}.', 'It’s good living here.'],
-  ['jeść', 'W Polsce {je się} dużo zup.', 'People eat a lot of soup in Poland.'],
-  ['kupować', 'Gdzie {się kupuje} bilety?', 'Where do you buy tickets?'],
+  ['jeść', 'W Polsce {je się} dużo zup.', 'People eat a lot of soup in Poland.', { also: ['ludzie jedzą'] }],
+  ['kupować', 'Gdzie {się kupuje} bilety?', 'Where do you buy tickets? (people in general)'],
   ['robić', 'Tego {się nie robi}.', 'That’s just not done.'],
-  ['pracować', 'W niedzielę {się nie pracuje}.', 'You don’t work on Sundays.', { alt: ['nie pracuje się'] }],
-  ['pisać', 'Dawniej {pisało się} listy.', 'People used to write letters.'],
-  ['płacić', 'Tutaj {płaci się} tylko gotówką.', 'Here you pay in cash only.'],
+  ['pracować', 'W niedzielę {się nie pracuje}.', 'You don’t work on Sundays. (people in general)'],
+  ['pisać', 'Dawniej {pisało się} listy.', 'People used to write letters.', { also: ['pisano', 'ludzie pisali'] }],
+  ['płacić', 'Tutaj {płaci się} tylko gotówką.', 'Here you pay in cash only. (people in general)'],
   ['siedzieć', 'Na tym krześle wygodnie {się siedzi}.', 'This chair is comfortable to sit on.'],
-  ['spać', 'Dobrze ci {się spało}?', 'Did you sleep well?', { n: '“Did it sleep well to you?” The sleeper is in the dative, and nobody is the subject.' }],
-  ['zdejmować', 'W polskim domu {zdejmuje się} buty.', 'In a Polish home you take your shoes off.'],
+  ['spać', 'Dobrze ci {się spało}?', 'Did you sleep well?', { why: false, sie: 'it went', n: '“Did it sleep well to you?” The sleeper is in the dative, and nobody is the subject.' }],
+  ['zdejmować', 'W polskim domu {zdejmuje się} buty.', 'In a Polish home you take your shoes off. (people in general)'],
   ['czekać', 'Długo {się czeka} na wizytę?', 'Is there a long wait for an appointment?'],
 ]);
 
 /* ══ Somebody did it ══ */
 
 PL.items('PAST:no', [
-  ['zamknąć', '{Zamknięto} drogę do Krakowa.', 'The road to Kraków has been closed.'],
-  ['znaleźć', '{Znaleziono} czarny portfel.', 'A black wallet has been found.'],
-  ['założyć', 'Uniwersytet w Krakowie {założono} w 1364 roku.', 'The university in Kraków was founded in 1364.'],
-  ['odbudować', 'Po wojnie {odbudowano} Stare Miasto.', 'After the war the Old Town was rebuilt.'],
-  ['otworzyć', 'Na naszej ulicy {otwarto} nową księgarnię.', 'A new bookshop has opened in our street.'],
-  ['zorganizować', 'W szkole {zorganizowano} koncert.', 'A concert was organised at the school.'],
-  ['skraść', 'Z muzeum {skradziono} trzy obrazy.', 'Three paintings have been stolen from the museum.'],
-  ['wierzyć', 'Dawniej {wierzono} w czarownice.', 'People used to believe in witches.'],
-  ['kręcić', 'Tutaj {kręcono} znany film.', 'A well-known film was shot here.'],
-  ['odwołać', '{Odwołano} wszystkie pociągi.', 'All the trains have been cancelled.'],
+  ['zamknąć', '{Zamknięto} drogę do Krakowa.', 'The road to Kraków has been closed.', { also: ['Zamknęli'] }],
+  ['znaleźć', '{Znaleziono} czarny portfel.', 'A black wallet has been found.', { also: ['Został znaleziony', 'Znaleźli'] }],
+  ['założyć', 'Uniwersytet w Krakowie {założono} w 1364 roku.', 'The university in Kraków was founded in 1364.', { also: ['został założony', 'założyli'] }],
+  ['odbudować', 'Po wojnie {odbudowano} Stare Miasto.', 'After the war the Old Town was rebuilt.', { also: ['zostało odbudowane', 'odbudowali'] }],
+  ['otworzyć', 'Na naszej ulicy {otwarto} nową księgarnię.', 'A new bookshop has opened in our street.', { also: ['otworzyli'] }],
+  ['zorganizować', 'W szkole {zorganizowano} koncert.', 'A concert was organised at the school.', { also: ['został zorganizowany', 'zorganizowali'] }],
+  ['skraść', 'Z muzeum {skradziono} trzy obrazy.', 'Three paintings have been stolen from the museum.', { also: ['zostały skradzione', 'skradli'] }],
+  ['wierzyć', 'Dawniej {wierzono} w czarownice.', 'People used to believe in witches.', { also: ['wierzyło się', 'się wierzyło', 'ludzie wierzyli'] }],
+  ['kręcić', 'Tutaj {kręcono} znany film.', 'A well-known film was shot here.', { also: ['kręcili', 'był kręcony'] }],
+  ['odwołać', '{Odwołano} wszystkie pociągi.', 'All the trains have been cancelled.', { also: ['Odwołali', 'Zostały odwołane'] }],
   ['podać', '{Podano} do stołu!', 'Dinner is served!'],
-  ['zjeść', 'Nic nie zostało, wszystko {zjedzono}.', 'There’s nothing left, it has all been eaten.'],
-  ['mówić', 'W tym domu {mówiono} po polsku.', 'Polish was spoken in this house.'],
-  ['wybrać', '{Wybrano} nowego prezydenta.', 'A new president has been elected.'],
-  ['zbudować', 'Kościół {zbudowano} w XV wieku.', 'The church was built in the 15th century.'],
-  ['zatrzymać', '{Zatrzymano} dwóch kierowców.', 'Two drivers have been detained.'],
-  ['popełnić', '{Popełniono} błąd.', 'A mistake was made.', { n: 'The classic: it happened, and nobody says who.' }],
-  ['zapomnieć', 'O tej sprawie szybko {zapomniano}.', 'The matter was soon forgotten.'],
+  ['zjeść', 'Kolację {zjedzono} w milczeniu.', 'Supper was eaten in silence.', { also: ['zjedli'] }],
+  ['mówić', 'W tym domu {mówiono} po polsku.', 'Polish was spoken in this house.', { also: ['mówiło się', 'się mówiło', 'mówili'] }],
+  ['wybrać', '{Wybrano} nowego prezydenta.', 'A new president has been elected.', { also: ['Wybrali'] }],
+  ['zbudować', 'Kościół {zbudowano} w XV wieku.', 'The church was built in the 15th century.', { also: ['został zbudowany', 'zbudowali'] }],
+  ['zatrzymać', '{Zatrzymano} dwóch kierowców.', 'Two drivers have been detained.', { also: ['Zatrzymali'] }],
+  ['popełnić', '{Popełniono} błąd.', 'A mistake was made.', { also: ['Został popełniony'], n: 'The classic: it happened, and nobody says who.' }],
+  ['zapomnieć', 'O tej sprawie szybko {zapomniano}.', 'The matter was soon forgotten.', { also: ['się zapomniało', 'zapomnieli'] }],
 ]);
 
 /* ══ What the pairs mean ══ */
@@ -249,10 +249,10 @@ PL.nest({
     ['skończyć się', 's-|kończ|-yć', 'to end, run out', 'SIE:itself', 'skończyć', { p: 'done', nobuild: true, noroot: true, trap: 'to finish (something)' }],
     ['zgubić się', 'z-|gub|-ić', 'to get lost', 'SIE:itself', 'zgubić', { p: 'done', nobuild: true, noroot: true, trap: 'to lose (something)' }],
     ['obudzić się', 'o-|budz|-ić', 'to wake up', 'SIE:itself', 'obudzić', { p: 'done', nobuild: true, noroot: true, trap: 'to wake (somebody)' }],
-    ['palić się', 'pal|-ić', 'to be on fire', 'SIE:itself', 'palić', { nobuild: true, noroot: true, trap: 'to smoke' }],
+    ['palić się', 'pal|-ić', 'to burn, be on fire; to be on (a light)', 'SIE:itself', 'palić', { nobuild: true, noroot: true, trap: 'to smoke' }],
     ['spotkać się', 's-|potk|-ać', 'to meet up', 'SIE:each', 'spotkać', { nobuild: true, noroot: true, trap: 'to run into (somebody)', gl: ['together', 'stumble', 'to'] }],
     ['pożegnać się', 'po-|żegn|-ać', 'to say goodbye (to each other)', 'SIE:each', 'pożegnać', { nobuild: true, noroot: true, trap: 'to see (somebody) off', gl: ['done', 'bless', 'to'] }],
-    ['umówić się', 'u-|mów|-ić', 'to arrange to meet', 'SIE:each', 'umówić', { p: 'done', nobuild: true, noroot: true, trap: 'to agree on (a price)' }],
+    ['umówić się', 'u-|mów|-ić', 'to arrange to meet; to agree (on something)', 'SIE:each', 'umówić', { p: 'done', nobuild: true, noroot: true, trap: 'to make an appointment for (somebody)' }],
     ['bić się', 'bi|-ć', 'to fight', 'SIE:each', 'bić', { nobuild: true, noroot: true, trap: 'to beat (somebody)' }],
   ],
 });

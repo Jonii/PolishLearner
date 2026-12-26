@@ -388,6 +388,7 @@ PL.verb('zrozumieć', { from: ['z', 'rozumieć'], m: 'to understand (pf.)', asp:
 PL.verb('podziękować', { from: ['po', 'dziękować'], m: 'to thank (pf.)', asp: 'pf', pair: 'dziękować' });
 PL.verb('zagrać', { from: ['za', 'grać'], m: 'to play (pf.)', asp: 'pf', pair: 'grać' });
 PL.verb('polubić', { from: ['po', 'lubić'], m: 'to come to like', asp: 'pf', pair: 'lubić' });
+PL.verb('umówić', { from: ['u', 'mówić'], m: 'to arrange (a meeting, an appointment for somebody); (się) to arrange to meet', asp: 'pf', pair: 'umawiać' });
 PL.verb('pomyśleć', { from: ['po', 'myśleć'], m: 'to think (for a moment)', asp: 'pf', pair: 'myśleć' });
 PL.verb('usłyszeć', { from: ['u', 'słyszeć'], m: 'to hear (pf.)', asp: 'pf', pair: 'słyszeć' });
 PL.verb('zadzwonić', { from: ['za', 'dzwonić'], m: 'to call, ring (pf.)', asp: 'pf', pair: 'dzwonić' });
@@ -437,3 +438,31 @@ PL.verb('wybielić', { m: 'to whiten, bleach', asp: 'pf', cls: 'v-isz',
 // Becoming something: -eć → -eję
 [['młodnieć', 'to look younger, get younger'], ['starzeć', '(się) to grow old'], ['bieleć', 'to turn white'], ['czerwienieć', 'to turn red'],
   ['siwieć', 'to go grey (hair)'], ['ciemnieć', 'to get dark'], ['łysieć', 'to go bald']].forEach(([w, m]) => PL.verb(w, Object.assign({ m, asp: 'impf' }, PL.regular(w, 'eje'))));
+
+// The other half of verbs that the word families have only with się, or only without it
+PL.sie({
+  without: {
+    'poddać': 'to subject (to: DAT); to surrender (a town)',
+    'udać': 'to pretend',
+    'zmówić': 'to say (a prayer)',
+    'przebrać': 'to change (somebody’s clothes); to pick over',
+    'ubrać': 'to dress (somebody); to decorate (a Christmas tree)',
+    'rozebrać': 'to take apart; to undress (somebody)',
+    'skryć': 'to hide, conceal',
+    'upić': 'to get (somebody) drunk; to take a sip of',
+    'wzbić': 'to raise (dust)',
+    'oduczyć': 'to break (somebody) of a habit',
+    'wyuczyć': 'to train (somebody)',
+    'dosiąść': 'to mount (a horse)',
+    'okazać': 'to show (feelings, a document)',
+    'ukazać': 'to show, reveal',
+    'załamać': 'to devastate (somebody); to wring (one’s hands)',
+    'zaciąć': 'to nick, cut slightly',
+    'odważyć': 'to weigh out',
+    'przeprawić': 'to take across (a river)',
+  },
+  with: {
+    'przyznać': 'to own up (to: do)',
+    'sprawdzić': 'to come true; to prove good',
+  },
+});

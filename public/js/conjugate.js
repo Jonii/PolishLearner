@@ -12,7 +12,7 @@
    irregular is simply written out in data/.
 
    Depends on: PL (core.js)
-   Adds to PL: regular(), familyVerbs()
+   Adds to PL: regular(), familyVerbs(), sie(), bySie()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -69,11 +69,30 @@
     return [other ? `${p}/${other}` : p, base];
   }
 
+  // What verbs mean without their się where the families have them only with it, and the other way round.
+  const WITHOUT = {}, WITH = {};
+  const sie = map => { Object.assign(WITHOUT, map.without); Object.assign(WITH, map.with); };
+
+  // The lexicon lists a verb once, without się, and tells its two meanings apart: "to take apart; (się) to undress".
+  function meanings() {
+    const own = {}, sie = { ...WITH };
+    PL.NESTS.forEach(n => n.m.forEach(([word, , gloss]) => { if (/^to /.test(gloss)) { const w = bare(word), m = w === word ? own : sie; m[w] = m[w] || gloss; } }));
+    return (w, m = own[w] || WITHOUT[w]) => (!sie[w] || /\(się\)/.test(m || '') ? m : m ? `${m}; (się) ${sie[w]}` : `(się) ${sie[w]}`);
+  }
+
+  // … and apart again: { own: 'to take apart', sie: 'to undress' }
+  function bySie(m = '') {
+    const at = m.indexOf('(się) ');
+    return at < 0 ? { own: m, sie: '' } : { own: m.slice(0, at).replace(/;\s*$/, ''), sie: m.slice(at + 6) };
+  }
+
   // Give every verb of every family a table, and every pair a shared meaning.
   function familyVerbs() {
+    const both = meanings();
     PL.NESTS.forEach(n => n.m.forEach(([word, seg, gloss, , , extra]) => {
       const { ipf, pf, asp } = extra || {}, w = bare(word);
-      const m = w === word ? gloss : `(się) ${gloss}`;      // the lexicon lists verbs without their się
+      if (PL.LEX[w] && PL.LEX[w].pos === 'verb') PL.LEX[w].m = both(w, PL.LEX[w].m);
+      const m = PL.LEX[w] && PL.LEX[w].pos === 'verb' ? PL.LEX[w].m : both(w) || gloss;
       if (/^to /.test(gloss) && !PL.LEX[w]) {
         const from = onKnownBase(w, seg);
         if (from) PL.verb(w, { from, m, asp: asp || (pf ? 'impf' : 'pf') });
@@ -102,5 +121,5 @@
     if (!I.m || /^\(impf/.test(I.m)) I.m = m;
   }
 
-  Object.assign(PL, { regular, familyVerbs });
+  Object.assign(PL, { regular, familyVerbs, sie, bySie });
 })();

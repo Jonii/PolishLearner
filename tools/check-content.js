@@ -55,6 +55,12 @@ PL.ITEMS.forEach(it => {
     PL.meet(a);
     if (!PL.FORM_INDEX[PL.norm(a)] && !PL.LITTLE[PL.norm(a)] && !PL.PREP[PL.norm(a)]) warn(`${it.rule}: the accepted answer "${a}" is not a form the dictionary knows — ${txt}`);
   });
+  // Jak nazywasz się? is not Polish: się comes last only where nothing but nie stands before the verb.
+  if (it.type === 'cloze' && it.pre.trim() && !(it.alt || []).includes(it.a)) {
+    const [, clause, end] = /([^.,;:!?…–—„”]*)([.,;:!?…]|$)/.exec((it.pre.split(/[.,;:!?…–—„”]/).pop() + it.a + it.post)) || [];
+    const words = PL.norm(clause || '').split(' '), before = words.slice(0, -2).filter(w => !/^(nie|i|a|ale|oraz|lub|albo|że|bo)$/.test(w));
+    if (end != null && words.length > 2 && words[words.length - 1] === 'się' && before.length && !/ć$/.test(words[words.length - 2])) warn(`${it.rule}: się at the end of the clause — ${txt}`);
+  }
   // Sentences need a translation.
   if ((it.type === 'cloze' || it.type === 'respond') && it.hand && !it.tr) warn(`${it.rule}: no translation — ${txt}`);
   // Leftover braces or doubled spaces.
