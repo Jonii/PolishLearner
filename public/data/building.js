@@ -71,7 +71,7 @@ PL.rules('building', 'PEOPLE', {
   'SFX:nik': { o: 4, f: 3, t: '*-nik*: a person or a thing',
     x: 'Someone or something connected with the base: *praca → pracownik* (employee), *ogród → ogrodnik* (gardener), *przewodzić → przewodnik* (guide). Often a thing: *słowo → słownik* (dictionary), *dzień → dziennik* (diary; daily paper), *ręka → ręcznik* (towel).' },
   'SFX:agent': { o: 9, f: 2, t: 'Who does it: *-acz, -ca, -ciel, -ec*',
-    x: 'Nouns for the doer of an action: *słuchać → słuchacz* (listener), *palić → palacz* (smoker), *kierować → kierowca* (driver), *sprzedawać → sprzedawca*, *nauczyć → nauczyciel*, *kupić → kupiec* (merchant).' },
+    x: 'Nouns for the doer of an action: *słuchać → słuchacz* (listener), *palić → palacz* (smoker), *kierować → kierowca* (driver), *sprzedawać → sprzedawca*, *nauczyć → nauczyciel*, *kupić → kupiec* (merchant). With *-owiec*, someone who belongs to a field: *nauka → naukowiec* (scientist), *sport → sportowiec* (athlete).' },
   'SFX:fem': { o: 5, f: 3, t: 'Women: *-ka, -yni, -owa*',
     x: 'Most feminine forms add *-ka*: *student → studentka, Polak → Polka, lekarz → lekarka*, with a consonant change where needed (*kolega → koleżanka*). Nouns in *-ca* take *-czyni* (*sprzedawca → sprzedawczyni*); a few take *-yni* or *-owa* (*mistrz → mistrzyni, król → królowa*).' },
   'SFX:inhab': { o: 14, f: 2, t: 'Where people are from: *-anin, -ak, -ec*',

@@ -58,6 +58,8 @@ PL.prepositions({
   zza: { GEN: 'from behind' },
   sprzed: { GEN: 'from before' },
   spośród: { GEN: 'from among' },
+  poniżej: { GEN: 'below, under' },
+  powyżej: { GEN: 'above, over' },
   wobec: { GEN: 'towards, in view of' },
   dzięki: { DAT: 'thanks to' },
   ku: { DAT: 'towards' },

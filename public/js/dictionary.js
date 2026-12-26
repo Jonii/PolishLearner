@@ -243,7 +243,7 @@
       const q = same[r][at[r].indexOf(i)], last = i === raw.length - 1;
       if (r === 'root') return q ? q.g : senseOf(row.w);
       if (r === 'pfx') return q && PL.stampOf(q.t) === PL.stampOf(p) ? q.g : twin && row.p && row.p.kind === 'v' ? 'done' : PL.AFFIX[p] || '';
-      if (q && q.g && !(last && row.rule) && PL.wordDistance(q.t, p.slice(1)) < 2) return q.g;
+      if (q && q.g && !(last && row.rule) && !/^-[aeiouy]$/.test(p) && PL.wordDistance(q.t, p.slice(1)) < 2) return q.g;      // -a in odnowa is no -ić
       if (last && !row.p && /^-(o|e|ie)$/.test(p)) return PL.AFFIX['ADV:o'];
       return p in PL.AFFIX ? PL.AFFIX[p] : PL.AFFIX[(last && row.rule !== 'CMP:compound' && row.rule) || PL.affixRule(p)] || '';
     });

@@ -13,7 +13,7 @@
      !             leave it whole
      :to fit       cut it automatically; here the prefix means “to fit”
      a-|b|-c       cut it like this. A piece may bring its meaning (a-:to fit|b|-c) and
-                   the cut its rule (list:leaf|-o-|pad:fall~CMP:compound)
+                   the cut its rule (praw:law|-ny~ADJ:ny), or ~- for none
 
      node tools/dictionary/cut.js            JSON for build.py: { word: [pieces, rule, meanings] }
      node tools/dictionary/cut.js --list     every word with its pieces, the doubtful cuts last */
@@ -94,7 +94,8 @@ const NOUN = [
   ['-ica -nica -ownica', null, 'thing'],
   ['-acz', r => (r.sort === 'm1' ? 'SFX:agent' : 'SFX:tool')],
   ['-arz -iarz -erz', 'SFX:arz'],
-  ['-nik -ownik -owiec', 'SFX:nik'],
+  ['-nik -ownik', 'SFX:nik'],
+  ['-owiec', r => (r.sort === 'm1' ? 'SFX:agent' : null)],
   ['-anin -ianin -czyk -ijczyk -ejczyk -ańczyk', r => (place(r.from) ? 'SFX:inhab' : null), 'one who'],
   ['-ec -iec -ak -iak', r => (place(r.from) ? 'SFX:inhab' : r.sort === 'm1' ? 'SFX:agent' : null), 'thing'],
   ['-arnia -iarnia -alnia -ownia -nia -lnia', 'SFX:place'],
@@ -180,9 +181,9 @@ function byHand(r) {
   const pieces = cuts.split('|'), last = pieces[pieces.length - 1];
   const known = last[0] === '-' && (SUFFIX[r.pos] || []).find(x => x.s === last.slice(1));
   const roots = pieces.filter(p => !isPrefix(p) && p[0] !== '-').length;
-  const own = rule || (known && ruleOf(known, r, r.from ? kindOf(bare(r.from)) : null)) || null;
+  const own = rule || (roots > 1 ? 'CMP:compound' : known && ruleOf(known, r, r.from ? kindOf(bare(r.from)) : null)) || null;
   if (known) pieces[pieces.length - 1] = explained(known, r, own);
-  return { pieces, rule: roots > 1 ? 'CMP:compound' : own, cost: 0 };
+  return { pieces, rule: own === '-' ? null : own, cost: 0 };
 }
 
 function find(r) {
