@@ -45,7 +45,7 @@ const Tutor = (() => {
     t: str('the letters of this piece, exactly as in the word'),
     role: one(['prefix', 'root', 'suffix', 'ending', 'link'], 'what kind of piece it is'),
     means: str('what it does in this word, 1 to 4 English words; empty if it says nothing'),
-  }), 'the word in pieces, in order; together they spell it exactly');
+  }), 'the word in pieces, in order; together they spell it exactly. Empty if the word does not come apart');
 
   const ROLE = { prefix: 'pfx', root: 'root', suffix: 'sfx', ending: 'end', link: 'link' };
   const ROLE_NAME = { pfx: 'prefix', root: 'root', sfx: 'suffix', end: 'ending', link: 'link' };
@@ -82,7 +82,7 @@ How you explain
 - The Polish of today, with all its diacritics. Say so when something is formal, old-fashioned, rude or childish.
 
 How you write
-- Polish between asterisks: *z domu*, *-ego*. Meanings between single quotes: ‘from home’. No other markup.
+- Polish inside an English sentence goes between asterisks: *z domu*, *-ego*. Meanings there between single quotes: ‘from home’. No other markup.
 - Cases by their English names: nominative, genitive, dative, accusative, instrumental, locative, vocative.
 
 Pieces of a word
@@ -135,7 +135,7 @@ ${sentences.map((s, i) => `Sentence ${i + 1}\n${s.map(x => `${numberOf(x)} ${x.t
 
 Give
 - translations: one natural English translation for each of the ${sentences.length} sentence${sentences.length === 1 ? '' : 's'}, in order. Not word for word; the pieces show that side already.
-- words: only the words marked “?” and the words that the website has read wrongly in this sentence. Leave out every word it has read correctly. If none is wrong, the list is empty.
+- words: only the words marked “?” and the words that the website has read wrongly in this sentence: as another word, in another form, or in a sense that is not the one here. A meaning that is merely literal (‘to fall in’ where a friend drops by) is not wrong; if it is worth telling, it belongs to the notes. Leave out every word it has read correctly. If none is wrong, the list is empty.
 - notes: up to three things worth noticing that the pieces cannot show: a set phrase, a meaning that has moved, a tone, a word order that matters. Few and good; none is fine.`,
       schema: obj({
         translations: list(str('the sentence in natural English')),
@@ -185,7 +185,7 @@ Write the page about it. Common meanings first, as a small dictionary would. If 
         examples: list(obj({ pl: str('a short, natural sentence'), en: str('its translation') }), 'three sentences with the word in different forms'),
       }),
       clean(d) {
-        const base = squash(d.base) || w;
+        const base = (d.known && squash(d.base)) || w;
         return {
           known: d.known, w: base, kind: d.kind, gender: d.gender, m: clip(d.means, 160), partner: squash(d.partner) || null, pf: d.perfective,
           pieces: pieces(d.pieces, base), from: squash(d.from) || null, steps: d.steps.map(s => clip(s, 60)).filter(Boolean).slice(0, 4), note: squash(d.note) || null,
@@ -228,14 +228,18 @@ Answer in at most 120 words, as text. If they ask whether another answer would b
   const FIXES = list(obj({
     first: int('number of the first word that changes'),
     last: int('number of the last word that changes'),
-    now: str('what should stand there instead; empty if the words go away'),
-    kind: one(['form', 'word', 'spelling', 'order', 'missing', 'style'], 'form: the right word in the wrong form; word: another word is needed'),
+    now: str('what should stand there instead, with the punctuation that belongs to it; empty if the words go away'),
+    kind: one(['form', 'word', 'spelling', 'order', 'missing', 'style'], 'form: the right word in the wrong form; word: another word is needed; spelling: also a comma'),
     hint: str('a nudge of at most 12 words that lets the learner find it alone; it does not give the answer away'),
     why: str('one or two sentences: what asks for the right version'),
     rule: maybe('the id of the website’s rule behind it, or null if none fits'),
   }));
+  // The words that a fix puts in keep the marks around the old ones, unless it is the marks that change.
+  const OPEN = /^[„"(]+/, CLOSE = /[.,;:!?…”")]+$/, core = t => t.replace(OPEN, '').replace(CLOSE, ''), marks = (t, re) => (t.match(re) || [''])[0];
+  const marked = (was, now) => (!now || core(was) === core(now) ? now : `${marks(now, OPEN) || marks(was, OPEN)}${core(now)}${marks(now, CLOSE) || marks(was, CLOSE)}`);
   const fixesIn = (words, given) => given.filter(f => f.first >= 1 && f.last >= f.first && f.last <= words.length)
-    .map(f => ({ first: f.first - 1, last: f.last - 1, was: words.slice(f.first - 1, f.last).join(' '), now: squash(f.now), kind: f.kind, hint: squash(f.hint), why: squash(f.why), rule: rule(f.rule) }))
+    .map(f => ({ first: f.first - 1, last: f.last - 1, was: words.slice(f.first - 1, f.last).join(' '), now: squash(plain(f.now)), kind: f.kind, hint: squash(f.hint), why: squash(f.why), rule: rule(f.rule) }))
+    .map(f => ({ ...f, now: marked(f.was, f.now) }))
     .filter(f => f.was !== f.now);
 
   // about: { meant: what it should say (English), ours: the website’s own version }
@@ -283,13 +287,13 @@ ${numbered(words)}
 Correct this last line ${CORRECT} Then answer it.
 
 Give
-- fixes: ${FIX} An English word in the line is a word the learner did not know: the fix gives the Polish one.
+- fixes: ${FIX} An English word in the line is a word the learner did not know: the fix gives the Polish one. If the whole line is in English, there is nothing to fix; it goes into the aside.
 - reply: what the other person says next, in Polish. One to three short sentences, the way people really talk, with everyday words. Do not hold the grammar back, and do not talk like a textbook. Answer what the learner meant, not their mistakes, and do not correct them here. Have a mind of your own: agree, disagree, tell something, want something. Leave them something to answer, but not a question every time.
 - english: the reply in natural English.
-- aside: only if the learner asks about the language itself or is clearly lost: the answer in English, at most 40 words. Otherwise null.
+- aside: a word to the learner in English, at most 50 words, and only in three cases: they ask about the language itself; they are clearly lost, so tell them what you had said; or their whole line is in English, so tell them how to say it in Polish. Otherwise null.
 
 The learner’s own forms show whether a man or a woman is speaking (*byłem*, *byłam*). As long as they do not, avoid forms that have to choose.`,
-      schema: obj({ fixes: FIXES, reply: str('the next line, in Polish'), english: str('the reply in English'), aside: maybe('an answer about the language, in English, or null') }),
+      schema: obj({ fixes: FIXES, reply: str('the next line, in Polish'), english: str('the reply in English'), aside: maybe('a word to the learner about the language, in English, or null') }),
       clean(d) {
         const reply = squash(plain(d.reply));
         if (!reply) throw new Error('no reply');
@@ -374,9 +378,12 @@ ${known.length ? `- Words the learner has met lately: ${known.join(', ')}. Use s
   // Is it a sound card for this rule? The answer has to be a form of its word in the site's own tables, and
   // the reader, given the whole sentence, has to see it the same way.
   function fits(R, c) {
-    const cue = squash(c.cue), b = PL.parseBlank(squash(c.sentence));
+    const b = PL.parseBlank(squash(c.sentence));
+    let cue = squash(c.cue);
     if (!b || !c.translation || /\s/.test(b.a) || /[{}|]/.test(b.pre + b.post)) return null;
-    const L = PL.LEX[bare(cue)] || PL.openWord(bare(cue));
+    let L = PL.LEX[bare(cue)] || PL.openWord(bare(cue));
+    // “góry” for the mountains: the site has them under *góra*
+    if (!L) { L = PL.lemmasOf(cue).map(l => PL.LEX[l]).find(x => x && PL.keysOf(x.lemma, b.a).length); cue = L ? L.lemma : cue; }
     if (!L || !PL.keysOf(L.lemma, b.a).length) return null;
     const text = `${b.pre}${b.a}${b.post}`, own = `${b.pre}{${[b.a, ...b.alt].join('|')}}${b.post}`;
     if (PL.ITEMS.some(it => it.type === 'cloze' && `${it.pre}${it.a}${it.post}` === text)) return null;

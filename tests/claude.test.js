@@ -201,6 +201,15 @@ test('a correction points at the words it is about, and names only rules that ex
   assert.equal(d.says, 'I have no time.');
 });
 
+test('what a correction puts in keeps the marks around the old words, unless it is the marks that change', () => {
+  const fix = { hint: '', why: '…', kind: 'form', rule: null }, now = (text, first, last, t) => Tutor.check(text).clean({ says: '', better: '', fixes: [{ ...fix, first, last, now: t }] }).fixes.map(f => f.now).join();
+  assert.equal(now('Mam dwa bułki, ale nie jem.', 2, 3, 'dwie bułki'), 'dwie bułki,');
+  assert.equal(now('Czytam „Lalce”.', 2, 2, 'Lalkę'), '„Lalkę”.');
+  assert.equal(now('Czy masz czasu.', 3, 3, 'czas?'), 'czas?', 'another mark, given on purpose');
+  assert.equal(now('Myślę że tak.', 1, 1, 'Myślę,'), 'Myślę,', 'a comma that was missing');
+  assert.equal(now('Mam, czas.', 1, 1, 'Mam'), 'Mam', 'a comma too many');
+});
+
 test('a new card is taken only if the site itself can vouch for it', () => {
   const R = PL.RULES['GEN:negation'], card = (cue, sentence, translation = 'x') => Tutor.fits(R, { cue, sentence, translation });
   assert.equal(card('samochód', 'Nie mam {samochodu}.', 'I have no car.').s, 'Nie mam {samochodu}.');
@@ -209,6 +218,8 @@ test('a new card is taken only if the site itself can vouch for it', () => {
   assert.equal(card('rower', 'Nie mam {samochodu}.'), null, 'a form of another word');
   assert.equal(card('samochód', 'Nie mam samochodu.'), null, 'no blank');
   assert.equal(card(CARD.lemma, `${CARD.pre}{${CARD.a}}${CARD.post}`), null, 'the site has it already');
+  // a plural for a cue: the card names the word as the dictionary does
+  assert.equal(Tutor.fits(PL.RULES['LOC:w-na'], { cue: 'góry', sentence: 'Rodzice są w {górach}.', translation: 'My parents are in the mountains.' }).cue, 'góra');
 });
 
 test('a conversation: the mistakes in the new line, then an answer to it', () => {

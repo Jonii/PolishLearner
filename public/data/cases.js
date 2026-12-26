@@ -185,7 +185,7 @@ PL.items('ACC:object', [
   ['okno', 'Otwórz {okno}, proszę.', 'Open the window, please.'],
   ['siostra', 'Mam starszą {siostrę}.', 'I have an older sister.'],
   ['herbata', 'Pijesz {herbatę} czy kawę?', 'Are you drinking tea or coffee?'],
-  ['list', 'Piszę {list} do babci.', 'I’m writing a letter to grandma.'],
+  ['list', 'Piszę {list} do babci.', 'I’m writing a letter to Grandma.'],
   ['zdjęcie', 'Zrób mi {zdjęcie}!', 'Take a photo of me!'],
   ['gazeta', 'Codziennie rano czytam {gazetę}.', 'I read the newspaper every morning.'],
   ['muzyka', 'Bardzo lubię polską {muzykę}.', 'I really like Polish music.'],
@@ -295,7 +295,7 @@ PL.items('GEN:quantity', [
 PL.items('GEN:do-z-od', [
   ['dom', 'Wracam do {domu}.', 'I’m going back home.'],
   ['praca', 'Wracam z {pracy} o piątej.', 'I get back from work at five.'],
-  ['mama', 'Dostałem list od {mamy}.', 'I got a letter from mum.'],
+  ['mama', 'Dostałem list od {mamy}.', 'I got a letter from Mum.'],
   ['sklep', 'Idę do {sklepu}.', 'I’m going to the shop.'],
   ['Kraków', 'Jutro jedziemy do {Krakowa}.', 'Tomorrow we’re going to Kraków.'],
   ['poniedziałek', 'Od {poniedziałku} zaczynam dietę.', 'From Monday I’m starting a diet.'],
@@ -308,8 +308,8 @@ PL.items('GEN:do-z-od', [
 
 PL.items('GEN:bez-dla', [
   ['cukier', 'Piję herbatę bez {cukru}.', 'I drink tea without sugar.'],
-  ['mama', 'Kupiłem kwiaty dla {mamy}.', 'I bought flowers for mum.'],
-  ['babcia', 'W niedzielę jemy obiad u {babci}.', 'On Sunday we have lunch at grandma’s.'],
+  ['mama', 'Kupiłem kwiaty dla {mamy}.', 'I bought flowers for Mum.'],
+  ['babcia', 'W niedzielę jemy obiad u {babci}.', 'On Sunday we have lunch at Grandma’s.'],
   ['dom', 'Obok {domu} jest mały park.', 'Next to the house there’s a small park.'],
   ['lekcja', 'Podczas {lekcji} nie wolno używać telefonu.', 'You can’t use your phone during the lesson.'],
   ['kawa', 'Zamiast {kawy} piję teraz herbatę.', 'Instead of coffee I now drink tea.'],
@@ -332,7 +332,7 @@ PL.items('GEN:verbs', [
 ]);
 
 PL.items('DAT:to-whom', [
-  ['mama', 'Daję {mamie} kwiaty.', 'I’m giving mum flowers.'],
+  ['mama', 'Daję {mamie} kwiaty.', 'I’m giving Mum flowers.'],
   ['dziecko', 'Kupiłam {dziecku} lody.', 'I bought the child some ice cream.'],
   ['brat', 'Powiedz {bratu}, że zadzwonię.', 'Tell your brother I’ll call.'],
   ['pan', 'Pokażę {panu} drogę.', 'I’ll show you the way (sir).'],
@@ -340,8 +340,8 @@ PL.items('DAT:to-whom', [
   ['siostra', 'Wysłałem {siostrze} zdjęcia.', 'I sent my sister the photos.'],
   ['Kasia', 'Kup {Kasi} coś na urodziny.', 'Buy Kasia something for her birthday.'],
   ['ojciec', 'Daliśmy {ojcu} nowy zegarek.', 'We gave father a new watch.'],
-  ['babcia', 'Opowiedz {babci}, co się stało.', 'Tell grandma what happened.'],
-  ['tata', 'Zrobiłam {tacie} kawę.', 'I made dad a coffee.'],
+  ['babcia', 'Opowiedz {babci}, co się stało.', 'Tell Grandma what happened.'],
+  ['tata', 'Zrobiłam {tacie} kawę.', 'I made Dad a coffee.'],
 ]);
 
 PL.items('DAT:verbs', [
@@ -350,7 +350,7 @@ PL.items('DAT:verbs', [
   ['lekarz', 'Ufam mojemu {lekarzowi}.', 'I trust my doctor.'],
   ['dziecko', 'Nie przeszkadzaj {dziecku}, bo śpi.', 'Don’t disturb the child, it’s asleep.'],
   ['człowiek', 'Nie wierzę temu {człowiekowi}.', 'I don’t believe this man.'],
-  ['mama', 'Ta sukienka bardzo podoba się {mamie}.', 'Mum really likes this dress.', { n: '*podobać się* works “backwards”: the dress *pleases* mum. The thing liked is the subject; the person is in the dative.' }],
+  ['mama', 'Ta sukienka bardzo podoba się {mamie}.', 'Mum really likes this dress.', { n: '*podobać się* works “backwards”: the dress *pleases* Mum. The thing liked is the subject; the person is in the dative.' }],
   ['sąsiad', 'Przyglądam się nowemu {sąsiadowi}.', 'I’m taking a good look at the new neighbour.'],
   ['kot', 'Czy {kotu} smakuje ta karma?', 'Does the cat like this food?'],
   ['przyjaciel', 'Dziękuję mojemu {przyjacielowi} za wszystko.', 'I thank my friend for everything.'],
@@ -370,14 +370,14 @@ PL.items('DAT:prep', [
   ['pomoc', 'Dzięki twojej {pomocy} wszystko się udało.', 'Thanks to your help everything worked out.'],
   ['wojna', 'Protestujemy przeciwko {wojnie}.', 'We’re protesting against the war.'],
   ['przyjaciel', 'Dzięki {przyjacielowi} znalazłem pracę.', 'Thanks to a friend I found a job.'],
-  ['mama', 'Zrobił to wbrew {mamie}.', 'He did it against mum’s wishes.'],
+  ['mama', 'Zrobił to wbrew {mamie}.', 'He did it against Mum’s wishes.'],
   ['morze', 'Szliśmy powoli ku {morzu}.', 'We walked slowly towards the sea.'],
 ]);
 
 PL.items('INS:z', [
   ['mleko', 'Piję kawę z {mlekiem}.', 'I drink coffee with milk.'],
   ['brat', 'Idę do kina z {bratem}.', 'I’m going to the cinema with my brother.'],
-  ['mama', 'Rozmawiam z {mamą} przez telefon.', 'I’m talking with mum on the phone.'],
+  ['mama', 'Rozmawiam z {mamą} przez telefon.', 'I’m talking with Mum on the phone.'],
   ['przyjaciel', 'Mieszkam z {przyjacielem}.', 'I live with a friend.'],
   ['pies', 'Codziennie wychodzę z {psem}.', 'I go out with the dog every day.'],
   ['ser', 'Poproszę kanapkę z {serem}.', 'A cheese sandwich, please.'],
@@ -475,7 +475,7 @@ PL.items('VOC:address', [
   ['Kasia', '{Kasiu}, chodź tutaj!', 'Kasia, come here!'],
   ['pan', 'Dzień dobry, {panie} doktorze!', 'Good morning, doctor!'],
   ['Piotr', '{Piotrze}, pomóż mi, proszę.', 'Piotr, help me please.'],
-  ['babcia', 'Dziękuję, {babciu}!', 'Thank you, grandma!'],
+  ['babcia', 'Dziękuję, {babciu}!', 'Thank you, Grandma!'],
   ['Anna', '{Anno}, masz chwilę?', 'Anna, have you got a moment?'],
   ['tata', '{Tato}, możesz mnie odebrać?', 'Dad, can you pick me up?'],
   ['syn', '{Synu}, jestem z ciebie dumny.', 'Son, I’m proud of you.'],

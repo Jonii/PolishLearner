@@ -29,7 +29,7 @@
     'GOV:loc': { o: 20.5, f: 3, kind: 'LOC', t: 'About it, resting on it: *myśleć o, polegać na*',
       x: 'With the **locative** nothing moves. *o*: it is the topic (*myśleć o* think about, *marzyć o* dream of, *zapomnieć o* forget, *pamiętać o* remember). *na*: it carries the weight (*polegać na* rely on, *skupić się na* concentrate on, *znać się na* know all about, *grać na* play an instrument). *w*: you are inside it (*zakochać się w* fall in love with, *uczestniczyć w* take part in, *pomagać w* help with).' },
     'GOV:pairs': { o: 29, f: 2, t: 'Another preposition, another meaning: *zależeć od / na*',
-      x: 'The same verb can change partners, and its meaning with them. *zależeć od* = depend on, but *komuś zależy na* = someone cares about. *grać w* a game, *grać na* an instrument. *odpowiadać na* = answer, *odpowiadać za* = be responsible for. *uważać na* = watch out for, *uważać za* = regard as. *zgadzać się z* someone, *zgadzać się na* something. *dzwonić do* a person, *dzwonić po* a taxi. *iść na kawę* to drink it, *iść po kawę* to fetch it. Sometimes only the case changes: *oszczędzać na* + accusative = save up for, + locative = skimp on.' },
+      x: 'The same verb can change partners, and its meaning with them. *zależeć od* = depend on, but *komuś zależy na* = someone cares about. *grać w* a game, *grać na* an instrument. *odpowiadać na* = answer, *odpowiadać za* = be responsible for. *uważać na* = watch out for, *uważać za* = regard as. *zgadzać się z* someone or an opinion = agree with, *zgadzać się na* something = agree to it. *dzwonić do* a person, *dzwonić po* a taxi. *iść na kawę* to drink it, *iść po kawę* to fetch it. Sometimes only the case changes: *oszczędzać na* + accusative = save up for, + locative = skimp on.' },
   });
 
   PL.reasons({
@@ -118,7 +118,7 @@
   /* ══ About it, resting on it: locative ══ */
 
   PL.items('GOV:loc', [
-    G('myśleć', '{O} czym myślisz?', 'What are you thinking about?'),
+    G('myśleć', '{O|Nad} czym myślisz?', 'What are you thinking about?'),
     G('polegać', 'Zawsze możesz {na} mnie polegać.', 'You can always rely on me.'),
     G('polegać', '{Na} czym polega ta gra?', 'How does this game work?', { n: '*polegać na* is to rest on something: to rely on a person, or, for a game or a joke, “to consist in”. *Na czym to polega?* = What is it about, how does it work?' }),
     G('zakochać się', 'Zakochała się {w} Krakowie.', 'She fell in love with Kraków.'),
@@ -131,7 +131,7 @@
     G('uczestniczyć', 'Uczestniczyliśmy {w} warsztatach.', 'We took part in a workshop.'),
     G('słyszeć', 'Słyszałeś {o} wypadku?', 'Have you heard about the accident? (to a man)'),
     G('zarabiać', 'Ile można {na} tym zarobić?', 'How much can you make out of that?'),
-    ['mama', 'Często myślę o {mamie}.', 'I often think about mum.'],
+    ['mama', 'Często myślę o {mamie}.', 'I often think about Mum.'],
     ['pianino', 'Uczę się grać na {pianinie}.', 'I’m learning to play the piano.'],
     ['Polska', 'Opowiedz mi o {Polsce}.', 'Tell me about Poland.'],
     ['muzyka', 'On naprawdę zna się na {muzyce}.', 'He really knows his music.'],
@@ -143,7 +143,7 @@
   /* ══ Another preposition, another meaning ══ */
 
   PL.items('GOV:pairs', [
-    G('zależeć', 'Zależy mi {na} tobie.', 'I care about you.', { o: 'od', c: 'LOC', n: '*zależy mi na* = “it hangs, for me, on you”: it matters to me.' }),
+    G('zależeć', 'Zależy mi {na} tobie.', 'I care about you.', { o: 'od', c: 'LOC', n: '*zależy mi na* = “it lies, for me, on you”: it matters to me.' }),
     G('zależeć', 'Wszystko zależy {od} ciebie.', 'It’s all up to you.', { o: 'na', c: 'GEN' }),
     G('grać', 'Gramy {w} karty?', 'Shall we play cards?', { o: 'na', c: 'ACC' }),
     G('grać', 'Gra {na} perkusji w zespole rockowym.', 'He plays the drums in a rock band.', { o: 'w', c: 'LOC' }),
@@ -160,7 +160,7 @@
     G('mówić', 'Mówisz {do} mnie?', 'Are you talking to me?', { o: 'o', c: 'GEN' }),
     G('mówić', '{O} kim mówicie?', 'Who are you all talking about?', { o: 'do', c: 'LOC' }),
     G('bać się', 'Boję się {o} niego, jest bardzo chory.', 'I’m afraid for him, he’s very ill.', { c: 'ACC', n: 'Without a preposition you are afraid *of* it: *Boję się psów*.' }),
-    G('czekać', 'Poczekajmy {z} obiadem na tatę.', 'Let’s hold lunch until dad comes. (lit. wait with lunch for dad)', { o: 'na', c: 'INS' }),
+    G('czekać', 'Poczekajmy {z} obiadem na tatę.', 'Let’s hold lunch until Dad comes. (lit. wait with lunch for Dad)', { o: 'na', c: 'INS' }),
     ['samochód', 'Oszczędzam na nowy {samochód}.', 'I’m saving up for a new car.', { c: 'ACC' }],
     ['jedzenie', 'Nie warto oszczędzać na {jedzeniu}.', 'It isn’t worth skimping on food.', { c: 'LOC' }],
   ]);

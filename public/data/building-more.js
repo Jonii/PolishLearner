@@ -318,7 +318,7 @@ PL.nest({
     ['czytywać', 'czyt|-ywać', 'to read (now and then)', 'VRB:often', 'czytać', { ex: [['Dziadek {czytywał} nam bajki.', 'Grandpa used to read us stories.']] }],
     ['pisywać', 'pis|-ywać', 'to write (now and then)', 'VRB:often', 'pisać', { ex: [['Kiedyś {pisywała} wiersze.', 'She used to write poems.']] }],
     ['widywać', 'wid|-ywać', 'to see (now and then)', 'VRB:often', 'widzieć', { ex: [['{Widujemy} się raz w roku.', 'We see each other once a year.']] }],
-    ['mawiać', 'mawi|-ać', 'to say (often)', 'VRB:often', 'mówić', { ex: [['Jak {mawiała} babcia: gość w dom, Bóg w dom.', 'As grandma used to say: a guest in the house is God in the house.']] }],
+    ['mawiać', 'mawi|-ać', 'to say (often)', 'VRB:often', 'mówić', { ex: [['Jak {mawiała} babcia: gość w dom, Bóg w dom.', 'As Grandma used to say: a guest in the house is God in the house.']] }],
     ['grywać', 'gr|-ywać', 'to play (now and then)', 'VRB:often', 'grać'],
     ['chadzać', 'chadz|-ać', 'to go, to walk (often; bookish)', 'VRB:often', 'chodzić'],
     ['siadywać', 'siad|-ywać', 'to sit (often, as a habit)', 'VRB:often', 'siadać', { fm: 'to sit down', ex: [['Wieczorami {siadywał} przy oknie.', 'In the evenings he would sit by the window.']] }],

@@ -134,7 +134,7 @@ PL.items('PRES:uje', [
   ['kupować', 'Zawsze {kupuję} chleb w tej piekarni.', 'I always buy bread at this bakery.'],
   ['studiować', 'Co {studiujesz}?', 'What are you studying?'],
   ['dziękować', '{Dziękuję} za wszystko.', 'Thank you for everything.', { n: '*Dziękuję* is literally “I thank”.' }],
-  ['gotować', 'W niedzielę mama {gotuje} rosół.', 'On Sundays mum makes chicken soup.'],
+  ['gotować', 'W niedzielę mama {gotuje} rosół.', 'On Sundays Mum makes chicken soup.'],
   ['potrzebować', 'Czego {potrzebujecie}?', 'What do you (all) need?'],
   ['podróżować', 'Często {podróżujemy} po Europie.', 'We often travel around Europe.'],
   ['interesować', 'Czym się {interesujesz}?', 'What are you interested in?'],
@@ -221,7 +221,7 @@ PL.items('PRES:alt', [
 
 PL.items('PAST:sg', [
   ['czytać', 'Wczoraj {czytałem} ciekawą książkę.', 'Yesterday I (m.) was reading an interesting book.'],
-  ['pisać', 'Anna {pisała} list do babci.', 'Anna was writing a letter to grandma.'],
+  ['pisać', 'Anna {pisała} list do babci.', 'Anna was writing a letter to Grandma.'],
   ['być', 'Gdzie {byłeś} wczoraj?', 'Where were you yesterday? (to a man)'],
   ['mieszkać', 'Kiedyś {mieszkałam} w Gdańsku.', 'I (f.) used to live in Gdańsk.'],
   ['robić', 'Co {robiłaś} w weekend?', 'What did you do at the weekend? (to a woman)'],
