@@ -195,12 +195,13 @@
 
   /* ── Cards of the learner's own ── */
 
-  // { rule, cue, s: 'Nie mam {czasu}.', t, from: 'text' or 'claude' }. They are kept with the progress (srs.js).
+  // { rule, cue, s: 'Nie mam {czasu}.', t, from: 'text' or 'claude' }, or with a verb in place of the cue, { rule, v: 'czekać',
+  // s: 'Czekam {na} autobus.', … }. `was`: what the learner had written there. They are kept with the progress (srs.js).
   // Returns the exercise, or null: the answer is no form of its word, or the site has this very card.
   function addOwn(card) {
-    const R = PL.RULES[card.rule], b = card.s && parseBlank(card.s), lem = b && ownerOf(card.cue || '', b.a), before = PL.WARNINGS.length;
+    const R = PL.RULES[card.rule], b = card.s && parseBlank(card.s), lem = b && (card.v ? PL.PREP[PL.norm(b.a)] && card.v : ownerOf(card.cue || '', b.a)), before = PL.WARNINGS.length;
     if (!R || !lem) return null;
-    const it = compileCloze(card.rule, { cue: card.cue, lem, s: card.s, t: card.t });
+    const it = card.v ? compileGov(card.rule, card) : compileCloze(card.rule, { cue: card.cue, lem, s: card.s, t: card.t });
     const sound = PL.WARNINGS.length === before;
     PL.WARNINGS.length = before;
     if (!it) return null;
@@ -229,8 +230,8 @@
   // `o`: a preposition that goes with this verb in another sense, so it has to be among the choices.
   function compileGov(rule, d) {
     const b = parseBlank(d.s);
-    if (!b) { PL.warn(`${rule}: no {blank} in "${d.s}"`); return; }
-    addItem({
+    if (!b) { PL.warn(`${rule}: no {blank} in "${d.s}"`); return null; }
+    return addItem({
       type: 'cloze', fmt: 'type', rule, gov: d.v, cue: '', lemma: '', c: d.c || null,
       pre: b.pre, a: b.a, alt: b.alt, post: b.post, tr: d.t || '', note: d.n || '', trap: d.o || null, hand: true,
       q: `Which little word goes with *${d.v}* here?`,
@@ -272,7 +273,7 @@
   }
 
   function otherReadings(it) {
-    const L = PL.LEX[bare(it.lemma || '')] || PL.LEX[it.lemma];
+    const L = PL.lexOf(it.lemma);
     if (!L || L.pos !== 'verb') return;
     const own = keysOf(L.lemma, it.a), rest = `${it.pre} ${it.post}`, open = own.some(k => /2sg/.test(k)) && !speaksToOne(rest);
     const strict = ABOUT_THE_FORM.test(it.rule), into = strict ? { ...it, alt: it.alt.slice() } : it;
@@ -295,7 +296,7 @@
       spelt = w => (/sz$/.test(w) ? w.replace(/sz$/, 'cie') : `${w}cie`);
     } else if (open && own.some(k => /^(past|cond)\.2sg\.[mf]$/.test(k)) && !/\(to (an?|one)\b/.test(it.tr)) {
       // Where did you buy it? One bought it, or several
-      const L = PL.LEX[bare(it.lemma || '')] || PL.LEX[it.lemma], key = own.find(k => /^(past|cond)\.2sg/.test(k)), sie = /^((?:się|sobie) )?.+?( (?:się|sobie))?$/.exec(it.a);
+      const L = PL.lexOf(it.lemma), key = own.find(k => /^(past|cond)\.2sg/.test(k)), sie = /^((?:się|sobie) )?.+?( (?:się|sobie))?$/.exec(it.a);
       ['2pl.v', '2pl.p'].map(k => ((L.forms[key.replace(/2sg\.[mf]$/, k)] || [])[0] || '').replace(/ się$/, '')).filter(Boolean)
         .forEach(w => { const all = (sie[1] || '') + (/^\p{Lu}/u.test(it.a) ? w[0].toUpperCase() + w.slice(1) : w) + (sie[2] || ''); if (!it.alt.includes(all)) it.alt.push(all); });
       return;
@@ -396,7 +397,7 @@
     if (it.c) return it.c;
     const r = PL.RULES[it.rule];
     if (r.kind && PL.CASES.includes(r.kind)) return r.kind;
-    const L = PL.LEX[bare(it.lemma)];
+    const L = PL.lexOf(it.lemma);
     if (!L || (L.pos !== 'noun' && L.pos !== 'pron' && L.pos !== 'adj')) return null;
     const cs = [...new Set(keysOf(L.lemma, wordOf(it)).map(k => k.split('.').pop()))];
     return cs.length === 1 ? cs[0] : null;
@@ -420,7 +421,7 @@
 
   // The dictionary form of the word a card is about.
   const memberOf = it => (it.nest != null && !it.ipf ? NEST[it.nest].members[it.member] : null);
-  const lemmaOf = it => { const mem = memberOf(it); return bare(mem ? mem.w : it.ipf ? it.a : it.lemma || ''); };
+  const lemmaOf = it => { const mem = memberOf(it), w = mem ? mem.w : it.ipf ? it.a : it.lemma || ''; return PL.LEX[w] ? w : bare(w); };      // bać się has no table without it
 
   // Which cell of its table the word sits in. One form often fills several (kawy: of coffee, or
   // coffees); the case the card is about decides, and `num` in the data where that is not enough.
@@ -733,7 +734,7 @@
     let w = mem.from;
     for (let i = 0; w && i < 8; i++) {
       if (onCue(w)) return nest.cue;
-      const L = PL.LEX[bare(w)];
+      const L = PL.lexOf(w);
       if (!(L && L.hidden)) plainest = w;
       const m = nest.members.find(x => x.w === w);
       w = m && m.from ? m.from : (L && L.base) || null;

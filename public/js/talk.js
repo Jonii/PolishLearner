@@ -107,7 +107,7 @@ const Talk = (() => {
   // Set as a dialogue is printed in a Polish book: every line begins with a dash.
   function line(l, i) {
     if (l.by === 'you') {
-      return `<div class="line yours"><p class="spoken pl" lang="pl">– ${marked(l)}</p>${(l.fixes || []).length ? Ask.fixes(l.fixes) : ''}</div>`;
+      return `<div class="line yours"><p class="spoken pl" lang="pl">– ${marked(l)}</p>${(l.fixes || []).length ? Ask.fixes(l.fixes, l.t) : ''}</div>`;
     }
     const words = PL.flow(read(l.t).tokens).map(({ x, i: k, lead, tail }) => `<span class="held">${esc(lead)}<button type="button" class="w" data-k="${k}">${UI.word(PL.readingParts(x))}</button>${esc(tail)}</span>`).join(' ');
     return `<div class="line theirs${l.by === 'claude' ? ' said' : ''}" data-i="${i}"><p class="spoken pl" lang="pl">– ${words}</p>
@@ -127,7 +127,7 @@ const Talk = (() => {
     if (!b) return;
     if ('en' in b.dataset) b.outerHTML = `<span>${esc(l.en)}</span>`;
     else if ('hear' in b.dataset) Speech.say(l.t);
-    else if ('keep' in b.dataset) Apart.keep(b.parentElement, res, res.tokens[+word.dataset.k], res.tokens.filter(x => /[.!?…]/.test(x.t)).length < 2 ? l.en : '', 'claude');
+    else if ('keep' in b.dataset) Apart.keep(b.parentElement, { ...PL.cardFrom(res, res.tokens[+word.dataset.k]), from: 'claude' }, res.tokens.filter(x => /[.!?…]/.test(x.t)).length < 2 ? l.en : '');
     else if ('k' in b.dataset) {
       const same = word.dataset.k === b.dataset.k && word.innerHTML;
       $('lines').querySelectorAll('.w.here').forEach(x => x.classList.remove('here'));

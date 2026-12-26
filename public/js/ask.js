@@ -4,7 +4,8 @@
      Ask.run(box, question, …)   asks, says in `box` that the answer is on its way, then draws it
      Ask.recall / remember       answers already paid for, so that nobody pays twice
      Ask.checked(box)            draws what Claude makes of the learner's own Polish (Tutor.check)
-     Ask.fixes(list)             the corrections alone, each behind a nudge
+     Ask.fixes(list, text)       the corrections alone, each behind a nudge; with the text they were made in, each can be kept as a card
+     Ask.cardButton(card, en)    “Keep it as a card”, for a place put right
      Ask.talk(box, card)         questions and answers about an exercise
      Ask.settings(el)            the key, the model, the monthly limit
 
@@ -78,14 +79,44 @@ const Ask = (() => {
 
   // Each place first with a nudge; what should stand there is behind it.
   const bareOf = s => s.replace(/^[„“"(]+|[.,!?;:…”")]+$/g, '') || s;
-  const fixes = list => `<ul class="fixes">${list.map(f => `<li><details><summary><b class="pl" lang="pl">${esc(bareOf(f.was))}</b> ${md(f.hint)}</summary>
-    <p>${f.now ? `<b class="pl" lang="pl">${esc(bareOf(f.now))}</b> ` : 'It goes. '}${md(f.why)}${f.rule ? ` <a href="#rules/${encodeURIComponent(f.rule)}">${md(PL.RULES[f.rule].t)}</a>` : ''}</p></details></li>`).join('')}</ul>`;
+  const fixes = (list, text) => {
+    const pieces = text ? mended(text.match(/\S+/g) || [], list) : [];
+    return `<ul class="fixes">${list.map(f => {
+      const piece = pieces.find(p => p.of === f), card = piece && PL.cardOfFix(pieces, piece, f.was, f.rule);
+      return `<li><details><summary><b class="pl" lang="pl">${esc(bareOf(f.was))}</b> ${md(f.hint)}</summary>
+    <p>${f.now ? `<b class="pl" lang="pl">${esc(bareOf(f.now))}</b> ` : 'It goes. '}${md(f.why)}${f.rule ? ` <a href="#rules/${encodeURIComponent(f.rule)}">${md(PL.RULES[f.rule].t)}</a>` : ''}</p>${card ? cardButton({ ...card, by: 'claude' }, f.en) : ''}</details></li>`;
+    }).join('')}</ul>`;
+  };
+  // The text with every correction in its place, in pieces as PL.putRight gives them.
+  function mended(words, list) {
+    const out = [], say = t => { if (t) out.push({ t: `${t} ` }); };
+    let k = 0;
+    list.filter(f => f.first >= 0).forEach(f => {
+      if (f.first < k) return;      // two corrections of the same words
+      say(words.slice(k, f.first).join(' '));
+      if (f.now) out.push({ t: f.now, now: true, of: f }, { t: ' ' });
+      k = f.last + 1;
+    });
+    say(words.slice(k).join(' '));
+    return out;
+  }
+
+  /* ── A mistake put right, kept as a card ── */
+
+  // What the button needs stands in the button, for lists like these are drawn again and again.
+  const cardButton = (card, en = '') => `<div class="keep"><button class="quiet" type="button" data-card="${esc(JSON.stringify({ card, en }))}">Keep it as a card</button></div>`;
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-card]');
+    if (!b) return;
+    const { card, en } = JSON.parse(b.dataset.card);
+    Apart.keep(b.parentElement, card, en);
+  });
 
   // For run(box, …, { draw: checked(box) }).
-  const checked = box => (d, by) => {
+  const checked = (box, cards = true) => (d, by) => {
     const said = box.firstElementChild;
     said.hidden = false;
-    said.innerHTML = `${d.fixes.length ? fixes(d.fixes) : '<p>It is right as it stands.</p>'}${d.says ? `<p>A Pole reads: “${esc(d.says)}”</p>` : ''}${signed(by)}`;
+    said.innerHTML = `${d.fixes.length ? fixes(d.fixes, cards ? d.words.join(' ') : '') : '<p>It is right as it stands.</p>'}${d.says ? `<p>A Pole reads: “${esc(d.says)}”</p>` : ''}${signed(by)}`;
   };
 
   /* ── Talking about an exercise ── */
@@ -153,5 +184,5 @@ const Ask = (() => {
     UI.toast('The key works.');
   }
 
-  return { run, recall, remember, forgetAnswer, prose, signed, fixes, checked, talk, settings };
+  return { run, recall, remember, forgetAnswer, prose, signed, fixes, cardButton, checked, talk, settings };
 })();

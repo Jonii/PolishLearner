@@ -32,7 +32,7 @@ const Practice = (() => {
   let onAnswer = () => {};
 
   const memberOf = it => (it.nest != null ? PL.NEST[it.nest].members[it.member] : null);
-  const lexOf = it => PL.LEX[bare(it.ipf ? it.a : it.lemma)] || null;
+  const lexOf = it => PL.lexOf(it.ipf ? it.a : it.lemma);
   const isPhrase = it => /^(meaning|say|respond|read)$/.test(it.type);
 
   /* ── Drawing a card ── */
@@ -230,7 +230,7 @@ const Practice = (() => {
     $('keep').addEventListener('click', () => { cur.other = true; finish(); });
     if ($('askWhole')) $('askWhole').addEventListener('click', e => {
       e.target.remove();
-      Ask.run($('opinion'), Tutor.check(cur.tried[cur.tried.length - 1], { meant: cur.it.tr, ours: cur.it.pre + cur.it.a + cur.it.post }), { waiting: 'Claude is reading yours', draw: Ask.checked($('opinion')) });
+      Ask.run($('opinion'), Tutor.check(cur.tried[cur.tried.length - 1], { meant: cur.it.tr, ours: cur.it.pre + cur.it.a + cur.it.post }), { waiting: 'Claude is reading yours', draw: Ask.checked($('opinion'), false) });
     });
   }
 
@@ -564,7 +564,7 @@ const Practice = (() => {
     const joint = PL.jointIn(it);
     if (joint) lines.push(`<p>${md(joint.why)}.</p>`);
     if (it.note) lines.push(`<p>${md(it.note)}</p>`);
-    if (it.own) lines.push(`<p class="soft">${it.own.from === 'claude' ? 'Claude wrote this sentence for you. The site has checked the form and nothing else.' : 'From a text of yours.'}</p>`);
+    if (it.own) lines.push(`<p class="soft">${it.own.from === 'claude' ? 'Claude wrote this sentence for you. The site has checked the form and nothing else.' : `From a text of yours${it.own.by === 'claude' ? ', corrected by Claude' : ''}.${it.own.was ? ` You had written <span class="pl" lang="pl">${esc(it.own.was)}</span>.` : ''}`}</p>`);
     const full = !isNew && !used.rule && (result === 'wrong' || level <= 1);
     const title = `<a href="#rules/${encodeURIComponent(rule.id)}">${md(rule.t)}</a>`;
     lines.push(full ? `<div class="therule"><p>${title}</p><p>${md(rule.x)}</p>${UI.finnish(rule)}</div>` : `<p class="soft">Rule: ${title}</p>`);

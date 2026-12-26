@@ -64,7 +64,7 @@ const Apart = (() => {
       if (b) { $('text').value = SAMPLES[+b.dataset.sample]; read($('text').value); }
     });
     $('reading').addEventListener('click', e => { const b = e.target.closest('.tok'); if (b) pick(+b.dataset.i); });
-    $('picked').addEventListener('click', e => { const b = e.target.closest('[data-keep]'); if (b) keep(b.parentElement, result, picked, english(result.tokens.indexOf(picked)), source()); });
+    $('picked').addEventListener('click', e => { const b = e.target.closest('[data-keep]'); if (b) keep(b.parentElement, { ...cardOf(result, picked), from: source() }, english(result.tokens.indexOf(picked))); });
     if ($('order')) $('order').addEventListener('submit', e => { e.preventDefault(); order(e.target.firstElementChild.value); });
     if ($('photo')) {
       $('photo').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) photo(f); });
@@ -154,7 +154,17 @@ const Apart = (() => {
   function rightForm(fs) {
     const [f] = fs, pl = t => `<b class="pl" lang="pl">${esc(t)}</b>`, R = PL.RULES[f.rule];
     const now = f.fix ? pl(f.fix.text) : fs.every(g => g.now.length) ? pl(fs.map(g => g.now[0]).join(' ')) + (fs.length === 1 && f.now[1] ? ` or ${pl(f.now[1])}` : '') : '<span class="soft">Its forms are on its own page.</span>';
-    return `<span class="right">${now}${R ? ` <a class="soft" href="#rules/${encodeURIComponent(f.rule)}">${md(R.t)}</a>` : ''}</span>`;
+    const card = cardOfOdd(fs);
+    return `<span class="right">${now}${R ? ` <a class="soft" href="#rules/${encodeURIComponent(f.rule)}">${md(R.t)}</a>` : ''}</span>${card ? Ask.cardButton(card) : ''}`;
+  }
+  // The sentence as it should be, with the blank where the mistake was: of moim bratem the noun.
+  function cardOfOdd(fs) {
+    const pieces = PL.putRight(result.text), said = f => (f.fix ? result.tokens.slice(result.tokens.indexOf(f.fix.from), result.tokens.indexOf(f.fix.to) + 1).map(x => x.t).join('') : f.x.t);
+    for (const f of [...fs].reverse()) {
+      const piece = pieces.find(p => p.now && p.of === result.tokens.indexOf(f.x)), card = piece && PL.cardOfFix(pieces, piece, said(f), f.rule);
+      if (card) return card;
+    }
+    return null;
   }
   const putRight = () => `<p class="mine" lang="pl">${PL.putRight(result.text).map(y => (y.now ? `<b>${esc(y.t)}</b>` : esc(y.t))).join('').replace(/\n/g, '<br>')}</p>`;
 
@@ -298,7 +308,7 @@ const Apart = (() => {
 
   // Which rules of the course this text uses: the least known first.
   function drawRules() {
-    const all = PL.rulesAt(result).map(e => ({ ...e, l: SRS.level(e.rule.id) })).sort((a, b) => a.l - b.l || b.words.length - a.words.length);
+    const all = PL.rulesAt(result).map(e => ({ ...e, l: SRS.level(e.rule.id) })).sort((a, b) => b.odd - a.odd || a.l - b.l || b.words.length - a.words.length);      // mistakes first
     const row = ({ rule, words }) => `<li>${ruleLink(rule.id)} <span class="soft pl" lang="pl">${words.slice(0, 4).map(esc).join(', ')}${words.length > 4 ? '…' : ''}</span></li>`;
     $('atWork').innerHTML = !all.length ? '' : `<h2>The rules at work here</h2><ul class="plain">${all.slice(0, 8).map(row).join('')}</ul>
       ${all.length > 8 ? `<details><summary>${all.length - 8} more</summary><ul class="plain">${all.slice(8).map(row).join('')}</ul></details>` : ''}
@@ -326,20 +336,21 @@ const Apart = (() => {
 
   /* ── Cards from a text ── */
 
-  const cardOf = (res, x) => ((res.odd || []).some(f => f.x === x) ? null : PL.cardFrom(res, x));
+  // Not from a sentence with a mistake in it: that one makes a card once it is put right.
+  const cardOf = (res, x) => ((res.odd || []).length && PL.sentenceAt(res, x).words.some(y => res.odd.some(f => f.x === y)) ? null : PL.cardFrom(res, x));
 
   // A text written to order is Claude's, any other the learner's.
   const source = () => (Ask.recall('story', result.text) ? 'claude' : 'text');
 
-  // Asks for the translation in `box`, then keeps the sentence around x.
-  function keep(box, res, x, en, from = 'text') {
-    const card = { ...cardOf(res, x), from };
-    box.innerHTML = `<p class="soft">It asks for <b class="pl" lang="pl">${esc(x.t)}</b> and joins the cards of ${ruleLink(card.rule)}.</p>
+  // Asks for the translation in `box`, then keeps the card (PL.cardFrom, PL.cardOfFix).
+  function keep(box, card, en) {
+    box.innerHTML = `<p class="soft">It asks for <b class="pl" lang="pl">${esc(/\{([^}|]*)/.exec(card.s)[1])}</b> and joins the cards of ${ruleLink(card.rule)}.</p>
       <form class="asking"><input type="text" required maxlength="300" aria-label="The sentence in English" placeholder="The sentence in English" value="${esc(en || '')}"><button class="btn" type="submit">Keep it</button></form>`;
     const form = box.lastElementChild;
     form.addEventListener('submit', e => {
       e.preventDefault();
       const made = SRS.addOwn([{ ...card, t: form.firstElementChild.value.trim() }]);
+      if (made.length && card.was) SRS.slip(made[0], card.was);      // it counts among the things mixed up
       box.innerHTML = `<p class="soft">${made.length ? 'Kept. It comes up among the others, and you can remove it there.' : 'This card is there already.'}</p>`;
     });
     form.firstElementChild.focus();
@@ -386,7 +397,7 @@ const Apart = (() => {
     if (r.kind === 'prep') return `<span class="pl" lang="pl">${esc(r.word)}</span>, ${Object.entries(r.cases).map(([c, m]) => `${esc(m)} (+ ${PL.CASE_NAME[c]})`).join(', ')}`;
     if (r.kind === 'little') return `<span class="pl" lang="pl">${esc(r.word)}</span>, ${esc(r.m)}`;
     if (r.kind === 'claude') return `${r.form ? `${UI.cap(esc(r.form))} of ` : ''}${UI.link(r.word)}, ${esc(r.m)}`;
-    const L = PL.LEX[bare(r.word || '')];
+    const L = PL.lexOf(r.word);
     if (L) return `${UI.cap(PL.formLabel(L, r.key))} of ${UI.link(L.lemma)}, ${esc(PL.brief(sieFirst(r.m || L.m)))}`;
     return r.kind === 'family' ? `${UI.link(r.word)}, ${esc(PL.brief(r.m))}` : '';
   }
@@ -402,22 +413,23 @@ const Apart = (() => {
     if (r.made) return workedOut(res, x, r);
     if (r.near) {
       const said = (res.odd || []).some(f => f.x === x);      // the note above has the reason already
-      return `<p>There is no ${pl(x.t)}, so it is read as ${pl(r.near.t)}${said ? '' : `. ${md(PL.nearlyWhy(x.t, r.near))}`}.</p>${joint(x)}<p>${because(res, x)}<span class="soft">${label(r)}.</span></p>${rules(x)}${everything(r.word)}`;
+      return `<p>There is no ${pl(x.t)}, so it is read as ${pl(r.near.t)}${said ? '' : `. ${md(PL.nearlyWhy(x.t, r.near))}`}.</p>${joint(res, x)}<p>${because(res, x)}<span class="soft">${label(r)}.</span></p>${rules(res, x)}${everything(r.word)}`;
     }
     const mem = r.member || (PL.MEMBER[r.word] || PL.MEMBER[`${r.word} się`] || [])[0];
     const typed = r.typed ? `<p>Typed without its marks. In full: <span class="pl" lang="pl">${esc(r.typed)}</span>.</p>` : '';
-    return `${joint(x)}<p>${because(res, x)}<span class="soft">${label(r)}.</span></p>${typed}${mem && mem.way.length ? `<p>${UI.cap(UI.way(mem))}.</p>` : ''}
-      ${rules(x)}
+    return `${joint(res, x)}<p>${because(res, x)}<span class="soft">${label(r)}.</span></p>${typed}${mem && mem.way.length ? `<p>${UI.cap(UI.way(mem))}.</p>` : ''}
+      ${rules(res, x)}
       ${r.word && r.kind !== 'prep' && r.kind !== 'little' ? everything(r.word) : ''}`;
   }
 
-  const because = (res, x) => { const why = PL.reason(x, res); return why ? `<b>${md(UI.cap(why))}.</b> ` : ''; };
+  // What a wrong form would do if it were right is no help: the note above it says what is asked for.
+  const because = (res, x) => { const why = PL.wrongForm(res, x) ? '' : PL.reason(x, res); return why ? `<b>${md(UI.cap(why))}.</b> ` : ''; };
 
   // What it holds together. For a word like żeby that is all there is to say.
-  const joint = x => (x.joint ? `<p><b>${md(x.joint.why)}.</b></p>` : '');
+  const joint = (res, x) => (x.joint && !PL.wrongForm(res, x) ? `<p><b>${md(x.joint.why)}.</b></p>` : '');
 
-  function rules(x) {
-    const ids = [...new Set(Object.values(PL.whyOf(x)).filter(Boolean))];
+  function rules(res, x) {
+    const ids = PL.rulesOf(res, x);
     return ids.length ? `<ul class="plain">${ids.map(id => `<li>${ruleLink(id)}</li>`).join('')}</ul>` : '';
   }
 
@@ -441,7 +453,7 @@ const Apart = (() => {
     const name = mem ? mem.w : L.lemma;
     const parts = PL.parts(PL.unnumbered(name), mem ? { nest: mem.nest, member: mem.i, lemma: mem.w } : { lemma: L.lemma });
     // The lexicon's meaning where it says more. "(impf. of …)" is a note for a verb listed without its family.
-    const reflexive = / się$/.test(name), { own, sie } = PL.bySie(L && L.m && !/^\(impf/.test(L.m) ? L.m : ''), [its, others] = reflexive ? [sie, own] : [own || sie, own && sie];
+    const reflexive = / się$/.test(name), { own, sie } = PL.bySie(L && L.m && !/^\(impf/.test(L.m) ? L.m : ''), [its, others] = reflexive && !PL.LEX[name] ? [sie, own] : [own || sie, own && sie];
     const m = (its && (!mem || its.length >= mem.m.length) && its) || (mem && mem.m) || (twin && `${twin.m} (ongoing, or again and again)`) || its;
     const near = nest ? nest.members.filter(x => x !== mem) : [];
     const sentences = [...new Map(PL.ITEMS.filter(it => it.type === 'cloze' && (it.lemma === name || (L && it.lemma === L.lemma) || (mem && it.nest === mem.nest && it.member === mem.i))).map(it => [it.pre + it.a + it.post, it])).values()].slice(0, 6);

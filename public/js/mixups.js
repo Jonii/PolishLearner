@@ -23,9 +23,8 @@
   'use strict';
 
   const { norm, CASES, CASE_NAME } = PL;
-  const bare = w => (w || '').replace(/ się$/, '');
   const memberOf = it => (it.nest != null ? PL.NEST[it.nest].members[it.member] : null);
-  const lexOf = it => PL.LEX[bare(it.ipf ? it.a : it.lemma)] || null;
+  const lexOf = it => PL.lexOf(it.ipf ? it.a : it.lemma);
 
   /* ── A cell of a table: sg.ACC, f.GEN, ACC, past.1sg.m, pres.3pl ── */
 
@@ -116,7 +115,7 @@
     if (m) {
       const other = it.type === 'decode' ? meant(it, given) : relative(v, m);
       if (!other) return null;
-      const O = PL.LEX[bare(other.w)];
+      const O = PL.lexOf(other.w);
       if (L && O && (L.pair === O.lemma || O.pair === L.lemma)) return pair('aspect', L.asp, O.asp);
       return rules(m.rules[0], other.rules[0]);
     }
@@ -160,7 +159,7 @@
     person: p => ({ t: WHO[p], rules: [], fits: inRules(VERBS, it => personIn(cell(it)) === p) }),
     time: x => ({ t: TIME[x], rules: [], fits: inRules(VERBS, it => timeIn(cell(it)) === x) }),
     aspect: a => ({ t: a === 'pf' ? 'perfective' : 'imperfective', rules: PL.RULE_LIST.filter(r => (a === 'pf' ? /^(ASP:pf|FUT:pf)$/ : /^(ASP:ipf|FUT:bede)$/).test(r.id)),
-      fits: it => /^(ASP|FUT|IMP):/.test(it.rule) && it.type === 'cloze' && (PL.LEX[bare(it.ipf ? it.a : it.lemma)] || {}).asp === a }),
+      fits: it => /^(ASP|FUT|IMP):/.test(it.rule) && it.type === 'cloze' && (PL.lexOf(it.ipf ? it.a : it.lemma) || {}).asp === a }),
     rule: id => ({ t: PL.RULES[id].t, rules: [PL.RULES[id]], fits: it => it.rule === id && it.type !== 'lemma' }),
   };
 

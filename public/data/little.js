@@ -151,6 +151,8 @@ PL.fixed({
   'pół raza': 'half | time | half as much | raz',
   'półtora raza': 'one and a half | times | one and a half times | raz',
   'z dala': 'from | a distance | at a distance, away | dal',
+  'w oddali': 'in | the distance | in the distance | daleki',
+  'z oddali': 'from | a distance | from afar | daleki',
   'od dawna': 'since | long ago | for a long time (until now) | dawny',
   'od jak dawna': 'since | how | long ago | for how long, since when | dawny',
   'od bardzo dawna': 'since | very | long ago | for a very long time | dawny',

@@ -61,7 +61,7 @@
   // The same word in another case: sklep → ['sklepu']. An adjective takes the gender from the noun after it. And a noun
   // that stands as in the dictionary is that word: muzyka is music here, not something of a musician.
   function inCase(x, c, N) {
-    const r = (!capital(x) && could(x).find(y => y.pos === 'noun' && y.word === norm(x.t))) || x.readings[0], L = PL.LEX[bare(r.word)];
+    const r = (!capital(x) && could(x).find(y => y.pos === 'noun' && y.word === norm(x.t))) || x.readings[0], L = PL.lexOf(r.word);
     if (!L) return [];
     const one = r.pos === 'noun' && /^pl\.(NOM|ACC|VOC)$/.test(cell(r)) && could(x).some(y => y.word === r.word && cell(y) === 'sg.GEN');
     const slots = one ? ['sg', 'pl'] : r.pos === 'noun' ? [cell(r).split('.')[0]] : r.pos !== 'adj' ? [] : N && onlyNoun(N) ? [slotOf(N.readings[0])] : [...new Set(could(x).map(y => cell(y).split('.')[0]))];
@@ -342,17 +342,29 @@
   // something itself: Mam psa i kot śpi.
   function joined(x, i, words) {
     const still = only(x, ['NOM', 'VOC']), named = capital(x) && still && !next(words, i);
-    if (x.breaks || !words[i - 1] || !/^(i|oraz|lub|albo|ani)$/.test(norm(words[i - 1].t)) || !(onlyNoun(x) || named && sure(x)) || !(still || cases(x).size && none(x, ['NOM', 'ACC']) && !next(words, i)) || loose(x) || measures(x) || (capital(x) && !named)) return null;
-    for (let k = i + 1; words[k] && !words[k].starts; k++) if (is.verb(words[k].readings[0])) return null;
-    let k = i - 2;
+    let a = i;
+    while (!words[a].breaks && words[a - 1] && words[a - 1].readings[0].pos === 'adj' && !is.counts(words[a - 1].readings[0]) && words[a - 1].readings.some(r => caseOf(r) === 'NOM')) a--;      // czarnego kota i duży pies
+    if (words[a].breaks || !words[a - 1] || !/^(i|oraz|lub|albo|ani)$/.test(norm(words[a - 1].t)) || !(onlyNoun(x) || named && sure(x)) || !(still || cases(x).size && none(x, ['NOM', 'ACC']) && !next(words, i)) || loose(x) || measures(x) || (capital(x) && !named)) return null;
+    for (let k = i + 1; words[k] && !words[k].starts; k++) if (is.verb(words[k].readings[0]) || /^(też|także|również|nie|tak)$/.test(norm(words[k].t))) return null;      // Lubię kawę i mój brat też
+    let k = a - 2;
     while (words[k] && onlyNoun(words[k]) && words[k].gap === ',' && words[k - 1] && onlyNoun(words[k - 1])) k--;
     const A = words[k];
     if (!A || !onlyNoun(A) || caseOf(A.readings[0]) === 'NOM' && !cases(A).has('ACC') && !(afterVerb(A, k, words) || afterPreposition(A, k, words))) return null;
-    const { gov, verb } = A.had, f = afterVerb(A, k, words) || afterPreposition(A, k, words) || matching(A, k, words);
+    const { gov, verb } = A.had;
+    let b = k;
+    while (b > 0 && !words[b].breaks && words[b - 1].readings[0].pos === 'adj') b--;
+    if (words[a - 1].gap === ',' && norm((words[b - 1] || { t: '' }).t) !== norm(words[a - 1].t)) return null;      // Albo ty jesteś w błędzie, albo twój brat
+    // Wszedł chłopak z psem i dziewczyna: she may have come in with him
+    let p = k;
+    while (gov && p > 0 && !words[p].breaks && words[p].readings[0].kind !== 'prep') p--;
+    const H = gov && !words[p].breaks && words[p - 1];
+    if (H && is.nominal(H.readings[0]) && cases(x).has(caseOf(H.readings[0]))) return null;
+    const f = afterVerb(A, k, words) || afterPreposition(A, k, words) || matching(A, k, words);
     if (f && f.want) return { ...f, why: `It is joined to *${A.t}* and takes the same case, the ${CASE_NAME[f.want[0]]}` };
     const c = gov ? caseOf(A.readings[0]) : verb && settled(words, verb) ? wantedHere(A, k, words)[0] : null;
     if (!c || c === 'NOM' || !cases(A).has(c) || (gov && !gov.cases.includes(c)) || (!still && ([...cases(A)].some(y => cases(x).has(y)) || (verb && !gov && !mine(verb.readings[0]))))) return null;
-    return { kind: 'case', want: [c], by: A.t, why: `It is joined to *${A.t}* and takes the same case, the ${CASE_NAME[c]}`, rule: gov ? PL.prepRule(gov.word, c) : c === 'ACC' ? (alive(x.readings[0]) ? 'ACC:anim' : 'ACC:object') : c === 'GEN' && A.had.negated ? 'GEN:negation' : `${c}:verbs` };
+    const c2 = H && H.readings[0].pos === 'noun' && !PL.isPerson(x) && caseOf(H.readings[0]), or = c2 && c2 !== c && c2 !== 'NOM' ? [c2] : [];      // kawę z mlekiem i woda: with water, or a water too
+    return { kind: 'case', want: [c, ...or], by: A.t, why: `It is joined to *${A.t}* and takes the same case, the ${CASE_NAME[c]}${or.length ? `, or to *${H.t}*, which is ${CASE_NAME[c2]}` : ''}`, rule: gov ? PL.prepRule(gov.word, c) : c === 'ACC' ? (alive(x.readings[0]) ? 'ACC:anim' : 'ACC:object') : c === 'GEN' && A.had.negated ? 'GEN:negation' : `${c}:verbs` };
   }
 
   // Kocham ty, Widzę on, Pomagam ona: a pronoun left as the dictionary has it. Idę ja: that is emphasis.
@@ -391,7 +403,7 @@
     // długi włosy: right before a noun that is no genitive it can hardly be a noun itself, debts
     const those = x.starts && norm(x.t) === 'ci';      // Ci koty: at the start it is hardly "to you"
     const mostly = those || (x.readings[0].pos === 'adj' && !cases(N).has('GEN')) ? could(x).filter(r => r.pos === 'adj') : could(x), one = ONE.test(norm(x.t)) && (x.had.gov || x.had.verb) && !(P && is.counts(P.readings[0]));      // trzydzieści jeden dni
-    if ((loose(x) && !points(x) && !one && !those) || !mostly.length || !mostly.every(r => r.pos === 'adj' && PL.LEX[bare(r.word)] && r.key !== 'po')) return null;
+    if ((loose(x) && !points(x) && !one && !those) || !mostly.length || !mostly.every(r => r.pos === 'adj' && PL.lexOf(r.word) && r.key !== 'po')) return null;
     if (x.had.be && !x.had.gov && caseOf(N.readings[0]) !== 'NOM') {      // Jest dobry lekarzem
       return only(N, ['INS']) && PL.isPerson(N) && none(x, ['INS']) && !FREE.test(x.readings[0].word) && !fromVerb(x.readings[0]) ? { kind: 'case', want: ['INS'], by: N.t, why: `It has to match *${N.t}*: ${CASE_NAME.INS}`, rule: 'INS:byc' } : null;
     }
@@ -418,7 +430,7 @@
     if (norm(x.t) === 'tą' && caseOf(n) === 'ACC') return { kind: 'agree', by: N.t, now: ['tę'], why: 'Written Polish has *tę* before an accusative; *tą* is common in speech', rule: 'ADJ:agree' };
     // na stary biuro: na takes the accusative too, so the noun may be right as it stands
     const asItIs = right.length || !wanted.length || (x.had.gov && x.had.gov.cases.includes(caseOf(n)) && !afterPreposition(N, i + 1, words));
-    const c = asItIs ? caseOf(n) : wanted[0], key = `${slotOf(n)}.${c}`, L = PL.LEX[bare(x.readings[0].word)];
+    const c = asItIs ? caseOf(n) : wanted[0], key = `${slotOf(n)}.${c}`, L = PL.lexOf(x.readings[0].word);
     const forms = (L.forms[key] || []).filter(f => key !== 'm.ACC' || !alive(n) || /ego$/.test(f));
     return { kind: 'agree', by: N.t, noun: N, cell: key, now: forms.slice(0, 1), why: `It has to match *${asItIs ? N.t : bare(N.readings[0].word)}*: ${key.startsWith('p.') && x.readings.some(r => /^v\./.test(cell(r))) ? 'plural, no men' : PL.ADJ_SLOT_WORDS[key.split('.')[0]]}, ${CASE_NAME[c]}`, rule: 'ADJ:agree' };
   }
@@ -438,7 +450,7 @@
     const A = x.breaks ? null : words[i - 1], wanted = wantedHere(x, i, words);
     if (!A || !wanted.length || !onlyNoun(x) || loose(x) || capital(x) || measures(x) || !none(x, wanted) || loose(A) || !sure(A)) return null;
     if (x.had.gov && LANGUAGE.test(A.readings[0].word)) return null;
-    if (!could(A).every(r => r.pos === 'adj' && PL.LEX[bare(r.word)] && r.key !== 'po' && !is.counts(r) && !FREE.test(r.word) && !fromVerb(r)) || ALONE.test(norm(A.t))) return null;
+    if (!could(A).every(r => r.pos === 'adj' && PL.lexOf(r.word) && r.key !== 'po' && !is.counts(r) && !FREE.test(r.word) && !fromVerb(r)) || ALONE.test(norm(A.t))) return null;
     if (could(x).some(n => could(A).some(a => matches(a, n)))) return null;
     const c = wanted.find(w => could(A).some(a => caseOf(a) === w));
     if (!c) return null;
@@ -515,7 +527,7 @@
     const slots = from.length ? from : g ? [g] : /pl/.test(p) ? ['v', 'p'] : /^3/.test(p) ? [] : ['m', 'f'];
     if (!slots.length || (g === 'n' && !from.length) || could(x).some(a => slots.includes(cell(a).split('.')[0]) && caseOf(a) === 'NOM')) return null;
     if (!from.length && words.slice(0, at).some((y, k) => !words.slice(k + 1, at + 1).some(z => z.breaks) && is.nominal(y.readings[0]) && !y.had.gov)) return null;      // who it is about stands there after all, only not clearly
-    const L = PL.LEX[bare(x.readings[0].word)], prefix = /^(pp|pa)\./.test(x.readings[0].key || '') ? `${x.readings[0].key.split('.')[0]}.` : '';
+    const L = PL.lexOf(x.readings[0].word), prefix = /^(pp|pa)\./.test(x.readings[0].key || '') ? `${x.readings[0].key.split('.')[0]}.` : '';
     const now = [...new Set(slots.flatMap(s => (L && L.forms[`${prefix}${s}.NOM`] || []).slice(0, 1)))].slice(0, 2);
     const own = `*${norm(V.t)}* ${SAID[`${p}.${g}`] || (/pl/.test(p) ? 'is about several' : 'is about one person')}: ${now.length > 1 ? `*${now[0]}* for ${/pl/.test(p) ? 'men, or with a man among them' : 'a man'}, *${now[1]}* for ${/pl/.test(p) ? 'women' : 'a woman'}` : `*${now[0]}*`}`;
     return now.length ? { kind: 'agree', by: from.length ? S.x.t : V.t, now, why: from.length ? `It is said of *${S.x.t}*: ${list(slots.map(s => PL.ADJ_SLOT_WORDS[s]))}` : own, rule: 'ADJ:agree' } : null;
@@ -555,7 +567,7 @@
     if (casesFor(x, i, words).some(c => cases(x).has(c))) return null;
     const [c] = likelyAfter(x, i, words), L = PL.LEX[N.readings[0].word], sex = { f: 'f', m1: 'v' }[L.g] || 't', cellOf = `${sex === 'v' ? 'v' : 'p'}.${c}`;
     const shape = y => { const { forms, goes } = PL.LEX[y.readings[0].word]; return (forms[c] || []).find(f => goes[`${c}.${f}`] === sex) || (forms[c] || []).find(f => !goes[`${c}.${f}`]); };
-    const now = [...numbers.map(shape), ...some.map(y => ((PL.LEX[bare(y.readings[0].word)] || {}).forms || {})[cellOf]?.[0]), (L.forms[`pl.${c}`] || [])[0]];
+    const now = [...numbers.map(shape), ...some.map(y => ((PL.lexOf(y.readings[0].word) || {}).forms || {})[cellOf]?.[0]), (L.forms[`pl.${c}`] || [])[0]];
     if (now.some(f => !f)) return null;
     const why = `Numbers have cases too: after *${gov.word}* comes the ${CASE_NAME[c]}`;
     return { kind: 'case', want: [c], by: gov.word, now: [], why, rule: 'NUM:case', fix: norm(N.t) === now[now.length - 1] && !some.length ? { from: x, to: last, text: now.slice(0, numbers.length).join(' ') } : { from: x, to: N, text: now.join(' ') } };
@@ -689,7 +701,7 @@
     const agreed = a => (f.noun ? could(x).some(b => b.pos === 'adj' && cell(a) === cell(b)) : could(x).some(b => b.pos === 'noun' && matches(a, b)));
     const take = A => {
       if (!A || taken.has(A) || !sure(A) || A.t === f.by) return false;                                               // zainteresowana historia: it asks for the case and does not follow it
-      const all = A.readings.filter(y => y.pos === 'adj' && !is.counts(y) && agreed(y)), a = all.find(y => (PL.LEX[bare(y.word)] || {}).pos === 'adj') || all[0], L = a && PL.LEX[bare(a.word)];      // udany: the adjective, if there is one
+      const all = A.readings.filter(y => y.pos === 'adj' && !is.counts(y) && agreed(y)), a = all.find(y => (PL.lexOf(y.word) || {}).pos === 'adj') || all[0], L = a && PL.lexOf(a.word);      // udany: the adjective, if there is one
       if (!a || A.readings.some(y => goes({ ...y, form: norm(A.t) })) || !L) return false;
       const part = (/^(pp|pa)\b/.exec(a.key || '') || [])[0], at = c => PL.formsAt(L, part ? `${part}.${c}` : c), forms = at(to).length ? at(to) : at(to.replace(/^v/, 'p'));
       const now = to === 'm.ACC' && !f.noun && alive(n) ? forms.find(w => /ego$/.test(w)) : forms[0];
@@ -727,7 +739,7 @@
       .filter((f, i, all) => !all.some(g => g !== f && g.fix && !f.fix && words.indexOf(f.x) >= words.indexOf(g.fix.from) && words.indexOf(f.x) <= words.indexOf(g.fix.to)))      // that one puts it right already
       .map((f, i, all) => {
         // Jaki książka czytasz: the noun turns into książkę, and the adjective follows it.
-        const g = f.noun && all.find(h => h.x === f.noun && h.want), L = PL.LEX[bare(f.x.readings[0].word)];
+        const g = f.noun && all.find(h => h.x === f.noun && h.want), L = PL.lexOf(f.x.readings[0].word);
         const now = g ? L.forms[`${slotOf(g.x.readings[0])}.${g.want[0]}`] : null;
         return now ? { ...f, now: now.slice(0, 1), why: `It has to match *${g.now[0] || g.x.t}*: ${CASE_NAME[g.want[0]]}` } : f;
       });
@@ -736,27 +748,27 @@
   // The text with the first suggestion of every finding put in, and then read again: with its nie back, Nikt zna odpowiedź
   // still wants another case. → [{ t, now }], now where it has changed
   function putRight(said) {
-    let t = said.normalize('NFC'), marks = [];
+    let t = said.normalize('NFC'), marks = [];      // [from, to, which word of the text stood there]
     for (let round = 0; round < 3; round++) {
       const text = PL.analyze(t), edits = [], at = new Map();
       text.tokens.reduce((n, x) => { at.set(x, n); return n + x.t.length + (x.dot || '').length; }, 0);
-      const put = (x, y, now) => {
+      const put = (f, x, y, now) => {
         const from = at.get(x), to = at.get(y) + y.t.length;
-        if (now && !edits.some(e => from < e.to && e.from < to)) edits.push({ from, to, now: upper(x) && (x.starts || norm(now)[0] === norm(x.t)[0]) ? now[0].toLocaleUpperCase('pl') + now.slice(1) : now });      // Dziękuję za Twoja pomoc; but: Jadę Kraków → do Krakowa
+        if (now && !edits.some(e => from < e.to && e.from < to)) edits.push({ from, to, of: round ? -1 : text.tokens.indexOf(f.x), now: upper(x) && (x.starts || norm(now)[0] === norm(x.t)[0]) ? now[0].toLocaleUpperCase('pl') + now.slice(1) : now });      // Dziękuję za Twoja pomoc; but: Jadę Kraków → do Krakowa
       };
       const odd = proof(text);
-      odd.filter(f => !f.fix).forEach(f => put(f.x, f.x, f.now[0]));
-      odd.filter(f => f.fix).forEach(f => put(f.fix.from, f.fix.to, f.fix.text));
+      odd.filter(f => !f.fix).forEach(f => put(f, f.x, f.x, f.now[0]));
+      odd.filter(f => f.fix).forEach(f => put(f, f.fix.from, f.fix.to, f.fix.text));
       if (!edits.length) break;
-      edits.sort((e, f) => f.from - e.from).forEach(({ from, to, now }) => {
-        const more = now.length - (to - from);
+      edits.sort((e, f) => f.from - e.from).forEach(({ from, to, now, of }) => {
+        const more = now.length - (to - from), [under] = marks.filter(([a, b]) => b > from && a < to);      // put right a second time
         t = t.slice(0, from) + now + t.slice(to);
-        marks = marks.filter(([a, b]) => b <= from || a >= to).map(([a, b]) => (a >= to ? [a + more, b + more] : [a, b])).concat([[from, from + now.length]]);
+        marks = marks.filter(([a, b]) => b <= from || a >= to).map(([a, b, k]) => (a >= to ? [a + more, b + more, k] : [a, b, k])).concat([[from, from + now.length, under ? under[2] : of]]);
       });
     }
     const out = [];
     let n = 0;
-    marks.sort((a, b) => a[0] - b[0]).forEach(([a, b]) => { out.push({ t: t.slice(n, a) }, { t: t.slice(a, b), now: true }); n = b; });
+    marks.sort((a, b) => a[0] - b[0]).forEach(([a, b, of]) => { out.push({ t: t.slice(n, a) }, { t: t.slice(a, b), now: true, of }); n = b; });
     return out.concat({ t: t.slice(n) }).filter(y => y.t);
   }
 

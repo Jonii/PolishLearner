@@ -177,3 +177,23 @@ test('the reason fits the sentence it stands under', () => {
   assert.match(why('Moja mama jest zmęczony.'), /said of \*mama\*: feminine/);
   assert.match(why('Dziękuję za nowa kurtka.'), /After \*dziękować za\*/);
 });
+
+test('a second thing with its adjective takes the case of the first', () => {
+  const right = s => PL.putRight(s).map(y => y.t).join('');
+  assert.equal(right('Mam starszy brat i młodsza siostra.'), 'Mam starszego brata i młodszą siostrę.');
+  assert.equal(right('Rozmawiam z miłym panem i młoda kobieta.'), 'Rozmawiam z miłym panem i młodą kobietą.');
+  assert.equal(right('Idę do sklepu i apteka.'), 'Idę do sklepu i apteki.');
+  assert.deepEqual([...found('Poproszę kawę z mlekiem i woda.')], ['woda→wodą/wodę']);
+  ['Lubię kawę i mój brat też.', 'Mam kota i duży pies szczeka.', 'Mam nową pracę i dobry nastrój.', 'Nie piję kawy i moja żona też nie.',
+    'Do domu wszedł chłopak z kotem i dziewczyna.', 'Został mi chleb z masłem i mała herbata.', 'Albo ty masz rację, albo twoja siostra.'].forEach(s => assert.equal(right(s), s));
+});
+
+test('verbs that never go without się have their own rule, their own table and their own pieces', () => {
+  const a = PL.analyze('Boję się psów.'), x = a.tokens[0];
+  assert.equal(PL.whyOf(x).form, 'PRES:isz');
+  assert.equal(PL.cardFrom(a, x).cue, 'bać się');
+  assert.equal(PL.lexOf('stać się').lemma, 'stać się');      // to become, not to stand
+  assert.equal(PL.lexOf('uczyć się').lemma, 'uczyć');
+  const it = PL.ITEMS.find(y => y.lemma === 'bać się' && y.type === 'cloze');
+  assert.ok(PL.cardParts(it).some(p => p.r === 'end'));
+});

@@ -836,13 +836,13 @@
     const x = words[i], r = x.readings[0], after = next(words, i), { gov, verb, be } = x.had;
     if (PL.norm(x.t) === 'blisko') return !(after && (after.digits || counts(after.readings[0])));      // but: za blisko dwa tygodnie
     if (x.breaks) return false;
-    if (r.pos === 'adj' && ((gov && gov.word === 'za' && gov.own.length && verb && !be) || !x.readings.some(y => caseIn(y) === 'NOM') || !PL.LEX[bare(r.word)] || counts(r) || /^(ten|tamten|taki|inny|cały|sam|mój|twój|swój|nasz|wasz|czyj|jeden|który|jaki|każdy|to)$/.test(r.word))) return false;      // Dziękuję za taka pomoc
+    if (r.pos === 'adj' && ((gov && gov.word === 'za' && gov.own.length && verb && !be) || !x.readings.some(y => caseIn(y) === 'NOM') || !PL.lexOf(r.word) || counts(r) || /^(ten|tamten|taki|inny|cały|sam|mój|twój|swój|nasz|wasz|czyj|czyjś|jego|jej|ich|jeden|który|jaki|jakiś|każdy|to)$/.test(r.word))) return false;      // Dziękuję za taka pomoc
     if (after && after.readings[0].pos === 'noun' && caseIn(after.readings[0]) === caseIn(r)) {
       // To za duża kwota, Za mała ta sala: nothing here could be behind it or paid for. To jest za duży dom: that is said of a size
       const only = c => !x.readings.some(y => c.includes(caseIn(y))), P = words[i - 2];
       return (!verb || be) && !after.readings.some(isTime) && (only(['ACC', 'INS']) || (SIZE.test(r.word) && !!P && !words[i - 1].breaks && /^(to|jest|są|był|była|było|były|nie)$/.test(PL.norm(P.t))));
     }
-    return r.pos === 'adj' ? true : r.kind === 'little' && /[oe]$/.test(x.t) && !/^(to|tyle|ile|tego)$/.test(PL.norm(x.t));
+    return r.pos === 'adj' ? true : r.kind === 'little' && /[oe]$/.test(x.t) && !/^(to|tyle|ile|tego|jego|nie|także|tamto)$/.test(PL.norm(x.t));
   }
 
   // o ósmej, przed szóstą: an hour, unless a noun follows that the number describes (o drugiej żonie).
@@ -927,9 +927,10 @@
       if (HOUR[r.word] && hourAfter(words, i)) r.hour = HOUR[r.word];
       if (r.word === 'za' && next && tooMuch(words, i + 1)) {
         r.m = 'too';
+        const much = MANY.test(PL.norm(next.t));      // za dużo kawy
         for (let j = i + 1; words[j] && !words[j].breaks && (j === i + 1 || (words[j].had.gov && words[j].had.gov.word === 'za')); j++) {      // Nie za krótka ta spódniczka?
           words[j].had.gov = null;
-          words[j].readings.forEach(y => { if (caseIn(y) === 'NOM') y.score += 8; });
+          words[j].readings.forEach(y => { if (caseIn(y) === (much ? 'GEN' : 'NOM')) y.score += 8; });
           rank(words[j]);
         }
         return;

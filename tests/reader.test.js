@@ -132,3 +132,16 @@ test('a novel is a novel, and powiodło się is a success', () => same([
   ['Czytam nową powieść.', 'powieść=powieść ACC'],
   ['Plan się nie powiódł.', 'powiódł=powieść się past.3sg.m'],
 ]));
+
+test('za is “too” before a size, and what is too much stands in the genitive', () => {
+  same([
+    ['Pijesz za dużo kawy.', 'kawy=kawa GEN'],
+    ['W tej zupie jest za mało soli.', 'soli=sól GEN'],
+    ['Nie bierz za wiele słodkich ciastek.', 'słodkich=słodki GEN', 'ciastek=ciastko GEN'],
+    ['To za duża porcja dla dziecka.', 'duża=duży NOM', 'porcja=porcja NOM'],
+    ['Dostał nagrodę za jego odwagę.', 'odwagę=odwaga ACC'],
+  ]);
+  const za = s => read(s).find(x => PL.norm(x.t) === 'za').readings[0].m;
+  assert.ok(['Pijesz za dużo kawy.', 'To za duża porcja dla dziecka.', 'Ten płaszcz jest za długi.'].every(s => /^too/.test(za(s))));
+  assert.ok(['Zapłacił za jego obiad.', 'Dziękuję za nową kurtkę.', 'Stoję za dużym drzewem.'].every(s => !/^too/.test(za(s))));
+});

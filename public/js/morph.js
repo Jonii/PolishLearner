@@ -146,6 +146,7 @@
   let twins = null;
   function memberOf(lemma) {
     const w = bare(lemma);
+    if (w !== lemma && PL.LEX[lemma]) return ((PL.MEMBER || {})[lemma] || [])[0] || null;      // powieść się is no novel, stać się does not stand
     const own = PL.MEMBER && (PL.MEMBER[w] || PL.MEMBER[`${w} się`]);
     if (own) return own[0];
     if (!twins && PL.MEMBER && Object.keys(PL.MEMBER).length) {
@@ -342,7 +343,7 @@
   // moved (the person of będę or żebyś, where the time and the person are said by another word) }
   function parts(form, ctx = {}) {
     if (/ się$/i.test(form)) return parts(form.slice(0, -4), ctx).concat({ t: form.slice(-4), r: 'root', g: 'self' });
-    const L = ctx.lemma ? PL.LEX[bare(ctx.lemma)] || PL.LEX[ctx.lemma] : null;
+    const L = ctx.lemma ? PL.lexOf(ctx.lemma) : null;
     // jakiegoś, kimkolwiek: a question word with something added after its ending
     const some = L && /^(kto|co|jaki|który|czyj|ile)(ś|kolwiek)$/.exec(L.lemma);
     if (some && form.endsWith(some[2])) {

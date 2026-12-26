@@ -97,6 +97,9 @@ const PL = (() => {
   // second one, so that both have an entry and a table. The number is never part of a form, a clue or an answer.
   const unnumbered = w => w.replace(/²/, '');
 
+  // The table of a word: uczyć się has that of uczyć, but bać się has only its own, and stać się is not stać.
+  const lexOf = w => PL.LEX[w] || PL.LEX[(w || '').replace(/ się$/, '')] || null;
+
   // Small stable hash (FNV-1a) → base36, used for item ids.
   function hash(s) {
     let h = 0x811c9dc5;
@@ -572,7 +575,7 @@ const PL = (() => {
     module, groups: groupList, rules: ruleSet, reasons, finnish, noun, pronoun, adj, verb, pattern, items, nest,
     phrases: phraseList, scenes: list => { PL.SCENES.push(...list); }, affixes,
     // helpers
-    norm, unnumbered, menOf, asThings, stripDiacritics, hash, esc, md, formLabel, goesWith, formSense, adjForms, virile, follows, formsAt, verbForms, impersonal, graded,
+    norm, unnumbered, lexOf, menOf, asThings, stripDiacritics, hash, esc, md, formLabel, goesWith, formSense, adjForms, virile, follows, formsAt, verbForms, impersonal, graded,
   };
 })();
 

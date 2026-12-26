@@ -3,7 +3,8 @@
 
      const text = PL.analyze('Nie mam czasu.');
      PL.whyOf(text.tokens[4])   → { form: 'GEN:negation', make: null, word: null, joint: null }
-     PL.rulesAt(text)           → [{ rule, words: ['czasu'] }, …]
+     PL.rulesAt(text)           → [{ rule, words: ['czasu'], odd }, …]; odd: the rule a mistake belongs to
+     PL.rulesOf(text, x)        → the ids of the rules at work in one word
 
    form   what asked for this form: the negated verb, the preposition …
    make   how the form is made, where that has a rule of its own (plurals)
@@ -16,7 +17,7 @@
    PL.reason(word, text) says it in a sentence: "After *do* comes the genitive".
 
    Depends on: PL (core.js, compile.js, morph.js, analyze.js)
-   Adds to PL: whyOf(), reason(), rulesAt(), affixRule(), prepRule(), dictionaryForm(), flow(), sentenceAt(), cardFrom()
+   Adds to PL: whyOf(), reason(), rulesAt(), affixRule(), prepRule(), dictionaryForm(), flow(), sentenceAt(), cardFrom(), cardOfFix()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -51,7 +52,7 @@
   }
 
   function caseRule(x, r, c) {
-    const L = PL.LEX[bare(r.word)] || {};
+    const L = PL.lexOf(r.word) || {};
     if (x.asked === 'prep' && isPartner(x, c)) return PARTNER[c];
     if (c === 'ACC' && PL.is.time(r) && (!x.asked || /^wo?e?$|^na$/.test(x.after || ''))) return 'ACC:time';
     if (x.asked === 'prep' && c === 'ACC' && /^(we?|na)$/.test(x.after)) return x.had.verb && PL.isMotion(x.had.verb.readings[0].word) ? 'ACC:motion' : 'ACC:prep';
@@ -124,7 +125,7 @@
 
   function wordRule(r, sie) {
     const mem = r.member || (PL.MEMBER[r.word] || (sie && PL.MEMBER[`${r.word} się`]) || [])[0] || PL.wordRow(r.word || '');
-    if (!mem) return partnerRule(PL.LEX[bare(r.word)]);
+    if (!mem) return partnerRule(PL.lexOf(r.word));
     if (mem.rules[0]) return /^SIE:/.test(mem.rules[0]) ? null : mem.rules[0];      // that is the się's to tell
     const pieces = mem.seg.split('|'), last = [...pieces].reverse().find(p => affixRule(p));
     if (mem.pos !== 'v') return /^(nie|bez)-$/.test(pieces[0]) ? 'ADJ:neg' : last ? affixRule(last) : null;
@@ -140,7 +141,7 @@
   function whyOf(x) {
     const r = x.readings && x.readings[0], out = { form: null, make: null, word: null, joint: x.joint ? x.joint.rule : null };
     if (!r || !r.sure || r.kind === 'prep') return out;
-    const L = PL.LEX[bare(r.word)], key = r.key;
+    const L = PL.lexOf(r.word), key = r.key;
     out.word = r.fixed ? null : r.does || wordRule(r, x.sie || !PL.LEX[r.word]);
     if (r.kind === 'little' || !L || !key) return known(out);
     const cell = r.slot || key, c = cell.split('.').pop();
@@ -173,7 +174,7 @@
 
   // Why the word stands in this form, or '' where there is nothing to say. *…* is Polish.
   function reason(x, text) {
-    const r = x.readings[0], L = PL.LEX[bare(r.word)], c = caseOf(r), name = PL.CASE_NAME[c];
+    const r = x.readings[0], L = PL.lexOf(r.word), c = caseOf(r), name = PL.CASE_NAME[c];
     if (!r.key || !L) return '';
     const words = text.tokens.filter(y => y.readings), rule = PL.RULES[whyOf(x).form];
     if (x.asked === 'prep') {
@@ -198,12 +199,20 @@
   }
 
   // Every rule at work in a text, with the words that show it.
+  // Where the proofreader has found something (text.odd), the rule of the mistake counts, not that of the wrong form.
+  // A slip of spelling leaves the form what it is.
+  const wrongForm = (text, x) => (text.odd || []).find(f => f.x === x && !/^(letter|sound)$/.test(f.kind));
+  const rulesOf = (text, x) => {
+    const { form, make, word, joint } = whyOf(x), odd = wrongForm(text, x);
+    return [...new Set(odd ? [odd.rule, make] : [form, make, word, joint])].filter(id => PL.RULES[id]);
+  };
   function rulesAt(text) {
     const by = {};
     text.tokens.filter(x => x.readings).forEach(x => {
-      Object.values(whyOf(x)).filter(Boolean).forEach(id => {
-        const e = by[id] = by[id] || { rule: PL.RULES[id], words: [] }, r = x.readings[0];
-        const shown = x.joint && x.joint.rule === id ? tied(text, x) : r.does === id && r.beside ? `${r.beside} ${x.t}` : x.t;
+      rulesOf(text, x).forEach(id => {
+        const e = by[id] = by[id] || { rule: PL.RULES[id], words: [], odd: false }, r = x.readings[0], odd = wrongForm(text, x);
+        if (odd && odd.rule === id) e.odd = true;
+        const shown = odd ? x.t : x.joint && x.joint.rule === id ? tied(text, x) : r.does === id && r.beside ? `${r.beside} ${x.t}` : x.t;
         if (!e.words.some(w => w === shown || w.split(' ').includes(shown))) e.words.push(shown);
       });
     });
@@ -244,14 +253,35 @@
 
   // { rule, cue, s: 'Nie mam {czasu}.' }, or null: nothing to ask about a word that stands in its dictionary form.
   function cardFrom(text, x) {
-    const r = x.readings[0], L = PL.LEX[bare(r.word)], why = whyOf(x), rule = why.form || why.make;
+    const r = x.readings[0], L = PL.lexOf(r.word), why = whyOf(x), rule = why.form || why.make;
     if (!L || !rule || r.typed || r.fixed || PL.norm(x.t) === PL.norm(L.lemma)) return null;
     const at = y => text.tokens.indexOf(y);
     if (text.phrases.some(p => !p.words && at(p.from) <= at(x) && at(x) <= at(p.to))) return null;      // w końcu: one expression, not an ending
     const { pre, post, words } = sentenceAt(text, x);
     if (words.length < 2 || words.length > 20 || /[{}|]/.test(pre + post)) return null;
-    return { rule, cue: L.lemma, s: `${pre}{${x.t}}${post}`, from: 'text' };
+    return { rule, cue: L.compOf || L.supOf || L.lemma, s: `${pre}{${x.t}}${post}`, from: 'text' };      // lepsza: from dobry
   }
 
-  Object.assign(PL, { whyOf, reason, rulesAt, affixRule, prepRule, dictionaryForm, flow, sentenceAt, cardFrom });
+  // A mistake put right makes a card as well: the text in pieces, as PL.putRight gives it, the piece that has changed, what
+  // stood there before, and the rule behind it. The blank is the word whose form was wrong, with its się if that was missing,
+  // or the preposition a verb brings along. Null where only the order changed, or a word that has no forms.
+  function cardOfFix(pieces, piece, was, rule) {
+    const text = PL.analyze(pieces.map(p => p.t).join('')), words = text.tokens.filter(x => x.readings), from = pieces.slice(0, pieces.indexOf(piece)).reduce((n, p) => n + p.t.length, 0), here = [];
+    text.tokens.reduce((n, x) => { if (x.readings && n >= from && n < from + piece.t.length) here.push(x); return n + x.t.length + (x.dot || '').length; }, 0);
+    const old = was.split(/\s+/).map(w => PL.norm(w.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, ''))), fresh = x => !old.includes(PL.norm(x.t)), sie = here.find(x => PL.norm(x.t) === 'się' && fresh(x));
+    const said = x => (old.length === here.length ? old[here.indexOf(x)] : old.join(' ')), sound = c => { const it = PL.addOwn({ ...c, t: '…' }); if (it) PL.dropOwn(it.id); return it ? c : null; };
+    const prep = here.find(x => x.readings[0].kind === 'prep' && fresh(x)), led = prep && words.slice(words.indexOf(prep) + 1).filter(y => y.had.gov && y.had.gov.by && y.had.gov.word === PL.norm(prep.t) && y.had.gov.own.length), N = led && led.find(y => /^GOV:/.test(whyOf(y).form || ''));      // na mojego brata
+    if (N) {
+      const { pre, post } = sentenceAt(text, prep), c = sound({ rule: whyOf(N).form, v: N.had.gov.name, s: `${pre}{${prep.t}}${post}`, from: 'text', was: here.length === 1 || old.length === here.length ? said(prep) : '' });
+      if (c) return c;
+    }
+    const all = here.map(x => [x, cardFrom(text, x)]).filter(([x, c]) => c && (fresh(x) || (sie && x.sie))), [x, c] = all.find(([y]) => y.readings[0].pos === 'verb') || all[0] || [];
+    if (!c) return null;
+    if (/^NUM:/.test(rule || '') && PL.is.counts(x.readings[0])) c.rule = rule;
+    const { pre, post } = sentenceAt(text, x), after = /^ się(?!\p{L})/u.test(post), before = /(^|\s)się $/i.test(pre);
+    if (sie && x.sie && (after || before)) return sound({ ...c, rule: /^SIE:/.test(rule || '') ? rule : c.rule, was: said(x), s: after ? `${pre}{${x.t} się}${post.slice(4)}` : `${pre.slice(0, -4)}{${pre.slice(-4)}${x.t}}${post}` });
+    return sound({ ...c, was: said(x) });
+  }
+
+  Object.assign(PL, { whyOf, reason, rulesAt, rulesOf, wrongForm, affixRule, prepRule, dictionaryForm, flow, sentenceAt, cardFrom, cardOfFix });
 })();

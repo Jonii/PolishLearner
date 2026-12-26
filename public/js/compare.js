@@ -35,7 +35,7 @@
   const { norm, CASE_NAME } = PL;
   const is = PL.is, caseOf = is.caseOf;
   const bare = w => (w || '').replace(/ się$/, '');
-  const lex = w => PL.LEX[bare(w)] || PL.LEX[w];      // the lexicon has bać się under both words
+  const lex = PL.lexOf;
   const plain = x => PL.stripDiacritics(norm(x.t));
   const read = x => x.readings[0];
   const words = text => text.tokens.filter(x => x.readings);

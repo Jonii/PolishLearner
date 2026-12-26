@@ -321,7 +321,9 @@ abbr { text-decoration: none; }
 .say .ctl { margin: 14px 0 0; }
 .fixes li { padding: 4px 0; }
 .fixes b { font-size: 1.12em; }
-.fixes details p { margin: 4px 0 6px 20px; }
+.fixes details p, .fixes .keep { margin: 4px 0 6px 20px; }
+.keep p { margin: 0 0 6px; }
+.fixes .keep p { margin-left: 0; }
 
 .after { max-width: 62ch; margin-bottom: 26px; padding-top: 18px; border-top: 1px solid var(--line); }
 .after p { margin-bottom: 8px; }
