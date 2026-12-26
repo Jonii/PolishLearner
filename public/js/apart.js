@@ -604,6 +604,8 @@ const Apart = (() => {
   // What it brings along, the way Polish dictionaries show it: czekać na coś, życzyć komuś czegoś.
   const SOME = { GEN: 'czegoś', DAT: 'komuś', ACC: 'coś', INS: 'czymś', LOC: 'czymś' };
   const WHAT = { kogoś: 'accusative for whom', komuś: 'dative for whom', coś: 'accusative for what', czegoś: 'genitive for what', czymś: 'instrumental for what' };
+  // Verbs of motion need no rule for their prepositions, but the English word is another one than usual
+  const GOING = { 'na ACC': 'to something, for something', 'po LOC': 'along something; after something' };
   function company(name) {
     const names = [name, ...(/ się$/.test(name) ? [] : [`${name} się`, `${name} sobie`])].filter(w => PL.asksOf(w).length);
     const line = (w, tail, m) => `<dt class="pl" lang="pl">${esc(w)} <b>${esc(tail)}</b></dt><dd>${esc(m)}</dd>`;
@@ -612,7 +614,8 @@ const Apart = (() => {
       return [...(frame ? [line(w, frame, frame.split(' ').map(t => WHAT[t]).join(', '))] : []), ...PL.asksOf(w).filter(a => !cases.includes(a)).map(a => {
         const [c, prep] = a.split(' ').reverse(), some = a === 'z INS' ? 'kimś' : SOME[c];
         const own = prep && PL.meansWith(w, a), en = prep && (own === undefined ? PL.gloss1(PL.PREP[prep][c]) : own);
-        return line(w, `${prep ? `${prep} ` : ''}${some}`, `${en ? `${en} ${some === 'kimś' ? 'somebody' : 'something'}: ` : ''}${PL.CASE_NAME[c]}`);
+        const going = own === undefined && PL.isMotion(w) && GOING[a];
+        return line(w, `${prep ? `${prep} ` : ''}${some}`, `${going ? `${going}: ` : en ? `${en} ${some === 'kimś' ? 'somebody' : 'something'}: ` : ''}${PL.CASE_NAME[c]}`);
       })];
     });
     const notes = [...new Set(names.map(PL.companyNote))].filter(Boolean);

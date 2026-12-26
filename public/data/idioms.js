@@ -98,7 +98,7 @@ PL.sayings({
   'twarzą w twarz': ['face to face', 'with the face into the face'],
   'każda potwora znajdzie swego amatora': ['there’s somebody for everybody', 'every (she-)monster will find her admirer'],
   'mądrej głowie dość dwie słowie': ['a word to the wise is enough', 'for a wise head two words are enough'],
-  'koniec wieńczy dzieło': ['all’s well that ends well', 'the end crowns the work'],
+  'koniec wieńczy dzieło': 'the end crowns the work (said of a thing well finished)',
   'miłe złego początki': ['the beginnings of trouble are pleasant (it will not stay that way)', 'the pleasant beginnings of evil'],
   'bułka z masłem': { 'with śniadanie|kolacja|jeść|zjeść|kupić|poprosić|zamówić|herbata|kawa': 'a buttered roll', else: ['something very easy', 'a roll with butter', '_helppo nakki_, an easy sausage.'] },
   'musztarda po obiedzie': ['something that comes too late', 'mustard after dinner'],
@@ -188,7 +188,7 @@ PL.idioms({
   'trzymać na wodzy': ['to keep under control', 'to hold on a rein'],
   'popuścić/puścić wodze fantazji/wyobraźni': ['to give free play to one’s imagination', 'to loosen the reins of fantasy'],
   'mieć pietra': 'to be scared, to have the jitters (informal)',
-  'mieć miejsce': { I: '', 'with na|dla|przy|obok|wolny|dość|dosyć|dużo|mało|swój|ten|jeden|dobry|pierwszy|stały|gdzieś': '', else: 'to take place (of an event)' },
+  'mieć miejsce': { I: '', 'with ktoś|nikt|każdy|siedzący|na|dla|przy|obok|wolny|dość|dosyć|dużo|mało|swój|ten|jeden|dobry|pierwszy|stały|gdzieś': '', else: 'to take place (of an event)' },
   'nie mieć nic wspólnego (z czymś)': 'to have nothing to do (with), nothing in common',
   'mieć żal do': 'to hold it against',
   'mieć wolne': { NOUN: '', 'with czas|pokój|miejsce|stolik|ręka|dzień|chwila|krzesło': '', else: 'to have time off' },
@@ -222,7 +222,9 @@ PL.idioms({
   'zmienić/zmieniać zdanie': { 'with to|przeczący|twierdzący|pytający|według': '', else: 'to change one’s mind' },
   'być pod_wrażeniem (czegoś)': 'to be impressed (by something)',
   'być w_kropce': 'to be in a fix',
-  'być sobą': { 'with z|ze|nad|pod|przed|za|między|zachwycić|zachwycony|zająć|zajęty|zainteresować|zainteresowany': '', else: 'to be oneself' },
+  'puścić bąka': 'to fart (informal)',
+  'zbijać bąki': 'to loaf about, to do nothing',
+  'być sobą': { 'with z|ze|nad|pod|przed|za|między|zachwycić|zachwycony|zafascynowany|oczarowany|rozczarować|rozczarowany|zmęczony|znudzony|zdumiony|zdziwiony|zająć|zajęty|zainteresować|zainteresowany': '', else: 'to be oneself' },
   'padać deszcz': 'to rain',
   'padać śnieg': 'to snow',
   'padać grad': 'to hail',
@@ -310,9 +312,12 @@ PL.idioms({
 PL.sayings({
   // so to speak
   'w ogóle': 'at all; in general',
+  'w zupełności': 'entirely, completely',
+  'w mgnieniu oka': ['in no time at all', 'in the blinking of an eye'],
+  'jak Pan Bóg przykazał': ['properly, as it should be done', 'as the Lord God commanded'],
   // on notices
   'całą dobę': 'round the clock',
-  'do odwołania': { 'before prawo|termin|podstawa|spotkanie': '', 'next od|się': '', else: 'until further notice' },
+  'do odwołania': { GEN: '', 'next od|się|go|jej|ich': '', 'before prawo|termin|podstawa|spotkanie|doprowadzić|dojść': '', else: 'until further notice' },
   'bez opieki': { ADJ: '', else: 'unattended, unaccompanied' },
   'z dala od': 'away from',
   'na szczęście': 'fortunately',
@@ -564,10 +569,10 @@ PL.sayings({
   'twarzą w twarz': 'face to face',
   'słowo w słowo': 'word for word',
   'byle jak': 'any old how, carelessly',
-  'boże narodzenie': 'Christmas',
-  'bożego narodzenia': 'Christmas',
-  'bożym narodzeniem': 'Christmas',
-  'bożym narodzeniu': 'Christmas',
+  'Boże Narodzenie': 'Christmas',
+  'Bożego Narodzenia': 'Christmas',
+  'Bożym Narodzeniem': 'Christmas',
+  'Bożym Narodzeniu': 'Christmas',
   'proszę pana': { 'next o': 'I ask you for', else: 'sir (to any man you call pan, a teacher as well as a stranger)' },
   'proszę panią o': 'I ask you for',
   'proszę pani': 'madam, miss (to any woman you call pani, a teacher as well as a stranger)',
@@ -580,13 +585,14 @@ PL.sayings({
 PL.sayings(Object.fromEntries([['mnie', 'I'], ['cię', 'you'], ['go', 'he'], ['ją', 'she'], ['nas', 'we'], ['was', 'you'], ['ich', 'they'], ['kogoś', 'somebody'], ['pana', 'you'], ['panią', 'you'], ['państwa', 'you']]
   .flatMap(([whom, who]) => [`stać ${whom} na`, `${whom} stać na`, `${whom} stać`].map(k => [k, `${who} can afford; ${who} can manage`]).concat([[`nie stać ${whom} na`, `${who} cannot afford`], [`${whom} nie stać na`, `${who} cannot afford`], [`nie stać ${whom}`, `${who} cannot afford (it)`], [`${whom} nie stać`, `${who} cannot afford (it)`]]))));
 PL.sayings(Object.fromEntries([['mi', 'me'], ['ci', 'you'], ['mu', 'him'], ['jej', 'her'], ['wam', 'you'], ['im', 'them'], ['panu', 'you'], ['pani', 'you'], ['państwu', 'you']]
-  .map(([whom, who]) => [`co ${whom} jest`, { 'next potrzebny|potrzebne|potrzebna|winny|winien|winna|wiadomo|pisany|pisane': '', else: `what is the matter with ${who}` }])));
+  .map(([whom, who]) => [`co ${whom} jest`, { 'next potrzebny|potrzebne|potrzebna|winny|winien|winna|wiadomo|pisany|pisane|drogi|drogie|bliski|bliskie|obcy|obce|znane|dane|do': '', else: `what is the matter with ${who}` }])));
 
 PL.compounds({
   'straż pożarna': 'fire brigade',
   'żyła złota': 'a gold mine (something that brings in a lot of money)',
   'prawo jazdy': 'driving licence',
   'dom szeregowy': 'terraced house',
+  'mól książkowy': 'bookworm (the Polish one is a moth)',
   'rozmowa kwalifikacyjna': 'job interview',
   'podróż poślubna': 'honeymoon',
   'zdjęcie profilowe': 'profile picture',

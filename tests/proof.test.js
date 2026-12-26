@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const { PL } = require('../tools/load').content();
 
 const found = s => PL.proof(PL.analyze(s)).map(f => `${PL.norm(f.x.t)}→${f.now.join('/')}`);
+const right = s => PL.putRight(s).map(p => p.t).join('');
 
 test('every sentence of the site passes', () => {
   const all = new Set(PL.PHRASES.map(p => p.pl));
@@ -114,7 +115,6 @@ test('good Polish that looks odd is left alone', () => {
 });
 
 test('mój psa, dwa brat, nie ma nowy samochód: what belongs together changes together', () => {
-  const right = s => PL.putRight(s).map(p => p.t).join('');
   Object.entries({
     'Bardzo lubię mój psa.': 'Bardzo lubię mojego psa.',
     'Znam ten człowieka.': 'Znam tego człowieka.',
@@ -132,7 +132,6 @@ test('mój psa, dwa brat, nie ma nowy samochód: what belongs together changes t
 });
 
 test('z mamom, Pomagam siostrą, Niema mleka: endings and words that sound alike', () => {
-  const right = s => PL.putRight(s).map(p => p.t).join('');
   Object.entries({
     'Idę do kina z mamom.': 'Idę do kina z mamą.',
     'Mieszkam z mojom siostrom.': 'Mieszkam z moją siostrą.',
@@ -149,7 +148,6 @@ test('z mamom, Pomagam siostrą, Niema mleka: endings and words that sound alike
 });
 
 test('of two words that could be meant, the one the sentence has room for', () => {
-  const right = s => PL.putRight(s).map(p => p.t).join('');
   Object.entries({
     'Króliki jedą marchewki.': 'Króliki jedzą marchewki.',
     'Rodzice jedą do Gdańska.': 'Rodzice jadą do Gdańska.',
@@ -178,8 +176,21 @@ test('the reason fits the sentence it stands under', () => {
   assert.match(why('Dziękuję za nowa kurtka.'), /After \*dziękować za\*/);
 });
 
+test('tych studenci: the word before the noun shows which case it should be in', () => {
+  assert.equal(right('Znam tych studenci.'), 'Znam tych studentów.');
+  assert.equal(right('Lubię tego pies.'), 'Lubię tego psa.');
+  assert.equal(right('Rozmawiam z tymi ludzie.'), 'Rozmawiam z tymi ludźmi.');
+  assert.equal(right('Moja siostra lubi tę piosenka.'), 'Moja siostra lubi tę piosenkę.');
+  // but tego, tym, tym may stand alone, with somebody new after them
+  ['Do tego pies szczeka.', 'Z tym student miał kłopot.', 'Nie powiedział tego lekarz.', 'Po tym lekarz wyszedł.', 'Przez to dziewczyna płacze.', 'Nie lubi tego moja siostra.'].forEach(s => assert.equal(right(s), s));
+});
+
+test('te chłopaki: a plural that men share with things', () => {
+  ['Znam te chłopaki.', 'Znam tych chłopaków.', 'Widziałem świry i dupki.', 'Moje chłopaki poszły spać.', 'Mam dwa wnuki.'].forEach(s => assert.equal(right(s), s));
+  assert.equal(right('Mam dwa bracia.'), 'Mam dwóch braci.');
+});
+
 test('a second thing with its adjective takes the case of the first', () => {
-  const right = s => PL.putRight(s).map(y => y.t).join('');
   assert.equal(right('Mam starszy brat i młodsza siostra.'), 'Mam starszego brata i młodszą siostrę.');
   assert.equal(right('Rozmawiam z miłym panem i młoda kobieta.'), 'Rozmawiam z miłym panem i młodą kobietą.');
   assert.equal(right('Idę do sklepu i apteka.'), 'Idę do sklepu i apteki.');

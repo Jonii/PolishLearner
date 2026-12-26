@@ -632,10 +632,12 @@
         }
         // Perfective member with an imperfective partner: "make it imperfective".
         if (mem.ipf && PL.RULES['ASP:ipf']) {
+          // zdać to pass, zdawać to take an exam: it may have a meaning of its own
+          const own = / się$/.test(mem.ipf) ? '' : ((PL.LEX[mem.ipf] || {}).m || '').replace(/;? ?\(się\).*$/, '').replace(/ \(impf\.\)/, '');
           addItem({
             type: 'build', fmt: 'type', rule: 'ASP:ipf', nest: nest.id, member: mem.i, ipf: true,
             cue: mem.w, cueM: mem.m,
-            a: mem.ipf, alt: withoutSie(mem.ipf), tr: mem.m,
+            a: mem.ipf, alt: withoutSie(mem.ipf), tr: own || mem.m,
             q: `Make *${mem.w}* imperfective: ongoing, or again and again`, note: mem.n || '', seg: mem.seg,
           });
         }

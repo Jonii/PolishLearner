@@ -271,6 +271,20 @@
     return swap(words, i, NP, c, { by: V.t, why: wants(PL.dictionaryForm(V), c), rule: c === 'GEN' ? 'GEN:negation' : 'ACC:anim' });
   }
 
+  // Dałem siostrę kwiaty, Kupiłem prezent mamę: English has two objects, Polish a dative and an accusative
+  function twoObjects(x, i, words) {
+    const V = x.had.verb, name = V ? PL.dictionaryForm(V) : '', NP = V && !x.had.gov && !x.breaks && !x.had.negated && /^komuś/.test(PL.frameOf(name) || '') && sure(V) && nounAt(words, i);
+    if (!NP || !PL.isPerson(NP.N) || NP.N.name || /^(pan|pani|państwo)$/.test(NP.w) || NP.adjs.some(a => !sure(a)) || could(NP.N).some(r => r.pos !== 'noun') || words[i - 1].readings[0].pos === 'adj') return null;
+    const [, who = '', sex] = key(V).split('.'), doer = y => could(y).some(r => caseOf(r) === 'NOM' && (r.key || '').startsWith(who.slice(1)) && (!sex || who === '3pl' || (lex(r.word).g || '')[0] === sex));
+    const only = c => could(NP.N).every(r => c.test(caseOf(r))), gift = y => !!y && !y.had.gov && y.readings[0].pos === 'noun' && !measures(y) && !PL.isPerson(y) && could(y).every(r => /^(NOM|ACC|VOC|GEN)$/.test(caseOf(r))) && cases(y).has('ACC');
+    // Dałem brata zdjęcie: a picture of my brother? Not with a present
+    const sure_ = only(/^ACC$/) || GIFT.test(word(words[NP.to + 1]));
+    const after = next(words, NP.to) && gift(words[NP.to + 1]) && nearest(words, i) === V, before = gift(words[i - 1]) && nearest(words, i - 1) === V && only(/^ACC$/);
+    if (!(after && sure_ && only(/^(ACC|GEN)$/) && cases(NP.N).has('ACC')) && !before) return null;
+    if (!settled(words, V) && (!/^3/.test(who) || doer(after ? words[NP.to + 1] : words[i - 1]))) return null;      // Dał siostrę prezent: hardly the present that gives
+    return swap(words, i, NP, 'DAT', { by: V.t, why: `With *${name}* the person stands in the dative, and only the thing itself in the accusative`, rule: 'DAT:to-whom' });
+  }
+
   // Bardzo ci lubię, Ja ci kocham: the same before the verb. But: Mama ci zaprosi gości; to ci przeszkadza
   const ADORES = /^(kochać|lubić|polubić|pokochać|rozumieć|zrozumieć|znać|podziwiać|szanować|przepraszać|przeprosić|zapraszać|zaprosić|boleć|zaboleć|nienawidzić|odwiedzić|odwiedzać|obserwować)$/;
   function whomBefore(x, i, words) {
@@ -778,5 +792,5 @@
 
   Object.assign(PL.typical, { nounAt, put, join, place, WHOM, INTO, LANDS });      // for swap.js
   PL.typical.patterns.unshift(otherVerb);      // before “patrzeć goes with na”: Patrzę telewizję → Oglądam telewizję
-  PL.typical.patterns.push(whereTo, isNotTo, noPreposition, onFoot, through, phone, wrongPartner, toWhom, marries, whoWeAre, whom, whomNoun, nieFirst, whomBefore, whomLater, that, asWhat, nobodyThere, thereAre, takesPlace, plays, goodTime, mayIHave, myName, looks, whatFor, wish, toThem, hurts, itIs, manyOfUs, howAmI, howOrWhat, lacksSie, extraSie, teaches, clock, onDate, ofMay, howLong, thenOrNow, habit, wholeTime, whenIAm, noThat, thenVerb, during, allMen, sir, spokenTo, whichHour);
+  PL.typical.patterns.push(whereTo, isNotTo, noPreposition, onFoot, through, phone, wrongPartner, toWhom, twoObjects, marries, whoWeAre, whom, whomNoun, nieFirst, whomBefore, whomLater, that, asWhat, nobodyThere, thereAre, takesPlace, plays, goodTime, mayIHave, myName, looks, whatFor, wish, toThem, hurts, itIs, manyOfUs, howAmI, howOrWhat, lacksSie, extraSie, teaches, clock, onDate, ofMay, howLong, thenOrNow, habit, wholeTime, whenIAm, noThat, thenVerb, during, allMen, sir, spokenTo, whichHour);
 })();

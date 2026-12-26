@@ -117,6 +117,19 @@ in connection with, because of
 in your opinion`);
 });
 
+test('an abbreviation that stands for two things, and a unit after its number', () => same([
+  ['Widziałem film pt. Ida.', 'pt', 'entitled'], ['Czynne od pn. do pt.', 'pt', 'Friday'],
+  ['Czynne od pn. do pt.', 'pn', 'Monday'],
+  ['Dzieci pow. 3 lat wchodzą z biletem.', 'pow', 'over'],
+  ['Ma 200 ha ziemi.', 'ha', 'hectare'],
+]));
+
+test('a name keeps its capital, however it is said', () => {
+  const said = text => PL.analyze(text).phrases.map(p => p.phrase.pl).join();
+  assert.equal(said('Na Boże Narodzenie jedziemy do babci.'), 'Boże Narodzenie');
+  assert.equal(said('Zrób to, jak Pan Bóg przykazał.'), 'jak Pan Bóg przykazał');
+});
+
 test('and it is not found where the words mean what they say', () => {
   ['Mam dość dużo pracy.', 'Jest w złym stanie.', 'Mam dobre pojęcie o tym.', 'Uwaga, zwrócił pieniądze.', 'W worku jest kot.'].forEach(text => assert.equal(told(text).join(), '', text));
 });

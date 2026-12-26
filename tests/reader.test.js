@@ -31,6 +31,24 @@ test('who does something agrees with the verb in number and gender', () => same(
   ['Autobus odjechał i siostra została na przystanku.', 'Autobus=autobus NOM', 'siostra=siostra NOM'],
 ]));
 
+test('somebody is given, told or bought something', () => same([
+  ['Jutro oddam ci pieniądze.', 'ci=ty DAT', 'pieniądze=pieniądze ACC'],
+  ['Nie chciał powiedzieć Marii prawdy.', 'Marii=Maria DAT', 'prawdy=prawda GEN'],
+  ['Nie chcemy tego mówić innym.', 'innym=inny DAT'],
+  // but not the thing itself, and nobody who is only mentioned
+  ['Kupiła mi filiżankę herbaty.', 'filiżankę=filiżanka ACC', 'herbaty=herbata GEN'],
+  ['Nie mogę ci podać odpowiedzi.', 'odpowiedzi=odpowiedź GEN'],
+  ['Mówił w języku włoskim.', 'włoskim=włoski LOC'],
+  ['Czemu kupiłeś kwiaty?', 'Czemu=czemu little'],
+]));
+
+test('a preposition and its noun belong to the verb they stand with', () => same([
+  ['Odwrócił się na pięcie i wyszedł.', 'pięcie=pięta LOC'],
+  ['Uśmiechnął się i na mnie spojrzał.', 'mnie=ja ACC'],
+  ['Nigdy w to nie uwierzę.', 'to=ten ACC', 'nie=nie little'],
+  ['Na ciebie nie czekam.', 'ciebie=ty ACC', 'nie=nie little'],
+]));
+
 test('what follows an infinitive is its object, not the subject of the verb before it', () => same([
   ['Mogli zgubić klucz.', 'klucz=klucz ACC'],
   ['Trudno było znaleźć hotel.', 'hotel=hotel ACC'],

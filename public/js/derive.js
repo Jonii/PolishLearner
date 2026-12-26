@@ -575,6 +575,7 @@
   /* ── 3. What it must mean, and its table ── */
 
   const say = w => PL.gloss1(PL.glossOf(w)) || participle(w) || w;
+  const ahead = w => (/^jasn[yo]$/.test(w) ? 'light' : say(w));      // jasnozielony: light green, not bright
   // budujący has no entry of its own, budować has: building
   const participle = w => {
     const f = (PL.FORM_INDEX[PL.norm(w)] || []).find(x => /^p[ap]$/.test(x.key)), g = f && PL.gloss1(PL.glossOf(f.lemma));
@@ -682,16 +683,16 @@
     let pieces = null;
     const lead = c.front || c.prefix;
     if (c.half) {
-      const h = HALF[c.kind][c.half], first = c.front ? c.says : say(c.first), one = first === 'one';
+      const h = HALF[c.kind][c.half], first = c.front ? c.says : ahead(c.first), one = first === 'one';
       row.m = h.replace(/#/g, first).replace(/(time|year|day|night)s/g, one ? '$1' : '$&');
       pieces = [...(c.front ? [colon(`${c.front}-`, first)] : [colon(c.head.slice(0, -1), first), '-o-']), colon(c.half, h.replace(/^(in )?#[- ]/, '').replace(/,.*/, ''))];
       row.rule = c.rule;
     } else if (c.kind === 'front' || (c.front && c.via)) {
       const kind = c.kind === 'front' ? (c.part ? (c.part === 'vn' ? 'noun' : 'adj') : mine().kindOf(c.from)) : POS[c.kind];
       row.from = inner;
-      row.m = c.head ? `${c.first ? say(c.first) : '…'}-${c.part ? (c.part === 'pp' ? done : ing)(say(c.of)) : say(inner)}` : frontSense(c, inner, kind);
+      row.m = c.head ? `${c.first ? ahead(c.first) : '…'}${/^(jasn|ciemn)[yo]$/.test(c.first) && !c.part ? ' ' : '-'}${c.part ? (c.part === 'pp' ? done : ing)(say(c.of)) : say(inner)}` : frontSense(c, inner, kind);
       const rest = c.part ? [colon(c.from, (c.part === 'pp' ? done : ing)(say(c.of)))] : piecesOf(inner);
-      pieces = c.head ? [colon(c.head.slice(0, -1), c.first ? say(c.first) : ''), '-o-', ...rest] : [colon(`${c.front}-`, c.says), ...rest];
+      pieces = c.head ? [colon(c.head.slice(0, -1), c.first ? ahead(c.first) : ''), '-o-', ...rest] : [colon(`${c.front}-`, c.says), ...rest];
     } else {
       const base = c.from, { pieces: ps, rule } = mine().cut({ w, pos: POS[c.kind], sort: c.sort, from: base, pair: null, cut: lead ? `:${PL.AFFIX[`${lead}-`] || ''}` : '', m: '' });
       pieces = ps;

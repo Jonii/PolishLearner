@@ -216,7 +216,7 @@
     if (could(x).every(r => MONTH.test(r.word))) return n < 32 && cells.includes('sg.NOM') ? { want: ['GEN'], by: String(n), why: `In a date the month stands in the genitive, “of ${PL.gloss1(L.m)}”: *${n} ${form(word(x), 'sg.GEN')}*`, rule: 'NUM:date' } : null;
     if (!(onlyNoun(x) || money || years)) return null;
     if (few) {
-      const wants = negated || asks.includes('GEN') || (gov && (gov.cases.includes('GEN') || !gov.cases.includes('ACC')));      // od 2 lat, nie mam 2 kotów
+      const wants = negated || asks.includes('GEN') || (P && /^(ok|pow|pon)$/.test(norm(P.t))) || (gov && (gov.cases.includes('GEN') || !gov.cases.includes('ACC')));      // od 2 lat, nie mam 2 kotów
       if (wants || w === 'lata' || PL.menOf(L) || !cells.every(c => c === 'pl.GEN') || !L.forms['pl.NOM']) return null;
       return { now: L.forms['pl.NOM'].slice(0, 1), by: String(n), why: `After *${n}* comes the ordinary plural, as after every number that ends in 2, 3 or 4, except 12, 13 and 14`, rule: 'NUM:form' };
     }
@@ -252,6 +252,7 @@
     const P = holder(words, i), j = words.indexOf(P);
     if (!P || !sure(P) || !onlyNoun(P) || !HAS.test(word(P)) || caseOf(P.readings[0]) === 'DAT' || (P.had.gov && (/^(na|za|o|w|pod|przez)$/.test(P.had.gov.word) || (P.had.gov.word === 'do' && word(P) === 'koniec'))) || PL.isPerson(x) !== false && capital(x) && PL.isPerson(P)) return null;      // na koniec film; król Artur
     if (capital(x) && (/^(ulica|imię|nazwisko|nazwa|tytuł|centrum|zdjęcie|bohater|autor(ka)?)$/.test(word(P)) || x.name)) return null;                      // ulica Polna, imię Anna
+    if (PL.isPerson(P) && P.had.verb && /^komuś/.test(PL.frameOf(PL.dictionaryForm(P.had.verb)) || '')) return null;           // Dał nauczycielkę kwiaty: two things given, see twoObjects() in wording.js
     if (words.slice(j + 1, i).some(y => !y.readings[0].sure)) return null;                                                 // Koniec wieńczy dzieło: if wieńczy were unknown
     if (P.had.gov && nominative(x) && has(before(words, j), /^(jest|są|był|była|było|byli|były|będzie|będą|ma)$/)) return null;                              // Czy jest w grupie osoba …
     if (words.slice(Math.max(0, j - 3), j).some(y => /^(to|jak|jako|niż)$/.test(norm(y.t)))  && nominative(x) && PL.isPerson(x)) return null;
@@ -394,7 +395,7 @@
     const A = x.breaks ? null : words[i - 1], a = A && A.readings[0];
     if (!a || a.pos !== 'adj' || !sure(A) || !onlyNoun(x) || capital(x) || loose(x) || measures(x) || (next(words, i) && is.nominal(words[i + 1].readings[0]))) return null;
     const name = /^pp/.test(a.key || '') ? ((lex(a.word) || { forms: {} }).forms.pp || [])[0] : a.word, asks = PL.asksOf(name || '');
-    if (!asks.length || !asks.every(c => /^(GEN|INS)$/.test(c)) || !cases(x).has('NOM') || !only(x, ['NOM', 'VOC', 'ACC', ...(asks[0] === 'INS' ? ['GEN'] : [])]) || /^(winny|winien)$/.test(name) || /^(majątek|fortuna)$/.test(word(x))) return null;
+    if (!asks.length || !asks.every(c => /^(GEN|INS)$/.test(c)) || !cases(x).has('NOM') || !only(x, ['NOM', 'VOC', 'ACC', ...(asks[0] === 'INS' ? ['GEN'] : [])]) || /^(winny|winien)$/.test(name) || /^(majątek|fortuna|milion|miliard|tysiąc|grosz)$/.test(word(x))) return null;      // wart milion: what it costs
     // zajęte miejsce, a taken seat; but in Jestem zajęta praca it is me who is busy
     const V = A.had.verb, about = V && word(V) === 'być' && (/^[12]/.test(person(V)) || !!subjectOf(words, words.indexOf(V)));
     if (!about && could(A).some(b => could(x).some(n => matches(b, n)))) return null;

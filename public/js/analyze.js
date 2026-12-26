@@ -80,9 +80,11 @@
       const L = PL.LEX[lemma];
       if (L.hidden && !Object.values(TOGETHER).includes(lemma) && (PL.FORM_INDEX[k] || []).some(x => !PL.LEX[x.lemma].hidden)) return;
       const r = formReading(lemma, key);
-      if (L.pos === 'noun' && PL.asThings(L, key, k)) r.things = true;      // te dzieciaki
+      const things = L.pos === 'noun' && PL.asThings(L, key, k);
+      if (things) r.things = true;      // te dzieciaki
       if (L.goes && !/[ae]j$/.test(k)) r.men = PL.goesWith(L, key, k) === 'men';      // dwóch panów stoi, like pięć
       out.push(r, ...twice(r));
+      if (things && key === 'pl.NOM' && !(L.forms['pl.ACC'] || []).some(f => PL.norm(f) === k)) out.push({ ...formReading(lemma, 'pl.ACC'), things });      // Znam te chłopaki, beside tych chłopaków
     });
     (PL.MEMBER[k] || []).forEach(m => {
       if (!out.some(r => r.word === bare(m.w))) out.push({ kind: 'family', word: m.w, key: null, pos: m.pos, m: m.m, member: m, sure: true });
@@ -285,6 +287,9 @@
   const ownCases = (asks, prep) => asks.filter(a => a.startsWith(`${plain(prep)} `)).map(a => a.split(' ')[1]);
   // Does it want its object in another case than the accusative?
   const wantsObject = asks => asks.some(isCase) && !asks.includes('ACC');
+  // dać, kupić, powiedzieć komuś coś: an object like any other, and perhaps somebody it is for. Czy pokazała pani bilet? Either way
+  const gives = name => FRAME[name] === 'komuś coś';
+  const receives = (x, r, N, prev) => (r.pos === 'adj' ? (N && N.readings.some(y => y.pos === 'noun') ? PL.isPerson(N) : /^v/.test(r.slot || r.key || '') && /^(inny|każdy|żaden|niektóry|wszystek|jeden|drugi)$/.test(r.word) && !(prev && nominal(prev.readings[0]))) : PL.isPerson(x)) && !/^(pan|pani|państwo)$/.test(r.word || '');
 
   // Myślę że masz rację, Nie wiem o co chodzi: people leave the comma out, but a new clause opens there all the same.
   const OPENS = /^(że|bo|gdy|jeśli|jeżeli|ponieważ|chociaż|choć|zanim|czy|gdzie|kiedy|jak|skąd|dokąd|dlaczego|ile|(że|a|gdy)by(m|ś|śmy|ście)?)$/;
@@ -376,10 +381,11 @@
       const x = words[j];
       const another = before;      // a verb between the two
       before = before || (finite(x.readings[0]) && !(/^fut/.test(x.readings[0].key) && /^(past|inf)/.test(v.key)));      // będzie robił is one verb
-      if (x.had.gov) {      // Na mnie nie licz.
+      const led = x.had.gov && x.had.verb && finite(v) && finite(x.had.verb.readings[0]) && !words.slice(words.indexOf(x.had.verb) + 1, j).some(y => AND.test(PL.norm(y.t)));      // Odwrócił się na pięcie i wyszedł
+      if (x.had.gov && !led) {      // Na mnie nie licz.
         const own = ownCases(asks, x.had.gov.word);
         if (own.length) {
-          x.readings.filter(nominal).forEach(r => { if (own.includes(caseIn(r))) r.score += 3; });
+          x.readings.filter(r => nominal(r) && PL.norm(x.t) !== 'nie').forEach(r => { if (own.includes(caseIn(r))) r.score += 3; });
           rank(x);
           x.had = { ...x.had, gov: { ...x.had.gov, own, by: words[i], name }, verb: words[i] };
         }
@@ -392,7 +398,7 @@
         else if (none && c === 'GEN') { r.score += 2.2; r.denied = 'none'; }      // Mamy nie ma w domu.
         else if (none && c === 'ACC' && !howLong(r, next(words, j))) r.score -= 2;      // Ten dom nie ma okien.
         else if (denies && c === 'GEN' && !fits) { r.score += 2.4; r.denied = 'not'; }      // Kawy nie piję.
-        else if (asks.includes(c) && !couldBeSubject && !(negated && c === 'ACC')) r.score += 2.5;
+        else if (asks.includes(c) && !gives(name) && !couldBeSubject && !(negated && c === 'ACC')) r.score += 2.5;
       });
       rank(x);
       if (nominal(x.readings[0]) && !couldBeSubject && caseIn(x.readings[0]) !== 'ACC' && asks.includes(caseIn(x.readings[0]))) x.asker = words[i];
@@ -464,10 +470,10 @@
     markSoleVerbs(words);
     // What has been said so far in this clause: the last preposition with its cases (and the one the verb
     // before it wants there), the verb and what it wants.
-    let gov = null, verb = null, name = '', asks = [], be = false, none = false, negated = false, subject = false, alone = false, object = false, whom = false;
+    let gov = null, verb = null, name = '', asks = [], be = false, none = false, negated = false, subject = false, alone = false, object = false, whom = false, given = false;
     words.forEach((x, i) => {
       const k = PL.norm(x.t), prev = x.breaks ? null : words[i - 1], nextUp = next(words, i);
-      if (x.breaks) { gov = verb = null; name = ''; asks = []; be = none = negated = subject = alone = object = whom = false; }
+      if (x.breaks) { gov = verb = null; name = ''; asks = []; be = none = negated = subject = alone = object = whom = given = false; }
       if (gov && byItself(prev, x) && verb && !object && PL.takesObject(verb.readings[0].word || '') && x.readings.some(r => r.pos === 'noun' && caseIn(r) === (negated ? 'GEN' : 'ACC'))) gov = null;
       const counted = y => MANY.test(PL.norm(y.t)) || isNumber(y.readings[0]);
       const many = prev && counted(prev) ? prev : prev && !prev.breaks && BETWEEN.test(PL.norm(prev.t)) && words[i - 2] && MANY.test(PL.norm(words[i - 2].t)) && !x.readings.some(counts) ? words[i - 2] : null;      // Dużo tu słoni.
@@ -513,7 +519,7 @@
             // budzą mnie dzwony: the verb has its object already, so this is who does it
             const second = whom && !subject && !joined && !ofNoun && !howLong(r, nextUp) && !counts(r) && !/^(wszyscy|sam|co|kto|nieco)$/.test(r.word || '') && x.readings.some(y => caseIn(y) === 'NOM');
             if (second && /ACC|NOM/.test(c)) s += c === 'ACC' ? -1.5 : 1;
-            else if (asks.includes(c) && !(negated && c === 'ACC')) s += 2.5;
+            else if (gives(name) ? c === 'DAT' && !given && receives(x, r, nextUp, prev) : asks.includes(c) && !(negated && c === 'ACC')) s += gives(name) ? 1.8 : 2.5;
             else if (none) s += { GEN: 2.2, NOM: -1, ACC: -2 }[c] || 0;
             else if (be) s += (allThat(words, i, verb) ? { NOM: -1, ACC: 1 } : { NOM: 1, ACC: -2.5, INS: 1 })[c] || 0;
             else if (verb) s += c === 'NOM' ? (doer ? -0.6 : 0.2) : c === 'ACC' ? (negated ? -1 : wantsObject(asks) || (alone && !(doer && measured) && r.pos !== 'pron' && !howLong(r, nextUp)) ? -0.8 : 0.7) : c === 'GEN' ? (negated ? 1.3 : -0.9) : 0;
@@ -627,6 +633,7 @@
         if (!gov && caseIn(best) === 'ACC' && WHOM.test(best.word || '') && !x.readings.some(r => caseIn(r) === 'NOM')) whom = true;
         if (!passes(best)) { gov = null; x.noun = !counts(best) && !SELF.test(best.word || ''); }
         if (caseIn(best) === 'NOM') subject = best.word === 'ile' ? 'ile' : true;
+        if (!gov && caseIn(best) === 'DAT' && best.pos !== 'adj') given = true;
       } else if (best.fixed) { gov = null; x.noun = /^(brak)$/.test(best.fixed.of || ''); }                                                           // od razu przyjść, przy tym broń: the preposition has had its word
       else if (OPENS.test(k)) whom = false;                                                       // zapytaj ich czy coś zjedzą
     });
@@ -820,7 +827,7 @@
       if (x.asker) set('verb', x.asker, c === 'DAT' ? '' : `with ${x.asker.t}`);      // Czego się boisz?
       else if (c === 'GEN' && h.many) set('many', h.many);
       else if (c === 'GEN' && x.denied) set(x.denied.how, x.denied.by, x.denied.how === 'none' ? 'none' : 'not any');
-      else if (c === 'GEN' && h.negated && h.asks.includes('ACC') && !h.ofNoun) set('not', h.verb, 'not any');      // Nie chcę kawy.
+      else if (c === 'GEN' && h.negated && h.asks.includes('ACC') && !gives(h.name) && !h.ofNoun) set('not', h.verb, 'not any');      // Nie chcę kawy.
       else if (c === 'GEN' && h.ofNoun && FRAME[h.name] !== 'kogoś czegoś') set('of');                              // but: uczyć siostrę matematyki
       else if (c !== 'ACC' && h.asks.includes(c)) set('verb', h.verb, c === 'DAT' ? '' : `after ${h.verb.t}`);
       else if (prev && prev.readings[0].pos === 'adj' && c !== 'ACC' && (ASKS[listedAs(words, i - 1, prev.readings[0])] || []).includes(c)) set('verb', prev, `after ${prev.t}`);      // pełen ludzi

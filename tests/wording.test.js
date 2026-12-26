@@ -139,6 +139,19 @@ test('a wish stands in the genitive', () => {
   fine(['Miłego dnia!', 'Dobry wieczór!', 'Miły wieczór.', 'Smaczny obiad!', 'Miłych snów!', 'Dobra zabawa!', 'Wesołych świąt!']);
 });
 
+test('two objects: whom it is for stands in the dative', () => {
+  pairs({
+    'Dałem siostrę kwiaty.': 'Dałem siostrze kwiaty.',
+    'Kupiłem moją mamę prezent.': 'Kupiłem mojej mamie prezent.',
+    'Kupiłem prezent mamę.': 'Kupiłem prezent mamie.',
+    'Powiedziałem mama prawdę.': 'Powiedziałem mamie prawdę.',
+    'Dał nauczycielkę kwiaty.': 'Dał nauczycielce kwiaty.',
+    'Nie dałem mu książkę.': 'Nie dałem mu książki.',
+  });
+  // my brother’s photo, your dictionary, and people who are the object themselves
+  fine(['Dałem brata zdjęcie do gazety.', 'Czy mogę pożyczyć pana słownik?', 'Oddałem córkę do przedszkola.', 'Pokazałem siostrę na zdjęciu.', 'Film jest warty uwagi.', 'To jest warte milion.']);
+});
+
 test('what you thank for, and to whom you give', () => {
   pairs({
     'Dziękuję za kawą.': 'Dziękuję za kawę.',

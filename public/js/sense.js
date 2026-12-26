@@ -79,7 +79,16 @@
 
   /* ── Words that do not change ── */
 
+  // film pt. „Ida”, konkurs pn. Moje miasto: a noun before it, and a name after it
+  const named = c => !!c.prev && best(c.prev).pos === 'noun' && !isTime(best(c.prev)) && !!c.words[c.i + 1] && /^\p{Lu}/u.test(c.words[c.i + 1].t);
+  const digit = x => !!x && /\d$/.test(x.gap || '');
   const SMALL = {
+    // Abbreviations that stand for two things
+    pt: c => (named(c) ? 'entitled (pod tytułem)' : ''),
+    pn: c => (named(c) ? 'called (pod nazwą)' : ''),
+    śr: c => (c.next && !c.x.had.gov && best(c.next).pos === 'noun' ? 'average (średni)' : ''),
+    pow: c => (is(c.prev, /^o$/) ? 'area (powierzchnia)' : digit(c.words[c.i + 1]) ? 'over (powyżej)' : ''),
+    ha: c => (digit(c.x) || (c.prev && counts(best(c.prev))) ? 'hectare (hektar)' : ''),
     // mów wolno: slowly; tu nie wolno palić: one is allowed, and nothing slow in it
     wolno(c) {
       if (!is(c.prev, /^nie$/) && c.clause.some(y => isVerb(best(y)) && !isInf(y) && !/^(było|będzie|byłoby)$/.test(t(y)))) return 'slowly';
@@ -447,7 +456,7 @@
     }).join(' ').replace(/^/, e.denied ? 'nie ' : '');
   }
   const sayings = map => Object.entries(map).forEach(([key, what]) => {
-    const words = key.replace(/,/g, '').split(' '), e = { ...entry(key.replace(/~/g, ''), what), words, commas: key.includes(',') };
+    const words = key.replace(/,/g, '').toLowerCase().split(' '), e = { ...entry(key.replace(/~/g, ''), what), words, commas: key.includes(',') };
     if (words[0][0] === '~') LOOSE.push(e); else by(SAID, words[0], e);
   });
   const compounds = map => Object.entries(map).forEach(([pl, en]) => { const words = PL.norm(pl).split(' '); by(NAMED, words[0], { pl, en, words, lemmas: null }); });

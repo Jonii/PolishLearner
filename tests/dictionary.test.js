@@ -27,6 +27,14 @@ test('dictionary words in pieces spell the word, and every prefix and root says 
   assert.ok(n > 3500, `only ${n} words come in pieces`);
 });
 
+test('two adjectives in one: each says what it means beside another', () => {
+  const m = w => PL.analyze(w).tokens[0].readings[0].m;
+  assert.equal(m('polsko-angielski'), 'Polish-English');
+  assert.equal(m('społeczno-kulturalne'), 'social and cultural');
+  assert.match(m('jasno-zielony'), /^light green \(properly one word: jasnozielony\)$/);
+  assert.equal(m('jasnozielony'), 'light green');
+});
+
 test('dictionary words are cut where they were put together', () => {
   assert.equal(cutOf('unieważnić'), 'u|nie|waż|n|i|ć');
   assert.equal(sensesOf('unieważnić'), 'make + not + weigh + (adjective) + make');

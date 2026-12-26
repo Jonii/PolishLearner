@@ -19,7 +19,7 @@ PL.groups('small', [
 
 PL.rules('small', 'SIGN', {
   'SIGN:order': { o: 20, f: 2, t: '*Nie dotykać*: an infinitive as an order',
-    x: 'A sign speaks to nobody in particular, so it gives its orders in the infinitive: *Pchać* (push), *Nie dotykać* (do not touch). With *nie* it is the imperfective, however short the act: *Nie parkować*. Without *nie*, what is to be done once is perfective (*Zapiąć pasy*), and what always holds, or is done by everybody who comes by, is imperfective (*Przechowywać w lodówce*, *Pchać*). Said to a person the bare infinitive is a bark; there it is *Proszę nie dotykać*.' },
+    x: 'A sign speaks to nobody in particular, so it gives its orders in the infinitive: *Pchać* (push), *Nie dotykać* (do not touch). With *nie* it is the imperfective, however short the act: *Nie parkować*. Without *nie*, what is to be done once is perfective (*Zapiąć pasy*), and what always holds, or is done by everybody who comes by, is mostly imperfective (*Przechowywać w lodówce*, *Pchać*). Said to a person the bare infinitive is a bark; there it is *Proszę nie dotykać*.' },
   'SIGN:ban': { o: 21, f: 2, wants: 'the noun made from the verb', t: '*Zakaz palenia*: a ban, and what is banned',
     x: '*zakaz* (a ban) takes the genitive, usually of a noun made from a verb: *palić → palenie → zakaz palenia*. Or the thing itself is declared forbidden, and the participle agrees with it: *palenie wzbronione*, *wstęp wzbroniony*. Whom it is meant for stands in the dative, often at the head: *Nieupoważnionym wstęp wzbroniony*. And two that look alike: *wstęp wzbroniony* keeps you out, *wstęp wolny* lets you in without a ticket.' },
   'SIGN:way': { o: 22, f: 2, t: '*Wjazd, objazd, przejście*: the prefix shows the way',
@@ -184,7 +184,7 @@ PL.items('SIGN:please', [
   ['zachować', 'Prosimy o {zachowanie} czystości.', 'Please keep this place clean.'],
   ['wyłączyć', 'Prosimy o {wyłączenie} silnika.', 'Please switch off your engine.'],
   ['palić', 'Zabrania się {palenia} w całym budynku.', 'Smoking is forbidden in the whole building.', { also: ['palić'] }],
-  ['wnosić', 'Zabrania się {wnoszenia} szkła na plażę.', 'No glass may be taken onto the beach.', { also: ['wnosić'] }],
+  ['wnosić', 'Zabrania się {wnoszenia} szkła na plażę.', 'No glass may be taken onto the beach.', { o: [['wnosić', 'After the infinitive the glass would stand in the accusative: *Zabrania się wnosić szkło*'], 'wnoszenie', 'wnoszeniem'] }],
   ['utrudnienie', 'Przepraszamy za {utrudnienia} w ruchu.', 'We apologise for the disruption to traffic.', { alt: ['utrudnienie'] }],
   ['paragon', 'Zwrot towaru tylko z {paragonem}.', 'Goods can be returned only with a receipt.'],
   ['bilet', 'Kierowca nie sprzedaje {biletów}.', 'The driver does not sell tickets.'],

@@ -52,8 +52,9 @@ TAGS = {'noun': 'subst', 'verb': VERB, 'adj': 'adj', 'adv': 'adv', 'num': 'num',
 SECOND = {'morel', 'pomarańcz', 'susz', 'col', 'kol'}
 # Men with a second plural, the one things have, that people use as much or more: chłopaki next to chłopacy, anioły next to
 # aniołowie. SGJP calls it "depreciative". With THINGS it is the accusative as well: urodziła bliźniaki.
-AS_THINGS = {'chłopak', 'anioł', 'diabeł', 'ziomek', 'głupek', 'gigant', 'mięczak', 'błazen', 'cham', 'dziad', 'chłop'}
-THINGS = {'android', 'klasyk', 'osobnik', 'bliźniak', 'wnuk'}
+AS_THINGS = {'chłopak', 'anioł', 'diabeł', 'ziom', 'ziomek', 'głupek', 'dupek', 'typek', 'gigant', 'mięczak', 'błazen', 'cham', 'dziad', 'chłop', 'nierób',
+             'obibok', 'snob', 'świr', 'skurwysyn', 'nastolatek'}
+THINGS = {'android', 'klasyk', 'osobnik', 'bliźniak', 'wnuk', 'wampir'}
 warnings = []
 
 
@@ -98,11 +99,15 @@ def pick(forms, limit=2, word='', share=0.08):
     own = [f for f, t, labels in forms if t.startswith('subst:pl:gen:f') and any('char' in l for l in labels) and f not in SECOND]
     if own and plain and re.search('^[^A-Z].*la$', word):
         return list(dict.fromkeys(own + plain))[:limit]
-    cand = list(dict.fromkeys(plain or [f for f, _, _ in forms]))
+    # niań before niani: both are marked, but only one of them as rare
+    cand = list(dict.fromkeys(plain or [f for f, _, labels in forms if not any('rzad' in l for l in labels)] or [f for f, _, _ in forms]))
     if not cand:
         return []
     cand.sort(key=lambda f: -fr(f))
     top = fr(cand[0])
+    # kopalni or kopalń, sukni or sukien: the second is heard less only because the first is half the singular as well
+    if own and re.search('^[^A-Z].*nia$', word) and fr(own[0]) > 0.02 * top:
+        return list(dict.fromkeys(cand[:1] + own))[:limit]
     return [f for i, f in enumerate(cand) if i == 0 or (fr(f) > share * top and i < limit)]
 
 

@@ -97,7 +97,7 @@ PL.little({
   dosyć: 'enough, quite', mnóstwo: 'loads of', zbyt: 'too', całkiem: 'quite', zupełnie: 'completely',
   poniżej: 'below', powyżej: 'above',
   serio: 'seriously', plus: 'plus', minus: 'minus',
-  któż: 'who on earth, whoever (literary)', gdzież: 'where on earth (literary)', niechaj: 'let, may (literary, for niech)', trza: 'one has to (countryside speech, for trzeba)',
+  któż: 'who on earth (literary)', gdzież: 'where on earth (literary)', niechaj: 'let, may (literary, for niech)', trza: 'one has to (folksy, for trzeba)',
   byleby: 'as long as; just so that', aniżeli: 'than (bookish, for niż)', ot: 'just (ot tak: just like that)', toż: 'but surely, why (it is …)',
   naraz: 'at once', piechotą: 'on foot', ciemno: 'dark, in the dark',
   tenże: 'the same, that very (formal)', tegoż: 'of that very (tenże)', temuż: 'to that very (tenże)', tymże: 'that very (tenże)', tejże: 'that very (tenże)',
@@ -108,17 +108,17 @@ PL.little({
   pewnie: 'probably, surely', chętnie: 'gladly', inaczej: 'differently', pół: 'half',
   // greetings and reactions
   cześć: 'hi; bye', dzięki: 'thanks', proszę: 'please; here you are', przepraszam: 'sorry, excuse me', dobranoc: 'good night', hej: 'hey', ojej: 'oh dear',
-  se: 'for oneself (informal, for sobie)', tyś: 'you (ty, with the ending of the verb: tyś był = ty byłeś)', myśmy: 'we (my, with the ending of the verb: myśmy byli = my byliśmy)', sir: 'sir (to an Englishman)',
+  se: 'for oneself (very informal for sobie; many call it a mistake)', tyś: 'you (ty, with the ending of the verb: tyś był = ty byłeś)', myśmy: 'we (my, with the ending of the verb: myśmy byli = my byliśmy)', sir: 'sir (to an Englishman)',
   hehe: 'ha ha', haha: 'ha ha', cha: 'ha', oj: 'oh; ouch', ej: 'hey', oh: 'oh', ach: 'oh, ah',
   aj: 'ouch; oh no', au: 'ouch', ha: 'ha', hm: 'hm', ba: 'indeed, what is more', hurra: 'hooray', łał: 'wow', phi: 'pooh', tfu: 'ugh (the sound of spitting)',
-  puk: 'knock (puk, puk: knock, knock)', bum: 'bang, boom', hop: 'hop, up you go', pozdro: 'cheers, bye (slang, for pozdrawiam)',
+  puk: 'knock (puk, puk: knock, knock)', bum: 'bang, boom', hop: 'hop, up you go', pozdro: 'cheers, bye (slang, for pozdrowienia)',
   // whose: before a noun; otherwise these are the pronouns her, him, them
   jej: 'her', jego: 'his', ich: 'their',
   // the verb's little companion
   się: 'oneself; each other',
   // shortened in writing, without a dot
   wg: 'according to (według)', nr: 'number (numer)', dr: 'doctor (doktor)', mln: 'million (milion)', mld: 'billion (miliard)',
-  zł: 'zloty (złoty)', gr: 'grosz', kg: 'kilo (kilogram)', km: 'kilometre (kilometr)', cm: 'centimetre (centymetr)', ml: 'millilitre (mililitr)', dag: 'ten grams (dekagram)',
+  zł: 'zloty (złoty)', gr: 'grosz', kg: 'kilo (kilogram)', dag: 'ten grams (dekagram)', g: 'gram', t: 'ton (tona)', km: 'kilometre (kilometr)', m: 'metre (metr)', cm: 'centimetre (centymetr)', mm: 'millimetre (milimetr)', l: 'litre (litr)', ml: 'millilitre (mililitr)', h: 'hour (godzina)',
   pkt: 'point (punkt)', mgr: 'M.A., M.Sc. (magister)', płk: 'colonel (pułkownik)', mjr: 'major', ww: 'the above-mentioned (wyżej wymieniony)',
   tv: 'TV', wc: 'toilet', wf: 'PE (wychowanie fizyczne)', bhp: 'health and safety at work (bezpieczeństwo i higiena pracy)', pesel: 'PESEL (the number every resident of Poland has)', nip: 'NIP (the tax number)',
 });
@@ -146,9 +146,9 @@ PL.fixed({
   'z daleka': 'from | far | from afar | daleki',
   'w ręku': 'in | hand | in one’s hand | ręka',
   'z bliska': 'from | near | from close up | bliski',
-  'z głupia frant': 'from | a silly | dandy | playing the innocent | głupi',
+  'z głupia frant': 'from | a silly | sly fellow | playing the innocent | głupi',
   'do pełna': 'up to | full | full (what you say at the petrol pump) | pełny',
-  'pół raza': 'half | time | half as much | raz',
+  'pół raza': 'half | time | half a time (dwa i pół raza: two and a half times) | raz',
   'półtora raza': 'one and a half | times | one and a half times | raz',
   'z dala': 'from | a distance | at a distance, away | dal',
   'w oddali': 'in | the distance | in the distance | daleki',

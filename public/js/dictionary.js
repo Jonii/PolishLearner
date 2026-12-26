@@ -223,6 +223,8 @@
   }
 
   // polsko-angielskiego: two adjectives side by side. The first ends in -o, the second is declined for both.
+  // Beside another adjective some have one of their meanings only: społeczno-kulturalny is no question of manners.
+  const BESIDE = { kulturalny: 'cultural', słowny: 'verbal', jasny: 'light', ciemny: 'dark' };
   function twofold(k) {
     const [, first, second] = /^(\p{L}{2,}o)-(\p{L}{3,})$/u.exec(k) || [];
     if (!first) return;
@@ -230,9 +232,9 @@
     const A = adjective(`${stem}y`) || adjective(`${stem}i`);
     meet(second);
     if (A) [...new Set((PL.FORM_INDEX[second] || []).map(x => x.lemma))].map(w => PL.LEX[w]).filter(B => B.pos === 'adj' && !B.hidden).forEach(B => {
-      const w = `${first}-${B.lemma}`, [a, b] = [A, B].map(L => PL.gloss1(L.m));
+      const w = `${first}-${B.lemma}`, [a, b] = [A, B].map(L => BESIDE[L.lemma] || PL.gloss1(L.m));
       if (PL.LEX[w]) return;
-      const m = /^(północ|połud)/.test(first) && /^(wsch|zach)/.test(B.lemma) ? `${a.replace(/ern$/, '')}-${b}` : /^\p{Lu}/u.test(a) && /^\p{Lu}/u.test(b) ? `${a}-${b}` : `${a} and ${b}`;
+      const m = /^(północ|połud)/.test(first) && /^(wsch|zach)/.test(B.lemma) ? `${a.replace(/ern$/, '')}-${b}` : /^\p{Lu}/u.test(a) && /^\p{Lu}/u.test(b) ? `${a}-${b}` : /^(jasn|ciemn)o$/.test(first) ? `${a} ${b} (properly one word: ${first}${B.lemma})` : `${a} and ${b}`;
       PL.adj(w, { vir: `${first}-${B.forms['v.NOM'][0]}`, m, extra: true });
       ROW[w] = { w, m, p: { kind: 'a' }, from: B.lemma, seg: `${stem}|-o--|${B.lemma}`, says: `${a}||${b}`, rule: 'CMP:compound' };
       PL.indexForms(PL.LEX[w]);

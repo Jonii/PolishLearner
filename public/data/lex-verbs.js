@@ -204,6 +204,8 @@ PL.verb('pokazywać', { m: 'to show (impf.)', asp: 'impf', pair: 'pokazać', cls
 
 PL.verb('dawać', { m: 'to give (impf.)', asp: 'impf', pair: 'dać', cls: 'v-aje',
   pres: 'daję dajesz daje dajemy dajecie dają', past: 'dawał dawała dawało dawali dawały', imp: 'dawaj dawajmy dawajcie' });
+// Its perfective zdać is to pass: here the two do not mean the same
+PL.verb('zdawać', { from: ['z', 'dawać'], m: 'to take (an exam); to hand over; (się) to seem', asp: 'impf', cls: 'v-aje' });
 PL.verb('wstawać', { m: 'to get up (impf.)', asp: 'impf', pair: 'wstać', cls: 'v-aje',
   pres: 'wstaję wstajesz wstaje wstajemy wstajecie wstają', past: 'wstawał wstawała wstawało wstawali wstawały', imp: 'wstawaj wstawajmy wstawajcie' });
 PL.verb('sprzedawać', { m: 'to sell (impf.)', asp: 'impf', pair: 'sprzedać', cls: 'v-aje',
