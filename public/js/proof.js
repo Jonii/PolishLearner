@@ -8,6 +8,7 @@
    whose forms all fail what its neighbours ask for is a mistake:
      case     sklep after do, praca after szukać, czas after nie mam
      agree    nowy before książka
+     which    który after książka, którego widziałem after film
      person   idzie after ja, poszedł after Ania
      count    koty after pięć, dwa before siostry, czekały after pięć osób
      sound    w wtorek for we wtorek
@@ -352,6 +353,12 @@
     return WANTS_SIE.test(w) && (w !== 'czy' || before.anew) ? 'odd' : 'stiff';      // Pracujesz czy uczysz się?
   }
 
+  // książka, który mi dałaś; film, którego widziałem
+  function which(x, i, words) {
+    const f = PL.misfit(words, i);
+    return f && { kind: 'which', by: f.noun.t, now: f.now, rule: 'SEN:ktory', why: f.want ? `It stands for *${f.noun.t}*, which is ${PL.ADJ_SLOT_WORDS[f.want]}` : `It stands for *${f.noun.t}*, and *${f.V.t}* wants the ${CASE_NAME[f.case]} here` };
+  }
+
   function place(x, i, words) {
     if (norm(x.t) !== 'się' || !i) return null;
     if (norm(words[i - 1].t) === 'nie' && !x.breaks && words[i + 1] && !words[i + 1].breaks && is.finite(words[i + 1].readings[0])) return { kind: 'place', now: [], why: '*się* never comes straight after *nie*: it goes before it, or after the verb', rule: null };
@@ -381,7 +388,7 @@
     const words = text.tokens.filter(x => x.readings);
     return words.map((x, i) => {
       if (x.digits) return null;      // 10 lat: what the number asks for is not in the words
-      const f = letter(x) || sound(x, i, words) || person(x, i, words) || afterPreposition(x, i, words) || matching(x, i, words) || counted(x, i, words) || few(x, i, words) || countedSubject(x, i, words) || adjective(x, i, words) || afterVerb(x, i, words) || place(x, i, words);
+      const f = letter(x) || sound(x, i, words) || person(x, i, words) || afterPreposition(x, i, words) || matching(x, i, words) || counted(x, i, words) || few(x, i, words) || countedSubject(x, i, words) || adjective(x, i, words) || afterVerb(x, i, words) || which(x, i, words) || place(x, i, words);
       if (!f) return null;
       const y = f.x || x;
       return { now: f.now || [...new Set(f.want.flatMap(c => inCase(y, c, next(words, words.indexOf(y)) ? words[words.indexOf(y) + 1] : null)))], ...f, x: y };

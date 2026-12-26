@@ -28,7 +28,7 @@
   const isInf = x => best(x).key === 'inf';
   const person = x => (/^(?:pres|past|fut|cond|imp)\.(\d)(sg|pl)/.exec(best(x).key || '') || ['', '', '']).slice(1).join('');
   const more = x => !!x && (!!(PL.LEX[lemma(x)] || {}).compOf || is(x, /^(lepiej|gorzej|więcej|mniej|bardziej|dalej|dłużej|później|wcześniej|szybciej|wolniej|częściej|łatwiej|trudniej|taniej|drożej|wyżej|niżej|bliżej|ciszej|głośniej)$/));
-  const most = x => !!x && (!!(PL.LEX[lemma(x)] || {}).supOf || is(x, /^naj.*ej$/));
+  const most = x => !!x && (!!(PL.LEX[lemma(x)] || {}).supOf || /^naj.*(szy|ej)$/.test(lemma(x)));
 
   // The words around word i: its neighbours, unless a comma or a new clause lies between; the clause it stands in; and
   // the whole sentence.
@@ -72,6 +72,12 @@
   /* ── Words that do not change ── */
 
   const SMALL = {
+    // mów wolno: slowly; tu nie wolno palić: one is allowed, and nothing slow in it
+    wolno(c) {
+      if (c.clause.some(y => isVerb(best(y)) && !isInf(y) && !/^(było|będzie|byłoby)$/.test(t(y)))) return 'slowly';
+      c.r.whole = true;
+      return 'one is allowed';
+    },
     tak: c => (c.next ? 'so' : c.prev && !is(c.prev, /^(że|chyba|pewnie|raczej|może|i|albo|czy)$/) ? 'like this' : 'yes'),
     nie: c => (!c.prev && !c.next ? 'no' : ''),
     czy(c) {

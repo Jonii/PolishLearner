@@ -325,7 +325,7 @@
   function compileRead(rule, d) {
     addItem({
       type: 'read', fmt: 'choice', rule, word: d.s, a: d.a, alt: [], opts: d.o.map(x => x[0]),
-      whyNot: Object.fromEntries(d.o.map(([en, pl]) => [en, `That is *${pl}*.`])),
+      whyNot: Object.fromEntries(d.o.map(([en, pl]) => [en, `That is *${pl.replace(/\.$/, '')}*${/[?!]$/.test(pl) ? '' : '.'}`])),
       tr: d.t || '', note: d.n || '', q: d.q || 'What does it say?', hand: true,
     });
   }
@@ -384,6 +384,10 @@
     if (!cs && (L.pos !== 'verb' || /^(p[pa]|vn)\./.test(keys[0])) && keys.length > 1 && (it.pre || it.post)) return cellInSentence(it, L.lemma) || keys[0];
     const num = it.num || PL.RULES[it.rule].num;
     const fits = keys.filter(k => (!cs || k.split('.').pop() === cs) && (!num || k.startsWith(`${num}.`)));
+    if (fits.length > 1 && L.pos === 'adj' && (it.pre || it.post)) {      // dzięki temu, że: masculine or neuter?
+      const here = cellInSentence(it, L.lemma);
+      if (fits.includes(here)) return here;
+    }
     return fits[0] || keys[0] || null;
   }
 
@@ -395,7 +399,7 @@
   // The card's word as the reader sees it among its neighbours.
   function tokenOf(it) {
     let at = 0;
-    return PL.analyze(`${it.pre}${wordOf(it)}${it.post}`).tokens.find(t => { const hit = at >= it.pre.length; at += t.t.length + (t.dot || '').length; return hit && t.readings; });
+    return PL.analyze(`${it.pre}${wordOf(it)}${it.post}`).tokens.find((t, i) => { const hit = at >= it.pre.length; at += t.t.length + (t.dot || '').length; if (hit && t.readings) t.at = i; return hit && t.readings; });
   }
 
   // żebyś przyszedł, będzie grał: the word before the -ł form says who and when.
@@ -403,6 +407,16 @@
   function movedIn(it) {
     if (!SAYS_WHEN.test(it.pre || '') || !/^past\./.test(cellOf(it) || '')) return null;
     return (tokenOf(it) || {}).moved || null;
+  }
+
+  // What joins this word to another, for a card about that: { rule, why, to, stands } (see joints.js), or null.
+  function jointIn(it) {
+    if (it.type !== 'cloze' || !/^SEN:/.test(it.rule)) return null;
+    const x = tokenOf(it);
+    if (!x) return null;
+    if (x.joint && x.joint.rule === it.rule) return { ...x.joint, stands: x.stands };
+    const all = PL.analyze(`${it.pre}${wordOf(it)}${it.post}`).tokens, y = all.find(z => z.joint && z.joint.rule === it.rule && z.joint.to.some(w => all.indexOf(w) === x.at));
+    return y ? { ...y.joint } : null;
   }
 
   // What the case ending stands for in this sentence: "after do", or the rule's own gloss.
@@ -423,7 +437,9 @@
     const [, before = '', w, after = ''] = /^((?:się|sobie) (?:nie )?|byle )?(.+?)( (?:się|sobie))?$/.exec(form);
     const rule = PL.RULES[it.rule];
     const aside = t => (t ? [{ t, r: 'aside', g: t === 'byle ' ? PL.AFFIX.byle : rule.about && /się/.test(t) ? it.sie || rule.eg : '' }] : []);
-    return aside(before).concat(PL.parts(w, { lemma: lemmaOf(it), key: it.ipf ? null : cellOf(it), eg: rule.about ? '' : endingSense(it), moved: movedIn(it) }), aside(after));
+    const here = /^SEN:(ktory|swoj|to-ze)$/.test(it.rule) && tokenOf(it), root = here && here.root;      // whose, his own, that
+    const parts = PL.parts(w, { lemma: lemmaOf(it), key: it.ipf ? null : cellOf(it), eg: rule.about ? '' : endingSense(it), moved: movedIn(it) });
+    return aside(before).concat(root ? parts.map(p => (p.r === 'root' ? { ...p, g: root } : p)) : parts, aside(after));
   }
 
   // A meaning short enough to stand under a word: 'to go (on foot), walk — now' → 'to go (on foot)'.
@@ -768,6 +784,6 @@
   Object.assign(PL, {
     compile, ITEMS, ITEM, BY_RULE, FORM_INDEX, NEST, MEMBER, indexForms,
     patternFor, formsOf, keysOf, lemmasOf, derivesFrom, parseBlank, nontrivial, meaningOf,
-    caseOf, cellOf, wordOf, tells, cardParts, movedIn, brief, addOwn, dropOwn, clearOwn,
+    caseOf, cellOf, wordOf, tells, cardParts, movedIn, jointIn, brief, addOwn, dropOwn, clearOwn,
   });
 })();

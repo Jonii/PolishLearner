@@ -78,6 +78,7 @@ PL.idioms({
 /* ── Pictures that stand still ── */
 
 PL.sayings({
+  'chcąc nie chcąc': 'like it or not',
   'bułka z masłem': ['something very easy', 'a roll with butter', '_helppo nakki_, an easy sausage.'],
   'musztarda po obiedzie': ['something that comes too late', 'mustard after dinner'],
   'raz na ruski rok': ['hardly ever', 'once in a Russian year'],

@@ -2,12 +2,13 @@
    why.js — Which of the site's rules is at work in a word of a text
 
      const text = PL.analyze('Nie mam czasu.');
-     PL.whyOf(text.tokens[4])   → { form: 'GEN:negation', make: null, word: null }
+     PL.whyOf(text.tokens[4])   → { form: 'GEN:negation', make: null, word: null, joint: null }
      PL.rulesAt(text)           → [{ rule, words: ['czasu'] }, …]
 
    form   what asked for this form: the negated verb, the preposition …
    make   how the form is made, where that has a rule of its own (plurals)
    word   how the word itself is built: its prefix or suffix
+   joint  what it holds together: który, żeby, swój … (joints.js)
 
    This is what ties any Polish the learner brings to what they are
    practising here.
@@ -94,7 +95,7 @@
     if (t === 'imp') return who !== '2sg' ? 'IMP:pl' : isListed('IMP:irr', L) ? 'IMP:irr' : 'IMP:sg';
     if (t === 'past') return isListed('PAST:irr', L) ? 'PAST:irr' : /pl$/.test(who) ? 'PAST:pl' : /eć$/.test(L.lemma) ? 'PAST:e-a' : 'PAST:sg';
     if (t === 'pres') return L.now ? null : L.asp === 'pf' ? 'FUT:pf' : presentRule(L);
-    return { pp: 'PART:ny', pa: 'PART:acy', ap: 'PART:acy', vn: 'NOM:vn', imps: 'PAST:no' }[t] || null;
+    return { pp: 'PART:ny', pa: 'PART:acy', ap: 'SEN:ac', vn: 'NOM:vn', imps: 'PAST:no' }[t] || null;
   }
 
   /* ── How the word is built ── */
@@ -134,10 +135,10 @@
   /* ── One word, and a whole text ── */
 
   // będzie grał, żebyś zagrał, gdybym zagrał: the -ł form belongs to the word before it.
-  const NO_PAST = [[/^będ/, 'FUT:bede'], [/^ż?eby|^aby/, 'SEN:zeby'], [/^gdyby/, 'SEN:gdyby']];
+  const NO_PAST = [[/^będ/, 'FUT:bede'], [/^ż?eby|^aby/, 'SEN:zeby'], [/^gdyby|^jakby/, 'SEN:gdyby'], [/^by/, 'COND:by']];
 
   function whyOf(x) {
-    const r = x.readings && x.readings[0], out = { form: null, make: null, word: null };
+    const r = x.readings && x.readings[0], out = { form: null, make: null, word: null, joint: x.joint ? x.joint.rule : null };
     if (!r || !r.sure || r.kind === 'prep') return out;
     const L = PL.LEX[bare(r.word)], key = r.key;
     out.word = r.fixed ? null : r.does || wordRule(r, x.sie || !PL.LEX[r.word]);
@@ -145,6 +146,7 @@
     const cell = r.slot || key, c = cell.split('.').pop();
     if (r.pos === 'verb') out.form = x.moved ? (NO_PAST.find(([before]) => before.test(x.after)) || [])[1] : verbRule(L, key);
     else if (/^(pp|pa|ap|vn|imps)/.test(key)) { out.form = c in PL.CASE_NAME && r.pos === 'noun' ? caseRule(x, r, c) : null; out.word = verbRule(L, key.split('.')[0]); }
+    else if (x.stands || (x.joint && x.joint.rule === 'SEN:to-ze')) out.form = c === 'ACC' && /ego$/i.test(x.t) ? 'ACC:anim' : caseRule(x, r, c);      // który: its case comes from its own half
     else if (r.pos === 'adj') out.form = L.compOf || L.supOf ? 'ADJ:comp' : key === 'po' ? 'ADV:po' : cell === 'v.NOM' ? 'ADJ:virile' : 'ADJ:agree';
     else if (L.lemma === 'siebie') out.form = 'PRON:sie';
     else if (L.pos === 'pron' && /^(on|ona|ono|oni|one)$/.test(L.lemma) && c !== 'NOM') out.form = /^n/i.test(x.t) ? 'PRON:n-forms' : 'PRON:short';
@@ -181,7 +183,7 @@
     if (x.asked === 'verb') { const v = words.find(y => y.t === x.after); return `*${v ? dictionaryForm(v) : x.after}* wants the ${name}`; }
     if (x.moved) return `*${x.after}* says when and who, and wants the form in *-ł*`;
     if (r.pos === 'verb') return r.key === 'inf' ? '' : PL.formSense(L, r.key) || '';
-    if (r.pos === 'adj') {
+    if (r.pos === 'adj' && !x.stands && !(x.joint && x.joint.rule === 'SEN:to-ze')) {
       // the noun it took its form from: the one beside it
       const i = words.indexOf(x), noun = [words[i + 1], words[i - 1], words[i + 2]].find(y => y && y.readings[0].pos === 'noun' && caseOf(y.readings[0]) === c);
       return noun ? `It takes its form from *${noun.t}*` : '';
@@ -189,13 +191,20 @@
     return (rule && rule.why) || '';
   }
 
+  // kobieta … której: both ends of a joint, in the order of the text
+  function tied(text, x) {
+    const at = [x, ...x.joint.to].map(y => text.tokens.indexOf(y)).sort((a, b) => a - b);
+    return at.map((i, k) => (k ? (at[k - 1] === i - 2 && text.tokens[i - 1].t === ' ' ? ' ' : ' … ') : '') + text.tokens[i].t).join('');
+  }
+
   // Every rule at work in a text, with the words that show it.
   function rulesAt(text) {
     const by = {};
     text.tokens.filter(x => x.readings).forEach(x => {
       Object.values(whyOf(x)).filter(Boolean).forEach(id => {
-        const e = by[id] = by[id] || { rule: PL.RULES[id], words: [] }, r = x.readings[0], shown = r.does === id && r.beside ? `${r.beside} ${x.t}` : x.t;
-        if (!e.words.includes(shown)) e.words.push(shown);
+        const e = by[id] = by[id] || { rule: PL.RULES[id], words: [] }, r = x.readings[0];
+        const shown = x.joint && x.joint.rule === id ? tied(text, x) : r.does === id && r.beside ? `${r.beside} ${x.t}` : x.t;
+        if (!e.words.some(w => w === shown || w.split(' ').includes(shown))) e.words.push(shown);
       });
     });
     return Object.values(by);

@@ -50,14 +50,18 @@ const UI = (() => {
   const cite = w => (PL.LEX[w] && PL.LEX[w].bound ? `-${w}` : w);
   const link = (w, html) => `<a class="wl" href="${wordHref(w)}">${html || `<span lang="pl">${esc(cite(w))}</span>`}</a>`;
 
-  // A sentence with something in place of its blank.
-  const sentence = (it, middle) => `${nl(it.pre)}${middle}${nl(it.post)}`;
+  // A sentence with something in place of its blank. The comma after it must not start the next line.
+  function sentence(it, middle) {
+    const [, tail, post] = /^([.,;:!?…”)]*)([^]*)$/.exec(it.post || '');
+    return `${nl(it.pre)}${tail ? `<span class="tight">${middle}${esc(tail)}</span>` : middle}${nl(post)}`;
+  }
 
   /* ── A text, word by word ── */
 
   // One short meaning for a word of a text (its parts have their own); said: the text in English, if it is known.
   function meaning(x, said) {
     const r = x.readings[0];
+    if (x.root) return x.root;      // whose, his own (joints.js)
     if (r.kind === 'guess' || r.kind === 'prefixed') return '';
     if (r.kind === 'claude') return r.m;
     const L = PL.LEX[(r.word || '').replace(/ się$/, '')];

@@ -1,0 +1,79 @@
+// How a sentence hangs together: who a który stands for, what stands in for a whole sentence, whose swój is (joints.js).
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { PL } = require('../tools/load').content();
+
+const read = text => PL.analyze(text).tokens.filter(x => x.readings);
+const cell = x => { const r = x.readings[0]; return r.slot || r.key || r.kind; };
+const word = (text, w) => read(text).find(x => PL.norm(x.t) === PL.norm(w));
+const lines = list => list.join('\n');
+
+test('który: which noun it stands for, and the form its own half asks for', () => {
+  const cases = [
+    ['To jest ta kobieta, która mieszka obok.', 'która', 'f.NOM', 'kobieta'],
+    ['Gdzie jest książka, którą czytałam?', 'którą', 'f.ACC', 'książka'],
+    ['To jest film, o którym ci mówiłem.', 'którym', 'm.LOC', 'film'],
+    ['Ludzie, którzy tu mieszkają, są bardzo mili.', 'którzy', 'v.NOM', 'Ludzie'],
+    ['Mam przyjaciela, którego znam od dziecka.', 'którego', 'm.ACC', 'przyjaciela'],
+    ['Książki, których szukasz, stoją na półce.', 'których', 'p.GEN', 'Książki'],
+    ['Kobieta, której pomogliśmy, przyniosła nam ciasto.', 'której', 'f.DAT', 'Kobieta'],
+    ['Dzieci, które bawią się na podwórku, chodzą do szkoły.', 'które', 'p.NOM', 'Dzieci'],
+    ['Pożar, z powodu którego zamknięto drogę, już ugaszono.', 'którego', 'm.GEN', 'Pożar'],
+  ];
+  assert.equal(lines(cases.map(([s, w]) => { const x = word(s, w); return `${w} ${cell(x)} ${x.stands ? x.stands.to.map(y => y.t).join('+') : '-'}`; })), lines(cases.map(([, w, c, to]) => `${w} ${c} ${to}`)));
+});
+
+test('który says whose, and says so in the row under the word', () => {
+  const x = word('Kobieta, której syn gra w piłkę, mieszka obok nas.', 'której');
+  assert.equal(x.stands.whose.t, 'syn');
+  assert.equal(cell(x), 'f.GEN');
+  assert.equal(x.root, 'whose');
+  assert.match(x.joint.why, /\*Kobieta\*.*whose \*syn\*/);
+});
+
+test('a question with który stands for nothing', () => {
+  ['Który chcesz?', 'Nie wiem, który wybrać.', 'O której przyjdziesz?', 'Powiedz mi, która jest godzina.'].forEach(s => assert.ok(!read(s).some(x => x.stands), s));
+});
+
+test('swój points back to the subject', () => {
+  const owner = (s, w) => { const j = word(s, w).joint; return j ? j.why : ''; };
+  assert.match(owner('Marek bardzo kocha swoją żonę.', 'swoją'), /\*Marek\*.*“his”/);
+  assert.match(owner('Anna mieszka ze swoim bratem.', 'swoim'), /\*Anna\*.*“her”/);
+  assert.match(owner('Zadzwoń do swoich rodziców.', 'swoich'), /“your”/);
+  assert.match(owner('Nie mogę znaleźć swoich okularów.', 'swoich'), /“my”/);
+});
+
+test('each joint names its rule', () => {
+  const rule = (s, w) => { const x = word(s, w); return x.joint ? x.joint.rule : '-'; };
+  const cases = [
+    ['Zależy mi na tym, żebyś był szczęśliwy.', 'tym', 'SEN:to-ze'], ['Chcę, żebyś został z nami.', 'żebyś', 'SEN:zeby'], ['Chcę już wyjść.', 'wyjść', 'SEN:zeby'],
+    ['Powiedziała, że jest zmęczona.', 'jest', 'SEN:said'], ['Niech pani usiądzie.', 'Niech', 'SEN:niech'], ['Trzeba kupić mleko.', 'Trzeba', 'SEN:trzeba'], ['Tu nie wolno palić.', 'wolno', 'SEN:trzeba'],
+    ['Marek jest starszy od brata.', 'od', 'SEN:than'], ['Im dłużej czekam, tym bardziej się denerwuję.', 'Im', 'SEN:than'], ['Ten list został napisany w nocy.', 'napisany', 'SEN:passive'],
+    ['Mam dużo do zrobienia.', 'zrobienia', 'SEN:vn'], ['Gotowanie zupy trwa godzinę.', 'zupy', 'SEN:vn'], ['Zadzwonię, kiedy znajdę klucze.', 'znajdę', 'SEN:when'],
+    ['Gdybym miał czas, poszedłbym z wami.', 'Gdybym', 'SEN:gdyby'], ['Obiad ugotowała babcia.', 'babcia', 'SEN:order'],
+  ];
+  const got = cases.map(([s, w, want]) => { const all = read(s).filter(x => x.joint).map(x => `${x.t}:${x.joint.rule}`); return `${s} ${w} ${rule(s, w) === want || all.some(j => j.endsWith(want)) ? want : all.join() || '-'}`; });
+  assert.equal(lines(got), lines(cases.map(([s, w, want]) => `${s} ${w} ${want}`)));
+});
+
+test('the object may come first', () => {
+  const [obiad, , babcia] = read('Obiad ugotowała babcia.');
+  assert.deepEqual([cell(obiad), cell(babcia)], ['sg.ACC', 'sg.NOM']);
+});
+
+test('the proofreader: a który that agrees with no noun, or has the wrong case', () => {
+  const found = s => PL.proof(PL.analyze(s)).map(f => `${f.kind} ${f.x.t} → ${f.now}`).join();
+  assert.equal(found('To jest film, która mi się podoba.'), 'which która → który');
+  assert.match(found('Kobieta, który mieszka obok, jest miła.'), /^which który → która/);
+  assert.match(found('To jest film, którego widziałem wczoraj.'), /^which którego → który/);
+  ['To jest film, który widziałem wczoraj.', 'Nie wiem, której szukasz.', 'Mam znajomego, z którym gram w szachy.', 'Nie miało znaczenia, który wybrał.'].forEach(s => assert.equal(found(s), '', s));
+});
+
+test('a card of the section can say what its word is tied to', () => {
+  const cards = PL.ITEMS.filter(it => /^SEN:/.test(it.rule) && it.type === 'cloze'), without = cards.filter(it => !PL.jointIn(it));
+  assert.ok(cards.length > 120 && without.length < cards.length / 12, `${without.length} of ${cards.length}: ${without.map(it => it.pre + it.a + it.post).join(' | ')}`);
+  cards.filter(it => it.rule === 'SEN:ktory').forEach(it => assert.ok(PL.jointIn(it).stands.to.length, it.id));
+  cards.forEach(it => { const j = PL.jointIn(it); if (j) assert.ok(!/undefined|null|NaN|\*\*|\.$/.test(j.why), j.why); });
+});

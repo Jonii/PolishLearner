@@ -230,11 +230,12 @@
   function markClauses(words) {
     const verb = x => x.readings.some(r => finite(r) || r.key === 'inf');
     const which = x => x.readings.some(r => r.word === 'który'), noun = x => x.readings.some(r => r.pos === 'noun');
+    const behind = (list, at) => at > 1 && list[at - 2].breaks && list[at - 2].readings[0].kind === 'prep';      // …, z powodu którego
     let said = false;      // a verb since the clause began
     words.forEach((x, i) => {
       if (x.breaks) said = false;
       const at = i > 0 && !x.breaks && words[i - 1].readings[0].kind === 'prep' ? i - 1 : i, prev = words[at - 1];
-      if ((said || (prev && which(x) && noun(prev))) && prev && !words[at].breaks && (OPENS.test(PL.norm(x.t)) || x.readings.some(r => /^(kto|co|jaki|który|czyj)$/.test(r.word || '')))) {
+      if ((said || (prev && which(x) && noun(prev) && !behind(words, at))) && prev && !words[at].breaks && (OPENS.test(PL.norm(x.t)) || x.readings.some(r => /^(kto|co|jaki|który|czyj)$/.test(r.word || '')))) {
         let j = i + 1;
         while (j < words.length && !words[j].breaks && !verb(words[j])) j++;
         if (j < words.length && !words[j].breaks) { words[at].breaks = true; said = false; }
@@ -400,6 +401,7 @@
         if (prev && TOGETHER[`${PL.norm(prev.t)} ${k}`] === r.word) s += 3;                                              // na liście: the list, not a letter
         if (r.word === 'były' && x.soleVerb) s -= 8;                       // "was", unless another verb leaves room for "former"
         if (r.kind === 'prep') s += nextUp ? 0.5 : -2;
+        if (r.key === 'inf' && verb && !gov && !object && WITH_INF.test(verb.readings[0].word || '')) s += 5;      // chcę wyjść: no exits
         if (r.key === 'po') s += prev && PL.norm(prev.t) === 'po' ? 6 : -6;
         r.score = s;
       });
@@ -443,6 +445,7 @@
     });
   }
 
+  const WITH_INF = /^(chcieć|móc|musieć|powinien|woleć|umieć|potrafić|lubić|zamierzać|próbować|spróbować|zacząć|zaczynać|przestać|przestawać|zdążyć|pozwolić|kazać|bać)$/;
   const TELLS = /^(donosić|donieść|podawać|podać|twierdzić|mówić|pisać|informować|poinformować|pokazywać|wskazywać|wynikać|zauważyć|przewidywać|głosić|uczyć)$/;
 
   // After a verb that takes no object comes its subject: ustał wiatr, ułamał mi się ząb, stoi pięć książek. So it does in
@@ -834,6 +837,7 @@
   // The parts of a word in this reading, each with its meaning here.
   function partsOf(x, r = x.readings[0]) {
     if (r.parts) return r.parts;
+    if (r.whole) return [{ t: x.t, r: 'root', g: PL.gloss1(r.m) }];      // wolno: one is allowed, and nothing slow in it
     if (r.typed) {      // the same number of letters, so the cuts fall in the same places
       let i = 0;
       return partsOf({ ...x, t: r.typed }, { ...r, typed: null }).map(p => { i += p.t.length; return { ...p, t: x.t.slice(i - p.t.length, i) }; });

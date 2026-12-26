@@ -15,7 +15,7 @@
    Both are called by analyze(). Nothing is said where it is not clear.
 
    Depends on: PL (core.js, analyze.js, sense.js)
-   Adds to PL: relate(), joints()
+   Adds to PL: relate(), joints(), misfit()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -86,8 +86,48 @@
     return !g || g === want;
   }
 
+  const SEES = /^(znać|poznać|widzieć|zobaczyć|lubić|kochać|spotkać|spotykać|pamiętać|słyszeć|mieć|czytać|przeczytać|jeść|zjeść|pić|oglądać|obejrzeć|znaleźć|zgubić)$/;
   const HOLDS = /^(to|tego|temu|tym)$/, FOR = /^(że|czy|co|kto|jak|gdzie|kiedy|ile|dlaczego|skąd|dokąd|czego|czemu|czym|kogo|komu|kim|(że|a)by(m|ś|śmy|ście)?)$/;
-  const KNOWS = /^(wiedzieć|(za|s)?pytać|(po)?wiedzieć|sprawdz(ić|ać)|(z)?decydować|wybrać|wybierać|zgadnąć|zgadywać|(za)?pamiętać|pokazać|ciekaw(y)?)$/;
+  const KNOWS = /^(wiedzieć|wskazać|spytać|zapytać|(za|s)?pytać|(po)?wiedzieć|sprawdz(ić|ać)|(z)?decydować|wybrać|wybierać|zgadnąć|zgadywać|(za)?pamiętać|pokazać|ciekaw(y)?)$/;
+
+  // Where the half with który begins: at the word itself, its preposition, or: …, z powodu którego. -1: it asks a question.
+  function opening(words, i) {
+    const x = words[i], prep = y => y && best(y).kind === 'prep';
+    const far = !x.breaks && i > 1 && !words[i - 1].breaks && isNoun(words[i - 1]) && prep(words[i - 2]), at = far ? i - 2 : !x.breaks && i && prep(words[i - 1]) ? i - 1 : i;
+    return at && words[at].breaks && !words[at].anew && !(x.with && isNoun(x.with) && !(far && x.with === words[i - 1])) ? at : -1;
+  }
+
+  // Its own half of the sentence: the words after it, their verb, and what that verb asks for.
+  function halfOf(words, i) {
+    const end = words.findIndex((y, k) => k > i && y.breaks), rest = words.slice(i + 1, end < 0 ? undefined : end);
+    const V = rest.find(y => finite(best(y)) || best(y).key === 'imps') || rest.find(isInf), G = V && (rest.slice(rest.indexOf(V)).find(isInf) || V);      // którą chcę kupić
+    const w = V ? lemma(G) : '', own = V && G === V && rest.some(y => t(y) === 'się') ? `${w} się` : w;
+    const asks = V ? PL.asksOf(own).length ? PL.asksOf(own) : PL.asksOf(w) : [];
+    const denied = !!V && [V, G].some(y => t(words[words.indexOf(y) - 1]) === 'nie'), takes = !!V && !!w && PL.takesObject(w) && own === w;
+    const free = rest.filter(y => !y.had.gov && (isNoun(y) || best(y).pos === 'pron' || (best(y).word === 'ten' && !y.with))), object = free.find(y => caseOf(best(y)) === (denied ? 'GEN' : 'ACC') && y !== rest[0]);
+    const n = rest.find((y, k) => isNoun(y) && rest.slice(0, k).every(isAdj));
+    const other = free.find(y => caseOf(best(y)) === 'NOM' && !y.readings.some(r => r.word === best(y).word && caseOf(r) === 'ACC'));      // somebody else is the subject
+    return { rest, V, G, asks, denied, takes, object, n, other };
+  }
+
+  // The case który has there. `has`: which ones its form can be. sure: no other would do.
+  function job(x, { rest, V, asks, denied, takes, object, n, other }, want, has) {
+    const gov = x.had.gov, nCase = n && caseOf(best(n));
+    // Kobieta, której syn …; człowiek, o którego synu mówiłem: whose
+    let whose = null;
+    if (n && has('GEN')) {
+      if (gov) whose = gov.cases.includes(nCase) && (nCase === 'GEN' || !gov.cases.some(has)) ? n : null;
+      else if (nCase === 'DAT' && !asks.includes('DAT')) whose = null;      // rzeczy, których kotom nie wolno
+      else whose = asks.includes('GEN') || (denied && takes && !object) || (has('ACC') && takes && !object) || (has('DAT') && asks.includes('DAT')) ? null : n;
+    }
+    if (whose) return { c: 'GEN', whose };
+    if (gov) return { c: gov.cases.find(k => gov.own.includes(k) && has(k)) || gov.cases.find(k => caseOf(best(x)) === k && has(k)) || gov.cases.find(has) };
+    const does = V && couldDo(V, want), asked = ['DAT', 'INS', 'GEN'].find(k => asks.includes(k) && has(k));
+    if (asked && !(has('NOM') && does)) return { c: asked, sure: !takes && !does };
+    if (has('NOM') && (!V || (does && !(other && takes && !object && has('ACC'))))) return { c: 'NOM' };
+    if (denied && takes && has('GEN')) return { c: 'GEN', sure: !object && !does };
+    return { c: ['ACC', 'DAT', 'GEN', 'NOM', 'INS', 'LOC'].find(has), sure: takes && !object && !does && !denied };      // osoba, której dałem słownik
+  }
 
   function relate(words) {
     // zależy od tego, czy …: what it stands in for has no gender, so it is neuter
@@ -100,40 +140,53 @@
     words.forEach((x, i) => {
       const mine = x.readings.filter(r => r.word === 'który');
       if (!mine.length) return;
-      const at = i > 0 && !x.breaks && best(words[i - 1]).kind === 'prep' ? i - 1 : i;
-      if (!at || !words[at].breaks || words[at].anew || (x.with && isNoun(x.with))) return;      // Który autobus …?, and: nie wiem, która sukienka
+      const at = opening(words, i);
+      if (at < 0) return;      // Który autobus …?, and: nie wiem, która sukienka
       const before = words.slice(0, at), from = before.length - 1 - [...before].reverse().findIndex(y => y.anew);
       if (isVerb(best(words[at - 1])) && before.slice(from).some(y => isVerb(best(y)) && KNOWS.test(lemma(y)))) return;      // Nie wiem, który wybrać.
-      const end = words.findIndex((y, k) => k > i && y.breaks), rest = words.slice(i + 1, end < 0 ? undefined : end);
-      const V = rest.find(y => finite(best(y)) || best(y).key === 'imps') || rest.find(isInf), found = nounFor(mine, words, at, V);
+      const its = halfOf(words, i), found = nounFor(mine, words, at, its.V);
       if (!found) return;
-      const fit = mine.filter(r => agrees(r, found.want)), has = c => fit.some(r => caseOf(r) === c);
-      const w = V ? lemma(V) : '', own = V && rest.some(y => t(y) === 'się') ? `${w} się` : w;
-      const asks = V ? PL.asksOf(own).length ? PL.asksOf(own) : PL.asksOf(w) : [];
-      const denied = V && t(words[words.indexOf(V) - 1]) === 'nie', takes = V && !!w && PL.takesObject(w) && own === w;
-      const free = rest.filter(y => !y.had.gov && (isNoun(y) || best(y).pos === 'pron')), object = free.find(y => caseOf(best(y)) === (denied ? 'GEN' : 'ACC') && y !== rest[0]);
-      const n = rest.find((y, k) => isNoun(y) && rest.slice(0, k).every(isAdj)), gov = x.had.gov;
-
-      // Kobieta, której syn …; człowiek, o którego synu mówiłem: whose
-      let whose = null;
-      if (n && has('GEN')) {
-        if (gov) whose = gov.cases.includes(caseOf(best(n))) && (caseOf(best(n)) === 'GEN' || !fit.some(r => gov.cases.includes(caseOf(r)))) ? n : null;
-        else if (caseOf(best(n)) === 'DAT' && !asks.includes('DAT')) whose = null;      // rzeczy, których kotom nie wolno
-        else whose = asks.includes('GEN') || (denied && takes && !object) || (has('ACC') && takes && !object) || (has('DAT') && asks.includes('DAT')) ? null : n;
-      }
-      const other = free.find(y => caseOf(best(y)) === 'NOM' && !y.readings.some(r => r.word === best(y).word && caseOf(r) === 'ACC'));      // somebody else is the subject
-      const c = whose ? 'GEN' : gov ? gov.cases.find(k => gov.own.includes(k) && has(k)) || gov.cases.find(k => caseOf(best(x)) === k && has(k)) || gov.cases.find(has)
-        : ['DAT', 'INS', 'GEN'].find(k => asks.includes(k) && has(k) && !(has('NOM') && couldDo(V, found.want)))
-          || (has('NOM') && (!V || (couldDo(V, found.want) && !(other && takes && !object && has('ACC')))) ? 'NOM' : denied && takes && has('GEN') ? 'GEN' : ['ACC', 'DAT', 'GEN', 'NOM', 'INS', 'LOC'].find(has));      // osoba, której dałem słownik
-      const pick = fit.find(r => caseOf(r) === c) || fit[0];
+      const far = at === i - 2;      // z powodu którego: of which
+      const fit = mine.filter(r => agrees(r, found.want)), { c, whose } = far ? { c: 'GEN' } : job(x, its, found.want, k => fit.some(r => caseOf(r) === k));
+      const pick = fit.find(r => caseOf(r) === c && slot(r) === found.want) || fit.find(r => caseOf(r) === c) || fit[0];
       if (!pick) return;
       pick.score = best(x).score + 10;
       x.readings.sort((a, b) => b.score - a.score);
       x.stands = { ...found, whose };
       const who = isPerson(found.to[0]), either = !who && best(found.to[0]).pos === 'adj';      // ten, który
       x.root = whose ? 'whose' : `${who || either ? (c === 'NOM' ? 'who' : 'whom') : ''}${either ? ', ' : ''}${who ? '' : 'which'}`;
-      if (whose) Object.assign(x, { asked: 'of', after: null, eg: 'of' });
+      if (far || whose) Object.assign(x, { asked: 'of', after: null, eg: 'of' });
+      if (far) x.with = null;
     });
+  }
+
+  // książka, który …; film, którego widziałem: a który that has the form of no noun before it, or not the one its half of
+  // the sentence asks for. Returns { now, noun, want }, or null where it is right or not certain.
+  function misfit(words, i) {
+    const x = words[i], mine = x.readings.filter(r => r.word === 'który'), at = mine.length ? opening(words, i) : -1;
+    if (at < 0) return null;
+    const N = words[at - 1], n = best(N), L = PL.LEX[n.word], forms = PL.LEX['który'].forms, its = halfOf(words, i);
+    if (!isNoun(N) || !n.sure || n.typed || !L || N.name || N.readings.some(r => caseOf(r) !== 'VOC' && r.score > n.score - 1.4 && (r.pos !== 'noun' && r.key !== 'vn' || slotOf(r) !== slotOf(n))) || !its.V || !best(its.V).sure) return null;
+    if (at === i - 2 || /^(znaczenie|różnica|pytanie)$/.test(n.word) || its.rest.some(y => lemma(y) === 'godzina') || (t(words[i - 1]) === 'o' && t(x) === 'której')) return null;      // która jest godzina, o której
+    const third = person(its.V)[0] === '3';
+    if (x.stands) {
+      if (x.stands.to[0] !== N || x.stands.to[1] || x.stands.whose || x.had.gov) return null;
+      const { want } = x.stands, { c, sure, whose } = job(x, its, want, () => true), can = k => mine.some(r => slot(r) === want && caseOf(r) === k);
+      if (!sure || whose || its.n || (third && !its.other)) return null;
+      if (c === 'ACC' && (can('INS') || (can('DAT') && !SEES.test(lemma(its.G))))) return null;      // język, którym mówię; osoba, której opowiadałem
+      if (c === 'ACC' && L.g === 'm2') return null;      // mail, który or którego
+      const now = (forms[`${want}.${c}`] || []).filter(f => want !== 'm' || c !== 'ACC' || /ego$/.test(f) === (L.g === 'm1'));
+      return now.length && !now.includes(t(x)) ? { now, noun: N, case: c, V: its.G } : null;
+    }
+    // no word before it has that gender and number
+    let from = at; while (from > 0 && !words[from].anew) from--;
+    const said = words.slice(from, at), many = mine.every(r => /^[pv]$/.test(slot(r)));
+    if (said.some(y => KNOWS.test(lemma(y)) || y.readings.some(r => /^(pan|pani|państwo)$/.test(r.word || '')))) return null;      // Pokaż palcem, które ci się podoba.
+    if (many && (said.filter(isNoun).length > 1 || !/^3?$/.test(person(its.V)[0] || ''))) return null;      // chłopiec z pieskiem, którzy idą
+    if (said.some(y => !y.readings.length || y.readings.some(r => r.kind === 'guess' || (/^(noun|adj|pron|num)$/.test(r.pos) && mine.some(m => agrees(m, r.pos === 'noun' ? slotOf(r) : slot(r))))))) return null;
+    const want = slotOf(n), all = job(x, its, want, () => true), can = job(x, its, want, k => mine.some(r => caseOf(r) === k)), c = all.sure ? all.c : can.c;
+    const now = (forms[`${want}.${c}`] || []).filter(f => want !== 'm' || c !== 'ACC' || /ego$/.test(f) === (L.g === 'm1' || L.g === 'm2'));
+    return now.length ? { now, noun: N, want } : null;
   }
 
   /* ── swój: whose? ── */
@@ -159,11 +212,49 @@
   const SAID = /^(powiedzieć|mówić|myśleć|pomyśleć|wiedzieć|sądzić|twierdzić|stwierdzić|uważać|obieca(ć|ywać)|(za|s)?pytać|widzieć|zobaczyć|zauważyć|(u)?słyszeć|(po)?czuć|(na)?pisać|odpowied(zieć|ać)|odpowiadać|(za)?dzwonić|przypomnieć|wyjaśnić|dowiedzieć|zapomnieć|pamiętać|okazać|(z)?rozumieć|wydawać|wierzyć|ogłosić|poinformować)$/;
   const NOBODY = /^(trzeba|można|warto|widać|słychać)$/;
   const ONCE = { zanim: 'before', dopóki: 'as long as', odkąd: 'ever since', aż: 'until', gdy: 'when', kiedy: 'when' };
+  const AFTER = { po: 'after', przed: 'before', przez: 'by', bez: 'without', podczas: 'while', zamiast: 'instead of' };
+  const FOR_IT = /^(czas|ochota|sposób|zgoda|pozwolenie|szansa|nadzieja|pora|pomysł|pieniądze|chwila|siła|(po)?dziękować|przepraszać|przeprosić|wdzięczny)$/;      // czas na, dziękować za
+  const THING = /^(mieszkanie|ubranie|zdanie|zadanie|pytanie|danie|zdjęcie|życie|podanie|wydanie|urządzenie|ogrodzenie|opakowanie|nagranie|ogłoszenie|przedstawienie|zebranie|wezwanie|wyzwanie|pranie|przyjęcie|zajęcie|kazanie|wydarzenie|wrażenie|zdarzenie|ćwiczenie|sumienie|znaczenie|więzienie|położenie|skrzyżowanie|oparcie|zejście|pochodzenie|uczucie|pojęcie|świadczenie|powietrze|jedzenie|picie|rozwiązanie|zaproszenie|zamówienie|oświadczenie|stworzenie|pokolenie|powiedzenie|spotkanie|badanie|zachowanie|zgłoszenie|uzależnienie|zainteresowanie|doświadczenie|przeznaczenie|powołanie|wykształcenie|zaufanie|opóźnienie|szkolenie|oprogramowanie|trzęsienie|poczucie|przeżycie|przekonanie|zamieszanie|ustawienie|rozdanie|wyrażenie|postanowienie|założenie|schronienie|odkrycie|złudzenie|marzenie)$/;
+  const GOING = /^(powrót|przyjazd|wyjazd|odjazd|przylot|odlot)$/;
+  // The verb a noun of action comes from (true if there is no telling), or false.
+  function action(r) {
+    if (/^vn/.test(r.key || '')) return r.word;
+    if (r.pos !== 'noun' || !r.word || /^(widzenie)$/.test(r.word)) return false;
+    if (GOING.test(r.word)) return true;
+    const hit = /[nc]ie$/.test(r.word) && !THING.test(r.word) && (PL.FORM_INDEX[r.word] || []).find(h => h.key === 'vn');
+    return hit ? hit.lemma : false;
+  }
+  // zamknięty, otwarty: adjectives by now, and still what somebody has done to the thing
+  const DONE = /^(zamknięty|otwarty|zepsuty|złamany|rozbity|zniszczony|włączony|wyłączony|ukryty|zakazany|zabroniony|używany|napisany|ugotowany|pomalowany|posprzątany|zarezerwowany|sprzedany|zrobiony|skończony)$/;
+  function wasDone(r, any) {
+    const hit = r.pos === 'adj' && r.word && (any || DONE.test(r.word)) && (PL.FORM_INDEX[r.word] || []).find(h => /^pp(\.m\.NOM)?$/.test(h.key));
+    return hit ? hit.lemma : null;
+  }
+  // The verb of the sentence a czytając belongs to: in the next half that is no "that" or "which", or the last one before.
+  const UNDER = /^(że|żeby\p{L}*|co|kto|jak|gdzie|kiedy|czy|bo|gdy|aby\p{L}*|jeśli|jaki\p{L}*|któr\p{L}*)$/u, says = y => finite(best(y)) || /^imp/.test(best(y).key || '');
+  function mainVerb(c) {
+    let under = false;
+    for (const y of c.later) {
+      if (y.breaks) under = UNDER.test(t(y));
+      if (under) continue;
+      if (NOBODY.test(t(y))) return null;
+      if (says(y)) return y;
+    }
+    for (const y of [...c.earlier, ...c.before].reverse().concat(c.after)) {
+      if (NOBODY.test(t(y)) || (t(y) === 'się' && c.clause.includes(y))) return null;
+      if (says(y)) return y;
+    }
+    return null;
+  }
   const LIES = /^(być|leżeć|stać|siedzieć|wisieć|rosnąć|mieszkać|żyć|znajdować|wejść|wchodzić|wyjść|wyjechać|przyjść|przyjechać|przylecieć|podejść|wybiec|wbiec|pojawić|zjawić|stanąć|płynąć|jechać|iść|spać)$/;
   const known = x => (PL.LEX[best(x).word] || {}).pos === 'noun' && !/^\p{Lu}/u.test(best(x).word);
 
   function joints(words) {
-    const tie = (x, rule, why, to = []) => { if (x && !x.joint) x.joint = { rule, why, to: to.filter(Boolean) }; };
+    const tie = (x, rule, why, to = []) => {
+      if (!x || x.joint) return;
+      x.joint = { rule, why, to: to.filter(Boolean) };
+      if (rule === 'SEN:to-ze') x.root = 'that';
+    };
     const sentence = c => c.earlier.concat(c.clause, c.later);
 
     words.forEach((x, i) => {
@@ -199,7 +290,7 @@
         const S = c.after.find(y => isNoun(y) && caseOf(best(y)) === 'NOM' && !y.had.gov);
         if (V) tie(x, 'SEN:niech', you ? `This is how you ask somebody you call *${you.t.toLowerCase()}*: *niech* and the “he, she” or “they” form` : person(V)[0] === '1' ? 'With “I” it asks for a moment: let me …' : `It is about somebody who is not “you”: let ${S ? `*${S.t}*` : person(V)[1] === 'pl' ? 'them' : 'him, her, it'} …`, [V]);
       }
-      if (NOBODY.test(w) || (/^(wolno|wypada|należy)$/.test(w) && (c.clause.some(isInf) || t(c.prev) === 'nie'))) {
+      if (NOBODY.test(w) || (/^(wolno|wypada|należy)$/.test(w) && r.m !== 'slowly' && (c.clause.some(isInf) || t(c.prev) === 'nie'))) {
         const inf = c.after.find(isInf), when = c.clause.find(y => /^(było|będzie|byłoby)$/.test(t(y)));
         const whom = /^(wolno|wypada)$/.test(w) && c.clause.find(y => caseOf(best(y)) === 'DAT' && !y.had.gov);
         if (inf || /^(widać|słychać)$/.test(w)) tie(x, 'SEN:trzeba', `Nobody is the subject here${when ? `, and *${when.t.toLowerCase()}* says the time` : ''}${whom ? `. Whom it is about is in the dative: *${whom.t}*` : ''}`, [inf, when]);
@@ -207,8 +298,9 @@
       if (/^(da|dało)$/.test(w) && r.word === 'dać' && c.clause.some(y => t(y) === 'się') && c.clause.some(isInf)) tie(x, 'SEN:trzeba', '*da się* with an infinitive: it can be done', [c.clause.find(isInf)]);
 
       // than, the … the, more and more
-      if (w === 'niż') tie(x, 'SEN:than', '*niż* changes nothing: a word after it keeps the case of what it is compared with', [[...c.earlier, ...c.before].reverse().find(more)]);
-      else if (r.kind === 'prep' && r.m === 'than') tie(x, 'SEN:than', `After a comparative *${w}* is “than”, with the genitive`, [c.prev]);
+      if (w === 'niż') tie(x, 'SEN:than', '*niż* changes nothing: a word after it keeps the case of what it is compared with', [[...c.earlier, ...c.before].reverse().find(more), c.next]);
+      else if (r.kind === 'prep' && r.m === 'than') tie(x, 'SEN:than', `After a comparative *${w}* is “than”, with the genitive`, [c.prev, c.next]);
+      else if (w === 'od' && r.kind === 'prep' && c.before.some(y => lemma(y) === 'woleć') && c.next) { r.m = 'than, rather than'; tie(x, 'SEN:than', '*woleć … od …*: to like the one better than the other', [c.before.find(y => lemma(y) === 'woleć'), c.next]); }
       else if (w === 'coraz' && c.next) tie(x, 'SEN:than', 'With a comparative: more and more', [c.next]);
       else if (/^(im|tym)$/.test(w) && r.kind === 'little' && r.m === 'the') {
         const other = sentence(c).find(y => y !== x && /^(im|tym)$/.test(t(y)) && best(y).m === 'the');
@@ -232,6 +324,10 @@
       if (/^(tylko|lecz)$/.test(w) && c.opens && c.earlier.some(y => t(y) === 'nie')) { r.m = 'but'; tie(x, 'SEN:and', `*nie … ${w} …*: not this but that`, [[...c.earlier].reverse().find(y => t(y) === 'nie')]); }
 
       // when, before, until
+      if (w === 'jak' && t(c.next) === 'tylko' && c.after.some(y => finite(best(y)))) {
+        const V = c.after.find(y => finite(best(y))), later = /^fut/.test(best(V).key) || (/^pres/.test(best(V).key) && asp(best(V).word) === 'pf');
+        tie(x, 'SEN:when', `*jak tylko*: as soon as${later ? `. Still to come, so *${V.t}* is in the future, where English has a present` : ''}`, [c.next, V]);
+      }
       if (ONCE[w] && c.opens && (w !== 'aż' || i) && !(x.mark === '?' && c.first) && c.clause.some(y => finite(best(y)))) {
         const V = c.after.find(y => finite(best(y))), later = /^(fut|pres)/.test(best(V).key) && (best(V).word === 'być' ? /^fut/.test(best(V).key) : /^fut/.test(best(V).key) || asp(best(V).word) === 'pf'), back = c.earlier.some(y => /^past/.test(best(y).key || ''));
         const asked = c.earlier.length && KNOWS.test(lemma([...c.earlier].reverse().find(y => isVerb(best(y))) || c.earlier[0])) && w === 'kiedy';
@@ -243,22 +339,43 @@
       // żeby, gdyby, jeśli
       if (/^(że|a)by(m|ś|śmy|ście)?$/.test(w) && c.next) {
         const V = c.after.find(y => /^past/.test(best(y).key || '')), inf = !V && c.after.find(isInf), end = /by(m|ś|śmy|ście)$/.exec(w);
-        if (V) tie(x, 'SEN:zeby', `Somebody ${c.i && c.earlier.some(y => finite(best(y))) ? 'else ' : ''}is to do it, so the form in *-ł* follows${end ? `. The *${end[1]}* says who: ${{ m: 'I', ś: 'you', śmy: 'we', ście: 'you' }[end[1]]}` : ''}`, [V]);
+        if (V && x.starts && x.mark === '!') tie(x, 'SEN:zeby', 'On its own it is a wish: if only …', [V]);
+        else if (V) tie(x, 'SEN:zeby', `This half has a ${end ? 'person' : 'subject'} of its own, so the form in *-ł* follows${end ? `. The *${end[1]}* says who: ${{ m: 'I', ś: 'you', śmy: 'we', ście: 'you' }[end[1]]}` : ''}`, [V]);
         else if (inf) tie(x, 'SEN:zeby', 'Nobody else comes in, so the infinitive is enough: to, in order to', [inf]);
       }
-      if (/^(gdyby|jakby)(m|ś|śmy|ście)?$/.test(w)) tie(x, 'SEN:gdyby', /^gdy/.test(w) ? 'It is not so, or hardly: hence *by*, here and in the other half' : 'As if it were so', [c.after.find(y => y.moved)]);
+      // chcę wyjść
+      if (isInf(x)) {
+        const V = [...c.before].reverse().find(y => finite(best(y)) || isInf(y));
+        if (V && finite(best(V)) && /^(chcieć|woleć)$/.test(lemma(V))) tie(x, 'SEN:zeby', 'The same person wants it and does it: an infinitive, and no *żeby*', [V]);
+      }
+      if (/^(gdyby|jakby)(m|ś|śmy|ście)?$/.test(w)) tie(x, 'SEN:gdyby', /^gdy/.test(w) ? 'It is not so, or hardly: hence *by*, here and in the other half' : 'As if it were so', [c.after.find(y => y.moved), /^gdy/.test(w) && c.earlier.concat(c.later).find(y => /^cond/.test(best(y).key || '') || (y.moved && /^by/.test(y.after || '')))]);
       if (/^(jeśli|jeżeli)$/.test(w)) { const V = c.after.find(y => finite(best(y))); if (V) tie(x, 'SEN:gdyby', /^fut/.test(best(V).key) || (/^pres/.test(best(V).key) && asp(best(V).word) === 'pf') ? `It may well happen, so nothing here is “would”. It is still to come: *${V.t}* is in the future` : 'It may well be so, and nothing here is “would”', [V]); }
 
       // został zamknięty, jest zamknięty
-      if (/^pp/.test(r.key || '') && x.had.verb && /^(być|zostać|zostawać)$/.test(lemma(x.had.verb)) && !isInf(x.had.verb) && !x.with && caseOf(r) === 'NOM') {
+      if ((/^pp/.test(r.key || '') || wasDone(r, x.had.verb && lemma(x.had.verb) !== 'być')) && x.had.verb && /^(być|zostać|zostawać)$/.test(lemma(x.had.verb)) && !isInf(x.had.verb) && !x.with && caseOf(r) === 'NOM') {
         const by = c.after.find(y => t(y) === 'przez'), be = x.had.verb.t;
         tie(x, 'SEN:passive', lemma(x.had.verb) !== 'być' ? `With *${be}* it tells what was done${by ? ', and *przez* says by whom' : ''}`
-          : asp(r.word) === 'impf' ? `An imperfective verb with *${be}*: it is going on, or it is so in general` : `With *${be}* it tells how things are, not what happened`, [x.had.verb, by]);
+          : asp(wasDone(r) || r.word) === 'impf' ? `An imperfective verb with *${be}*: it is going on, or it is so in general` : `With *${be}* it tells how things are, not what happened`, [x.had.verb, by]);
       }
-      // przed wyjściem, po przeczytaniu listu
-      if (x.asked === 'prep' && /^(po|przed|przez|bez|podczas|od|zamiast)$/.test(PL.norm(x.after || '')) && r.word !== 'życie' && (/^vn/.test(r.key || '') || (PL.MEMBER[r.word] || []).some(m => m.rules.includes('NOM:vn') && /ing\b/.test(m.m)))) {
-        const en = { po: 'after', przed: 'before', przez: 'by', bez: 'without', podczas: 'while', od: 'from', zamiast: 'instead of' }[PL.norm(x.after)];
-        tie(x, 'SEN:vn', `*${PL.norm(x.after)}* and the noun of an action: “${en} …ing”${/^(po|przed)$/.test(PL.norm(x.after)) ? `, or a whole sentence with “${en}”` : ''}`, []);
+      if (x.asked === 'prep' && PL.norm(x.after || '') === 'przez' && isNoun(x) && !PL.is.time(r) && c.before.some(y => /^pp/.test(best(y).key || '') || wasDone(best(y)))) tie(x, 'SEN:passive', '*przez* says by whom it was done', [c.before.find(y => /^pp/.test(best(y).key || '') || wasDone(best(y)))]);
+
+      // przed wyjściem, po przeczytaniu listu, dużo do zrobienia
+      const before = x.asked === 'prep' && PL.norm(x.after || ''), act = action(r) || (/^(jedzenie|picie|pranie)$/.test(r.word) && /^(po|przed|podczas)$/.test(before));
+      const wants = x.had.gov && x.had.gov.own.length, asker = words[i - 2];
+      if (act && /^(na|za)$/.test(before) && asker && [asker, words[i - 3]].some(y => y && FOR_IT.test(lemma(y)))) tie(x, 'SEN:vn', `*${before}* and the noun of an action: “for …ing”`);
+      else if (act && before === 'do' && !wants && t(asker) === 'nie') tie(x, 'SEN:vn', '*nie do* and the noun of an action: not to be done, un…able');
+      else if (act && before === 'do' && !wants && asker && !asker.breaks && !isVerb(best(asker)) && !isAdj(asker)) tie(x, 'SEN:vn', '*do* and the noun of an action: to do, to be done');
+      else if (act && AFTER[before] && !(before === 'przed' && r.word === 'wejście')) tie(x, 'SEN:vn', `*${before}* and the noun of an action: “${AFTER[before]} …ing”${/^(po|przed)$/.test(before) ? `, or a whole sentence with “${AFTER[before]}”` : ''}`);
+      // czytanie książki: the reading of the book
+      if (isNoun(x) && x.asked === 'of' && c.prev && caseOf(r) === 'GEN' && !isPerson(x)) {
+        const V = action(best(c.prev));
+        if (V && V !== true && PL.takesObject(V)) tie(x, 'SEN:vn', `What would be the object of *${V}* stands in the genitive after the noun *${c.prev.t.toLowerCase()}*`, [c.prev]);
+      }
+
+      // Idąc do pracy, kupiłem gazetę.
+      if (r.key === 'ap' && !(r.word === 'mówić' && c.prev && best(c.prev).kind === 'little')) {
+        const V = mainVerb(c), not = t(c.prev) === 'nie';
+        if (!(t(c.next) === 'nie' && w === 'chcąc') && !(not && w === 'chcąc' && t(words[i - 2]) === 'chcąc')) tie(x, 'SEN:ac', `${not ? 'With *nie* it is “not …ing, without …ing”. ' : ''}The same person does both things at once${V ? `, and *${V.t}* says who` : ''}`, [V]);
       }
     });
 
@@ -276,5 +393,5 @@
     });
   }
 
-  Object.assign(PL, { relate, joints });
+  Object.assign(PL, { relate, joints, misfit });
 })();

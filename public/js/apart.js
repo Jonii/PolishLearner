@@ -254,8 +254,9 @@ const Apart = (() => {
 
   function pick(i, quiet) {
     if (i < 0) { $('picked').innerHTML = ''; return; }
-    document.querySelectorAll('.tok').forEach(b => b.classList.toggle('here', +b.dataset.i === i));
     picked = result.tokens[i];
+    const ends = picked.joint ? picked.joint.to.map(y => result.tokens.indexOf(y)) : [];
+    document.querySelectorAll('.tok').forEach(b => { b.classList.toggle('here', +b.dataset.i === i); b.classList.toggle('other-end', ends.includes(+b.dataset.i)); });
     $('picked').innerHTML = panel(result, picked);
     if (!quiet) UI.comeApart($('picked').querySelector('.open'));
   }
@@ -324,12 +325,15 @@ const Apart = (() => {
     if (r.kind === 'prefixed') return `<p>Not in my dictionary, but it is ${UI.link(r.base)}, ${esc(PL.brief(PL.LEX[r.base].m))}, with <span class="pfx pl" lang="pl">${esc(r.prefix)}-</span>.</p>`;
     const mem = r.member || (PL.MEMBER[r.word] || PL.MEMBER[`${r.word} się`] || [])[0];
     const typed = r.typed ? `<p>Typed without its marks. In full: <span class="pl" lang="pl">${esc(r.typed)}</span>.</p>` : '';
-    return `<p>${because(res, x)}<span class="soft">${label(r)}.</span></p>${typed}${mem && mem.way.length ? `<p>${UI.cap(UI.way(mem))}.</p>` : ''}
+    return `${joint(x)}<p>${because(res, x)}<span class="soft">${label(r)}.</span></p>${typed}${mem && mem.way.length ? `<p>${UI.cap(UI.way(mem))}.</p>` : ''}
       ${rules(x)}
       ${r.word && r.kind !== 'prep' && r.kind !== 'little' ? `<p><a href="${UI.wordHref(r.word)}">Everything about <span lang="pl">${esc(r.word)}</span></a></p>` : ''}`;
   }
 
   const because = (res, x) => { const why = PL.reason(x, res); return why ? `<b>${md(UI.cap(why))}.</b> ` : ''; };
+
+  // What it holds together. For a word like żeby that is all there is to say.
+  const joint = x => (x.joint ? `<p><b>${md(x.joint.why)}.</b></p>` : '');
 
   function rules(x) {
     const ids = [...new Set(Object.values(PL.whyOf(x)).filter(Boolean))];

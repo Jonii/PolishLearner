@@ -304,6 +304,8 @@ const Practice = (() => {
     PL.meet(v);      // the dictionary may know the word
     const hits = PL.FORM_INDEX[v] || [], L = lexOf(it);
     const own = L && hits.filter(h => h.lemma === L.lemma);
+    const j = own && own.length && joinedWrong(it, own, value.trim());
+    if (j) return j;
     const goes = hits.map(h => PL.goesWith(PL.LEX[h.lemma], PL.cellOf(it), v)).find(Boolean);
     if (goes) return `${colour(value.trim(), hits[0].lemma, PL.cellOf(it))} goes with ${goes}.`;
     if (own && own.length && hasSie(it.a) && !hasSie(v)) return `Without ${pl('się')} it is ${UI.link(L.lemma)}, ${esc(PL.brief(L.m))}.`;
@@ -316,6 +318,18 @@ const Practice = (() => {
       return `${colour(value.trim(), H.lemma, hits[0].key)} is a form of ${UI.link(H.lemma)}, ${esc(PL.brief(H.m))}.`;
     }
     return picked ? 'Not this one.' : 'Not a form I know.';
+  }
+
+  // The right word in the wrong form, where the reason lies in another part of the sentence.
+  function joinedWrong(it, own, value) {
+    const L = lexOf(it), said = PL.movedIn(it);
+    if (said && own.every(h => /^past\.[12]/.test(h.key))) return `The ending that says who is on ${pl((it.pre.match(/\p{L}*by\p{L}*|będ\p{L}+/giu) || ['the word before']).pop())} already.`;
+    if (it.rule !== 'SEN:ktory') return '';
+    const j = PL.jointIn(it), want = PL.cellOf(it).split('.')[0], sorts = [...new Set(own.map(h => h.key.split('.')[0]))];
+    if (!j || !j.stands) return '';
+    const fits = sorts.includes(want) || (/[pv]/.test(want) && sorts.some(s => /[pv]/.test(s)) && !/NOM|ACC/.test(PL.caseOf(it)));
+    if (!fits) return `${colour(value, L.lemma, own[0].key)} is ${esc(sorts.map(s => PL.ADJ_SLOT_WORDS[s]).join(' or '))}, but it stands for ${j.stands.to.map(x => pl(x.t)).join(' and ')}.`;
+    return `The gender is right, the case is not. Look at what its own half of the sentence needs.`;
   }
 
   // "It receives something" → "Then it would be gazecie."
@@ -383,6 +397,9 @@ const Practice = (() => {
     return way.length > 0 && !way.some(w => norm(w).includes(a));
   };
 
+  // The noun a który stands for gives its gender and number; the case is left to find.
+  const standsFor = it => { const j = it.rule === 'SEN:ktory' && it.fmt === 'type' ? PL.jointIn(it) : null; return j && j.stands ? j.stands.to : null; };
+
   // The steps this card offers, smallest help first.
   function steps() {
     const { it, isNew } = cur, kind = tableKind(it);
@@ -393,6 +410,7 @@ const Practice = (() => {
     return [
       prefixHelps(it) && ['prefix', 'Prefix', 'what it adds here'],
       roadHelps(it) && ['road', 'Literally', isPhrase(it) ? 'what it says word for word' : 'what it said at first'],
+      standsFor(it) && ['stands', 'Stands for', 'where it takes its gender from'],
       !isNew && it.type !== 'why' && it.type !== 'stamp' && ['rule', 'Rule', 'what to look for'],
       kind && ['table', 'Table', TABLE_IS[kind]],
       (it.type === 'why' || it.type === 'sense') && ['tr', 'Translation', 'what the sentence says'],
@@ -410,6 +428,7 @@ const Practice = (() => {
       ${used.words && cur.whole ? `<section><h2>The words</h2>${Whole.words(it)}<label class="pin"><input type="checkbox" id="pinWords"${SRS.state.prefs.words ? ' checked' : ''}> Always show the words</label></section>` : ''}
       ${used.prefix ? `<section><h2>What the prefix adds here</h2><p><b class="pfx">${esc(memberOf(it).p)}</b></p></section>` : ''}
       ${used.road ? `<section><h2>Literally</h2><p>${roadOf(it).map(w => `‘${esc(w)}’`).join(', then ')}</p></section>` : ''}
+      ${used.stands ? `<section><h2>Stands for</h2><p>${standsFor(it).map(x => pl(x.t)).join(' and ')}</p></section>` : ''}
       ${used.rule ? `<section><h2>${md(rule.t)}</h2><p>${md(rule.x)}</p>${UI.finnish(rule, it)}</section>` : ''}
       ${used.table ? `<section class="hint-table">${tableHTML(it)}${pinnable ? `<label class="pin"><input type="checkbox" id="pin"${SRS.state.prefs.table ? ' checked' : ''}> Keep tables like this open</label>` : ''}</section>` : ''}
       <ul class="ladder">${left.map(([id, name, what]) => `<li><button type="button" data-step="${id}"><b>${name}</b> <span>${what}</span></button></li>`).join('')}</ul>`;
@@ -534,6 +553,8 @@ const Practice = (() => {
       const label = `${UI.cap(PL.formLabel(L, key))}${cs && L.pos !== 'verb' ? ` (<span lang="pl">${PL.CASE_PL[cs]}</span>)` : ''} of ${UI.link(L.lemma)}, ${esc(PL.brief(L.m))}.`;
       lines.push(`<p>${why ? `<b>${md(UI.cap(why))}.</b> ` : ''}<span class="soft">${label}</span></p>`);
     }
+    const joint = PL.jointIn(it);
+    if (joint) lines.push(`<p>${md(joint.why)}.</p>`);
     if (it.note) lines.push(`<p>${md(it.note)}</p>`);
     if (it.own) lines.push(`<p class="soft">${it.own.from === 'claude' ? 'Claude wrote this sentence for you. The site has checked the form and nothing else.' : 'From a text of yours.'}</p>`);
     const full = !isNew && !used.rule && (result === 'wrong' || level <= 1);
