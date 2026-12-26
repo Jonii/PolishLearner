@@ -2586,6 +2586,7 @@ klęska	noun f	defeat, disaster	-	-	-
 klient	noun m1	customer, client	-	-	-
 klif	noun m3	cliff	-	-	-
 klikać	verb ipf	to click	-	kliknąć	-
+klima	noun f	air conditioning (informal)	-	-	-
 klimat	noun m3	climate; atmosphere, mood	-	-	-
 klimatyczny	adj	climate-, climatic; atmospheric	klimat	-	-
 klimatyzacja	noun f	air conditioning	klimat	-	-
@@ -2748,6 +2749,7 @@ konfrontacja	noun f	confrontation	konfrontować	-	-
 konfrontować	verb ipf	to confront, to compare	-	skonfrontować	-
 Kongo	noun n	Congo	-	-	-
 kongres	noun m3	congress, convention	-	-	-
+koniczyna	noun f	clover	-	-	-
 koniec	noun m3	end	-	-	-
 koniecznie	adv	necessarily, by all means	konieczny	-	-
 konieczność	noun f	necessity, need	konieczny	-	-
@@ -5721,8 +5723,6 @@ powikłanie	noun n	complication	-	-	-
 powitać	verb pf	to welcome, to greet	witać	witać	-
 powitanie	noun n	welcome, greeting	powitać	-	-
 powodować	verb ipf	to cause, to bring about	powód	spowodować	powod:cause|-ować
-powodzenie	noun n	success; good luck!	powodzić	-	-
-powodzić	verb ipf	(się) to do well, to get on (in life)	-	-	-
 powolny	adj	slow	powoli	-	-
 powołać	verb pf	to appoint, to set up; (się) to refer (to: na)	wołać	powoływać	:done
 powołanie	noun n	vocation, calling; call-up	powołać	-	-
@@ -9893,7 +9893,7 @@ zawdzięczać	verb ipf	to owe (something to someone)	wdzięczny	-	za-:(faded)|wd
 zawiadamiać	verb ipf	to inform, to notify	zawiadomić	zawiadomić	-
 zawiadomić	verb pf	to inform, to notify	wiadomy	zawiadamiać	:make
 zawiadomienie	noun n	notice, notification	zawiadomić	-	-
-zawierać	verb ipf	to contain, to include; to conclude (a deal)	zawrzeć	zawrzeć	-
+zawierać	verb ipf	to contain, to include; to conclude (a deal)	zawrzeć	zawrzeć	za-:shut|wier:close|-ać:keep …ing
 zawiesić	verb pf	to hang up; to suspend	wieszać	zawieszać	:for keeps
 zawieszać	verb ipf	to hang up; to suspend	zawiesić	zawiesić	-
 zawieszenie	noun n	suspension	zawiesić	-	-
@@ -9908,7 +9908,7 @@ zawodowy	adj	professional, vocational, occupational	zawód	-	-
 zawołać	verb pf	to call, to shout	wołać	wołać	-
 zawozić	verb ipf	to take, drive (to a place)	wozić	zawieźć	:to a place
 zawór	noun m3	valve	-	-	-
-zawrzeć	verb pf	to conclude (a deal); to include	-	zawierać	-
+zawrzeć	verb pf	to conclude (a deal); to include	-	zawierać	za-:shut|wrzeć:close
 zawstydzać	verb ipf	to put to shame, to embarrass	zawstydzić	zawstydzić	-
 zawstydzić	verb pf	to put to shame; (się) to feel ashamed	wstydzić	zawstydzać	:make
 zawyć	verb pf	to howl	wyć	wyć	:starting

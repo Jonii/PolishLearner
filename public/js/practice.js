@@ -63,6 +63,8 @@ const Practice = (() => {
     return `<span class="slot ${size}"><input id="answer" type="text" lang="pl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Your answer">${cue}</span>`;
   };
 
+  const GAP = '<span class="gap" aria-label="missing"></span>';      // where nothing is typed
+
   // The big line of the card. `done`: with the answer in it, taken apart.
   function stage(it, done) {
     const parts = PL.cardParts(it);
@@ -75,7 +77,7 @@ const Practice = (() => {
     // "What is się doing here?" underlines that word and not the verb beside it.
     const about = w => it.word.split(' ').map(t => (norm(t) === w ? `<span class="mark"><span class="w">${esc(t)}</span></span>` : esc(t))).join(' ');
     switch (it.type) {
-      case 'cloze': return UI.sentence(it, done ? open() : blank(it));
+      case 'cloze': return UI.sentence(it, done ? open() : it.fmt === 'type' ? blank(it) : GAP);
       case 'build': return done ? open() : blank(it, 'wide');
       case 'stamp': return done ? open() : `${blank(it, 'pfx')}<span class="rest"><span lang="pl">${esc(it.word)}</span><span class="under">${esc(cueMeaning(it))}</span></span>`;
       case 'say': return done ? `<span lang="pl">${esc(it.a)}</span>` : blank(it, 'wide');
@@ -92,7 +94,7 @@ const Practice = (() => {
         return line + from;
       }
       case 'meaning': case 'read': return `<span lang="pl">${UI.nl(it.word)}</span>`;
-      default: return it.pre || it.post ? UI.sentence(it, done ? `<b>${esc(it.a)}</b>` : '<span class="gap" aria-label="missing"></span>') : done ? `<b lang="pl">${esc(it.a)}</b>` : '';
+      default: return it.pre || it.post ? UI.sentence(it, done ? `<b>${esc(it.a)}</b>` : GAP) : done ? `<b lang="pl">${esc(it.a)}</b>` : '';
     }
   }
 
@@ -152,7 +154,7 @@ const Practice = (() => {
     if (cur.opts) return true;
     cur.opts = PL.optionsFor(cur.it);
     if (!cur.opts) return false;
-    const polish = cur.it.fmt === 'type' || cur.it.type === 'respond';
+    const polish = cur.it.fmt === 'type' || cur.it.type === 'respond' || cur.it.type === 'cloze';
     $('picks').className = 'picks';
     $('picks').innerHTML = cur.opts.map((o, i) => `<button class="pick" type="button" data-i="${i}"><kbd>${i + 1}</kbd><span${polish ? ' class="pl" lang="pl"' : ''}>${md(o)}</span></button>`).join('');
     $('picks').onclick = e => { const b = e.target.closest('.pick'); if (b) choose(+b.dataset.i); };

@@ -135,3 +135,26 @@ test('what the rules on prefix and preposition say does not answer their own car
   }));
   assert.deepEqual([...new Set(told)], ['ROAD:go: obejść']);      // the one prefix that needs no preposition
 });
+
+test('which verb goes with this noun: four to pick from, and a word on every wrong one', () => {
+  const cards = ['PAIR:hand', 'PAIR:hold'].flatMap(id => PL.BY_RULE[id]).filter(it => it.type === 'cloze');
+  assert.ok(cards.length >= 40);
+  cards.forEach(it => {
+    const o = [...PL.optionsFor(it)];
+    assert.equal(it.fmt, 'choice', it.a);
+    assert.equal(o.length, 4, it.a);
+    assert.deepEqual(o.filter(x => x !== it.a && !it.whyNot[x]), [], it.a);
+    assert.match(it.note, /\S/, it.a);
+  });
+});
+
+test('the list beside those cards shows the verbs with other nouns', () => {
+  const lemmas = w => PL.analyze(w).tokens[0].readings.map(r => PL.unnumbered(r.word || ''));
+  ['PAIR:hand', 'PAIR:hold'].forEach(id => {
+    const rows = PL.PATTERNS[PL.RULES[id].pattern].rows.map(([pl]) => pl.replace(/\*/g, '').split(' ').filter(w => w !== 'się').flatMap(lemmas));
+    PL.BY_RULE[id].filter(it => it.type === 'cloze').forEach(it => {
+      const noun = /\*(\p{L}+)\*/u.exec(it.q)[1], verb = it.lemma.replace(/ się$/, ''), pair = (PL.LEX[verb] || {}).pair;
+      assert.ok(!rows.some(r => r.includes(noun) && (r.includes(verb) || r.includes(pair))), `${id}: ${verb} ${noun}`);
+    });
+  });
+});

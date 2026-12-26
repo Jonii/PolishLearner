@@ -142,6 +142,7 @@
     };
     if (o.some(x => x[1])) it.whyNot = Object.fromEntries(o.filter(x => x[1]));      // the mistakes one is bound to make
     if (d.q) it.q = d.q;
+    if (d.pick) it.fmt = 'choice';             // to be picked, not typed
     if (d.also) it.also = d.also.slice();      // right too, but not what the card is about
     if (d.wants) it.wants = d.wants;           // … which is this, if the rule does not say it
     // For the rules on się: what it says here, if not what the rule says; no question about it; reasons one could argue for

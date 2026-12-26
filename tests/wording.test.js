@@ -166,3 +166,16 @@ test('what you thank for, and to whom you give', () => {
   });
   fine(['Otworzyłem puszkę za pomocą noża.', 'Stoję za kolegą.', 'Dziękuję za wszystko.', 'Ta książka należy do mnie.', 'Pokaż moim rodzicom zdjęcia.', 'Oni są z Polski.']);
 });
+
+test('the verb a noun asks for, and the rule that teaches it', () => {
+  pairs({
+    'Wzięliśmy ważną decyzję.': 'Podjęliśmy ważną decyzję.',
+    'Płacę uwagę na gramatykę.': 'Zwracam uwagę na gramatykę.',
+    'Nie odpowiadam telefonu w pracy.': 'Nie odbieram telefonu w pracy.',
+    'Prezydent dał przemówienie.': 'Prezydent wygłosił przemówienie.',
+    'Zgubiłam cierpliwość.': 'Straciłam cierpliwość.',
+    'Zrobili nam wizytę.': 'Złożyli nam wizytę.',
+  });
+  fine(['Zgubiłem klucze.', 'Zgubiłem pracę domową.', 'Zrobiła szkic przemówienia.', 'Odpowiadam na telefon.', 'Zapłaciłem za wizytę.']);
+  assert.equal(PL.proof(PL.analyze('Zrobiliśmy decyzję.'))[0].rule, 'PAIR:hand');
+});

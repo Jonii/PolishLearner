@@ -356,10 +356,15 @@
 
   // verbs, nouns, and what Polish says instead of each verb
   const SAYS = [
-    [/^(z)?robić$/, /^decyzja$/, { robić: 'podejmować', zrobić: 'podjąć' }, 'A decision is something you take up'],
-    [/^((z)?robić|(za)?pytać|dać|dawać)$/, /^pytanie$/, { robić: 'zadawać', zrobić: 'zadać', pytać: 'zadawać', zapytać: 'zadać', dawać: 'zadawać', dać: 'zadać' }, 'Questions are set, like tasks'],
+    [/^((z)?robić|brać|wziąć)$/, /^decyzja$/, { robić: 'podejmować', zrobić: 'podjąć', brać: 'podejmować', wziąć: 'podjąć' }, 'A decision is something you take up', 'PAIR:hand'],
+    [/^((z)?robić|(za)?pytać|dać|dawać)$/, /^pytanie$/, { robić: 'zadawać', zrobić: 'zadać', pytać: 'zadawać', zapytać: 'zadać', dawać: 'zadawać', dać: 'zadać' }, 'Questions are set, like tasks', 'PAIR:hand'],
+    [/^(za)?płacić$/, /^uwaga$/, { płacić: 'zwracać', zapłacić: 'zwrócić' }, 'Attention is not paid but turned', 'PAIR:hand'],
+    [/^odpowi(edzieć|adać)$/, /^telefon$/, { odpowiedzieć: 'odebrać', odpowiadać: 'odbierać' }, 'A phone call is not answered but picked up', 'PAIR:hand'],
+    [/^(z)?robić$/, /^wizyta$/, { robić: 'składać', zrobić: 'złożyć' }, 'A visit is laid before someone', 'PAIR:hand'],
+    [/^((z)?robić|dać|dawać|trzymać)$/, /^przemówienie$/, { robić: 'wygłaszać', zrobić: 'wygłosić', dać: 'wygłosić', dawać: 'wygłaszać', trzymać: 'wygłaszać' }, 'A speech comes out with the voice', 'PAIR:hold'],
+    [/^(z)?gubić$/, /^(czas|cierpliwość|panowanie|kontrola|nadzieja|praca|przytomność|wzrok|apetyt|życie|zdrowie|ochota|zaufanie)$/, { gubić: 'tracić', zgubić: 'stracić' }, '*zgubić* is to lose a thing you might find again', 'PAIR:hold'],
     [/^(brać|wziąć)$/, /^(zdjęcie|fotografia|fotka)$/, { brać: 'robić', wziąć: 'zrobić' }, 'With a camera pictures are made, not taken'],
-    [/^wyda(wa)?ć$/, /^(czas|dzień|wieczór|weekend|wakacje|urlop|noc|lato|święta|święto|godzina|popołudnie|tydzień|miesiąc|życie|sylwester)$/, { wydać: 'spędzić', wydawać: 'spędzać' }, '*wydać* is to spend money'],
+    [/^wyda(wa)?ć$/, /^(czas|dzień|wieczór|weekend|wakacje|urlop|noc|lato|święta|święto|godzina|popołudnie|tydzień|miesiąc|życie|sylwester)$/, { wydać: 'spędzić', wydawać: 'spędzać' }, '*wydać* is to spend money', 'PAIR:hold'],
     [/^(po)?patrzeć$/, /^(telewizja|film|serial|mecz|program|wiadomości)$/, { patrzeć: 'oglądać', popatrzeć: 'obejrzeć' }, 'What you watch from beginning to end is *oglądać*'],
     [/^(z)?robić$/, /^sport$/, { robić: 'uprawiać' }, 'A sport is practised'],
     [/^(z)?robić$/, /^sens$/, { robić: 'mieć', zrobić: 'mieć' }, 'Something has sense or has none'],
@@ -368,7 +373,7 @@
     [/^((z)?robić|brać|wziąć|pisać)$/, /^egzamin$/, { robić: 'zdawać', brać: 'zdawać', wziąć: 'zdawać', zrobić: 'zdać', pisać: '' }, '*zdawać* is to sit an exam, *zdać* to pass it'],
   ];
   function otherVerb(x, i, words) {
-    if (x.breaks || x.had.gov || !onlyNoun(x) || !(cases(x).has('ACC') || cases(x).has('GEN'))) return null;
+    if (x.breaks || x.had.gov || x.had.ofNoun || !onlyNoun(x) || !(cases(x).has('ACC') || cases(x).has('GEN'))) return null;      // Zrobiła szkic przemówienia
     const V = x.had.verb, row = V && sure(V) && V.readings[0].kind === 'form' && SAYS.find(([v, n]) => v.test(word(V)) && n.test(word(x)));
     const k = V && words.indexOf(V), to = row && row[2][word(V)];
     if (!to || !row[3] || k > i || /^imp/.test(key(V)) && word(V) === 'wziąć' || / się$/.test(PL.dictionaryForm(V)) || stretch(words, i).some(y => /^(ze|sobą|do|na|od)$/.test(norm(y.t)) && word(V) === 'wziąć')) return null;      // Weź zdjęcie ze sobą
@@ -377,8 +382,9 @@
     // Zrobiłam zły egzamin: that is not about sitting it, but about how it went
     const how = word(x) === 'egzamin' && I(V) && k < i - 1 && { dobry: 'dobrze', zły: 'źle', świetny: 'świetnie' }[word(words[i - 1])], me = how && { '1sg': 'mi', '2sg': 'ci', '1pl': 'nam', '2pl': 'wam' }[person(V)];
     if (me) return /^past/.test(key(V)) ? { now: [], fix: instead(words, k, i, `egzamin ${how} ${me} poszedł`), by: x.t, why: 'How an exam went is said with *pójść*: *dobrze mi poszedł, źle mi poszedł*', rule: null } : null;
+    if (word(x) === 'praca' && [words[i - 1], words[i + 1]].some(y => y && /^(domowy|magisterski|licencjacki|dyplomowy|doktorski|pisemny|klasowy|semestralny|zaliczeniowy|roczny)$/.test(word(y)))) return null;      // that one can be found again
     const now = form(to, key(V));
-    return now ? { x: V, now: [now], by: x.t, why: `${row[3]}: *${to} ${(form(word(x), 'sg.ACC') || form(word(x), 'pl.ACC'))}*`, rule: null } : null;
+    return now ? { x: V, now: [now], by: x.t, why: `${row[3]}: *${to} ${(form(word(x), 'sg.ACC') || form(word(x), 'pl.ACC'))}*`, rule: row[4] || null } : null;
   }
 
   // Koncert bierze miejsce w parku → odbywa się
