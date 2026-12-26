@@ -15,7 +15,7 @@
    PL.reason(word, text) says it in a sentence: "After *do* comes the genitive".
 
    Depends on: PL (core.js, compile.js, morph.js, analyze.js)
-   Adds to PL: whyOf(), reason(), rulesAt(), affixRule(), prepRule(), dictionaryForm(), sentenceAt(), cardFrom()
+   Adds to PL: whyOf(), reason(), rulesAt(), affixRule(), prepRule(), dictionaryForm(), flow(), sentenceAt(), cardFrom()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -190,27 +190,48 @@
     return Object.values(by);
   }
 
+  /* ── Words with their punctuation ── */
+
+  // [{ x, i, lead: '„', tail: '”,', turn }]: a comma belongs to the word before it, an opening quote to the word
+  // after it, so that neither ends up alone at the edge of a line. turn: a new line of the text begins here.
+  function flow(tokens) {
+    const out = [];
+    let lead = '', turn = false;
+    tokens.forEach((x, i) => {
+      if (x.readings) { out.push({ x, i, lead, tail: '', turn }); lead = ''; turn = false; return; }
+      const [here, ...below] = x.t.split('\n'), next = below.length ? below[below.length - 1] : here, last = out[out.length - 1];
+      const open = /(?:^|\s)([„“"«‘(\[]+)$/.exec(next), rest = open ? next.slice(0, -open[1].length) : next;
+      if (last && !turn) last.tail += (below.length ? here : rest).trimEnd();
+      if (below.length || !last) lead = rest.trim() ? `${rest.trim()} ` : '';
+      turn = turn || below.length > 0;
+      if (open) lead += open[1];
+    });
+    return out;
+  }
+
   /* ── A card made from a text ── */
 
   // The sentence around a word, as it stands there: what comes before the word, what comes after it, its words.
   function sentenceAt(text, x) {
     const all = text.tokens, i = all.indexOf(x), ends = t => !!t && !t.readings && /[.!?…]|\n/.test(t.t);
-    const raw = list => list.map(t => t.t + (t.dot || '')).join('');
+    const raw = list => list.map(t => t.t + (t.dot || '')).join(''), quote = t => (t ? (/(?:^|\s)([„“"«‘(\[]+)$/.exec(t.t) || ['', ''])[1] : '');
     let from = i, to = i;
     while (from > 0 && !ends(all[from - 1])) from--;
     while (to < all.length && !ends(all[to])) to++;
     const stop = all[to] ? all[to].t.replace(/\s[\s\S]*$/, '') : '';
-    return { pre: raw(all.slice(from, i)).replace(/^[\s–—-]+/, ''), post: ((x.dot || '') + raw(all.slice(i + 1, to)) + stop).trimEnd(), words: all.slice(from, to).filter(t => t.readings) };
+    return { pre: (quote(all[from - 1]) + raw(all.slice(from, i))).replace(/^[\s–—-]+/, ''), post: ((x.dot || '') + raw(all.slice(i + 1, to)) + stop).trimEnd(), words: all.slice(from, to).filter(t => t.readings) };
   }
 
   // { rule, cue, s: 'Nie mam {czasu}.' }, or null: nothing to ask about a word that stands in its dictionary form.
   function cardFrom(text, x) {
     const r = x.readings[0], L = PL.LEX[bare(r.word)], why = whyOf(x), rule = why.form || why.make;
-    if (!L || !rule || r.typed || PL.norm(x.t) === PL.norm(L.lemma)) return null;
+    if (!L || !rule || r.typed || r.fixed || PL.norm(x.t) === PL.norm(L.lemma)) return null;
+    const at = y => text.tokens.indexOf(y);
+    if (text.phrases.some(p => at(p.from) <= at(x) && at(x) <= at(p.to))) return null;      // w końcu: one expression, not an ending
     const { pre, post, words } = sentenceAt(text, x);
     if (words.length < 2 || words.length > 20 || /[{}|]/.test(pre + post)) return null;
     return { rule, cue: L.lemma, s: `${pre}{${x.t}}${post}`, from: 'text' };
   }
 
-  Object.assign(PL, { whyOf, reason, rulesAt, affixRule, prepRule, dictionaryForm, sentenceAt, cardFrom });
+  Object.assign(PL, { whyOf, reason, rulesAt, affixRule, prepRule, dictionaryForm, flow, sentenceAt, cardFrom });
 })();

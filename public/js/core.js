@@ -486,11 +486,11 @@ const PL = (() => {
     // registries (read by compile.js and the UI)
     MODULES: modules, MODULE: moduleById, GROUPS: groups, GROUP: groupById,
     RULES: rules, RULE_LIST: ruleList, LEX: lex, PATTERNS: patterns,
-    RAW_ITEMS: rawItems, NESTS: nests, PHRASES: phrases, AFFIX: affix, WARNINGS: warnings,
+    RAW_ITEMS: rawItems, NESTS: nests, PHRASES: phrases, SCENES: [], AFFIX: affix, WARNINGS: warnings,
     warn, pendingDerived, resolveDerived,
     // registration API (used by data/*.js)
     module, groups: groupList, rules: ruleSet, reasons, noun, pronoun, adj, verb, pattern, items, nest,
-    phrases: phraseList, affixes,
+    phrases: phraseList, scenes: list => { PL.SCENES.push(...list); }, affixes,
     // helpers
     norm, stripDiacritics, hash, esc, md, formLabel, goesWith, formSense, adjForms, verbForms, impersonal, graded,
   };

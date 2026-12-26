@@ -79,12 +79,9 @@ const Rules = (() => {
 
   /* ── New sentences ── */
 
-  // Words from the last cards, so that the new sentences bring some of them back.
-  const lately = () => [...new Set(SRS.state.recent.map(id => (PL.ITEM[id] || {}).lemma).filter(Boolean))].slice(-12);
-
   async function more(button) {
     const r = PL.RULES[button.dataset.more], box = button.closest('.grown'), again = button.parentElement.outerHTML;
-    await Ask.run(box, Tutor.sentences(r, { known: lately() }), {
+    await Ask.run(box, Tutor.sentences(r, { known: SRS.lately() }), {
       waiting: 'Claude is writing',
       draw(d, by) {
         const made = SRS.addOwn(d.cards.map(c => ({ ...c, from: 'claude' }))), n = made.length, said = box.firstElementChild;

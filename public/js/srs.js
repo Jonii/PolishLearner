@@ -135,6 +135,9 @@ const SRS = (() => {
 
   const ownCards = () => PL.ITEMS.filter(it => it.own);
 
+  // Words of the last cards, so that new sentences and texts bring some of them back.
+  const lately = () => [...new Set(st.recent.map(id => (PL.ITEM[id] || {}).lemma).filter(Boolean))].slice(-12);
+
   function load() {
     st = fresh();
     try {
@@ -439,7 +442,7 @@ const SRS = (() => {
     get storageOk() { return storageOk; },
     set clock(fn) { clock = fn; },          // for tests
     PACE, load, save, skill, met, level, isDue, activeRules, rulesIn, setScope, setModule,
-    addOwn, removeOwn, ownCards,
+    addOwn, removeOwn, ownCards, lately,
     next, pickItem, record, flag, nudge, counts, today, exportJSON, importJSON, reset,
     setPref(k, v) { st.prefs[k] = v; save(); },
   };

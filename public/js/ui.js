@@ -69,10 +69,10 @@ const UI = (() => {
     return PL.glossIn(r.m, said) || (r.m ? r.m.replace(/[()]/g, '') : '');
   }
 
-  // The word in its colours, what it means, and what its endings say.
-  function read(x, said) {
+  // The word in its colours, what it means, and what its endings say. lead, tail: the punctuation around it (PL.flow).
+  function read(x, said, lead = '', tail = '') {
     const parts = PL.readingParts(x), ends = atOnce(parts.filter(p => p.r === 'end' && p.g && p.g !== 'to').map(p => p.g));
-    return `${word(parts)}<span class="g" lang="en">${esc(meaning(x, said)) || '?'}</span><span class="g end" lang="en">${esc(ends)}</span>`;
+    return `<span class="big">${esc(lead)}${word(parts)}${esc(tail)}</span><span class="g" lang="en">${esc(meaning(x, said)) || '?'}</span><span class="g end" lang="en">${esc(ends)}</span>`;
   }
 
   // The endings of a verb form as one phrase: past, he, I → past: I (a man); past, she, would, I → I would (a woman).

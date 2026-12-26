@@ -3,7 +3,7 @@
 
    Every view has an address, so Back always works:
      #practice   #table[/prefix or family]   #apart[/word]
-     #rules[/rule or section]   #settings
+     #talk   #rules[/rule or section]   #settings
    The practice card stays on its page while others are open.
 
    Depends on: everything else
@@ -13,7 +13,7 @@
   'use strict';
 
   const $ = id => document.getElementById(id);
-  const VIEWS = { practice: null, table: Table, apart: Apart, rules: Rules, settings: Settings };
+  const VIEWS = { practice: null, table: Table, apart: Apart, talk: Talk, rules: Rules, settings: Settings };
   let now = '';
 
   function route() {

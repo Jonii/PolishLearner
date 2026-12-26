@@ -157,7 +157,7 @@ const TEXT = PL.analyze('Frytkarz z naszej ulicy pojechał na urlop. Wraca jutro
 const CARD = PL.ITEMS.find(it => it.rule === 'GEN:negation' && it.type === 'cloze');
 
 test('every question has a sound shape, and the same opening, so that the cache can keep it', () => {
-  const all = { read: Tutor.read(TEXT), word: Tutor.word('frytkarz', 'Frytkarz wraca.'), card: Tutor.card({ it: CARD, tried: ['czas'] }, 'Why?'), check: Tutor.check('Nie mam czas.', { meant: 'I have no time.' }), sentences: Tutor.sentences(PL.RULES['GEN:negation']) };
+  const all = { read: Tutor.read(TEXT), word: Tutor.word('frytkarz', 'Frytkarz wraca.'), card: Tutor.card({ it: CARD, tried: ['czas'] }, 'Why?'), check: Tutor.check('Nie mam czas.', { meant: 'I have no time.' }), turn: Tutor.turn({ scene: 'A bakery.', lines: [{ by: 'claude', t: 'Co podać?' }], text: 'Poproszę chleb.' }), story: Tutor.story({ about: 'a lost key', rules: ['GEN:negation', 'NO:pe'], words: ['klucz'] }), sentences: Tutor.sentences(PL.RULES['GEN:negation']) };
   Object.entries(all).forEach(([k, q]) => {
     assert.equal(q.system, Tutor.about());
     assert.ok(!/undefined|\[object|NaN/.test(q.system + q.user), k);
@@ -209,4 +209,41 @@ test('a new card is taken only if the site itself can vouch for it', () => {
   assert.equal(card('rower', 'Nie mam {samochodu}.'), null, 'a form of another word');
   assert.equal(card('samochód', 'Nie mam samochodu.'), null, 'no blank');
   assert.equal(card(CARD.lemma, `${CARD.pre}{${CARD.a}}${CARD.post}`), null, 'the site has it already');
+});
+
+test('a conversation: the mistakes in the new line, then an answer to it', () => {
+  const lines = Array.from({ length: 30 }, (_, i) => ({ by: i % 2 ? 'you' : 'claude', t: `Linia ${i}.` }));
+  const q = Tutor.turn({ scene: 'A bakery.', lines, text: 'Poproszę dwa bułka i bread.' });
+  assert.match(q.user, /Learner: Linia 29\./);
+  assert.ok(!q.user.includes('Linia 3.'), 'a long talk is not paid for again and again');
+  assert.match(q.user, /1 Poproszę {2}2 dwa {2}3 bułka/);
+  const fix = { hint: 'count again', why: '…', kind: 'form' };
+  const d = q.clean({ fixes: [{ ...fix, first: 2, last: 3, now: 'dwie bułki', rule: 'NUM:two' }, { ...fix, first: 5, last: 5, now: 'chleb.', rule: null }], reply: ' *Proszę* bardzo.  Coś jeszcze? ', english: 'Here you are. Anything else?', aside: '' });
+  assert.equal(d.fixes.map(f => `${f.was}→${f.now}`).join('; '), 'dwa bułka→dwie bułki; bread.→chleb.');
+  assert.equal(d.reply, 'Proszę bardzo. Coś jeszcze?');
+  assert.equal(d.aside, null);
+  assert.throws(() => q.clean({ fixes: [], reply: ' ', english: '', aside: null }));
+});
+
+test('a text to order: a title, sentences, and a translation behind each of them', () => {
+  const q = Tutor.story({ about: 'keys', rules: ['GEN:negation', 'NO:pe'] });
+  assert.ok(q.user.includes('GEN:negation: ') && !q.user.includes('NO:pe'));
+  const d = q.clean({ title: 'Klucze.', sentences: [{ pl: 'Nie mam kluczy.', en: 'I don’t have my keys.' }, { pl: '„Są w zamku” – mówi Ola.', en: '“They’re in the lock,” says Ola.' }] });
+  assert.equal(d.text, 'Klucze\nNie mam kluczy. „Są w zamku” – mówi Ola.');
+  assert.equal(Tutor.inPlace(PL.analyze(d.text), d).map(t => `${t.after.t}: ${t.en}`).join(' | '), 'kluczy: I don’t have my keys. | Ola: “They’re in the lock,” says Ola.');
+  // a sentence that the reader takes for two: nothing is put in the wrong place
+  const odd = q.clean({ title: '', sentences: [{ pl: 'Stój! Kto tam?', en: 'Stop! Who’s there?' }, { pl: 'To ja.', en: 'It’s me.' }] });
+  assert.equal(Tutor.inPlace(PL.analyze(odd.text), odd).map(t => `${t.after.t}: ${t.en}`).join(' | '), 'ja: Stop! Who’s there? It’s me.');
+  assert.throws(() => q.clean({ title: 'Nic', sentences: [] }));
+});
+
+test('every conversation has a first line the site can read and has nothing against', () => {
+  assert.ok(PL.SCENES.length > 5);
+  assert.equal(new Set(PL.SCENES.map(s => s.id)).size, PL.SCENES.length);
+  PL.SCENES.forEach(s => {
+    const text = PL.analyze(s.pl);
+    assert.equal(text.tokens.filter(x => x.readings && !x.readings[0].sure).map(x => x.t).join(), '', s.pl);
+    assert.equal(PL.proof(text).length, 0, s.pl);
+    assert.ok(s.t && s.who && s.en, s.id);
+  });
 });

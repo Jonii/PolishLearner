@@ -4,6 +4,7 @@
      Ask.run(box, question, …)   asks, says in `box` that the answer is on its way, then draws it
      Ask.recall / remember       answers already paid for, so that nobody pays twice
      Ask.checked(box)            draws what Claude makes of the learner's own Polish (Tutor.check)
+     Ask.fixes(list)             the corrections alone, each behind a nudge
      Ask.talk(box, card)         questions and answers about an exercise
      Ask.settings(el)            the key, the model, the monthly limit
 
@@ -67,13 +68,16 @@ const Ask = (() => {
 
   /* ── The learner's own Polish, corrected ── */
 
-  // Each place first with a nudge; what should stand there is behind it. For run(box, …, { draw: checked(box) }).
+  // Each place first with a nudge; what should stand there is behind it.
+  const bareOf = s => s.replace(/^[„“"(]+|[.,!?;:…”")]+$/g, '') || s;
+  const fixes = list => `<ul class="fixes">${list.map(f => `<li><details><summary><b class="pl" lang="pl">${esc(bareOf(f.was))}</b> ${md(f.hint)}</summary>
+    <p>${f.now ? `<b class="pl" lang="pl">${esc(bareOf(f.now))}</b> ` : 'It goes. '}${md(f.why)}${f.rule ? ` <a href="#rules/${encodeURIComponent(f.rule)}">${md(PL.RULES[f.rule].t)}</a>` : ''}</p></details></li>`).join('')}</ul>`;
+
+  // For run(box, …, { draw: checked(box) }).
   const checked = box => (d, by) => {
     const said = box.firstElementChild;
     said.hidden = false;
-    said.innerHTML = `${d.fixes.length ? `<ul class="fixes">${d.fixes.map(f => `<li><details><summary><b class="pl" lang="pl">${esc(f.was)}</b> ${md(f.hint)}</summary>
-      <p>${f.now ? `<b class="pl" lang="pl">${esc(f.now)}</b> ` : 'It goes. '}${md(f.why)}${f.rule ? ` <a href="#rules/${encodeURIComponent(f.rule)}">${md(PL.RULES[f.rule].t)}</a>` : ''}</p></details></li>`).join('')}</ul>`
-      : '<p>It is right as it stands.</p>'}${d.says ? `<p>A Pole reads: “${esc(d.says)}”</p>` : ''}${signed(by)}`;
+    said.innerHTML = `${d.fixes.length ? fixes(d.fixes) : '<p>It is right as it stands.</p>'}${d.says ? `<p>A Pole reads: “${esc(d.says)}”</p>` : ''}${signed(by)}`;
   };
 
   /* ── Talking about an exercise ── */
@@ -112,11 +116,11 @@ const Ask = (() => {
   function settings(el) {
     const s = Claude.get();
     el.innerHTML = `<h2>Claude</h2>
-      <p>With your own key for the Claude API you can have a text translated and its odd words explained, look up words this site does not know, ask about any card, and have your own Polish corrected. Everything else works without it.</p>
+      <p>With your own key for the Claude API you can have a text translated and its odd words explained, or one written for you; <a href="#talk">talk in Polish</a> and have your own Polish corrected; ask about any card, or a word this site does not know; and get new sentences for a rule. Everything else works without it.</p>
       ${s.key ? withKey(s) : `<form id="keyForm" class="asking"><input type="password" id="key" aria-label="Your API key" placeholder="sk-ant-…" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Use this key</button></form>
         <p class="soft" id="keySays" role="status"></p>
         <p class="soft">Keys are made in the <a href="https://platform.claude.com/keys/api-keys" target="_blank" rel="noopener">Claude Console</a> and paid for there, a cent or a few for each question. Make one just for this site, with a spending limit of its own: it is kept in this browser as plain text, so anyone who can use this browser can read it.</p>`}
-      <p class="soft">What goes to Anthropic, and only when you press a button that says so: the text, the word or the card you ask about, and the answers you tried on it. Not your progress. Anthropic keeps it for up to 30 days and does not train on it.</p>`;
+      <p class="soft">What goes to Anthropic, and only when you press a button that says so: the text, the word or the card you ask about, the answers you tried on it, and what you say in a conversation. When Claude writes something for you, also a few of the rules and words you are practising. Anthropic keeps it for up to 30 days and does not train on it.</p>`;
     if (!s.key) { $('keyForm').addEventListener('submit', e => { e.preventDefault(); useKey(el, $('key').value.trim()); }); return; }
     el.querySelectorAll('[name=model]').forEach(r => r.addEventListener('change', () => { Claude.set({ model: r.value }); }));
     $('limit').addEventListener('change', e => { const n = Math.min(1000, Math.max(0, +e.target.value || 0)); e.target.value = n; Claude.set({ limit: n }); });
@@ -141,5 +145,5 @@ const Ask = (() => {
     UI.toast('The key works.');
   }
 
-  return { run, recall, remember, forgetAnswer, prose, signed, checked, talk, settings };
+  return { run, recall, remember, forgetAnswer, prose, signed, fixes, checked, talk, settings };
 })();

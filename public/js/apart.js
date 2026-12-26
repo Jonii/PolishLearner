@@ -12,10 +12,10 @@
 
    With a key for Claude, a text can also be translated and what the
    dictionary does not know filled in, the learner's own Polish be
-   corrected, and an unknown word gets a page.
+   corrected, a text be written to order, and an unknown word gets a page.
 
    Depends on: PL, UI, SRS, Speech, Practice, Ask, Claude, Tutor
-   Exports: Apart (IIFE module)
+   Exports: Apart (IIFE module), with panel() and keep() for one word of any analysed text (talk.js)
    ═══════════════════════════════════════════════════════════════ */
 
 const Apart = (() => {
@@ -49,6 +49,8 @@ const Apart = (() => {
       <p class="lead">Paste Polish from anywhere: a message, a sign, the news. Or write your own. You get back what each word is built from, what its ending is doing there, and what looks wrong.</p>
       <textarea id="text" lang="pl" rows="3" spellcheck="false" placeholder="${esc(SAMPLES[0])}" aria-label="Polish text">${esc(text)}</textarea>
       <p class="samples" id="samples">Or try: ${SAMPLES.map((s, i) => `<button class="quiet" type="button" data-sample="${i}" lang="pl">${esc(s.split(' ').slice(0, 3).join(' '))}…</button>`).join('')}</p>
+      ${Claude.ready() ? `<div class="order"><form class="asking" id="order"><input type="text" maxlength="200" aria-label="What the text should be about" placeholder="About anything" autocomplete="off"><button class="btn plain" type="submit">Write me a text</button></form>
+        <div id="writing"></div><p><a href="#talk">Talk with Claude in Polish</a></p></div>` : ''}
       <div class="desk"><div><div class="reading" id="reading" lang="pl"></div><section id="odd"></section><div id="byClaude"></div></div><aside class="margin" id="picked" aria-live="polite"></aside></div>
       <section class="at-work" id="atWork"></section>
       <section class="lookup"><h2><label for="find">Look a word up</label></h2>
@@ -60,7 +62,8 @@ const Apart = (() => {
       if (b) { $('text').value = SAMPLES[+b.dataset.sample]; read($('text').value); }
     });
     $('reading').addEventListener('click', e => { const b = e.target.closest('.tok'); if (b) pick(+b.dataset.i); });
-    $('picked').addEventListener('click', e => { if (e.target.closest('#keep')) keepForm(); });
+    $('picked').addEventListener('click', e => { const b = e.target.closest('[data-keep]'); if (b) keep(b.parentElement, result, picked, english(result.tokens.indexOf(picked)), source()); });
+    if ($('order')) $('order').addEventListener('submit', e => { e.preventDefault(); order(e.target.firstElementChild.value); });
     $('odd').addEventListener('click', e => { const b = e.target.closest('[data-odd]'); if (b) b.outerHTML = rightForm(result.places[+b.dataset.odd]); });
     $('atWork').addEventListener('click', e => {
       if (!e.target.closest('#bring')) return;
@@ -95,11 +98,9 @@ const Apart = (() => {
   }
 
   function draw(keep) {
-    $('reading').innerHTML = result.tokens.map((x, i) => {
-      const before = result.tokens[i - 1], after = result.tokens[i + 1];
-      if (!x.readings) return `<span class="gap-text">${UI.nl(x.t)}</span>${before ? translated(before) : ''}`;
+    $('reading').innerHTML = PL.flow(result.tokens).map(({ x, i, lead, tail, turn }) => {
       const ph = result.phrases.find(p => p.from === x);
-      return `${ph ? `<span class="phrase-note">${esc(ph.phrase.en)}</span>` : ''}<button type="button" class="tok${x.readings[0].sure ? '' : ' unsure'}${result.odd.some(f => f.x === x) ? ' odd' : ''}" data-i="${i}">${UI.read(x, english(i))}</button>${after ? '' : translated(x)}`;
+      return `${turn ? '<span class="turn"></span>' : ''}${ph ? `<span class="phrase-note"><span class="pl" lang="pl">${esc(ph.phrase.pl.toLocaleLowerCase('pl').replace(/[.!?…]+$/, ''))}</span> ${esc(ph.phrase.en)}</span>` : ''}<button type="button" class="tok${x.readings[0].sure ? '' : ' unsure'}${result.odd.some(f => f.x === x) ? ' odd' : ''}" data-i="${i}">${UI.read(x, english(i), lead, tail)}</button>${translated(x)}`;
     }).join('');
     drawOdd();
     drawRules();
@@ -111,7 +112,9 @@ const Apart = (() => {
 
   const translated = x => { const t = (result.translations || []).find(y => y.after === x); return t ? `<p class="whole" lang="en">${esc(t.en)}</p>` : ''; };
 
-  const english = i => ((result.translations || []).find(t => result.tokens.indexOf(t.after) >= i) || {}).en;
+  // What the sentence around word i means, if anybody has said so. A text written to order brings that along: it helps to
+  // choose between the meanings of a word even before it is shown.
+  const english = i => ((result.translations || result.known || []).find(t => result.tokens.indexOf(t.after) >= i) || {}).en;
 
   /* ── What may be wrong ── */
 
@@ -141,8 +144,9 @@ const Apart = (() => {
     const box = $('byClaude'), words = result.tokens.filter(x => x.readings), open = words.filter(x => !x.readings[0].sure && !x.name).length;
     box.innerHTML = '';
     if (!words.length) return;
-    const before = Ask.recall('read', result.text);
+    const before = Ask.recall('read', result.text), written = Ask.recall('story', result.text);
     if (before) { filledIn(before); return; }
+    if (written) { byOrder(written); return; }
     if (!Claude.ready()) {
       if (open) box.innerHTML = `<p class="soft">${open === 1 ? 'One word here is' : `${open} words here are`} not in the dictionary. With a key for Claude, under <a href="#settings">Settings</a>, such gaps can be filled and texts translated.</p>`;
       return;
@@ -164,6 +168,51 @@ const Apart = (() => {
     });
   }
 
+  /* ── A text written to order ── */
+
+  // Rules that need practice: met and shaky ones first, then some that are still new.
+  function shaky() {
+    const common = PL.RULE_LIST.filter(r => r.count && r.f > 1 && !/^(SW|ROOT|LEM|STORY):/.test(r.id)), at = l => common.filter(r => SRS.level(r.id) === l);
+    const some = (list, n) => list.map(r => [Math.random(), r.id]).sort((a, b) => a[0] - b[0]).slice(0, n).map(x => x[1]);
+    return [...some(at(1), 3), ...some(at(2), 2), ...some(at(0), 2)].slice(0, 6);
+  }
+
+  async function order(wish) {
+    let text = '';
+    const answer = await Ask.run($('writing'), Tutor.story({ about: wish, rules: shaky(), words: SRS.lately() }), { waiting: 'Claude is writing', draw: d => { text = d.text; } });
+    if (!answer || !text) return;
+    Ask.remember('story', text, answer);
+    if (!$('writing')) return;
+    $('writing').innerHTML = '';
+    $('order').reset();
+    $('text').value = text;
+    read(text);
+    $('text').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  // Such a text brings its translation along, but reading comes first.
+  function byOrder(answer) {
+    const box = $('byClaude'), here = result.tokens.indexOf(picked);
+    result.known = Tutor.inPlace(result, Tutor.story().clean(answer.raw));
+    draw(here);
+    box.innerHTML = `<p class="ctl"><button class="btn plain" type="button">Show the translation</button></p>
+      <p class="signed">Written for you by ${esc(Claude.nameOf(answer.model))}, ${Claude.money(answer.cost)}. It can be wrong.</p>`;
+    box.querySelector('button').addEventListener('click', () => {
+      result.translations = result.known;
+      draw(result.tokens.indexOf(picked));
+      box.firstElementChild.outerHTML = MAKE_CARDS;
+      cardsButton();
+    });
+  }
+
+  const MAKE_CARDS = '<p id="keepAll"><button class="quiet" type="button">Make cards of these sentences</button></p>';
+  function cardsButton() {
+    $('keepAll').firstElementChild.addEventListener('click', () => {
+      const made = keepAll();
+      $('keepAll').innerHTML = made.length ? `${made.length === 1 ? 'One card' : `${made.length} cards`}, for ${made.map(it => ruleLink(it.rule)).join(', ')}.` : 'There is nothing here that would make a new card.';
+    });
+  }
+
   // Puts Claude's answer into the text: translations under the sentences, corrected words in their place.
   function filledIn(answer) {
     let d;
@@ -176,12 +225,9 @@ const Apart = (() => {
     const now = result.tokens.findIndex((x, i) => { const b = document.querySelector(`.tok[data-i="${i}"]`); return b && b.classList.contains('here'); });
     draw(now);
     $('byClaude').innerHTML = `${d.notes.length ? `<div class="said">${d.notes.map(n => `<p><b class="pl" lang="pl">${esc(n.words.map(x => x.t).join(' '))}</b> ${md(n.text)}</p>`).join('')}</div>` : ''}
-      <p id="keepAll"><button class="quiet" type="button">Make cards of these sentences</button></p>
+      ${MAKE_CARDS}
       <p class="signed">Translated ${d.words.length ? `and ${d.words.length === 1 ? 'one word' : `${d.words.length} words`} explained ` : ''}by ${esc(Claude.nameOf(answer.model))}, ${Claude.money(answer.cost)}. It can be wrong.</p>`;
-    $('keepAll').firstElementChild.addEventListener('click', () => {
-      const made = keepAll();
-      $('keepAll').innerHTML = made.length ? `${made.length === 1 ? 'One card' : `${made.length} cards`}, for ${made.map(it => ruleLink(it.rule)).join(', ')}.` : 'There is nothing here that would make a new card.';
-    });
+    cardsButton();
   }
 
   // Which rules of the course this text uses: the least known first.
@@ -196,26 +242,32 @@ const Apart = (() => {
   function pick(i, quiet) {
     if (i < 0) { $('picked').innerHTML = ''; return; }
     document.querySelectorAll('.tok').forEach(b => b.classList.toggle('here', +b.dataset.i === i));
-    const x = result.tokens[i], [r, ...others] = x.readings;
-    const parts = PL.readingParts(x);
-    const odd = result.odd.find(f => f.x === x);
-    $('picked').innerHTML = `
-      <section><div class="big-word">${UI.apart(parts)}</div>${odd ? `<p class="odd-note">${nudge(odd)}</p>` : ''}${about(x, r)}${cardOf(x) ? '<div id="keeping"><button class="quiet" type="button" id="keep">Keep the sentence as a card</button></div>' : ''}</section>
-      ${others.length && r.sure ? `<section><h2>It could also be</h2><ul class="plain">${dedupe(others, r).slice(0, 5).map(o => `<li>${label(o)}</li>`).join('')}</ul></section>` : ''}`;
+    picked = result.tokens[i];
+    $('picked').innerHTML = panel(result, picked);
     if (!quiet) UI.comeApart($('picked').querySelector('.open'));
-    picked = x;
   }
-
-  /* ── Cards from the learner's own text ── */
 
   let picked = null;       // the word in the margin
 
-  const cardOf = x => (result.odd.some(f => f.x === x) ? null : PL.cardFrom(result, x));
+  // Everything there is to say about one word of an analysed text.
+  function panel(res, x) {
+    const [r, ...others] = x.readings, odd = (res.odd || []).find(f => f.x === x);
+    return `<section><div class="big-word">${UI.apart(PL.readingParts(x))}</div>${odd ? `<p class="odd-note">${nudge(odd)}</p>` : ''}${about(res, x, r)}${cardOf(res, x) ? '<div><button class="quiet" type="button" data-keep>Keep the sentence as a card</button></div>' : ''}</section>
+      ${others.length && r.sure ? `<section><h2>It could also be</h2><ul class="plain">${dedupe(others, r).slice(0, 5).map(o => `<li>${label(o)}</li>`).join('')}</ul></section>` : ''}`;
+  }
 
-  function keepForm() {
-    const x = picked, card = cardOf(x), box = $('keeping');
+  /* ── Cards from a text ── */
+
+  const cardOf = (res, x) => ((res.odd || []).some(f => f.x === x) ? null : PL.cardFrom(res, x));
+
+  // A text written to order is Claude's, any other the learner's.
+  const source = () => (Ask.recall('story', result.text) ? 'claude' : 'text');
+
+  // Asks for the translation in `box`, then keeps the sentence around x.
+  function keep(box, res, x, en, from = 'text') {
+    const card = { ...cardOf(res, x), from };
     box.innerHTML = `<p class="soft">It asks for <b class="pl" lang="pl">${esc(x.t)}</b> and joins the cards of ${ruleLink(card.rule)}.</p>
-      <form class="asking"><input type="text" required maxlength="300" aria-label="The sentence in English" placeholder="The sentence in English" value="${esc(english(result.tokens.indexOf(x)) || '')}"><button class="btn" type="submit">Keep it</button></form>`;
+      <form class="asking"><input type="text" required maxlength="300" aria-label="The sentence in English" placeholder="The sentence in English" value="${esc(en || '')}"><button class="btn" type="submit">Keep it</button></form>`;
     const form = box.lastElementChild;
     form.addEventListener('submit', e => {
       e.preventDefault();
@@ -229,8 +281,8 @@ const Apart = (() => {
   function keepAll() {
     const used = new Set(), cards = [];
     result.translations.forEach(({ after, en }) => {
-      const best = PL.sentenceAt(result, after).words.map(x => [cardOf(x), x]).filter(([c]) => c && !used.has(c.rule) && SRS.level(c.rule) < 3).sort(([a], [b]) => SRS.level(a.rule) - SRS.level(b.rule) || PL.RULES[b.rule].f - PL.RULES[a.rule].f)[0];
-      if (best && en) { used.add(best[0].rule); cards.push({ ...best[0], t: en }); }
+      const best = PL.sentenceAt(result, after).words.map(x => [cardOf(result, x), x]).filter(([c]) => c && !used.has(c.rule) && SRS.level(c.rule) < 3).sort(([a], [b]) => SRS.level(a.rule) - SRS.level(b.rule) || PL.RULES[b.rule].f - PL.RULES[a.rule].f)[0];
+      if (best && en) { used.add(best[0].rule); cards.push({ ...best[0], t: en, from: source() }); }
     });
     return SRS.addOwn(cards);
   }
@@ -250,7 +302,7 @@ const Apart = (() => {
     return r.kind === 'family' ? `${UI.link(r.word)}, ${esc(PL.brief(r.m))}` : '';
   }
 
-  function about(x, r) {
+  function about(res, x, r) {
     if (r.kind === 'guess') {
       return x.name ? '<p>Not in my dictionary. The capital letter says it is a name, and Polish names take endings too.</p>'
         : `<p>Not in my dictionary, so this is read from its shape alone${r.pos ? `: it looks like ${{ v: 'a verb', n: 'a noun', a: 'an adjective' }[r.pos]}` : ''}.</p>`;
@@ -259,12 +311,12 @@ const Apart = (() => {
     if (r.kind === 'prefixed') return `<p>Not in my dictionary, but it is ${UI.link(r.base)}, ${esc(PL.brief(PL.LEX[r.base].m))}, with <span class="pfx pl" lang="pl">${esc(r.prefix)}-</span>.</p>`;
     const mem = r.member || (PL.MEMBER[r.word] || PL.MEMBER[`${r.word} się`] || [])[0];
     const typed = r.typed ? `<p>Typed without its marks. In full: <span class="pl" lang="pl">${esc(r.typed)}</span>.</p>` : '';
-    return `<p>${because(x)}<span class="soft">${label(r)}.</span></p>${typed}${mem && mem.way.length ? `<p>${UI.cap(UI.way(mem))}.</p>` : ''}
+    return `<p>${because(res, x)}<span class="soft">${label(r)}.</span></p>${typed}${mem && mem.way.length ? `<p>${UI.cap(UI.way(mem))}.</p>` : ''}
       ${rules(x)}
       ${r.word && r.kind !== 'prep' && r.kind !== 'little' ? `<p><a href="${UI.wordHref(r.word)}">Everything about <span lang="pl">${esc(r.word)}</span></a></p>` : ''}`;
   }
 
-  const because = x => { const why = PL.reason(x, result); return why ? `<b>${md(UI.cap(why))}.</b> ` : ''; };
+  const because = (res, x) => { const why = PL.reason(x, res); return why ? `<b>${md(UI.cap(why))}.</b> ` : ''; };
 
   function rules(x) {
     const ids = [...new Set(Object.values(PL.whyOf(x)).filter(Boolean))];
@@ -416,5 +468,5 @@ const Apart = (() => {
     return `From ${UI.link(w)}${m ? `, ${esc(m)}` : ''}`;
   }
 
-  return { show };
+  return { show, panel, keep };
 })();

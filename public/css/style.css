@@ -404,7 +404,7 @@ textarea { display: block; margin: 22px 0 8px; font: 500 21px/1.45 var(--polish)
 .samples .quiet { font-family: var(--polish); }
 .reading { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px 0; }
 .tok { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; margin: 0; padding: 5px 7px 6px; border: 0; border-radius: 5px; background: none; text-align: left; }
-.tok .w { font: 500 27px/1.25 var(--polish); }
+.tok .big { font: 500 27px/1.25 var(--polish); white-space: nowrap; }
 .tok .g { max-width: 11em; color: var(--ink); font: 400 14.5px/1.2 var(--plain); min-height: 1.2em; }
 .tok .g.end { color: var(--rust); }
 a.tok { color: inherit; text-decoration: none; }
@@ -414,7 +414,7 @@ a.tok { color: inherit; text-decoration: none; }
 .tok.odd .w { text-decoration: underline dashed 2.5px; text-underline-offset: .22em; }
 #odd { margin-top: 26px; }
 #odd h2 { font-size: 22px; }
-.gap-text { margin-left: -5px; padding-top: 5px; font: 500 27px/1.25 var(--polish); white-space: pre-wrap; }
+.turn { flex-basis: 100%; }
 .phrase-note { flex-basis: 100%; }
 .big-word { margin-bottom: 14px; font: 500 34px/1.25 var(--polish); }
 h1.big-word { font-size: 50px; }
@@ -440,6 +440,26 @@ h1.big-word { font-size: 50px; }
 .dots i:nth-child(3) { animation-delay: .4s; }
 @keyframes stamp { 0%, 60%, 100% { opacity: .25; } 30% { opacity: 1; } }
 .asking { display: flex; gap: 10px; max-width: 40em; }
+.order { margin: -14px 0 34px; }
+.order p { margin: 10px 0 0; }
+
+/* A conversation, set like the dialogue in a Polish book */
+.talk { max-width: 46rem; margin-top: 30px; }
+.line { margin: 0 0 22px; }
+.line .ctl { margin: 2px 0 0; }
+.spoken { margin: 0; font-size: 25px; line-height: 1.45; text-indent: -.9em; padding-left: .9em; }
+.yours { margin-left: 56px; }
+.yours .spoken { font-size: 22px; }
+.yours .fixes { margin: 4px 0 0 20px; }
+.line .w { display: inline; margin: 0; padding: 0 1px; border: 0; border-radius: 4px; background: none; font: inherit; text-indent: 0; }
+.line .w:hover, .line .w.here { background: var(--here); }
+.line .word:not(:empty) { margin: 10px 0 0; padding: 14px 18px 4px; border: 1px solid var(--line); border-radius: 6px; }
+.held { white-space: nowrap; text-indent: 0; }
+.aside { margin: 10px 0 0; }
+.yours .odd { text-decoration: underline dashed 2px; text-underline-offset: .22em; }
+#mine { max-width: 46rem; }
+#mine textarea { font: 400 21px/1.4 var(--polish); resize: vertical; }
+#mine .diffs { margin: 10px 0 0; }
 .asking input { flex: 1; min-width: 0; }
 .talk-box { margin-top: 26px; }
 .talk-box .samples { margin: 10px 0 0; }

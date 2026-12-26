@@ -97,8 +97,8 @@ const Whole = (() => {
 
   /* ── Ours, taken apart ── */
 
-  const open = (j, said) => `<div class="reading">${j.ours.tokens.map(x => (!x.readings ? `<span class="gap-text">${esc(x.t)}</span>`
-    : `<a class="tok${j.blank.includes(x) ? ' here' : ''}" href="${UI.wordHref(x.readings[0].word || x.t)}">${UI.read(x, said)}</a>`)).join('')}</div>`;
+  const open = (j, said) => `<div class="reading">${PL.flow(j.ours.tokens).map(({ x, lead, tail }) =>
+    `<a class="tok${j.blank.includes(x) ? ' here' : ''}" href="${UI.wordHref(x.readings[0].word || x.t)}">${UI.read(x, said, lead, tail)}</a>`).join('')}</div>`;
 
   return { words, marked, maybe, yours, last, open };
 })();

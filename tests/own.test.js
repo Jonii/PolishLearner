@@ -43,3 +43,15 @@ test('every card made from the site’s own sentences can be added or is there a
   assert.ok(made > tried * 0.75, `${made} of ${tried}`);
   assert.equal(PL.ITEMS.filter(it => it.own).length, 0);
 });
+
+test('punctuation stays with its word', () => {
+  const show = t => PL.flow(PL.analyze(t).tokens).map(w => `${w.turn ? '/' : ''}${w.lead}${w.x.t}${w.tail}`).join('|');
+  assert.equal(show('Klucze\n„Były otwarte” – powiedział (cicho).'), 'Klucze|/„Były|otwarte” –|powiedział|(cicho).');
+  assert.equal(show('– Byłem w Krakowie, a ty?\n\n– Ja też…'), '– Byłem|w|Krakowie,|a|ty?|/– Ja|też…');
+});
+
+test('words of a set phrase make no card', () => {
+  assert.equal(card('W końcu zadzwoniłam do sąsiada.', 'końcu'), null);
+  assert.equal(card('W końcu zadzwoniłam do sąsiada.', 'sąsiada').s, 'W końcu zadzwoniłam do {sąsiada}.');
+  assert.equal(card('Powiedział: „Były otwarte”.', 'Były').s, 'Powiedział: „{Były} otwarte”.');
+});
