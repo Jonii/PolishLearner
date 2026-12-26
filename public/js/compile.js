@@ -72,14 +72,17 @@
     return out;
   }
 
+  // An answer may take a small word along: kończy się, się nie pali, byle czego. This is the word in it that has forms.
+  const verbIn = w => PL.norm(w).replace(/^(się|sobie) (nie )?|^byle | (się|sobie)$/g, '');
+
   // Keys under which `form` appears in lexeme `lemma`.
   function keysOf(lemma, form) {
-    return (FORM_INDEX[PL.norm(form)] || []).filter(x => x.lemma === lemma).map(x => x.key);
+    return (FORM_INDEX[verbIn(form)] || []).filter(x => x.lemma === lemma).map(x => x.key);
   }
 
   // Lexemes (other than via prefixes) that a form could belong to.
   function lemmasOf(form) {
-    return [...new Set((FORM_INDEX[PL.norm(form)] || []).map(x => x.lemma))];
+    return [...new Set((FORM_INDEX[verbIn(form)] || []).map(x => x.lemma))];
   }
 
   // Does lexeme `lemma` derive (through prefixes) from `base`?
@@ -114,6 +117,8 @@
         compileSay(rule, entry);
       } else if (entry.type === 'choice') {
         compileChoice(rule, entry);
+      } else if (entry.type === 'gov') {
+        compileGov(rule, entry);
       } else {
         compileCloze(rule, entry);
       }
@@ -131,17 +136,32 @@
       tr: d.t || '', note: d.n || '', c: d.c || null, num: d.num || null, opts: d.o || null,
       hand: true,
     };
+    if (d.q) it.q = d.q;
     validateCloze(it, d);
     otherReadings(it);
+    // Film kończy się = Film się kończy. Only the start of a sentence is closed to się.
+    if (b.pre.trim()) [it.a].concat(it.alt).forEach(w => { const m = /^(\S+) (\S+)$/.exec(w); if (m && [m[1], m[2]].some(x => /^(się|sobie)$/.test(x))) it.alt.push(`${m[2]} ${m[1]}`); });
     addItem(it);
     return it;
+  }
+
+  // A verb and the preposition it brings along: { type: 'gov', v: 'czekać', s: 'Czekam {na} autobus.', t }.
+  // `o`: a preposition that goes with this verb in another sense, so it has to be among the choices.
+  function compileGov(rule, d) {
+    const b = parseBlank(d.s);
+    if (!b) { PL.warn(`${rule}: no {blank} in "${d.s}"`); return; }
+    addItem({
+      type: 'cloze', fmt: 'type', rule, gov: d.v, cue: '', lemma: '', c: d.c || null,
+      pre: b.pre, a: b.a, alt: b.alt, post: b.post, tr: d.t || '', note: d.n || '', trap: d.o || null, hand: true,
+      q: `Which little word goes with *${d.v}* here?`,
+    });
   }
 
   /* ── What the English leaves open ── */
 
   // "You" can be one person or several, "we" and "they" men or women. A Polish verb has to choose; the
   // English does not say. Where the card is not about that choice, every reading of it is right.
-  const ABOUT_THE_FORM = /^(PRES|PAST|FUT|IMP|COND|PRON|VOC):/;
+  const ABOUT_THE_FORM = /^(PRES|PAST|FUT|IMP|COND|PRON|VOC|IMPS):/;
   const TO_ONE = /^(ty|ci|cię|ciebie|tobie|tobą|twój|twoj\p{L}*|twoi\p{L}*|twym|sam|sama)$/u;
   const speaksToOne = text => (PL.norm(text).match(/\p{L}+/gu) || [])
     .some(w => TO_ONE.test(w) || (FORM_INDEX[w] || []).some(x => /2sg/.test(x.key)));
@@ -158,10 +178,11 @@
       from = /^past\.[123]pl\.v$/; to = k => k.replace(/v$/, 'p');
       spelt = w => (/li(śmy|ście)?$/.test(w) ? w.replace(/li(śmy|ście)?$/, 'ły$1').replace(/eły(śmy|ście)?$/, 'ały$1') : null);
     } else return;
-    const others = [it.a].concat(it.alt).map(w => {
+    const others = [it.a].concat(it.alt).map(all => {
+      const [, before = '', w, after = ''] = /^((?:się|sobie) )?(.+?)( (?:się|sobie))?$/.exec(all);
       const hits = FORM_INDEX[PL.norm(w)] || [], hit = hits.find(x => from.test(x.key));
       const form = hit ? (PL.LEX[hit.lemma].forms[to(hit.key)] || [])[0] : hits.length ? null : spelt(w);
-      return form && (/^\p{Lu}/u.test(w) ? form[0].toUpperCase() + form.slice(1) : form);
+      return form && before + (/^\p{Lu}/u.test(w) ? form[0].toUpperCase() + form.slice(1) : form) + after;
     });
     others.forEach(w => { if (w && w !== it.a && !it.alt.includes(w)) it.alt.push(w); });
   }
@@ -289,7 +310,9 @@
     const form = wordOf(it);
     if (!form || it.type === 'say' || it.type === 'meaning' || it.type === 'respond') return null;
     if (memberOf(it)) return PL.parts(form, { nest: it.nest, member: it.member, lemma: lemmaOf(it), key: cellOf(it) });
-    return PL.parts(form, { lemma: lemmaOf(it), key: it.ipf ? null : cellOf(it), eg: endingSense(it) });
+    const [, before = '', w, after = ''] = /^((?:się|sobie) (?:nie )?|byle )?(.+?)( (?:się|sobie))?$/.exec(form);
+    const aside = t => (t ? [{ t, r: 'aside', g: t === 'byle ' ? PL.AFFIX.byle : '' }] : []);
+    return aside(before).concat(PL.parts(w, { lemma: lemmaOf(it), key: it.ipf ? null : cellOf(it), eg: endingSense(it) }), aside(after));
   }
 
   // A meaning short enough to stand under a word: 'to go (on foot), walk — now' → 'to go (on foot)'.
@@ -427,7 +450,7 @@
         if (!mem.nodecode) {
           addItem({
             type: 'decode', fmt: 'choice', rule, nest: nest.id, member: mem.i,
-            word: mem.w, seg: mem.seg, a: mem.m, lit: mem.lit || '',
+            word: mem.w, seg: mem.seg, a: mem.m, lit: mem.lit || '', trap: mem.trap || null,
             q: 'What does it mean?', note: mem.n || '',
           });
         }
@@ -438,7 +461,7 @@
           // in context, read it …
           addItem({
             type: 'decode', fmt: 'choice', rule, nest: nest.id, member: mem.i, ctx: true,
-            pre: b.pre, word: b.a, post: b.post, tr, cell, seg: mem.seg, a: mem.m, lit: mem.lit || '',
+            pre: b.pre, word: b.a, post: b.post, tr, cell, seg: mem.seg, a: mem.m, lit: mem.lit || '', trap: mem.trap || null,
             q: `What does *${b.a}* mean here?`, note: mem.n || '', base: mem.w,
           });
           // … and produce it (unless the hint would be the word itself)
@@ -520,8 +543,7 @@
     const other = MEMBER[word] && MEMBER[word][0];
     if (other) return other.m;
     const L = PL.LEX[word];
-    if (L && L.m) return L.m;
-    return '';
+    return (L && L.m) || PL.LITTLE[word] || '';
   }
 
   /* ── Generated: find the base word (rączka → ręka) ── */

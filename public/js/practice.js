@@ -53,7 +53,7 @@ const Practice = (() => {
 
   // The meaning of the word in the cue, without the finer points in brackets.
   const cueMeaning = it => {
-    const m = PL.brief(it.cueM || (it.cue && PL.LEX[bare(it.cue)] && PL.LEX[bare(it.cue)].m) || '');
+    const w = bare(it.cue), m = PL.brief(it.cueM || (w && ((PL.LEX[w] || {}).m || PL.LITTLE[w])) || '');
     return m.replace(/\s*\([^)]*\)/g, '') || m;
   };
 
@@ -315,9 +315,13 @@ const Practice = (() => {
 
   /* ── Help ── */
 
+  const patternOf = rule => PL.PATTERNS[rule.pattern] || PL.PATTERNS[PL.GROUP[rule.group].pattern];
+  const isGrid = rule => { const p = patternOf(rule); return !!p && p.kind === 'grid' && p.rules.includes(rule.id); };
+
   function tableKind(it) {
     if (isPhrase(it)) return PL.PHRASES.some(p => p.rule === it.rule) ? 'phrases' : null;
     if (it.type === 'lemma') return 'alternations';
+    if (isGrid(cur.rule)) return 'grid';
     if (it.nest != null) return 'affixes';
     return PL.patternFor(it) ? 'pattern' : null;
   }
@@ -326,12 +330,13 @@ const Practice = (() => {
     switch (tableKind(it)) {
       case 'phrases': return `<h2>${md(PL.RULES[it.rule].t)}</h2>${UI.phrases(PL.PHRASES.filter(p => p.rule === it.rule))}`;
       case 'alternations': return UI.pattern(PL.PATTERNS.alternations);
-      case 'affixes': return UI.affixes(cur.rule, it.nest);
+      case 'affixes': return UI.affixes(cur.rule, memberOf(it));
+      case 'grid': return UI.pattern(patternOf(cur.rule), it.type === 'decode' ? null : (memberOf(it) || {}).w || PL.norm(it.a), cur.rule.id);
       default: return UI.pattern(PL.patternFor(it), bare(it.lemma));
     }
   }
 
-  const TABLE_IS = { phrases: 'the phrases of this kind', alternations: 'sounds that change', affixes: 'what each piece does', pattern: 'how words like it change' };
+  const TABLE_IS = { phrases: 'the phrases of this kind', alternations: 'sounds that change', affixes: 'what each piece does', grid: 'others made the same way', pattern: 'how words like it change' };
 
   // Knowing that the prefix means "over again" here narrows it down without giving the word away.
   // Not when the cue shows the prefix already (przepisać → przepis).
@@ -491,8 +496,8 @@ const Practice = (() => {
     if (m) {
       const nest = PL.NEST[m.nest], i = nest.members.indexOf(m);
       const near = nest.members.filter((x, k) => k === 0 || Math.abs(k - i) <= 3 || (i < 4 && k < 8));
-      const same = UI.examples(rule.id, 5, nest.id);
-      return `<section><h2>The family of ${pl(nest.root)}</h2>${UI.words(near, m)}<p><a href="#table/${nest.id}">All ${nest.members.length} words</a></p></section>
+      const same = nest.kind === 'pattern' ? [] : UI.examples(rule.id, 5, m);
+      return `<section><h2>${nest.kind === 'pattern' ? 'Others made like it' : `The family of ${pl(nest.root)}`}</h2>${UI.words(near, m)}<p><a href="#table/${nest.id}">All ${nest.members.length} words</a></p></section>
         ${same.length ? `<section><h2>${UI.stampOfRule(rule) ? `More with <span class="pfx pl" lang="pl">${PL.PREFIX_FAMILY[UI.stampOfRule(rule)][0]}-</span>` : 'Built the same way'}</h2>${UI.words(same)}</section>` : ''}`;
     }
     if (isPhrase(it)) {

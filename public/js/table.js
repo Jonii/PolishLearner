@@ -8,6 +8,7 @@
      #table          the whole table
      #table/prze     one prefix: everything it does
      #table/pisac    one family: every word grown from one root
+     #table/questions   the other table: kto, ktoś, nikt …
 
    Depends on: PL, SRS, UI, Stamps
    Exports: Table (IIFE module)
@@ -48,6 +49,7 @@ const Table = (() => {
   function show(el, id) {
     if (Stamps.has(id)) { prefixPage(el, id); return; }
     if (PL.NEST[id]) { familyPage(el, PL.NEST[id]); return; }
+    if (PL.PATTERNS[id] && PL.PATTERNS[id].kind === 'grid') { gridPage(el, PL.PATTERNS[id]); return; }
     const all = grid(), n = all.reduce((s, r) => s + Object.values(r.cells).flat().length, 0);
     const others = PL.NESTS.filter(x => !x.cue);
     const roots = others.filter(x => x.kind !== 'pattern'), kinds = others.filter(x => x.kind === 'pattern');
@@ -55,6 +57,7 @@ const Table = (() => {
     el.innerHTML = `
       <h1>The table</h1>
       <p class="lead">${n} verbs from ${all.length} roots and 16 prefixes. You can work out the word in any square: it is the prefix and the verb. You cannot always work out the meaning, so that is what the squares show. A dot <span class="drift"><i></i></span> is one step away from the literal meaning.</p>
+      <p><a href="#table/questions">Question words have a table of their own</a>: <span class="pl" lang="pl">kto, ktoś, nikt, ktokolwiek</span>.</p>
       <div class="phone-only">
         <h2>By prefix</h2>
         <ul class="stamp-list">${Stamps.ORDER.map(k => `<li><a href="#table/${k}">${Stamps.svg(k)}<b class="pfx pl" lang="pl">${PL.PREFIX_FAMILY[k][0]}-</b><span>${Stamps.SENSE[k]}</span></a></li>`).join('')}</ul>
@@ -138,6 +141,19 @@ const Table = (() => {
   }
 
   const neighbours = key => `<nav class="frieze-nav" aria-label="Other prefixes">${Stamps.ORDER.map(k => `<a href="#table/${k}"${k === key ? ' aria-current="page"' : ''}>${Stamps.svg(k)}<span lang="pl">${PL.PREFIX_FAMILY[k][0]}-</span></a>`).join('')}</nav>`;
+
+  /* ── The other table: words that go in rows and columns by themselves ── */
+
+  function gridPage(el, p) {
+    const group = PL.GROUPS.find(g => PL.PATTERNS[g.pattern] === p);
+    el.innerHTML = `
+      <p class="up-link"><a href="#table">The table of verbs</a></p>
+      <h1>${md(p.t)}</h1>
+      ${group && group.intro ? `<p class="lead">${md(group.intro)}</p>` : ''}
+      ${UI.pattern(p).replace(/^<h2>.*?<\/h2>/, '')}
+      ${group ? `<p class="foot"><button class="btn" type="button" data-practise="group|${esc(group.id)}">Practise these</button></p>` : ''}`;
+    wire(el);
+  }
 
   /* ── One family ── */
 

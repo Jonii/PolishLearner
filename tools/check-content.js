@@ -98,6 +98,15 @@ PL.ITEMS.filter(it => it.hand && it.type === 'cloze').forEach(it => {
   seen[k] = it.rule;
 });
 
+// A verb's own preposition: the card, the lists in data/little.js and the reader have to say the same.
+const PLAIN = { we: 'w', ze: 'z', ode: 'od', nade: 'nad', przede: 'przed' };
+PL.ITEMS.filter(it => it.gov).forEach(it => {
+  const p = it.a.toLowerCase(), want = `${PLAIN[p] || p} ${it.c || PL.RULES[it.rule].kind}`, asks = PL.asksOf(it.gov);
+  const txt = `${it.pre}{${it.a}}${it.post}`;
+  if (!asks.includes(want)) warn(`${it.rule}: ${it.gov} + ${want} is not in PL.governs (it has ${asks.join(', ') || 'nothing'}) — ${txt}`);
+  if (it.trap && !asks.some(x => x.startsWith(`${it.trap} `))) warn(`${it.rule}: ${it.gov} is not known to go with ${it.trap} — ${txt}`);
+});
+
 // Rules with very few exercises.
 PL.RULE_LIST.forEach(r => {
   const list = PL.BY_RULE[r.id] || [];

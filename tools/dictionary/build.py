@@ -170,6 +170,12 @@ def verb(word, es):
     return 'v' + ('pf' if pf else 'ipf'), stem, f'{ending(word, stem)}|{re.sub(r"([|]-)+$", "", text)}'
 
 
+# SGJP compares nearly every adjective. Nobody says "more Sunday", and hardly anybody niechętniejszy for bardziej niechętny.
+NO_MORE = set('''calszy czynniejszy dostateczniejszy górniejszy karniejszy obronniejszy plastyczniejszy przeciwniejszy
+    przedniejszy ranniejszy rasowszy różniejszy stalszy starożytniejszy szaleńszy szanowniejszy tajniejszy wewnętrzniejszy
+    winniejszy względniejszy zbędniejszy'''.split())
+
+
 def adj(word, es):
     vir = pick([e for e in es if e[1].startswith('adj:pl:nom:m1:pos')])
     comp = pick([(f, t, l) for f, le, t, n, l in morf.generate(word) if t.startswith('adj:sg:nom:m1:com')], 1)
@@ -185,7 +191,7 @@ def adj(word, es):
         return None
     stem = common_stem(word[:-1], [vir])     # the last vowel says which kind of adjective it is
     more = ''
-    if comp:
+    if comp and comp[0] not in NO_MORE and not (word.startswith('nie') and fr(comp[0]) < 1e-8):
         more = ' ' + (comp[0][len(stem):] if comp[0].startswith(stem) else f'={comp[0]}')
     return 'a', stem, f'{ending(word, stem)} {cell(stem, vir)}{more}'
 
@@ -219,14 +225,14 @@ def number(p):
     return slot[0]
 
 
-def compare(adverb, gloss, little):
-    """szybko → szybciej, najszybciej"""
+def compare(adverb, little):
+    """szybko → szybciej, najszybciej. The site finds the English (PL.graded)."""
     if 'adv' not in {t.split(':')[0] for _, le, t, _, _ in morf.generate(adverb)}:
         return
-    for grade, more in (('com', 'more {}'), ('sup', 'most {}')):
+    for grade in ('com', 'sup'):
         f = pick([(f, t, l) for f, le, t, n, l in morf.generate(adverb) if t == f'adv:{grade}'], 1)
         if f and fr(f[0]) > 1e-6:      # not niedalej, najzwyklej
-            little.setdefault(f[0], more.format(gloss) if gloss else f'={grade} {adverb}')
+            little.setdefault(f[0], f'={grade} {adverb}')
 
 
 def main():
@@ -264,13 +270,13 @@ def main():
             little[word] = gloss
             about[word] = (gloss, base)
             if pos == 'adv':
-                compare(word, re.split('[,;]', gloss)[0], little)
+                compare(word, little)
 
     have = {w for _, w, _, _ in words}
     for word, pos in site['members']:
-        if word in have or pos not in ('n', 'adj'):
+        if word in have or pos not in ('n', 'adj', 'v'):
             continue
-        kinds = ['noun', 'adj'] if pos == 'n' else ['adj', 'noun']
+        kinds = {'n': ['noun', 'adj'], 'adj': ['adj', 'noun'], 'v': ['verb']}[pos]
         # Warszawiak: a capital since the spelling reform of 2026; SGJP may still have the old spelling.
         p = next(filter(None, (TABLE[k](w, entries(w, k)) for w in dict.fromkeys([word, word.lower()]) for k in kinds)), None)
         if p:
@@ -292,7 +298,7 @@ def main():
             fills.append(f'{word.replace(" ", "_")} {" ".join(extra)}')
 
     for adverb in site['adverbs']:
-        compare(adverb, '', little)
+        compare(adverb, little)
     for w in known:
         little.pop(w, None)
 

@@ -56,6 +56,7 @@
       wrong = wrong.concat(pickDistinct(elsewhere, n - wrong.length, answers.concat(wrong)));
     } else if (it.type === 'decode') {
       wrong = decodeDistractors(it, n);
+      if (it.trap) wrong = [it.trap].concat(wrong.slice(0, n - 1));      // what the word looks like: aktualny is not ‘actual’
     } else if (it.type === 'meaning') {
       const pool = PL.PHRASES.filter(p => p.rule !== it.rule && unlike(p.en, it.a)).map(p => p.en);
       wrong = pickDistinct(pool, n, answers);
@@ -124,9 +125,14 @@
     });
   }
 
+  const PREPOSITIONS = ['na', 'o', 'za', 'w', 'z', 'od', 'do', 'nad', 'przed', 'po'];
   function clozeDistractors(it, n) {
     const answers = [it.a].concat(it.alt || []);
     if (it.opts && it.opts.length) return pickDistinct(it.opts, n, answers);
+    if (it.gov) {
+      const takes = PL.asksOf(it.gov).map(x => x.split(' ')[0]), trap = it.trap ? [it.trap] : [];
+      return trap.concat(pickDistinct(PREPOSITIONS.filter(p => !takes.includes(p)), n - trap.length, answers.concat(trap)));
+    }
     const L = PL.LEX[it.lemma];
     // Derived (prefixed) verb in a nest: offer the same form with sibling prefixes.
     if (it.nest != null && L && L.base) {

@@ -91,7 +91,7 @@
     ({ n: PL.noun, v: PL.verb, a: PL.adj, q: PL.pronoun })[row.p.kind](row.w, d);
     const L = PL.LEX[row.w], comp = d.comp && PL.LEX[d.comp];
     if (row.p.kind === 'q') L.num = true;
-    if (comp && comp.compOf === row.w) { comp.m = `more ${PL.gloss1(row.m)}`; comp.extra = L.extra; }
+    if (comp && comp.compOf === row.w) comp.extra = L.extra;
     return L;
   }
 
@@ -100,11 +100,11 @@
   // Called by PL.compile(), before the forms are indexed.
   function siteTables() {
     if (!data) return;
-    const meaning = {};
-    PL.NESTS.forEach(n => n.m.forEach(([w, , m]) => { meaning[bare(w)] = meaning[bare(w)] || m; }));
+    const meaning = {}, pair = {};
+    PL.NESTS.forEach(n => n.m.forEach(([w, , m, , , x]) => { meaning[bare(w)] = meaning[bare(w)] || m; if (x && x.pair) pair[bare(w)] = x.pair; }));
     lines(data.families).forEach(line => {
       const [w, n] = line.split(' ');
-      if (meaning[w]) enter({ w, p: PATTERNS[+n], m: meaning[w] });
+      if (meaning[w]) enter({ w, p: PATTERNS[+n], m: meaning[w] }, { pair: pair[w] || null });
     });
     lines(data.verbs).forEach(line => {
       const [w, ...cells] = line.split(' ');
@@ -112,18 +112,17 @@
       if (L) cells.forEach(c => { const [k, v] = c.split('='); if (!L.forms[k]) L.forms[k] = v.split('/'); });
     });
 
-    const adverbs = {};
-    Object.values(PL.LEX).forEach(L => { if (L.adv) adverbs[L.adv] = `${PL.gloss1(L.m)} (how)`; });
-    const say = w => PL.gloss1(PL.LITTLE[w] || meaning[w] || '') || adverbs[w] || w;
-    const little = {};
-    Object.keys(adverbs).forEach(w => { if (!meaning[w]) little[w] = adverbs[w]; });
+    const little = {}, grades = [];
+    Object.values(PL.LEX).forEach(L => { if (L.adv) little[L.adv] = L.advM || `${PL.gloss1(L.m)} (how)`; });
     lines(data.little).forEach(line => {
       const grade = /^(\S+) =(com|sup) (.*)$/.exec(line);
-      if (grade) { little[grade[1]] = `${grade[2] === 'com' ? 'more' : 'most'} ${say(grade[3])}`; return; }
+      if (grade) { grades.push(grade); return; }
       const row = rowOf(line, false);
       little[row.w] = row.m;
       if (row.seg) ROW[row.w] = row;
     });
+    grades.forEach(([, w, how, from]) => { if (!little[w]) little[w] = PL.graded(PL.gloss1(PL.LITTLE[from] || meaning[from] || little[from]), how === 'sup', true); });
+    Object.keys(meaning).forEach(w => { delete little[w]; });       // a family says it better
     Object.keys(little).forEach(w => { if (!PL.LITTLE[w]) PL.LITTLE[w] = little[w]; });
     Object.entries(data.prepositions).forEach(([w, cases]) => { if (!PL.PREP[w]) PL.prepositions({ [w]: cases }); });
   }
@@ -190,7 +189,7 @@
     const L = (PL.FORM_INDEX[rest] || []).map(x => PL.LEX[x.lemma]).find(x => x.compOf);
     if (!L) return;
     const w = `naj${L.lemma}`;
-    PL.adj(w, { vir: w.replace(/szy$/, 'si'), m: `the most ${PL.gloss1(PL.LEX[L.compOf].m)}`, hidden: true });
+    PL.adj(w, { vir: w.replace(/szy$/, 'si'), m: PL.graded(PL.LEX[L.compOf].m, true), hidden: true });
     PL.LEX[w].supOf = L.compOf;
     PL.indexForms(PL.LEX[w]);
   }

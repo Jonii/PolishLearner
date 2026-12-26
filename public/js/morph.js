@@ -339,10 +339,13 @@
     if (/ się$/i.test(form)) return parts(form.slice(0, -4), ctx).concat({ t: form.slice(-4), r: 'root', g: 'self' });
     const L = ctx.lemma ? PL.LEX[bare(ctx.lemma)] || PL.LEX[ctx.lemma] : null;
     // jakiegoś, kimkolwiek: a question word with something added after its ending
-    const some = L && /^(kto|co|jaki|który|czyj)(ś|kolwiek)$/.exec(L.lemma);
+    const some = L && /^(kto|co|jaki|który|czyj|ile)(ś|kolwiek)$/.exec(L.lemma);
     if (some && form.endsWith(some[2])) {
-      return parts(form.slice(0, -some[2].length), { ...ctx, lemma: some[1] }).concat({ t: some[2], r: 'sfx', g: PL.AFFIX[`-${some[2]}`] });
+      return parts(form.slice(0, -some[2].length), { key: ctx.key, eg: ctx.eg, lemma: some[1] }).concat({ t: some[2], r: 'sfx', g: PL.AFFIX[`-${some[2]}`] });
     }
+    // nikogo, niczym: the other way round. (nikt and nic have lost the end of kto and co.)
+    const none = L && { nikt: 'kto', nic: 'co' }[L.lemma], rest = form.slice(2);
+    if (none && PL.keysOf(none, rest).length) return [{ t: form.slice(0, 2), r: 'pfx', g: PL.AFFIX['ni-'] }].concat(parts(rest, { key: ctx.key, eg: ctx.eg, lemma: none }));
     const nest = ctx.nest != null ? PL.NEST[ctx.nest] : null;
     let mem = nest && ctx.member != null ? nest.members[ctx.member] : null;
     if (!mem && ctx.lemma) mem = memberOf(ctx.lemma);
@@ -359,7 +362,7 @@
       }
     }
     if (!out && mem) out = memberForm(form, mem, home, ctx);
-    if (!out) out = [{ t: form, r: 'root', g: L ? gloss1(L.m) : '' }];
+    if (!out) out = [{ t: form, r: 'root', g: gloss1(L ? L.m : PL.LITTLE[PL.norm(form)] || '') }];
     return check(out, form);
   }
 
@@ -384,11 +387,21 @@
       if (pl.slice(0, 2).toLowerCase() !== L.lemma.slice(0, 2).toLowerCase()) ref = pl.replace(/(owie|[yiea])$/, '');
     }
     const [stem, end] = cut(form, ends, ref, key.startsWith('pl.') ? 1.5 : 0);
-    const out = mem ? overlay(stem, mem, home) : [{ t: stem, r: 'root', g: gloss1(L.m) }];
+    const out = mem ? overlay(stem, mem, home) : L.compOf || L.supOf ? gradeParts(L, stem) : [{ t: stem, r: 'root', g: gloss1(L.m) }];
     const g = caseGloss(L, key, ctx);
     if (end || (g && key === 'pl.GEN')) out.push({ t: end, r: 'end', g });
     else if (g && key !== 'sg.NOM') out.push({ t: '', r: 'end', g });
     return out;
+  }
+
+  // cieńsz|ych, najcieńsz|e: naj|cień|sz. The adjective they come from has the meaning.
+  function gradeParts(L, stem) {
+    if (L.supOf) {
+      const comp = PL.LEX[L.lemma.slice(3)], mem = comp && memberOf(comp.lemma), rest = stem.slice(3);
+      return [{ t: stem.slice(0, 3), r: 'pfx', g: PL.AFFIX['naj-'] }].concat(mem ? overlay(rest, mem, PL.NEST[mem.nest]) : comp ? gradeParts(comp, rest) : [{ t: rest, r: 'root', g: gloss1(L.m) }]);
+    }
+    const [, root, more] = /^(.+?)(i?ejsz?|sz?)$/.exec(stem) || [null, stem, ''], g = gloss1(PL.LEX[L.compOf].m);
+    return more ? [{ t: root, r: 'root', g }, { t: more, r: 'sfx', g: PL.AFFIX['-szy'] }] : [{ t: stem, r: 'root', g }];
   }
 
   // Lay a family word's segmentation over an inflected stem: 'przedszkol' + przed-|szkol|-e.
@@ -527,5 +540,5 @@
     return segParts(mem.seg, PL.NEST[mem.nest], mem);
   }
 
-  Object.assign(PL, { parts, wordParts, segParts, gloss1, glossIn, stampOf, prefixAt, wordDistance: distance, PREFIX_FAMILY, PREFIX_SHAPES: PREFIXES });
+  Object.assign(PL, { parts, wordParts, segParts, pronounGloss, gloss1, glossIn, stampOf, prefixAt, wordDistance: distance, PREFIX_FAMILY, PREFIX_SHAPES: PREFIXES });
 })();

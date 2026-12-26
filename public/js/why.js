@@ -31,16 +31,20 @@
   function prepRule(prep, c) {
     if (!byPrep) {
       byPrep = {};
-      PL.RULE_LIST.forEach(r => { if (Array.isArray(r.eg) && PL.CASES.includes(r.kind)) r.eg.forEach(p => { const k = `${p} ${r.kind}`; byPrep[k] = byPrep[k] || r.id; }); });
+      PL.RULE_LIST.filter(r => !/^GOV:/.test(r.id)).forEach(r => { if (Array.isArray(r.eg) && PL.CASES.includes(r.kind)) r.eg.forEach(p => { const k = `${p} ${r.kind}`; byPrep[k] = byPrep[k] || r.id; }); });
     }
     return byPrep[`${prep} ${c}`] || OTHER[c] || null;
   }
 
   const ASKED = { many: 'GEN:quantity', of: 'GEN:of', be: 'INS:byc', none: 'GEN:nie-ma', not: 'GEN:negation' };
+  const PARTNER = { ACC: 'GOV:acc', GEN: 'GOV:gen', INS: 'GOV:ins', LOC: 'GOV:loc' };
 
+  // czekać na, zależeć od: the preposition is the verb's own. Not wracać do, where it only says which way.
+  const isPartner = (x, c) => !!x.had.gov && x.had.gov.own.includes(c) && !PL.isMotion(x.had.verb.readings[0].word);
 
   function caseRule(x, r, c) {
     const L = PL.LEX[bare(r.word)] || {};
+    if (x.asked === 'prep' && isPartner(x, c)) return PARTNER[c];
     if (c === 'ACC' && PL.is.time(r) && (!x.asked || /^wo?e?$|^na$/.test(x.after || ''))) return 'ACC:time';
     if (x.asked === 'prep' && c === 'ACC' && /^(we?|na)$/.test(x.after)) return x.had.verb && PL.isMotion(x.had.verb.readings[0].word) ? 'ACC:motion' : 'ACC:prep';
     if (x.asked === 'prep') return prepRule(x.after, c);
@@ -124,10 +128,10 @@
 
   function whyOf(x) {
     const r = x.readings && x.readings[0], out = { form: null, make: null, word: null };
-    if (!r || !r.sure || r.kind === 'prep' || r.kind === 'little') return out;
+    if (!r || !r.sure || r.kind === 'prep') return out;
     const L = PL.LEX[bare(r.word)], key = r.key;
-    out.word = wordRule(r);
-    if (!L || !key) return out;
+    out.word = r.fixed ? null : wordRule(r);
+    if (r.kind === 'little' || !L || !key) return known(out);
     const cell = r.slot || key, c = cell.split('.').pop();
     if (r.pos === 'verb') out.form = verbRule(L, key);
     else if (/^(pp|pa|ap|vn|imps)/.test(key)) { out.form = c in PL.CASE_NAME && r.pos === 'noun' ? caseRule(x, r, c) : null; out.word = verbRule(L, key.split('.')[0]) || (key === 'imps' ? 'PART:ny' : null); }
@@ -139,7 +143,12 @@
       if (r.pos === 'noun' && cell === 'pl.NOM') out.make = 'PL:nom';
       if (r.pos === 'noun' && cell === 'pl.GEN') out.make = 'PL:gen';
     }
-    ['form', 'make', 'word'].forEach(k => { if (out[k] && !(PL.RULES[out[k]] && PL.RULES[out[k]].count)) out[k] = null; });
+    return known(out);
+  }
+
+  // Only rules that have cards.
+  function known(out) {
+    Object.keys(out).forEach(k => { if (out[k] && !(PL.RULES[out[k]] && PL.RULES[out[k]].count)) out[k] = null; });
     return out;
   }
 

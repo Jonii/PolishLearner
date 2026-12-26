@@ -61,7 +61,11 @@ const UI = (() => {
     if (r.kind === 'guess' || r.kind === 'prefixed') return '';
     if (r.kind === 'claude') return r.m;
     const L = PL.LEX[(r.word || '').replace(/ się$/, '')];
-    if (r.kind === 'little' || (L && L.pos === 'pron')) return PL.readingParts(x, r)[0].g;
+    if (r.kind === 'little' || (L && L.pos === 'pron')) {
+      // ktoś, potem: a word in several pieces means more than the first of them
+      const parts = PL.readingParts(x, r).filter(p => p.r !== 'end');
+      return parts.length < 2 ? parts[0].g : r.kind === 'little' ? PL.gloss1(r.m) : PL.pronounGloss(L, r.key);
+    }
     return PL.glossIn(r.m, said) || (r.m ? r.m.replace(/[()]/g, '') : '');
   }
 
@@ -189,7 +193,8 @@ const UI = (() => {
 
   /* ── Pattern tables: how words of this kind behave, shown on other words ── */
 
-  function pattern(p, avoid) {
+  // avoid: a word the card is asking for. rule: which part of a grid belongs to it.
+  function pattern(p, avoid, rule) {
     const models = (p.models || []).filter(m => m !== avoid && PL.LEX[m]).map(m => PL.LEX[m]);
     const title = `<h2>${md(p.t)}</h2>`;
     const also = list => (list.length ? `<p class="soft">The same way: ${list.map(L => link(L.lemma)).join(', ')}.</p>` : '');
@@ -200,8 +205,20 @@ const UI = (() => {
       body = (n === 1 ? `<p class="soft">${link(models[0].lemma, lemmaWord(models[0]))}</p>` : '') + tense(t, models.slice(0, n)) + also(models.slice(n));
     } else if (p.kind === 'adj') body = `<p class="soft">On ${link(models[0].lemma)}:</p>${adjEndings(models[0])}`;
     else if (p.kind === 'pron') body = pronouns(models);
+    else if (p.kind === 'grid') body = grid(p, avoid, rule);
     else if (p.kind === 'list') body = table('changes', null, p.rows.map(([a, b]) => `<tr><th scope="row" class="pl">${esc(a)}</th><td>${md(b)}</td></tr>`));
     return title + body + (p.note ? `<p class="note">${md(p.note)}</p>` : '');
+  }
+
+  // Any word in its colours, wherever the site has it cut up.
+  const drawn = w => { const m = (PL.MEMBER[w] || [])[0], L = PL.LEX[w]; return m ? member(m) : L ? lemmaWord(L) : `<span class="w" lang="pl">${esc(w)}</span>`; };
+
+  // Rows of words built alike: kto, ktoś, nikt … With a rule, its column alone, which fits beside a card.
+  function grid(p, avoid, rule) {
+    const own = p.rules.indexOf(rule), cols = own > 0 ? [own] : p.head.map((h, i) => i).slice(1);
+    const cell = list => (list || '').split(', ').filter(Boolean).map(w => (w === avoid ? '<span class="none">?</span>' : link(w, drawn(w)))).join('<br>');
+    return table(own > 0 ? 'grid narrow-grid' : 'grid', p.head.map(md).filter((h, i) => !i || cols.includes(i)),
+      p.rows.filter(r => cols.some(i => r[i + 1])).map(r => `<tr><th scope="row">${link(r[0], drawn(r[0]))}<small>${esc(r[1])}</small></th>${cols.map(i => `<td>${cell(r[i + 1])}</td>`).join('')}</tr>`));
   }
 
   const pronouns = list => table('pronouns', [''].concat(['of', 'to', 'object', 'with', 'about']), list.map(L =>
@@ -231,21 +248,23 @@ const UI = (() => {
   const ruleSense = r => r.t.replace(/^[^:]*:\s*/, '');
   const prefixes = () => `<table class="words stamps-key"><tbody>${Stamps.ORDER.map(k => `<tr><th scope="row">${Stamps.svg(k)}<span lang="pl" class="pfx">${esc(PL.PREFIX_FAMILY[k][0])}-</span></th><td>${md(ruleSense(PL.RULES[`PFX:${k}`]))}</td></tr>`).join('')}</tbody></table>`;
 
-  // Every rule of a group, each with a few words from families other than the one being asked about.
-  function affixes(rule, avoidNest) {
+  // Every rule of a group, each with a few words that do not give away the one being asked about (own).
+  function affixes(rule, own) {
     const g = PL.GROUP[rule.group];
     if (g.key === 'PFX') return `<h2>What each prefix does</h2>${prefixes()}`;
     const rows = PL.RULE_LIST.filter(r => r.group === rule.group).map(r => {
-      const eg = examples(r.id, 3, avoidNest);
+      const eg = examples(r.id, 3, own);
       return `<tr><th scope="row">${md(r.t)}</th><td>${eg.map(m => `${link(m.w, member(m))} ${esc(PL.brief(m.m))}`).join('<br>')}</td></tr>`;
     });
     return `<h2>${esc(g.t)}</h2><table class="words affixes"><tbody>${rows.join('')}</tbody></table>`;
   }
 
-  // Family words that show a rule, from as many different families as possible.
-  function examples(ruleId, n, avoidNest) {
+  // Family words that show a rule, from as many different families as possible. Not from the family of `own`;
+  // where that is only a collection of words with one ending, not the word itself or its base.
+  function examples(ruleId, n, own) {
+    const kin = m => own && m.nest === own.nest && (PL.NEST[m.nest].kind !== 'pattern' || [m.w, m.from].some(w => w && (w === own.w || w === own.from)));
     const byNest = {};
-    PL.NESTS.forEach(ns => { if (ns.id !== avoidNest) ns.members.forEach(m => { if (m.rules[0] === ruleId) (byNest[ns.id] = byNest[ns.id] || []).push(m); }); });
+    PL.NESTS.forEach(ns => ns.members.forEach(m => { if (m.rules[0] === ruleId && !kin(m)) (byNest[ns.id] = byNest[ns.id] || []).push(m); }));
     const lists = PL.shuffle(Object.values(byNest)).map(l => PL.shuffle(l));
     const out = [];
     for (let i = 0; out.length < n && lists.some(l => l[i]); i++) lists.forEach(l => { if (l[i] && out.length < n) out.push(l[i]); });

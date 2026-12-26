@@ -64,7 +64,11 @@
     if (LITTLE[k]) out.push({ kind: 'little', word: k, m: LITTLE[k], sure: true });
     (PL.FORM_INDEX[k] || []).forEach(({ lemma, key }) => {
       const L = PL.LEX[lemma];
-      if (!L.hidden || !(PL.FORM_INDEX[k] || []).some(x => !PL.LEX[x.lemma].hidden)) out.push(formReading(lemma, key));
+      if (L.hidden && (PL.FORM_INDEX[k] || []).some(x => !PL.LEX[x.lemma].hidden)) return;
+      const r = formReading(lemma, key);
+      out.push(r);
+      // spóźnienie, zepsuty (samochód): the same as the object
+      if (L.pos === 'verb' && /^(vn|pp|pa)$/.test(key)) out.push({ ...r, slot: r.slot.replace('NOM', 'ACC') });
     });
     (PL.MEMBER[k] || []).forEach(m => {
       if (!out.some(r => r.word === bare(m.w))) out.push({ kind: 'family', word: m.w, key: null, pos: m.pos, m: m.m, member: m, sure: true });
@@ -220,32 +224,40 @@
     close();
   }
 
-  // A noun is no subject of "I" or "you", and the number has to agree. Returns how much to hold against it.
+  // A noun is no subject of "I" or "you", nor is coś or nic, and the number has to agree. Returns how much to hold against it.
+  const THIRD = /^(kto|co|nikt|nic)$|^(kto|co)(ś|kolwiek)$/;
   function mismatch(v, r) {
-    const who = /^(?:pres|past|fut|cond)\.(\d)(sg|pl)/.exec(v.key || '');
-    if (!who || r.pos !== 'noun') return 0;
-    return who[1] !== '3' ? 2 : who[2] === 'sg' && (r.slot || r.key).startsWith('pl') ? 2 : 0;
+    const who = /^(?:pres|past|fut|cond)\.(\d)(sg|pl)/.exec(v.key || ''), thing = THIRD.test(r.word || '');
+    if (!who || (r.pos !== 'noun' && !thing)) return 0;
+    return who[1] !== '3' || (thing && who[2] === 'pl') ? 2 : who[2] === 'sg' && (r.slot || r.key).startsWith('pl') ? 2 : 0;
   }
 
   // The verb is known now: what stood before it may be its subject, or what it asks for (Kasi podoba się…, Mamy nie ma).
-  function lookBack(words, i, asks, none) {
+  function lookBack(words, i, asks, none, negated) {
     let subject = false;
+    const v = words[i].readings[0], denies = negated && !!v.word && PL.takesObject(v.word) && !wantsObject(asks) && !sieBy(words, i);
     for (let j = i - 1; j >= 0 && !words[j + 1].breaks; j--) {
       const x = words[j];
       if (x.had.gov) {      // Na mnie nie licz.
         const own = ownCases(asks, x.had.gov.word);
-        if (own.length) { x.readings.filter(nominal).forEach(r => { if (own.includes(caseIn(r))) r.score += 3; }); rank(x); }
+        if (own.length) {
+          x.readings.filter(nominal).forEach(r => { if (own.includes(caseIn(r))) r.score += 3; });
+          rank(x);
+          x.had = { ...x.had, gov: { ...x.had.gov, own }, verb: words[i] };
+        }
       }
       if (x.had.gov || x.had.verb) continue;
-      const couldBeSubject = x.readings.some(r => caseIn(r) === 'NOM');
+      const couldBeSubject = x.readings.some(r => caseIn(r) === 'NOM'), fits = x.readings.some(r => caseIn(r) === 'NOM' && !mismatch(v, r));
       x.readings.filter(nominal).forEach(r => {
         const c = caseIn(r);
-        if (c === 'NOM') r.score -= mismatch(words[i].readings[0], r) + (none ? 1 : 0);
-        else if (none && c === 'GEN') r.score += 2.2;
+        if (c === 'NOM') r.score -= mismatch(v, r) + (none ? 1 : 0);
+        else if (none && c === 'GEN') { r.score += 2.2; r.denied = 'none'; }      // Mamy nie ma w domu.
+        else if (denies && c === 'GEN' && !fits) { r.score += 2.4; r.denied = 'not'; }      // Kawy nie piję.
         else if (asks.includes(c) && !couldBeSubject) r.score += 2.5;
       });
       rank(x);
       if (nominal(x.readings[0]) && !couldBeSubject && asks.includes(caseIn(x.readings[0]))) x.asker = words[i];
+      if (x.readings[0].denied) x.denied = { by: words[i], how: x.readings[0].denied };
       if (nominal(x.readings[0]) && caseIn(x.readings[0]) === 'NOM') subject = true;
     }
     return subject;
@@ -288,6 +300,7 @@
         const c = caseIn(r), cell = r.slot || r.key || '';
         let s = { prep: 3.6, little: gov ? 1.6 : 3.6, form: 2, family: 1.6, prefixed: 1.4, guess: 0 }[r.kind] + (r.weight || 0) * 0.4 - (r.rank || 0) / 6000;
         if (r.fixed) s += heldBy(x, nextUp) ? -6 : 6;
+        if (/^vn/.test(r.key || '')) s -= 0.6;      // spotkanie: a meeting, before "the act of meeting"
         // jej mąż: her husband; widzę ją / nie widzę jej: her, a pronoun
         if (r.kind === 'little' && POSSESSIVE.test(k)) s += nextUp && nextUp.readings.some(nominal) ? 3 : -3;
         if (nominal(r) && isCase(c)) {
@@ -340,7 +353,7 @@
         alone = !!best.word && (!PL.takesObject(best.word) || sieBy(words, i)) && !infinitiveAfter(words, i);
         verb = x;
         gov = null;
-        subject = lookBack(words, i, asks, none);
+        subject = lookBack(words, i, asks, none, negated);
       } else if (nominal(best)) {
         if (!passes(best)) { gov = null; x.noun = !counts(best); }
         if (caseIn(best) === 'NOM') subject = true;
@@ -348,6 +361,7 @@
     });
     agree(words);
     subjects(words);
+    objects(words);
     // dwie paczki: the number stands in the case of its noun
     words.forEach((x, i) => {
       const r = x.readings[0], n = r.kind === 'form' && FEW.test(r.word) && words.slice(i + 1, i + 4).find((y, k, l) => y.readings[0].pos === 'noun' && !l.slice(0, k + 1).some(z => z.breaks));
@@ -375,13 +389,26 @@
     });
   }
 
+  // Co lubi jej brat? With the brother for a subject, co is what he likes.
+  function objects(words) {
+    words.forEach((x, i) => {
+      const r = x.readings[0], acc = x.readings.find(y => y.word === r.word && caseIn(y) === 'ACC');
+      if (!/^co|^nic$/.test(r.word || '') || r.pos !== 'pron' || caseIn(r) !== 'NOM' || !acc) return;
+      const cut = words.findIndex((y, k) => k > i && y.breaks), rest = words.slice(i + 1, cut < 0 ? undefined : cut);
+      const V = rest.find(y => finite(y.readings[0]));
+      if (!V || !V.readings[0].word || !PL.takesObject(V.readings[0].word)) return;
+      const doer = rest.find(y => { const n = y.readings[0]; return nominal(n) && caseIn(n) === 'NOM' && !y.readings.some(z => z.word === n.word && caseIn(z) === 'ACC'); });
+      if (doer) { acc.score = r.score + 1; rank(x); }
+    });
+  }
+
   const rank = x => x.readings.sort((a, b) => b.score - a.score);
 
   // An adjective and the noun beside it stand in the same case, number and gender.
   const SLOT = { m1: 'm', m2: 'm', m3: 'm', f: 'f', n: 'n' };
   const slotFor = n => { const [num] = (n.slot || n.key).split('.'), g = PL.LEX[n.word].g || 'n'; return num === 'sg' ? SLOT[g] : g === 'm1' ? 'v' : 'p'; };
   function agree(words) {
-    const isAdj = r => r.pos === 'adj', isNoun = r => r.pos === 'noun';
+    const isAdj = r => r.pos === 'adj' && !!(r.slot || r.key), isNoun = r => r.pos === 'noun';
     words.forEach((N, i) => {
       if (!N.readings.some(isNoun)) return;
       // the adjectives before it, past other adjectives and numbers (moje dwie młodsze siostry), and one after it
@@ -430,6 +457,7 @@
       if (lead) { if (lead.asked) Object.assign(x, { asked: lead.asked, after: lead.after, eg: lead.eg }); return; }
       if (x.asker) set('verb', x.asker, c === 'DAT' ? '' : `with ${x.asker.t}`);      // Czego się boisz?
       else if (c === 'GEN' && h.many) set('many', h.many);
+      else if (c === 'GEN' && x.denied) set(x.denied.how, x.denied.by, x.denied.how === 'none' ? 'none' : 'not any');
       else if (c === 'GEN' && h.ofNoun) set('of');
       else if (h.asks.includes(c)) set('verb', h.verb, c === 'DAT' ? '' : `after ${h.verb.t}`);
       else if (h.be && c === 'INS') set('be', h.verb, 'as');
@@ -445,10 +473,13 @@
     return r.pos === 'adj' ? x.readings.some(y => caseIn(y) === 'NOM') && !!PL.LEX[bare(r.word)] && !counts(r) && !/^(ten|mój|twój|swój|nasz|wasz|jeden|który|jaki|każdy|to)$/.test(r.word) : r.kind === 'little' && /[oe]$/.test(x.t) && !/^(to|tyle|ile|tego)$/.test(PL.norm(x.t));
   }
 
+  const ASKING = /^(kto|co|jaki|który|czyj|gdzie|kiedy|jak|skąd|dokąd|ile|którędy)$/;
+
   // Which meaning of the preposition: "in" before a locative, "into" before an accusative.
   function settlePrepositions(words) {
     words.forEach((x, i) => {
       const r = x.readings[0], next = words[i + 1];
+      if (r.word === 'byle' && next && !next.breaks && ASKING.test((next.readings[0].word || '').normalize('NFC'))) r.m = 'any old';      // byle co, byle jaki
       if (r.kind !== 'prep') return;
       if (r.over) { r.m = 'more than'; return; }
       const f = next && next.readings[0].fixed;
@@ -529,6 +560,7 @@
     });
     const frozen = markFixed(words);
     score(words);
+    theMore(words);
     reflexives(words);
     settlePrepositions(words);
     askers(words);
@@ -556,6 +588,17 @@
     });
   }
 
+  // Im dalej, tym gorzej: the further, the worse. Tym lepiej: so much the better.
+  const MORE = /^(?!.*(?:raczej|inaczej|trzej|czterej|swej|ojej|wyżej$))..+ej$/;
+  function theMore(words) {
+    words.forEach((x, i) => {
+      const w = PL.norm(x.t), next = words[i + 1], before = words[i - 1];
+      const first = !before || x.breaks || /^(i|a|że|bo|ale)$/.test(PL.norm(before.t));      // but: Daj im więcej czasu
+      if (!next || next.breaks || !(w === 'im' ? first : w === 'tym' && (first || before.readings[0].kind !== 'prep'))) return;
+      if (next.readings.some(r => (PL.LEX[r.word] || {}).compOf || (/^(little|family)$/.test(r.kind) && MORE.test(r.word)))) x.readings.unshift({ kind: 'little', word: w, m: 'the', sure: true, score: 50 });
+    });
+  }
+
   // The parts of a word in this reading, each with its meaning here.
   function partsOf(x, r = x.readings[0]) {
     if (r.parts) return r.parts;
@@ -565,8 +608,11 @@
     }
     const linked = r.kind === 'little' && LINKED[PL.norm(x.t)];
     if (linked) return [{ t: x.t.slice(0, linked.t.length), r: 'root', g: linked.g }, { t: x.t.slice(linked.t.length), r: 'end', g: linked.who }];
-    const built = r.kind === 'little' && !x.dot && PL.wordRow(PL.norm(x.t));      // szybk|o, szczegól|n|ie
-    if (built) { let i = 0; return PL.wordParts(built).map(p => { i += p.t.length; return { ...p, t: x.t.slice(i - p.t.length, i) }; }); }
+    if (r.kind === 'little' && !x.dot) {      // szybk|o, szczegól|n|ie, gdzie|ś
+      const k = PL.norm(x.t), mem = (PL.MEMBER[k] || [])[0], built = !mem && PL.wordRow(k);
+      const ps = mem ? PL.parts(k, { nest: mem.nest, member: mem.i, lemma: k }) : built && PL.wordParts(built);
+      if (ps) { let i = 0; return ps.map(p => { i += p.t.length; return { ...p, t: x.t.slice(i - p.t.length, i) }; }); }
+    }
     if (r.kind === 'prep' || r.kind === 'little') return [{ t: x.t + (x.dot || ''), r: 'root', g: PL.gloss1(r.m) }];
     if (r.kind === 'prefixed') {
       const rest = PL.parts(x.t.slice(r.prefix.length), { lemma: r.base, key: r.key });

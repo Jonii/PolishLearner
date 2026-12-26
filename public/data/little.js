@@ -83,6 +83,7 @@ PL.little({
   około: 'about', prosto: 'straight', trzeba: 'one has to', można: 'one can', warto: 'it’s worth', wolno: 'one is allowed; slowly', szkoda: 'pity',
   // question words
   gdzie: 'where', dokąd: 'where to', skąd: 'where from', dlaczego: 'why', którędy: 'which way', czemu: 'why',
+  dokądś: 'to somewhere', donikąd: 'to nowhere', nijak: 'in no way', skądkolwiek: 'from anywhere', dokądkolwiek: 'to anywhere', zewsząd: 'from everywhere',
   // time
   teraz: 'now', dziś: 'today', dzisiaj: 'today', jutro: 'tomorrow', jutra: 'tomorrow (after do, od)', wczoraj: 'yesterday', zawsze: 'always', nigdy: 'never', często: 'often', czasem: 'sometimes',
   czasami: 'sometimes', rzadko: 'rarely', zwykle: 'usually', wtedy: 'then', potem: 'then, later', później: 'later', zaraz: 'in a moment', wkrótce: 'soon',
@@ -138,22 +139,23 @@ PL.governs({
 
   'na ACC': `czekać, poczekać, zaczekać, patrzeć, popatrzeć, spojrzeć, spoglądać, liczyć, odpowiadać, odpowiedzieć, zgadzać się, zgodzić się, narzekać, wpływać, wpłynąć, uważać, zasługiwać, zasłużyć,
     chorować, zachorować, pozwalać, pozwolić, decydować się, zdecydować się, gniewać się, obrażać się, obrazić się, skarżyć się, polować, głosować, zagłosować, cierpieć, reagować, zareagować, wskazywać, wskazać,
-    zwracać, zwrócić, umawiać się, umówić się, namawiać, namówić, krzyczeć, krzyknąć, zapraszać, zaprosić, wydawać, wydać, przeznaczyć, natrafić, trafić, dzielić, podzielić, zamieniać, zamienić`,
-  'na LOC': 'polegać, grać, zagrać, znać się, zależeć, skupiać się, skupić się, koncentrować się, skoncentrować się, opierać się',
+    zwracać, zwrócić, umawiać się, umówić się, namawiać, namówić, krzyczeć, krzyknąć, zapraszać, zaprosić, wydawać, wydać, przeznaczyć, natrafić, trafić, dzielić, podzielić, zamieniać, zamienić,
+    iść, pójść, oszczędzać, zaoszczędzić`,
+  'na LOC': 'polegać, grać, zagrać, znać się, zależeć, skupiać się, skupić się, koncentrować się, skoncentrować się, opierać się, zarabiać, zarobić, oszczędzać, zaoszczędzić',
   'o ACC': `prosić, poprosić, pytać, zapytać, spytać, martwić się, dbać, zadbać, walczyć, bać się, kłócić się, pokłócić się, starać się, postarać się, troszczyć się, zatroszczyć się, ubiegać się, oskarżyć, oskarżać,
     potknąć się, potykać się, błagać, modlić się, pomodlić się, apelować, podejrzewać, oprzeć, opierać`,
   'o LOC': `myśleć, pomyśleć, mówić, powiedzieć, rozmawiać, porozmawiać, opowiadać, opowiedzieć, marzyć, zapominać, zapomnieć, pamiętać, wiedzieć, słyszeć, usłyszeć, czytać, przeczytać, pisać, napisać,
     decydować, zdecydować, śnić, dowiadywać się, dowiedzieć się, przypominać, przypomnieć, informować, poinformować, dyskutować, wspominać, wspomnieć, przekonywać, przekonać, świadczyć`,
-  'za ACC': 'dziękować, podziękować, płacić, zapłacić, przepraszać, przeprosić, odpowiadać, uważać, uznawać, uznać, karać, ukarać, trzymać, kupować, kupić, sprzedawać, sprzedać',
+  'za ACC': 'dziękować, podziękować, płacić, zapłacić, przepraszać, przeprosić, odpowiadać, odpowiedzieć, uważać, uznawać, uznać, karać, ukarać, trzymać, kupować, kupić, sprzedawać, sprzedać',
   'za INS': 'tęsknić, zatęsknić, przepadać, stać, gonić',
   'z GEN': `śmiać się, zaśmiać się, żartować, zażartować, rezygnować, zrezygnować, korzystać, skorzystać, składać się, cieszyć się, ucieszyć się, wynikać, wyniknąć, zwalniać, zwolnić, słynąć, pochodzić,
     wysiadać, wysiąść, wracać, wrócić, wychodzić, wyjść`,
   'z INS': `rozmawiać, porozmawiać, spotykać się, spotkać się, zgadzać się, zgodzić się, kłócić się, pokłócić się, żegnać się, pożegnać się, witać się, przywitać się, rozstawać się, rozstać się, łączyć, połączyć, wiązać się,
-    walczyć, umawiać się, umówić się, żenić się, ożenić się, przyjaźnić się, zaprzyjaźnić się, kojarzyć się, kontaktować się, skontaktować się, współpracować, porównywać, porównać, godzić się, pogodzić się, zapoznać się`,
+    walczyć, umawiać się, umówić się, żenić się, ożenić się, przyjaźnić się, zaprzyjaźnić się, kojarzyć się, kontaktować się, skontaktować się, współpracować, porównywać, porównać, godzić się, pogodzić się, zapoznać się, czekać, poczekać, zaczekać`,
   'do GEN': `należeć, dzwonić, zadzwonić, przyzwyczajać się, przyzwyczaić się, przygotowywać się, przygotować się, zachęcać, zachęcić, nadawać się, pasować, dążyć, zmuszać, zmusić, przyznawać się, przyznać się,
-    zapisywać się, zapisać się, docierać, dotrzeć, dochodzić, dojść, namawiać, namówić, wracać, wrócić, prowadzić, doprowadzić, zapraszać, zaprosić`,
+    zapisywać się, zapisać się, docierać, dotrzeć, dochodzić, dojść, namawiać, namówić, wracać, wrócić, prowadzić, doprowadzić, zapraszać, zaprosić, mówić`,
   'od GEN': 'zależeć, odpoczywać, odpocząć, różnić się, pożyczać, pożyczyć, uciekać, uciec, zaczynać, zacząć, odróżniać, odróżnić, oddzielić, uzależnić się',
-  'w ACC': 'wierzyć, uwierzyć, grać, zagrać, zmieniać się, zmienić się, angażować się, zaangażować się, wątpić, inwestować, zainwestować, wpatrywać się, uderzyć, uderzać',
+  'w ACC': 'wierzyć, uwierzyć, grać, zagrać, zmieniać się, zmienić się, zamieniać się, zamienić się, angażować się, zaangażować się, wątpić, inwestować, zainwestować, wpatrywać się, uderzyć, uderzać',
   'w LOC': 'uczestniczyć, pomagać, pomóc, zakochać się, zakochiwać się, przeszkadzać, przeszkodzić, specjalizować się',
   'nad INS': 'pracować, zastanawiać się, zastanowić się, panować, zapanować',
   'przed INS': 'bronić, bronić się, ostrzegać, ostrzec, chronić, uciekać, uciec, ukrywać, ukryć',
@@ -280,6 +282,7 @@ PL.fixed({
   PL.pronoun('wszystko', { extra, m: 'everything', forms: 'wszystko wszystkiego wszystkiemu wszystko wszystkim wszystkim -' });
   PL.pronoun('nikt', { extra, m: 'nobody', forms: 'nikt nikogo nikomu nikogo nikim nikim -' });
   PL.pronoun('nic', { extra, m: 'nothing', forms: 'nic niczego/nic niczemu nic niczym niczym -' });
+  PL.adj('niczyj', { extra, m: 'nobody’s', forms: Object.fromEntries(Object.entries(PL.LEX.czyj.forms).map(([k, vals]) => [k, vals.map(v => `ni${v}`).join('/')])) });
 
   // Question words with -ś, some…, and -kolwiek, any…: kto, ktoś, ktokolwiek.
   [['ś', 'some'], ['kolwiek', 'any']].forEach(([end, en]) => {
@@ -290,5 +293,6 @@ PL.fixed({
     PL.adj(`jaki${end}`, { extra, m: `some, ${en} kind of`, forms: add(PL.LEX.jaki.forms) });
     PL.adj(`który${end}`, { extra, m: `${en} one of them`, forms: add(PL.LEX['który'].forms) });
     PL.adj(`czyj${end}`, { extra, m: `${en}body’s`, forms: add(PL.LEX.czyj.forms) });
+    PL.pronoun(`ile${end}`, { extra, m: `${en} number of`, forms: `ile${end} ilu${end} ilu${end} ile${end}/ilu${end} iloma${end}/ilu${end} ilu${end} -` });
   });
 }

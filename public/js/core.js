@@ -132,7 +132,8 @@ const PL = (() => {
       const id = `${moduleId}:${g.id}`;
       if (groupById[id]) { warn(`group "${id}" registered twice`); return; }
       const grp = { id, key: g.id, module: moduleId, t: g.t, pl: g.pl || '', intro: g.intro || '', pattern: g.pattern || null };
-      groups.push(grp);
+      const next = g.before ? groups.findIndex(x => x.id === `${moduleId}:${g.before}`) : -1;
+      groups.splice(next < 0 ? groups.length : next, 0, grp);
       groupById[id] = grp;
     });
   }
@@ -244,13 +245,36 @@ const PL = (() => {
     }
     addLex(lemma, {
       pos: 'adj', m: d.m, comp: d.comp || null, sup: d.comp ? 'naj' + d.comp : null,
-      adv: d.adv || null, note: d.note || '', forms, hidden: !!d.hidden, extra: !!d.extra,
+      adv: d.adv || null, advM: d.advM || null, note: d.note || '', forms, hidden: !!d.hidden, extra: !!d.extra,
     });
     if (d.comp && !lex[d.comp]) {
       // comparative: -szy → -si (lepszy → lepsi, ładniejszy → ładniejsi)
       const cvir = d.comp.replace(/szy$/, 'si');
-      addLex(d.comp, { pos: 'adj', m: d.compM || `${d.m} (comparative)`, compOf: lemma, forms: adjForms(d.comp, cvir), hidden: true });
+      addLex(d.comp, { pos: 'adj', m: d.compM || graded(d.m), compOf: lemma, forms: adjForms(d.comp, cvir), hidden: true });
     }
+  }
+
+  // English for a comparative: tall, high → taller, higher; expensive → more expensive.
+  // sup: the superlative. adv: the glosses are adverbs, so quickly → more quickly.
+  const GRADES = {
+    good: 'better best', well: 'better best', bad: 'worse worst', badly: 'worse worst', far: 'further furthest', 'a long way': 'further furthest',
+    'a lot': 'more most', much: 'more most', many: 'more most', 'a little': 'less least', little: 'less least', few: 'fewer fewest',
+    'a long time': 'longer longest', 'for a long time': 'longer longest', 'long ago': 'longer|ago longest|ago', early: 'earlier earliest', often: 'more|often most|often',
+    quiet: 'quieter quietest', clever: 'cleverer cleverest', 'close to': 'closer|to closest|to', worth: 'more|worth most|worth',
+  };
+  const PLAIN_MORE = /^(wrong|right|real|just|damn|apt|main|chief|ill|false|front|top|fun|prone|like|alike|alive|any|all|whole|single|naive|pious|fluent|changeable|Dear|.{2,}ed|.{2,}[ai]ble)$/;
+
+  function graded(m, sup = false, adv = false) {
+    const one = w => {
+      if (GRADES[w]) return GRADES[w].split(' ')[+sup].replace('|', ' ');
+      const end = sup ? 'est' : 'er', beats = w.replace(/e$/, '').match(/[aeiou]+|(?<![aeiou])y(?![aeiou])/g) || [];
+      const short = !/[ -]/.test(w) && (w === 'stable' || !PLAIN_MORE.test(w)) && !(adv && /ly$/.test(w)) && (beats.length < 2 || (beats.length === 2 && /([^aeiou]y|ow|[bdpt]le)$/.test(w)));
+      if (!short) return `${sup ? 'most' : 'more'} ${w}`;
+      if (/[^aeiou]y$/.test(w) && !/^shy$/.test(w)) return w.replace(/y$/, `i${end}`);
+      return (/e$/.test(w) ? w.slice(0, -1) : w.replace(/([^aeiou][aeiou])([bdgmnpt])$/, '$1$2$2')) + end;
+    };
+    // brackets stay as they are: strong (of a drink) → stronger (of a drink)
+    return m.split(/(\s*[,;]\s*|\s*\([^)]*\)\s*)/).map((x, i) => (i % 2 || !x ? x : one(x))).join('');
   }
 
   // Verb forms from compact strings.
@@ -431,7 +455,7 @@ const PL = (() => {
   function formSense(L, key) {
     const be = L.lemma === 'być';      // which is no doing
     const other = (be ? { inf: 'to be', vn: 'being, as a thing', pa: 'the one being it', ap: 'while being' }
-      : { inf: 'to do it', vn: 'the doing of it, as a thing', pa: 'the one doing it', pp: 'the one it was done to', ap: 'while doing it' })[key];
+      : { inf: 'to do it', vn: 'the doing of it, as a thing', pa: 'the one doing it', pp: 'the one it was done to', ap: 'while doing it', imps: 'someone did it; who, is not said' })[key];
     if (other) return other;
     const [t, p, g] = key.split('.');
     if (t === 'imp') { const act = be ? 'be' : 'do it'; return { '2sg': `${act}!`, '1pl': `let’s ${act}!`, '2pl': `${act}, all of you!` }[p]; }
@@ -454,7 +478,7 @@ const PL = (() => {
     module, groups: groupList, rules: ruleSet, reasons, noun, pronoun, adj, verb, pattern, items, nest,
     phrases: phraseList, affixes,
     // helpers
-    norm, stripDiacritics, hash, esc, md, formLabel, formSense, adjForms, verbForms,
+    norm, stripDiacritics, hash, esc, md, formLabel, formSense, adjForms, verbForms, graded,
   };
 })();
 

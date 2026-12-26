@@ -65,7 +65,7 @@ const Rules = (() => {
       ${sentences.length ? `<ul class="examples">${sentences.map(it => `<li><span class="pl" lang="pl">${UI.sentence(it, answerIn(it))}</span> <span class="soft">${esc(it.tr)}</span></li>`).join('')}</ul>` : ''}
       ${family.length ? UI.words(family) : ''}
       ${phrases.length ? UI.phrases(phrases) : ''}
-      ${pattern ? `<details class="more"><summary>${md(pattern.t)}</summary><div class="narrow">${UI.pattern(pattern).replace(/^<h2>.*?<\/h2>/, '')}</div></details>` : ''}
+      ${pattern ? `<details class="more"><summary>${md(pattern.t)}</summary><div class="narrow">${UI.pattern(pattern, null, r.id).replace(/^<h2>.*?<\/h2>/, '')}</div></details>` : ''}
       <p class="foot"><button class="btn" type="button" data-practise="rule|${esc(r.id)}">Practise this rule</button>
         ${stamp ? `<a href="#table/${stamp}">All verbs with <span lang="pl">${PL.PREFIX_FAMILY[stamp][0]}-</span></a>` : ''}
         <span class="soft">${s && s.n ? `Answered ${s.n} time${s.n > 1 ? 's' : ''}, ${s.ok} right` : `${r.count} exercises`}</span></p>`;
