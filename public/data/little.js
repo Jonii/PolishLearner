@@ -127,7 +127,7 @@ PL.abbreviations({
 PL.linking({ żeby: 'so that', gdyby: 'if', aby: 'so that', jakby: 'as if', by: 'would, so that', choćby: 'even if', oby: 'if only' });
 
 // Two words that settle each other: a form that belongs to several words means the likelier one after this preposition.
-PL.together({ 'do metra': 'metro', 'stacja metra': 'metro', 'stacji metra': 'metro', 'stację metra': 'metro', 'stacją metra': 'metro', 'stacje metra': 'metro', 'linia metra': 'metro', 'linii metra': 'metro', 'na liście': 'lista', 'na listach': 'lista', 'na dnie': 'dno', 'we śnie': 'sen', 'na wierzchu': 'wierzch', 'w pasie': 'pas' });
+PL.together({ 'staw czoła': 'stawić', 'staw czoło': 'stawić', 'do metra': 'metro', 'stacja metra': 'metro', 'stacji metra': 'metro', 'stację metra': 'metro', 'stacją metra': 'metro', 'stacje metra': 'metro', 'linia metra': 'metro', 'linii metra': 'metro', 'na liście': 'lista', 'na listach': 'lista', 'na dnie': 'dno', 'we śnie': 'sen', 'na wierzchu': 'wierzch', 'w pasie': 'pas' });
 
 // Frozen expressions. Many keep a way of declining adjectives that Polish has otherwise lost: like nouns, z daleka as z domu.
 PL.fixed({
@@ -139,7 +139,7 @@ PL.fixed({
   'od jak dawna': 'since | how | long ago | for how long, since when | dawny',
   'od bardzo dawna': 'since | very | long ago | for a very long time | dawny',
   'z tak daleka': 'from | so | far | from so far away | daleki',
-  'od niedawna': 'since | recently | not for long (until now) | niedawny',
+  'od niedawna': 'since | recently | only recently, for a short time now | niedawny',
   'do niedawna': 'until | recently | until recently | niedawny',
   'do późna': 'until | late | until late | późny',
   'od nowa': 'from | new | all over again | nowy',
@@ -179,7 +179,7 @@ PL.fixed({
   'na razie': 'for | the moment | for now',
   'na jawie': 'in | waking life | while awake',
   'na jaw': 'into | the open | to light (wyjść na jaw, to come to light)',
-  'na zewnątrz': 'to, on | the outside | outside, out',
+  'na zewnątrz': 'on | the outside | outside, out',
   'z zewnątrz': 'from | the outside | from outside',
   'od zewnątrz': 'from | the outside | from the outside',
   'do wewnątrz': 'to | the inside | inwards',
@@ -191,7 +191,7 @@ PL.fixed({
   'w lewo': 'to | the left | to the left | lewy',
   'za darmo': '(how) | for nothing | for free',
   'na darmo': '(how) | for nothing | in vain',
-  'za mąż': 'for | husband | (wyjść za mąż) to marry, said of a woman | mąż',
+  'za mąż': 'to | husband | (wyjść za mąż) to marry, said of a woman | mąż',
   'w zamian': 'in | exchange | in exchange, in return',
   'w poprzek': 'in | crossways | across',
   'w mig': 'in | a blink | in no time',
@@ -214,6 +214,12 @@ PL.fixed({
   'jako tako': 'somehow | so | so-so, tolerably',
   'tak czy siak': 'this way | or | that way | either way, anyway',
   'z nudów': 'out of | boredom | out of boredom | nuda',
+  'od razu': 'at | once | at once, straight away | raz',
+  'od zera': 'from | zero | from scratch | zero',
+  'od czasu do czasu': 'from | time | to | time | from time to time | czas',
+  'z dnia na dzień': 'from | day | to | day | from day to day; overnight | dzień',
+  'z braku': 'for | lack | for lack of | brak',
+  'na myśli': 'in | mind | in mind | myśl',
 });
 
 /* ── Irregular everyday words ──

@@ -21,7 +21,10 @@ test('small words mean what their neighbours let them mean', () => same([
   ['Jeszcze śpi.', 'Jeszcze', 'still'], ['Jeszcze nie śpi.', 'Jeszcze', 'yet'], ['Kto jeszcze przyjdzie?', 'jeszcze', 'else'], ['Poproszę jeszcze jedną kawę.', 'jeszcze', 'more'],
   ['Właśnie wróciłem.', 'Właśnie', 'just'], ['To właśnie on.', 'właśnie', 'exactly'],
   ['Uczę się polskiego, żeby rozmawiać z babcią.', 'żeby', 'in order to'], ['Chcę, żebyś przyszedł.', 'żebyś', 'that'], ['Mów głośniej, żebym cię słyszał.', 'żebym', 'so that'],
-  ['Ale piękny widok!', 'Ale', 'how'], ['Pada, ale idziemy.', 'ale', 'but'],
+  ['Ale piękny widok!', 'Ale', 'what a'], ['Ale zimno!', 'Ale', 'how'], ['Pada, ale idziemy.', 'ale', 'but'],
+  ['Marto, czy masz czas?', 'czy', 'yes or no?'], ['Rób, jak chcesz.', 'jak', 'as'], ['Ryby takie jak karp i pstrąg żyją w wodzie.', 'jak', 'as'], ['To nic innego jak kapusta.', 'jak', 'than'],
+  ['Są tak nieśmiali, że aż wydają się niegrzeczni.', 'aż', 'even'], ['Już go nie ma.', 'Już', 'any more'], ['Nic już nie powiem.', 'już', 'any more'], ['Popatrz jeszcze.', 'jeszcze', 'some more'],
+  ['Zupa pachnie dobrze.', 'dobrze', 'good'], ['Dobrze, że jesteś.', 'Dobrze', 'good'], ['Dobrze, zróbmy tak.', 'Dobrze', 'all right'], ['Źle cię zrozumiałem.', 'Źle', 'wrongly'],
 ]));
 
 test('to is “this”, “is”, “then” or nothing but a link', () => same([
@@ -32,11 +35,28 @@ test('prepositions mean what the word after them makes of them', () => same([
   ['Stół jest z drewna.', 'z', 'of'], ['Wracam z pracy.', 'z', 'from'], ['Idę z bratem.', 'z', 'with'],
   ['Jestem na lotnisku.', 'na', 'at'], ['Na zdjęciu jest mój brat.', 'Na', 'in'], ['Książka leży na stole.', 'na', 'on'],
   ['Rok przed wojną.', 'przed', 'before'], ['Wyjechał przed rokiem.', 'przed', 'ago'], ['Dom został zbudowany przez mojego dziadka.', 'przez', 'by'],
+  ['Czekam przed kinem.', 'przed', 'in front of'], ['Z zawodu jest lekarzem.', 'Z', 'by'], ['Od czasu wypadku nie prowadzi.', 'Od', 'since'], ['Szliśmy po torach.', 'po', 'along'], ['Kot chodzi po dachu.', 'po', 'over'],
+  ['Poszli na grzyby.', 'na', 'for'], ['Pojechaliśmy na urlop.', 'na', 'on'], ['Idziemy na plażę.', 'na', 'to'], ['Czy możesz przyjść na koncert?', 'na', 'to'], ['Pokrój ser na kawałki.', 'na', 'into'],
+  ['Wziąłem ją za Amerykankę.', 'za', 'for'], ['Wzięła go za rękę.', 'za', 'by'], ['Płacą pięć euro za godzinę.', 'za', 'per'], ['Wrócę za godzinkę.', 'za', 'in'], ['Jesteś za blisko.', 'za', 'too'],
+  ['Nie martw się o jutro.', 'o', 'about'], ['Chodzę do dentysty co drugi dzień.', 'do', 'to'], ['Patrzył na Mary.', 'na', 'at'], ['Mam przy sobie paszport.', 'przy', 'on'],
 ]));
 
 test('words with several lives: pan, zostać, mieć', () => same([
   ['Czy ma pan chwilę?', 'pan', 'you'], ['Pan Nowak już wyszedł.', 'Pan', 'Mr'], ['Został lekarzem.', 'Został', 'become'], ['Został w domu.', 'Został', 'stay'],
   ['Mam to zrobić jutro.', 'Mam', 'be supposed to'], ['Mam psa.', 'Mam', 'have'],
+  ['Pies znał swojego pana.', 'pana', 'master'], ['Jaki pan był w młodości?', 'pan', 'you'], ['Daj pokój, Panie.', 'Panie', 'Lord'], ['Drogi panie, dziękuję za list.', 'panie', 'sir'],
+  ['Czy to pana torba?', 'pana', 'your'], ['Chciałbym dostać państwa najnowszy katalog.', 'państwa', 'your'], ['Zapraszam państwa na kawę.', 'państwa', 'you'], ['Oba państwa podpisały umowę.', 'państwa', 'the state'],
+  ['Czy przeczyta pan Tomowi bajkę?', 'pan', 'you'], ['Wszyscy już wiedzą.', 'Wszyscy', 'everyone'], ['Wszyscy wiemy.', 'Wszyscy', 'all'], ['Wszystkie jego obrazy wiszą w muzeum.', 'Wszystkie', 'all'],
+  ['Przyszli sami mężczyźni.', 'sami', 'nothing but'], ['Około północy zasnąłem.', 'północy', 'midnight'], ['Na północy jest zimno.', 'północy', 'north'], ['Co jest w środku?', 'środku', 'inside'],
+]));
+
+test('się that makes another verb belongs to the verb', () => same([
+  ['Chce mi się spać.', 'się', 'goes with chce'], ['Nie uda im się.', 'się', 'goes with uda'], ['Zaczyna mi się to podobać.', 'się', 'goes with podobać'], ['Jak to się ma do sprawy?', 'się', 'goes with ma'],
+  ['Chce się napić.', 'się', 'goes with napić'], ['Zrobiło się zimno.', 'się', 'by itself'],
+]));
+
+test('the first word is a command where an object comes after it', () => same([
+  ['Pokrój marchewkę.', 'Pokrój', 'cut up'], ['Staw czoła faktom.', 'Staw', 'make stand'], ['Staw jest głęboki.', 'Staw', 'pond'], ['Mam trzy siostry.', 'Mam', 'have'], ['Panie, co pan robi?', 'Panie', 'sir'],
 ]));
 
 test('the -ł form is no past beside będzie and after żeby', () => {
@@ -62,8 +82,8 @@ test('small traps of reading: a number’s ending, his film, we have', () => {
 
 test('an expression is found whatever stands between its words, and in every form of its verb', () => {
   [
-    ['Nie zwróciłem na to uwagi.', 'to pay attention to, notice; (komuś) to tell off'],
-    ['Czy zwracasz na to uwagę?', 'to pay attention to, notice; (komuś) to tell off'],
+    ['Nie zwróciłem na to uwagi.', 'to pay attention to, notice'],
+    ['Czy zwracasz na to uwagę?', 'to pay attention to, notice'],
     ['Mam na to wielką ochotę.', 'to feel like (something)'],
     ['Wyszła za mąż za Marka.', 'to marry (said of a woman)'],
     ['Nie jestem w stanie tego zrobić.', 'to be able to'],
@@ -71,7 +91,29 @@ test('an expression is found whatever stands between its words, and in every for
     ['Zadzwoniłem po straż pożarną.', 'fire brigade'],
     ['To dla niego bułka z masłem.', 'something very easy'],
     ['Znowu kupiłeś kota w worku.', 'to buy something without having seen it'],
+    ['Nie rób z igły wideł.', 'to make a mountain out of a molehill'], ['Nie poniósł porażki.', 'to suffer a defeat, fail'], ['Jest zdrowa jak ryba.', 'in perfect health'],
   ].forEach(([text, en]) => assert.ok(told(text).includes(en), `${text} → ${told(text)}`));
+});
+
+test('what an expression means can hang on what stands around it', () => {
+  assert.equal([
+    'Na koniec powiem jedno.', 'Na koniec filmu płakałam.', 'O ile nie pada, idziemy.', 'O ile jesteś starszy?', 'Mam dość czasu.', 'Mam dość tego hałasu.', 'Kupiłam spódnicę w paski.', 'Pokrój ser w paski.',
+    'Dał mi dobrą radę.', 'Nie dam rady.', 'Nauczyciel zwrócił mu uwagę.', 'Jest w związku z Tomem.', 'W związku z remontem sklep jest zamknięty.', 'Zgadzam się z twoim zdaniem.', 'Twoim zdaniem to błąd?',
+  ].map(text => told(text).join() || '–').join('\n'), `finally
+at, to the end of
+unless
+by how much
+to have enough (of something)
+to have had enough (of something)
+striped
+into strips
+to give advice
+to manage, cope
+to point (it) out to; to tell off
+in a relationship with
+in connection with, because of
+–
+in your opinion`);
 });
 
 test('and it is not found where the words mean what they say', () => {
@@ -79,7 +121,7 @@ test('and it is not found where the words mean what they say', () => {
 });
 
 test('the site can read every word of the expressions it knows', () => {
-  const keys = [...fs.readFileSync(path.join(__dirname, '../public/data/idioms.js'), 'utf8').matchAll(/^  '([^']+)': ['[]/gm)].map(m => m[1]);
+  const keys = [...fs.readFileSync(path.join(__dirname, '../public/data/idioms.js'), 'utf8').matchAll(/^  '([^':]+)': ['[{]/gm)].map(m => m[1].replace(/~/g, ''));
   assert.ok(keys.length > 400, `${keys.length} expressions`);
   const unread = keys.flatMap(k => k.replace(/[(),]/g, ' ').split(/[\s/_]+/).filter(Boolean)).filter(w => read(w).some(x => !x.readings[0].sure));
   assert.equal([...new Set(unread)].join(), '');

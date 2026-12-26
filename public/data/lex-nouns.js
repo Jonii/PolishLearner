@@ -615,3 +615,7 @@ PL.noun('dziadek', { g: 'm1', m: 'grandad', cls: 'n-m-pers',
   sg: 'dziadek dziadka dziadkowi dziadka dziadkiem dziadku dziadku',
   pl: 'dziadkowie dziadków dziadkom dziadków dziadkami dziadkach dziadkowie',
   note: 'Plural *dziadkowie* also means “grandparents”.' });
+PL.noun('państwo', { g: 'n', m: 'the state; ladies and gentlemen; Mr and Mrs', extra: true,
+  sg: 'państwo państwa państwu państwo/państwa państwem państwie państwo',
+  pl: 'państwa państw państwom państwa państwami państwach państwa',
+  note: 'Two words that look the same. As “the state, the country” it is an ordinary neuter noun: *trzy państwa*. As the polite “you” to several people, or Mr and Mrs, it has no plural, goes with a verb in the plural (*Czy państwo mają czas?*), and its accusative is *państwa*: *Zapraszam państwa na kawę*.' });

@@ -153,7 +153,8 @@ PL.governs({
   'od GEN': {
     on: 'zależeć, uzależniać się, uzależnić się, zależny',
     with: 'zaczynać, zacząć, zaczynać się, zacząć się',
-    of: 'wymagać, oczekiwać, żądać, wolny',
+    of: 'wymagać, wolny',
+    from: 'oczekiwać, żądać, zażądać',
     usual: `odpoczywać, odpocząć, różnić się, pożyczać, pożyczyć, dostawać, dostać, otrzymywać, otrzymać, uciekać, uciec, odchodzić, odejść, odróżniać, odróżnić, oddzielać, oddzielić, powstrzymywać się, powstrzymać się,
       uwalniać, uwolnić, odwracać się, odwrócić się, oddalać się, różny, inny, list, prezent`,
   },
@@ -178,7 +179,7 @@ PL.governs({
     usual: 'panować, zapanować, czuwać, dominować',
   },
   'przed INS': {
-    from: `bronić, bronić się, obronić, obronić się, chronić, ochronić, uchronić, zabezpieczać, zabezpieczyć, uciekać, uciec, ukrywać, ukryć, ukrywać się, ukryć się, chować się, schować się, powstrzymywać się, powstrzymać się, ucieczka`,
+    from: `bronić, bronić się, obronić, obronić się, chronić, ochronić, uchronić, ratować, uratować, ocalić, zabezpieczać, zabezpieczyć, uciekać, uciec, ukrywać, ukryć, ukrywać się, ukryć się, chować się, schować się, powstrzymywać się, powstrzymać się, ucieczka`,
     of: 'ostrzegać, ostrzec, przestrzegać, przestrzec, strach, lęk',
   },
   'po ACC': `iść, pójść, przyjść, przychodzić, chodzić, jechać, pojechać, jeździć, przyjeżdżać, przyjechać, wracać, wrócić, wychodzić, wyjść, wpadać, wpaść, wysyłać, wysłać, posłać, biec, pobiec, skoczyć, stać,

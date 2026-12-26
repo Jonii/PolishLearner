@@ -125,6 +125,7 @@
     if (/^we?$/.test(gov.word) && /^((za|wy|prze)?gra|dobry$)/.test(gov.name) && cases(x).has('GEN')) return null;            // grać w kosza, w berka
     if (gov.word === 'zamiast' && !only(x, ['NOM', 'ACC', 'VOC'])) return null;                                        // Pisze ołówkiem zamiast długopisem.
     const N = next(words, i) ? words[i + 1] : null;
+    if (N && /^(pana|pani|państwa)$/.test(norm(x.t)) && allowed.some(c => cases(N).has(c))) return null;                  // w państwa grupie: whose
     if (N && !onlyNoun(x) && onlyNoun(N) && allowed.some(c => cases(N).has(c)) && adjective(x, i, words)) return null;      // Na twoja brzydotę: its noun knows better
     if (gov.word === 'po' && /emu$/.test(norm(x.t))) return null;                                                     // po swojemu
     if (gov.word === 'za' && words.slice(Math.max(0, j - 3), j).some(y => /^co(ś|kolwiek)?$|^cóż$/.test(norm(y.t)))) return null;      // Co to za dom?

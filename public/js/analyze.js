@@ -69,7 +69,7 @@
     if (LITTLE[k]) out.push({ kind: 'little', word: k, m: LITTLE[k], sure: true });
     (PL.FORM_INDEX[k] || []).forEach(({ lemma, key }) => {
       const L = PL.LEX[lemma];
-      if (L.hidden && (PL.FORM_INDEX[k] || []).some(x => !PL.LEX[x.lemma].hidden)) return;
+      if (L.hidden && !Object.values(TOGETHER).includes(lemma) && (PL.FORM_INDEX[k] || []).some(x => !PL.LEX[x.lemma].hidden)) return;
       const r = formReading(lemma, key);
       if (L.goes && !/[ae]j$/.test(k)) r.men = PL.goesWith(L, key, k) === 'men';      // dwóch panów stoi, like pięć
       out.push(r);
@@ -200,13 +200,13 @@
   const next = (words, i) => (words[i + 1] && !words[i + 1].breaks ? words[i + 1] : null);
 
   // Words that count something want it in the genitive: pięć kotów, dużo czasu. Not dwa, trzy, cztery.
-  const MANY = /^(dużo|mało|ile|tyle|wiele|więcej|mniej|trochę|mnóstwo|szklank[aęi]|kilo|butelk[aęi])$/;
+  const MANY = /^(dużo|mało|ile|tyle|wiele|więcej|mniej|trochę|mnóstwo|szklank[aęi]|kilo|butelk[aęi]|dość|dosyć)$/;
   const FEW = /^(dwa|trzy|cztery|oba|obydwa)$/;
   const counts = r => r.kind === 'form' && !!PL.LEX[r.word].num;
   const isFew = r => r.kind === 'form' && FEW.test(r.word) && !r.men;
   const isNumber = r => counts(r) && !isFew(r);
   // śpi cały dzień, jeden dzień: an accusative after any verb at all
-  const TIME = /^(poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela|weekend|sekunda|minuta|godzina|dzień|noc|tydzień|miesiąc|rok|chwila|moment|raz|kwadrans|doba|wieczór|ranek|święta|czas)$/;
+  const TIME = /^(poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela|weekend|sekunda|minuta|godzina|dzień|noc|tydzień|miesiąc|rok|chwila|moment|raz|kwadrans|doba|wieczór|ranek|święta|czas|godzinka|minutka|chwilka|sekundka|momencik)$/;
   const isTime = r => TIME.test(r.word || '');
   // But time itself comes and goes: minęły dwa lata
   const COMES = /^(minąć|mijać|upłynąć|upływać|na(dejść|dchodzić|stać|stawać)|przy(jść|chodzić)|zbliż(ać|yć)|zacz(ąć|ynać)|(s|za)?kończyć|(po)?zosta(ć|wać))$/;
@@ -264,7 +264,7 @@
   const WANTS_A_VERB = /^(że|bo|gdy|jeśli|jeżeli|ponieważ|gdyż|skoro|zanim|kiedy|choć|chociaż|dopóki|(gdy|jak|że|a)by(m|ś|śmy|ście)?)$/, NO_VERB_NEEDED = /^(to|trzeba|można|warto|wolno|widać|słychać|brak|by)$/;
   function markSoleVerbs(words) {
     let clause = [];
-    const isInf = r => r.key === 'inf';
+    const isInf = r => r.key === 'inf', isOrder = r => /^imp\./.test(r.key || '');
     const close = () => {
       const could = clause.filter(x => x.readings.some(finite)), inf = clause.filter(x => x.readings.some(isInf));
       if (could.length === 1) could[0].soleVerb = finite;
@@ -272,6 +272,8 @@
       if (could.length === 1 && first && first !== could[0] && (WANTS_A_VERB.test(PL.norm(first.t)) || first.readings.some(r => r.word === 'który'))
         && !(/^(że|a)by/.test(PL.norm(first.t)) && inf.some(x => x !== could[0])) && !(/^(gdy|jak)by/.test(PL.norm(first.t)) && clause[1] && PL.norm(clause[1].t) === 'nie') && !clause.some(x => x.readings[0].kind === 'guess' || !x.readings[0].word || x.readings.some(r => r.key === 'imps') || NO_VERB_NEEDED.test(PL.norm(x.t)))) could[0].must = true;
       else if (!could.length && inf.length === 1) inf[0].soleVerb = isInf;
+      // Pokrój marchewkę: with an object after it, the word that opens the clause is a command, not some rare noun.
+      if (!could.length && clause[0] && clause[0].readings.some(isOrder) && !clause[0].readings.some(r => /^(little|prep)$/.test(r.kind)) && clause.slice(1, 4).some((y, k) => y.readings.some(r => (k ? nominal(r) : r.pos === 'noun' || r.pos === 'pron') && caseIn(r) === 'ACC') && !y.readings.some(r => (k ? /NOM|GEN/ : /GEN/).test(caseIn(r))))) clause[0].soleVerb = isOrder;
       // Dopiero co je miałam: one of the two is a verb and nothing else. But: będę miał, będzie piła.
       const surely = could.filter(x => x.readings.every(r => finite(r) || isInf(r)));
       if (could.length > 1 && surely.length === 1 && !clause.some((x, i) => i && OPENS.test(PL.norm(x.t)) || /^(i|a|oraz|lub|albo|ani|ale|czy|to|niech|aż)$/.test(PL.norm(x.t)))) {
@@ -377,7 +379,7 @@
       x.readings.forEach(r => {
         const c = caseIn(r), cell = r.slot || r.key || '';
         let s = { prep: 3.6, little: gov ? 1.6 : 3.6, form: 2, family: 1.6, prefixed: 1.4, guess: 0 }[r.kind] + (r.weight || 0) * 0.4 - (r.rank || 0) / 6000;
-        if (r.fixed) s += heldBy(x, nextUp) ? -6 : 6;
+        if (r.fixed) s += heldBy(x, nextUp) ? -6 : gov && gov.own.length ? 9 : 6;
         if (/^vn/.test(r.key || '')) s -= 0.6;      // spotkanie: a meeting, before "the act of meeting"
         // jej mąż: her husband; widzę ją / nie widzę jej: her, a pronoun
         // na jego film: "him" would be niego there
@@ -407,6 +409,12 @@
           if (many && c === 'GEN') s += 3 + (/^pl?\./.test(cell) ? 0.5 : 0);
           if (r.word === 'ten' && cell === 'v.NOM' && !(nextUp && nextUp.readings.some(y => /^(pl|v)\.NOM$/.test(y.slot || y.key || '')))) s -= 4;     // ci: to you
           if (k === 'nie' && !(prev && prev.readings[0].kind === 'prep')) s -= 8;                               // "them" only right after a preposition
+          if (k === 'mam' && !gov && !many && !few) s -= 6;                                                       // I have, hardly ever “of mums”
+          // Drogi panie; Panie, co pan robi? But: panie i panowie, te panie
+          if (k === 'panie' && c === 'VOC' && r.word === 'pan') s += (!prev && !nextUp && words.length > 1) || (prev && /^(drogi|szanowny|mój|kochany|dobry|łaskawy|miły)$/.test(PL.norm(prev.t))) ? 6 : 0;
+          if (k === 'państwo' && c === 'NOM' && verb && /\.3pl(\.v)?$/.test(verb.readings[0].key || '') && !subject) s += 3;       // Przeczytaliby państwo …?
+          // zapraszam państwa: you; jednoczy państwa Europy: the states
+          if (k === 'państwa' && cell === 'sg.ACC') s += verb && (/\.1/.test(verb.readings[0].key || '') || /^((za|prze)?pr(osić|aszać)|(po)?witać|(po)?żegnać|(po)?informować|(za|o)?prowadzić|obsłu(żyć|giwać)|zachęca[ćj]|(za|s)?pytać)$/.test(verb.readings[0].word || '')) && !(nextUp && nextUp.readings.some(y => /^p\.ACC$/.test(y.slot || y.key || ''))) ? 1 : -1;
           if (k === 'mamy' && !gov && !none && !ofNoun) s -= prev && PL.norm(prev.t) === 'nie' ? 6 : nextUp && PL.norm(nextUp.t) === 'nie' ? 0 : 1.5;      // we have, more often than “of Mum”; but: Mamy nie ma
           if (gov && HIM.test(r.word || '') && k[0] !== 'n') s -= 8;                                           // na jego film: “him” would be niego there
           // psów i ludzi; o miłości i nienawiści: the preposition is meant for both
@@ -426,13 +434,13 @@
         if (isVerb(r)) s += x.must && finite(r) ? 12 : (gov ? -3 : verb || r.key === 'inf' ? 0.2 : 1.2) + (x.soleVerb && x.soleVerb(r) ? 2 : 0);
         if (isVerb(r) && nextUp && PL.norm(nextUp.t) === 'się') s += 2;
         if (r.key === 'inf' && verb && MODAL.test(verb.readings[0].word || '')) s += 2;      // nie mogę odkryć
-        if (k === 'proszę') s += (r.kind === 'little') === !(nextUp && ASKED_FOR.test(PL.norm(nextUp.t))) ? 3 : -3;      // please; but proszę o ciszę, proszę cię
+        if (k === 'proszę') s += (r.kind === 'little') === !(nextUp && (ASKED_FOR.test(PL.norm(nextUp.t)) || (/^(pana|panią|państwa)$/.test(PL.norm(nextUp.t)) && words[i + 2] && PL.norm(words[i + 2].t) === 'o'))) ? 3 : -3;      // please; but proszę o ciszę, proszę cię
         // stało się: happened; stało: stood
         if (/ się$/.test(r.word) && x.readings.some(y => y.key === r.key && isVerb(y) && !/ się$/.test(y.word))) s += sieBy(words, i) ? 2.5 : -6;
         if (finite(r) && verb && verb.readings[0].key !== 'inf' && !words.slice(words.indexOf(verb) + 1, i).some(y => JOINS.test(PL.norm(y.t)))) s -= 2;      // Przypraw zupę solą
         // Łódź and łódź: a small letter is no city, a capital inside the sentence hardly a boat
         if (r.word && /^\p{Lu}/u.test(r.word)) s += /^\p{Lu}/u.test(x.t) ? (prev ? 2 : 0) : -3;
-        if (prev && TOGETHER[`${PL.norm(prev.t)} ${k}`] === r.word) s += 3;                                              // na liście: the list, not a letter
+        if (r.word && ((prev && TOGETHER[`${PL.norm(prev.t)} ${k}`] === r.word) || (nextUp && TOGETHER[`${k} ${PL.norm(nextUp.t)}`] === r.word))) s += 3;      // na liście: the list, not a letter; staw czoła: no pond
         if (r.word === 'były' && x.soleVerb) s -= 8;                       // "was", unless another verb leaves room for "former"
         if (r.kind === 'prep') s += nextUp ? 0.5 : -2;
         if (r.key === 'inf' && verb && !gov && !object && WITH_INF.test(verb.readings[0].word || '')) s += 5;      // chcę wyjść: no exits
@@ -466,7 +474,8 @@
         if (!gov && caseIn(best) === 'ACC' && WHOM.test(best.word || '') && !x.readings.some(r => caseIn(r) === 'NOM')) whom = true;
         if (!passes(best)) { gov = null; x.noun = !counts(best) && !SELF.test(best.word || ''); }
         if (caseIn(best) === 'NOM') subject = true;
-      } else if (OPENS.test(k)) whom = false;                                                       // zapytaj ich czy coś zjedzą
+      } else if (best.fixed) { gov = null; x.noun = /^(brak)$/.test(best.fixed.of || ''); }                                                           // od razu przyjść, przy tym broń: the preposition has had its word
+      else if (OPENS.test(k)) whom = false;                                                       // zapytaj ich czy coś zjedzą
     });
     agree(words);
     subjects(words);
@@ -555,8 +564,9 @@
       // the adjectives before it, past other adjectives and numbers (moje dwie młodsze siostry), and one after it
       const near = [];
       for (let j = i; j > 0 && !words[j].breaks && (words[j - 1].readings.some(isAdj) || counts(words[j - 1].readings[0])); j--) if (words[j - 1].readings.some(isAdj)) near.push(words[j - 1]);
-      if (words[i + 1] && !words[i + 1].breaks && words[i + 1].readings.some(isAdj)) near.push(words[i + 1]);
+      if (words[i + 1] && !words[i + 1].breaks && words[i + 1].readings.some(isAdj) && !(PL.norm(words[i + 1].t) === 'to' && words[i + 2] && !words[i + 2].breaks && words[i + 2].readings.some(r => r.key === 'inf'))) near.push(words[i + 1]);      // not: w stanie | to zrobić
       near.forEach(A => {
+        if (A.soleVerb && A.readings.some(A.soleVerb) && sieBy(words, words.indexOf(A))) return;      // Widzowie śmiali się: nobody bold
         let best = null;
         A.readings.filter(isAdj).forEach(a => N.readings.filter(isNoun).forEach(n => {
           const [slot, c] = (a.slot || a.key).split('.'), s = a.score + n.score;
@@ -613,6 +623,7 @@
   // za duży, za późno: "too"
   function tooMuch(words, i) {
     const x = words[i], r = x.readings[0], after = next(words, i);
+    if (PL.norm(x.t) === 'blisko') return !(after && (after.digits || counts(after.readings[0])));      // but: za blisko dwa tygodnie
     if (x.breaks || (after && after.readings[0].pos === 'noun' && caseIn(after.readings[0]) === caseIn(r))) return false;
     return r.pos === 'adj' ? x.readings.some(y => caseIn(y) === 'NOM') && !!PL.LEX[bare(r.word)] && !counts(r) && !/^(ten|mój|twój|swój|nasz|wasz|jeden|który|jaki|każdy|to)$/.test(r.word) : r.kind === 'little' && /[oe]$/.test(x.t) && !/^(to|tyle|ile|tego)$/.test(PL.norm(x.t));
   }
@@ -640,7 +651,7 @@
   const WHEN = /^(święto|styczeń|luty|marzec|kwiecień|maj|czerwiec|lipiec|sierpień|wrzesień|październik|listopad|grudzień|wiosna|lato|jesień|zima|północ|południe|świt|zmierzch|pora|kwartał|semestr|wakacje|ferie|dziś|jutra|jutro|teraz|wtedy|rano|zawsze)$/;
   // za komuny, za czasów szkolnych, za życia: with the genitive of a time, za is “in the days of”
   const ERA = /^(czas|życie|dzień|komuna|komunizm|okupacja|zabór|rząd|panowanie|kadencja|młodość)$/;
-  const LASTS = /^(sekunda|minuta|godzina|kwadrans|doba|tydzień|miesiąc|rok|chwila|moment)$/;
+  const LASTS = /^(sekunda|minuta|godzina|kwadrans|doba|tydzień|miesiąc|rok|chwila|moment|godzinka|minutka|chwilka|sekundka|momencik)$/;
   function timeAfter(words, i, r) {
     const senses = AT_TIME[r.word];
     for (let j = i + 1; senses && j < words.length && j < i + 5 && !words[j].breaks; j++) {
@@ -650,7 +661,7 @@
         if (got === 'on' && LASTS.test(n.word)) return 'in, within';                       // w piątek, but zrobić coś w godzinę
         return got === 'since' && words.slice(j + 1, j + 3).some(y => PL.norm(y.t) === 'do') ? 'from' : got;      // od środy do piątku
       }
-      if (!nominal(n) || (n.pos === 'noun' && c !== 'GEN')) break;
+      if (!nominal(n) || n.word === 'co' || (n.pos === 'noun' && c !== 'GEN')) break;      // do dentysty co drugi dzień
     }
     return null;
   }
@@ -664,7 +675,8 @@
     nad: /^(morze|ocean|bałtyk|jezioro|rzeka|staw|woda|wisła|odra)$/,
   };
   function broughtAlong(prep, n) {
-    const { gov } = n.had, r = n.readings[0], c = caseIn(r);
+    // patrzył na Mary, martwić się o jutro: these show no case, but the verb has only one to give
+    const { gov } = n.had, r = n.readings[0], c = gov && gov.own.length === 1 && (r.kind === 'guess' || (r.kind === 'little' && WHEN.test(r.word))) ? gov.own[0] : caseIn(r);
     if (!gov || gov.word !== prep || !gov.own.includes(c) || (PLAIN[prep] && PLAIN[prep].test(PL.norm(r.word || '')))) return null;
     const en = PL.meansWith(gov.name, `${prep} ${c}`);
     return en === '' ? `goes with ${PL.norm(gov.by.t)}` : en;
@@ -720,10 +732,12 @@
           byIt(words[j]);
           held = words[j];
           if (!passes(n)) { alsoHeld(words, j, c).forEach(byIt); break; }
-        } else if (!nominal(n) && !(up && !up.breaks && /^(little|family)$/.test(n.kind) && n.word !== 'nie' && up.readings[0].pos === 'adj')) break;      // po tak długim marszu
+        } else if ((n.kind === 'guess' || !nominal(n)) && j === i + 1 && (own = broughtAlong(r.word, words[j]))) break;      // patrzył na Mary
+        else if (!nominal(n) && !(up && !up.breaks && /^(little|family)$/.test(n.kind) && n.word !== 'nie' && up.readings[0].pos === 'adj')) break;      // po tak długim marszu
       }
       if (held && passes(held.readings[0])) alsoHeld(words, words.indexOf(held), r.case).forEach(byIt);
-      const special = r.hour || timeAfter(words, i, r) || own;
+      const about = r.word === 'o' && !(held && /^(północ|południe|świt|zmierzch|zmrok|pora)$/.test(held.readings[0].word));      // martwić się o jutro, mówić o świętach
+      const special = r.hour || (about && own) || timeAfter(words, i, r) || own;
       Object.assign(r, { plain: !special, noun: held });      // for sense.js: nothing but the case has spoken
       r.m = special || r.m;
       if (!r.m) r.m = Object.values(r.cases).join('; ');
@@ -820,9 +834,18 @@
       if (PL.norm(x.t) !== 'się') return;
       const verbs = [i - 1, i + 1, i - 2, i + 2, i + 3].map(j => words[j]).filter(y => y && isVerb(y.readings[0]));
       const ends = words.findIndex((y, k) => k > i && y.breaks), later = words.slice(i + 1, ends < 0 ? undefined : ends).find(y => isVerb(y.readings[0]) && withSie(y.readings[0]));
-      const near = verbs.find(y => withSie(y.readings[0])) || later || verbs[0];
+      // zaczyna mi się podobać: to the one that never goes without
+      const always = y => (/ się$/.test(y.readings[0].word || '') && !PL.LEX[bare(y.readings[0].word)]) || /^\(się\)/.test(y.readings[0].m || '');
+      const from = i - words.slice(0, i + 1).reverse().findIndex(y => y.breaks), clause = words.slice(from > i ? 0 : from, ends < 0 ? undefined : ends).map(y => y.readings[0]);
+      const turned = verbs.find(y => TURNS[y.readings[0].word] && TURNS[y.readings[0].word][0](y.readings[0], clause));
+      const near = turned || verbs.find(always) || (later && always(later) && later) || verbs.find(y => withSie(y.readings[0])) || later || verbs[0];
       if (!near) return;
       near.sie = true;
+      if (turned) {
+        near.readings[0].m = TURNS[near.readings[0].word][1];
+        x.readings.unshift({ kind: 'little', word: 'się', m: `goes with ${PL.norm(near.t)}`, does: null, beside: near.t, sure: true, score: 50 });
+        return;
+      }
       const r = near.readings[0], full = r.word && (PL.LEX[`${r.word} się`] || (PL.MEMBER[`${r.word} się`] || [])[0]);
       const rule = sieDoes(near, words);
       const { own, sie } = PL.bySie(r.m);
@@ -832,6 +855,12 @@
     // Without a się it is the other meaning: przedstawić plan is to present it.
     words.filter(x => !x.sie).forEach(x => x.readings.forEach(r => { if (/\(się\)/.test(r.m || '') && !/ się$/.test(r.word || '')) r.m = PL.bySie(r.m).own || r.m; }));
   }
+
+  // Chce mi się spać, Jak się masz: się makes another verb of these two, but only here. Mam się uczyć: that się goes with the learning.
+  const TURNS = {
+    chcieć: [(r, all) => /\.3sg/.test(r.key || '') && all.some(y => caseIn(y) === 'DAT'), 'to feel like it (chce mi się: I feel like it)'],
+    mieć: [(r, all) => !all.some(y => y.key === 'inf'), 'to be (well, badly); to be related (to: do)'],
+  };
 
   // zatrzymaliśmy się, chłopiec się przewrócił: people do that, no door does it “by itself”
   const someone = (V, words) => /\.[12]|3pl\.v/.test(V.readings[0].key || '') || words.some(y => !y.had.gov && caseIn(y.readings[0]) === 'NOM' && ((PL.LEX[y.readings[0].word] || {}).g === 'm1' || /^(kto|on|ona)$/.test(y.readings[0].word || '')));
@@ -853,6 +882,8 @@
     const at = words.indexOf(V), from = at - [...words.slice(0, at + 1)].reverse().findIndex(y => y.breaks), to = words.findIndex((y, k) => k > at && y.breaks);
     const clause = words.slice(from > at ? 0 : from, to < 0 ? undefined : to);
     const named = y => nominal(y.readings[0]) && caseIn(y.readings[0]) === 'NOM' && !(does.includes('SIE:one') && /^(to|co)$/.test(PL.norm(y.t)));      // Jak to się pisze?
+    // uda się, chce mi się: the verb means something of its own with się, and nothing happens by itself
+    if (!own && !does.includes('SIE:one') && (PL.bySie((L || {}).m).sie || PL.LEX[`${w} się`])) return null;
     if (who === '3sg' && (!g || g === 'n') && t !== 'imp' && !clause.some(named) && (!own || does.includes('SIE:one'))) return L && L.asp === 'pf' ? 'SIE:itself' : 'SIE:one';      // zrobiło się zimno
     if (own === 'SIE:each' && !/pl$/.test(who || '') && !clause.some(y => y.had.gov && /^ze?$/.test(y.had.gov.word) && caseIn(y.readings[0]) === 'INS')) return null;      // zna się na tym
     return own || null;
