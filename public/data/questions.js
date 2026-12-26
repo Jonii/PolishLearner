@@ -123,15 +123,15 @@ PL.nest({
 });
 
 PL.items('QW:that', [
-  ['tyle', 'Kup tyle chleba, {ile} trzeba.', 'Buy as much bread as we need.', { lem: 'ile', free: true, q: 'Which question word goes with it?' }],
-  ['tam', 'Wróć tam, {skąd} przyszedłeś.', 'Go back where you came from. (to a man)', { lem: 'skąd', free: true, q: 'Which question word goes with it?', n: 'Polish asks from where, so it has to be *skąd*, not *gdzie*.' }],
-  ['tak', 'Zrób to tak, {jak} uważasz.', 'Do it the way you think best.', { lem: 'jak', free: true, q: 'Which question word goes with it?' }],
-  ['to', 'Rób to, {co} lubisz.', 'Do what you like doing.', { lem: 'co', free: true, q: 'Which question word goes with it?' }],
-  ['ten', 'Ten, {kto|który} pierwszy skończy, wygrywa.', 'The one who finishes first wins.', { lem: 'kto', free: true, q: 'Which question word goes with it?' }],
-  ['wtedy', 'Najlepiej pracuję wtedy, {kiedy|gdy} wszyscy śpią.', 'I work best when everyone is asleep.', { lem: 'kiedy', free: true, q: 'Which question word goes with it?' }],
-  ['taki', 'Kocham cię takim, {jakim|jaki} jesteś.', 'I love you the way you are. (to a man)', { lem: 'jaki', free: true, q: 'Which question word goes with it?' }],
-  ['tam', 'Zostań tam, {gdzie} jesteś, przyjadę po ciebie.', 'Stay where you are, I’ll come and get you.', { lem: 'gdzie', free: true, q: 'Which question word goes with it?' }],
-  ['to', 'Daj jej to, {czego} potrzebuje.', 'Give her what she needs.', { lem: 'co', free: true, q: 'Which question word goes with it?', n: '*potrzebować* wants the genitive, so *co* becomes *czego*.' }],
+  ['tyle', 'Kup tyle chleba, {ile} trzeba.', 'Buy as much bread as we need.', { lem: 'ile', free: true, q: 'Which question word goes with it?', o: [['ilu', '*ilu* counts men: *tylu ludzi, ilu trzeba*.'], 'jak', 'kiedy'] }],
+  ['tam', 'Wróć tam, {skąd} przyszedłeś.', 'Go back where you came from. (to a man)', { lem: 'skąd', free: true, q: 'Which question word goes with it?', o: [['gdzie', 'That is where somebody is. Here it is where from.'], ['dokąd', 'That is where to. Here it is where from.'], 'kiedy'] }],
+  ['tak', 'Zrób to tak, {jak} uważasz.', 'Do it the way you think best.', { lem: 'jak', free: true, q: 'Which question word goes with it?', o: [['jaki', '*jaki* goes with a thing and *taki*: *taki dom, jaki lubisz*.'], 'ile', 'kiedy'] }],
+  ['to', 'Rób to, {co} lubisz.', 'Do what you like doing.', { lem: 'co', free: true, q: 'Which question word goes with it?', o: [['kto', '*kto* is for people.'], ['czego', 'That is the genitive. *lubić* takes the accusative.'], 'czym'] }],
+  ['ten', 'Ten, {kto|który} pierwszy skończy, wygrywa.', 'The one who finishes first wins.', { lem: 'kto', free: true, q: 'Which question word goes with it?', o: [['co', '*co* is for things.'], 'kogo', 'komu'] }],
+  ['wtedy', 'Najlepiej pracuję wtedy, {kiedy|gdy} wszyscy śpią.', 'I work best when everyone is asleep.', { lem: 'kiedy', free: true, q: 'Which question word goes with it?', o: ['gdzie', 'skąd', 'ile'] }],
+  ['taki', 'Kocham cię takim, {jakim|jaki} jesteś.', 'I love you the way you are. (to a man)', { lem: 'jaki', free: true, q: 'Which question word goes with it?', o: [['jak', '*jak* goes with *tak* and says how something is done.'], 'jakiego', 'który'] }],
+  ['tam', 'Zostań tam, {gdzie} jesteś, przyjadę po ciebie.', 'Stay where you are, I’ll come and get you.', { lem: 'gdzie', free: true, q: 'Which question word goes with it?', o: [['dokąd', 'That is where to. Here somebody stays put.'], ['skąd', 'That is where from. Here somebody stays put.'], 'kiedy'] }],
+  ['to', 'Daj jej to, {czego} potrzebuje.', 'Give her what she needs.', { lem: 'co', free: true, q: 'Which question word goes with it?', o: [['co', '*potrzebować* wants the genitive.'], 'czemu', 'kogo'], n: '*potrzebować* wants the genitive, so *co* becomes *czego*.' }],
   ['kto', 'Kto pierwszy, {ten} lepszy!', 'First come, first served!', { lem: 'ten', free: true, q: 'Which word answers the question word?', n: '“Whoever is first, that one is better.”' }],
 ]);
 
@@ -296,9 +296,9 @@ PL.nest({
 
 PL.items('QW:any', [
   ['co', 'Nie jedz {byle czego}!', 'Don’t eat just any old thing!', { free: true, n: '*jeść* with *nie* wants the genitive, so *byle co* becomes *byle czego*.' }],
-  ['jak', 'Posprzątał pokój {byle jak}.', 'He tidied the room any old how.', { free: true }],
+  ['jak', 'Posprzątał pokój {byle jak}.', 'He tidied the room any old how.', { free: true, o: ['byle gdzie', 'byle kiedy', 'byle co'] }],
   ['kto', 'Nie otwieraj drzwi {byle komu}.', 'Don’t open the door to just anybody.', { free: true }],
-  ['gdzie', 'Nie rzucaj ubrań {byle gdzie}!', 'Don’t throw your clothes just anywhere!', { free: true }],
+  ['gdzie', 'Nie rzucaj ubrań {byle gdzie}!', 'Don’t throw your clothes just anywhere!', { free: true, o: [['nigdzie', 'With *nie* that is “nowhere at all”.'], 'byle kiedy', 'byle co'] }],
   ['jaki', 'To nie jest {byle jaki} samochód.', 'This isn’t just any old car.', { free: true, n: '*byle jaki* on its own also means “shoddy”.' }],
   ['kto', 'Takiej odznaki nie dostaje {byle kto}.', 'Not just anybody gets a badge like that.', { free: true }],
   ['co', '{Byle co} potrafi zepsuć mu nastrój.', 'Any little thing can spoil his mood.', { free: true }],

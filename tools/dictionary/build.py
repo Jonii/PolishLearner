@@ -346,9 +346,11 @@ def compare(adverb, little):
     """szybko → szybciej, najszybciej. The site finds the English (PL.graded)."""
     if 'adv' not in {t.split(':')[0] for _, le, t, _, _ in morf.generate(adverb)}:
         return
+    common = False
     for grade in ('com', 'sup'):
         f = pick([(f, t, l) for f, le, t, n, l in morf.generate(adverb) if t == f'adv:{grade}'], 1)
-        if f and fr(f[0]) > 1e-6:      # not niedalej, najzwyklej
+        common = bool(f) and (common or fr(f[0]) > 8e-7)      # not niedalej, najzwyklej; but najzimniej, since zimniej is common
+        if common:
             little.setdefault(f[0], f'={grade} {adverb}')
 
 

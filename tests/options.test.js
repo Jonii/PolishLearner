@@ -1,0 +1,65 @@
+// options.js: the choices of every card. They make it easier, so they must neither lie nor give the answer away.
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { PL } = require('../tools/load').content();
+
+const text = it => (it.pre === undefined ? it.s || it.q || it.id : `${it.pre}{${it.a}}${it.post}`).replace(/\n/g, ' ');
+const drawn = PL.ITEMS.map(it => ({ it, opts: it.type === 'stamp' ? null : PL.optionsFor(it) }));      // of stamps the page draws its own four
+const all = drawn.filter(d => d.opts);
+
+test('every card but the stamps has choices, and the answer is one of them, once', () => {
+  assert.deepEqual([...drawn.filter(d => !d.opts && d.it.type !== 'stamp').map(d => text(d.it))], []);
+  all.forEach(({ it, opts }) => {
+    assert.equal(new Set(opts.map(PL.norm)).size, opts.length, `twice the same: ${text(it)} ${opts.join(' / ')}`);
+    assert.equal(opts.filter(o => PL.norm(o) === PL.norm(it.a)).length, 1, `${text(it)} ${opts.join(' / ')}`);
+    assert.ok(opts.length >= 2 && opts.length <= 4, text(it));
+  });
+  // Two is right where the language has no more: dwóch, dwa, dwoma
+  const few = all.filter(d => d.opts.length === 2).map(d => d.it.rule);
+  assert.deepEqual([...new Set(few)].filter(r => !/^(NUM:|SIE:|SEN:|QW:|PRON:|ADV:)/.test(r)), []);
+});
+
+test('no wrong choice would have been accepted', () => {
+  all.forEach(({ it, opts }) => {
+    const fine = [...(it.alt || []), ...(it.also || [])].map(PL.norm);
+    assert.deepEqual([...opts.filter(o => PL.norm(o) !== PL.norm(it.a) && fine.includes(PL.norm(o)))], [], text(it));
+  });
+});
+
+test('of two verbs to choose from, both are there, in the same form', () => {
+  const cards = all.filter(d => d.it.type === 'cloze' && /^\p{L}+ \/ \p{L}+$/u.test(d.it.cue) && /^(ASP:choice|MOT:|SIGN:order)/.test(d.it.rule));
+  assert.ok(cards.length > 75, `${cards.length} cards`);
+  cards.forEach(({ it, opts }) => {
+    const two = it.cue.split(' / '), key = PL.cellOf(it), other = PL.lexOf(two.find(w => PL.lexOf(w) !== PL.lexOf(it.lemma)));
+    assert.ok(two.every(w => PL.lexOf(w)) && key, text(it));
+    assert.ok(opts.some(o => PL.norm(o) === PL.norm(other.forms[key][0])), `${text(it)}: ${opts.join(' / ')}`);
+  });
+});
+
+test('the choices look like the answer', () => {
+  const big = s => /^\p{Lu}/u.test(s);
+  all.filter(d => d.it.type === 'cloze' && big(d.it.a) && !d.it.pre.trim()).forEach(({ it, opts }) => assert.ok(opts.every(big), `${text(it)} ${opts.join(' / ')}`));
+  // się is in all of them or in none, where the card is not about się itself
+  all.filter(d => d.it.type === 'cloze' && /(^| )się( |$)/.test(d.it.a) && !/^SIE:/.test(d.it.rule)).forEach(({ it, opts }) => assert.ok(opts.filter(o => /(^| )się( |$)/.test(o)).length !== 1, `${text(it)} ${opts.join(' / ')}`));
+});
+
+test('every wrong choice is a word, unless the card is about its spelling', () => {
+  const unknown = new Set();
+  all.filter(d => d.it.type === 'cloze').forEach(({ it, opts }) => opts.forEach(o => o.split(/[^\p{L}]+/u).filter(Boolean).forEach(w => {
+    const [x] = PL.analyze(w).tokens.filter(y => y.readings);
+    if (x && !x.readings[0].sure) unknown.add(`${w} (${it.rule})`);
+  })));
+  assert.deepEqual([...unknown], []);
+});
+
+// "to write" and "to write (and finish)" may stand together where one word is made from the other: that is the question then.
+test('two meanings that say the same are not both on offer', () => {
+  const senses = m => m.replace(/\([^)]*\)/g, ' ').split(/[;,]/).map(s => s.trim()).filter(Boolean);
+  all.filter(d => d.it.type === 'decode').forEach(({ it, opts }) => {
+    const { members } = PL.NEST[it.nest], me = members[it.member], own = senses(it.a);
+    opts.filter(o => o !== it.a && senses(o).some(s => own.includes(s))).forEach(o => {
+      const x = members.find(y => y.m === o);
+      assert.ok(x && (x.from === me.w || me.from === x.w), `${me.w}: ${it.a} / ${o}`);
+    });
+  });
+});

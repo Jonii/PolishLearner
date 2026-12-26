@@ -567,6 +567,8 @@
           if (r.word === 'wszystko' && c === 'INS' && !gov && !asks.includes('INS')) s -= 1;                    // wszystkim: to everybody
           if (r.word === 'metr' && /^sg\.(GEN|INS|LOC)$/.test(cell) && !many && !(prev && HALF.test(PL.norm(prev.t))) && !(nextUp && /^(kwadrat|sześcien|nad|pod)/.test(PL.norm(nextUp.t)))) s -= 1.2;      // blisko metra
           const passive = verb && /^(być|zosta(ć|wać))$/.test(verb.readings[0].word || '');
+          // To gra dla dzieci, To gra planszowa: a game. But: To gra ważną rolę
+          if (r.pos === 'noun' && c === 'NOM' && !gov && prev && !x.breaks && prev.starts && PL.norm(prev.t) === 'to' && x.readings.some(finite) && (!nextUp || PL.norm(nextUp.t) === 'dla' || nextUp.readings.some(y => y.pos === 'adj' && (y.slot || y.key) === `${slotFor(r)}.NOM`))) s += 2.5;
           if (onlyPlural(r) && !x.readings.some(y => isVerb(y) || (passive && y.pos === 'adj'))) s += 0.6;       // lody: ice cream, not pieces of ice
           if (k === 'nią' && c === 'ACC' && !gov) s -= 4;                                                       // with her; “her” is ją
           if (r.word === 'ono' && c === 'ACC') s -= 0.3;                                                        // je: them, more often than it
@@ -770,6 +772,8 @@
       if (words.length === 2 && !A.mark && !N.mark) return false;
       return at > i || !B || !(/^(jej|jego|ich)$/.test(PL.norm(B.t)) || B.readings.some(r => isAdj(r) && /^[fv]\.NOM$/.test(r.slot || r.key) && A.readings.some(a => isAdj(a) && (a.slot || a.key) === (r.slot || r.key))));
     };
+    // znajomość prawa, granica dobra i zła: behind a noun this is “of the law”, unless the noun has a left and a right
+    const ofLaw = i => i > 0 && !words[i].breaks && /^(prawa|dobra|zła)$/.test(PL.norm(words[i].t)) && words[i - 1].readings.some(isNoun) && !words[i - 1].readings.some(r => /^(strona|ręka|noga|dłoń|stopa|połowa|kieszeń|nerka|półkula)$/.test(r.word));
     words.forEach((N, i) => {
       if (N.must || !N.readings.some(isNoun)) return;
       // the adjectives before it, past other adjectives and numbers (moje dwie młodsze siostry), and one after it
@@ -777,7 +781,7 @@
       const itself = j => j > 1 && !words[j - 1].breaks && PL.norm(words[j - 1].t) === 'się' && words[j - 2].readings.some(isDoing);      // zbliżającą się burzę
       const ends = j => j < i && /^cał/.test(PL.norm(words[j].t)) && !/^(ten|mój|twój|swój|nasz|wasz)$/.test(words[j - 1].readings[0].word || '');      // był chory | cały dzień
       for (let j = i; j > 0 && !words[j].breaks && !ends(j) && (words[j - 1].readings.some(isAdj) || counts(words[j - 1].readings[0]) || itself(j)); j--) if (words[j - 1].readings.some(isAdj)) near.push(words[j - 1]);
-      if (words[i + 1] && !words[i + 1].breaks && words[i + 1].readings.some(isAdj) && !goesOn(i + 1) && !/^(prawa|dobra|zła)$/.test(PL.norm(words[i + 1].t)) && !(PL.norm(words[i + 1].t) === 'to' && words[i + 2] && !words[i + 2].breaks && words[i + 2].readings.some(r => r.key === 'inf'))) near.push(words[i + 1]);      // not: znajomość prawa, w stanie | to zrobić
+      if (words[i + 1] && !words[i + 1].breaks && words[i + 1].readings.some(isAdj) && !goesOn(i + 1) && !ofLaw(i + 1) && !(PL.norm(words[i + 1].t) === 'to' && words[i + 2] && !words[i + 2].breaks && words[i + 2].readings.some(r => r.key === 'inf'))) near.push(words[i + 1]);      // not: w stanie | to zrobić
       near.forEach(A => {
         // Widzowie śmiali się: nobody bold; dostaną dużą zniżkę: they will get, no participle
         const at = words.indexOf(A), asks = at < i ? takesCase(words, at) : null;
@@ -802,7 +806,7 @@
     });
     // Domy są stare: the adjective after być goes with the subject.
     words.forEach((x, i) => {
-      if (!x.had.be || x.with || !x.readings.some(isAdj)) return;
+      if (!x.had.be || x.with || !x.readings.some(isAdj) || ofLaw(i)) return;
       const from = i - words.slice(0, i + 1).reverse().findIndex(y => y.breaks);
       const S = words.slice(from > i ? 0 : from, i).find(y => isNoun(y.readings[0]) && caseIn(y.readings[0]) === 'NOM');
       const many = /pl/.test(x.had.verb.readings[0].key || ''), slot = S ? slotFor(S.readings[0]) : null;

@@ -637,7 +637,7 @@ PL.noun('model²', { g: 'm1', m: '(male) model', extra: true, rank: 8000, sg: 'm
 PL.noun('zbieg²', { g: 'm1', m: 'runaway, fugitive', extra: true, rank: 9000, sg: 'zbieg zbiega zbiegowi zbiega zbiegiem zbiegu zbiegu', pl: 'zbiegowie zbiegów zbiegom zbiegów zbiegami zbiegach zbiegowie' });
 PL.noun('kebab', { g: 'm3', m: 'kebab', extra: true, rank: 5000, sg: 'kebab kebaba/kebabu kebabowi kebaba/kebab kebabem kebabie kebabie', pl: 'kebaby kebabów kebabom kebaby kebabami kebabach kebaby' });
 PL.noun('logo', { g: 'n', m: 'logo', extra: true, rank: 5000, sg: 'logo logo/loga logo/logu logo logo/logiem logo/logu logo', pl: 'logo/loga logo/log logo/logom logo/loga logo/logami logo/logach logo/loga' });
-PL.noun('fitness', { g: 'm3', m: 'fitness classes', extra: true, rank: 5000, sg: 'fitness fitness/fitnessu fitness/fitnessowi fitness fitness/fitnessem fitness/fitnessie fitness' });
+PL.noun('fitness', { g: 'm3', m: 'fitness classes', extra: true, rank: 5000, sg: 'fitness fitness/fitnessu fitness/fitnessowi fitness fitness/fitnessem fitness/fitnessie fitness/fitnessie' });
 PL.noun('trio', { g: 'n', m: 'trio', extra: true, rank: 8000, sg: 'trio tria/trio triu/trio trio triem/trio triu/trio trio', pl: 'tria triów triom tria triami triach tria' });
 PL.noun('napaść²', { g: 'f', m: 'assault, attack', extra: true, rank: 6000, sg: 'napaść napaści napaści napaść napaścią napaści napaści', pl: 'napaści napaści napaściom napaści napaściami napaściach napaści' });
 PL.noun('bis', { g: 'm3', m: 'encore', extra: true, rank: 6000, sg: 'bis bisu bisowi bis bisem bisie bisie', pl: 'bisy bisów bisom bisy bisami bisach bisy' });

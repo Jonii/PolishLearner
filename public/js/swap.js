@@ -87,12 +87,14 @@
     event: /^(koncert|mecz|impreza|wesele|spacer|wycieczka|lekcja|wykład|obiad|kolacja|śniadanie|konferencja|zakupy|przyjęcie|pogrzeb|trening|randka|zebranie|festiwal|dyskoteka|spotkanie|piwo|kawa|lody|egzamin)$/,
   };
   const SAYS = {
-    '': 'Without a prefix the verb goes with', po: '*po-*, off to a place, goes with', w: '*w-*, into something, goes with', wy: '*wy-*, out of something, goes with', przy: '*przy-*, arriving, goes with',
+    '': 'Without a prefix it only says where to, with', po: '*po-*, off to a place, goes with', w: '*w-*, into something, goes with', wy: '*wy-*, out of something, goes with', przy: '*przy-*, arriving, goes with',
     od: '*od-*, away from something, goes with', do: '*do-*, as far as a place, goes with', prze: '*prze-*, across or through, goes with', z: '*z-*, down from something, goes with',
     pod: '*pod-*, up to something, goes with', za: '*za-*, calling in somewhere, goes with', o: '*ob-*, around something, takes',
   };
   const SAYS_LOADS = { ...SAYS, od: '*od-*, back to where it belongs, goes with', prze: '*prze-*, from one place to another, goes with', za: '*za-*, over to a place, goes with' };
 
+  // Without its goal dojść is no way of walking, and nobody orders a coffee with zechcieć.
+  const RARE = /^zechcieć$/, ASKS_WHERE_TO = /^(do|pod)/;
   const goes = w => (GOES.test(w) || CARRIES.test(w)) && w !== 'pochodzić';      // to come from: nobody moves
   function wayOf(w, sort) {
     const p = stamp(w);
@@ -126,6 +128,8 @@
   /* ── In the form the word stands in ── */
 
   const MOVING = 'go come walk drive ride run fly sail swim lead carry take bring move leave arrive reach enter cross pull drop set in out up down off away around across back through along far as for towards while';
+  // One crosses a street and goes through a house. Water flows down, people drift.
+  const moving = (v, key, where) => (where && stamp(v) === 'prze' && where.sort !== 'line' && /go through/.test(entry(v).m) ? 'go through' : /(płynąć|pływać)$/.test(v) && /\.[12]/.test(key) ? 'drift sail swim off down away in out up' : MOVING);
   const nameOf = x => { const w = bare(x.readings[0].word); return x.sie || / się$/.test(x.readings[0].word) ? `${w} się` : w; };
 
   // mogę przyjść, kazał czekać: another verb hangs on this one, and few take one
@@ -144,13 +148,15 @@
     if (!L || L.pos !== 'verb' || !r.key || r.kind === 'guess') return [];
     if (/^(być|mieć|zostać)$/.test(bare(r.word)) || doing(text, x) || inPhrase(text, x)) return [];
     const w = bare(r.word), p = prefixOf(w), sie = / się$/.test(nameOf(x)), where = goes(w) && !sie ? goal(PL.sentenceAt(text, x).words, x) : null;
+    const time = goes(w) && PL.sentenceAt(text, x).words.some((y, i, all) => i && norm(all[i - 1].t) === 'na' && PL.proof.measures(y));      // na tydzień
     const made = v => {
+      if (RARE.test(v) || (GOES.test(w) && !where && ASKS_WHERE_TO.test(stamp(v)) && /^imp/.test(r.key)) || (time && /^(o|prze)$/.test(stamp(v)))) return null;
       const B = entry(v), t = PL.formsAt(B, r.key)[0], { own, sie: withSie } = PL.bySie(B.m), always = / się$/.test(B.lemma);
       const m = sie ? withSie || (always ? own : '') : always ? '' : own;
       if (!t || !m || (where && !wayOf(v, where.sort))) return null;
       if (GOES.test(w) && !sie && (!SOMEWHERE.test(stamp(v)) || (stamp(v) === 'po' && B.asp === 'impf'))) return null;      // pochodzić is to come from
       const does = PL.parts(t, { lemma: B.lemma, key: r.key }).filter(q => q.r === 'pfx').map(q => q.g).filter(Boolean)[0] || '';
-      return { word: v, name: sie ? `${v} się` : v, t, key: r.key, m: goes(w) && prefixOf(v) ? `to ${PL.glossIn(m, MOVING)}` : m, does, prefix: prefixOf(v), from: p, asp: B.asp };
+      return { word: v, name: sie ? `${v} się` : v, t, key: r.key, m: goes(w) && prefixOf(v) ? `to ${PL.glossIn(m, moving(v, r.key, where))}` : m, does, prefix: prefixOf(v), from: p, asp: B.asp };
     };
     const beside = siblings(w).filter(v => !p || entry(v).asp === L.asp).map(made).filter(Boolean);
     // powiedzieć has none beside it, but opowiedzieć and odpowiedzieć are built on it
@@ -175,11 +181,18 @@
   }
 
   // Words that speak of a habit or of something going on, and those that speak of one moment: the other aspect does not go with them.
-  const GOING = /^(zawsze|często|codziennie|zwykle|zazwyczaj|czasem|czasami|rzadko|ciągle|wciąż|stale|długo|właśnie|teraz|co|nigdy|przeważnie|nieraz|coraz|kiedy|gdy|podczas|od|cały|całą|całe|lubi\p{L}*|uwielbia\p{L}*|zacz\p{L}*|zaczyna\p{L}*|przesta\p{L}*|skończy\p{L}*|kończ\p{L}*|ucz\p{L}*|naucz\p{L}*)$/u;
+  const GOING = /^(zawsze|często|codziennie|zwykle|zazwyczaj|czasem|czasami|rzadko|ciągle|wciąż|stale|długo|właśnie|teraz|co|nigdy|przeważnie|nieraz|coraz|kiedy|gdy|podczas|od|cały|całą|całe|nadal|dotychczas|nieustannie|regularnie|wiecznie|przerwy|razy|lubi\p{L}*|uwielbia\p{L}*|zacz\p{L}*|zaczyna\p{L}*|przesta\p{L}*|skończy\p{L}*|kończ\p{L}*|ucz\p{L}*|naucz\p{L}*)$/u;
   const ONCE = /^(nagle|wreszcie|nareszcie|końcu|natychmiast|razu|wtem|raz|zaraz|w|za|kiedy|gdy|jeśli|jeżeli|jak|aż|dopóki)$/;
+  // A finished act of these needs what it was done to: umie czytać, but przeczytać książkę.
+  const NEEDS = /^(przeczytać|ugotować|napisać|namalować|narysować|upiec|wyprać|uprać|uszyć|umyć|wymieszać|zmieszać|zamieszać|policzyć|przetłumaczyć|zbudować|nauczyć|pozmywać|zmyć)$/;
+  const complete = (words, x) => clause(words, x).some(y => y !== x && y.had.verb === x && /ACC|GEN|DAT/.test(PL.is.caseOf(y.readings[0]) || '') && (!y.had.gov || y.had.gov.word === 'do')) || !!(words[words.indexOf(x) + 1] || {}).breaks;      // or what follows the comma: że …
   function partner(words, x, s) {
     const w = bare(x.readings[0].word), L = entry(w), B = entry(s.word), pair = [L, B].some((V, i) => bare(V.pair || '') === [s.word, w][i]);
     if (!pair || /^(studiować|tłumaczyć|uczyć)$/.test(nameOf(x))) return false;      // to be a student, to explain, to be a teacher: the partner says something else
+    const { key } = x.readings[0], V = x.had.verb;
+    if (/^imp/.test(key) && L.asp === 'impf' && words[words.indexOf(x) - 1] && norm(words[words.indexOf(x) - 1].t) === 'nie') return false;      // Nie złość się: what must not be done is imperfective
+    if (key === 'inf' && L.asp === 'pf' && V && /^(móc|mieć)$/.test(V.readings[0].word) && /\.2/.test(V.readings[0].key)) return false;      // Możesz mi wytłumaczyć …? asks for it once
+    if (L.asp === 'impf' && NEEDS.test(s.name) && !complete(words, x)) return false;      // umie czytać, nie chce mi się gotować
     return !words.some(y => y !== x && ((L.asp === 'impf' ? GOING : ONCE).test(norm(y.t)) || (L.asp === 'impf' && stamp(s.word) !== 'po' && PL.proof.measures(y) && PL.is.caseOf(y.readings[0]) === 'ACC')));
   }
 
@@ -188,14 +201,16 @@
 
   function swapped(text, x, s) {
     const { words } = PL.sentenceAt(text, x), all = text.tokens, at = y => all.indexOf(y), motion = goes(bare(x.readings[0].word)) && goes(s.word) && !x.sie, where = motion ? goal(words, x) : null, way = where && wayOf(s.word, where.sort);
-    if (!way && !(motion && GOES.test(s.word) && /^(|po|w|wy|przy|od|do|z|pod)$/.test(stamp(s.word)) && alone(words, x)) && !partner(words, x, s)) return null;
+    if (!way && !(motion && GOES.test(s.word) && /^(|po|w|wy|przy|od|z)$/.test(stamp(s.word)) && alone(words, x)) && !partner(words, x, s)) return null;
     let t = s.t, why = '';
     const edits = [];
     if (way) {
       const [prep, c] = way.includes(' ') ? way.split(' ') : ['', way], phrase = PL.typical.join(prep, where.put(c));
       if (!phrase) return null;
       edits.push({ from: where.from, to: where.to, text: phrase });
-      why = `${(CARRIES.test(s.word) ? SAYS_LOADS : SAYS)[stamp(s.word)]} ${prep ? `*${prep}* and ` : ''}the ${PL.CASE_NAME[c]}${prep ? '' : ', without a preposition'}`;
+      // do domu, na pocztę: with these the place decides, not the prefix
+      const p = stamp(s.word), open = /^(do|na)$/.test(prep) && /^(|po|w|przy|za)$/.test(p), says = p === 'wy' && prep === 'na' ? '*wy-*, out to something, goes with' : (CARRIES.test(s.word) ? SAYS_LOADS : SAYS)[p];
+      if (norm(phrase) !== norm(all.slice(at(where.from), at(where.to) + 1).map(y => y.t).join(''))) why = `${says} ${open ? '*do* or *na*, whichever the place wants: here ' : ''}${prep ? `*${prep}* and ` : ''}the ${PL.CASE_NAME[c]}${prep ? '' : ', without a preposition'}`;
     }
     // będę czytać → przeczytam: a finished act has its future in this form
     const F = s.asp === 'pf' && /^(inf|past\.3)/.test(s.key) && words.find(y => y.readings[0].word === 'być' && /^fut\./.test(y.readings[0].key || '') && Math.abs(words.indexOf(y) - words.indexOf(x)) < 5);

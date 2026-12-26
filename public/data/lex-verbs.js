@@ -418,7 +418,7 @@ PL.verb('stanąć', { m: 'to stop, come to a standstill; to stand up', asp: 'pf'
   pres: 'stanę staniesz stanie staniemy staniecie staną', past: 'stanął stanęła stanęło stanęli stanęły', imp: 'stań stańmy stańcie' });
 PL.verb('piec', { m: 'to bake', asp: 'impf', pair: 'upiec', cls: 'v-esz',
   pres: 'piekę pieczesz piecze pieczemy pieczecie pieką', past: 'piekł piekła piekło piekli piekły', imp: 'piecz pieczmy pieczcie', vn: 'pieczenie', pa: 'piekący', pp: 'pieczony', ap: 'piekąc' });
-PL.verb('leczyć', { m: 'to treat (an illness, a patient)', asp: 'impf', pair: 'wyleczyć', cls: 'v-ysz',
+PL.verb('leczyć', { m: 'to treat (an illness, a patient); (się) to have treatment', asp: 'impf', pair: 'wyleczyć', cls: 'v-ysz',
   pres: 'leczę leczysz leczy leczymy leczycie leczą', past: 'leczył leczyła leczyło leczyli leczyły', imp: 'lecz leczmy leczcie', vn: 'leczenie', pa: 'leczący', pp: 'leczony', ap: 'lecząc' });
 PL.verb('czyścić', { m: 'to clean', asp: 'impf', pair: 'wyczyścić', cls: 'v-isz',
   pres: 'czyszczę czyścisz czyści czyścimy czyścicie czyszczą', past: 'czyścił czyściła czyściło czyścili czyściły', imp: 'czyść czyśćmy czyśćcie', vn: 'czyszczenie', pa: 'czyszczący', pp: 'czyszczony', ap: 'czyszcząc' });

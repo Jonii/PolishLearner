@@ -66,7 +66,7 @@
       wrong = kinDistractors(it, n);
     } else if (it.type === 'decode') {
       wrong = decodeDistractors(it, n);
-      if (it.trap) wrong = [it.trap].concat(wrong.slice(0, n - 1));      // what the word looks like: aktualny is not ‘actual’
+      if (it.trap) wrong = [it.trap].concat(wrong.filter(w => PL.norm(w) !== PL.norm(it.trap)).slice(0, n - 1));      // what the word looks like: aktualny is not ‘actual’
     } else if (it.type === 'meaning') {
       wrong = pickDistinct(otherPhrases(it, it.a).map(p => p.en), n, answers);
     } else if (it.type === 'cloze') {
@@ -132,6 +132,23 @@
     });
   }
 
+  // Other forms of the word itself: krajowych, krajowa for loty krajowe; of a noun only those of the same number.
+  function otherForms(it, me) {
+    const L = PL.openWord(me.w), key = PL.cellOf(it) || '';
+    return L && L.forms ? Object.entries(L.forms).filter(([k]) => L.pos !== 'noun' || k.split('.')[0] === key.split('.')[0]).flatMap(([, v]) => v.slice(0, 1)) : [];
+  }
+
+  // czytać / przeczytać, iść / chodzić: which of the two it takes is what the card asks, so both are there, in the form
+  // that fits and in one other. An infinitive has no other: there it is the nouns made from the two verbs.
+  function ofTwo(it, answers) {
+    const two = (it.cue || '').split(' / ').map(w => PL.openWord(w)), key = PL.cellOf(it);
+    if (two.length !== 2 || two.some(L => !L || L.pos !== 'verb') || !key) return [];
+    const at = (L, k) => (L.forms[k] || []).slice(0, 1), own = two.find(L => L.lemma === it.lemma) || two[0], other = two.find(L => L !== own);
+    const said = new Set(answers.map(PL.norm)), like = k => k !== key && k.split('.')[0] === key.split('.')[0] && at(other, k).length && !said.has(PL.norm(at(own, k)[0]));
+    const else_ = key === 'inf' ? 'vn' : shuffle(Object.keys(own.forms).filter(like))[0];
+    return at(other, key).concat(pickDistinct([own, other].flatMap(L => at(L, else_)), 2, answers.concat(at(other, key))));
+  }
+
   const PREPOSITIONS = ['na', 'o', 'za', 'w', 'z', 'od', 'do', 'nad', 'przed', 'po'];
   // Some forms have better neighbours than the rest of their own table.
   function betweenForms(L, it, kind, answers, n) {
@@ -162,7 +179,9 @@
       const takes = PL.asksOf(it.gov).map(x => x.split(' ')[0]), trap = it.trap ? [it.trap] : [];
       return trap.concat(pickDistinct(PREPOSITIONS.filter(p => !takes.includes(p)), n - trap.length, answers.concat(trap)));
     }
-    const L = PL.LEX[it.lemma];
+    const two = ofTwo(it, answers);
+    if (two.length === n) return two;
+    const L = PL.LEX[it.lemma] || (it.nest == null ? PL.lexOf(it.lemma) : null);
     // Derived (prefixed) verb in a nest: offer the same form with sibling prefixes.
     if (it.nest != null && L && L.base) {
       const keys = PL.keysOf(L.lemma, it.a);
@@ -190,6 +209,7 @@
           out = out.concat(pickDistinct(more, n - out.length, answers.concat(out)));
         }
       }
+      if (out.length < n) out = out.concat(pickDistinct(otherForms(it, me), n - out.length, answers.concat(out)));
       return out;
     }
     if (!L) return [];
@@ -207,7 +227,7 @@
       const others = pickDistinct(near.map(dressed), n - 1, answers);
       return others.concat(pickDistinct([it.a.replace(/(^| )się(?= |$)/i, '').trim()], 1, answers.concat(others)));
     }
-    let out = pickDistinct(near, n, answers);
+    let out = two.concat(pickDistinct(near, n - two.length, answers.concat(two)));
     if (out.length < n) out = out.concat(pickDistinct(far, n - out.length, answers.concat(out)));
     return out;
   }
@@ -242,7 +262,7 @@
   function fairSibling(me, x) {
     if (!overlaps(me.m, x.m)) return true;
     if (me.pos !== x.pos && (me.pos === 'v' || x.pos === 'v')) return true;
-    if (x.w !== me.from && me.w !== x.from) return false;
+    if ((x.w !== me.from && me.w !== x.from) || /\((rare|bookish|old-fashioned)/.test(x.m)) return false;
     return glosses(me.m).join('|') === glosses(x.m).join('|') || [me, x].some(y => /^ASP:/.test(y.rules[0] || ''));
   }
 

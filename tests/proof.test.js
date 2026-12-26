@@ -38,7 +38,8 @@ test('typical mistakes are caught, with the right form', () => {
     'Mam trzy kot.': 'kot→koty',
     'Pięć osób czekały.': 'czekały→czekało',
     'Dwa koty śpi.': 'śpi→śpią',
-    'Mam dużo czas.': 'czas→czasu/czasów',
+    'Mam dużo czas.': 'czas→czasu',
+    'Mam dużo książka.': 'książka→książki/książek',
     'Czytam nowa książkę.': 'nowa→nową',
     'Czytam nową książka.': 'książka→książkę',
     'To jest nowy książka.': 'nowy→nowa',
@@ -72,19 +73,41 @@ test('what a verb brings along: its own case, its own preposition, or a choice o
     'Sprzeciwiam się decyzja.': 'decyzja→decyzji',
     'Żywię się ryba.': 'ryba→rybą',
     'Zostałem lekarz.': 'lekarz→lekarzem',
-    'Uczę matematyka.': 'matematyka→matematykę/matematyki',
-    'Płacę karta.': 'karta→kartę/kartą',
+    'Uczę matematyka.': 'matematyka→matematyki',
+    'Uczę siostra.': 'siostra→siostrę',
+    'Płacę karta.': 'karta→kartą',
     'Życzę ci szczęście.': 'szczęście→szczęścia',
     'Jadę autobus.': 'autobus→autobusem',
     'Mam ochotę na kawa.': 'kawa→kawę',
     'Zapisałem się na wycieczka.': 'wycieczka→wycieczkę',
     'Zarabiam na kawa.': 'kawa→kawę/kawie',
-    'Wracam z siostra.': 'siostra→siostrą/siostry',
+    'Wracam z siostra.': 'siostra→siostrą',
+    'Wracam z podróż.': 'podróż→podróży/podróżą',
+    'Rodzice jedą do Gdańska.': 'jedą→jadą',
+    'Dzieci jedą zupę.': 'jedą→jedzą',
     'Pocałowałem ją w ręka.': 'ręka→rękę',
     'Potrzebuję trzy duże cebule.': 'duże→dużych',
     'Nie będę w mieście w tą sobotę.': 'tą→tę',
   };
   Object.entries(cases).forEach(([s, want]) => assert.equal(found(s).join(', ').toLowerCase(), want, s));
+});
+
+test('the reason names what is wrong, and what the sentence may have meant after all', () => {
+  const why = s => PL.proof(PL.analyze(s)).map(f => f.why);
+  const cases = {
+    'Mój zegarek są na biurku.': 'It has to match *zegarek*, which is singular',
+    'Moje okulary jest w domu.': 'It has to match *okulary*, which is plural',
+    'Pociąg przyjechała o piątej.': 'It has to match *Pociąg*, which is masculine',
+    'Mój brat pojechała do domu.': 'It has to match *brat*: he',
+    'Byłem zmęczona.': '*byłem* is said by a man: *zmęczony*. A woman says *byłam zmęczona*',
+    'Jest już dziewięć.': 'If this is the time: hours are ordinals, “the ninth”: *jest dziewiąta*',
+    'Zarabiam na kawa.': 'After *zarabiać na* comes the accusative (what it is for) or locative (where it comes from)',
+  };
+  Object.entries(cases).forEach(([s, want]) => assert.equal(why(s).join(' | '), want, s));
+  assert.ok(why('Jaki książka czytasz?').includes('It has to match *książkę*: feminine, accusative'));
+  // When was that? It was very late. And weather still has no “it”.
+  assert.equal(why('To było bardzo późno.').length, 0);
+  assert.equal(why('To jest bardzo późno.').length, 1);
 });
 
 test('verbs that take two cases, and those that take no object, are not corrected', () => {

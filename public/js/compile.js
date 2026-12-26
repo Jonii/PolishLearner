@@ -131,7 +131,7 @@
   function compileCloze(rule, d) {
     const b = parseBlank(d.s);
     if (!b) { PL.warn(`${rule}: no {blank} in "${d.s}"`); return null; }
-    [d.lem, d.cue].forEach(w => { if (w && !PL.LEX[bare(w)] && !PL.LEX[w]) PL.openWord(w); });      // the dictionary may have it
+    [d.lem, ...String(d.cue || '').split(' / ')].forEach(w => { if (w && !PL.LEX[bare(w)] && !PL.LEX[w]) PL.openWord(w); });      // the dictionary may have it
     const alt = b.alt.concat(d.alt || []), o = (d.o || []).map(x => [].concat(x));
     const it = {
       type: 'cloze', fmt: 'type', rule,

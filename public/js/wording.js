@@ -363,7 +363,7 @@
     [/^(z)?robić$/, /^wizyta$/, { robić: 'składać', zrobić: 'złożyć' }, 'A visit is laid before someone', 'PAIR:hand'],
     [/^((z)?robić|dać|dawać|trzymać)$/, /^przemówienie$/, { robić: 'wygłaszać', zrobić: 'wygłosić', dać: 'wygłosić', dawać: 'wygłaszać', trzymać: 'wygłaszać' }, 'A speech comes out with the voice', 'PAIR:hold'],
     [/^(z)?gubić$/, /^(czas|cierpliwość|panowanie|kontrola|nadzieja|praca|przytomność|wzrok|apetyt|życie|zdrowie|ochota|zaufanie)$/, { gubić: 'tracić', zgubić: 'stracić' }, '*zgubić* is to lose a thing you might find again', 'PAIR:hold'],
-    [/^(brać|wziąć)$/, /^(zdjęcie|fotografia|fotka)$/, { brać: 'robić', wziąć: 'zrobić' }, 'With a camera pictures are made, not taken'],
+    [/^(brać|wziąć)$/, /^(zdjęcie|fotografia|fotka)$/, { brać: 'robić', wziąć: 'zrobić' }, 'Somebody who takes pictures along can say that. With a camera they are made'],
     [/^wyda(wa)?ć$/, /^(czas|dzień|wieczór|weekend|wakacje|urlop|noc|lato|święta|święto|godzina|popołudnie|tydzień|miesiąc|życie|sylwester)$/, { wydać: 'spędzić', wydawać: 'spędzać' }, '*wydać* is to spend money', 'PAIR:hold'],
     [/^(po)?patrzeć$/, /^(telewizja|film|serial|mecz|program|wiadomości)$/, { patrzeć: 'oglądać', popatrzeć: 'obejrzeć' }, 'What you watch from beginning to end is *oglądać*'],
     [/^(z)?robić$/, /^sport$/, { robić: 'uprawiać' }, 'A sport is practised'],
@@ -489,6 +489,7 @@
     if (norm(x.t) !== 'to' || !x.starts || !next(words, i) || word(V) !== 'być' || !/\.3sg/.test(key(V))) return null;
     let j = i + 2;
     while (words[j] && !words[j].breaks && /^(bardzo|tak|za|zbyt|dość|trochę|dziś|dzisiaj|teraz|już|tu|tam|tutaj|naprawdę)$/.test(norm(words[j].t))) j++;
+    if (words[j] && /^past/.test(key(V)) && /^(późno|wcześnie)$/.test(norm(words[j].t))) return null;      // When was that? To było bardzo późno
     if (!words[j] || words[j].breaks || !/^(zimno|gorąco|ciepło|ciemno|jasno|ślisko|duszno|wietrznie|słonecznie|pochmurno|późno|chłodno|mroźno|głośno|cicho)$/.test(norm(words[j].t)) || (next(words, j) && !isPrep(words[j + 1]) && !/^(dziś|dzisiaj|tu|tutaj|tam|teraz)$/.test(at(words, j + 1))) || word(words[j + 1] || x) === 'który') return null;      // To jest zimno, które znam: the cold
     return { now: [], fix: instead(words, i, i + 1, norm(V.t)), by: words[j].t, why: `Weather, the hour and the like have no “it”: *${norm(V.t)} ${norm(words[j].t)}*`, rule: null };
   }
@@ -616,7 +617,7 @@
     const late = N && /^(rano|wieczorem|po|w|i|a)$/.test(norm(N.t));
     // Jest już osiem; Jest godzina osiem
     const left = before(words, i), B = left.find(y => !/^(już|teraz|dopiero|prawie|dokładnie|godzina|pewnie|chyba)$/.test(norm(y.t)));
-    if ((!N || late) && B && word(B) === 'być' && /\.3sg/.test(key(B)) && !B.had.negated && has(left.slice(0, left.indexOf(B)).concat(before(words, words.indexOf(B)), N && /^(rano|wieczorem)$/.test(norm(N.t)) ? [N] : []), /^(już|teraz|dopiero|prawie|dokładnie|godzina|rano|wieczorem)$/) && !left.some(y => is.nominal(y.readings[0]) && word(y) !== 'godzina')) return { now: [HOUR[w]], by: B.t, why: `Hours are ordinals, “the ${NTH_EN[w]}”: *${norm(B.t)} ${HOUR[w]}*`, rule: 'NUM:hour' };
+    if ((!N || late) && B && word(B) === 'być' && /\.3sg/.test(key(B)) && !B.had.negated && has(left.slice(0, left.indexOf(B)).concat(before(words, words.indexOf(B)), N && /^(rano|wieczorem)$/.test(norm(N.t)) ? [N] : []), /^(już|teraz|dopiero|prawie|dokładnie|godzina|rano|wieczorem)$/) && !left.some(y => is.nominal(y.readings[0]) && word(y) !== 'godzina')) return { now: [HOUR[w]], by: B.t, why: `${has(left, /^godzina$/) || late ? 'Hours' : 'If this is the time: hours'} are ordinals, “the ${NTH_EN[w]}”: *${norm(B.t)} ${HOUR[w]}*`, rule: 'NUM:hour' };
     // Pracuję od osiem do cztery
     const M = N && norm(N.t) === 'do' && words[i + 2] && HOUR[at(words, i + 2)] ? words[i + 2] : null;
     if ((norm(P.t) === 'od' && M && !(next(words, i + 2) && (is.nominal(words[i + 3].readings[0]) || measures(words[i + 3])))) || (norm(P.t) === 'do' && !N && words[i - 2] && !P.breaks && words[i - 3] && norm(words[i - 3].t) === 'od' && !words[i - 2].breaks && (HOUR[at(words, i - 2)] || /ej$/.test(at(words, i - 2))))) {

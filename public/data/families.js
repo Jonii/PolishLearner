@@ -832,7 +832,7 @@ PL.nest({
     ['spłynąć', 's-|płyn|-ąć', 'to flow down; to drift down (a river)', 'PFX:z', 'płynąć', { p: 'down', ipf: 'spływać',
       ex: [['Łza {spłynęła|popłynęła} jej po policzku.', 'A tear ran down her cheek.']],
       n: 'Slang: *Spływaj!* = Get lost!' }],
-    ['popłynąć', 'po-|płyn|-ąć', 'to set sail, swim off; to go (by boat)', 'PFX:po', 'płynąć', { p: 'off', s: 'set sail',
+    ['popłynąć', 'po-|płyn|-ąć', 'to sail off, to swim off; to go (by boat); to start to flow', 'PFX:po', 'płynąć', { p: 'off', s: 'set sail',
       ex: [['Latem {popłyniemy} promem do Szwecji.', 'In summer we’ll take the ferry to Sweden.']] }],
     ['rozpłynąć się', 'roz-|płyn|-ąć', 'to melt away, vanish', 'PFX:roz', 'płynąć', { p: 'apart', s: 'melt away', lit: 'flow apart', ipf: 'rozpływać się',
       ex: [['Złodziej {rozpłynął} się w powietrzu.', 'The thief vanished into thin air.']] }],

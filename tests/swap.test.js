@@ -61,6 +61,29 @@ test('the aspect partner takes the same sentence, and needs no będę', () => {
   assert.equal(said('Robię obiad.', 'Robię', 'podrobić'), null, 'nobody forges a dinner');
 });
 
+test('nothing that nobody would say', () => {
+  const none = (text, w, verb) => { const [res, x] = at(text, w), s = PL.swaps(res, x).find(o => o.word === verb); assert.equal(s ? PL.swapped(res, x, s) : null, null, `${text} ${verb}`); };
+  none('Nie złość się na mnie.', 'złość', 'rozzłościć');               // what must not be done is imperfective
+  none('Możesz mi wytłumaczyć, dokąd idziesz?', 'wytłumaczyć', 'tłumaczyć');
+  none('Mój syn już umie czytać.', 'czytać', 'przeczytać');             // to read what?
+  none('Nie chce mi się gotować.', 'gotować', 'ugotować');
+  none('Jego matka nadal pierze mu skarpetki.', 'pierze', 'wyprać');    // it goes on
+  none('Jadę do Polski na tydzień.', 'Jadę', 'objechać');
+  assert.ok(!others('Chodź szybko, mama cię woła!', 'Chodź').some(s => /^(do|pod)chodzić$/.test(s.word)), 'to where?');
+  assert.ok(!others('Chciałbym kawę, proszę.', 'Chciałbym').some(s => s.word === 'zechcieć'));
+  assert.equal(said('Czytam gazetę.', 'Czytam', 'przeczytać'), 'Przeczytam gazetę.');
+});
+
+test('the reason is given only where something had to change, and says who decides', () => {
+  const why = (text, w, verb) => { const [res, x] = at(text, w); return PL.swapped(res, x, PL.swaps(res, x).find(s => s.word === verb)).why; };
+  assert.equal(why('Codziennie chodzę na basen.', 'chodzę', 'wchodzić'), '');
+  assert.equal(why('Codziennie chodzę na basen.', 'chodzę', 'wychodzić'), '*wy-*, out of something, goes with *z* and the genitive');
+  assert.match(why('Zejdź z drzewa!', 'Zejdź', 'wejść'), /whichever the place wants: here \*na\* and the accusative$/);
+  const m = (text, w, verb) => others(text, w).find(s => s.word === verb).m;
+  assert.equal(m('Teraz idę do sklepu.', 'idę', 'przejść'), 'to go through');
+  assert.equal(m('Idę przez ulicę.', 'Idę', 'przejść'), 'to cross');
+});
+
 test('the relatives stand in the same form and share the aspect', () => {
   const list = others('Ona przepisała list.', 'przepisała');
   assert.ok(list.length > 8 && list.some(s => s.t === 'podpisała' && s.does && /sign/.test(s.m)));

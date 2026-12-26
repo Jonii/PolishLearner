@@ -188,6 +188,7 @@
     const { gov, verb } = x.had, cs = casesAfter(x, i, words);
     if (/^ze?$/.test(gov.word) && could(x).some(r => r.word === 'powód')) return ['GEN'];
     if (/^ze?$/.test(gov.word) && verb && !gov.own.length && capital(x) && !PL.isPerson(x) && outOf(x, i, words) && /^(być|pochodzić|przyjechać|przyjeżdżać|wrócić|wracać|przylecieć)$/.test(PL.dictionaryForm(verb))) return ['GEN'];
+    if (/^ze?$/.test(gov.word) && cs.includes('GEN') && cs.includes('INS') && PL.isMotion(verb && verb.readings[0].word) && could(x).every(r => r.pos !== 'noun' || PL.isPerson(x))) return ['INS'];      // back from a person is od
     if (/^ze?$/.test(gov.word) && cs.includes('GEN') && cs.includes('INS')) return (outOf(x, i, words) ? ['GEN', 'INS'] : ['INS', 'GEN']).concat(cs.filter(c => !/GEN|INS/.test(c)));
     return cs.length > 1 && !gov.own.length && /^(we?|na)$/.test(gov.word) && verb && PL.isMotion(verb.readings[0].word) ? ['ACC'] : cs;
   }
@@ -255,7 +256,8 @@
     if (gov.word === 'o' && words[j].starts && cases(x).has('NOM')) return null;                                       // O cholera!
     if (gov.word === 'ze' && cases(x).has('NOM')) return { x: words[j], kind: 'letter', now: ['że'], why: 'Its Polish letters are missing', rule: null };      // ze ona
     const want = likelyAfter(x, i, words);
-    const cases_ = PL.PREP[gov.word] || {}, meaning = c => (want.length > 1 || (!gov.own.length && Object.keys(cases_).length > 1) ? ` (${PL.gloss1(cases_[c] || '')})` : '');
+    const money = gov.word === 'na' && /^(zar[ao]biać|zarobić|(za)?oszczędz(ać|ić))$/.test(gov.name || '') && { ACC: 'what it is for', LOC: 'where it comes from' };
+    const cases_ = money || PL.PREP[gov.word] || {}, meaning = c => (want.length > 1 || (!gov.own.length && Object.keys(cases_).length > 1) ? ` (${money ? cases_[c] : PL.gloss1(cases_[c] || '')})` : '');
     if (/^ze?$/.test(gov.word) && norm(x.t) === 'powody' && words[i - 1] === words[j] && !(N && N.readings.some(a => cell(a) === 'p.GEN') && !(next(words, i + 1) && is.nominal(words[i + 2].readings[0])))) return { kind: 'case', now: ['powodu'], by: gov.word, why: 'Because of something is *z powodu*, one reason, and then the genitive', rule: 'GEN:do-z-od' };
     const day = /^we?$/.test(gov.word) && could(x).some(r => DAY.test(r.word)), me = could(x).find(r => WHO[r.word] && r.word !== 'nikt' && r.word !== 'ktoś');
     const why = day ? 'With a day of the week *w* takes the accusative: *w poniedziałek, w środę*' : `After *${gov.own.length && gov.name && want.every(c => gov.own.includes(c)) ? `${gov.name} ${gov.word.replace(/^([wz])e$/, '$1')}` : gov.word}* comes the ${list(want.map(c => CASE_NAME[c] + meaning(c)))}`, rule = PL.prepRule(gov.word, want[0]);
@@ -276,6 +278,7 @@
   // What two partners at once are: życzyć komuś czegoś
   const PART = { kogoś: ['ACC', 'whom'], komuś: ['DAT', 'whom'], coś: ['ACC', 'what'], czegoś: ['GEN', 'what'], czymś: ['INS', 'with what'] };
   // Going by something: Jadę autobusem. With another verb these are ordinary things.
+  const PAID_WITH = /^(karta|gotówka|przelew|blik|czek|banknot|moneta|telefon|zegarek)$/;
   const VEHICLE = /^(autobus|tramwaj|trolejbus|pociąg|samochód|auto|taksówka|rower|motor|motocykl|skuter|hulajnoga|metro|kolejka|samolot|helikopter|statek|prom|łódź|łódka|kajak|winda|autokar|ciężarówka|bus|żaglówka|sanki)$/;
 
   // dać, kupić, powiedzieć komuś coś: the thing is an object like any other, and whom it is for is a question of its own
@@ -317,7 +320,10 @@
       if ((LATER.test(name) && !mine(v) && !(v.key === 'inf' && only(x, ['NOM', 'VOC']))) || !within(stray && alone ? [...objects, 'GEN'] : objects) || !lacks(asked)) return null;
       // Whom it is done to stands there already: Życzę ci | szczęście
       const parts = (PL.frameOf(name) || '').split(' ').map(t => PART[t]).filter(Boolean), given = between.map(y => caseOf(y.readings[0]));
-      const want = parts.length ? parts.filter(([c]) => !given.includes(c)) : asked.map(c => [c]);
+      const open = parts.length ? parts.filter(([c]) => !given.includes(c)) : asked.map(c => [c]);
+      // uczyć dzieci matematyki: a person is whom, a thing is what. And what one pays with is no bill.
+      const who = PL.isPerson(onlyNoun(x) ? x : N), apt = open.filter(([c, part]) => (part ? (part === 'whom') === who : !(/^(za)?płacić$/.test(name) && could(onlyNoun(x) ? x : N).some(r => PAID_WITH.test(r.word))) || c === 'INS'));
+      const want = apt.length ? apt : open;
       if (!want.length) return null;
       return { kind: 'case', want: want.map(([c]) => c), by: name, why: `*${name}* wants the ${list(want.map(([c, who]) => CASE_NAME[c] + (parts.length > 1 ? ` (${who})` : '')))}`, rule: `${(want.find(([c]) => c !== 'ACC') || want[0])[0]}:verbs` };
     }
@@ -493,7 +499,14 @@
     if (/^[12]/.test(who[0]) && /^(past|cond)\.3/.test(r.key) && doer.before.some(y => /(ś|m|śmy|ście)$/.test(norm(y.t)))) return null;
     const slot = sex ? `.${who[1] || (who[0].endsWith('pl') ? 'v' : 'm')}` : '';
     const now = (L.forms[`${t}.${who[0]}${slot}`] || L.forms[`${t}.${who[0]}`] || []).slice(0, 1);
-    return { kind: 'person', by: S.t, now, why: `It has to match *${S.t}*: ${PL.whoIs(who)}`, rule: PL.whyOf({ ...x, readings: [{ ...r, key: `${t}.${who[0]}${slot}` }] }).form };
+    return { kind: 'person', by: S.t, now, why: matchWhy(S, who, r), rule: PL.whyOf({ ...x, readings: [{ ...r, key: `${t}.${who[0]}${slot}` }] }).form };
+  }
+
+  // Mój zegarek są: singular. Pociąg przyjechała: masculine. Of people, and of several together, it says who they are.
+  function matchWhy(S, who, r) {
+    const n = S.readings[0], [p, g] = who, own = n.pos === 'noun' && (slotOf(n) === 'p' || slotOf(n) === 'v' ? '3pl' : '3sg') === p;
+    const said = !own ? null : r.key.split('.')[1] !== p ? (p === '3pl' ? 'plural' : 'singular') : p === '3sg' && !PL.isPerson(S) ? PL.ADJ_SLOT_WORDS[g] : null;
+    return said ? `It has to match *${S.t}*, which is ${said}` : `It has to match *${S.t}*: ${PL.whoIs(who)}`;
   }
 
   const FEW = /^(dwa|dwie|trzy|cztery|oba|obie|obydwa|obydwie)$/;
@@ -523,7 +536,7 @@
     // Są mama i tata; Była mama z dziećmi
     for (let k = j + 1; words[k] && !words[k].starts; k++) if (/^(i|oraz|z|ze|a|albo|lub|ani)$/.test(norm(words[k].t)) || words[k].breaks) return null;
     const n = subjects[0], who = [cell(n).startsWith('sg') ? '3sg' : '3pl', slotOf(n)], forms = PL.LEX[r.word].forms;
-    return { kind: 'person', by: N.t, now: (forms[`${t}.${who.join('.')}`] || forms[`${t}.${who[0]}`] || []).slice(0, 1), why: `It has to match *${N.t}*: ${PL.whoIs(who)}`, rule: PL.whyOf({ ...x, readings: [{ ...r, key: forms[`${t}.${who.join('.')}`] ? `${t}.${who.join('.')}` : `${t}.${who[0]}` }] }).form };
+    return { kind: 'person', by: N.t, now: (forms[`${t}.${who.join('.')}`] || forms[`${t}.${who[0]}`] || []).slice(0, 1), why: matchWhy(N, who, r), rule: PL.whyOf({ ...x, readings: [{ ...r, key: forms[`${t}.${who.join('.')}`] ? `${t}.${who.join('.')}` : `${t}.${who[0]}` }] }).form };
   }
 
   // Ona jest głodny, Dom jest duża, Byłem zmęczona: what is said of somebody takes their gender.
@@ -546,11 +559,15 @@
     const L = PL.lexOf(x.readings[0].word), prefix = /^(pp|pa)\./.test(x.readings[0].key || '') ? `${x.readings[0].key.split('.')[0]}.` : '';
     const now = [...new Set(slots.flatMap(s => (L && L.forms[`${prefix}${s}.NOM`] || []).slice(0, 1)))].slice(0, 2);
     const own = `*${norm(V.t)}* ${SAID[`${p}.${g}`] || (/pl/.test(p) ? 'is about several' : 'is about one person')}: ${now.length > 1 ? `*${now[0]}* for ${/pl/.test(p) ? 'men, or with a man among them' : 'a man'}, *${now[1]}* for ${/pl/.test(p) ? 'women' : 'a woman'}` : `*${now[0]}*`}`;
-    return now.length ? { kind: 'agree', by: from.length ? S.x.t : V.t, now, why: from.length ? `It is said of *${S.x.t}*: ${list(slots.map(s => PL.ADJ_SLOT_WORDS[s]))}` : own, rule: 'ADJ:agree' } : null;
+    const other = !from.length && /^[12]sg$/.test(p) && { m: 'f', f: 'm' }[g], twin = other && could(x).some(a => cell(a) === `${other}.NOM`) && (PL.lexOf(v.word).forms[`${t}.${p}.${other}`] || [])[0];
+    const also = twin ? `. A ${other === 'f' ? 'woman' : 'man'} ${p === '1sg' ? 'says' : 'hears'} *${twin} ${norm(x.t)}*` : '';
+    return now.length ? { kind: 'agree', by: from.length ? S.x.t : V.t, now, why: from.length ? `It is said of *${S.x.t}*: ${list(slots.map(s => PL.ADJ_SLOT_WORDS[s]))}` : own + also, rule: 'ADJ:agree' } : null;
   }
 
   // pięć koty, pięć książki, dużo czas
   const FIVE_UP = /^(pięć|sześć|siedem|osiem|dziewięć|dziesięć|sto|parę|kilka.*|.+(naście|dzieścia|dzieści|dziesiąt|sta|ście|set))$/;
+  // Much of these, not many: dużo czasu. Many times, many waters is something else.
+  const MASS = /^(czas|woda|mleko|kawa|herbata|cukier|sól|masło|mięso|ryż|makaron|chleb|śnieg|deszcz|piasek|powietrze|światło|praca|szczęście|energia|radość|miłość|wiedza|gotówka|kasa|alkohol|wino|jedzenie|picie|zdrowie|hałas|kurz|krew|olej|benzyna|prąd|ruch|złoto|cierpliwość|odwaga|pomoc)$/;
   const counts = w => !!w && sure(w) && (FIVE_UP.test(w.readings[0].word) || !!w.readings[0].men) && is.counts(w.readings[0]) && could(w).some(r => caseOf(r) === 'NOM');      // pięć, dwóch
   function counted(x, i, words) {
     const { many } = x.had, amount = many && /^(dużo|mało|wiele|mnóstwo)$/.test(norm(many.t));
@@ -566,6 +583,7 @@
     const verb = next(words, i) && words[i + 1].readings[0];
     if (norm(many.t) === 'ile' && verb && /^(pres|past|fut|cond)\.3sg/.test(verb.key || '') && could(x).some(r => cell(r) === 'sg.NOM')) return null;      // Ile bilet kosztuje?
     const { forms } = PL.LEX[x.readings[0].word];
+    if (amount && MASS.test(x.readings[0].word)) return { kind: 'count', want: ['GEN'], by: many.t, now: forms['sg.GEN'].slice(0, 1), why: `After *${norm(many.t)}* comes the genitive`, rule: 'GEN:quantity' };
     return { kind: 'count', want: ['GEN'], by: many.t, now: [...(amount && !(alive(x.readings[0]) || PL.isPerson(x)) ? forms['sg.GEN'] || [] : []), ...(forms['pl.GEN'] || [])].slice(0, 2), why: `After *${norm(many.t)}* comes ${amount ? 'the genitive' : 'the genitive plural'}`, rule: 'GEN:quantity' };
   }
 
@@ -680,7 +698,8 @@
     const S = is.finite(r) ? subjectOf(words, i) : null;
     const good = is.finite(r) ? (S ? S.who.some(w => fits(r, w)) : mine(r)) : gov ? c in gov.cases : asks.includes(c) || (many && c === 'GEN') || (negated && c === 'GEN') || (verb && c === 'ACC');
     if (f.cost > (f.by === 'ear' ? (capital(x) ? 1.25 : 1.45) : capital(x) ? (good ? 1.25 : 0.95) : good ? 9 : 1.1) || /\//.test((x.gap || '') + ((words[i + 1] || {}).gap || ''))) return null;      // mieszkałe/am
-    const best = x.readings.filter(y => y.near && y.score > r.score - 0.5);
+    const all = x.readings.filter(y => y.near && y.score > r.score - 0.5), going = next(words, i) && norm(words[i + 1].t) === 'do' ? all.filter(y => PL.isMotion(y.word)) : [];
+    const best = going.length ? going : all;      // Rodzice jedą do Gdańska: they go there, whatever they eat
     return { kind: 'letter', now: [...new Set(best.map(y => y.near.t))].slice(0, 2), why: PL.nearlyWhy(x.t, f), rule: null };
   }
 
@@ -757,7 +776,8 @@
         // Jaki książka czytasz: the noun turns into książkę, and the adjective follows it.
         const g = f.noun && all.find(h => h.x === f.noun && h.want), L = PL.lexOf(f.x.readings[0].word);
         const now = g ? L.forms[`${slotOf(g.x.readings[0])}.${g.want[0]}`] : null;
-        return now ? { ...f, now: now.slice(0, 1), why: `It has to match *${g.now[0] || g.x.t}*: ${CASE_NAME[g.want[0]]}` } : f;
+        const to = now && slotOf(g.x.readings[0]), sex = to && !could(f.x).some(a => slotOf(a) === to) ? `${PL.ADJ_SLOT_WORDS[to]}, ` : '';
+        return now ? { ...f, now: now.slice(0, 1), why: `It has to match *${g.now[0] || g.x.t}*: ${sex}${CASE_NAME[g.want[0]]}` } : f;
       });
   }
 

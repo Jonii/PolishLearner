@@ -840,6 +840,7 @@ cudo	noun n	a marvel, a beauty	cud	-	-
 cudownie	adv	wonderfully; miraculously	cudowny	-	-
 cudowny	adj	wonderful, marvellous; miraculous	cud	-	-
 cudzy	adj	someone else’s, other people’s	-	-	-
+cudzysłów	noun m3	quotation marks, inverted commas	słowo	-	cudzy:someone else’s|słów:word
 cukierek	noun m2	a sweet, a piece of candy	cukier	-	-
 cukinia	noun f	courgette, zucchini	-	-	-
 cukrowy	adj	sugar	cukier	-	-
@@ -1073,6 +1074,7 @@ dno	noun n	bottom (of the sea, a glass)	-	-	-
 doba	noun f	24 hours, day and night; era	-	-	-
 dobitnie	adv	emphatically, forcefully	-	-	-
 dobór	noun m3	selection, choice	dobrać	-	-
+dobrnąć	verb pf	to struggle through (to: do)	brnąć	-	:as far as
 dobro	noun n	good, goodness; (plural) goods	dobry	-	-
 dobrobyt	noun m3	prosperity	byt	-	dobr:good|-o-|byt:being
 dobroczynny	adj	charitable; beneficial	czynić	-	dobr:good|-o-|czyn:do|-ny~CMP:compound
@@ -1131,9 +1133,9 @@ dokumentacja	noun f	documentation, records	dokumentować	-	-
 dokumentalny	adj	documentary (as in film)	dokument	-	-
 dokumentować	verb ipf	to document	dokument	udokumentować	-
 dolar	noun m2	dollar	-	-	-
-dolatywać	verb ipf	to arrive by air; to reach (of a sound, a ball)	dolecieć	dolecieć	-
+dolatywać	verb ipf	to get there (by air); to reach (of a sound, a ball)	dolecieć	dolecieć	-
 dolec	noun m2	buck, dollar (informal)	dolar	-	-
-dolecieć	verb pf	to arrive by air; to reach (of a sound, a ball)	lecieć	dolatywać	:as far as
+dolecieć	verb pf	to get there (by air); to reach (of a sound, a ball)	lecieć	dolatywać	:as far as
 dolegać	verb ipf	to ail, to trouble (co ci dolega?: what’s wrong with you?)	-	-	-
 dolegliwość	noun f	ailment, complaint	dolegać	-	-
 dolina	noun f	valley	dół	-	-
@@ -3733,6 +3735,7 @@ mysz	noun f	mouse	-	-	-
 myślenie	noun n	thinking	myśleć	-	-
 myśliwiec	noun m3	fighter plane	myśliwy	-	myśliw:hunter|-iec:the … one~-
 myśliwy	noun m1	hunter	-	-	-
+myślnik	noun m3	dash	myśl	-	myśl:thought|-nik
 mżawka	noun f	drizzle	-	-	-
 nabiał	noun m3	dairy products and eggs	biały	-	na-:(faded)|biał:white~-
 nabożeństwo	noun n	church service	nabożny	-	na-:on|boż:God|-eństwo
@@ -5263,6 +5266,7 @@ podejrzewać	verb ipf	to suspect	-	-	-
 podejrzliwie	adv	suspiciously, with mistrust	podejrzliwy	-	podejrz:suspect|-liw|-ie~ADV:o
 podejrzliwy	adj	suspicious, mistrustful	podejrzewać	-	podejrz:suspect|-liwy~ADJ:liwy
 podekscytować	verb pf	to excite	ekscytować	ekscytować	-
+podeprzeć	verb pf	to prop up, to support; (się) to lean (on a stick)	przeć	podpierać	pode-:under|przeć:push
 podeptać	verb pf	to trample	deptać	deptać	po-:all over|dept:tread|-ać
 podeszły	adj	advanced (podeszły wiek: old age)	-	-	!
 podgrzać	verb pf	to heat up	grzać	podgrzewać	:up
@@ -5279,9 +5283,9 @@ podkreślić	verb pf	to emphasise, to stress; to underline	kreślić	podkreśla�
 podkusić	verb pf	to tempt	kusić	-	:(faded)
 Podlasie	noun n	Podlasie (a region in the east)	-	-	-
 podlaski	adj	of Podlasie (a region in the north-east)	Podlasie	-	-
-podlatywać	verb ipf	to fly up (to); to run up (to)	podlecieć	podlecieć	-
+podlatywać	verb ipf	to fly up (to); to run up (to) (informal)	podlecieć	podlecieć	-
 podle	adv	vilely, badly	podły	-	!
-podlecieć	verb pf	to fly up (to); to run up (to)	lecieć	podlatywać	:up to
+podlecieć	verb pf	to fly up (to); to run up (to) (informal)	lecieć	podlatywać	:up to
 podlegać	verb ipf	to be subject to, to come under	-	-	-
 podległy	adj	subordinate	podlegać	-	-
 podlizać	verb pf	(się) to suck up (to: DAT)	lizać	podlizywać	:up
@@ -5301,7 +5305,9 @@ podopieczny	noun m1	person in one’s care	opieka	-	-
 podpalać	verb ipf	to set fire to, to set alight	podpalić	podpalić	pod-:under|palać:burn
 podpalić	verb pf	to set fire to, to set alight	palić	podpalać	pod-:under|palić:burn
 podpić	verb pf	(sobie) to have a drop too much	pić	-	:a little
+podpierać	verb ipf	to prop up, to support; (się) to lean (on a stick)	podeprzeć	podeprzeć	pod-:under|pier:push|-ać:keep …ing
 podpity	adj	tipsy	podpić	-	pod-:a little|pi:drink|-ty
+podpora	noun f	support, prop	podeprzeć	-	pod-:under|por:push|-a~NOM:zero
 podporządkować	verb pf	to subordinate; (się) to submit, to comply	porządkować	podporządkowywać	pod-:under|po-:along|rząd:row|-k:thing|-ować
 podporządkowywać	verb ipf	to subordinate; (się) to submit, to comply	podporządkować	podporządkować	pod-:under|po-:along|rządkow:row|-ywać
 podpowiadać	verb ipf	to prompt, to suggest	podpowiedzieć	podpowiedzieć	-
@@ -6079,6 +6085,8 @@ przepalać	verb ipf	to burn through; (się) to burn out, blow (a bulb)	przepali�
 przepalić	verb pf	to burn through; (się) to burn out, blow (a bulb)	palić	przepalać	prze-:through|palić:burn
 przepełniać	verb ipf	to overfill	-	przepełnić	:too much
 przepełnić	verb pf	to overfill	pełny	przepełniać	:too much
+przepędzać	verb ipf	to chase away, to drive off	przepędzić	przepędzić	:over
+przepędzić	verb pf	to chase away, to drive off	pędzić	przepędzać	:over
 przepięknie	adv	gorgeously, very beautifully	przepiękny	-	-
 przepiękny	adj	gorgeous, very beautiful	piękny	-	:very
 przepływ	noun m3	flow	przepływać	-	-
@@ -6371,6 +6379,7 @@ pysk	noun m3	muzzle, snout; mouth, face (rude)	-	-	-
 pyskować	verb ipf	to talk back, to be cheeky (informal)	pysk	-	-
 pysznie	adv	deliciously	pyszny	-	-
 pyszny	adj	delicious; proud, haughty	pycha	-	-
+pytajnik	noun m3	question mark	pytać	-	pytaj:ask|-nik
 pytanko	noun n	little question (informal)	pytanie	-	-
 rabarbar	noun m3	rhubarb	-	-	-
 rabat	noun m3	discount	-	-	-
@@ -6669,6 +6678,8 @@ rozpalić	verb pf	to light (a fire)	palić	rozpalać	:starting
 rozpamiętywać	verb ipf	to dwell on (the past)	pamiętać	-	:in all directions
 rozpatrywać	verb ipf	to consider, to examine (a matter)	patrzeć	rozpatrzyć	-
 rozpatrzyć	verb pf	to consider, to examine (a matter)	patrzeć	rozpatrywać	-
+rozpędzać	verb ipf	to disperse (a crowd); (się) to pick up speed	rozpędzić	rozpędzić	:apart
+rozpędzić	verb pf	to disperse (a crowd); (się) to pick up speed	pędzić	rozpędzać	:apart
 rozpogadzać	verb ipf	(się) to clear up (of the weather)	-	rozpogodzić	:starting
 rozpogodzić	verb pf	(się) to clear up (of the weather)	pogoda	rozpogadzać	:starting
 rozporządzenie	noun n	regulation, decree	-	-	-
@@ -6705,7 +6716,9 @@ rozszerzenie	noun n	extension, widening	rozszerzyć	-	-
 rozszerzyć	verb pf	to widen, to extend, to expand	szerzyć	rozszerzać	:outwards
 rozśmieszać	verb ipf	to make laugh	rozśmieszyć	rozśmieszyć	:starting
 rozśmieszyć	verb pf	to amuse, to make (someone) laugh	śmieszyć	śmieszyć	-
+roztapiać	verb ipf	to melt; (się) to melt away	roztopić	roztopić	roz-:apart|tapi:melt|-ać
 roztargniony	adj	absent-minded	-	-	!
+roztopić	verb pf	to melt; (się) to melt away	topić	roztapiać	roz-:apart|top:melt|-ić
 roztropny	adj	prudent, sensible	-	-	!
 roztrzaskać	verb pf	to smash to pieces	trzaskać	-	:apart
 rozum	noun m3	reason, mind, intellect	-	-	-
@@ -6758,6 +6771,7 @@ ruch	noun m3	movement, motion; traffic; exercise	ruszać	-	-
 ruchomy	adj	moving, movable, mobile	ruch	-	ruch|-omy
 ruda	noun f	ore; a red-haired woman	rudy	-	-
 rudy	adj	ginger, red-haired, reddish-brown	-	-	-
+rudzik	noun m2	robin (a small bird)	rudy	-	rudz:ginger|-ik
 rugby	noun n	rugby	-	-	-
 ruina	noun f	ruin	-	-	-
 rujnować	verb ipf	to ruin	ruina	zrujnować	-
@@ -7479,6 +7493,7 @@ stolica	noun f	capital (city)	-	-	-
 stołek	noun m3	stool	stół	-	-
 stop	noun m3	stop, halt; alloy (of metals)	-	-	-
 stopa	noun f	foot; rate (of interest, unemployment)	-	-	-
+stopić	verb pf	to melt (something down)	topić	topić	s-:done|top:melt|-ić
 stopień	noun m3	degree; step, stair; mark, grade	-	-	-
 stopnieć	verb pf	to melt away	topnieć	topnieć	:done
 stopniowo	adv	gradually	stopniowy	-	-
@@ -7877,6 +7892,7 @@ szyszka	noun f	cone (of a pine)	-	-	-
 śpiewak	noun m1	singer	śpiewać	-	-
 średni	adj	average, medium, middle; secondary (school)	-	-	-
 średnica	noun f	diameter	średni	-	średn:middle|-ica
+średnik	noun m3	semicolon	średni	-	średn:middle|-ik
 średnio	adv	on average; moderately, so-so	średni	-	-
 średniowiecze	noun n	the Middle Ages	wiek	-	średni:middle|-o-|wiecz:age|-e
 średniowieczny	adj	medieval	średniowiecze	-	-
@@ -7906,6 +7922,7 @@ szyszka	noun f	cone (of a pine)	-	-	-
 świecki	adj	secular, lay	świat	-	-
 świeczka	noun f	candle (small)	świeca	-	świecz:candle|-ka
 świerk	noun m3	spruce	-	-	-
+świetlik	noun m2	firefly, glow-worm	światło	-	świetl:light|-ik
 świetlny	adj	light (signal, year), of light	światło	-	-
 świetnie	adv	excellently, very well; great	świetny	-	-
 świetność	noun f	splendour	świetny	-	-
@@ -7925,7 +7942,7 @@ szyszka	noun f	cone (of a pine)	-	-	-
 świr	noun m1	nutter, weirdo (slang)	-	-	-
 świt	noun m3	dawn, daybreak	-	-	-
 tabela	noun f	table (of data), chart	-	-	-
-tabelka	noun f	little table, box (to fill in)	tabela	-	-
+tabelka	noun f	small table (of figures), grid	tabela	-	-
 tablet	noun m3	tablet (the computer)	-	-	-
 tabletka	noun f	tablet, pill	-	-	-
 tablica	noun f	board, blackboard; number plate	-	-	-
@@ -8570,6 +8587,7 @@ uważnie	adv	carefully, attentively	uważny	-	-
 uważny	adj	attentive, careful	uwaga	-	-
 uwielbiać	verb ipf	to adore, to love	wielbić	-	:(faded)
 uwieńczyć	verb pf	to crown, to top off	wieńczyć	wieńczyć	-
+uwierać	verb ipf	to pinch (of shoes), to chafe	-	-	-
 uwierzyć	verb pf	to believe, to come to believe	wierzyć	wierzyć	-
 uwolnić	verb pf	to free, to release	wolny	uwalniać	u-:make|woln:free|-ić
 uwzględniać	verb ipf	to take into account, to allow for	uwzględnić	uwzględnić	-
@@ -9036,7 +9054,9 @@ wściekać	verb ipf	(się) to get furious	wściec	wściec	-
 wściekle	adv	furiously; terribly	wściekły	-	-
 wściekłość	noun f	fury	wściekły	-	-
 wściekły	adj	furious, mad; rabid	wściec	-	-
+wtapiać	verb ipf	to melt into; (się) to blend in	wtopić	wtopić	w-:in|tapi:melt|-ać
 wtem	adv	suddenly, all at once (literary)	-	-	-
+wtopić	verb pf	to melt into; (się) to blend in	topić	wtapiać	w-:in|top:melt|-ić
 wtórny	adj	secondary; unoriginal	-	-	-
 wtrącać	verb ipf	to throw in (a remark); (się) to interfere	wtrącić	wtrącić	:in
 wtrącić	verb pf	to throw in (a remark); (się) to interfere	trącić	wtrącać	:in
@@ -9189,7 +9209,7 @@ wykwalifikowany	adj	qualified, skilled	-	-	-
 wylatywać	verb ipf	to fly out, take off	latać	wylecieć	:out
 wylądować	verb pf	to land; to end up (somewhere)	lądować	lądować	-
 wylecieć	verb pf	to fly out, take off; to get fired (informal)	lecieć	wylatywać	:out
-wyleczyć	verb pf	to cure, to heal	leczyć	leczyć	-
+wyleczyć	verb pf	to cure, to heal; (się) to get well, to be cured (of: z)	leczyć	leczyć	-
 wyleźć	verb pf	to climb out, crawl out (informal)	leźć	wyłazić	:out
 wylosować	verb pf	to draw (lots), pick at random	losować	losować	wy-|los:lot|-ować
 wylot	noun m3	departure (by air); outlet, end (of a street)	wylecieć	-	-
@@ -9247,6 +9267,8 @@ wypalać	verb ipf	to burn out; to smoke; to fire (a gun)	wypalić	wypalić	wy-|p
 wypalić	verb pf	to burn out; to smoke; to fire (a gun)	palić	wypalać	wy-|palić:burn
 wypełniać	verb ipf	to fill, to fill in; to fulfil	wypełnić	wypełnić	-
 wypełnić	verb pf	to fill, to fill in; to fulfil	pełny	wypełniać	:to the end
+wypędzać	verb ipf	to drive out, to expel	wypędzić	wypędzić	:out
+wypędzić	verb pf	to drive out, to expel	pędzić	wypędzać	:out
 wypierać	verb ipf	to oust; (się) to deny, disown	-	wyprzeć	:out
 wypierdalać	verb ipf	(wypierdalaj!) get the fuck out! (vulgar)	-	-	-
 wypijać	verb ipf	to drink up	pić	wypić	:to the end
@@ -9465,6 +9487,7 @@ zabójstwo	noun n	murder, killing, homicide	zabójca	-	-
 zabór	noun m3	annexation; the part of Poland taken by Russia, Prussia or Austria (1772–1918)	-	-	-
 zabraknąć	verb pf	to run out, to be missing	braknąć	brakować	-
 zabraniać	verb ipf	to forbid, to ban	zabronić	zabronić	-
+zabrnąć	verb pf	to get (too) deep into, to get stuck (in: w)	brnąć	-	:to a place
 zabronić	verb pf	to forbid, to ban	bronić	zabraniać	:shut
 Zabrze	noun n	Zabrze (a city in Silesia)	-	-	-
 zabrzmieć	verb pf	to sound, to ring out	brzmieć	brzmieć	:starting

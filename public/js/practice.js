@@ -150,9 +150,13 @@ const Practice = (() => {
 
   /* ── Choices and stamps ── */
 
+  // Drawn once a card, so that the ladder can say how many there will be.
+  const choicesOf = card => (card.choices === undefined ? (card.choices = PL.optionsFor(card.it)) : card.choices);
+  const NUMBER = { 2: 'two', 3: 'three', 4: 'four' };
+
   function drawChoices() {
     if (cur.opts) return true;
-    cur.opts = PL.optionsFor(cur.it);
+    cur.opts = choicesOf(cur);
     if (!cur.opts) return false;
     const polish = cur.it.fmt === 'type' || cur.it.type === 'respond' || cur.it.type === 'cloze';
     $('picks').className = 'picks';
@@ -428,7 +432,7 @@ const Practice = (() => {
       kind && ['table', 'Table', tableIs(it, kind)],
       (it.type === 'why' || it.type === 'sense') && ['tr', 'Translation', 'what the sentence says'],
       it.kin && ['tr', 'Meaning', 'what the Polish word means'],
-      it.fmt === 'type' && ['choices', 'Choices', 'pick one of four'],
+      it.fmt === 'type' && (it.type === 'stamp' || choicesOf(cur)) && ['choices', 'Choices', `pick one of ${it.type === 'stamp' ? 'four' : NUMBER[choicesOf(cur).length]}`],
       ['answer', 'Answer', 'counts as a miss'],
     ].filter(Boolean);
   }
