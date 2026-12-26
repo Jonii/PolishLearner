@@ -137,6 +137,18 @@ PL.items('SIE:feel', [
   ['wzruszyć', 'Na tym filmie {wzruszyłam się} do łez.', 'That film moved me to tears. (a woman)'],
   ['uspokoić', '{Uspokój się}!', 'Calm down!'],
   ['zdziwić', 'Szef {się zdziwił}, kiedy zadzwoniłam.', 'The boss was surprised when I rang.'],
+  ['stresować', 'Niepotrzebnie {się stresujesz}, masz jeszcze czas.', 'You’re getting stressed for nothing, you still have time.'],
+  ['wkurzać', '{Wkurzam się}, kiedy on się tak popisuje.', 'I get mad when he shows off like that. (casual)'],
+  ['przerazić', 'Mama {przeraziła się|się przeraziła}, kiedy zobaczyła rachunek.', 'Mum was horrified when she saw the bill.'],
+  ['obrażać', 'Od razu {się obrażasz}, a ja tylko żartowałem.', 'You take offence straight away, and I was only joking. (to a friend)'],
+  ['przejmować', 'Nie {przejmuj się} tym, co gadają ludzie.', 'Don’t worry about what people say. (to a friend)'],
+  ['bawić', 'Dobrze {się bawiliście|bawiliście się} na weselu?', 'Did you have a good time at the wedding? (to a couple, your friends)'],
+  ['zachwycać', 'Goście {zachwycali się|się zachwycali} twoim ciastem.', 'The guests were raving about your cake.'],
+  ['rozczarować', 'Trochę {się rozczarowałam|rozczarowałam się} tym hotelem.', 'I was a bit disappointed with this hotel. (a woman speaking)'],
+  ['krępować', 'Nie {krępuj się}, weź jeszcze kawałek.', 'Don’t be shy, have another piece.'],
+  ['relaksować', 'Dziwne, ale {relaksuję się|się relaksuję}, gdy zmywam naczynia.', 'It’s odd, but I relax when I’m washing the dishes.'],
+  ['irytować', 'Tata {irytuje się|się irytuje}, gdy komentuję mecz.', 'Dad gets irritated when I comment on the match.'],
+  ['niepokoić', 'Rodzice {niepokoją się|się niepokoją}, że z nikim się nie przyjaźnię.', 'My parents are worried that I’m not friends with anybody.'],
 ]);
 
 /* ══ It just happens ══ */
@@ -157,6 +169,18 @@ PL.items('SIE:itself', [
   ['obudzić', '{Obudziłam się} o szóstej.', 'I woke up at six. (a woman)', { n: '*obudzić* is to wake somebody else.' }],
   ['rozlać', 'Kawa {rozlała się} po całym stole.', 'The coffee has spilled all over the table.'],
   ['zacząć', 'Wojna {zaczęła się} we wrześniu.', 'The war began in September.'],
+  ['rozładować', 'Nie dzwoniłam, bo telefon mi {się rozładował}.', 'I didn’t call because my phone died.'],
+  ['wlewać', 'Ratunku, woda {wlewa się|się wlewa} do piwnicy!', 'Help, water’s pouring into the cellar!'],
+  ['rozciągać', 'Ten sweter {rozciąga się|się rozciąga} w praniu.', 'This jumper stretches in the wash.'],
+  ['zaciąć', 'Zamek {się zaciął|zaciął się}, nie mogę wyjść!', 'The lock has jammed, I can’t get out!'],
+  ['przeciągnąć', 'Zebranie {przeciągnęło się|się przeciągnęło} o godzinę.', 'The meeting ran over by an hour.'],
+  ['uruchomić', 'Alarm {uruchomił się|się uruchomił} w środku nocy.', 'The alarm went off in the middle of the night.'],
+  ['urwać', 'Guzik mi {się urwał}, masz igłę?', 'My button’s come off, have you got a needle?'],
+  ['toczyć', 'Życie {toczy się|się toczy} dalej.', 'Life goes on.'],
+  ['ściemniać', '{Ściemnia się}, włącz światła!', 'It’s getting dark, put the headlights on!'],
+  ['ujawnić', 'Choroba {ujawniła się|się ujawniła} dopiero po latach.', 'The illness only showed itself years later.'],
+  ['przeziębić', 'Chyba {się przeziębiłam}, boli mnie gardło.', 'I think I’ve caught a cold, my throat hurts. (a woman speaking)'],
+  ['powtórzyć', 'Boję się, że to {się powtórzy}.', 'I’m afraid it will happen again.'],
 ]);
 
 /* ══ Each other ══ */
@@ -178,6 +202,17 @@ PL.items('SIE:each', [
   ['umówić', '{Umówmy się} na piątek.', 'Let’s arrange to meet on Friday.'],
   ['przywitać', 'Wszyscy {przywitali się} i usiedli.', 'They all greeted each other and sat down.'],
   ['pogodzić', 'Dzieci już {się pogodziły}.', 'The children have already made up.'],
+  ['pobierać', '{Pobieramy się} w czerwcu!', 'We’re getting married in June!'],
+  ['kopać', 'Czemu {się kopiecie|kopiecie się} pod stołem?', 'Why are you kicking each other under the table? (to children)'],
+  ['minąć', '{Minęliśmy się|Minęłyśmy się} na schodach.', 'We passed each other on the stairs.'],
+  ['zdzwonić', 'Nie usuwaj mojego numeru, jeszcze {się zdzwonimy}.', 'Don’t delete my number, we’ll be calling each other.'],
+  ['nienawidzić', 'Te dwa koty {się nienawidzą|nienawidzą się}.', 'These two cats hate each other.'],
+  ['krytykować', 'W naszym zespole nie {krytykujemy się} przy klientach.', 'In our team we don’t criticise each other in front of clients.'],
+  ['szukać', '{Szukaliśmy się|Szukałyśmy się} po całym dworcu.', 'We were looking for each other all over the station.'],
+  ['blokować', 'Na parkingu auta {blokują się|się blokują} nawzajem.', 'The cars in the car park are blocking each other.'],
+  ['widywać', '{Widujemy się} tylko na pogrzebach.', 'We only see each other at funerals.'],
+  ['spotkać', '{Spotkajmy się} i zaplanujmy wakacje.', 'Let’s meet and plan the holidays.'],
+  ['pokłócić', 'Znowu {pokłóciłem się|się pokłóciłem} z szefem.', 'I’ve quarrelled with my boss again. (a man speaking)'],
 ]);
 
 /* ══ People in general ══ */
@@ -198,6 +233,18 @@ PL.items('SIE:one', [
   ['spać', 'Dobrze ci {się spało}?', 'Did you sleep well?', { why: false, sie: 'it went', n: '“Did it sleep well to you?” The sleeper is in the dative, and nobody is the subject.' }],
   ['zdejmować', 'W polskim domu {zdejmuje się} buty.', 'In a Polish home you take your shoes off. (people in general)'],
   ['czekać', 'Długo {się czeka} na wizytę?', 'Is there a long wait for an appointment?'],
+  ['prać', 'W jakiej temperaturze {pierze} się wełnę?', 'At what temperature do you wash wool? (people in general)'],
+  ['żyć', 'Raz się {żyje}!', 'You only live once!'],
+  ['łapać', 'Gdzie się tu {łapie} taksówkę?', 'Where do you catch a taxi around here? (people in general)'],
+  ['rozmawiać', 'Świetnie mi się z tobą {rozmawia}.', 'I really enjoy talking to you.'],
+  ['malować', 'Najpierw {maluje} się sufit, potem ściany.', 'First you paint the ceiling, then the walls. (people in general)'],
+  ['stać', 'Za komuny godzinami {stało} się w kolejkach.', 'Under communism people stood in queues for hours.'],
+  ['obiecywać', 'Łatwo się {obiecuje}, trudniej dotrzymać słowa.', 'It’s easy to make promises, harder to keep your word.'],
+  ['jechać', 'Jak wam się {jechało}?', 'How was your journey? (to several people)'],
+  ['przekraczać', 'Na tej drodze często {przekracza} się prędkość.', 'People often break the speed limit on this road.'],
+  ['okłamywać', 'Przyjaciół się nie {okłamuje}.', 'You don’t lie to your friends. (people in general)'],
+  ['reagować', 'Jak się {reaguje} na taką wiadomość?', 'How do you react to news like that? (people in general)'],
+  ['czytać', 'Tę książkę naprawdę dobrze się {czyta}.', 'This book is a really good read.'],
 ]);
 
 /* ══ Somebody did it ══ */

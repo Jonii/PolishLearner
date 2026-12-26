@@ -113,6 +113,18 @@ PL.items('PRES:byc-miec', [
   ['mieć', '{Macie} czas w sobotę?', 'Do you (all) have time on Saturday?'],
   ['mieć', 'Moja siostra {ma} trzy lata.', 'My sister is three years old.'],
   ['być', 'To {jest} mój pokój.', 'This is my room.'],
+  ['mieć', '{Masz} chwilę? Muszę ci coś powiedzieć.', 'Have you got a moment? I need to tell you something. (to a friend)'],
+  ['być', 'Przepraszam, nie {jestem} stąd.', 'Sorry, I’m not from around here.'],
+  ['być', 'Twoje klucze {są} w lodówce.', 'Your keys are in the fridge.'],
+  ['mieć', 'Za dziesięć minut {mamy} pociąg!', 'We’ve got a train in ten minutes!'],
+  ['być', 'Dlaczego {jesteś} na mnie zła?', 'Why are you angry with me? (to a woman)'],
+  ['mieć', 'Sąsiedzi znowu {mają} remont.', 'The neighbours are having renovation work done again.'],
+  ['być', 'Kto {jest} ostatni w kolejce?', 'Who’s last in the queue?'],
+  ['mieć', 'Nie {mam} dziś na to siły.', 'I haven’t got the energy for this today.'],
+  ['być', 'Od dawna {jesteście} małżeństwem?', 'Have you been married long? (to a couple)'],
+  ['mieć', 'Ona zawsze {ma} jakąś wymówkę.', 'She always has some excuse.'],
+  ['być', 'Spokojnie, {jesteśmy} już prawie na miejscu.', 'Relax, we’re almost there.'],
+  ['mieć', 'Co {macie} dzisiaj na obiad?', 'What are you having for lunch today? (to a family)'],
 ]);
 
 PL.items('PRES:am', [
@@ -127,6 +139,18 @@ PL.items('PRES:am', [
   ['oglądać', 'Dzieci {oglądają} bajkę.', 'The children are watching a cartoon.'],
   ['wracać', 'O której {wracasz} do domu?', 'What time do you get home?'],
   ['zaczynać', 'Lekcja {zaczyna} się o ósmej.', 'The lesson starts at eight.'],
+  ['zamawiać', 'Co {zamawiamy}? Umieram z głodu.', 'What are we ordering? I’m starving.'],
+  ['trzymać', '{Trzymam} za ciebie kciuki!', 'I’m keeping my fingers crossed for you!'],
+  ['nastawiać', 'Na którą {nastawiasz} budzik?', 'What time are you setting the alarm for? (to a friend)'],
+  ['przypadać', 'W tym roku moje urodziny {przypadają} w niedzielę.', 'This year my birthday falls on a Sunday.'],
+  ['wołać', 'Chodź szybko, mama cię {woła}!', 'Come quickly, Mum’s calling you!'],
+  ['zażywać', 'Jakie leki pani {zażywa}?', 'What medicines do you take? (politely, to a woman)'],
+  ['pamiętać', '{Pamiętacie} naszą panią od polskiego?', 'Do you (all) remember our Polish teacher?'],
+  ['podsyłać', '{Podsyłam} ci link do tej piosenki.', 'I’m sending you the link to that song.'],
+  ['zapominać', 'Ciągle {zapominasz} o rachunkach!', 'You keep forgetting about the bills! (to your husband)'],
+  ['zapadać', 'W grudniu zmrok {zapada} już o czwartej.', 'In December it gets dark as early as four.'],
+  ['szukać', 'Czego my tu właściwie {szukamy}?', 'What are we actually looking for here?'],
+  ['spotykać', 'Ola i Bartek {spotykają} się już od maja.', 'Ola and Bartek have been seeing each other since May.'],
 ]);
 
 PL.items('PRES:uje', [
@@ -140,6 +164,18 @@ PL.items('PRES:uje', [
   ['interesować', 'Czym się {interesujesz}?', 'What are you interested in?'],
   ['budować', 'Sąsiedzi {budują} nowy dom.', 'The neighbours are building a new house.'],
   ['pokazywać', 'Przewodnik {pokazuje} nam stare miasto.', 'The guide is showing us the old town.'],
+  ['rysować', 'Synek znowu {rysuje} po ścianach.', 'My little boy is drawing on the walls again.'],
+  ['kosztować', 'Ile {kosztują} te pomidory?', 'How much are these tomatoes?'],
+  ['próbować', '{Próbuję} się do ciebie dodzwonić od rana!', 'I’ve been trying to get through to you since this morning!'],
+  ['wypisywać', 'Jakie bzdury oni {wypisują} w komentarzach!', 'What nonsense they write in the comments!'],
+  ['wynajmować', '{Wynajmujemy} małe mieszkanie w centrum.', 'We rent a small flat in the centre.'],
+  ['żartować', 'Chyba sobie {żartujesz}!', 'You must be joking! (to a friend)'],
+  ['występować', 'Nasz zespół {występuje} dziś w Łodzi.', 'Our band is performing in Łódź today.'],
+  ['okazywać', 'Dlaczego nigdy nie {okazujesz} uczuć?', 'Why do you never show your feelings? (to a friend)'],
+  ['planować', 'Co {planujecie} na sylwestra?', 'What are you (all) planning for New Year’s Eve?'],
+  ['zapisywać', 'Wszystko {zapisuję}, bo mam słabą pamięć.', 'I write everything down because I have a bad memory.'],
+  ['brakować', '{Brakuje} nam jeszcze dwóch krzeseł.', 'We’re still two chairs short.'],
+  ['hamować', 'Trzymaj się mocno, {hamujemy}!', 'Hold on tight, we’re braking!'],
 ]);
 
 PL.items('PRES:isz', [
@@ -154,6 +190,18 @@ PL.items('PRES:isz', [
   ['tańczyć', 'Ona pięknie {tańczy}.', 'She dances beautifully.'],
   ['dzwonić', 'Kto {dzwoni}?', 'Who’s calling?'],
   ['mówić', 'Moi dziadkowie {mówią} tylko po polsku.', 'My grandparents only speak Polish.'],
+  ['słodzić', 'Dziękuję, nie {słodzę}.', 'Thanks, I don’t take sugar.'],
+  ['siedzieć', 'Czemu {siedzicie} po ciemku?', 'Why are you all sitting in the dark?'],
+  ['rodzić', 'Siostra właśnie {rodzi}, jadę do szpitala!', 'My sister is giving birth right now, I’m on my way to the hospital!'],
+  ['płacić', 'Dzisiaj ja {płacę}!', 'Today I’m paying!'],
+  ['czyścić', 'Raz w miesiącu {czyszczę} piekarnik.', 'I clean the oven once a month.'],
+  ['wierzyć', 'Dlaczego mi nie {wierzysz}?', 'Why don’t you believe me? (to a friend)'],
+  ['donosić', 'Media {donoszą} o kolejnym strajku.', 'The media are reporting another strike.'],
+  ['cieszyć', 'Bardzo się {cieszymy}, że przyjechałaś.', 'We’re so glad you’ve come. (to a woman)'],
+  ['wodzić', 'Ona {wodzi} cię za nos!', 'She’s leading you by the nose!'],
+  ['jeździć', 'W weekendy {jeździmy} na działkę.', 'At weekends we go to our allotment.'],
+  ['boleć', 'Od wczoraj {bolą} mnie nogi.', 'My legs have been hurting since yesterday.'],
+  ['milczeć', 'Musimy to omówić, a ty {milczysz}.', 'We need to discuss this, and you’re saying nothing. (to a friend)'],
 ]);
 
 PL.items('PRES:modal', [
@@ -167,6 +215,18 @@ PL.items('PRES:modal', [
   ['móc', '{Możesz} mi pomóc?', 'Can you help me?'],
   ['chcieć', 'Oni nie {chcą} czekać.', 'They don’t want to wait.'],
   ['musieć', 'Czy {musisz} pracować w weekend?', 'Do you have to work at the weekend?'],
+  ['móc', 'Czy {może} pani pokroić ten chleb?', 'Can you slice this bread, please? (to a woman in a shop)'],
+  ['woleć', 'Mój mąż {woli} sam piec ciasta.', 'My husband prefers to bake cakes himself.'],
+  ['musieć', 'Sami {musicie} o tym zdecydować.', 'You have to decide that yourselves.'],
+  ['chcieć', 'Jak {chcecie} nazwać córkę?', 'What do you want to call your daughter? (to a couple, your friends)'],
+  ['chcieć', 'Dziękuję, {chcę} się tylko rozejrzeć.', 'Thank you, I just want to look around.'],
+  ['móc', 'Nie {możemy} sobie pozwolić na nowy samochód.', 'We can’t afford a new car.'],
+  ['musieć', 'Dlaczego zawsze {musisz} go bronić?', 'Why do you always have to defend him? (to a friend)'],
+  ['woleć', '{Wolisz} prowadzić czy czytać mapę?', 'Do you prefer to drive or to read the map? (to a friend)'],
+  ['chcieć', 'Nikt nie {chce} siedzieć obok szefa.', 'Nobody wants to sit next to the boss.'],
+  ['móc', 'Nie {mogą} nam tego zabronić!', 'They can’t forbid us to do that!'],
+  ['musieć', '{Musimy} wyjść wcześniej, bo będą korki.', 'We have to leave earlier, because there’ll be traffic jams.'],
+  ['woleć', 'Nastolatki {wolą} pisać niż dzwonić.', 'Teenagers would rather text than call.'],
 ]);
 
 PL.items('PRES:esz', [
@@ -182,6 +242,18 @@ PL.items('PRES:esz', [
   ['pić', 'Polacy {piją} dużo herbaty.', 'Poles drink a lot of tea.'],
   ['nieść', 'Co {niesiesz} w tej torbie?', 'What are you carrying in that bag?'],
   ['żyć', 'Jak {żyjesz}?', 'How’s life?', { n: 'Literally “how do you live?”, a casual greeting.' }],
+  ['chudnąć', 'Jak ty to robisz, że ciągle {chudniesz}?', 'How do you manage to keep losing weight?'],
+  ['łysieć', 'Mój brat ma trzydzieści lat i już {łysieje}.', 'My brother is thirty and already going bald.'],
+  ['starzeć', 'Chyba się {starzeję}, zasypiam o dziewiątej.', 'I must be getting old, I fall asleep at nine.'],
+  ['kłamać', 'Nie dam się nabrać, znowu {kłamiesz}!', 'You won’t fool me, you’re lying again! (to a friend)'],
+  ['płynąć', 'Prom już odpłynął, {płyniecie} następnym?', 'The ferry has already left, are you taking the next one? (to several people)'],
+  ['żyć', 'Od miesiąca {żyjemy} na walizkach.', 'We’ve been living out of suitcases for a month.'],
+  ['prać', 'Jego matka nadal {pierze} mu skarpetki.', 'His mother still washes his socks for him.'],
+  ['chrapać', 'Podobno strasznie {chrapię}.', 'Apparently I snore terribly.'],
+  ['wieźć', 'Kto was {wiezie} na lotnisko?', 'Who’s driving you to the airport?'],
+  ['skakać', 'Dzieci {skaczą} po kanapie, zrób coś!', 'The kids are jumping on the sofa, do something!'],
+  ['rosnąć', 'Ale ty szybko {rośniesz}!', 'You’re growing so fast! (to a child)'],
+  ['bić', 'Serce {bije} mi jak szalone!', 'My heart is beating like mad!'],
 ]);
 
 PL.items('PRES:em', [
@@ -194,6 +266,17 @@ PL.items('PRES:em', [
   ['rozumieć', 'Dzieci dobrze {rozumieją} po polsku.', 'The children understand Polish well.'],
   ['umieć', 'Mój syn już {umie} czytać.', 'My son can already read.'],
   ['jeść', 'Wieczorem nic nie {jemy}.', 'We don’t eat anything in the evening.'],
+  ['zapowiedzieć', 'Kto {zapowie} następną piosenkę?', 'Who’s going to announce the next song?'],
+  ['zapowiedzieć', 'Zaraz {zapowiedzą} nasz pociąg, nie panikuj.', 'They’ll announce our train any moment now, don’t panic.'],
+  ['powiedzieć', '{Powiesz} jej prawdę czy ja mam to zrobić?', 'Will you tell her the truth, or should I do it? (to a friend)'],
+  ['wiedzieć', 'Rodzice już wszystko {wiedzą}.', 'Our parents already know everything.'],
+  ['jeść', 'Nie {jem|jadłem|jadłam} mięsa od dziesięciu lat.', 'I haven’t eaten meat for ten years.', { n: 'It is still so, and then *od* + a time goes well with the present.' }],
+  ['jeść', '{Jecie} z nami czy już po kolacji?', 'Are you (all) eating with us, or have you already had dinner?'],
+  ['umieć', 'Oni po prostu nie {umieją} przegrywać.', 'They just don’t know how to lose.'],
+  ['umieć', 'Bez instrukcji nie {umiemy} tego złożyć.', 'We can’t put this together without the instructions.'],
+  ['rozumieć', '{Rozumiecie} coś z tej umowy?', 'Do you (all) understand any of this contract?'],
+  ['rozumieć', 'Ona mnie zupełnie nie {rozumie}.', 'She doesn’t understand me at all.'],
+  ['opowiedzieć', 'Jutro {opowiem} ci, jak było.', 'I’ll tell you tomorrow how it was.'],
 ]);
 
 PL.items('PRES:aje', [
@@ -204,6 +287,18 @@ PL.items('PRES:aje', [
   ['sprzedawać', 'Ten sklep {sprzedaje} tylko polskie produkty.', 'This shop sells only Polish products.'],
   ['dawać', '{Dajemy} sobie prezenty na święta.', 'We give each other presents at Christmas.'],
   ['sprzedawać', 'Co {sprzedajecie} na targu?', 'What are you (all) selling at the market?'],
+  ['stawać', 'Dlaczego {stajemy}? To nie nasza stacja.', 'Why are we stopping? This isn’t our station.'],
+  ['poznawać', 'Nie {poznajesz} mnie?', 'Don’t you recognise me? (to a friend)'],
+  ['zdawać', 'Jutro {zdaję} egzamin na prawo jazdy.', 'I’m taking my driving test tomorrow.'],
+  ['rozdawać', 'Przed sklepem {rozdają} darmowe próbki.', 'They’re giving out free samples outside the shop.'],
+  ['udawać', 'On tylko {udaje}, że śpi.', 'He’s only pretending to be asleep.'],
+  ['zostawać', '{Zostajecie} na kolację?', 'Are you staying for dinner? (to a couple)'],
+  ['powstawać', 'Obok nas {powstaje} nowe osiedle.', 'A new housing estate is going up next to us.'],
+  ['wydawać', 'Na co ty {wydajesz} tyle pieniędzy?', 'What do you spend so much money on? (to a friend)'],
+  ['przyznawać', '{Przyznaję}, to był mój błąd.', 'I admit it, that was my mistake.'],
+  ['wstawać', 'W soboty {wstajemy} dopiero koło południa.', 'On Saturdays we don’t get up until around noon.'],
+  ['zadawać', 'Dziennikarze ciągle {zadają} to samo pytanie.', 'The journalists keep asking the same question.'],
+  ['dostawać', 'Ile {dostajecie} za nadgodziny?', 'How much do you get for overtime? (to several colleagues)'],
 ]);
 
 PL.items('PRES:alt', [
@@ -217,6 +312,18 @@ PL.items('PRES:alt', [
   ['wozić', 'Codziennie {wożę} syna do szkoły.', 'I drive my son to school every day.'],
   ['płacić', 'Ile {płacą} za mieszkanie?', 'How much do they pay for the flat?'],
   ['jeździć', 'Latem {jeżdżą} nad morze.', 'In summer they go to the seaside.'],
+  ['schodzić', 'Zaczekaj na dole, już {schodzę}.', 'Wait downstairs, I’m just coming down.'],
+  ['rozwodzić', 'Podobno nasi sąsiedzi się {rozwodzą}.', 'Apparently our neighbours are getting divorced.'],
+  ['dochodzić', 'Skąd {dochodzą} te hałasy?', 'Where are those noises coming from?'],
+  ['obchodzić', 'Moi rodzice {obchodzą} dziś trzydziestą rocznicę ślubu.', 'My parents are celebrating their thirtieth wedding anniversary today.'],
+  ['rzucić', 'Kiedyś {rzucę} tę pracę i wyjadę.', 'One day I’ll quit this job and go away.'],
+  ['wyczyścić', 'Spokojnie, zaraz to {wyczyszczę}.', 'Don’t panic, I’ll clean it up in a second.'],
+  ['mieścić', 'Nie {mieszczę} się w stare dżinsy.', 'I don’t fit into my old jeans.'],
+  ['kosić', 'Znowu {koszą} trawę o siódmej rano!', 'They’re mowing the grass at seven in the morning again!'],
+  ['grozić', 'Kolejarze {grożą} strajkiem w święta.', 'The railway workers are threatening to strike over the holidays.'],
+  ['tracić', 'Tylko {tracę} z tobą czas!', 'I’m just wasting my time with you!'],
+  ['wisieć', 'Twoje koszule {wiszą} w szafie.', 'Your shirts are hanging in the wardrobe.'],
+  ['lecieć', 'Dobra, {lecę}, bo ucieknie mi autobus.', 'Right, I’m off, or I’ll miss the bus.'],
 ]);
 
 PL.items('PAST:sg', [
@@ -231,6 +338,18 @@ PL.items('PAST:sg', [
   ['spać', 'Dobrze {spałeś}?', 'Did you sleep well? (to a man)'],
   ['dzwonić', 'Ktoś do ciebie {dzwonił}.', 'Someone called you.'],
   ['być', 'Wczoraj {byłam} u lekarza.', 'Yesterday I (f.) was at the doctor’s.'],
+  ['przerwać', 'Przepraszam, że ci {przerwałem}.', 'Sorry for interrupting you. (a man speaking)'],
+  ['wydarzyć', 'Co się tu właściwie {wydarzyło}?', 'What actually happened here?'],
+  ['zostawić', 'Chyba {zostawiłam} u ciebie ładowarkę.', 'I think I left my charger at your place. (a woman speaking)'],
+  ['zdobyć', 'Jak {zdobyłeś} jej numer?', 'How did you get her number? (to a man)'],
+  ['pozwalać', 'Tata na wszystko nam {pozwalał}.', 'Dad used to let us do anything.'],
+  ['tłumaczyć', 'Sto razy ci to {tłumaczyłam}!', 'I’ve explained this to you a hundred times! (a woman speaking)'],
+  ['odjechać', 'Pociąg {odjechał} mi sprzed nosa.', 'The train left right from under my nose.'],
+  ['przekonać', 'No dobrze, {przekonałaś} mnie.', 'All right, you’ve convinced me. (to a woman)'],
+  ['świecić', 'Przez cały weekend {świeciło} słońce.', 'The sun shone all weekend.'],
+  ['nauczyć', 'Ciocia {nauczyła} mnie grać w pokera.', 'My aunt taught me to play poker.'],
+  ['zaparkować', 'Nie pamiętam, gdzie {zaparkowałem}.', 'I can’t remember where I parked. (a man speaking)'],
+  ['wykorzystać', 'Ona cię tylko {wykorzystała}.', 'She just used you.'],
 ]);
 
 PL.items('PAST:pl', [
@@ -245,6 +364,18 @@ PL.items('PAST:pl', [
   ['śpiewać', 'Studenci {śpiewali} polskie piosenki.', 'The students sang Polish songs.'],
   ['pracować', 'Anna i Marek {pracowali} razem.', 'Anna and Marek worked together.', { n: 'One man in the group is enough for the virile *-li*.' }],
   ['być', 'Moja siostra i ja {byłyśmy} tam razem.', 'My sister and I (both women) were there together.'],
+  ['trafić', 'Jak tu {trafiliście} bez mapy?', 'How did you find your way here without a map? (to a mixed group)'],
+  ['namawiać', 'Koleżanki długo mnie {namawiały} na ten wyjazd.', 'My friends spent ages trying to talk me into this trip. (the friends are women)'],
+  ['polecać', 'Wszyscy {polecali} nam tę restaurację.', 'Everyone recommended this restaurant to us.'],
+  ['pojawiać', 'W nocy w ogrodzie {pojawiały} się dziki.', 'At night wild boars would turn up in the garden.'],
+  ['poczuć', 'Nagle {poczuliśmy} zapach gazu.', 'Suddenly we smelt gas. (a mixed group)'],
+  ['traktować', 'Teściowie zawsze {traktowali} mnie jak córkę.', 'My parents-in-law always treated me like a daughter.'],
+  ['oczekiwać', 'Nie tego {oczekiwałyśmy}.', 'That’s not what we were expecting. (two women speaking)'],
+  ['jeść', 'Dzieci jeszcze nic nie {jadły}.', 'The children haven’t eaten anything yet.'],
+  ['wrócić', 'O której {wróciłyście} wczoraj do domu?', 'What time did you get home last night? (to two daughters)'],
+  ['zgubić', 'Gdzieś mi się {zgubiły} kluczyki.', 'I’ve lost my car keys somewhere.'],
+  ['zdążyć', 'Ledwo {zdążyliśmy} na ostatni pociąg.', 'We only just caught the last train. (a man and a woman)'],
+  ['kłócić', 'Znowu się {kłóciliście}?', 'Have you been arguing again? (to a man and a woman)'],
 ]);
 
 PL.items('PAST:e-a', [
@@ -258,6 +389,18 @@ PL.items('PAST:e-a', [
   ['wiedzieć', 'Nie {wiedziałam}!', 'I (f.) didn’t know!'],
   ['rozumieć', 'Nie {rozumieli}, co mówię.', 'They (m. / mixed) didn’t understand what I was saying.'],
   ['umieć', 'Kiedyś {umiałem} grać na gitarze.', 'I (m.) used to be able to play the guitar.'],
+  ['milczeć', 'Nikt jej nie poparł, wszyscy {milczeli}.', 'Nobody backed her up, everyone kept silent.'],
+  ['musieć', '{Musiałam} usunąć połowę zdjęć z telefonu.', 'I had to delete half the photos from my phone. (a woman speaking)'],
+  ['siedzieć', 'Całą noc {siedział} przy chorym synku.', 'He sat up all night with his sick little son.'],
+  ['lecieć', '{Leciałeś} już kiedyś samolotem?', 'Have you ever flown before? (to a man)'],
+  ['krzyczeć', 'Przegrywaliśmy, ale kibice {krzyczeli} do końca.', 'We were losing, but the fans kept shouting to the end.'],
+  ['słyszeć', 'Nie {słyszałyśmy}, jak wchodziłeś.', 'We didn’t hear you come in. (women speaking)'],
+  ['woleć', 'Dzieci {wolały} zostać u babci.', 'The children preferred to stay at Grandma’s.'],
+  ['umieć', 'Moja córka długo nie {umiała} wymawiać „r”.', 'For a long time my daughter couldn’t pronounce ‘r’.'],
+  ['obejrzeć', '{Obejrzeliśmy} cały serial w jeden weekend.', 'We watched the whole series in one weekend. (a man and a woman speaking)'],
+  ['wiedzieć', 'Dziewczyny nie {wiedziały}, że ktoś je nagrywa.', 'The girls didn’t know somebody was recording them.'],
+  ['chcieć', 'Wujek nigdy nie {chciał} służyć w wojsku.', 'My uncle never wanted to serve in the army.'],
+  ['powiedzieć', 'Dlaczego nic nie {powiedzieliście}?', 'Why didn’t you say anything? (to a man and a woman)'],
 ]);
 
 PL.items('PAST:irr', [
@@ -273,6 +416,18 @@ PL.items('PAST:irr', [
   ['iść', 'Studenci {szli} na zajęcia.', 'The students were walking to class.'],
   ['pomóc', 'Sąsiad {pomógł} nam przy przeprowadzce.', 'The neighbour helped us with the move.'],
   ['zacząć', 'Film {zaczął} się o ósmej.', 'The film started at eight.'],
+  ['dotrzeć', 'Moja paczka jeszcze nie {dotarła}.', 'My parcel hasn’t arrived yet.'],
+  ['wyjść', 'Omawialiśmy budżet, a on po prostu {wyszedł}.', 'We were discussing the budget and he just walked out.'],
+  ['ukraść', 'Ktoś {ukradł} mi portfel w metrze.', 'Somebody stole my wallet on the metro.'],
+  ['móc', 'Dlaczego nie {mogłaś} mi tego wyjaśnić wcześniej?', 'Why couldn’t you explain this to me earlier? (to a woman)'],
+  ['zjeść', 'Gościliśmy ich dwa dni i {zjedli} nam wszystko.', 'We had them to stay for two days and they ate everything we had.'],
+  ['pomóc', 'Córki {pomogły} mi pomalować pokój.', 'My daughters helped me paint the room.'],
+  ['zejść', 'Pogoda się pogorszyła, więc {zeszliśmy} z góry.', 'The weather got worse, so we came down the mountain. (a mixed group speaking)'],
+  ['pójść', '{Poszedłeś} beze mnie i nic nie powiedziałeś!', 'You went without me and didn’t say a thing! (to a man)'],
+  ['zacząć', 'W poniedziałek {zaczęłam} nową pracę.', 'I started a new job on Monday. (a woman speaking)'],
+  ['wziąć', 'To wy organizowałyście wyjazd i nie {wzięłyście} namiotu?', 'You were the ones who organised the trip, and you didn’t take a tent? (to several women)'],
+  ['przynieść', 'Kelnerka {przyniosła} nam nie to zamówienie.', 'The waitress brought us the wrong order.'],
+  ['znaleźć', 'Gdzie {znaleźliście} takie tanie bilety?', 'Where did you find such cheap tickets? (to a mixed group)'],
 ]);
 
 PL.items('FUT:bede', [
@@ -284,6 +439,18 @@ PL.items('FUT:bede', [
   ['być', 'Dzieci {będą} zadowolone.', 'The children will be pleased.'],
   ['być', 'Od jutra {będę} pracować w Krakowie.', 'From tomorrow I’ll be working in Kraków.'],
   ['być', 'Czy {będzie} pani na spotkaniu?', 'Will you be at the meeting? (to a woman, formally)'],
+  ['być', 'Nie {będę} ci wmawiać, że to łatwe.', 'I won’t try to make you believe it’s easy.'],
+  ['być', 'Kto teraz {będzie} zarządzać tym projektem?', 'Who’s going to manage this project now?'],
+  ['być', 'Zobaczysz, jeszcze {będziesz} mi dziękować!', 'You’ll see, you’ll be thanking me one day!'],
+  ['być', 'O której {będziecie} na miejscu?', 'What time will you be there? (to several people)'],
+  ['być', 'Zajęcia {będą} się odbywać w czwartki.', 'The classes will take place on Thursdays.'],
+  ['być', 'Sąsiedzi {będą} nas nienawidzić!', 'The neighbours are going to hate us!'],
+  ['być', 'W kwietniu {będziemy} siać marchewkę.', 'In April we’ll be sowing carrots.'],
+  ['być', 'Długo jeszcze {będziesz} siedzieć w łazience?', 'Are you going to be in the bathroom much longer? (to one person)'],
+  ['być', 'Za rok {będziemy} się z tego śmiać.', 'A year from now we’ll be laughing about this.'],
+  ['być', 'Czy to {będzie} bolało?', 'Is it going to hurt?'],
+  ['być', 'Jak się urządzimy, {będzie} parapetówka.', 'Once we’ve settled in, there’ll be a housewarming party.'],
+  ['być', '{Będę} za dziesięć minut, zamów mi kawę.', 'I’ll be there in ten minutes, order me a coffee.'],
 ]);
 
 PL.items('FUT:pf', [
@@ -299,6 +466,18 @@ PL.items('FUT:pf', [
   ['wziąć', '{Weźmiesz} mnie ze sobą?', 'Will you take me with you?'],
   ['zjeść', 'Co {zjecie} na obiad?', 'What will you (all) have for lunch?'],
   ['zacząć', 'Kiedy {zaczniemy}?', 'When shall we start?'],
+  ['uderzyć', 'Uważaj, bo się {uderzysz} w głowę!', 'Careful, or you’ll hit your head!'],
+  ['przyjechać', 'Pociąg {przyjedzie} z godzinnym opóźnieniem.', 'The train will arrive an hour late.'],
+  ['zwolnić', 'Szef cię {zwolni}, jeśli znowu się spóźnisz.', 'The boss will fire you if you’re late again.'],
+  ['zamówić', 'Umieram z głodu, {zamówisz} pizzę?', 'I’m starving, will you order a pizza? (to a friend)'],
+  ['wybaczyć', 'Nigdy ci tego nie {wybaczę}!', 'I’ll never forgive you for this!'],
+  ['ustalić', 'Szczegóły {ustalimy} jutro przez telefon.', 'We’ll settle the details tomorrow over the phone.'],
+  ['zasnąć', 'Dzieci {zasną} dopiero po bajce.', 'The children will only fall asleep after a story.'],
+  ['znaleźć', 'Nie trać czasu, sam to {znajdę}.', 'Don’t waste your time, I’ll find it myself. (a man speaking)'],
+  ['posprzątać', '{Posprzątacie} po sobie, prawda?', 'You’ll clean up after yourselves, won’t you? (to several friends)'],
+  ['zatrudnić', 'We wrześniu {zatrudnimy} dwie nowe osoby.', 'In September we’ll take on two new people.'],
+  ['popatrzeć', 'Usiądę na plaży i {popatrzę} na morze.', 'I’ll sit down on the beach and look at the sea.'],
+  ['odebrać', 'Rodzice {odbiorą} cię z lotniska.', 'My parents will pick you up from the airport.'],
 ]);
 
 PL.items('IMP:sg', [
@@ -320,6 +499,17 @@ PL.items('IMP:sg', [
   ['usiąść', '{Usiądź}, proszę.', 'Sit down, please.'],
   ['spać', '{Śpij} dobrze!', 'Sleep well!'],
   ['dać', '{Daj} mi chwilę.', 'Give me a moment.'],
+  ['wyobrazić', '{Wyobraź} sobie, że znowu odwołali lot!', 'Just imagine, they’ve cancelled the flight again! (to a friend)'],
+  ['zaskoczyć', 'No dobrze, {zaskocz} mnie.', 'All right then, surprise me. (to a friend)'],
+  ['decydować', '{Decyduj} się, bo zaraz zamykają!', 'Make up your mind, they’re about to close! (to a friend)'],
+  ['spełnić', '{Spełnij} obietnicę i zabierz mnie nad morze.', 'Keep your promise and take me to the seaside. (to a friend)'],
+  ['spędzić', '{Spędź} z nami święta, będzie wesoło.', 'Spend Christmas with us, it’ll be fun. (to a friend)'],
+  ['radzić', 'Skoro tak, to {radź} sobie sam.', 'In that case, sort it out yourself. (to a man)'],
+  ['przestać', '{Przestań} się ze mnie śmiać!', 'Stop laughing at me! (to a friend)'],
+  ['oddać', '{Oddaj} mi pilota, teraz moja kolej!', 'Give me back the remote, it’s my turn now! (to your brother)'],
+  ['włożyć', '{Włóż} czapkę, na dworze jest mróz.', 'Put your hat on, it’s freezing outside. (to a child)'],
+  ['wysłać', '{Wyślij} mi adres, zaraz wychodzę.', 'Send me the address, I’m just about to leave. (to a friend)'],
+  ['trzymać', '{Trzymaj} za mnie kciuki!', 'Keep your fingers crossed for me! (to a friend)'],
 ]);
 
 PL.items('IMP:pl', [
@@ -331,6 +521,18 @@ PL.items('IMP:pl', [
   ['mówić', 'Nie {mówcie} nikomu!', 'Don’t tell anyone (you all)!'],
   ['zacząć', '{Zacznijmy} od początku.', 'Let’s start from the beginning.'],
   ['pisać', '{Piszcie} do nas!', 'Write to us (you all)!'],
+  ['krzyczeć', 'Nie {krzyczcie}, dziecko śpi!', 'Don’t shout, the baby’s asleep! (to several people)'],
+  ['zamówić', '{Zamówmy} pizzę, nie chce mi się gotować.', 'Let’s order a pizza, I don’t feel like cooking.'],
+  ['zaufać', '{Zaufajcie} mi, znam tę drogę.', 'Trust me, I know this road. (to several people)'],
+  ['podpisywać', 'Nie {podpisujmy} jeszcze niczego, coś tu śmierdzi.', 'Let’s not sign anything yet, there’s something fishy here.'],
+  ['ruszyć', '{Ruszcie} się, bo zaraz zamkną sklep!', 'Get a move on, they’re about to close the shop! (to several people)'],
+  ['dać', '{Dajmy} mu jeszcze jedną szansę.', 'Let’s give him one more chance.'],
+  ['zniknąć', '{Zniknijcie} mi z oczu!', 'Get out of my sight! (to several people)'],
+  ['zgodzić', '{Zgódźmy} się, że to był zły pomysł.', 'Let’s agree that it was a bad idea.'],
+  ['iść', '{Idźcie} beze mnie, dogonię was.', 'Go without me, I’ll catch you up. (to several people)'],
+  ['zamieniać', 'Nie {zamieniajcie} mojej kuchni w śmietnik!', 'Don’t turn my kitchen into a rubbish dump! (to several people)'],
+  ['kłócić', 'Nie {kłóćmy} się o takie głupstwa.', 'Let’s not argue over such silly little things.'],
+  ['siadać', '{Siadajcie}, obiad na stole!', 'Sit down, lunch is on the table! (to several people)'],
 ]);
 
 PL.items('IMP:irr', [
@@ -340,6 +542,18 @@ PL.items('IMP:irr', [
   ['mieć', '{Miej} litość!', 'Have mercy!'],
   ['powiedzieć', '{Powiedz} prawdę!', 'Tell the truth!'],
   ['wstawać', '{Wstawaj}, już siódma!', 'Get up, it’s already seven!', { n: '*-awać* verbs keep *-wa-* in the imperative, although the present drops it: *wstaję → wstawaj!*' }],
+  ['być', 'Nie {bądź} śmieszny, niczego nie sugeruję.', 'Don’t be ridiculous, I’m not suggesting anything. (to a man)'],
+  ['zjeść', 'Najpierw {zjedz}, a potem oceniaj.', 'Eat it first, then judge. (to a friend)'],
+  ['oddawać', '{Oddawaj} moje skarpetki, złodzieju!', 'Give me back my socks, you thief! (to your brother)'],
+  ['mieć', '{Miej} trochę taktu i nie poruszaj tego tematu.', 'Have a little tact and don’t bring that subject up. (to a friend)'],
+  ['opowiedzieć', '{Opowiedz}, jak było na weselu!', 'Tell me what the wedding was like! (to a friend)'],
+  ['powiedzieć', 'Nie obmawiaj sąsiadki, {powiedz} jej to w oczy.', 'Don’t gossip about the neighbour, say it to her face.'],
+  ['wziąć', '{Weź} te tabletki, które poleciła farmaceutka.', 'Take those tablets the pharmacist recommended. (to a friend)'],
+  ['być', '{Bądźcie} ostrożni i nie odpływajcie za daleko!', 'Be careful and don’t swim out too far! (to several people)'],
+  ['udawać', 'Dobrze wiesz, o czym mówię, nie {udawaj}!', 'You know very well what I’m talking about, don’t pretend!'],
+  ['jeść', '{Jedzcie}, dzieci, bo zupa stygnie!', 'Eat up, children, the soup’s getting cold!'],
+  ['poddawać', 'Zostały tylko dwa pytania, nie {poddawaj} się!', 'There are only two questions left, don’t give up! (to a friend)'],
+  ['mieć', '{Miejmy} nadzieję, że nie będzie padać.', 'Let’s hope it doesn’t rain.'],
 ]);
 
 PL.items('IMP:polite', [
@@ -351,6 +565,18 @@ PL.items('IMP:polite', [
   ['przeczytać', 'Proszę {przeczytać} ten tekst.', 'Please read this text.'],
   ['pokazać', 'Proszę {pokazać} paszport.', 'Please show your passport.'],
   ['zapłacić', 'Proszę {zapłacić} przy kasie.', 'Please pay at the till.'],
+  ['zabierać', 'Proszę nie {zabierać} kubków z kuchni.', 'Please don’t take mugs out of the kitchen.'],
+  ['mylić', 'Proszę mnie nie {mylić} z bratem.', 'Please don’t confuse me with my brother.'],
+  ['odpisywać', 'Proszę nie {odpisywać} na tę wiadomość.', 'Please don’t reply to this message.'],
+  ['potwierdzać', 'Wizyty proszę {potwierdzać} dzień wcześniej.', 'Please confirm appointments a day in advance.'],
+  ['atakować', 'Proszę mnie nie {atakować}, ja tylko pytam.', 'Please don’t attack me, I’m only asking.'],
+  ['poinformować', 'W razie spóźnienia proszę {poinformować} sekretariat.', 'If you’re going to be late, please inform the office.'],
+  ['uratować', 'Panie doktorze, proszę {uratować} mojego kota!', 'Doctor, please save my cat!'],
+  ['oddychać', 'Teraz proszę nabrać powietrza i nie {oddychać}.', 'Now please breathe in and hold your breath. (at an X-ray)'],
+  ['zostawić', 'Po sygnale proszę {zostawić} wiadomość.', 'Please leave a message after the tone.'],
+  ['trzymać', 'Psa proszę {trzymać} na smyczy.', 'Please keep your dog on a lead.'],
+  ['podpisać', 'Proszę {podpisać} tutaj i na drugiej stronie.', 'Please sign here and on the other side.'],
+  ['wsiadać', 'Proszę {wsiadać}, zaraz odjeżdżamy!', 'Please get on, we’re leaving in a moment!'],
 ]);
 
 PL.items('COND:by', [
@@ -364,6 +590,18 @@ PL.items('COND:by', [
   ['chcieć', '{Chcielibyśmy} zamówić.', 'We (m. / mixed) would like to order.'],
   ['pomóc', 'Czy {pomógłbyś} mi z tą walizką?', 'Would you help me with this suitcase? (to a man)'],
   ['mieć', 'Czy {mieliby} państwo chwilę?', 'Would you (ladies and gentlemen) have a moment?'],
+  ['zdążyć', 'Gdybyś nie marudził, {zdążylibyśmy} na pociąg.', 'If you hadn’t been so slow, we would have caught the train. (to a man)'],
+  ['grozić', 'W Polsce {groziłby} ci za to mandat.', 'In Poland you’d face a fine for that.'],
+  ['zjeść', '{Zjadłbym} coś słodkiego.', 'I’d love to eat something sweet. (a man speaking)'],
+  ['współpracować', 'Czy {współpracowałabyś} z nim ponownie?', 'Would you work with him again? (to a woman)'],
+  ['sprzedać', 'Moi rodzice nigdy nie {sprzedaliby} tego domu.', 'My parents would never sell this house.'],
+  ['wychować', 'Sama nie {wychowałabym} trójki dzieci.', 'I wouldn’t manage to bring up three children on my own. (a woman speaking)'],
+  ['móc', '{Moglibyście} mówić trochę ciszej?', 'Could you speak a bit more quietly? (to a mixed group)'],
+  ['zaatakować', 'Spokojnie, nasz pies nie {zaatakowałby} dziecka.', 'Don’t worry, our dog wouldn’t attack a child.'],
+  ['odzyskać', 'Gdybyśmy mieli kopię, {odzyskalibyśmy} te zdjęcia.', 'If we had a backup, we would get these photos back.'],
+  ['ucieszyć', 'Babcia {ucieszyłaby} się z kartki od ciebie.', 'Grandma would be happy to get a card from you.'],
+  ['woleć', '{Wolelibyśmy} kontynuować po przerwie.', 'We’d prefer to continue after the break. (a mixed group speaking)'],
+  ['umrzeć', 'Moje koleżanki {umarłyby} ze śmiechu.', 'My friends would die laughing. (about women)'],
 ]);
 
 PL.items('MOT:det', [
@@ -380,6 +618,18 @@ PL.items('MOT:det', [
   ['biec / biegać', 'Rano {biegam} w parku.', 'In the mornings I go running in the park.'],
   ['płynąć / pływać', 'Statek {płynie} do Gdańska.', 'The ship is sailing to Gdańsk.'],
   ['płynąć / pływać', 'Dobrze {pływasz}!', 'You swim well!'],
+  ['iść / chodzić', 'Możesz mi wytłumaczyć, dokąd {idziesz} o tej porze?', 'Can you explain to me where you’re going at this hour?'],
+  ['jechać / jeździć', 'Metro ułatwia mi życie, {jeżdżę} nim codziennie.', 'The underground makes my life easier, I take it every day.'],
+  ['nieść / nosić', 'Zróbcie miejsce, {niosę} tort!', 'Make room, I’m carrying the cake in!'],
+  ['lecieć / latać', 'Nie spędzamy świąt w domu, {lecimy} do Hiszpanii.', 'We’re not spending Christmas at home, we’re flying to Spain.'],
+  ['iść / chodzić', 'Każdej jesieni {chodzimy} z dziadkiem na grzyby.', 'Every autumn we go mushroom picking with Grandpa.'],
+  ['jechać / jeździć', 'Strażacy już {jadą} ratować naszego kota.', 'The firefighters are already on their way to rescue our cat.'],
+  ['płynąć / pływać', 'Patrz, {płyną} do nas kaczki!', 'Look, the ducks are swimming towards us!', { n: 'Now, and in one direction → *płynąć*.' }],
+  ['biec / biegać', 'Mąż co wieczór {biega}, żeby spalić kalorie.', 'My husband goes running every evening to burn off calories.', { n: 'A habit, and home again each time → *biegać*.' }],
+  ['lecieć / latać', 'Nad naszym domem ciągle {latają} samoloty.', 'Planes are always flying over our house.'],
+  ['jechać / jeździć', 'Czemu ten pociąg tak wolno {jedzie}?', 'Why is this train going so slowly?'],
+  ['płynąć / pływać', 'Kiedyś się topiłam, dlatego nie {pływam}.', 'I nearly drowned once, that’s why I don’t swim.', { n: 'In general, with no direction → *pływać*.' }],
+  ['nieść / nosić', 'Babcia zawsze {nosiła} w torebce cukierki.', 'Grandma always used to carry sweets in her handbag.', { n: 'Carried about, day after day → *nosić*.' }],
 ]);
 
 PL.items('MOT:foot', [
@@ -391,6 +641,18 @@ PL.items('MOT:foot', [
   ['chodzić / jeździć', 'Na zakupy {chodzę} piechotą.', 'I go shopping on foot.'],
   ['iść / jechać', 'Jutro {jedziemy} na wakacje do Hiszpanii.', 'Tomorrow we’re going on holiday to Spain.'],
   ['iść / jechać', '{Idę} na spacer z psem.', 'I’m going for a walk with the dog.'],
+  ['iść / jechać', 'Nie kłam, {jechałeś} taksówką, widziałam cię!', 'Don’t lie, you went by taxi, I saw you! (a woman to a man)'],
+  ['iść / jechać', 'Winda nie działa, {idę} po schodach.', 'The lift isn’t working, I’m taking the stairs.'],
+  ['chodzić / jeździć', 'Przeraża mnie, jak szybko on {jeździ}.', 'It terrifies me how fast he drives.'],
+  ['iść / jechać', 'Zawracaj, {jedziesz} pod prąd!', 'Turn back, you’re driving against the traffic! (to a friend)'],
+  ['chodzić / jeździć', 'Nasza mała już sama {chodzi}!', 'Our little girl can already walk on her own!'],
+  ['iść / jechać', 'Czy ten tramwaj {jedzie} na dworzec?', 'Does this tram go to the station?', { n: 'What has wheels *jedzie*.' }],
+  ['iść / jechać', 'Nie odbieram telefonu, kiedy {jadę} samochodem.', 'I don’t answer the phone when I’m driving.'],
+  ['chodzić / jeździć', 'Odkąd mam psa, dużo więcej {chodzę}.', 'Since I’ve had a dog, I walk a lot more.'],
+  ['iść / jechać', 'Wyciągaj rowery, {jedziemy} nad jezioro!', 'Get the bikes out, we’re going to the lake! (to a friend)'],
+  ['iść / jechać', 'Ukończyła maraton, choć ostatnie kilometry {szła}.', 'She finished the marathon, though she walked the last few kilometres.'],
+  ['chodzić / jeździć', 'Boję się {jeździć} metrem o tej porze.', 'I’m afraid to take the metro at this hour.'],
+  ['iść / jechać', 'Nie mieścimy się w aucie, ktoś musi {iść} pieszo.', 'We don’t all fit in the car, someone has to walk.'],
 ]);
 
 PL.items('POL:pan', [
@@ -404,4 +666,16 @@ PL.items('POL:pan', [
   ['być', 'Czy państwo {są} gotowi?', 'Are you ready? (to a group, formally)'],
   ['rozumieć', 'Czy pani mnie {rozumie}?', 'Do you understand me? (to a woman, formally)'],
   ['chcieć', 'Co pan {chce} zamówić?', 'What would you like to order? (to a man, formally)'],
+  ['przekroczyć', '{Przekroczył} pan dozwoloną prędkość.', 'You’ve exceeded the speed limit. (to a man, formally)'],
+  ['dostarczyć', 'Kiedy {dostarczą} państwo te meble?', 'When will you deliver this furniture? (to a company, formally)'],
+  ['rozważać', 'Czy {rozważa} pani zmianę pracy?', 'Are you considering a change of job? (to a woman, formally)'],
+  ['zastanowić', 'Niech się pani jeszcze {zastanowi}.', 'Think it over a little longer. (to a woman, formally)'],
+  ['pouczać', 'Dlaczego pan mnie {poucza}?', 'Why are you lecturing me? (to a man, formally)'],
+  ['zarejestrować', 'Czy {zarejestrowała} się pani przez internet?', 'Did you register online? (to a woman, formally)'],
+  ['zajmować', 'Czym się pan {zajmuje}?', 'What do you do for a living? (to a man, formally)'],
+  ['wysiadać', 'Gdzie państwo {wysiadają}?', 'Where are you getting off? (to a couple, formally)'],
+  ['znać', 'Panie się już {znają}?', 'Do you already know each other? (to two women, formally)'],
+  ['czekać', 'Na kogo panowie {czekają}?', 'Who are you waiting for? (to two men, formally)'],
+  ['potrzebować', '{Potrzebuje} pan faktury czy wystarczy paragon?', 'Do you need an invoice or will a receipt do? (to a man, formally)'],
+  ['uczyć', 'Jak długo {uczy} się pani polskiego?', 'How long have you been learning Polish? (to a woman, formally)'],
 ]);

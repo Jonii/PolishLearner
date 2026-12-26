@@ -363,6 +363,8 @@
 
   const onlyPlural = r => r.pos === 'noun' && !!PL.LEX[r.word] && PL.LEX[r.word].pos === 'noun' && !PL.LEX[r.word].forms['sg.NOM'];
   const HALF = /^(pół|półtora|ćwierć|jednego|około|o)$/, WHOM = /^(ja|ty|on|ona|ono|my|wy|oni|one|pan|pani|państwo)$/;
+  // Places that seldom belong to the noun after them: w telewizji reklamy, na stole ciastka. But: w domu babci, w centrum miasta
+  const KEEPS = /^(telewizja|internet|radio|szafa|szafka|lodówka|praca|szkoła|kuchnia|łazienka|stół|torba|torebka|plecak|kieszeń|piwnica|targ|sklep|lotnisko|dworzec|ogród|las|samochód|pociąg|tramwaj|autobus|taksówka|szuflada|koszyk|pudełko|walizka|garaż|strych|piekarnik|talerz|miska|dywan|tydzień|weekend|głowa)$|^\p{Lu}/u;
   const AND = /^(i|oraz|lub|albo|ani)$/, HIM = /^(on|ona|ono|oni|one)$/;
 
   // Pronouns that own nothing: dla mnie czasu is no "time of me".
@@ -418,6 +420,8 @@
             else if (c === 'GEN' && !prev) s -= 0.8;
             if (r.pos === 'adj' && cell === 'm.ACC' && /ego$/.test(k)) s -= 0.6;     // only before a living noun
             if (ofNoun && c === 'GEN') s += 1.6;
+            // Położyłem na stole ciastka: what the verb still lacks. But: w centrum miasta
+            if (ofNoun && c === 'ACC' && cell === 'pl.ACC' && prev.had.gov && verb && !object && !negated && !wantsObject(asks) && PL.takesObject(verb.readings[0].word || '') && KEEPS.test(prev.readings[0].word || '')) s += 0.6;
           }
           if (few && r.pos !== 'pron') s += /^p[l]?\.|^v\./.test(cell) && c === caseIn(few.readings[0]) ? 3 : -1;      // dwa koła
           if (many && c === 'GEN') s += 3 + (/^pl?\./.test(cell) ? 0.5 : 0);
@@ -435,6 +439,7 @@
           const both = joined && joined.had.gov && (r.pos !== 'pron' || joined.readings[0].pos === 'pron') && !(nextUp && PL.norm(nextUp.t) === joined.had.gov.word);      // czas na mówienie i czas na …
           if (joined && r.pos !== 'adj' && c === caseIn(joined.readings[0])) s += !both ? 1.5 : c === 'LOC' ? 8 : 4;
           if (c === 'NOM' && prev && PL.norm(prev.t) === 'jak' && r.pos === 'noun') s += 1;                      // jak gnój na polu
+          if (k === 'boże' && r.word === 'bóg') s += 4.6;                                                       // Boże, jaki wstyd! But: Boże Narodzenie, which agree() puts right
           if (cell === 'sg.VOC' && nextUp && nextUp.readings.every(y => /VOC|LOC/.test(caseIn(y)))) s += 5;     // panie doktorze
           if (r.word === 'wszystko' && c === 'INS' && !gov && !asks.includes('INS')) s -= 1;                    // wszystkim: to everybody
           if (r.word === 'metr' && /^sg\.(GEN|INS|LOC)$/.test(cell) && !many && !(prev && HALF.test(PL.norm(prev.t))) && !(nextUp && /^(kwadrat|sześcien|nad|pod)/.test(PL.norm(nextUp.t)))) s -= 1.2;      // blisko metra
@@ -495,6 +500,8 @@
     subjects(words);
     objects(words);
     objectFirst(words);
+    toHer(words);
+    meantBefore(words);
     // dwie paczki: the number stands in the case of its noun
     words.forEach((x, i) => {
       const r = x.readings[0], n = (isFew(r) || isNumber(r)) && words.slice(i + 1, i + 4).find((y, k, l) => y.readings[0].pos === 'noun' && !l.slice(0, k + 1).some(z => z.breaks));
@@ -570,6 +577,40 @@
 
   // An adjective and the noun beside it stand in the same case, number and gender.
   const SLOT = { m1: 'm', m2: 'm', m3: 'm', f: 'f', n: 'n' };
+  // Daj jej książkę: give her a book. Znam jej brata: her brother. Daj mi jej numer: somebody else gets it.
+  const GIVES = /^((od|po|wy|prze|roz|za)?da(ć|wać)|przekaz(ać|ywać)|(po)?darować|(za)?ofiarować|kup(ić|ować)|przyn(ieść|osić)|(wy|po|prze)(słać|syłać)|pożycz(yć|ać)|(po|wy|u)?kaz(ać|ywać)|(o|od|prze|pod)?powi(edzieć|adać)|mówić|wyjaśni(ć|ać)|(wy)?tłumaczyć|(za)?proponować|polec(ić|ać)|(do|po)?radzić|obiec(ać|ywać)|zostawi(ć|ać)|wręcz(yć|ać)|zwr(ócić|acać)|(u)?kraść|zab(rać|ierać)|załatwi(ć|ać)|wybacz(yć|ać)|(z)?robić|(u)?gotować|życzyć|przypomnieć)$/;
+  function toHer(words) {
+    words.forEach((x, i) => {
+      if (PL.norm(x.t) !== 'jej' || x.had.gov) return;
+      const from = i - words.slice(0, i + 1).reverse().findIndex(y => y.breaks), end = words.findIndex((y, k) => k > i && y.breaks);
+      const before = words.slice(from > i ? 0 : from, i), after = words.slice(i + 1, end < 0 ? undefined : end), her = x.readings.find(r => r.word === 'ona' && caseIn(r) === 'DAT');
+      const gives = y => !!y && isVerb(y.readings[0]) && GIVES.test(y.readings[0].word || ''), taken = y => y !== x && nominal(y.readings[0]) && caseIn(y.readings[0]) === 'DAT';
+      const what = after.find(y => nominal(y.readings[0]) && y.readings[0].pos !== 'adj'), said = before.filter(y => isVerb(y.readings[0])).pop();
+      if (!her || !what || what.had.gov || !(gives(said) || gives(after[0])) || before.concat(after).some(taken) || !(caseIn(what.readings[0]) === 'ACC' || (x.had.negated && caseIn(what.readings[0]) === 'GEN')) || (after[0] && AND.test(PL.norm(after[0].t)))) return;
+      her.score = x.readings[0].score + 1;
+      rank(x);
+    });
+  }
+
+  // Kupiłam buty, ale nie umiem w nich chodzić: of two pronouns that look the same, the one that fits the last noun it could stand for.
+  const STANDS_FOR = { m: 'on', n: 'ono', v: 'oni', p: 'one' };
+  function meantBefore(words) {
+    words.forEach((x, i) => {
+      const r = x.readings[0], same = r.pos === 'pron' && /^(on|ono|oni|one)$/.test(r.word || '') ? x.readings.filter(y => y.pos === 'pron' && /^(on|ono|oni|one)$/.test(y.word || '') && caseIn(y) === caseIn(r)) : [];
+      if (same.length < 2) return;
+      for (let j = i - 1, apart = x.breaks; j >= 0 && j > i - 25; j--) {
+        const n = words[j].readings[0];
+        if (!apart) { apart = words[j].breaks || JOINS.test(PL.norm(words[j].t)); continue; }      // not in its own clause: Znam to miasto lepiej od niego
+        // Nie mam pojęcia, co się z nim stało; na twoim miejscu nie rozmawiałbym z nim: him all the same
+        if (r.word === 'on' && (words[j].had.gov || words[j].had.ofNoun || /^vn/.test(n.key || '') || /[nc]ie$/.test(n.word || ''))) continue;
+        const fits = n.sure && n.pos === 'noun' && !isTime(n) && same.find(y => y.word === STANDS_FOR[slotFor(n)]);
+        if (!fits) continue;
+        if (fits !== r) { fits.score = r.score + 0.1; rank(x); }
+        return;
+      }
+    });
+  }
+
   const slotFor = n => { const [num] = (n.slot || n.key).split('.'), g = PL.LEX[n.word].g || 'n'; return num === 'sg' ? SLOT[g] : g === 'm1' ? 'v' : 'p'; };
   function agree(words) {
     const isAdj = r => r.pos === 'adj' && !!(r.slot || r.key), isNoun = r => r.pos === 'noun';
@@ -823,6 +864,7 @@
       if (N && !words.slice(i + 1, words.indexOf(N) + 1).some(y => y.breaks) && N.readings.some(r => r.pos === 'noun') && cells(words[i - 1]).some(c => cells(x).includes(c))) x.breaks = false;
     });
     markClauses(words);
+    exclaims(words);
     const frozen = markFixed(words);
     score(words);
     PL.relate(words);
@@ -841,6 +883,21 @@
     return { tokens, phrases: phrases.sort((a, b) => words.indexOf(a.from) - words.indexOf(b.from)) };
   }
 
+  // O nie! O rany! O Boże!: oh. But: Chodzi o nie.
+  function exclaims(words) {
+    words.forEach((x, i) => {
+      const N = words[i + 1], after = words[i + 2];
+      if (PL.norm(x.t) !== 'o' || !(x.breaks || !i) || !N || N.breaks || (after && !after.breaks)) return;
+      const k = PL.norm(N.t);
+      if (!/[!…]/.test(N.mark || '') && !/^(boże|jezu|matko|mamo|rany|ludzie)$/.test(k)) return;
+      const called = N.readings.filter(r => caseIn(r) === 'VOC' && r.pos === 'noun');
+      if (/^(nie|tak|proszę)$/.test(k)) N.readings = N.readings.filter(r => r.kind === 'little');
+      else if (called.length) N.readings = called;
+      else return;
+      x.readings = [{ kind: 'little', word: 'o', m: 'oh', sure: true }];
+    });
+  }
+
   // Does the word take się: bać się, uczyć (się)?
   const withSie = r => !!(PL.LEX[`${r.word} się`] || PL.MEMBER[`${r.word} się`] || ASKS[`${r.word} się`]) || / się$/.test(r.word || '') || /\(się\)/.test(r.m || '');
 
@@ -848,7 +905,17 @@
   function reflexives(words) {
     words.forEach((x, i) => {
       if (PL.norm(x.t) !== 'się') return;
-      const verbs = [i - 1, i + 1, i - 2, i + 2, i + 3].map(j => words[j]).filter(y => y && isVerb(y.readings[0]));
+      const inside = j => words.slice(Math.min(i, j) + 1, Math.max(i, j) + 1).every(y => !y.breaks);
+      const some = [i - 1, i + 1, i - 2, i + 2, i + 3].filter(j => words[j] && isVerb(words[j].readings[0])), here = some.filter(inside);
+      const verbs = (here.some(j => !/^(być|mieć)$/.test(words[j].readings[0].word)) ? here : some).map(j => words[j]);      // Nie było się czym chwalić
+      // bez przykładania się, po zalogowaniu się: a noun of action keeps its się. But: Pranie się suszy
+      const P = words[i - 1], N = words[i + 1];
+      if (P && !x.breaks && /^vn/.test(P.readings[0].key || '') && P.had.gov && !(N && !N.breaks && isVerb(N.readings[0])) && !here.some(j => withSie(words[j].readings[0]) && !withSie(P.readings[0]))) {
+        P.sie = true;
+        x.readings.unshift({ kind: 'little', word: 'się', m: `goes with ${PL.norm(P.t)}`, does: null, beside: P.t, sure: true, score: 50 });
+        const its = PL.bySie(P.readings[0].m).sie; if (its) P.readings[0].m = its;
+        return;
+      }
       const ends = words.findIndex((y, k) => k > i && y.breaks), later = words.slice(i + 1, ends < 0 ? undefined : ends).find(y => isVerb(y.readings[0]) && withSie(y.readings[0]));
       // zaczyna mi się podobać: to the one that never goes without
       const always = y => (/ się$/.test(y.readings[0].word || '') && !PL.LEX[bare(y.readings[0].word)]) || /^\(się\)/.test(y.readings[0].m || '');

@@ -48,7 +48,7 @@
   const has = (list, re) => list.some(y => re.test(t(y)));
   const verbIn = list => list.find(y => finite(best(y)));
 
-  const KNOWS = /^(wiedzieć|znać|poznać|pokaz(ać|ywać)|powiedzieć|mówić|(wy)?tłumaczyć|wyjaśni(ć|ać)|(na)?uczyć|(za)?pamiętać|zapom(nieć|inać)|(z)?rozumieć|widzieć|zobaczyć|zastan(awiać|owić)|(za|s)?pytać|(u)?słyszeć|(po)?słuchać|(po)?patrzeć|o(glądać|bejrzeć)|podziwiać|śledzić|przy(glądać|jrzeć)|(po)?czuć|opis(ać|ywać)|sprawdz(ić|ać)|dowi(edzieć|adywać)|wyobra(zić|żać)|opowi(edzieć|adać)|(po|wy)?myśleć|obserwować|(z)?decydować|przypom(nieć|inać))$/;
+  const KNOWS = /^(wiedzieć|znać|poznać|pokaz(ać|ywać)|powiedzieć|mówić|(wy)?tłumaczyć|wyjaśni(ć|ać)|(na)?uczyć|(za)?pamiętać|zapom(nieć|inać)|(z)?rozumieć|widzieć|zobaczyć|zastan(awiać|owić)|(za|s)?pytać|(u)?słyszeć|(po)?słuchać|(po)?patrzeć|o(glądać|bejrzeć)|podziwiać|śledzić|przy(glądać|jrzeć)|(po)?czuć|opis(ać|ywać)|sprawdz(ić|ać)|dowi(edzieć|adywać)|wyobra(zić|żać)|opowi(edzieć|adać)|(po|wy)?myśleć|obserwować|(z)?decydować|przypom(nieć|inać)|zależeć|przewi(dzieć|dywać))$/;
   const WANTS = /^(chcieć|woleć|(po)?prosić|błagać|żądać|(za)?żądać|kazać|(po)?radzić|(za)?proponować|życzyć|pragnąć|marzyć|(za)?leżeć|wymagać|nalegać|(po)?wiedzieć|mówić|(na)?pisać|pilnować|uważać|bać|zgodzić|doprowadzić|sprawić|spowodować|(po)?móc|czekać|poczekać|nie ma mowy)$/;
   const OF = /^(jeden|jedna|jedno|nikt|każdy|kto|ktoś|ktokolwiek|żaden|który|któryś|niektóry|większość|mniejszość|część|połowa|reszta|jedyny|ostatni|pierwszy|drugi|trzeci|kolejny|inny|wiele|kilka|parę|mnóstwo|dużo|mało|niewiele)$/;
   // What things are made of, where people work and what they go to: English says "of wood", "at work", "at a party".
@@ -100,6 +100,9 @@
       const said = c.words[c.i - 1], V = [...earlier, ...before].reverse().find(y => isVerb(best(y)));
       if (most(next)) return 'as … as possible';                                        // jak najszybciej
       if (is(said, /^(tak|taki|taka|takie|tacy|takim|takich|takiego|takiej|taką|takimi)$/)) return 'as';      // ryby takie jak karp
+      if (is(c.words[c.i - 2], /^tak$/) || most(said) || (c.first && is(c.later[0], /^tak$/))) return 'as';      // tak długo, jak zechcesz; najszybciej, jak się da; Jak posiejesz, tak zbierzesz
+      if (verb && (is(next, /^(długo|daleko|często|wysoko|głęboko|bardzo|dużo|wiele|mało|blisko|późno|wcześnie)$/)
+        || (isAdj(next) && caseOf(best(next)) === 'NOM' && !/^(ten|tamten|mój|twój|swój|nasz|wasz|jakiś|każdy|żaden|jeden|cały|sam|inny|który|pierwszy|ostatni|następny|wszystek|jakikolwiek)$/.test(lemma(next))))) return 'how';
       if (has(c.words.slice(Math.max(0, c.i - 2), c.i), /^(inaczej|inny|innego|inna|inne|innej)$/)) return 'than';      // nic innego jak
       // Rób, jak chcesz: the way you like. But: Co robiłeś, jak spałem?
       if (V && c.i && (/^(postępować|postąpić|zachow(ywać|ać))$/.test(lemma(V)) || (/^(z?robić|żyć|działać|mówić|wyglądać|brzmieć)$/.test(lemma(V)) && after.some(y => /^(chcieć|podobać|kazać|powiedzieć|prosić|radzić|umieć|móc|uważać|woleć|lubić|należeć|trzeba)$/.test(lemma(y)))))) return 'as';
@@ -108,6 +111,13 @@
       if (is(next, /^(zwykle|zawsze|dotąd|wcześniej|dawniej|wiadomo|widać|widzisz|mówią|mówi|donosi|donoszą|podaje|podają|twierdzi|twierdzą)$/)) return 'as';
       if (!verb && after.length) return isAdj(prev) || has(before.concat(earlier).slice(-6), /^(tak|taki|taka|takie|tacy|takim|takich|takiego|takiej|taką)$/) ? 'as' : c.first && c.x.mark === '?' ? 'how' : 'like';
       if (c.first) return /[?!]/.test(c.x.mark) || (!c.later.length && after.filter(y => finite(best(y))).length < 2) ? 'how' : 'when';          // Jak byłem mały, …
+      // Obejrzymy to, jak dzieci zasną; Powiem ci, jak wrócę: it has its object already, or the verb tells when. But: Zobaczysz, jak urośnie
+      const later = verb && !isInf(verb) && (/^fut/.test(best(verb).key || '') || (/^pres/.test(best(verb).key || '') && (PL.LEX[lemma(verb)] || {}).asp === 'pf'));
+      if (later && has(earlier.concat(before), /^znać$/) && earlier.concat(before).some(y => lemma(y) === 'dać' || lemma(y) === 'dawać')) return 'when';      // Daj znać, jak dojedziesz
+      if (later && V && !has(earlier.concat(before), /^(pytanie|sposobu|sposób|znaczenia|pojęcia)$/) && !(c.x.mark === '?' && has(earlier, /^(jeśli|jeżeli|gdy|kiedy)$/))) {
+        if (!KNOWS.test(lemma(V)) || earlier.some(y => y !== V && inCase(y, 'ACC') && !y.had.gov && !isTime(best(y)))) return 'when';
+        if (/^(wrócić|przyjść|przyjechać|skończyć|dojechać|dotrzeć|dorosnąć|wyzdrowieć)$/.test(lemma(verb)) && !has(after, /^się$/)) return 'when';
+      }
       return (V && KNOWS.test(lemma(V))) || c.x.mark === '?' ? 'how' : 'when, as';
     },
     aż(c) {

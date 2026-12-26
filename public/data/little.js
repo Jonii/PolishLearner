@@ -121,6 +121,7 @@ PL.abbreviations({
   np: 'for example (na przykład)', itd: 'and so on (i tak dalej)', itp: 'and the like (i tym podobne)', tzn: 'that is (to znaczy)', tj: 'that is (to jest)', tzw: 'so-called (tak zwany)',
   'm in': 'among others (między innymi)', ds: 'for … affairs (do spraw)', ok: 'about (około); OK', ul: 'street (ulica)', al: 'avenue (aleja)', pl: 'square (plac)', św: 'saint (święty)',
   prof: 'professor (profesor)', godz: 'o’clock, hour (godzina)', min: 'minute (minuta)', tys: 'thousand (tysiąc)', tel: 'telephone (telefon)', r: 'year (rok)',
+  fifa: 'FIFA', ue: 'EU (Unia Europejska)', usa: 'USA', pkp: 'the Polish railways (Polskie Koleje Państwowe)', prl: 'communist Poland (Polska Rzeczpospolita Ludowa)', onz: 'UN (Organizacja Narodów Zjednoczonych)', tvp: 'Polish state television (Telewizja Polska)',
 });
 
 // The person ending can sit on the linking word: gdyby + m, "if I"; żeby + ś, "so that you".

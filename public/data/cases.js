@@ -166,6 +166,18 @@ PL.items('NOM:subject', [
   ['pociąg', '{Pociąg} do Krakowa odjeżdża o ósmej.', 'The train to Kraków leaves at eight.'],
   ['siostra', 'Moja {siostra} mieszka w Gdańsku.', 'My sister lives in Gdańsk.'],
   ['pogoda', 'Dzisiaj {pogoda} jest piękna.', 'The weather is beautiful today.'],
+  ['suszarka', 'Zepsuła mi się {suszarka}, pożyczysz swoją?', 'My hairdryer’s broken, will you lend me yours?'],
+  ['pieniądz', '{Pieniądze} szczęścia nie dają.', 'Money doesn’t buy happiness.'],
+  ['system', '{System} nie działa, proszę przyjść jutro.', 'The system is down, please come back tomorrow.'],
+  ['Maja', '{Maja} znowu zapomniała o moich urodzinach.', 'Maja forgot my birthday again.'],
+  ['większość', '{Większość} gości już wyszła.', 'Most of the guests have already left.'],
+  ['dzwon', 'W niedziele budzą mnie kościelne {dzwony}.', 'On Sundays the church bells wake me up.'],
+  ['śmierć', '{Śmierć} babci bardzo nas do siebie zbliżyła.', 'Grandma’s death brought us much closer together.'],
+  ['noga', 'Od tych butów bolą mnie {nogi}.', 'My feet hurt from these shoes.'],
+  ['sąsiad', 'Całą noc hałasowali {sąsiedzi} z góry.', 'The upstairs neighbours were making a noise all night.'],
+  ['kawa', '{Kawa} ci stygnie!', 'Your coffee’s getting cold!'],
+  ['bagaż', 'Gdzie się podział nasz {bagaż}?', 'Where has our luggage got to?'],
+  ['kumpel', 'Twój {kumpel} wisi mi stówę.', 'Your mate owes me a hundred zlotys. (casual)', { n: '*wisieć komuś pieniądze* (casual): to owe somebody money, “to hang to somebody”.' }],
 ]);
 
 PL.items('NOM:to-jest', [
@@ -176,6 +188,18 @@ PL.items('NOM:to-jest', [
   ['miasto', 'Kraków to piękne {miasto}.', 'Kraków is a beautiful city.'],
   ['kawa', 'Co to jest? — To jest {kawa}.', 'What is this? — It’s coffee.'],
   ['problem', 'To jest duży {problem}.', 'This is a big problem.'],
+  ['ręcznik', 'To nie jest mój {ręcznik}!', 'That’s not my towel!'],
+  ['błąd', 'Nie przejmuj się, to są częste {błędy}.', 'Don’t worry about it, these are common mistakes.'],
+  ['członek', 'To są nowi {członkowie} naszego zespołu.', 'These are the new members of our team.'],
+  ['brat', 'To jest Ida, a to jej {bracia}.', 'This is Ida, and these are her brothers.'],
+  ['środek', 'Uwaga, to są silne {środki} przeciwbólowe.', 'Careful, these are strong painkillers.'],
+  ['fakt', 'To są {fakty}, a nie plotki.', 'These are facts, not gossip.'],
+  ['moment', 'Nie teraz, to zły {moment}.', 'Not now, it’s a bad moment.'],
+  ['szansa', 'To moja ostatnia {szansa}.', 'This is my last chance.'],
+  ['oszust', 'Ci ludzie to {oszuści}!', 'Those people are crooks!'],
+  ['kolega', 'To tylko {kolega}, nie bądź zazdrosny.', 'He’s just a friend, don’t be jealous.'],
+  ['miejsce', 'Przepraszam, to są nasze {miejsca}.', 'Excuse me, these are our seats.'],
+  ['początek', 'To dopiero {początek} naszych kłopotów.', 'This is only the beginning of our troubles.'],
 ]);
 
 PL.items('ACC:object', [
@@ -190,6 +214,18 @@ PL.items('ACC:object', [
   ['gazeta', 'Codziennie rano czytam {gazetę}.', 'I read the newspaper every morning.'],
   ['muzyka', 'Bardzo lubię polską {muzykę}.', 'I really like Polish music.'],
   ['pomoc', 'Dostałem {pomoc} od sąsiada.', 'I got help from a neighbour.'],
+  ['rękawiczka', 'Zgubiłam jedną {rękawiczkę} w tramwaju.', 'I lost one glove on the tram.'],
+  ['kanapka', 'Kto zjadł moją {kanapkę}?', 'Who ate my sandwich?'],
+  ['bilet', 'Proszę przygotować {bilety} do kontroli.', 'Please have your tickets ready for inspection.'],
+  ['rękaw', 'Podwiń {rękaw}, zmierzę ci ciśnienie.', 'Roll up your sleeve, I’ll take your blood pressure.'],
+  ['hasło', 'Zmieniłeś {hasło} do Wi-Fi?', 'Did you change the Wi-Fi password?'],
+  ['granica', 'W nocy przekroczyliśmy {granicę} z Niemcami.', 'We crossed the German border during the night.'],
+  ['odkurzacz', 'Wyłącz {odkurzacz}, bo nic nie słyszę!', 'Turn off the vacuum cleaner, I can’t hear a thing!'],
+  ['wersja', 'Klient odrzucił trzecią {wersję} projektu.', 'The client has rejected the third version of the design.'],
+  ['praca', 'Rzucam {pracę} i jadę w góry.', 'I’m quitting my job and going to the mountains.'],
+  ['stacja', 'Zagadaliśmy się i przegapiliśmy naszą {stację}.', 'We got talking and missed our station.'],
+  ['możliwość', 'Masz {możliwość} pracy z domu?', 'Do you have the option of working from home?'],
+  ['klucz', 'Znowu zostawiłeś {klucze} w drzwiach!', 'You’ve left the keys in the door again!'],
 ]);
 
 PL.items('ACC:anim', [
@@ -204,6 +240,18 @@ PL.items('ACC:anim', [
   ['student', 'Znam tych {studentów}.', 'I know these students.'],
   ['kot', 'Lubię {koty}, ale wolę psy.', 'I like cats, but I prefer dogs.', { n: 'Plural animals go back to the ordinary accusative (= nominative): *lubię koty, widzę psy*. Only men keep ACC = GEN in the plural.' }],
   ['mąż', 'Przedstawię ci mojego {męża}.', 'Let me introduce my husband to you.'],
+  ['autor', 'Zapytajmy {autora}, co miał na myśli.', 'Let’s ask the author what he meant.'],
+  ['minister', 'Nie uwierzysz, spotkałem w pociągu {ministra} zdrowia!', 'You won’t believe it, I met the health minister on the train! (a man speaking)'],
+  ['sąsiad', 'Obudziłeś tą muzyką wszystkich {sąsiadów}!', 'You’ve woken up all the neighbours with that music! (to a man)'],
+  ['gość', 'Wieczorem mamy {gości}, więc posprzątaj pokój.', 'We’re having guests this evening, so tidy your room.'],
+  ['pająk', 'Zabierz stąd tego {pająka}, błagam!', 'Get that spider out of here, I’m begging you!'],
+  ['gołąb', 'Wujek od lat hoduje {gołębie}.', 'My uncle has been keeping pigeons for years.'],
+  ['klient', 'Obsługuję stałego {klienta}, zaraz oddzwonię.', 'I’m serving a regular customer, I’ll call you right back.'],
+  ['hydraulik', 'Wybraliśmy tego {hydraulika}, bo ma dobre opinie.', 'We chose this plumber because he has good reviews.'],
+  ['lis', 'Przed naszym budynkiem widziałam {lisa}!', 'I saw a fox outside our building! (a woman speaking)'],
+  ['adwokat', 'Ma cwanego {adwokata}, więc pewnie wygra.', 'He’s got a crafty lawyer, so he’ll probably win.'],
+  ['koń', 'Karmiłaś kiedyś {konie} z ręki?', 'Have you ever fed horses from your hand? (to a woman)'],
+  ['chłopak', 'Wszyscy już poznali twojego {chłopaka}, tylko ja nie!', 'Everyone has already met your boyfriend except me!'],
 ]);
 
 PL.items('ACC:motion', [
@@ -217,6 +265,18 @@ PL.items('ACC:motion', [
   ['dworzec', 'Jadę taksówką na {dworzec}.', 'I’m taking a taxi to the station.'],
   ['wycieczka', 'Jutro jedziemy na {wycieczkę}.', 'Tomorrow we’re going on a trip.'],
   ['uniwersytet', 'Rano jadę na {uniwersytet}.', 'In the morning I go to the university.'],
+  ['premiera', 'Cała ekipa przyszła na {premierę} w dresach.', 'The whole crew came to the premiere in tracksuits.'],
+  ['konferencja', 'Szefowa wysyła mnie na międzynarodową {konferencję}.', 'My boss is sending me to an international conference.'],
+  ['scena', 'Wchodziła na {scenę} po nagrodę i płakała.', 'She was crying as she walked up on stage to get her award.'],
+  ['kanapa', 'Na szczęście telefon spadł na {kanapę}.', 'Luckily, the phone fell onto the sofa.'],
+  ['suma', 'Babcia co niedzielę chodzi na {sumę}.', 'Grandma goes to High Mass every Sunday.', { n: '*suma* is a sum, and also High Mass, the main service on a Sunday.' }],
+  ['siłownia', 'Kto wymyślił, żeby iść na {siłownię} o szóstej rano?', 'Whose idea was it to go to the gym at six in the morning?'],
+  ['wyspa', 'Prom na {wyspę} odpływa za pięć minut!', 'The ferry to the island leaves in five minutes!'],
+  ['policja', 'Idziemy z tym na {policję}.', 'We’re going to the police with this.'],
+  ['narta', 'Weź dzieci na {narty}, ja zostanę w domu.', 'Take the kids skiing, I’ll stay at home.'],
+  ['wesele', 'Zaprosili nas na {wesele} w góralskim stylu.', 'They’ve invited us to a highlander-style wedding.'],
+  ['dach', 'Ktoś kopnął piłkę na {dach} garażu.', 'Somebody has kicked the ball onto the garage roof.'],
+  ['sala', 'Rozprawa już trwa, nie wpuszczą nas na {salę}.', 'The hearing has already started, they won’t let us into the courtroom.'],
 ]);
 
 PL.items('ACC:prep', [
@@ -228,6 +288,18 @@ PL.items('ACC:prep', [
   ['kawa', 'Ile płacę za {kawę}?', 'How much do I pay for the coffee?'],
   ['ulica', 'Przejdź przez {ulicę} na zielonym świetle.', 'Cross the street on the green light.'],
   ['ty', 'Spóźniłem się przez {ciebie}!', 'I was late because of you!'],
+  ['Francja', 'Jedziemy do Hiszpanii przez {Francję}.', 'We’re driving to Spain through France.'],
+  ['karetka', 'Szybko, dzwoń po {karetkę}!', 'Quick, call an ambulance!'],
+  ['połowa', 'Po sezonie kupisz narty za {połowę} ceny.', 'After the season you’ll get skis for half the price.'],
+  ['teściowa', 'Znowu pokłóciliśmy się o moją {teściową}.', 'We’ve quarrelled about my mother-in-law again.'],
+  ['choroba', 'Przez {chorobę} straciłem cały semestr.', 'I lost a whole semester because of an illness. (a man speaking)'],
+  ['dziecko', 'Pojedziesz dzisiaj po {dzieci} do przedszkola?', 'Will you go and get the children from nursery school today?'],
+  ['bramkarz', 'Klub zapłacił miliony za tego {bramkarza}.', 'The club paid millions for that goalkeeper.'],
+  ['tor', 'Nie przechodź przez {tory}, to niebezpieczne!', 'Don’t cross the tracks, it’s dangerous!'],
+  ['cisza', 'Ile razy mam cię prosić o {ciszę}?', 'How many times do I have to ask you for some quiet?'],
+  ['wizyta', 'Zapłaciłam trzysta złotych za prywatną {wizytę} u okulisty.', 'I paid three hundred zlotys for a private appointment with an eye doctor. (a woman speaking)'],
+  ['godzina', 'Za {godzinę} przychodzą goście, a ja jeszcze nie posprzątałam.', 'The guests are coming in an hour and I haven’t tidied up yet. (a woman speaking)'],
+  ['uwaga', 'Przepraszam za tę bezmyślną {uwagę}.', 'I’m sorry for that thoughtless remark.'],
 ]);
 
 PL.items('ACC:time', [
@@ -239,6 +311,18 @@ PL.items('ACC:time', [
   ['miesiąc', 'Byłam w Krakowie przez {miesiąc}.', 'I was in Kraków for a month.'],
   ['piątek', 'Spotkajmy się w {piątek}.', 'Let’s meet on Friday.'],
   ['godzina', 'Czekałem na ciebie przez {godzinę}!', 'I waited for you for an hour!'],
+  ['wtorek', 'Przesyłka przyjdzie dopiero we {wtorek}.', 'The parcel won’t arrive until Tuesday.'],
+  ['czwartek', 'Nie mogę w {czwartek}, mam próbę.', 'I can’t make Thursday, I’ve got a rehearsal.'],
+  ['środa', 'W {środę} rano idę oddać krew.', 'On Wednesday morning I’m going to give blood.'],
+  ['sobota', 'W {soboty} śpimy do dziesiątej.', 'On Saturdays we sleep till ten.'],
+  ['dzień', 'Nie ma sensu jechać tam na dwa {dni}.', 'There’s no point in going there for two days.'],
+  ['sekunda', 'Odwróciłam się tylko na {sekundę}!', 'I only turned away for a second!'],
+  ['chwila', 'Mogę cię prosić na {chwilę}?', 'Can I borrow you for a moment?'],
+  ['noc', 'Zarezerwowaliśmy pokój na dwie {noce}.', 'We’ve booked a room for two nights.'],
+  ['rok', 'Mieszkałam w tej dzielnicy przez trzy {lata}.', 'I lived in this part of town for three years.'],
+  ['zima', 'Przez {zimę} przytyłem pięć kilo.', 'I put on five kilos over the winter.'],
+  ['wakacje', 'Kuba pracował jako kucharz przez całe {wakacje}.', 'Kuba worked as a cook all through the summer holidays.'],
+  ['semestr', 'Przez cały {semestr} nie otworzyłeś książki!', 'You haven’t opened a book all semester!'],
 ]);
 
 PL.items('GEN:nie-ma', [
@@ -251,6 +335,18 @@ PL.items('GEN:nie-ma', [
   ['pieniądze', 'Nie ma {pieniędzy} na koncie.', 'There’s no money in the account.'],
   ['czas', 'Szybko, nie ma {czasu}!', 'Quick, there’s no time!'],
   ['mama', '{Mamy} jeszcze nie ma.', 'Mum isn’t here yet.'],
+  ['nazwisko', 'Na liście nie ma mojego {nazwiska}.', 'My surname isn’t on the list.'],
+  ['wysyłka', 'Niestety w weekendy nie ma {wysyłki|wysyłek}.', 'Unfortunately there’s no shipping at weekends.'],
+  ['facet', 'Normalnych {facetów} już nie ma!', 'There are no normal guys left!'],
+  ['treść', 'W mailu nie było {treści}, tylko załącznik.', 'There was no text in the email, only an attachment.'],
+  ['malarz', 'Już dziewiąta, a {malarzy} nadal nie ma!', 'It’s nine already and the painters still aren’t here!'],
+  ['herbata', 'Zwykłej {herbaty} nie ma, jest tylko zielona.', 'There’s no ordinary tea, only green.'],
+  ['główka', 'W całym sklepie nie było ani jednej {główki} sałaty.', 'There wasn’t a single head of lettuce in the whole shop.'],
+  ['prąd', 'Znowu nie ma {prądu} w całym bloku!', 'There’s no electricity in the whole building again!'],
+  ['miejsce', 'Nigdzie nie ma wolnych {miejsc}, krążymy już godzinę!', 'There are no free spaces anywhere, we’ve been driving round for an hour! (trying to park)'],
+  ['śnieg', 'Na święta chyba nie będzie {śniegu}.', 'There probably won’t be any snow at Christmas.'],
+  ['Zosia', 'Na sylwestrze nie będzie {Zosi}, pokłóciłyśmy się.', 'Zosia won’t be at the New Year’s Eve party, we’ve fallen out.'],
+  ['dym', 'Nie ma {dymu} bez ognia.', 'There’s no smoke without fire.'],
 ]);
 
 PL.items('GEN:negation', [
@@ -264,6 +360,18 @@ PL.items('GEN:negation', [
   ['miasto', 'Nie lubię tego {miasta}.', 'I don’t like this town.'],
   ['herbata', 'Dziękuję, nie chcę {herbaty}.', 'No thanks, I don’t want any tea.'],
   ['pogoda', 'Nie lubię takiej {pogody}.', 'I don’t like weather like this.'],
+  ['pewność', 'Nie mam {pewności}, czy zamknęłam drzwi.', 'I’m not certain whether I locked the door. (a woman speaking)'],
+  ['okolica', 'Po zmroku nie polecam tej {okolicy}.', 'I don’t recommend this area after dark.'],
+  ['piłka', 'Bramkarz nie złapał {piłki} i przegraliśmy.', 'The goalkeeper didn’t catch the ball and we lost.'],
+  ['umowa', 'Firma nie przedłużyła mi {umowy}.', 'The company didn’t extend my contract.'],
+  ['klucz', 'Znowu nie mogę znaleźć {kluczy} do piwnicy.', 'Once again I can’t find the keys to the cellar.'],
+  ['pieniądze', 'Z zasady nie pożyczam {pieniędzy} rodzinie.', 'On principle I don’t lend money to family.'],
+  ['mięso', 'Od roku nie jem {mięsa}.', 'I haven’t eaten meat for a year.'],
+  ['metoda', 'Na kaca nie znam lepszej {metody}.', 'I don’t know a better way to cure a hangover.'],
+  ['uczucie', 'Nigdy nie umiał okazywać {uczuć}.', 'He never knew how to show his feelings.'],
+  ['sens', 'Ta dyskusja nie ma {sensu}.', 'There’s no point in this discussion.'],
+  ['but', 'Dlaczego nie kupiłeś odpowiednich {butów}?', 'Why didn’t you buy the right shoes? (to a man)'],
+  ['zmywarka', 'Nie włączaj {zmywarki}, jest prawie pusta.', 'Don’t switch on the dishwasher, it’s almost empty.'],
 ]);
 
 PL.items('GEN:of', [
@@ -277,6 +385,18 @@ PL.items('GEN:of', [
   ['dziecko', 'Zabawki {dzieci} leżą wszędzie.', 'The children’s toys are lying everywhere.'],
   ['Polska', 'Warszawa jest stolicą {Polski}.', 'Warsaw is the capital of Poland.'],
   ['brat', 'To jest żona mojego {brata}.', 'This is my brother’s wife.'],
+  ['sędzia', 'To wszystko wina {sędziego}!', 'It’s all the referee’s fault! (the referee is a man)'],
+  ['ból', 'Lekarz szuka przyczyny tego {bólu}.', 'The doctor is looking for the cause of this pain.'],
+  ['energia', 'Ceny {energii} znowu rosną.', 'Energy prices are going up again.'],
+  ['właściciel', 'Meble poprzedniego {właściciela} zostały w piwnicy.', 'The previous owner’s furniture is still in the basement.'],
+  ['kolejka', 'Gdzie jest koniec tej {kolejki}?', 'Where’s the end of this queue?'],
+  ['sąsiad', 'Pies {sąsiadów} szczeka od rana.', 'The neighbours’ dog has been barking since this morning.'],
+  ['teściowa', 'Zapomniałem o urodzinach {teściowej}!', 'I forgot my mother-in-law’s birthday!'],
+  ['ściana', 'Nie podoba mi się kolor tych {ścian}.', 'I don’t like the colour of these walls.'],
+  ['dzieciństwo', 'To smak mojego {dzieciństwa}!', 'This is the taste of my childhood!'],
+  ['pole', 'Utknęliśmy na środku {pola}, przyślij kogoś!', 'We’re stuck in the middle of a field, send somebody!'],
+  ['Ukraina', 'Prezydent {Ukrainy} przyjeżdża jutro do Warszawy.', 'The president of Ukraine is coming to Warsaw tomorrow.'],
+  ['córka', 'Taksówkarz pokazał mi zdjęcie swojej {córki}.', 'The taxi driver showed me a photo of his daughter.'],
 ]);
 
 PL.items('GEN:quantity', [
@@ -290,6 +410,18 @@ PL.items('GEN:quantity', [
   ['kobieta', 'W tej firmie pracuje wiele {kobiet}.', 'Many women work in this company.'],
   ['mleko', 'Dodaj trochę {mleka}.', 'Add a little milk.'],
   ['wino', 'Poprosimy butelkę czerwonego {wina}.', 'A bottle of red wine, please.'],
+  ['cukier', 'Ile {cukru} dajesz do tego ciasta?', 'How much sugar do you put in this cake?'],
+  ['funkcja', 'Ten telefon ma za dużo {funkcji}.', 'This phone has too many functions.', { cell: 'pl.GEN' }],
+  ['los', 'Kupiłam pięć {losów} i nic nie wygrałam.', 'I bought five lottery tickets and didn’t win anything. (a woman speaking)'],
+  ['śnieg', 'Spadło pół metra {śniegu}, szkoła jest zamknięta.', 'Half a metre of snow has fallen, the school is closed.'],
+  ['kandydat', 'Na jedno miejsce jest siedmiu {kandydatów}.', 'There are seven candidates for each place.'],
+  ['wiara', 'Więcej {wiary} w siebie!', 'Have more faith in yourself!'],
+  ['miejsce', 'W trzecim wagonie jest jeszcze kilka wolnych {miejsc}.', 'There are still a few free seats in the third carriage.'],
+  ['błąd', 'Zrobiłeś w tym mailu osiem {błędów}.', 'You’ve made eight mistakes in this email. (to a man)'],
+  ['czasopismo', 'Po co ci ten stos starych {czasopism}?', 'What do you need this pile of old magazines for?'],
+  ['rok', 'Nasz samochód ma już piętnaście {lat}.', 'Our car is already fifteen years old.'],
+  ['reklama', 'W połowie filmu puścili dwadzieścia minut {reklam}.', 'Halfway through the film they showed twenty minutes of adverts.'],
+  ['przyjaciel', 'Mam już w Krakowie kilku {przyjaciół}.', 'I already have a few friends in Kraków.'],
 ]);
 
 PL.items('GEN:do-z-od', [
@@ -304,6 +436,18 @@ PL.items('GEN:do-z-od', [
   ['lekarz', 'Muszę iść do {lekarza}.', 'I have to go to the doctor.'],
   ['Niemcy', 'Mój sąsiad pochodzi z {Niemiec}.', 'My neighbour comes from Germany.'],
   ['Warszawa', 'Ten pociąg jedzie do {Warszawy}.', 'This train goes to Warsaw.'],
+  ['auto', 'Wsiadaj do {auta}, bo się spóźnimy!', 'Get in the car or we’ll be late!'],
+  ['obóz', 'Syn wrócił z {obozu} cały w siniakach.', 'My son came back from camp covered in bruises.'],
+  ['Tomek', 'Te kwiaty są od {Tomka}?', 'Are these flowers from Tomek?'],
+  ['wrzesień', 'Od {września} mam dodatkowe lekcje angielskiego.', 'I’ve had extra English lessons since September.'],
+  ['dworzec', 'Daleko stąd do {dworca}?', 'Is it far from here to the station?'],
+  ['teoria', 'Przejdźmy wreszcie od {teorii} do praktyki.', 'Let’s finally move on from theory to practice.'],
+  ['krawędź', 'Proszę odsunąć się od {krawędzi} peronu.', 'Please stand back from the edge of the platform.'],
+  ['góra', 'Przywieźliśmy wam ser prosto z {gór}.', 'We’ve brought you some cheese straight from the mountains.'],
+  ['lodówka', 'Zajrzyj do {lodówki}, może coś zostało.', 'Have a look in the fridge, maybe there’s something left.'],
+  ['urzędnik', 'Od tego {urzędnika} niczego się nie dowiesz.', 'You won’t find anything out from that official.'],
+  ['tramwaj', 'Wysiadłam z {tramwaju} o jeden przystanek za wcześnie.', 'I got off the tram one stop too early.'],
+  ['trasa', 'Zjechaliśmy z {trasy}, żeby zobaczyć wodospad.', 'We turned off our route to see a waterfall.'],
 ]);
 
 PL.items('GEN:bez-dla', [
@@ -317,6 +461,18 @@ PL.items('GEN:bez-dla', [
   ['przyjaciel', 'Mam prezent dla mojego {przyjaciela}.', 'I have a present for my friend.'],
   ['problem', 'Zrobiłem to bez {problemu}.', 'I did it without any problem.'],
   ['lekarz', 'Byłam dziś u {lekarza}.', 'I was at the doctor’s today.'],
+  ['kod', 'Bez {kodu} nie wejdziesz do klatki.', 'You won’t get into the building without the code.'],
+  ['żart', 'Tylko bez {żartów}, to poważna sprawa.', 'No jokes, please, this is a serious matter.'],
+  ['fan', 'Ten sklep to raj dla {fanów} komiksów.', 'This shop is heaven for comic-book fans.'],
+  ['sąsiadka', 'Zapasowe klucze są u {sąsiadki}.', 'The spare keys are at the neighbour’s.'],
+  ['papież', 'Stałam tuż obok {papieża}!', 'I was standing right next to the Pope!'],
+  ['metro', 'Szukamy mieszkania blisko {metra}.', 'We’re looking for a flat near the metro.'],
+  ['zakupy', 'Podczas {zakupów} w Londynie zgubiłam paszport.', 'I lost my passport while shopping in London.'],
+  ['religia', 'Zamiast {religii} mamy dziś matematykę.', 'Today we’ve got maths instead of religious education.'],
+  ['Tomek', 'Oprócz {Tomka} nikt nie przyszedł.', 'Apart from Tomek, nobody came.'],
+  ['koleżanka', 'Wśród moich {koleżanek} tylko Ania ma prawo jazdy.', 'Of all my friends only Ania has a driving licence. (women friends)'],
+  ['dworzec', 'Naprzeciwko {dworca} jest całodobowa apteka.', 'There’s a 24-hour pharmacy opposite the station.'],
+  ['narzędzie', 'Nic tu nie naprawię bez {narzędzi}.', 'I can’t fix anything here without tools.'],
 ]);
 
 PL.items('GEN:verbs', [
@@ -329,6 +485,18 @@ PL.items('GEN:verbs', [
   ['telefon', 'Mogę użyć twojego {telefonu}?', 'Can I use your phone?'],
   ['gość', 'Spodziewamy się {gości}.', 'We’re expecting guests.'],
   ['radio', 'Rano słucham {radia}.', 'In the morning I listen to the radio.'],
+  ['kierowca', 'Nasza firma szuka {kierowcy} we Wrocławiu.', 'Our company is looking for a driver in Wrocław.'],
+  ['igła', 'Od dziecka boję się {igieł}.', 'I’ve been afraid of needles since I was a child.'],
+  ['podróż', 'Zazdroszczę wam {podróży} do Chin!', 'I envy you your trip to China!'],
+  ['raport', 'Szefowa żąda {raportu} do końca dnia.', 'The boss is demanding the report by the end of the day.'],
+  ['tort', 'Spróbuj {tortu} kawowego, sama piekłam.', 'Try the coffee cake, I baked it myself. (a woman speaking)'],
+  ['walizka', 'Popilnuje pani mojej {walizki}?', 'Could you keep an eye on my suitcase? (to a woman you don’t know)'],
+  ['poniedziałek', 'Po prostu nienawidzę {poniedziałków}.', 'I just hate Mondays.'],
+  ['portfel', 'Zapomniałem {portfela}, zapłacisz za mnie?', 'I’ve forgotten my wallet, will you pay for me?'],
+  ['pobyt', 'Życzymy państwu udanego {pobytu}.', 'We wish you a pleasant stay. (to hotel guests)'],
+  ['platforma', 'Używam tej {platformy} do nauki polskiego.', 'I use this platform to learn Polish.'],
+  ['sen', 'Mózg potrzebuje {snu}, nie kolejnej kawy.', 'The brain needs sleep, not another coffee.'],
+  ['wiersz', 'Muszę się nauczyć tego {wiersza} na jutro.', 'I have to learn this poem by heart for tomorrow.'],
 ]);
 
 PL.items('DAT:to-whom', [
@@ -342,6 +510,18 @@ PL.items('DAT:to-whom', [
   ['ojciec', 'Daliśmy {ojcu} nowy zegarek.', 'We gave father a new watch.'],
   ['babcia', 'Opowiedz {babci}, co się stało.', 'Tell Grandma what happened.'],
   ['tata', 'Zrobiłam {tacie} kawę.', 'I made Dad a coffee.'],
+  ['Paweł', 'Pokaż {Pawłowi} tę opcję w telefonie.', 'Show Paweł that option on the phone. (to a friend)'],
+  ['klient', 'Do piątku musimy wysłać {klientowi} konkretną ofertę.', 'We have to send the client a specific offer by Friday.'],
+  ['żona', 'Kupiłem {żonie} nową kawiarkę.', 'I’ve bought my wife a new moka pot. (a man speaking)'],
+  ['sąsiadka', 'Kurier pomylił drzwi i dał paczkę {sąsiadce}.', 'The courier got the wrong door and gave the parcel to our neighbour. (a woman)'],
+  ['szef', 'Nie mów {szefowi}, gdzie naprawdę byłam.', 'Don’t tell the boss where I really was. (a woman speaking)'],
+  ['rodzice', 'Daliśmy {rodzicom} w prezencie lot balonem.', 'We gave our parents a balloon flight as a present.'],
+  ['kelner', 'Zostawiłeś {kelnerowi} jakiś napiwek?', 'Did you leave the waiter a tip? (to a man)'],
+  ['kot', 'Daj {kotu} jeść, bo miauczy od rana.', 'Give the cat something to eat, it’s been meowing since this morning.'],
+  ['policjant', 'Tłumaczyłam {policjantowi}, że się spieszę.', 'I was explaining to the policeman that I was in a hurry. (a woman speaking)'],
+  ['teściowa', 'Trzeba wreszcie oddać {teściowej} jej garnek.', 'It’s time we gave my mother-in-law her pot back.'],
+  ['chłopiec', 'Kto dał {chłopcu} taką niebezpieczną zabawkę?', 'Who gave the boy such a dangerous toy?'],
+  ['słuchacz', 'Rozdajemy dziś {słuchaczom} bilety na koncert.', 'Today we’re giving away concert tickets to our listeners.'],
 ]);
 
 PL.items('DAT:verbs', [
@@ -354,6 +534,17 @@ PL.items('DAT:verbs', [
   ['sąsiad', 'Przyglądam się nowemu {sąsiadowi}.', 'I’m taking a good look at the new neighbour.'],
   ['kot', 'Czy {kotu} smakuje ta karma?', 'Does the cat like this food?'],
   ['przyjaciel', 'Dziękuję mojemu {przyjacielowi} za wszystko.', 'I thank my friend for everything.'],
+  ['Andrzej', 'Pomóż {Andrzejowi} wnieść szafę, sam nie da rady.', 'Help Andrzej carry the wardrobe up, he can’t manage on his own.'],
+  ['tłumacz', 'Podziękujmy {tłumaczowi} za cierpliwość.', 'Let’s thank the interpreter for his patience.'],
+  ['wróg', 'Najgorszemu {wrogowi} nie życzę takiego szefa.', 'I wouldn’t wish a boss like that on my worst enemy.'],
+  ['demokracja', 'Kłamstwa polityków szkodzą {demokracji}.', 'Politicians’ lies harm democracy.'],
+  ['mieszkaniec', 'Hałas z placu budowy przeszkadza {mieszkańcom}.', 'The noise from the building site bothers the residents.'],
+  ['gość', 'Czy {gościom} smakowała pita z falafelem?', 'Did the guests like the pita with falafel?'],
+  ['oko', 'Nie wierzyłem własnym {oczom}.', 'I couldn’t believe my own eyes.'],
+  ['siostra', 'Przestań dokuczać {siostrze}!', 'Stop teasing your sister!'],
+  ['koleżanka', 'Zazdroszczę {koleżance} z biura, ma wolne piątki.', 'I envy a colleague at the office, she has Fridays off.'],
+  ['pies', 'Obcemu {psu} lepiej nie ufać.', 'It’s better not to trust a strange dog.'],
+  ['córka', 'Mojej {córce} nie podoba się nowa szkoła.', 'My daughter doesn’t like her new school.'],
 ]);
 
 PL.items('DAT:feel', [
@@ -364,6 +555,17 @@ PL.items('DAT:feel', [
   ['Kasia', '{Kasi} podoba się Kraków.', 'Kasia likes Kraków.'],
   ['kolega', 'Mojemu {koledze} jest wszystko jedno.', 'My friend doesn’t mind either way.'],
   ['babcia', '{Babci} jest dziś lepiej.', 'Grandma is feeling better today.'],
+  ['Marek', 'Na dodatek {Markowi} zrobiło się słabo w autobusie.', 'On top of that, Marek felt faint on the bus.'],
+  ['mąż', 'Mojemu {mężowi} było głupio, że zapomniał o rocznicy.', 'My husband was embarrassed that he’d forgotten our anniversary.'],
+  ['nikt', '{Nikomu} nie chciało się zmywać.', 'Nobody felt like doing the washing-up.'],
+  ['wszyscy', 'Po długim marszu {wszystkim} chciało się pić.', 'After the long march everyone was thirsty.'],
+  ['gość', 'Włącz muzykę, {gościom} się nudzi.', 'Put some music on, the guests are bored.'],
+  ['teściowa', '{Teściowej} nie podoba się nasza nowa narzuta.', 'My mother-in-law doesn’t like our new bedspread.'],
+  ['tata', '{Tacie} było szkoda dwudziestu euro na parking.', 'Dad didn’t want to waste twenty euros on parking.'],
+  ['rodzice', 'Kiedy zadzwoniłam, {rodzicom} wyraźnie ulżyło.', 'When I rang, my parents were clearly relieved.'],
+  ['ty', 'Skarbie, nie za gorąco {ci} w tej kurtce?', 'Aren’t you too hot in that jacket, darling?'],
+  ['kot', 'Zobacz, jak {kotu} wygodnie na twoim swetrze!', 'Look how comfortable the cat is on your jumper!'],
+  ['siostra', 'Mojej {siostrze} w ciąży ciągle było niedobrze.', 'My sister felt sick all the time when she was pregnant.'],
 ]);
 
 PL.items('DAT:prep', [
@@ -372,6 +574,17 @@ PL.items('DAT:prep', [
   ['przyjaciel', 'Dzięki {przyjacielowi} znalazłem pracę.', 'Thanks to a friend I found a job.'],
   ['mama', 'Zrobił to wbrew {mamie}.', 'He did it against Mum’s wishes.'],
   ['morze', 'Szliśmy powoli ku {morzu}.', 'We walked slowly towards the sea.'],
+  ['Maria', 'Dzięki {Marii} mamy bilety na koncert.', 'Thanks to Maria we’ve got tickets for the concert.'],
+  ['natura', 'Wstawanie przed świtem jest wbrew {naturze}!', 'Getting up before dawn is against nature!'],
+  ['sprzęt', 'Skończyliśmy wcześniej dzięki nowemu {sprzętowi}.', 'We finished early thanks to the new equipment.'],
+  ['ty', 'Nie mam nic przeciwko {tobie}, jestem tylko zmęczona.', 'I’ve got nothing against you, I’m just tired. (to a friend)'],
+  ['podwyżka', 'Protest przeciwko {podwyżkom} trwa już tydzień.', 'The protest against the price rises has been going on for a week.'],
+  ['zaskoczenie', 'Ku mojemu {zaskoczeniu} wszyscy przyszli na czas.', 'To my surprise, everyone came on time.'],
+  ['rodzice', 'Tylko dzięki {rodzicom} spłaciłam długi.', 'It’s only thanks to my parents that I’ve paid off my debts.'],
+  ['wola', 'Wbrew {woli} ojca wybrał karierę muzyka.', 'Against his father’s will, he chose a career as a musician.'],
+  ['koniec', 'Wakacje mają się ku {końcowi}.', 'The holidays are drawing to an end.'],
+  ['bóg', 'Dzięki {Bogu}, że nic ci nie jest!', 'Thank God you’re all right!'],
+  ['pozór', 'Wbrew {pozorom} to wcale nie jest trudne.', 'Contrary to appearances, it isn’t difficult at all.'],
 ]);
 
 PL.items('INS:z', [
@@ -385,6 +598,18 @@ PL.items('INS:z', [
   ['cukier', 'Herbata z {cukrem} czy bez?', 'Tea with sugar or without?'],
   ['siostra', 'Jadę na wakacje z {siostrą}.', 'I’m going on holiday with my sister.'],
   ['żona', 'Przyszedł z {żoną}.', 'He came with his wife.'],
+  ['kierowniczka', 'Chcę rozmawiać z {kierowniczką}!', 'I want to speak to the manager! (the manager is a woman)'],
+  ['partner', 'Może pani przyjść z {partnerem}.', 'You can come with your partner. (politely, to a woman)'],
+  ['adres', 'Zgubiłam kartkę z {adresem} hotelu.', 'I’ve lost the piece of paper with the hotel’s address.'],
+  ['flaga', 'Kibice z {flagami} zajęli cały wagon.', 'Fans with flags took over the whole carriage.'],
+  ['silnik', 'Mam problem z {silnikiem}, nie chce odpalić.', 'I’ve got a problem with the engine, it won’t start.'],
+  ['biznes', 'Nie łącz przyjaźni z {biznesem}.', 'Don’t mix friendship with business.'],
+  ['kto', 'Z {kim} byłaś wczoraj na kolacji?', 'Who did you go to dinner with last night? (to a woman)'],
+  ['wózek', 'Po tych schodach nie wejdę z {wózkiem}.', 'I can’t get up these stairs with the pushchair.'],
+  ['człowiek', 'Nie da się pracować z takimi {ludźmi}!', 'It’s impossible to work with people like that!'],
+  ['teściowa', 'Dogadujesz się z {teściową}?', 'Do you get on with your mother-in-law?'],
+  ['makaron', 'Rosół z {makaronem} leczy wszystko.', 'Chicken soup with noodles cures everything.'],
+  ['chłopak', 'Zerwała z {chłopakiem} przez SMS-a.', 'She broke up with her boyfriend by text.'],
 ]);
 
 PL.items('INS:place', [
@@ -398,6 +623,18 @@ PL.items('INS:place', [
   ['łóżko', 'Twoje buty są pod {łóżkiem}.', 'Your shoes are under the bed.'],
   ['miasto', 'Mieszkamy za {miastem}.', 'We live just outside the town.', { n: '*za miastem*, literally “behind the town”, means out of town, in the countryside nearby.' }],
   ['góra', 'Nad {górami} latają ptaki.', 'Birds are flying over the mountains.'],
+  ['głowa', 'Uwaga, masz pająka nad {głową}!', 'Watch out, there’s a spider above your head!'],
+  ['papier', 'Pod {papierami} na biurku znalazłam swój paszport.', 'Under the papers on the desk I found my passport.'],
+  ['most', 'Stoję w korku przed {mostem}.', 'I’m stuck in traffic just before the bridge.'],
+  ['sprzedawczyni', 'Za {sprzedawczynią} wisi cennik.', 'The price list is hanging behind the shop assistant.'],
+  ['my', 'Kot całą noc spał między {nami}.', 'The cat slept between us all night.'],
+  ['kościół', 'Po ślubie goście śpiewali nam przed {kościołem}.', 'After the wedding the guests sang to us in front of the church.'],
+  ['znak', 'Zatrzymaj się przed {znakiem} stop!', 'Stop at the stop sign!'],
+  ['księgowy', 'Na zdjęciu stoję między szefem a {księgowym}.', 'In the photo I’m standing between the boss and the accountant.'],
+  ['rzeka', 'Wieczorem nad {rzeką} jest pełno komarów.', 'In the evening there are mosquitoes everywhere by the river.'],
+  ['zamek', 'Podobno pod {zamkiem} leży złoto.', 'They say there’s gold under the castle.'],
+  ['linia', 'Proszę stać za żółtą {linią}.', 'Please stand behind the yellow line.'],
+  ['chmura', 'Zobacz, lecimy już nad {chmurami}!', 'Look, we’re already flying above the clouds!'],
 ]);
 
 PL.items('INS:byc', [
@@ -411,6 +648,18 @@ PL.items('INS:byc', [
   ['przyjaciel', 'Był moim najlepszym {przyjacielem}.', 'He was my best friend.'],
   ['studentka', 'Kasia jest {studentką}.', 'Kasia is a student.'],
   ['lekarka', 'Moja siostra chce być {lekarką}.', 'My sister wants to be a doctor.'],
+  ['mąż', 'On nie jest moim {mężem}, tylko szefem.', 'He’s not my husband, he’s my boss.'],
+  ['trener', 'Kto zostanie nowym {trenerem} reprezentacji?', 'Who will become the new coach of the national team?'],
+  ['uczennica', 'W gimnazjum byłam najgorszą {uczennicą} w klasie.', 'In middle school I was the worst pupil in the class. (a woman speaking)'],
+  ['świadek', 'Chcesz być moim {świadkiem} na ślubie?', 'Do you want to be my witness at the wedding? (to a man)'],
+  ['cud', 'To, że nikt nie zginął, jest {cudem}.', 'It’s a miracle that nobody was killed.'],
+  ['kierowca', 'Dziadek przez trzydzieści lat był {kierowcą} autobusu.', 'Grandpa was a bus driver for thirty years.'],
+  ['szefowa', 'Od marca jestem {szefową} działu księgowości.', 'I’ve been the head of the accounts department since March. (a woman speaking)'],
+  ['gość', 'Proszę usiąść, są państwo naszymi {gośćmi}.', 'Please sit down, you are our guests. (politely, to a couple)'],
+  ['facet', 'Twój brat jest strasznie zabawnym {facetem}.', 'Your brother is a really funny guy.'],
+  ['babcia', 'W maju zostanę {babcią}!', 'I’m going to be a grandmother in May!'],
+  ['tłumaczka', 'Moja żona była kiedyś {tłumaczką} japońskiego.', 'My wife used to be a translator of Japanese.'],
+  ['sąsiad', 'No to teraz jesteśmy {sąsiadami}!', 'Well, now we’re neighbours!'],
 ]);
 
 PL.items('INS:means', [
@@ -421,6 +670,18 @@ PL.items('INS:means', [
   ['samolot', 'Lecę do Finlandii {samolotem}.', 'I’m flying to Finland.'],
   ['rower', 'Latem jeżdżę {rowerem}.', 'In summer I go by bike.'],
   ['tramwaj', 'Pojedziemy {tramwajem} czy pójdziemy pieszo?', 'Shall we take the tram or walk?'],
+  ['nóż', 'Pokrój mięso ostrym {nożem}.', 'Cut the meat with a sharp knife.'],
+  ['gotówka', 'U tego sprzedawcy zapłacisz tylko {gotówką}.', 'With this seller you can only pay in cash.'],
+  ['taksówka', 'Po imprezie przyjaciółka wróciła {taksówką}.', 'After the party my friend went home by taxi.'],
+  ['palec', 'Nie pokazuj {palcem}, to niegrzeczne.', 'Don’t point with your finger, it’s rude.'],
+  ['ręka', 'Pizzę najlepiej jeść {rękami|rękoma}.', 'Pizza is best eaten with your hands.'],
+  ['winda', 'Ja jadę {windą}, wy idźcie schodami.', 'I’m taking the lift, you take the stairs. (to several people)'],
+  ['mail', 'Wyślij mi fakturę {mailem}.', 'Send me the invoice by email.'],
+  ['klucz', 'Cholera, ktoś porysował mi auto {kluczem}!', 'Damn, somebody has scratched my car with a key!'],
+  ['ołówek', 'Ściągę napisała {ołówkiem} na ławce.', 'She wrote her crib notes on the desk in pencil.'],
+  ['ząb', 'Zwariowałeś? Nie otwieraj butelki {zębami}!', 'Are you crazy? Don’t open the bottle with your teeth!'],
+  ['metro', '{Metrem} będziemy tam w dziesięć minut.', 'By metro we’ll be there in ten minutes.'],
+  ['łódka', 'Przy takich falach nie popłyniemy {łódką}.', 'With waves like these we won’t go out in the boat.'],
 ]);
 
 PL.items('INS:verbs', [
@@ -431,6 +692,18 @@ PL.items('INS:verbs', [
   ['pogoda', 'Cieszymy się piękną {pogodą}.', 'We’re enjoying the beautiful weather.'],
   ['film', 'Wszyscy zachwycają się tym {filmem}.', 'Everyone is raving about this film.'],
   ['język', 'Interesuję się {językami}.', 'I’m interested in languages.'],
+  ['Japonia', 'Od dziecka interesuję się {Japonią}.', 'I’ve been interested in Japan since I was a child.'],
+  ['lody', 'Podzielisz się ze mną {lodami}?', 'Will you share your ice cream with me? (to a friend)'],
+  ['firma', 'Kto teraz kieruje waszą {firmą}?', 'Who’s running your company now?'],
+  ['inicjatywa', 'Wykaż się wreszcie jakąś {inicjatywą}!', 'Show some initiative for once! (to a friend)'],
+  ['ogród', 'Na emeryturze zajmuje się głównie {ogrodem}.', 'Now that she’s retired, she mostly looks after the garden.'],
+  ['filmik', 'Nie przejmuj się tym głupim {filmikiem}.', 'Don’t worry about that stupid video.'],
+  ['zupa', 'Nawet teściowa zachwycała się moją {zupą}!', 'Even my mother-in-law raved about my soup!'],
+  ['czytanie', 'Jak zainteresować dziecko {czytaniem}?', 'How do you get a child interested in reading?'],
+  ['grypa', 'Uważaj, bo zarazisz się ode mnie {grypą}.', 'Careful, or you’ll catch the flu from me.'],
+  ['siostrzeniec', 'Opiekuję się dziś malutkim {siostrzeńcem}.', 'I’m looking after my tiny nephew today. (my sister’s son)'],
+  ['wakacje', 'Ciesz się {wakacjami} i nie myśl o pracy.', 'Enjoy your holiday and don’t think about work. (to a friend)'],
+  ['pieniądze', 'Nie martw się {pieniędzmi}, jakoś damy radę.', 'Don’t worry about money, we’ll manage somehow.'],
 ]);
 
 PL.items('LOC:w-na', [
@@ -446,6 +719,18 @@ PL.items('LOC:w-na', [
   ['wieś', 'Dziadkowie mieszkają na {wsi}.', 'My grandparents live in the countryside.'],
   ['lodówka', 'Mleko jest w {lodówce}.', 'The milk is in the fridge.'],
   ['Niemcy', 'Mój kuzyn pracuje w {Niemczech}.', 'My cousin works in Germany.'],
+  ['pobliże', 'Czy w {pobliżu} jest jakiś bankomat?', 'Is there a cash machine nearby?'],
+  ['szafka', 'Coś słodkiego jest w {szafce} nad zlewem.', 'There’s something sweet in the cupboard above the sink.'],
+  ['festiwal', 'Adama poznałam na {festiwalu} filmowym.', 'I met Adam at a film festival.'],
+  ['impreza', 'Na {imprezie} nie było alkoholu.', 'There was no alcohol at the party.'],
+  ['urząd', 'Podatek zapłacisz w {urzędzie} albo przez internet.', 'You can pay the tax at the council office or online.'],
+  ['tom', 'Nie mów mi, co będzie w drugim {tomie}!', 'Don’t tell me what happens in the second volume!'],
+  ['ręka', 'Przecież masz telefon w {ręce|ręku}!', 'But you’ve got your phone in your hand!'],
+  ['krzesło', 'Kto zostawił mokry ręcznik na {krześle}?', 'Who left a wet towel on the chair?'],
+  ['lotnisko', 'Utknęliśmy na {lotnisku} na całą noc.', 'We got stuck at the airport all night.'],
+  ['Włochy', 'We {Włoszech} codziennie jedliśmy lody.', 'In Italy we had ice cream every day.'],
+  ['podłoga', 'Dlaczego śpisz na {podłodze}?', 'Why are you sleeping on the floor?'],
+  ['spotkanie', 'Oddzwonię później, jestem na {spotkaniu}.', 'I’ll call back later, I’m in a meeting.'],
 ]);
 
 PL.items('LOC:o', [
@@ -457,6 +742,18 @@ PL.items('LOC:o', [
   ['brat', 'Opowiedz mi o swoim {bracie}.', 'Tell me about your brother.'],
   ['przyszłość', 'Musimy pomyśleć o {przyszłości}.', 'We have to think about the future.'],
   ['rzecz', 'Zapomniałem o jednej {rzeczy}.', 'I forgot about one thing.'],
+  ['szkolenie', 'Kto wam powiedział o tym {szkoleniu}?', 'Who told you about this training course?'],
+  ['budżet', 'Na zebraniu mówiliśmy tylko o {budżecie}.', 'At the meeting we only talked about the budget.'],
+  ['aktor', 'Czytałam coś ciekawego o tym {aktorze}.', 'I read something interesting about that actor.'],
+  ['roślina', 'Moja mama wie wszystko o {roślinach}.', 'My mum knows everything about plants.'],
+  ['Paula', 'Słyszałeś już o {Pauli} i Tomku?', 'Have you heard about Paula and Tomek yet?'],
+  ['nienawiść', 'To film o miłości i {nienawiści}.', 'It’s a film about love and hate.'],
+  ['idiota', 'Nie chcę słyszeć ani słowa o tym {idiocie}!', 'I don’t want to hear another word about that idiot!'],
+  ['pies', 'Syn napisał wiersz o naszym {psie}.', 'My son has written a poem about our dog.'],
+  ['pogoda', 'W windzie zawsze gadamy o {pogodzie}.', 'In the lift we always chat about the weather.'],
+  ['rachunek', 'Pamiętaj o {rachunkach} za prąd.', 'Don’t forget about the electricity bills.'],
+  ['wypadek', 'W radiu mówili o {wypadku} na autostradzie.', 'On the radio they were talking about an accident on the motorway.'],
+  ['egzamin', 'Nie myśl teraz o {egzaminie}, odpocznij.', 'Don’t think about the exam now, get some rest.'],
 ]);
 
 PL.items('LOC:po-przy', [
@@ -468,6 +765,18 @@ PL.items('LOC:po-przy', [
   ['lekcja', 'Po {lekcji} pójdziemy na kawę.', 'After the lesson we’ll go for a coffee.'],
   ['park', 'Dzieci biegają po {parku}.', 'The children are running around the park.'],
   ['śniadanie', 'Po {śniadaniu} zawsze piję kawę.', 'After breakfast I always have a coffee.'],
+  ['dziecko', 'Nie mów tak przy {dzieciach}!', 'Don’t talk like that in front of the children!'],
+  ['kawa', 'Po włoskiej {kawie} trzęsą mi się ręce.', 'After Italian coffee my hands shake.'],
+  ['granica', 'Dziadkowie mieszkają tuż przy ukraińskiej {granicy}.', 'My grandparents live right by the Ukrainian border.'],
+  ['las', 'Od rana łazimy po {lesie} i ani jednego grzyba!', 'We’ve been wandering around the forest since morning and not a single mushroom!'],
+  ['kłótnia', 'Po wczorajszej {kłótni} nie odzywamy się do siebie.', 'After yesterday’s quarrel we’re not speaking to each other.'],
+  ['kasa', 'Czekam na ciebie przy {kasie} numer trzy.', 'I’m waiting for you at ticket desk number three.'],
+  ['egzamin', 'Zasnęłam od razu po {egzaminie} z literatury.', 'I fell asleep straight after the literature exam. (a woman speaking)'],
+  ['bar', 'Miejscowi siedzą przy {barze}, a turyści na tarasie.', 'The locals are sitting at the bar and the tourists on the terrace.'],
+  ['święto', 'Dietę zaczynam po {świętach}.', 'I’m starting my diet after Christmas.'],
+  ['droga', 'Po brytyjskich {drogach} jeździ się lewą stroną.', 'On British roads you drive on the left.'],
+  ['komputer', 'Znowu jesz przy {komputerze}?', 'Are you eating at the computer again?'],
+  ['medal', 'Płakała ze szczęścia po drugim {medalu}.', 'She cried with happiness after her second medal.'],
 ]);
 
 PL.items('VOC:address', [
@@ -480,6 +789,18 @@ PL.items('VOC:address', [
   ['tata', '{Tato}, możesz mnie odebrać?', 'Dad, can you pick me up?'],
   ['syn', '{Synu}, jestem z ciebie dumny.', 'Son, I’m proud of you.'],
   ['Marek', '{Marku}, szef do ciebie dzwoni.', 'Marek, the boss is calling you.'],
+  ['dziadek', '{Dziadku}, opowiedz jeszcze raz o Paryżu!', 'Grandpa, tell us about Paris again!'],
+  ['ciocia', '{Ciociu}, ten sernik jest cudowny!', 'Auntie, this cheesecake is wonderful!'],
+  ['prezes', 'Panie {prezesie}, ta kwota się nie zgadza.', 'Sir, this amount isn’t right. (to the head of a company)'],
+  ['córeczka', '{Córeczko}, masz takie zimne dłonie!', 'Sweetheart, your hands are so cold! (to one’s daughter)'],
+  ['synek', 'Wytrzyj nos, {synku}, i nie płacz.', 'Wipe your nose, darling, and don’t cry. (to one’s little son)'],
+  ['kierowca', 'Panie {kierowco}, proszę otworzyć drzwi!', 'Driver, please open the door!'],
+  ['kolega', 'Tu się nie parkuje, {kolego}.', 'You can’t park here, mate.'],
+  ['człowiek', '{Człowieku}, jak ty jedziesz?!', 'Man, what sort of driving is that?!'],
+  ['ksiądz', '{Księże} proboszczu, dach znowu przecieka.', 'Father, the roof is leaking again. (to a parish priest)'],
+  ['mąż', 'Dziś twoja kolej na zmywanie, {mężu}.', 'It’s your turn to wash up today, husband. (joking)'],
+  ['Ola', 'Co ty robisz, {Olu}? Przecież to sól!', 'What are you doing, Ola? That’s salt!'],
+  ['bóg', '{Boże}, jaki wstyd!', 'God, how embarrassing!'],
 ]);
 
 PL.items('PRON:short', [
@@ -495,6 +816,18 @@ PL.items('PRON:short', [
   ['ty', 'Czy mogę {ci} pomóc?', 'Can I help you?'],
   ['ja', 'Możesz {mnie} odwieźć do domu?', 'Can you drive me home?'],
   ['one', 'Dzieci? Widzę {je} w ogrodzie.', 'The kids? I can see them in the garden.', { n: '*dzieci* is the plural of neuter *dziecko*, so it is non-virile: “them” is *je*, not *ich*, even if they are all boys.' }],
+  ['ja', 'Ten dźwięk doprowadza {mnie} do szału.', 'That sound is driving me mad.'],
+  ['ja', 'Muzyka zawsze poprawia {mi} humor.', 'Music always puts me in a better mood.'],
+  ['ty', 'Zdradzę {ci} tajemnicę, ale nikomu nie mów.', 'I’ll tell you a secret, but don’t tell anyone.'],
+  ['wy', 'Nie słyszę {was}, mam słaby zasięg.', 'I can’t hear you (all), my signal’s weak.'],
+  ['on', 'Jacek? Nie ufam {mu} ani trochę.', 'Jacek? I don’t trust him one bit.'],
+  ['on', 'Ten film? Widziałam {go} trzy razy.', 'That film? I’ve seen it three times.'],
+  ['ona', 'Po upadku zawieźli {ją} do szpitala.', 'After the fall they took her to hospital.'],
+  ['my', 'Kelner przyniósł {nam} cudzy rachunek.', 'The waiter brought us somebody else’s bill.'],
+  ['my', 'Nikt {nas} nie uprzedził, że to rocznica ślubu.', 'Nobody warned us that it was a wedding anniversary.'],
+  ['oni', 'Wytłumacz {im} to jeszcze raz.', 'Explain it to them once more.'],
+  ['one', 'Gdzie moje okulary? Dopiero co {je} miałam.', 'Where are my glasses? I had them just a moment ago.'],
+  ['ona', 'Kup {jej} kwiaty i przeproś.', 'Buy her some flowers and apologise.'],
 ]);
 
 PL.items('PRON:n-forms', [
@@ -506,6 +839,18 @@ PL.items('PRON:n-forms', [
   ['oni', 'Mieszkam u {nich} od tygodnia.', 'I’ve been staying at their place for a week.'],
   ['on', 'Idę z {nim} do kina.', 'I’m going to the cinema with him.'],
   ['ona', 'Mam coś dla {niej}.', 'I have something for her.'],
+  ['on', 'Usiądź z przodu, obok {niego}.', 'Sit in the front, next to him.'],
+  ['ona', 'Nie wróciła na noc, martwię się o {nią}.', 'She didn’t come home last night, I’m worried about her.'],
+  ['one', 'Te gęsi szczypią, uważaj na {nie}!', 'Those geese bite, watch out for them!'],
+  ['oni', 'Dzięki {nim} wygraliśmy ten turniej.', 'Thanks to them, we won this tournament.'],
+  ['on', 'Nie mam nic przeciwko {niemu}.', 'I have nothing against him.'],
+  ['ono', 'Zapomniałem o mleku, skoczysz po {nie}?', 'I forgot the milk, will you pop out for it? (a man speaking)'],
+  ['ona', 'Po tej wpadce wszyscy się z {niej} śmiali.', 'After that blunder everyone laughed at her.'],
+  ['one', 'Kupiłam te buty, ale nie umiem w {nich} chodzić.', 'I bought these shoes, but I can’t walk in them. (a woman speaking)'],
+  ['on', 'Widziałeś tego newsa? Wszyscy o {nim} mówią.', 'Have you seen that news story? Everyone’s talking about it. (to a man)'],
+  ['oni', 'Znam tych fachowców, możesz na {nich} liczyć.', 'I know these workmen, you can count on them.'],
+  ['one', 'Siostry przyjechały, idę z {nimi} na miasto.', 'My sisters have arrived, I’m going into town with them.'],
+  ['on', 'Ekran pękł i nic na {nim} nie widać.', 'The screen has cracked and you can’t see anything on it.'],
 ]);
 
 PL.items('PRON:sie', [
@@ -515,6 +860,18 @@ PL.items('PRON:sie', [
   ['siebie', 'Weź parasol ze {sobą}.', 'Take an umbrella with you.'],
   ['siebie', 'Zrób {sobie} przerwę.', 'Take a break.', { n: 'Literally “make yourself a break”.' }],
   ['siebie', 'Nie mam przy {sobie} pieniędzy.', 'I don’t have any money on me.'],
+  ['siebie', 'Michał kocha tylko {siebie}.', 'Michał only loves himself.'],
+  ['siebie', 'Wracam do {siebie}, jestem śpiąca.', 'I’m going back to my place, I’m sleepy. (a woman speaking)', { n: '*do siebie*: home, to one’s own room or flat. *u siebie*: at home.' }],
+  ['siebie', 'Poradzisz {sobie} beze mnie?', 'Will you manage without me?'],
+  ['siebie', 'Kochanie, nie bierz tego do {siebie}.', 'Darling, don’t take it personally.', { n: '“Don’t take it to yourself.”' }],
+  ['siebie', 'Zamknij za {sobą} drzwi.', 'Close the door behind you.'],
+  ['siebie', 'Nalał {sobie} wódki i nic nie powiedział.', 'He poured himself some vodka and said nothing.'],
+  ['siebie', 'Mamy przed {sobą} duże wyzwanie.', 'We have a big challenge ahead of us.'],
+  ['siebie', 'W metrze usiedli daleko od {siebie}.', 'On the metro they sat down far away from each other.'],
+  ['siebie', 'Patrz przed {siebie}, nie w telefon!', 'Look ahead of you, not at your phone!'],
+  ['siebie', 'Daj {sobie} spokój z tym facetem.', 'Forget about that guy.', { n: '“Give yourself peace.”' }],
+  ['siebie', 'Skup się na {sobie}, nie na innych.', 'Focus on yourself, not on others.'],
+  ['siebie', 'Od tygodnia ze {sobą} nie rozmawiają.', 'They haven’t spoken to each other for a week.'],
 ]);
 
 PL.items('ADJ:agree', [
@@ -531,6 +888,18 @@ PL.items('ADJ:agree', [
   ['ten', 'Z {tym} panem już rozmawiałem.', 'I’ve already spoken to this gentleman.'],
   ['twój', 'Gdzie są {twoje} klucze?', 'Where are your keys?'],
   ['zmęczony', 'Anna jest dziś bardzo {zmęczona}.', 'Anna is very tired today.'],
+  ['dziwny', 'Widziałeś to {dziwne} ogłoszenie na klatce?', 'Did you see that strange notice in the stairwell?'],
+  ['pożarny', 'Szybko, dzwoń po straż {pożarną}!', 'Quick, call the fire brigade!'],
+  ['cały', 'Na {całym} wybrzeżu dzisiaj pada.', 'It’s raining all along the coast today.'],
+  ['głupi', 'Mam już dość tej {głupiej} roboty!', 'I’ve had enough of this stupid job!'],
+  ['zielony', 'Katowice są zaskakująco {zielone}.', 'Katowice is surprisingly green.'],
+  ['ten', 'Nie ufam {temu} agentowi nieruchomości.', 'I don’t trust that estate agent.'],
+  ['mokry', 'Z {mokrymi} włosami nigdzie nie idziesz!', 'You’re not going anywhere with wet hair!'],
+  ['długi', 'Po {długim} weekendzie nikomu nie chce się pracować.', 'After a long weekend nobody feels like working.'],
+  ['brudny', 'Kto znowu zostawił {brudne} naczynia w zlewie?', 'Who’s left dirty dishes in the sink again?'],
+  ['mój', 'Nie ruszaj {moich} rzeczy!', 'Don’t touch my things!'],
+  ['wielki', 'Zosia boi się tego {wielkiego} psa.', 'Zosia is afraid of that huge dog.'],
+  ['były', 'Rozmawiałam wczoraj z twoją {byłą} żoną.', 'I talked to your ex-wife yesterday.'],
 ]);
 
 PL.items('ADJ:virile', [
@@ -545,6 +914,18 @@ PL.items('ADJ:virile', [
   ['zmęczony', 'Dziewczyny są {zmęczone}.', 'The girls are tired.'],
   ['wysoki', 'Moi bracia są bardzo {wysocy}.', 'My brothers are very tall.'],
   ['drogi', '{Drodzy} Państwo!', 'Ladies and gentlemen!', { c: 'VOC', n: 'An address, so strictly this is the vocative. For adjectives it looks exactly like the nominative.' }],
+  ['mądry', 'Nie bądźcie tacy {mądrzy}!', 'Don’t be so clever! (annoyed, to a mixed group)'],
+  ['zachwycony', 'Turyści z Danii byli {zachwyceni} naszą kuchnią.', 'The tourists from Denmark were delighted with our food.'],
+  ['młody', 'W kadrze grają teraz sami {młodzi} piłkarze.', 'The national team is all young players now. (men)'],
+  ['dziwny', 'Kim są ci {dziwni} kolesie pod blokiem?', 'Who are those weird guys outside our building?'],
+  ['jaki', '{Jacy} są twoi nowi sąsiedzi?', 'What are your new neighbours like?'],
+  ['starszy', '{Starsi} kuzyni nigdy nie chcieli się ze mną bawić.', 'My older cousins never wanted to play with me.'],
+  ['nasz', '{Nasi} przegrali trzy do zera.', 'Our boys lost three-nil.', { n: '*nasi* on its own: our side, our people.' }],
+  ['wodnisty', 'Te pomidory są jakieś {wodniste}.', 'These tomatoes are sort of watery.'],
+  ['pracujący', '{Pracujące} matki nie mają na to czasu.', 'Working mothers have no time for that.'],
+  ['gotowy', 'Dziewczyny, jesteście już {gotowe}?', 'Girls, are you ready yet?'],
+  ['głupi', 'Twoje argumenty są po prostu {głupie}.', 'Your arguments are just stupid.'],
+  ['wściekły', 'Po kłótni oboje byli {wściekli}.', 'After the row they were both furious. (a man and a woman)'],
 ]);
 
 PL.items('PL:nom', [
@@ -560,6 +941,18 @@ PL.items('PL:nom', [
   ['dziecko', '{Dzieci} bawią się w ogrodzie.', 'The children are playing in the garden.'],
   ['sąsiad', 'Nasi {sąsiedzi} są bardzo mili.', 'Our neighbours are very nice.'],
   ['ręka', 'Moje {ręce} są zimne.', 'My hands are cold.'],
+  ['koszulka', 'Te {koszulki} skurczyły się w praniu.', 'These T-shirts shrank in the wash.'],
+  ['obrońca', 'Przy drugim golu nasi {obrońcy} po prostu spali.', 'For the second goal, our defenders were simply asleep.'],
+  ['ścieżka', 'Którędy? Obie {ścieżki} wyglądają tak samo.', 'Which way? Both paths look the same.'],
+  ['wioska', 'Górskie {wioski} pustoszeją, młodzi uciekają do miast.', 'The mountain villages are emptying, the young are fleeing to the cities.'],
+  ['porażka', 'Takie {porażki} bolą najbardziej.', 'Defeats like that hurt the most.'],
+  ['morderstwo', 'Same {morderstwa} w tym serialu, włącz coś wesołego.', 'It’s all murders in this series, put on something cheerful.'],
+  ['Włoch', '{Włosi} nie piją cappuccino po obiedzie.', 'Italians don’t drink cappuccino after lunch.'],
+  ['brat', 'Twoi {bracia} zjedli całe ciasto!', 'Your brothers ate the whole cake!'],
+  ['ucho', 'Marzną mi {uszy}, wracajmy.', 'My ears are freezing, let’s go back.'],
+  ['zdjęcie', 'Kiedy będą gotowe {zdjęcia} z wesela?', 'When will the wedding photos be ready?'],
+  ['noc', 'W sierpniu {noce} są już zimne.', 'In August the nights are already cold.'],
+  ['pociąg', 'Od rana {pociągi} nie kursują.', 'The trains haven’t been running since this morning.'],
 ]);
 
 PL.items('PL:gen', [
@@ -574,6 +967,18 @@ PL.items('PL:gen', [
   ['zdjęcie', 'Zrobiłam sto {zdjęć}!', 'I took a hundred photos!'],
   ['miesiąc', 'Czekam już sześć {miesięcy}.', 'I’ve been waiting for six months already.'],
   ['pan', 'Na spotkaniu było pięciu {panów} i trzy panie.', 'There were five men and three women at the meeting.'],
+  ['lot', 'Nie ma już tanich {lotów} do Meksyku.', 'There are no more cheap flights to Mexico.'],
+  ['koszulka', 'Spakowałem pięć {koszulek} i szorty.', 'I’ve packed five T-shirts and some shorts. (a man speaking)'],
+  ['rozmiar', 'Niestety nie mamy większych {rozmiarów}.', 'I’m afraid we don’t have any bigger sizes.'],
+  ['przyjaciel', 'Takich {przyjaciół} nie potrzebuję!', 'I don’t need friends like that!'],
+  ['oczekiwanie', 'Nie spełniam twoich {oczekiwań}, prawda?', 'I don’t live up to your expectations, do I?'],
+  ['tydzień', 'Do ślubu zostało nam siedem {tygodni}.', 'We have seven weeks left until the wedding.'],
+  ['krzesło', 'Zabraknie nam {krzeseł} dla gości.', 'We won’t have enough chairs for the guests.'],
+  ['wyborca', 'Rząd boi się własnych {wyborców}.', 'The government is afraid of its own voters.'],
+  ['noc', 'Od trzech {nocy} nie mogę spać.', 'I haven’t been able to sleep for three nights.'],
+  ['Krzysztof', 'W naszej klasie jest trzech {Krzysztofów}.', 'There are three boys called Krzysztof in our class.'],
+  ['strategia', 'Mamy za dużo {strategii}, a za mało działania.', 'We have too many strategies and too little action.'],
+  ['imię', 'Nigdy nie pamiętam {imion} twoich koleżanek.', 'I can never remember your friends’ names. (women friends)'],
 ]);
 
 /* ══ Why this ending? ══

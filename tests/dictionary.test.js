@@ -59,7 +59,8 @@ test('the reader takes the blanks of our cards the way the cards mean them', () 
     let at = 0, here = null;
     for (const t of PL.analyze(it.pre + it.a + it.post).tokens) { if (at >= it.pre.length && t.readings) { here = t; break; } at += t.t.length + (t.dot || '').length; }
     if (!here) return;
-    const r = here.readings[0], right = bare(r.word) === bare(it.lemma), L = PL.LEX[bare(it.lemma)], want = PL.cellOf(it);
+    const lemma = PL.ownerOf(it.cue, it.a) || it.lemma;      // załatwiać / załatwić, duży → większy
+    const r = here.readings[0], right = bare(r.word) === bare(lemma), L = PL.LEX[bare(lemma)], want = PL.cellOf(it);
     n++;
     if (right) word++;
     if (!want || !L || L.pos === 'verb') return;
@@ -68,7 +69,7 @@ test('the reader takes the blanks of our cards the way the cards mean them', () 
     if (right && of(r.key) === of(want)) cell++;
   });
   assert.ok(word / n > 0.99, `right word in ${word} of ${n}`);
-  assert.ok(cell / cells > 0.99, `right case and number in ${cell} of ${cells}`);
+  assert.ok(cell / cells > 0.992, `right case and number in ${cell} of ${cells}`);
 });
 
 test('every rule the reader names exists', () => {
@@ -104,6 +105,39 @@ test('words that could be several things are settled by their neighbours', () =>
 });
 
 // SGJP also knows a parasol that is an animal, because people talk that way: biorę parasola.
+test('jej is “to her” after giving, and “her” before what is hers', () => {
+  const jej = text => { const r = read(text).find(x => PL.norm(x.t) === 'jej').readings[0]; return r.kind === 'little' ? 'hers' : (r.slot || r.key).split('.').pop(); };
+  ['Daj jej książkę.', 'Powiedz jej prawdę.', 'Kupiłem jej wczoraj prezent.', 'Chcę jej kupić prezent.', 'Nie daj jej pieniędzy!'].forEach(s => assert.equal(jej(s), 'DAT', s));
+  ['Daj mi jej numer.', 'Znam jej brata.', 'Masz jej adres?', 'Jej brat kupił samochód.', 'Powiedz jej siostrze prawdę.', 'Nie da się przeczytać jej pisma.'].forEach(s => assert.equal(jej(s), 'hers', s));
+});
+
+test('a pronoun stands for the last noun it can stand for', () => {
+  const who = (text, w) => read(text).find(x => PL.norm(x.t) === w).readings[0].word;
+  assert.equal(who('Zapomniałem o mleku, skoczysz po nie?', 'nie'), 'ono');
+  assert.equal(who('Kupiłam buty, ale nie umiem w nich chodzić.', 'nich'), 'one');
+  assert.equal(who('Sąsiedzi wyjechali, a ja mam ich klucze i czekam na nich.', 'nich'), 'oni');
+  assert.equal(who('Znam to miasto lepiej od niego.', 'niego'), 'on');
+  assert.equal(who('Nie mam pojęcia, co się z nim stało.', 'nim'), 'on');
+});
+
+test('every się goes with a verb of its own clause, or with the noun of action before it', () => {
+  const with_ = text => read(text).filter(x => PL.norm(x.t) === 'się').map(x => PL.norm(x.readings[0].beside || '')).join(' ');
+  assert.equal(with_('Cieszę się, że się zgadzamy.'), 'cieszę zgadzamy');
+  assert.equal(with_('Uczę się polskiego, bo mam dużo czasu.'), 'uczę');
+  assert.equal(with_('Nie mam ochoty na uczenie się.'), 'uczenie');
+  assert.equal(with_('Nie było się czym chwalić.'), 'chwalić');
+  assert.equal(with_('Zaczyna mi się podobać.'), 'podobać');
+});
+
+test('o is “about”, or just “oh”', () => {
+  const first = text => { const [a, b] = read(text); return `${a.readings[0].kind} ${b.readings[0].word}`; };
+  assert.equal(first('O Boże!'), 'little bóg');
+  assert.equal(first('O nie! Znowu pada.'), 'little nie');
+  assert.equal(first('O mamie wiem wszystko.'), 'prep mama');
+  assert.equal(read('Boże, jaki wstyd!')[0].readings[0].word, 'bóg');
+  assert.equal(read('Boże Narodzenie spędzam w domu.')[0].readings[0].word, 'boży');
+});
+
 test('a verb means one thing with its się and another without it', () => {
   const cases = [
     ['Chciałbym przedstawić mój plan.', 'przedstawić', 'to introduce'], ['Chciałbym się przedstawić.', 'przedstawić', 'to introduce oneself'],

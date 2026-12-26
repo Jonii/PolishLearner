@@ -54,13 +54,13 @@
   }
 
   function indexForms(L) {
-    Object.entries(L.forms || {}).forEach(([key, vals]) => {
-      vals.forEach(v => {
-        const k = PL.norm(v).replace(/ się$/, '');      // bać się: the się may stand elsewhere (nie ma się czego bać)
+    for (const key in L.forms || {}) {
+      for (const v of L.forms[key]) {
+        const k = v.endsWith(' się') ? PL.norm(v).slice(0, -4) : PL.norm(v);      // bać się: the się may stand elsewhere (nie ma się czego bać)
         const list = FORM_INDEX[k] = FORM_INDEX[k] || [];
         if (!list.some(x => x.lemma === L.lemma && x.key === key)) list.push({ lemma: L.lemma, key });
-      });
-    });
+      }
+    }
   }
 
   // All forms of a lexeme as a flat list of distinct strings.
@@ -271,18 +271,19 @@
   function otherReadings(it) {
     const L = PL.LEX[bare(it.lemma || '')] || PL.LEX[it.lemma];
     if (!L || L.pos !== 'verb' || ABOUT_THE_FORM.test(it.rule)) return;
-    const own = keysOf(L.lemma, it.a), rest = `${it.pre} ${it.post}`;
-    const polite = speaksToOne(rest) ? [] : politely(it, L, own);
-    manyOrWomen(it, own, rest);
+    const own = keysOf(L.lemma, it.a), rest = `${it.pre} ${it.post}`, open = own.some(k => /2sg/.test(k)) && !speaksToOne(rest);
+    const polite = open ? politely(it, L, own) : [];
+    manyOrWomen(it, own, rest, open);
     it.alt.push(...polite);
   }
 
-  function manyOrWomen(it, own, rest) {
+  // `open`: it says "you", and nothing else in the sentence tells whether that is one person.
+  function manyOrWomen(it, own, rest, open) {
     let from, to, spelt;
-    if (own.some(k => /^(pres|fut|imp)\.2sg$/.test(k)) && !speaksToOne(rest) && !/\(to (a|one)\b/.test(it.tr)) {
+    if (open && own.some(k => /^(pres|fut|imp)\.2sg$/.test(k)) && !/\(to (a|one)\b/.test(it.tr)) {
       from = /^(pres|fut|imp)\.2sg$/; to = k => k.replace('2sg', '2pl');
       spelt = w => (/sz$/.test(w) ? w.replace(/sz$/, 'cie') : `${w}cie`);
-    } else if (own.some(k => /^(past|cond)\.2sg\.[mf]$/.test(k)) && !speaksToOne(rest) && !/\(to (an?|one)\b/.test(it.tr)) {
+    } else if (open && own.some(k => /^(past|cond)\.2sg\.[mf]$/.test(k)) && !/\(to (an?|one)\b/.test(it.tr)) {
       // Where did you buy it? One bought it, or several
       const L = PL.LEX[bare(it.lemma || '')] || PL.LEX[it.lemma], key = own.find(k => /^(past|cond)\.2sg/.test(k)), sie = /^((?:się|sobie) )?.+?( (?:się|sobie))?$/.exec(it.a);
       ['2pl.v', '2pl.p'].map(k => ((L.forms[key.replace(/2sg\.[mf]$/, k)] || [])[0] || '').replace(/ się$/, '')).filter(Boolean)
@@ -452,9 +453,12 @@
     if (it.type !== 'cloze' || !/^SEN:/.test(it.rule)) return null;
     const x = tokenOf(it);
     if (!x) return null;
-    if (x.joint && x.joint.rule === it.rule) return { ...x.joint, stands: x.stands };
-    const all = PL.analyze(`${it.pre}${wordOf(it)}${it.post}`).tokens, y = all.find(z => z.joint && z.joint.rule === it.rule && z.joint.to.some(w => all.indexOf(w) === x.at));
-    return y ? { ...y.joint } : null;
+    const here = z => z.joint && (z.joint.rule === it.rule || z.joint.also === it.rule);
+    if (here(x)) return { ...x.joint, stands: x.stands };
+    const all = PL.analyze(`${it.pre}${wordOf(it)}${it.post}`).tokens, y = all.find(z => here(z) && z.joint.to.some(w => all.indexOf(w) === x.at));
+    if (y) return { ...y.joint };
+    // Rzuciłam palenie: nothing asks for it, it is simply there as a noun
+    return it.rule === 'SEN:vn' && /^vn/.test(x.readings[0].key || '') ? { rule: it.rule, why: `*${x.readings[0].word}* made into a noun: “…ing”. It stands wherever a noun can, in any case`, to: [] } : null;
   }
 
   // What the case ending stands for in this sentence: "after do", or the rule's own gloss.
@@ -470,7 +474,7 @@
   // The word taken apart, every part with its meaning in this sentence.
   function cardParts(it) {
     const form = wordOf(it);
-    if (!form || it.type === 'say' || it.type === 'meaning' || it.type === 'respond') return null;
+    if (!form || /^(say|meaning|respond|read)$/.test(it.type)) return null;
     if (memberOf(it)) return PL.parts(form, { nest: it.nest, member: it.member, lemma: lemmaOf(it), key: cellOf(it) });
     const [, before = '', w, after = ''] = /^((?:się|sobie) (?:nie )?|byle )?(.+?)( (?:się|sobie))?$/.exec(form);
     const rule = PL.RULES[it.rule];
@@ -549,7 +553,7 @@
     const nounRule = PL.RULES['LEM:noun'], verbRule = PL.RULES['LEM:verb'], pverbRule = PL.RULES['LEM:pverb'];
     const seen = new Set();
     ITEMS.filter(it => it.type === 'cloze' && (it.hand || it.nest != null)).forEach(src => {
-      const L = PL.LEX[src.lemma];
+      const L = PL.LEX[src.lemma] || (/ /.test(src.lemma) ? null : PL.openWord(src.lemma));
       if (!L || L.hidden) return;
       let rule = null;
       if (L.pos === 'noun' && nounRule) rule = nounRule.id;

@@ -59,7 +59,7 @@ PL.ITEMS.forEach(it => {
   if (it.type === 'cloze' && it.pre.trim() && !(it.alt || []).includes(it.a)) {
     const [, clause, end] = /([^.,;:!?…–—„”]*)([.,;:!?…]|$)/.exec((it.pre.split(/[.,;:!?…–—„”]/).pop() + it.a + it.post)) || [];
     const words = PL.norm(clause || '').split(' '), before = words.slice(0, -2).filter(w => !/^(nie|i|a|ale|oraz|lub|albo|że|bo)$/.test(w));
-    if (end != null && words.length > 2 && words[words.length - 1] === 'się' && before.length && !/ć$/.test(words[words.length - 2])) warn(`${it.rule}: się at the end of the clause — ${txt}`);
+    if (end != null && words.length > 2 && words[words.length - 1] === 'się' && before.length && !/^(i|a|ale|oraz|lub|albo)$/.test(words[words.length - (words[words.length - 3] === 'nie' ? 4 : 3)]) && !/ć$/.test(words[words.length - 2])) warn(`${it.rule}: się at the end of the clause — ${txt}`);
   }
   // Sentences need a translation.
   if ((it.type === 'cloze' || it.type === 'respond') && it.hand && !it.tr) warn(`${it.rule}: no translation — ${txt}`);

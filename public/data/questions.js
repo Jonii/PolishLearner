@@ -65,25 +65,33 @@ PL.nest({
         ['Nie mów {tak}!', 'Don’t talk like that!'],
         ['Zrób to {tak}, jak ci pokazałem.', 'Do it the way I (m.) showed you.'],
         ['On zawsze {tak} robi.', 'He always does that. (acts that way)'],
+        ['Nie jest {tak} źle, jak myślisz.', 'It’s not as bad as you think.'],
       ] }],
     ['taki', 't|-aki', 'such, like this; so', 'QW:that', 'jaki', { gl: ['that', 'kind of'], pos: 'adj', trap: 'what kind of',
       n: 'English *so* before an adjective is *taki* or *tak*: *taki duży, tak duży* = so big. Before an adverb it is only *tak*: *tak szybko* = so fast.', ex: [
         ['Nie lubię {takich} filmów.', 'I don’t like films like that.'],
         ['Mam {taki} sam telefon jak ty.', 'I have the same phone as you.'],
         ['Dlaczego jesteś {taka|tak} smutna?', 'Why are you so sad? (to a woman)'],
+        ['Nie wpuszczą cię w {takim} stroju.', 'They won’t let you in dressed like that.'],
       ] }],
     ['tyle', 't|-yle', 'so much, so many, that much', 'QW:that', 'ile', { fm: 'how much, how many', gl: ['that', 'much'], pos: 'adv', trap: 'how much, how many', ex: [
       ['Mam dziś {tyle} pracy!', 'I have so much work today!'],
       ['Zjedz {tyle}, ile chcesz.', 'Eat as much as you want.'],
+      ['Marcin zarabia dwa razy {tyle}, ile ja.', 'Marcin earns twice as much as I do.'],
     ] }],
-    ['tam', 't|-am', 'there', 'QW:that', 'gdzie', { gl: ['that', 'place'], pos: 'adv', trap: 'here', nobuild: true, ex: [['Usiądź {tam}, przy oknie.', 'Sit over there, by the window.']] }],
+    ['tam', 't|-am', 'there', 'QW:that', 'gdzie', { gl: ['that', 'place'], pos: 'adv', trap: 'here', nobuild: true, ex: [
+      ['Usiądź {tam}, przy oknie.', 'Sit over there, by the window.'],
+      ['Uroczystość jest w ratuszu, spotkajmy się {tam}.', 'The ceremony is at the town hall, let’s meet there.'],
+    ] }],
     ['wtedy', 'w-|t|-edy', 'then, at that time', 'QW:that', 'kiedy', { gl: ['in', 'that', 'time'], pos: 'adv', trap: 'when', ex: [
       ['Mieszkaliśmy {wtedy} w Łodzi.', 'We were living in Łódź then.'],
       ['Zadzwoń {wtedy}, kiedy będziesz gotowy.', 'Call when you’re ready. (to a man)'],
+      ['Miałam {wtedy} fazę na różowe włosy.', 'I was going through a pink-hair phase back then. (a woman speaking)'],
     ] }],
     ['stąd', 's-|t|-ąd', 'from here; that is why', 'QW:that', 'skąd', { gl: ['from', 'this', 'place'], pos: 'adv', trap: 'from where', ex: [
       ['Nie jestem {stąd}.', 'I’m not from here.'],
       ['Czy daleko {stąd} do dworca?', 'Is it far from here to the station?'],
+      ['Szlak zaczyna się niedaleko {stąd}.', 'The trail starts not far from here.'],
     ] }],
     ['stamtąd', 's-|tam|-tąd', 'from there', 'QW:that', 'skąd', { gl: ['from', 'there', 'place'], pos: 'adv', trap: 'from here', ex: [['Byłam w sklepie, właśnie {stamtąd} wracam.', 'I (f.) was at the shop, I’m just coming back from there.']] }],
     ['dotąd', 'do-|t|-ąd', 'until now, so far; up to here', 'QW:that', 'dokąd', { gl: ['as far as', 'this', 'place'], pos: 'adv', trap: 'where to', n: 'Polish measures time with the words for place: “as far as this place” is “until now”.', ex: [
@@ -94,10 +102,12 @@ PL.nest({
     ] }],
     ['tędy', 't|-ędy', 'this way', 'QW:that', 'którędy', { gl: ['this', 'way'], pos: 'adv', trap: 'which way', ex: [
       ['Chodźmy {tędy}, będzie szybciej.', 'Let’s go this way, it’ll be quicker.'],
+      ['Chodź {tędy}, tam jest błoto.', 'Come this way, it’s muddy over there.'],
     ] }],
     ['dlatego', 'dla-|tego', 'that’s why', 'QW:that', 'dlaczego', { gl: ['for', 'that'], pos: 'adv', trap: 'why', n: '*dlatego, że* is “because”: “for this, that …”.', ex: [
       ['Jestem chory, {dlatego} zostaję w domu.', 'I’m ill, that’s why I’m staying at home. (a man speaking)'],
       ['Nie idę {dlatego}, że nie mam czasu.', 'The reason I’m not going is that I have no time.'],
+      ['To bzdura, {dlatego} nawet nie odpisałem.', 'It’s nonsense, that’s why I didn’t even write back. (a man speaking)'],
     ] }],
     ['potem', 'po-|tem', 'then, afterwards, later', 'QW:that', 'to', { fm: 'this, that', gl: ['after', 'that'], pos: 'adv', trap: 'before, earlier', n: '*tem* is an old form of *tym*, so *potem* is simply “after that”.', ex: [
       ['Najpierw obiad, {potem|później|a potem|a później} deser.', 'Lunch first, then dessert.'],
@@ -119,6 +129,10 @@ PL.items('QW:that', [
   ['to', 'Rób to, {co} lubisz.', 'Do what you like doing.', { lem: 'co', free: true, q: 'Which question word goes with it?' }],
   ['ten', 'Ten, {kto|który} pierwszy skończy, wygrywa.', 'The one who finishes first wins.', { lem: 'kto', free: true, q: 'Which question word goes with it?' }],
   ['wtedy', 'Najlepiej pracuję wtedy, {kiedy|gdy} wszyscy śpią.', 'I work best when everyone is asleep.', { lem: 'kiedy', free: true, q: 'Which question word goes with it?' }],
+  ['taki', 'Kocham cię takim, {jakim|jaki} jesteś.', 'I love you the way you are. (to a man)', { lem: 'jaki', free: true, q: 'Which question word goes with it?' }],
+  ['tam', 'Zostań tam, {gdzie} jesteś, przyjadę po ciebie.', 'Stay where you are, I’ll come and get you.', { lem: 'gdzie', free: true, q: 'Which question word goes with it?' }],
+  ['to', 'Daj jej to, {czego} potrzebuje.', 'Give her what she needs.', { lem: 'co', free: true, q: 'Which question word goes with it?', n: '*potrzebować* wants the genitive, so *co* becomes *czego*.' }],
+  ['kto', 'Kto pierwszy, {ten} lepszy!', 'First come, first served!', { lem: 'ten', free: true, q: 'Which word answers the question word?', n: '“Whoever is first, that one is better.”' }],
 ]);
 
 /* ══ Some: -ś ══ */
@@ -223,6 +237,18 @@ PL.items('QW:none', [
   ['żaden', 'To {żaden} problem.', 'That’s no problem at all.', { n: 'After a bare *to* the *nie* can go: *To żaden problem* says the same as *To nie jest żaden problem*.' }],
   ['żaden', 'W {żadnym} razie!', 'Under no circumstances!'],
   ['żaden', 'Nie widzę {żadnej} różnicy.', 'I don’t see any difference.'],
+  ['nikt', 'Przed bramą nie ma {nikogo}. Gdzie jesteście?', 'There’s nobody at the gate. Where are you all?'],
+  ['nic', 'Ten parasol jest do {niczego}!', 'This umbrella is good for nothing!'],
+  ['żaden', 'Nie jestem {żadną} księżniczką!', 'I’m no princess!'],
+  ['nikt', 'Szef nie ufa {nikomu} ze swojego otoczenia.', 'The boss doesn’t trust anyone around him.'],
+  ['nic', '{Niczemu} się już nie dziwię.', 'Nothing surprises me any more.'],
+  ['niczyj', 'Przestańcie się kłócić, to {niczyja} wina.', 'Stop arguing, it’s nobody’s fault.'],
+  ['żaden', 'Nie znam {żadnego} skrótu, jedźmy normalnie.', 'I don’t know any shortcut, let’s just go the normal way.'],
+  ['nikt', 'Z {nikim} tak dobrze mi się nie rozmawia.', 'There’s nobody I enjoy talking to so much.'],
+  ['żaden', '{Żadnemu} pasażerowi nic się nie stało.', 'None of the passengers was hurt.'],
+  ['nic', '{Niczym|Nic} się nie przejmuj, damy radę.', 'Don’t worry about anything, we’ll manage.'],
+  ['żaden', '{Żadne} z tych zdjęć mi się nie podoba.', 'I don’t like any of these photos.'],
+  ['żaden', 'Nie byłam jeszcze w {żadnym} kraju arabskim.', 'I haven’t been to any Arab country yet.'],
 ]);
 
 /* ══ Any: -kolwiek, byle ══ */
@@ -238,21 +264,30 @@ PL.nest({
     ['cokolwiek', 'co|-kolwiek', 'anything at all, whatever', 'QW:any', 'co', { gl: ['what', '…ever'], trap: 'nothing', ex: [
       ['{Cokolwiek} zrobisz, będę z tobą.', 'Whatever you do, I’ll be with you.'],
       ['Czy masz {cokolwiek} do jedzenia?', 'Do you have anything at all to eat?'],
+      ['{Cokolwiek} powiem, ona i tak się obrazi.', 'Whatever I say, she’ll take offence anyway.'],
+      ['Jeśli będziesz {czegokolwiek} potrzebować, dzwoń.', 'If you need anything at all, call.'],
     ] }],
     ['gdziekolwiek', 'gdzie|-kolwiek', 'anywhere, wherever', 'QW:any', 'gdzie', { gl: ['where', '…ever'], pos: 'adv', trap: 'nowhere', ex: [
       ['Usiądź {gdziekolwiek|byle gdzie}.', 'Sit anywhere.'],
       ['{Gdziekolwiek} jesteś, zadzwoń.', 'Wherever you are, call.'],
+      ['{Gdziekolwiek} jedziemy, zawsze mamy jakieś przygody.', 'Wherever we go, we always have some adventure.'],
     ] }],
     ['kiedykolwiek', 'kiedy|-kolwiek', 'ever, at any time', 'QW:any', 'kiedy', { gl: ['when', '…ever'], pos: 'adv', trap: 'never', ex: [
       ['Czy byłeś {kiedykolwiek|kiedyś} w Gdańsku?', 'Have you ever been to Gdańsk? (to a man)'],
       ['Jeśli {kiedykolwiek|kiedyś} będziesz w Krakowie, zadzwoń.', 'If you’re ever in Kraków, give me a call.'],
+      ['Wyglądasz lepiej niż {kiedykolwiek}!', 'You look better than ever!'],
     ] }],
     ['jakkolwiek', 'jak|-kolwiek', 'however, in whatever way; although (formal)', 'QW:any', 'jak', { gl: ['how', '…ever'], pos: 'adv', trap: 'in no way', ex: [['{Jakkolwiek} to zrobisz, będzie dobrze.', 'However you do it, it’ll be fine.']] }],
     ['jakikolwiek', 'jaki|-kolwiek', 'any, any kind of', 'QW:any', 'jaki', { gl: ['what kind of', '…ever'], pos: 'adj', trap: 'no, not any', ex: [
       ['Czy są {jakiekolwiek} pytania?', 'Are there any questions at all?'],
       ['Zrobił to bez {jakiejkolwiek|żadnej} pomocy.', 'He did it without any help whatsoever.'],
+      ['Czy jest {jakakolwiek} szansa, że zdążymy?', 'Is there any chance at all that we’ll make it?'],
+      ['Bez {jakiegokolwiek|żadnego} wykształcenia trudno o dobrą pracę.', 'Without any education at all it’s hard to get a good job.'],
     ] }],
-    ['którykolwiek', 'który|-kolwiek', 'any one of them, whichever', 'QW:any', 'który', { gl: ['which', '…ever'], pos: 'adj', trap: 'none of them', ex: [['Możesz wybrać {którykolwiek} z tych pokoi.', 'You can choose any of these rooms.']] }],
+    ['którykolwiek', 'który|-kolwiek', 'any one of them, whichever', 'QW:any', 'który', { gl: ['which', '…ever'], pos: 'adj', trap: 'none of them', ex: [
+      ['Możesz wybrać {którykolwiek} z tych pokoi.', 'You can choose any of these rooms.'],
+      ['Weź {którykolwiek} kubek, wszystkie są czyste.', 'Take any mug, they’re all clean.'],
+    ] }],
     ['skądkolwiek', 'skąd|-kolwiek', 'from anywhere, wherever … from', 'QW:any', 'skąd', { gl: ['from where', '…ever'], pos: 'adv', trap: 'from nowhere', ex: [['{Skądkolwiek} pochodzisz, jesteś tu mile widziany.', 'Wherever you come from, you’re welcome here. (to a man)']] }],
     ['dokądkolwiek', 'dokąd|-kolwiek', '(to) anywhere, wherever … to', 'QW:any', 'dokąd', { gl: ['where to', '…ever'], pos: 'adv', trap: '(to) nowhere', ex: [['{Dokądkolwiek|Gdziekolwiek} pójdziesz, pójdę z tobą.', 'Wherever you go, I’ll go with you.']] }],
     ['ilekolwiek', 'ile|-kolwiek', 'however much, however many', 'QW:any', 'ile', { fm: 'how much, how many', gl: ['how much', '…ever'], pos: 'adv', trap: 'so much, that much', ex: [['{Ilekolwiek} to kosztuje, kupię to.', 'However much it costs, I’ll buy it.']] }],
@@ -265,6 +300,9 @@ PL.items('QW:any', [
   ['kto', 'Nie otwieraj drzwi {byle komu}.', 'Don’t open the door to just anybody.', { free: true }],
   ['gdzie', 'Nie rzucaj ubrań {byle gdzie}!', 'Don’t throw your clothes just anywhere!', { free: true }],
   ['jaki', 'To nie jest {byle jaki} samochód.', 'This isn’t just any old car.', { free: true, n: '*byle jaki* on its own also means “shoddy”.' }],
+  ['kto', 'Takiej odznaki nie dostaje {byle kto}.', 'Not just anybody gets a badge like that.', { free: true }],
+  ['co', '{Byle co} potrafi zepsuć mu nastrój.', 'Any little thing can spoil his mood.', { free: true }],
+  ['kto', 'Nie wyjdę za {byle kogo}!', 'I’m not going to marry just anybody! (a woman speaking)', { free: true }],
 ]);
 
 /* ══ All: wsz- ══ */
@@ -302,6 +340,18 @@ PL.items('QW:all', [
   ['każdy', 'Biegam {każdego} dnia.', 'I go running every day.', { n: 'Time without a preposition can stand in the genitive: *każdego dnia, każdego roku*.' }],
   ['każdy', 'Daj {każdemu} po jednym.', 'Give everyone one each.'],
   ['każdy', 'W {każdym} pokoju jest telewizor.', 'There’s a TV in every room.'],
+  ['wszystko', 'W dzieciństwie bałam się {wszystkiego}.', 'As a child I was afraid of everything. (a woman speaking)'],
+  ['każdy', '{Każda} pomoc się przyda.', 'Any help will be useful.'],
+  ['wszyscy', 'Pokłócił się już ze {wszystkimi} w biurze.', 'He’s already quarrelled with everyone in the office.'],
+  ['wszyscy', 'Wyślij SMS-a {wszystkim} z listy.', 'Send a text to everyone on the list.'],
+  ['każdy', 'Proszę zrobić kopię {każdej} strony.', 'Please make a copy of every page.'],
+  ['wszyscy', 'Witamy {wszystkich} na pokładzie!', 'We welcome everyone on board!'],
+  ['rok', 'Mąż co {roku|rok} obiecuje, że rzuci palenie.', 'Every year my husband promises to quit smoking.'],
+  ['wszystko', 'Dlaczego zawsze jesteś {wszystkiemu} przeciwny?', 'Why are you always against everything? (to a man)'],
+  ['każdy', 'Latem {każde} miasteczko nad morzem jest pełne turystów.', 'In summer every little town by the sea is full of tourists.'],
+  ['wszyscy', 'Przeczytałam {wszystkie} jego opowiadania.', 'I’ve read all his short stories. (a woman speaking)'],
+  ['sobota', 'Niestety pracuję co drugą {sobotę}.', 'Unfortunately I work every other Saturday.'],
+  ['wszystko', 'Mama zawsze myśli o {wszystkim}.', 'Mum always thinks of everything.'],
   { type: 'choice', s: 'Dzwonię do babci {co} tydzień.', t: 'I call Grandma every week.', o: ['w', 'za', 'przez'], n: '*co* + time = every: *co tydzień, co miesiąc, co roku*.' },
   { type: 'choice', s: 'Podlewam kwiaty {co drugi} dzień.', t: 'I water the flowers every other day.', o: ['każdy', 'drugi', 'po drugim'], n: '“Every second day”.' },
   { type: 'choice', s: '{Co chwilę} ktoś dzwoni.', t: 'Someone calls every few minutes.', o: ['Za chwilę', 'Od chwili', 'Przez chwilę'] },

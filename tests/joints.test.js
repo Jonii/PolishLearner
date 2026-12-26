@@ -60,7 +60,7 @@ test('each joint names its rule', () => {
 
 test('what a joint says fits its sentence', () => {
   const cases = [      // sentence, word, what must be said there ('' for nothing), found by the reviewers
-    ['Szczerze mówiąc, nie wiem.', 'mówiąc', /set phrase/], ['Sądząc po akcencie, jest z Czech.', 'Sądząc', /set phrase/], ['Wyszła, nie mówiąc ani słowa.', 'mówiąc', /subject of \*Wyszła\*/],
+    ['Szczerze mówiąc, nie wiem.', 'mówiąc', /set phrase/], ['Sądząc po akcencie, jest z Czech.', 'Sądząc', /set phrase/], ['Wyszła, nie mówiąc ani słowa.', 'mówiąc', /subject of \*wyszła\*/], ['Uśmiechnęła się, myśląc o wakacjach.', 'myśląc', /subject of \*uśmiechnęła się\*/],
     ['Patrząc z góry, dom wygląda jak pudełko.', 'Patrząc', /isn’t \*dom\* that looks/], ['Patrząc w okno, Anna piła kawę.', 'Patrząc', /subject of \*piła\*/],
     ['Przyszedł brat, a potem siostra.', 'a', /and then/], ['Lubię herbatę, a on woli kawę.', 'a', /side by side/], ['Prosiłam, a on i tak wyszedł.', 'a', /all the same/], ['Dopiero wstałem, a już jestem zmęczony.', 'a', /already/],
     ['Jeśli chodzi o mnie, wolę kawę.', 'Jeśli', /as for/], ['Jeśli zdążysz, kup chleb.', 'Jeśli', /\*zdążysz\* is in the future/], ['Gdybym miał czas, poszedłbym z wami.', 'Gdybym', /only imagined.*other half/],
@@ -70,10 +70,16 @@ test('what a joint says fits its sentence', () => {
     ['Jest wyższy niż myślałem.', 'niż', /whole sentence/], ['Lepiej zapytać niż zgadywać.', 'niż', /between two infinitives/], ['Jest starszy niż ja.', 'niż', /as it would be by itself/],
     ['Co masz do stracenia?', 'stracenia', /to be done/], ['Nie mogę się przyzwyczaić do wstawania.', 'wstawania', ''], ['Broni się przed wydaniem pieniędzy.', 'wydaniem', ''],
     ['Zadzwoń, gdy tylko dojedziesz.', 'gdy', /as soon as/], ['Kiedy się spotkają, zawsze się kłócą.', 'Kiedy', /each single time/], ['Trudno przewidzieć, kiedy wróci.', 'kiedy', ''],
+    ['Gdy tylko usiądę, dzwoni telefon.', 'Gdy', /again and again/], ['Kiedy dorośnie, może zostać lekarzem.', 'Kiedy', /in the future/], ['Oddam ci, jak dostanę wypłatę.', 'jak', /“when, if”.*in the future/], ['Nie wiem, jak to zrobię.', 'jak', ''],
     ['Tylko żebyś nie zapomniał!', 'żebyś', /mind you don’t/], ['Żeby tylko nie padało!', 'Żeby', /if only/], ['Miałem nadzieję, że przyjdziesz.', 'przyjdziesz', /“would”/],
   ];
   const wrong = cases.map(([s, w, want]) => [s, (word(s, w).joint || { why: '' }).why, want]).filter(([, why, want]) => (want ? !want.test(why) : why));
   assert.equal(lines(wrong.map(([s, why]) => `${s} ${why || '(nothing)'}`)), '');
+});
+
+test('nearly every card about how sentences hold together says what holds this one', () => {
+  const all = PL.ITEMS.filter(it => it.type === 'cloze' && it.hand && /^SEN:/.test(it.rule)), silent = all.filter(it => !PL.jointIn(it));
+  assert.ok(all.length > 200 && silent.length <= 8, `${silent.length} of ${all.length}: ${silent.map(it => it.pre + it.a + it.post).join(' ')}`);
 });
 
 test('the object may come first', () => {

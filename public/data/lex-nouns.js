@@ -311,9 +311,9 @@ PL.noun('herbata', { g: 'f', m: 'tea', cls: 'n-f-a',
   sg: 'herbata herbaty herbacie herbatę herbatą herbacie herbato',
   pl: 'herbaty herbat herbatom herbaty herbatami herbatach herbaty' });
 PL.noun('ręka', { g: 'f', m: 'hand, arm', cls: 'n-f-a',
-  sg: 'ręka ręki ręce rękę ręką ręce ręko',
+  sg: 'ręka ręki ręce rękę ręką ręce/ręku ręko',
   pl: 'ręce rąk rękom ręce rękami/rękoma rękach ręce',
-  note: 'Irregular plural *ręce, rąk*; ę alternates with ą (rąk).' });
+  note: 'Irregular plural *ręce, rąk*; ę alternates with ą (rąk). *rękoma* and *w ręku* are left over from the time when Polish had separate forms for two of a thing.' });
 PL.noun('noga', { g: 'f', m: 'leg, foot', cls: 'n-f-a',
   sg: 'noga nogi nodze nogę nogą nodze nogo',
   pl: 'nogi nóg nogom nogi nogami nogach nogi',

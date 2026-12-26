@@ -22,6 +22,7 @@ test('small words mean what their neighbours let them mean', () => same([
   ['Właśnie wróciłem.', 'Właśnie', 'just'], ['To właśnie on.', 'właśnie', 'exactly'],
   ['Uczę się polskiego, żeby rozmawiać z babcią.', 'żeby', 'in order to'], ['Chcę, żebyś przyszedł.', 'żebyś', 'that'], ['Mów głośniej, żebym cię słyszał.', 'żebym', 'so that'],
   ['Ale piękny widok!', 'Ale', 'what a'], ['Ale zimno!', 'Ale', 'how'], ['Pada, ale idziemy.', 'ale', 'but'],
+  ['Oddam ci, jak dostanę wypłatę.', 'jak', 'when'], ['Daj znać, jak dojedziesz.', 'jak', 'when'], ['Zobaczysz, jak urośnie.', 'jak', 'how'], ['Zrób to najszybciej, jak się da.', 'jak', 'as'], ['Nie wiem, jak długo to potrwa.', 'jak', 'how'],
   ['Marto, czy masz czas?', 'czy', 'yes or no?'], ['Rób, jak chcesz.', 'jak', 'as'], ['Ryby takie jak karp i pstrąg żyją w wodzie.', 'jak', 'as'], ['To nic innego jak kapusta.', 'jak', 'than'],
   ['Są tak nieśmiali, że aż wydają się niegrzeczni.', 'aż', 'even'], ['Już go nie ma.', 'Już', 'any more'], ['Nic już nie powiem.', 'już', 'any more'], ['Popatrz jeszcze.', 'jeszcze', 'some more'],
   ['Zupa pachnie dobrze.', 'dobrze', 'good'], ['Dobrze, że jesteś.', 'Dobrze', 'good'], ['Dobrze, zróbmy tak.', 'Dobrze', 'all right'], ['Źle cię zrozumiałem.', 'Źle', 'wrongly'],
