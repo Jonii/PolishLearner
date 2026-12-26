@@ -148,10 +148,10 @@ button { cursor: pointer; }
 .quiet { padding: 6px 2px; border: 0; background: none; color: var(--soft); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .2em; }
 .quiet:hover { color: var(--ink); text-decoration-color: currentColor; }
 input[type=checkbox], input[type=radio] { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); flex: none; }
-input[type=search], textarea {
+input[type=search], input[type=text]:not(#answer), input[type=password], input[type=number], textarea {
   width: 100%; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 6px; background: var(--white);
 }
-input[type=search]:focus, textarea:focus { outline: none; border-color: var(--ink); }
+input[type=search]:focus, input[type=text]:not(#answer):focus, input[type=password]:focus, input[type=number]:focus, textarea:focus { outline: none; border-color: var(--ink); }
 kbd { font: 500 14px/1 var(--plain); color: var(--soft); }
 
 /* ── 5 Tables ── */
@@ -380,11 +380,34 @@ textarea { display: block; margin: 22px 0 8px; font: 500 21px/1.45 var(--polish)
 .big-word { margin-bottom: 14px; font: 500 34px/1.25 var(--polish); }
 h1.big-word { font-size: 50px; }
 .margin .plain li, .at-work .plain li { margin-bottom: 8px; }
+.at-work { margin-top: 40px; }
 .at-work p { margin-top: 22px; }
 .lookup { margin-top: 64px; }
 .lookup input { max-width: 26em; margin-bottom: 18px; }
 .uses { display: grid; grid-template-columns: max-content 1fr; gap: 4px 28px; margin-bottom: 18px; font-size: 20px; }
 .uses dd { color: var(--soft); }
+
+/* What Claude says stands beside a dotted line; the rest of the site has been checked. */
+.said, .whole { max-width: 66ch; }
+.said { margin: 6px 0 14px; padding: 2px 0 2px 20px; background: radial-gradient(circle at 3px 5px, var(--line) 2px, transparent 2.5px) 0 0 / 7px 10px repeat-y; }
+.said > :last-child { margin-bottom: 0; }
+.signed { color: var(--soft); font-size: 15px; }
+.said .signed { margin-top: 8px; }
+.whole { flex-basis: 100%; margin: -8px 0 12px 7px; font-size: 17px; }
+#byClaude { margin-top: 26px; }
+.dots { display: inline-flex; gap: 4px; margin: 0 8px; }
+.dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--soft); animation: stamp 1.2s infinite; }
+.dots i:nth-child(2) { animation-delay: .2s; }
+.dots i:nth-child(3) { animation-delay: .4s; }
+@keyframes stamp { 0%, 60%, 100% { opacity: .25; } 30% { opacity: 1; } }
+.asking { display: flex; gap: 10px; max-width: 40em; }
+.asking input { flex: 1; min-width: 0; }
+.talk-box { margin-top: 26px; }
+.talk-box .samples { margin: 10px 0 0; }
+.talk-box .samples .quiet { font-family: inherit; }
+.answer { margin-bottom: 22px; }
+.asked { margin-bottom: 4px; font-weight: 500; }
+.limit input { width: 5em; margin: 0 6px 0 2px; padding: 7px 10px; }
 
 /* ── 9 Rules and settings ── */
 

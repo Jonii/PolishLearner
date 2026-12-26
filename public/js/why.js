@@ -12,8 +12,10 @@
    This is what ties any Polish the learner brings to what they are
    practising here.
 
+   PL.reason(word, text) says it in a sentence: "After *do* comes the genitive".
+
    Depends on: PL (core.js, compile.js, morph.js, analyze.js)
-   Adds to PL: whyOf(), rulesAt(), affixRule()
+   Adds to PL: whyOf(), reason(), rulesAt(), affixRule()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -142,6 +144,32 @@
     return out;
   }
 
+  /* ── The same in words ── */
+
+  const caseOf = r => (r.slot || r.key || '').split('.').pop();
+
+  // szukam → szukać; boję (się) → bać się
+  const dictionaryForm = x => { const w = x.readings[0].word; return x.sie && !/ się$/.test(w) ? `${w} się` : w; };
+
+  // Why the word stands in this form, or '' where there is nothing to say. *…* is Polish.
+  function reason(x, text) {
+    const r = x.readings[0], L = PL.LEX[bare(r.word)], c = caseOf(r), name = PL.CASE_NAME[c];
+    if (!r.key || !L) return '';
+    const words = text.tokens.filter(y => y.readings), rule = PL.RULES[whyOf(x).form];
+    if (x.asked === 'prep') {
+      const { gov, verb } = x.had;
+      return gov && gov.own.includes(c) ? `*${dictionaryForm(verb)} ${x.after}* wants the ${name}` : `After *${x.after}* comes the ${name}`;
+    }
+    if (x.asked === 'verb') { const v = words.find(y => y.t === x.after); return `*${v ? dictionaryForm(v) : x.after}* wants the ${name}`; }
+    if (r.pos === 'verb') return r.key === 'inf' ? '' : PL.formSense(L, r.key) || '';
+    if (r.pos === 'adj') {
+      // the noun it took its form from: the one beside it
+      const i = words.indexOf(x), noun = [words[i + 1], words[i - 1], words[i + 2]].find(y => y && y.readings[0].pos === 'noun' && caseOf(y.readings[0]) === c);
+      return noun ? `It takes its form from *${noun.t}*` : '';
+    }
+    return (rule && rule.why) || '';
+  }
+
   // Every rule at work in a text, with the words that show it.
   function rulesAt(text) {
     const by = {};
@@ -154,5 +182,5 @@
     return Object.values(by);
   }
 
-  Object.assign(PL, { whyOf, rulesAt, affixRule });
+  Object.assign(PL, { whyOf, reason, rulesAt, affixRule });
 })();

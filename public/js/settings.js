@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════
    settings.js — Pace, sections, and the learner's own data
 
-   Depends on: PL, SRS, UI
+   Depends on: PL, SRS, UI, Ask
    Exports: Settings (IIFE module)
    ═══════════════════════════════════════════════════════════════ */
 
@@ -35,7 +35,7 @@ const Settings = (() => {
         <h2>Help</h2>
         <label class="row"><input type="checkbox" id="setTable"${prefs.table ? ' checked' : ''}><span><b>Keep the endings table open</b> <span class="soft">answers then earn half credit, as with any hint</span></span></label>
       </section>
-      <section class="set" id="setExtra"></section>
+      <section class="set" id="setClaude"></section>
       <section class="set">
         <h2>Doubtful cards</h2>
         ${flagged.length ? `<p>You marked ${flagged.length}. Copy the list to whoever looks after the content.</p>
@@ -52,6 +52,7 @@ const Settings = (() => {
           <button class="quiet" type="button" id="reset">Erase everything</button></p>
       </section>`;
 
+    Ask.settings($('setClaude'));
     el.querySelectorAll('[name=pace]').forEach(r => r.addEventListener('change', () => { SRS.setPref('pace', r.value); onChange(); }));
     el.querySelectorAll('[data-module]').forEach(b => b.addEventListener('change', () => { b.checked = SRS.setModule(b.dataset.module, b.checked); onChange(); }));
     $('setTable').addEventListener('change', e => { SRS.setPref('table', e.target.checked); onChange(); });

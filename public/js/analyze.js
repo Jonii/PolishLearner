@@ -380,6 +380,11 @@
 
   /* ── Whole texts ── */
 
+  // Some phrases sit inside a sentence (na pewno); the others are something to say: Na razie! is “bye for now”
+  // only where nothing else belongs to it.
+  const INSIDE = /^SW:(when|link|particles)$/;
+  const alone = (words, i, n) => (i === 0 || words[i].breaks) && (!words[i + n] || words[i + n].breaks);
+
   let phraseIndex = null;
   function phrasesIn(words) {
     if (!phraseIndex) {
@@ -392,7 +397,7 @@
     }
     const out = [];
     for (let i = 0; i < words.length; i++) {
-      const hit = (phraseIndex[PL.norm(words[i].t)] || []).find(({ ws }) => ws.every((w, k) => words[i + k] && PL.norm(words[i + k].t) === w));
+      const hit = (phraseIndex[PL.norm(words[i].t)] || []).find(({ ws, p }) => ws.every((w, k) => words[i + k] && PL.norm(words[i + k].t) === w) && (INSIDE.test(p.rule) || alone(words, i, ws.length)));
       if (hit) { out.push({ from: words[i], to: words[i + hit.ws.length - 1], phrase: hit.p }); i += hit.ws.length - 1; }
     }
     return out;

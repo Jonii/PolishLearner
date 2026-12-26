@@ -11,7 +11,7 @@
    and translation still earn half credit, choices a little less, the
    answer counts as a miss.
 
-   Depends on: PL, SRS, UI, Speech, Stamps, Input
+   Depends on: PL, SRS, UI, Speech, Stamps, Input, Ask, Claude
    Exports: Practice (IIFE module)
    ═══════════════════════════════════════════════════════════════ */
 
@@ -43,7 +43,7 @@ const Practice = (() => {
       $('card').innerHTML = '<p class="ask">Nothing to practise here. Choose something else above.</p>';
       return;
     }
-    cur = Object.assign(pick, { it: pick.item, state: 'ask', misses: 0, near: false, shown: false, used: {}, opts: null, doneAt: 0 });
+    cur = Object.assign(pick, { it: pick.item, state: 'ask', misses: 0, tried: [], near: false, shown: false, used: {}, opts: null, doneAt: 0 });
     draw();
   }
 
@@ -148,7 +148,7 @@ const Practice = (() => {
     if (!cur || cur.state !== 'ask' || !cur.opts || !b || b.disabled) return;
     const value = cur.opts[i];
     if (isRight(value)) finish();
-    else { b.disabled = true; miss(whyNot(value, true)); }
+    else { b.disabled = true; cur.tried.push(value); miss(whyNot(value, true)); }
   }
 
   function drawStamps(only) {
@@ -177,6 +177,7 @@ const Practice = (() => {
       almost('Only the Polish letters differ. Look again at ą ę ó ł ś ć ń ź ż.');
       return;
     }
+    cur.tried.push(value);
     miss(whyNot(value, false), true);
   }
 
@@ -240,6 +241,7 @@ const Practice = (() => {
     }
     const relative = (PL.MEMBER[value] || PL.MEMBER[v] || [])[0];
     if (it.nest != null && relative) return meansLine(relative);
+    PL.meet(v);      // the dictionary may know the word
     const hits = PL.FORM_INDEX[v] || [], L = lexOf(it);
     const own = L && hits.filter(h => h.lemma === L.lemma);
     if (own && own.length) {
@@ -364,12 +366,18 @@ const Practice = (() => {
     $('say').innerHTML = '';
     $('ctl').innerHTML = `<button class="btn" id="next" type="button">Next</button>
       ${Speech.available ? '<button class="quiet" id="listen" type="button">Listen</button>' : ''}
+      ${Claude.ready() ? '<button class="quiet" id="askClaude" type="button">Ask Claude</button>' : ''}
       <button class="quiet" id="flag" type="button" aria-pressed="false" title="Remember this card as doubtful; the list is under Settings">Something off?</button>`;
     $('ctl').insertAdjacentHTML('beforebegin', `<div class="after" id="after">${afterHTML()}</div>`);
     $('intro').innerHTML = '';
     $('help').innerHTML = marginHTML();
 
     $('next').addEventListener('click', next);
+    if ($('askClaude')) $('askClaude').addEventListener('click', e => {
+      e.target.remove();
+      $('ctl').insertAdjacentHTML('afterend', '<div class="talk-box" id="talk"></div>');
+      Ask.talk($('talk'), { it, tried: cur.tried });
+    });
     if ($('listen')) $('listen').addEventListener('click', () => Speech.say(spoken(it)));
     $('flag').addEventListener('click', e => {
       const on = SRS.flag(it.id);
