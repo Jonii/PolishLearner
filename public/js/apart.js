@@ -92,8 +92,12 @@ const Apart = (() => {
       || `<li class="soft">${q ? 'Nothing found. Is it a name, or a word from another language?' : `${PL.wordCount().toLocaleString('en')} words, with every form they have.`}</li>`;
   }
 
-  // hodzić, sklepa, wogóle: no such words, but it is not hard to say what was meant (nearly.js)
-  const meantBy = w => { const all = / /.test(w) ? [] : PL.nearly(w); return all.filter(f => f.cost < Math.min(2.4, all[0].cost + 0.9)).slice(0, 3); };
+  // hodzić, sklepa, wogóle: no such words, but it is not hard to say what was meant (nearly.js). If nothing comes near, a slip of the finger.
+  const meantBy = w => {
+    if (/ /.test(w)) return [];
+    const near = PL.nearly(w), all = near.length && near[0].cost < 1.9 ? near : [...near, ...PL.mistyped(w)].sort((a, b) => a.cost - b.cost);
+    return all.filter((f, i) => f.cost < Math.min(2.5, all[0].cost + 0.9) && all.findIndex(g => g.t === f.t) === i).slice(0, 3);
+  };
   const pl = w => `<span class="pl" lang="pl">${esc(w)}</span>`;
 
   // "to shake; (się) to wobble": the meaning the verb has together with się.

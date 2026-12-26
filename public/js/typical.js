@@ -134,6 +134,14 @@
     return { now: [`nie ${norm(x.t)}`], by: N.t, why: `With *${norm(N.t)}* the verb still needs its *nie*`, rule: 'QW:none' };
   }
 
+  // Niema mleka → nie ma. But: Ona jest niema, niema rozpacz.
+  function noMa(x, i, words) {
+    if (norm(x.t) !== 'niema') return null;
+    const N = next(words, i) ? words[i + 1] : null;
+    if (before(words, i).some(y => is.verb(y.readings[0])) || (N && could(N).some(r => r.pos === 'noun' && cell(r) === 'sg.NOM' && is.slotOf(r) === 'f'))) return null;
+    return { now: ['nie ma'], by: 'nie', why: '*niema* means “silent, mute”. What is not there takes two words: *nie ma*', rule: 'GEN:nie-ma' };
+  }
+
   /* ── żeby ── */
 
   const ENDS = { '1sg': 'm', '2sg': 'ś', '1pl': 'śmy', '2pl': 'ście' };
@@ -550,7 +558,7 @@
     return both === 'dobra noc' ? { now: [], fix: instead(words, i, i + 1, 'dobranoc'), by: words[i + 1].t, why: 'The wish is one word: *Dobranoc*', rule: 'SW:greet' } : null;
   }
 
-  const ALL = [digits, inside, ofWhat, whose, asIfAlive, names, noThere, twoDoers, twoVerbs, thenInfinitive, noAm, noWill, willDo, goingOn, noNie, soThat, wantThat, age, hour, inPolish, thisIs, whoThat, whatIsThis, whatIsYour, partner, takenWith, byMeans, withTool, noSie, known, much, twiceMore, moreGood, thanAs, needsMore, thanMe, outside, feeling, oneVoice, greeting];
+  const ALL = [digits, inside, ofWhat, whose, asIfAlive, names, noThere, twoDoers, twoVerbs, thenInfinitive, noAm, noWill, willDo, goingOn, noNie, noMa, soThat, wantThat, age, hour, inPolish, thisIs, whoThat, whatIsThis, whatIsYour, partner, takenWith, byMeans, withTool, noSie, known, much, twiceMore, moreGood, thanAs, needsMore, thanMe, outside, feeling, oneVoice, greeting];
   function typical(x, i, words) {
     for (const check of x.digits ? [digits] : ALL) {
       const f = check(x, i, words);

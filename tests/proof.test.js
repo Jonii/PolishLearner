@@ -130,3 +130,20 @@ test('mój psa, dwa brat, nie ma nowy samochód: what belongs together changes t
   }).forEach(([s, want]) => assert.equal(right(s), want));
   ['Znam ten dom.', 'Pomogłem dwóm siostrom.', 'Kupiłem chleb i masła.', 'Nie ma mojego brata samochodu.', 'Wyszedł przed dom.', 'To nie jest lekarz.'].forEach(s => assert.equal(right(s), s));
 });
+
+test('z mamom, Pomagam siostrą, Niema mleka: endings and words that sound alike', () => {
+  const right = s => PL.putRight(s).map(p => p.t).join('');
+  Object.entries({
+    'Idę do kina z mamom.': 'Idę do kina z mamą.',
+    'Mieszkam z mojom siostrom.': 'Mieszkam z moją siostrą.',
+    'Interesuję się muzykom.': 'Interesuję się muzyką.',
+    'Jestem nauczycielkom.': 'Jestem nauczycielką.',
+    'Pomagam siostrą.': 'Pomagam siostrze.',
+    'Niema mleka.': 'Nie ma mleka.',
+    'Niesą w domu.': 'Nie są w domu.',
+    'To jest dobrzejszy pomysł.': 'To jest lepszy pomysł.',
+  }).forEach(([s, want]) => assert.equal(right(s), want));
+  // with kolegą he may have thanked one or many
+  assert.deepEqual([...PL.proof(PL.analyze('Dziękuję kolegą.'))[0].now], ['koledze', 'kolegom']);
+  ['Ona jest niema.', 'Pomagam im dobrą radą.', 'Woda jest potrzebna roślinom.', 'Woda jest roślinom niezbędna.', 'Kupiłem prezenty siostrom.', 'Byłom na górze.'].forEach(s => assert.equal(right(s), s));
+});

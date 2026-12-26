@@ -4,6 +4,8 @@
      PL.nearly('hodzić')     → [{ t: 'chodzić', by: 'ear' }]
      PL.nearly('sklepa')     → [{ t: 'sklepu', by: 'ending', lemma: 'sklep', key: 'sg.GEN' }]
      PL.nearly('niewiem')    → [{ t: 'nie wiem', by: 'join' }]
+     PL.nearly('lepiejszy')  → [{ t: 'lepszy', by: 'word', why: '…' }]
+     PL.mistyped('dizękuję') → [{ t: 'dziękuję', by: 'slip' }]
 
    ear      it sounds the same or nearly so: ó and u, ch and h, rz and
             ż, ą and on; a voiced letter that is not heard at the end
@@ -11,19 +13,23 @@
    ending   the beginning belongs to a word, the ending to a word of
             another kind: do sklepa, on jedze, wzięłem
    join     two words written as one: wogóle, napewno, niewiem
+   word     numbers and comparatives that go their own way
+   slip     one letter missing, doubled, changed, or two of them the
+            wrong way round. Looking for those takes longer, so only
+            the search box and the page of an unknown word ask for it.
 
-   Best first, five at most. The ending says which cells it can stand
+   Best first, twelve at most. The ending says which cells it can stand
    for; which of them fits the sentence, the proofreader decides.
 
    Depends on: PL (core.js, compile.js, dictionary.js, derive.js)
-   Adds to PL: nearly(), nearlyWhy()
+   Adds to PL: nearly(), nearlyWhy(), mistyped()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
   'use strict';
 
   const { norm } = PL;
-  const formsLike = t => { PL.meet(t); return (PL.FORM_INDEX[t] || []).filter(f => !PL.LEX[f.lemma].hidden || PL.LEX[f.lemma].supOf); };      // not the bound bierać
+  const formsLike = t => { PL.meet(t); return (PL.FORM_INDEX[t] || []).filter(f => !PL.LEX[f.lemma].hidden || PL.LEX[f.lemma].supOf || PL.LEX[f.lemma].compOf); };      // not the bound bierać
   const exists = t => !!(formsLike(t).length || PL.LITTLE[t] || PL.MEMBER[t] || PL.PREP[t]);
   // The commonest first. The words of the site itself are common ones.
   const rank = w => { const L = PL.LEX[w]; return L && L.row ? L.row.rank + 500 : PL.LITTLE[w] || PL.PREP[w] ? 0 : 200; };
@@ -50,6 +56,10 @@
   // near enough to be taken for one another
   [['ć', 'ci'], ['ś', 'si'], ['ź', 'zi'], ['ń', 'ni'], ['dź', 'dzi'], ['ci', 'cz'], ['si', 'sz'], ['zi', 'ż'], ['dzi', 'dż'], ['ć', 'cz'], ['ś', 'sz'], ['ź', 'ż'], ['trz', 'cz'], ['strz', 'szcz'], ['ci', 'czi'], ['si', 'szi'], ['zi', 'żi'], ['ks', 'x'], ['w', 'v'], ['j', 'y'], ['sz', 'sh'], ['cz', 'ch']].forEach(([a, b]) => both(a, b, 1.4));
   ['k', 'n', 's', 't', 'l', 'm', 'z', 'd'].forEach(c => both(c, c + c, 1.4));
+  SWAPS.push(['łancz', 'łącz', 1], ['om', 'ą', 1, '$', '..'], ['on', 'ą', 1.5, '$', '..']);      // włanczać; mojom, piszom
+  both('i', 'y', 1.6);
+  // told apart only by those who grew up with it: a voiced letter and its voiceless one, sz and s; and ł, which sounds like the English w
+  [['b', 'p'], ['d', 't'], ['g', 'k'], ['w', 'f'], ['s', 'sz'], ['c', 'cz'], ['ł', 'w'], ['ł', 'u']].forEach(([a, b]) => both(a, b, 1.9));
   // a mark left out, or one too many
   [['a', 'ą'], ['c', 'ć'], ['e', 'ę'], ['l', 'ł'], ['n', 'ń'], ['o', 'ó'], ['s', 'ś'], ['z', 'ż'], ['z', 'ź'], ['ż', 'ź']].forEach(([a, b]) => both(a, b, 1));
   const AT = {};
@@ -139,7 +149,30 @@
   }
 
   // Learners' own creations that no stem leads to
-  const ODD = { wziąść: ['wziąć', 'inf'], wziąśc: ['wziąć', 'inf'], możem: ['móc', 'pres.1sg', 'pres.1pl'], idłem: ['iść', 'past.1sg.m'], idłam: ['iść', 'past.1sg.f'], idł: ['iść', 'past.3sg.m'], idła: ['iść', 'past.3sg.f'], idli: ['iść', 'past.3pl.v'], roków: ['rok', 'pl.GEN'], roky: ['rok', 'pl.NOM'], roki: ['rok', 'pl.NOM'], latów: ['rok', 'pl.GEN'], jestę: ['być', 'pres.1sg'], byłm: ['być', 'past.1sg.m'], tydzienie: ['tydzień', 'pl.NOM'], tydzieni: ['tydzień', 'pl.GEN'] };
+  const ODD = { wziąść: ['wziąć', 'inf'], wziąśc: ['wziąć', 'inf'], możem: ['móc', 'pres.1sg', 'pres.1pl'], idłem: ['iść', 'past.1sg.m'], idłam: ['iść', 'past.1sg.f'], idł: ['iść', 'past.3sg.m'], idła: ['iść', 'past.3sg.f'], idli: ['iść', 'past.3pl.v'], roków: ['rok', 'pl.GEN'], roky: ['rok', 'pl.NOM'], roki: ['rok', 'pl.NOM'], latów: ['rok', 'pl.GEN'], jestę: ['być', 'pres.1sg'], jezdem: ['być', 'pres.1sg'], jezdeś: ['być', 'pres.2sg'], byłm: ['być', 'past.1sg.m'], tydzienie: ['tydzień', 'pl.NOM'], tydzieni: ['tydzień', 'pl.GEN'] };
+
+  // Words that do not follow from their neighbours: what people make of them, and what they are
+  const NUMBERS = { cztery: ['Four', 'sztery szteri czteri'], sześć: ['Six', 'szejść szeźć sześc'], siedem: ['Seven', 'siedm śedem'], osiem: ['Eight', 'ośm ośem'], jedenaście: ['Eleven', 'jedynaście jednaście jedennaście'], czternaście: ['Fourteen', 'czterynaście czternajście'],
+    piętnaście: ['Fifteen', 'pięćnaście'], szesnaście: ['Sixteen', 'sześćnaście sześnaście szejsnaście'], dziewiętnaście: ['Nineteen', 'dziewięćnaście'], dwadzieścia: ['Twenty', 'dwadzieście dwadzieści dwudzieścia'], trzydzieści: ['Thirty', 'trzydzieście trzydzieścia'], czterdzieści: ['Forty', 'czterydzieści czterdzieście czterdzieścia'],
+    siedemdziesiąt: ['Seventy', 'siedmdziesiąt'], osiemdziesiąt: ['Eighty', 'ośmdziesiąt'], dwieście: ['Two hundred', 'dwasto dwasta dwieste dwiesto'], trzysta: ['Three hundred', 'trzysto trzysty'], czterysta: ['Four hundred', 'czterysto'], pięćset: ['Five hundred', 'pięćsto pięćsta pięćsety'], sześćset: ['Six hundred', 'sześćsto sześćsta'] };
+  const NUMBER = {};
+  Object.entries(NUMBERS).forEach(([t, [en, list]]) => list.split(' ').forEach(w => { NUMBER[w] = { t, why: `${en} is *${t}*` }; }));
+  // łatwszy, drogszy, dobrzejszy, ładnieszy: a “more” that was made up. The adjective is found by its stem.
+  const HARDER = [[/rz$/, 'r'], [/dz$/, 'd'], [/sz$/, 'ch'], [/cz$/, 'k'], [/c$/, 't'], [/l$/, 'ł'], [/ś$/, 's'], [/ź$/, 'z'], [/ń$/, 'n'], [/ż$/, 'g']];
+  const ELSE = { lep: 'dobry', dobsz: 'dobry', gorz: 'zły', źl: 'zły', zl: 'zły', więc: 'duży', mniej: 'mały', mni: 'mały' };
+  function byWord(w) {
+    if (NUMBER[w]) return [{ ...NUMBER[w], by: 'word', cost: 0.8 }];
+    const well = /^(naj)?(dobrzej|źlej|zlej|złej)$/.exec(w);
+    if (well) { const good = well[2] === 'dobrzej', t = `${well[1] || ''}${good ? 'lepiej' : 'gorzej'}`; return [{ t, by: 'word', why: `*${good ? 'dobrze' : 'źle'}* goes its own way: ${good ? '“better” is *lepiej*' : '“worse” is *gorzej*'}`, cost: 0.9 }]; }
+    const m = /^(naj)?(.{2,}?)(?:i?ej?)?s(?:z(y|a|e|ego|emu|ą|ym|ych|ymi)|i)$/.exec(w);
+    if (!m) return [];
+    for (const s of [m[2], ...HARDER.filter(([re]) => re.test(m[2])).map(([re, h]) => m[2].replace(re, h))]) for (const name of ELSE[s] ? [ELSE[s]] : ['y', 'i', 'ki', 'oki', 'eki'].map(e => s + e)) {
+      const L = PL.LEX[name] || PL.openWord(name), full = L && L.pos === 'adj' && L[m[1] ? 'sup' : 'comp'];
+      const t = full && (m[3] ? full.slice(0, -1) + m[3] : full.replace(/szy$/, 'si'));
+      if (t && t !== w && exists(t)) return [{ t, by: 'word', why: `The ${m[1] ? 'superlative' : 'comparative'} of *${name}* is *${full}*`, cost: 0.9 + Math.min(rank(name), 9000) / 9000 }];
+    }
+    return [];
+  }
 
   function byEnding(w, named) {
     if (ODD[w]) { const [name, ...keys] = ODD[w], L = PL.openWord(name) || PL.LEX[name]; return L ? keys.map((key, i) => ({ t: L.forms[key][0], by: 'ending', lemma: name, key, cost: 0.8 + i / 10 })) : []; }
@@ -147,7 +180,11 @@
     starting(w).forEach(name => {
       const L = PL.LEX[name] || PL.openWord(name);
       if (!L || L.made || (/^\p{Lu}/u.test(name) && (!named || /name|pet form/.test(L.m)))) return;      // Jane is no form of Jan
-      const own = stemsOf(L), cuts = endsOf(L).filter(([e]) => w.endsWith(e) && w.length - e.length > 1).map(([e, keys]) => ({ s: w.slice(0, w.length - e.length), keys }));
+      const own = stemsOf(L);
+      // swetr, siostr: the bare stem, where the word has a vowel in it (sweter) or another one (sióstr)
+      const bare = !L.forms.inf && own.has(w) && (/^m/.test(L.g || '') ? 'sg.NOM' : 'pl.GEN'), [whole] = (bare && L.forms[bare]) || [];
+      if (whole && norm(whole) !== w && /[^aeiouyąęó]$/.test(norm(whole))) { out.push({ t: whole, by: 'ending', lemma: name, key: bare, cost: 1.3 + Math.min(rank(name), 9000) / 4500 }); return; }
+      const cuts = endsOf(L).filter(([e]) => w.endsWith(e) && w.length - e.length > 1).map(([e, keys]) => ({ s: w.slice(0, w.length - e.length), keys }));
       let cut = cuts.find(c => own.has(c.s)), far = 0;      // the longest ending that leaves a stem of it
       if (!cut && !L.forms.inf) { cut = cuts.find(c => c.s.length > 2 && SOFT.some(([re, h]) => re.test(c.s) && own.has(c.s.replace(re, h)))); far = 0.5; }
       if (!cut) return;
@@ -161,9 +198,9 @@
 
   /* ── Two words in one ── */
 
-  const JOINED = { wogole: 'w ogóle', napewno: 'na pewno', narazie: 'na razie', poprostu: 'po prostu', conajmniej: 'co najmniej', conajwyzej: 'co najwyżej', naprzyklad: 'na przykład', odrazu: 'od razu', wkoncu: 'w końcu', pozatym: 'poza tym', napoczatku: 'na początku', zpowrotem: 'z powrotem', spowrotem: 'z powrotem', dziendobry: 'dzień dobry', dowidzenia: 'do widzenia', przedewszystkim: 'przede wszystkim', naszczescie: 'na szczęście', wmiedzyczasie: 'w międzyczasie', jaknajszybciej: 'jak najszybciej', nacodzien: 'na co dzień', napamiec: 'na pamięć', odczasu: 'od czasu', tymrazem: 'tym razem', zdala: 'z dala', zdaleka: 'z daleka', zbliska: 'z bliska', doniczego: 'do niczego' };
+  const JOINED = { wogole: 'w ogóle', napewno: 'na pewno', narazie: 'na razie', poprostu: 'po prostu', conajmniej: 'co najmniej', conajwyzej: 'co najwyżej', naprzyklad: 'na przykład', odrazu: 'od razu', wkoncu: 'w końcu', pozatym: 'poza tym', napoczatku: 'na początku', zpowrotem: 'z powrotem', spowrotem: 'z powrotem', dziendobry: 'dzień dobry', dowidzenia: 'do widzenia', przedewszystkim: 'przede wszystkim', naszczescie: 'na szczęście', wmiedzyczasie: 'w międzyczasie', jaknajszybciej: 'jak najszybciej', nacodzien: 'na co dzień', napamiec: 'na pamięć', odczasu: 'od czasu', tymrazem: 'tym razem', zdala: 'z dala', zdaleka: 'z daleka', zbliska: 'z bliska', doniczego: 'do niczego', codzien: 'co dzień', corok: 'co rok', niema: 'nie ma', niebylo: 'nie było', wkoncu: 'w końcu', wogole: 'w ogóle', niedasie: 'nie da się', niewiadomo: 'nie wiadomo', niemozna: 'nie można', niewarto: 'nie warto', nietrzeba: 'nie trzeba', niewolno: 'nie wolno', narazie: 'na razie' };
   function split(w) {
-    const known = JOINED[PL.stripDiacritics(w)], no = /^nie(.{3,})$/.exec(w);
+    const known = JOINED[PL.stripDiacritics(w)], no = /^nie(.{2,})$/.exec(w);
     if (known) return [{ t: known, by: 'join', cost: 1 }];
     if (no && exists(no[1]) && (PL.FORM_INDEX[no[1]] || []).some(f => /^(pres|past|fut|cond|imp)\./.test(f.key))) return [{ t: `nie ${no[1]}`, by: 'join', cost: 1 }];      // nielubię
     const p = /^(w|z|do|na)(....+)$/.exec(w);
@@ -175,9 +212,12 @@
   // Why it is written that way, in a sentence for the proofreader and the reader
   function nearlyWhy(word, f) {
     const w = norm(word);
+    if (f.by === 'word') return f.why;
+    if (f.by === 'slip') return f.what;
     if (f.by === 'join') return `These are ${f.t.split(' ').length > 2 ? 'three' : 'two'} words: ${pl(f.t)}`;
     if (f.by === 'ending') {
       const [t, who, sex] = f.key.split('.'), what = PL.CASE_NAME[who];
+      if (f.key === 'sg.NOM' && /[^aeiouyąęó]$/.test(w)) return `Without an ending the word is ${pl(f.t)}`;
       if (f.key === 'inf') return `The infinitive is ${pl(f.t)}`;
       return what ? `The ${what}${t === 'pl' ? ' plural' : ''} of ${pl(f.lemma)} is ${pl(f.t)}` : `“${PL.whoIs([who, sex])}” of ${pl(f.lemma)} is ${pl(f.t)}${t === 'past' ? ' in the past' : ''}`;
     }
@@ -192,12 +232,27 @@
     const w = norm(word);
     const name = /^\p{Lu}/u.test(word), k = `${w}${name}`;
     if (!memo.has(k)) {
-      if (/^\p{Lu}{2,}$/u.test(word)) return [];      // FDA
+      if (/^\p{Lu}{2,}$/u.test(word) || exists(w)) return [];      // FDA
       const apart = split(w), sure = !!apart[0] && apart[0].cost < 2, ear = sure || w.length < 3 ? [] : byEar(w), other = sure || w.length < 4 ? [] : byEnding(w, name);
-      memo.set(k, [...apart, ...ear, ...other].sort((a, b) => a.cost - b.cost).filter((f, i, all) => all.findIndex(g => g.t === f.t && g.key === f.key) === i).slice(0, 12));
+      memo.set(k, [...apart, ...(sure ? [] : byWord(w)), ...ear, ...other].sort((a, b) => a.cost - b.cost).filter((f, i, all) => all.findIndex(g => g.t === f.t && g.key === f.key) === i).slice(0, 12));
     }
     return memo.get(k);
   }
 
-  Object.assign(PL, { nearly, nearlyWhy });
+  // dizękuję, przyjacel, chodzicć: a slip of the finger
+  const LETTERS = [...'aąbcćdeęfghijklłmnńoóprsśtuwyzźż'];
+  function mistyped(word) {
+    const w = norm(word), out = new Map();
+    if (w.length < 4 || w.length > 16 || !/^\p{L}+$/u.test(w)) return [];
+    const keep = (t, what, cost) => { if (t !== w && !(out.has(t) && out.get(t).cost <= cost) && exists(t)) out.set(t, { t, by: 'slip', what, cost: cost + Math.min(rankOf(t), 9000) / 9000 }); };
+    for (let i = 0; i <= w.length; i++) {
+      const a = w.slice(0, i), b = w.slice(i);
+      if (b.length > 1) keep(a + b[1] + b[0] + b.slice(2), 'Two letters have changed places', 2);
+      if (b) keep(a + b.slice(1), 'There is one letter too many', 2.1);
+      LETTERS.forEach(c => { keep(a + c + b, 'A letter is missing', 2.1); if (b) keep(a + c + b.slice(1), 'One letter is another', 2.4); });
+    }
+    return [...out.values()].sort((a, b) => a.cost - b.cost).slice(0, 5);
+  }
+
+  Object.assign(PL, { nearly, nearlyWhy, mistyped });
 })();

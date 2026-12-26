@@ -226,6 +226,7 @@ test('forms that stand in no table follow from the verb’s own stems', () => {
     uwielbiając: 'uwielbiać ap', nadchodząc: 'nadchodzić ap', klikający: 'klikać pa', smażąca: 'smażyć pa.f.NOM',
     siedziano: 'siedzieć imps', chodzono: 'chodzić imps', krzyknięto: 'krzyknąć imps', łysienie: 'łysieć vn', objeżdżaniem: 'objeżdżać vn.sg.INS',
     zrobiwszy: 'zrobić ant', wyszedłszy: 'wyjść ant', wziąwszy: 'wziąć ant',
+    byłom: 'być past.1sg.n', zrobiłobyś: 'zrobić cond.2sg.n',
   }).forEach(([w, want]) => assert.equal(read(w), want));
   ['uwielbiając', 'siedziano', 'objeżdżaniem', 'wyszedłszy'].forEach(w => {
     const [r] = PL.analyze(w).tokens[0].readings;

@@ -47,3 +47,18 @@ test('two words written as one are read as the two they are', () => {
   assert.ok(!PL.analyze('niedawno').tokens[0].readings[0].split);
   assert.ok(!PL.analyze('nadzieja').tokens[0].readings[0].split);
 });
+
+test('numbers, and the comparatives people make up', () => {
+  meant({ sztery: 'cztery', siedm: 'siedem', jedynaście: 'jedenaście', lepiejszy: 'lepszy', najdobrzejsze: 'najlepsze', złejszego: 'gorszego', drogsza: 'droższa', łatwszy: 'łatwiejszy', ładnieszy: 'ładniejszy', dobrzej: 'lepiej' });
+  // those that do exist are left alone
+  meant({ tutejszy: '-', młodszy: '-', dzisiejsza: '-' });
+});
+
+test('-om for -ą, and a stem without its vowel', () => {
+  meant({ mojom: 'moją', piszom: 'piszą', cukr: 'cukier', książk: 'książek', włanczać: 'włączać' });
+});
+
+test('a slip of the finger: a letter missing, doubled, changed or in the wrong place', () => {
+  Object.entries({ dizękuję: 'dziękuję', przyjacel: 'przyjaciel', czytatć: 'czytać', telewizr: 'telewizor' }).forEach(([w, want]) => assert.equal((PL.mistyped(w)[0] || {}).t, want));
+  assert.ok(PL.mistyped('dizękuję').every(f => !/undefined/.test(PL.nearlyWhy('dizękuję', f))));
+});

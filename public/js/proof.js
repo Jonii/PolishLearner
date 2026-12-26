@@ -71,6 +71,12 @@
     return [...new Set(keys.flatMap(pick))].slice(0, 2);
   }
 
+  // -om and -ą sound alike: mamom, and the mamą that may have been meant; kolegą, and kolegom
+  function sounds(x, c) {
+    const w = norm(x.t), t = c === 'INS' ? /om$/.test(w) && `${w.slice(0, -2)}ą` : /ą$/.test(w) && `${w.slice(0, -1)}om`;
+    return t && (PL.meet(t), PL.FORM_INDEX[t] || []).some(g => could(x).some(r => r.pos === 'noun' && r.key === (c === 'INS' ? 'pl.DAT' : 'sg.INS')) && PL.LEX[g.lemma].pos === 'noun' && g.key === (c === 'INS' ? 'sg.INS' : 'pl.DAT')) ? t : null;
+  }
+
   // Is this adjective made from a verb? Those bring words of their own along: ludzie piszący listy.
   function fromVerb(r) {
     if (/^(pp|pa)/.test(r.key || '')) return true;
@@ -231,7 +237,7 @@
       if (!is.passes(y.readings[0]) || !y.readings[0].sure || (FREE.test(y.readings[0].word) && !(ORDINAL.test(y.readings[0].word) && y === words[i - 1] && could(x).some(n => y.readings.some(a => matches(a, n))))) || fromVerb(y.readings[0]) || measures(x)) return null;
       // What stands between is in order. Then only a noun it could go with was meant to follow it: not ku temu | dobre powody.
       const fine = y.readings.filter(a => allowed.includes(caseOf(a)));
-      if (fine.length && (loose(y) || LANGUAGE.test(y.readings[0].word) || !onlyNoun(x) || !could(x).some(n => fine.some(a => cell(a).split('.')[0] === slotOf(n))))) return null;
+      if (fine.length && !(sounds(x, 'INS') && fine.some(a => cell(a) === 'f.INS')) && (loose(y) || LANGUAGE.test(y.readings[0].word) || !onlyNoun(x) || !could(x).some(n => fine.some(a => cell(a).split('.')[0] === slotOf(n))))) return null;
     }
     if (norm(words[i - 1].t) === 'to') return null;                                                                    // Nie jesteś w to dobry.
     if (/^we?$/.test(gov.word) && j && words[j - 1].readings.some(a => could(x).some(b => a.pos === 'noun' && a.word === b.word))) return null;      // twarzą w twarz
@@ -288,6 +294,11 @@
     if (lead && !(onlyNoun(x) && wanted.length && lacks(wanted) && !wanted.some(c => casesHere(lead, i - 1, words).has(c)))) return null;      // the adjective before it says enough, unless both are wrong
     if (could(x).every(r => EITHER.test(r.word))) return null;
     const alone = settled(words, verb), objects = ['ACC', 'VOC', ...(alone ? ['NOM'] : [])], asked = asks.filter(c => CASE_NAME[c]);
+    // Interesuję się muzykom, Jestem lekarkom: written as it sounds. Pomagam siostrą: the same the other way round, or simply the wrong case
+    if (onlyNoun(x) && between.every(y => BETWEEN.test(norm(y.t)))) {
+      if (sounds(x, 'INS') && only(x, ['DAT']) && !asked.includes('DAT') && (be ? !words.slice(i + 1, i + 3).some(y => y.readings[0].pos === 'adj') : asked.includes('INS'))) return { kind: 'case', want: ['INS'], by: be ? 'być' : name, why: be ? 'What somebody is stands in the instrumental' : `*${name}* wants the instrumental`, rule: be ? 'INS:byc' : 'INS:verbs' };
+      if (sounds(x, 'DAT') && only(x, ['INS']) && asked.includes('DAT') && !asked.includes('INS') && PL.isPerson(x)) return { kind: 'case', want: ['DAT'], by: name, why: `*${name}* wants the dative`, rule: 'DAT:verbs' };
+    }
     // Tu się łapie taksówkę: nobody in particular does it, and what it is done to stays the object
     if (/ się$/.test(name) && /\.3sg(\.n)?$/.test(v.key) && PL.takesObject(v.word) && only(x, ['ACC']) && !words.slice(0, i).some((y, k) => is.nominal(y.readings[0]) && caseOf(y.readings[0]) === 'NOM' && !words.slice(k + 1, i + 1).some(z => z.breaks))) return null;
     if (asked.length) {
@@ -370,6 +381,7 @@
   const ALONE = /^((inn|niektó|niejedn|poszczegó).*(i|ych|ym|ymi|rzy)|każdego|każdemu|żadnego|innego|innemu)$/;
   function adjective(x, i, words) {
     const N = words[i + 1], P = x.breaks ? null : words[i - 1];
+    if (next(words, i) && sounds(N, 'INS') && could(x).some(r => cell(r) === 'f.INS')) return null;                      // z moją siostrom: it is the noun
     if (!next(words, i) || !sure(x) || !onlyNoun(N) || loose(N) || capital(N) || N.digits) return null;
     if (/\//.test(x.gap) || (words[i + 2] && /\//.test(words[i + 2].gap))) return null;                                   // na twojego/twoją partnera/partnerkę
     // długi włosy: right before a noun that is no genitive it can hardly be a noun itself, debts
@@ -688,7 +700,11 @@
     const found = (f, x) => {
       if (!f) return null;
       const y = f.x || x, k = words.indexOf(y);
-      return { now: f.now || [...new Set(f.want.flatMap(c => inCase(y, c, next(words, k) ? words[k + 1] : null)))], ...f, x: y };
+      const res = { now: f.now || [...new Set(f.want.flatMap(c => inCase(y, c, next(words, k) ? words[k + 1] : null)))], ...f, x: y };
+      const one = f.want && f.want.includes('INS') && sounds(y, 'INS'), many = f.want && f.want.includes('DAT') && sounds(y, 'DAT');
+      if (one) return { ...res, now: [one], why: `${res.why}. It sounds like *-om*, but it is written *${one}*` };
+      if (many) return { ...res, now: [...new Set([...res.now, many])].slice(0, 2) };
+      return res;
     };
     // Up to here in the sentence, has anything been said that a locative could hang on?
     // miłe złego początki: said like that for ever, whatever the rules think of it

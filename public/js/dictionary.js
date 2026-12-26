@@ -195,7 +195,7 @@
 
   // uwielbiając, siedziano, zrobiwszy: in no table, but the verb is known and its stems say the rest. From each such form
   // the way back to one that is in the table: uwielbiają, siedziało, zrobił. And the verb found has to make the word again.
-  const WAY_BACK = [[/ąc$/, 'ą', 'ap'], [/ący$/, 'ą', 'pa'], [/wszy$/, 'ł', 'ant'], [/łszy$/, 'ł', 'ant'],
+  const WAY_BACK = [[/łom$/, 'ło', 'past.1sg.n'], [/łoś$/, 'ło', 'past.2sg.n'], [/łobym$/, 'ło', 'cond.1sg.n'], [/łobyś$/, 'ło', 'cond.2sg.n'], [/ąc$/, 'ą', 'ap'], [/ący$/, 'ą', 'pa'], [/wszy$/, 'ł', 'ant'], [/łszy$/, 'ł', 'ant'],
     ...[['o', 'imps'], ['y', 'pp']].flatMap(([e, key]) => [[`an${e}`, 'ało'], [`on${e}`, 'ę'], [`ięt${e}`, 'ąć'], [`ęt${e}`, 'ąć'], [`rt${e}`, 'rł'], [`t${e}`, 'ć']].map(([from, to]) => [new RegExp(`${from}$`), to, key])),
     [/anie$/, 'ało', 'vn'], [/enie$/, 'ę', 'vn'], [/enie$/, 'eć', 'vn'], [/ięcie$/, 'ąć', 'vn'], [/ęcie$/, 'ąć', 'vn'], [/rcie$/, 'rł', 'vn'], [/cie$/, 'ć', 'vn'], [/enie$/, 'ony', 'vn'], [/anie$/, 'any', 'vn']];
   function followed(k) {

@@ -265,11 +265,13 @@ const PL = (() => {
   const virile = w => [[/ony$/, 'eni'], [/ny$/, 'ni'], [/ty$/, 'ci']].reduce((v, [re, e]) => (v === w ? w.replace(re, e) : v), w);
 
   // What a verb's table leaves out because hardly anybody says it, and what still follows from the verb's own stems:
-  // uwielbiając, siedziano, objeżdżanie, zrobiwszy (having done). A reader may meet any of them.
-  const FOLLOWS = /^(ap|pa|pp|vn|imps|ant)$/;
+  // uwielbiając, siedziano, objeżdżanie, zrobiwszy (having done), and byłom, zrobiłobyś, the neuter of I and you, which stands
+  // in fairy tales and with people who are neither he nor she. A reader may meet any of them.
+  const FOLLOWS = /^(ap|pa|pp|vn|imps|ant|(past|cond)\.[12]sg\.n)$/;
   function follows(L, key) {
     const f = L.forms || {}, first = k => (f[k] || [])[0] || '', inf = first('inf'), was = first('past.3sg.n'), he = first('past.3sg.m'), they = first('pres.3pl'), I = first('pres.1sg');
     if (key === 'ap' || key === 'pa') return L.asp !== 'pf' && /ą$/.test(they) ? [`${they.slice(0, -1)}ąc${key === 'pa' ? 'y' : ''}`] : [];
+    if (/\.n$/.test(key)) return was ? [was + (key.startsWith('cond') ? 'by' : '') + (key.includes('1sg') ? 'm' : 'ś')] : [];
     if (key === 'ant') return L.asp !== 'pf' || !/ł$/.test(he) ? [] : [he.replace(/ł$/, /[aeiouyąęó]ł$/.test(he) ? 'wszy' : 'łszy')];
     // The stem of czytan|y, chodzon|y, stanięt|y: a participle in the table has it, otherwise the shape of the verb says it.
     const pp = first('pp').replace(/y$/, ''), short = /[iy]ję$/.test(I) || /([uó]|by)ć$/.test(inf);
@@ -526,6 +528,7 @@ const PL = (() => {
       let gl = '';
       if (g === 'm' && p !== '3sg') gl = ' (m.)';
       if (g === 'f' && p !== '3sg') gl = ' (f.)';
+      if (g === 'n' && p !== '3sg') gl = ' (n., rare)';
       if (g === 'v') gl = ' (men / mixed)';
       if (g === 'p') gl = ' (women / things)';
       return `${tense}: ${who}${gl}`;
@@ -538,7 +541,8 @@ const PL = (() => {
   const DOING = { '1sg': 'I’m doing it', '2sg': 'you’re doing it', '3sg': 'he or she is doing it', '1pl': 'we’re doing it', '2pl': 'you’re all doing it', '3pl': 'they’re doing it' };
   const WILL_DO = { '1sg': 'I’ll do it', '2sg': 'you’ll do it', '3sg': 'he or she will do it', '1pl': 'we’ll do it', '2pl': 'you’ll all do it', '3pl': 'they’ll do it' };
   const SPEAKER = {
-    '1sg.m': '(a man speaking)', '1sg.f': '(a woman speaking)', '2sg.m': '(said to a man)', '2sg.f': '(said to a woman)',
+    '1sg.m': '(a man speaking)', '1sg.f': '(a woman speaking)', '1sg.n': '(neither a man nor a woman speaking; rare)',
+    '2sg.m': '(said to a man)', '2sg.f': '(said to a woman)', '2sg.n': '(said to neither a man nor a woman; rare)',
     '1pl.v': '(a man among us)', '1pl.p': '(women only)', '2pl.v': '(a man among you)', '2pl.p': '(women only)',
     '3pl.v': '(a man among them)', '3pl.p': '(no man among them)',
   };

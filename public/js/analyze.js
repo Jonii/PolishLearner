@@ -104,10 +104,10 @@
   }
 
   // hodzić, do sklepa: there is no such word, but it is clear which one was meant (nearly.js). Before a word is taken for a new
-  // one (książków: the plural of a książek), only a wrong ending of a plural counts, on a word everybody knows.
+  // one (książków: the plural of a książek), only a wrong ending of a plural counts, on a word everybody knows, and what nearly.js has in its lists (dobrzej).
   function meant(w, name, plural) {
     const all = PL.nearly(w).filter(f => f.by !== 'join' && (!name || /^\p{Lu}/u.test(f.lemma || (PL.FORM_INDEX[f.t] || [{ lemma: '' }])[0].lemma)) && f.cost < FAR
-      && (!plural || (f.by === 'ending' && f.cost < 1.25 && /^pl\.(GEN|DAT|INS|LOC)$/.test(f.key) && !PL.LEX[f.lemma].extra)));
+      && (!plural || f.by === 'word' || (f.by === 'ending' && f.cost < 1.25 && /^pl\.(GEN|DAT|INS|LOC)$/.test(f.key) && !PL.LEX[f.lemma].extra)));
     return all.filter(f => f.cost < all[0].cost + 0.9).flatMap(f => {
       const as = { sure: false, near: f, weight: (all[0].cost - f.cost) * 3 };
       return (f.key ? [formReading(f.lemma, f.key)] : known(f.t)).map(r => ({ ...r, ...as }));
