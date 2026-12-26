@@ -346,11 +346,13 @@
         mem.rules = !rule ? [] : Array.isArray(rule) ? rule : [rule];
         mem.pos = memberPos(mem);
         mem.nest = nest.id;
+        mem.way = [mem.lit].concat(mem.via || []).filter(Boolean);   // from the sum of the parts to today’s meaning
         (MEMBER[w] = MEMBER[w] || []).push(mem);
         mem.rules.forEach(r => { if (!PL.RULES[r]) PL.warn(`nest ${nest.id}: unknown rule "${r}" for ${w}`); });
         return mem;
       });
     });
+    prefixSenses();
     PL.NESTS.forEach(nest => {
       nest.members.forEach(mem => {
         if (mem.from && !mem.fm && !meaningOf(mem.from, nest)) PL.warn(`nest ${nest.id}: base "${mem.from}" of ${mem.w} has no meaning (add fm, or add it to the nest or the lexicon)`);
@@ -404,6 +406,29 @@
         });
       });
     });
+  }
+
+  // What each prefix of a family word says, by piece: mem.ps = { 0: 'back', 1: 'done' }. The word's
+  // own label (`p`, or `gl`) comes first; otherwise the prefix says what it says in the word this
+  // one is built on. The prze- of przepis is that of przepisać, the po- of odpowiedzieć that of powiedzieć.
+  function prefixSenses() {
+    const all = [].concat(...PL.NESTS.map(n => n.members)), made = {};
+    all.forEach(m => [m.w, m.ipf, m.pf].filter(Boolean).forEach(w => { made[bare(w)] = made[bare(w)] || m; }));
+    const pieces = m => m.seg.split('|').map((t, i) => ({ i, id: PL.stampOf(t) || t })).filter(p => /^[^-].*-$/.test(m.seg.split('|')[p.i]));
+    const sense = m => {
+      if (m.ps) return m.ps;
+      m.ps = {};
+      const src = made[bare(m.from)], mine = pieces(m).reverse();
+      if (src && src !== m) {
+        const theirs = pieces(src).reverse(), from = sense(src);
+        mine.forEach((p, k) => { if (theirs[k] && theirs[k].id === p.id && from[theirs[k].i]) m.ps[p.i] = from[theirs[k].i]; });
+      }
+      if (m.gl) mine.forEach(p => { m.ps[p.i] = m.gl[p.i] || ''; });
+      const own = PL.prefixAt(m);
+      if (m.p) m.ps[own] = m.p; else m.p = m.ps[own] || '';
+      return m.ps;
+    };
+    all.forEach(sense);
   }
 
   // Prefix rules ask for the prefix alone: __pisać 'to sign'. Not when the rule is about an

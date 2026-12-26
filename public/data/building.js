@@ -12,7 +12,7 @@
 PL.module('building', {
   t: 'Word building', pl: 'Słowotwórstwo',
   blurb: 'Suffixes and compounds: kawa → kawiarnia, lód → lodówka.',
-  intro: 'Polish builds most of its vocabulary from a few thousand roots and a few dozen suffixes. *-arnia* is a shop (*kawiarnia*), *-arka* a machine (*zmywarka*), *-ość* turns an adjective into a quality (*młody → młodość*), *-ek / -ka* make things small and dear (*dom → domek*). Root vowels and consonants shift along the way (*ręka → rączka, ręczny*) — the “find the base word” exercises train exactly that. Once you see the pieces, a word like *bezprzewodowy* reads itself: *bez-* without, *przewód* wire, *-owy* adjective ending → wireless.',
+  intro: 'Polish builds most of its vocabulary from a few thousand roots and a few dozen suffixes. *-arnia* is a shop (*kawiarnia*), *-arka* a machine (*zmywarka*), *-ość* turns an adjective into a quality (*młody → młodość*), *-ek / -ka* make things small and dear (*dom → domek*). Root vowels and consonants shift along the way (*ręka → rączka, ręczny*), and the “find the base word” exercises train exactly that. Once you see the pieces, a word like *bezprzewodowy* reads itself: *bez-* without, *przewód* wire, *-owy* adjective ending → wireless.',
 });
 
 PL.groups('building', [
@@ -20,29 +20,34 @@ PL.groups('building', [
   { id: 'PEOPLE', t: 'People', pl: 'nazwy osób', intro: 'Who does it, who lives there, and the feminine forms.' },
   { id: 'THINGS', t: 'Places and things', pl: 'miejsca i przedmioty', intro: 'Shops and rooms, open spaces, machines and tools.' },
   { id: 'ABSTR', t: 'Qualities and states', pl: 'cechy i stany', intro: 'Abstract nouns: *-ość* (young → youth), *-stwo* (rich → wealth).' },
-  { id: 'DIM', t: 'Small and big', pl: 'zdrobnienia i zgrubienia', intro: 'Polish speech is full of diminutives — affectionate, polite, or simply naming a smaller thing (and sometimes a different one: *wódka* is “little water”).' },
+  { id: 'DIM', t: 'Small and big', pl: 'zdrobnienia i zgrubienia', intro: 'Polish speech is full of diminutives. They can be affectionate or polite, or simply name a smaller thing, and sometimes a different one: *wódka* is “little water”.' },
   { id: 'ADJ', t: 'Adjectives', pl: 'przymiotniki', intro: 'Adjectives from nouns (*dom → domowy*), from verbs (*pić → pitny*), negative ones (*bez-, nie-*), comparison and “-ish”.' },
   { id: 'ADV', t: 'Adverbs', pl: 'przysłówki', intro: 'How something is done: *szybki → szybko, dobry → dobrze*, and the languages: *po polsku*.' },
   { id: 'VRB', t: 'Verbs from adjectives', pl: 'czasowniki odprzymiotnikowe', intro: 'Becoming something (*biały → bieleć*, turn white) and making something so (*biały → wybielić*, to whiten).' },
   { id: 'PART', t: 'Participles', pl: 'imiesłowy', intro: 'Verbs used as adjectives: *-ący* (reading), *-ny / -ty* (read, closed), and *-ąc* (while reading).' },
-  { id: 'NPFX', t: 'Prefixes on nouns', pl: 'przedrostki w rzeczownikach', intro: 'Most of these are prepositions you know from the cases, fused with a noun — read the word as the phrase it came from: *przed wojną* (before the war) → *przedwojenny*, *za granicą* (beyond the border) → *zagranica*, *pod ziemią* (under the ground) → *podziemie*. *przed-* = before, *po-* = after or along, *pod-* = under, *za-* = beyond, *nad-* = over, *przeciw-* = against. Three are prefixes only — *współ-* (co-), *pra-* (great-; age-old), *arcy-* (arch-) — and they go on verbs and adjectives too: *współpracować* (to cooperate), *współczesny* (contemporary), *prastary* (age-old), *arcyciekawy* (extremely interesting).' },
-  { id: 'CMP', t: 'Compounds and calques', pl: 'złożenia i kalki', intro: 'Two roots joined with *-o-* (*samochód* “self-goer”), and Latin or German words rebuilt from Polish parts — including the names of the cases.' },
+  { id: 'NPFX', t: 'Prefixes on nouns', pl: 'przedrostki w rzeczownikach', intro: 'Most of these are prepositions you know from the cases, fused with a noun, so read the word as the phrase it came from: *przed wojną* (before the war) → *przedwojenny*, *za granicą* (beyond the border) → *zagranica*, *pod ziemią* (under the ground) → *podziemie*. *przed-* = before, *po-* = after or along, *pod-* = under, *za-* = beyond, *nad-* = over, *przeciw-* = against. Three are prefixes only, *współ-* (co-), *pra-* (great-; age-old) and *arcy-* (arch-), and they go on verbs and adjectives too: *współpracować* (to cooperate), *współczesny* (contemporary), *prastary* (age-old), *arcyciekawy* (extremely interesting).' },
+  { id: 'CMP', t: 'Compounds and calques', pl: 'złożenia i kalki', intro: 'Two roots joined with *-o-* (*samochód* “self-goer”), and Latin or German words rebuilt from Polish parts, the names of the cases among them.' },
   { id: 'ROOT', t: 'Find the base word', pl: 'wyraz podstawowy', pattern: 'alternations', intro: 'Working backwards through the sound changes: *rączka → ręka, nożny → noga, męski → mąż*.' },
 ]);
 
+// What each piece says. A suffix with one meaning is listed by its shape. The others (-ka, -ek,
+// -acz…) mean what the rule their word belongs to says: rączka little, studentka woman, okładka thing for.
 PL.affixes({
-  '-nie': '(noun of the action)', '-cie': '(noun of the action)', '-anie': '(noun of the action)', '-enie': '(noun of the action)', '-ienie': '(noun of the action)',
-  '-arz': 'person (trade)', '-nik': 'person / thing', '-ik': 'small; thing', '-yk': 'small', '-ca': 'one who', '-iec': 'one who', '-ec': 'one who',
-  '-ciel': 'one who', '-yciel': 'one who', '-iciel': 'one who', '-acz': 'one who / device', '-ak': 'person, thing', '-anin': 'inhabitant',
-  '-ka': 'small / female / thing', '-ek': 'small; result', '-tek': 'result', '-ko': 'small', '-eczka': 'tiny', '-eczko': 'tiny', '-uszko': 'tiny, dear',
-  '-arnia': 'shop, place', '-iarnia': 'shop, place', '-alnia': 'room for…', '-elnia': 'room for…', '-nia': 'place', '-isko': 'place, ground', '-owisko': 'place, ground', '-nisko': 'place, ground',
-  '-arka': 'machine', '-ówka': 'thing', '-dło': 'tool', '-ość': '-ness', '-ność': '-ness', '-stwo': '-hood, -dom', '-ctwo': '-hood, -dom', '-two': '-hood, -dom', '-estwo': '-dom', '-ota': '-ness',
-  '-owy': 'of, made of', '-ny': 'of, -al', '-czny': 'of, -al', '-ni': 'of', '-ski': 'of (a place, people)', '-cki': 'of (a place, people)', '-cy': 'of',
-  '-aty': 'having', '-isty': 'full of', '-liwy': 'tending to', '-ity': 'full of', '-alny': '-able', '-awy': '-ish', '-utki': 'very (fondly)', '-iutki': 'very (fondly)', '-uteńki': 'very (fondly)', '-eńki': 'very (fondly)', '-ysty': 'full of', '-ina': 'poor, dear',
-  '-szy': '-er', '-ejszy': '-er', '-iejszy': '-er', 'naj-': 'most',
-  '-ący': '-ing', '-ąc': 'while …-ing', '-ony': '-ed', '-any': '-ed', '-ty': '-ed', '-eć': '(verb)', '-ieć': '(verb)', '-nąć': '(verb)', '-o': '-ly (adverb)', '-ie': '-ly (adverb)', 'przed-': 'before, in front',
-  'współ-': 'co-, together', 'pra-': 'great-; age-old', 'arcy-': 'arch-, supreme', 'przeciw-': 'against',
-  '-ować': 'to do / make', '-owiec': 'specialist', '-ownik': '-er (person / thing)', '-aniec': 'inhabitant', '-czyni': '(female)', '-yni': '(female)', '-ini': '(female)', '-owa': '(female; soup)',
+  '-arnia': 'place for', '-iarnia': 'place for', '-arka': 'machine for', '-iarka': 'machine for', '-iwarka': 'machine for', '-lka': 'machine for',
+  '-nik': 'the … one', '-ownik': 'the … one', '-arnik': 'the … one', '-niak': 'the … one', '-ec': 'the … one', '-owiec': 'the … one', '-ca': 'one who', '-iec': 'one who', '-aniec': 'one who',
+  '-ość': '-ness', '-owość': '-ness', '-ność': '-ness', '-ież': 'folk', '-ywo': 'stuff', '-yzna': 'all that is …', '-landia': 'land',
+  '-awy': '-ish', '-kawy': '-ish', '-utki': 'very, fondly', '-iutki': 'very, fondly', '-szy': '-er', '-ejszy': '-er', '-iejszy': '-er', '-szyć': '-er',
+  '-ący': '…-ing', '-ający': '…-ing', '-ujący': '…-ing', '-ąc': 'while …-ing', '-ając': 'while …-ing',
+  '-ować': '(verb)', '-aw': 'thing for', '-awka': 'thing for', '-mo': 'thing', '-ot': '(noun)', '-ota': '(noun)', '-ska': 'of …', '-owaty': '-like',
+  '-el': '', '-ow': '',   // only link the root to the next suffix: czyt-el-nik
+  'przed-': 'before', 'współ-': 'together', 'pra-': 'long ago', 'arcy-': 'supreme', 'przeciw-': 'against', 'naj-': 'the most',
+  'VRB:eć': 'become', 'VRB:ić': 'make',
+  'NOM:vn': '…-ing', 'NOM:ek': 'thing', 'SFX:arz': 'one who', 'SFX:nik': 'the … one', 'SFX:agent': 'one who', 'SFX:fem': 'woman', 'SFX:inhab': 'one from',
+  'SFX:place': 'place for', 'SFX:isko': 'ground', 'SFX:tool': 'thing for', 'SFX:osc': '-ness', 'SFX:stwo': '-hood, -dom',
+  'DIM:m': 'little', 'DIM:fn': 'little', 'DIM:pet': 'dear', 'DIM:aug': 'big, rough',
+  'ADJ:owy': 'of …', 'ADJ:ny': 'of …', 'ADJ:ski': 'of …', 'ADJ:aty': 'full of …', 'ADJ:liwy': 'given to …', 'ADJ:alny': '-able', 'ADJ:neg': '(adjective)',
+  'NPFX:time': '(adjective)', 'NPFX:place': '(adjective)', 'NPFX:degree': '(adjective)',
+  'ADV:o': '-ly', 'ADV:po': '(manner)', 'PART:ny': '…-ed', 'CMP:calque': 'thing', 'CMP:compound': 'one who',
 });
 
 /* ══ Rules ══ */
@@ -51,7 +56,7 @@ PL.rules('building', 'NOUNV', {
   'NOM:vn': { o: 1, f: 3, t: '*-nie / -cie*: the action as a noun',
     x: 'Almost every verb has a noun for the action: *czytać → czytanie* (reading), *pić → picie*, *wyjść → wyjście* (exit). Many of these have turned into ordinary things: *mieszkanie* (a “living” = flat), *zadanie* (task), *zdanie* (sentence), *ubranie* (clothes).' },
   'NOM:zero': { o: 2, f: 3, t: 'Short nouns from prefixed verbs: wyjazd, podpis',
-    x: 'Prefixed verbs give nouns with no suffix at all — just the prefix and root, often with a vowel change: *wyjechać → wyjazd*, *podpisać → podpis*, *wybrać → wybór* (the root shows up as *bór*), *wschodzić → wschód*. If you know the verb, you can read the noun.' },
+    x: 'Prefixed verbs give nouns with no suffix at all, just the prefix and the root, often with a vowel change: *wyjechać → wyjazd*, *podpisać → podpis*, *wybrać → wybór* (the root shows up as *bór*), *wschodzić → wschód*. If you know the verb, you can read the noun.' },
   'NOM:ek': { o: 7, f: 2, t: 'Nouns in *-ek, -tek, -ka* from verbs',
     x: 'A result or an event: *wydać → wydatek* (expense), *dodać → dodatek* (supplement), *wnieść → wniosek*, *przystanąć → przystanek* (stop), *przesyłać → przesyłka* (parcel), *przeprowadzić się → przeprowadzka* (a move).' },
 });
@@ -93,7 +98,7 @@ PL.rules('building', 'DIM', {
   'DIM:pet': { o: 20, f: 2, t: 'Pet names: Kasia, Tomek, mamusia',
     x: 'Polish first names have everyday short forms, used among friends and family: *Katarzyna → Kasia, Tomasz → Tomek, Jan → Janek / Jaś, Małgorzata → Gosia, Jakub → Kuba, Aleksandra → Ola*. Family words too: *mama → mamusia, tata → tatuś*.' },
   'DIM:aug': { o: 24, f: 1, t: 'Big and rough: *-isko, -ina*',
-    x: '*-isko* makes things big and rough — but often fondly or with pity: *pies → psisko* (big dog; dear old dog), *chłop → chłopisko* (*biedne chłopisko* = the poor guy). *-ina* adds pity or tenderness: *pies → psina* (poor dog).' },
+    x: '*-isko* makes things big and rough, but often fondly or with pity: *pies → psisko* (big dog; dear old dog), *chłop → chłopisko* (*biedne chłopisko* = the poor guy). *-ina* adds pity or tenderness: *pies → psina* (poor dog).' },
 });
 
 PL.rules('building', 'ADJ', {
@@ -106,11 +111,11 @@ PL.rules('building', 'ADJ', {
   'ADJ:aty': { o: 25, f: 1, t: 'Having or full of: *-aty, -isty*',
     x: '*-aty* = having (a lot of) something: *broda → brodaty* (bearded), *skrzydło → skrzydlaty* (winged). *-isty* = full of: *piasek → piaszczysty* (sandy), *mgła → mglisty* (misty), *góra → górzysty* (mountainous).' },
   'ADJ:liwy': { o: 22, f: 2, t: 'Inclined to: *-liwy, -ity*',
-    x: 'A tendency: *gadać → gadatliwy* (talkative), *cierpieć → cierpliwy* (patient — “able to suffer”), *płakać → płaczliwy* (tearful), *troska → troskliwy* (caring), *praca → pracowity* (hard-working).' },
+    x: 'A tendency: *gadać → gadatliwy* (talkative), *cierpieć → cierpliwy* (patient, “able to suffer”), *płakać → płaczliwy* (tearful), *troska → troskliwy* (caring), *praca → pracowity* (hard-working).' },
   'ADJ:alny': { o: 23, f: 2, t: 'Can be done: *-alny, -ny*',
     x: 'Like English *-able*: *jeść → jadalny* (edible), *pić → pitny* (*woda pitna* = drinking water), *czytać → czytelny* (legible), *słyszeć → słyszalny* (audible), *przenosić → przenośny* (portable).' },
   'ADJ:neg': { o: 19, f: 3, t: '*nie-* and *bez-*: not, without',
-    x: '*nie-* = not: *możliwy → niemożliwy*. *bez-* = without (+ *-ny / -owy*): *dom → bezdomny* (homeless), *płacić* (pay; stem *płat-* as in *płatny*) → *bezpłatny* (free of charge), *przewód → bezprzewodowy* (wireless). They stack: *bezpieczny* (safe — “without worry”) → *niebezpieczny* (dangerous).' },
+    x: '*nie-* = not: *możliwy → niemożliwy*. *bez-* = without (+ *-ny / -owy*): *dom → bezdomny* (homeless), *płacić* (pay; stem *płat-* as in *płatny*) → *bezpłatny* (free of charge), *przewód → bezprzewodowy* (wireless). They stack: *bezpieczny* (safe, “without worry”) → *niebezpieczny* (dangerous).' },
   'ADJ:comp': { o: 21, f: 3, t: 'Comparison: *-szy, -ejszy, naj-*',
     x: 'Add *-szy* (*nowy → nowszy, młody → młodszy*) or, after a cluster, *-ejszy* (*ładny → ładniejszy, trudny → trudniejszy*); consonants shift before them (*drogi → droższy, wysoki → wyższy*). The superlative adds *naj-*: *najnowszy*. Irregular: *dobry → lepszy, zły → gorszy, duży → większy, mały → mniejszy*.' },
   'ADJ:dim': { o: 26, f: 1, t: '*-utki* (very, fondly) and *-awy* (-ish)',
@@ -128,14 +133,14 @@ PL.rules('building', 'VRB', {
   'VRB:eć': { o: 29, f: 1, t: 'Becoming: *-eć, -nąć*',
     x: 'Verbs for turning into something: *biały → bieleć* (turn white), *czerwony → czerwienieć* (go red, blush), *stary → starzeć się* (age), *chudy → chudnąć* (lose weight), *siwy → siwieć* (go grey).' },
   'VRB:ić': { o: 30, f: 2, t: 'Making: *-ić, -ować* (and from comparatives!)',
-    x: 'Verbs for making something so: *czysty → czyścić* (clean), *suchy → suszyć* (dry), *słodki → słodzić* (sweeten). Even from comparatives: *lepszy → ulepszyć* (improve), *gorszy → pogorszyć* (worsen), *większy → powiększyć* (enlarge). And *gotowy* (ready) → *gotować* (to cook — “make ready”).' },
+    x: 'Verbs for making something so: *czysty → czyścić* (clean), *suchy → suszyć* (dry), *słodki → słodzić* (sweeten). Even from comparatives: *lepszy → ulepszyć* (improve), *gorszy → pogorszyć* (worsen), *większy → powiększyć* (enlarge). And *gotowy* (ready) → *gotować* (to cook, “make ready”).' },
 });
 
 PL.rules('building', 'PART', {
   'PART:acy': { o: 31, f: 2, t: '*-ący* (…-ing) and *-ąc* (while …-ing)',
-    x: 'From the “they” form of an imperfective verb: *czytają → czytający* (reading — an adjective), *czytając* (while reading). *Śpiąca Królewna* = Sleeping Beauty; *latający talerz* = flying saucer; *Idąc do pracy, kupiłem gazetę* = walking to work, I bought a paper.' },
+    x: 'From the “they” form of an imperfective verb: *czytają → czytający* (reading, an adjective), *czytając* (while reading). *Śpiąca Królewna* = Sleeping Beauty; *latający talerz* = flying saucer; *Idąc do pracy, kupiłem gazetę* = walking to work, I bought a paper.' },
   'PART:ny': { o: 32, f: 2, t: '*-ny, -ony, -ty*: done (passive)',
-    x: 'What has been done to something: *przeczytany* (read), *zrobiony* (made), *zamknięty* (closed), *otwarty* (open), *zmęczony* (tired — “worn out”). In the kitchen: *pieczony* (roast), *smażony* (fried), *gotowany* (boiled).' },
+    x: 'What has been done to something: *przeczytany* (read), *zrobiony* (made), *zamknięty* (closed), *otwarty* (open), *zmęczony* (tired, “worn out”). In the kitchen: *pieczony* (roast), *smażony* (fried), *gotowany* (boiled).' },
 });
 
 PL.rules('building', 'CMP', {
@@ -149,7 +154,7 @@ PL.rules('building', 'NPFX', {
   'NPFX:time': { o: 17.5, f: 2, t: '*przed-* and *po-*: before and after',
     x: 'With time words *przed-* means before and *po-* after: *wczoraj → przedwczoraj* (the day before yesterday), *jutro → pojutrze* (the day after tomorrow), *południe* (noon) → *przedpołudnie* (late morning), *popołudnie* (afternoon); *wojna → przedwojenny, powojenny* (pre-war, post-war); *szkoła → przedszkole* (nursery school).' },
   'NPFX:place': { o: 23.5, f: 2, t: 'Places: *przed-, pod-, za-, po-* fused with a noun',
-    x: 'Prepositions of place fused with their noun into one word — read it as the phrase (*pod ziemią* = under the ground, *za granicą* = beyond the border): *przedpokój* (hall — “before the room”), *przedmieście* (suburb — “before the town”), *podziemie* (underground — “under the earth”), *podręcznik* (textbook — the book “at hand”), *zagranica* (foreign countries — “beyond the border”), *Pomorze* (Pomerania — “along the sea”).' },
+    x: 'Prepositions of place fused with their noun into one word. Read it as the phrase (*pod ziemią* = under the ground, *za granicą* = beyond the border): *przedpokój* (hall, “before the room”), *przedmieście* (suburb, “before the town”), *podziemie* (underground, “under the earth”), *podręcznik* (textbook, the book “at hand”), *zagranica* (foreign countries, “beyond the border”), *Pomorze* (Pomerania, “along the sea”).' },
   'NPFX:degree': { o: 32.5, f: 1, t: '*współ-, pra-, arcy-, nad-, przeciw-*',
     x: '*współ-* = co-, together: *praca → współpraca* (cooperation), *lokator → współlokator* (flatmate). *pra-* goes one generation further: *dziadek → pradziadek* (great-grandfather), *wnuk → prawnuk* (great-grandson); elsewhere it means age-old, proto-: *prastary* (ancient), *prahistoria* (prehistory). *arcy-* = arch-, supreme: *dzieło → arcydzieło* (masterpiece); on adjectives, “extremely”: *arcyciekawy*. *nad-* = over, too much: *waga → nadwaga* (overweight), *godziny → nadgodziny* (overtime). *przeciw-* = against: *ból → przeciwbólowy* (painkilling).' },
 });
@@ -162,7 +167,7 @@ PL.rules('building', 'ROOT', {
 /* ══ Families by base word ══ */
 
 PL.nest({
-  id: 'dom', root: 'dom-', gloss: 'house, home', mod: 'building',
+  id: 'dom', root: 'dom-', gloss: 'house, home',
   intro: 'A small family that shows the main suffix types at once: a diminutive, an adjective, a person, and *bez-*.',
   m: [
     ['dom', 'dom', 'house, home', null, null],
@@ -175,7 +180,7 @@ PL.nest({
 });
 
 PL.nest({
-  id: 'reka', root: 'ręk- · rąk- · ręcz-', gloss: 'hand', mod: 'building',
+  id: 'reka', root: 'ręk- · rąk- · ręcz-', gloss: 'hand',
   roots: { 'ręk': 'hand', 'rącz': 'hand', 'ręcz': 'hand', 'ręczn': 'hand' },
   intro: 'One root, four faces: *ręk-* (ręka), *rąk-* (rąk), *rącz-* (rączka) and *ręcz-* (ręczny). Spotting these alternations is half of reading Polish.',
   m: [
@@ -190,7 +195,7 @@ PL.nest({
 });
 
 PL.nest({
-  id: 'noga', root: 'nog- · nóż- · noż-', gloss: 'leg, foot', mod: 'building',
+  id: 'noga', root: 'nog- · nóż- · noż-', gloss: 'leg, foot',
   roots: { 'nog': 'leg', 'nóż': 'leg', 'noż': 'leg' },
   m: [
     ['noga', 'nog|-a', 'leg, foot', null, null],
@@ -201,30 +206,30 @@ PL.nest({
 });
 
 PL.nest({
-  id: 'glowa', root: 'głow- · główn-', gloss: 'head', mod: 'building',
-  roots: { 'głow': 'head', 'głów': 'head', 'główn': 'head' },
+  id: 'glowa', root: 'głow- · główn-', gloss: 'head',
+  roots: { 'głow': 'head', 'głów': 'head', 'główn': 'head', 'łam': 'break' },
   m: [
     ['głowa', 'głow|-a', 'head', null, null],
     ['główka', 'głów|-ka', 'little head; header (football)', 'DIM:fn', 'głowa'],
     ['główny', 'głów|-ny', 'main, chief', 'ADJ:ny', 'głowa', { pos: 'adj', lit: 'head-', n: 'The “head” one: *dworzec główny* = main station, *wejście główne* = main entrance.' }],
     ['głównie', 'główn|-ie', 'mainly', 'ADV:o', 'główny', { pos: 'adv' }],
-    ['łamigłówka', 'łam|-i-|głów|-ka', 'puzzle, brain-teaser', 'CMP:compound', null, { lit: 'break-head' }],
+    ['łamigłówka', 'łam|-i-|głów|-ka', 'puzzle, brain-teaser', 'CMP:compound', null, { gl: ['break', '', 'head', 'thing'], lit: 'break-head' }],
   ],
 });
 
 PL.nest({
-  id: 'kawa', root: 'kaw-', gloss: 'coffee', mod: 'building',
+  id: 'kawa', root: 'kaw-', gloss: 'coffee',
   m: [
     ['kawa', 'kaw|-a', 'coffee', null, null],
     ['kawiarnia', 'kaw|-iarnia', 'café', 'SFX:place', 'kawa', { lit: 'coffee-place', ex: [['Spotkajmy się w {kawiarni}.', 'Let’s meet at the café.']] }],
-    ['kawka', 'kaw|-ka', 'a (nice little) coffee', 'DIM:fn', 'kawa', { n: '*Wpadniesz na kawkę?* = Will you pop in for a coffee? — the diminutive is friendly, not small.' }],
+    ['kawka', 'kaw|-ka', 'a (nice little) coffee', 'DIM:fn', 'kawa', { n: '*Wpadniesz na kawkę?* = Will you pop in for a coffee? The diminutive is friendly, not small.' }],
     ['kawowy', 'kaw|-owy', 'coffee-, coffee-coloured', 'ADJ:owy', 'kawa', { pos: 'adj' }],
     ['kawiarka', 'kaw|-iarka', 'stovetop coffee maker (moka pot)', 'SFX:tool', 'kawa'],
   ],
 });
 
 PL.nest({
-  id: 'ksiega', root: 'księg- · książ-', gloss: 'book', mod: 'building',
+  id: 'ksiega', root: 'księg- · książ-', gloss: 'book',
   roots: { 'księg': 'book', 'książ': 'book', 'księgow': 'book-keeping' },
   intro: 'A diminutive chain: *księga* (a big, old book) → *książka* (book) → *książeczka* (booklet). Today’s ordinary word was once the “little” one.',
   m: [
@@ -238,7 +243,7 @@ PL.nest({
 });
 
 PL.nest({
-  id: 'lod', root: 'lód · lod-', gloss: 'ice', mod: 'building',
+  id: 'lod', root: 'lód · lod-', gloss: 'ice',
   roots: { 'lod': 'ice', 'lód': 'ice', 'lodz': 'ice' },
   m: [
     ['lód', 'lód', 'ice', null, null],
@@ -246,27 +251,27 @@ PL.nest({
     ['lodówka', 'lod|-ówka', 'fridge', 'SFX:tool', 'lód', { lit: 'the ice-thing', ex: [['Mleko jest w {lodówce}.', 'The milk is in the fridge.']] }],
     ['lodowisko', 'lod|-owisko', 'ice rink', 'SFX:isko', 'lód'],
     ['lodowaty', 'lod|-owaty', 'icy, ice-cold', 'ADJ:aty', 'lód', { pos: 'adj' }],
-    ['lodowiec', 'lod|-owiec', 'glacier', null, null, { gl: ['ice', '(thing)'] }],
+    ['lodowiec', 'lod|-owiec', 'glacier', null, null, { gl: ['ice', 'the … one'] }],
     ['lodziarnia', 'lodz|-iarnia', 'ice-cream parlour', 'SFX:place', 'lody'],
   ],
 });
 
 PL.nest({
-  id: 'woda', root: 'wod- · wód-', gloss: 'water', mod: 'building',
-  roots: { 'wod': 'water', 'wód': 'water' },
+  id: 'woda', root: 'wod- · wód-', gloss: 'water',
+  roots: { 'wod': 'water', 'wód': 'water', 'spad': 'fall' },
   m: [
     ['woda', 'wod|-a', 'water', null, null],
     ['wódka', 'wód|-ka', 'vodka', 'DIM:fn', 'woda', { lit: 'little water', n: 'Yes, really: a diminutive of *woda* (o → ó).' }],
     ['wodny', 'wod|-ny', 'water-, aquatic', 'ADJ:ny', 'woda', { pos: 'adj', n: '*sporty wodne* = water sports.' }],
     ['wodnisty', 'wod|-nisty', 'watery', 'ADJ:aty', 'woda', { pos: 'adj' }],
-    ['podwodny', 'pod-|wod|-ny', 'underwater', 'ADJ:ny', 'woda', { pos: 'adj', noroot: true }],
+    ['podwodny', 'pod-|wod|-ny', 'underwater', 'ADJ:ny', 'woda', { p: 'under', pos: 'adj', noroot: true }],
     ['wodospad', 'wod|-o-|spad', 'waterfall', 'CMP:compound', null, { lit: 'water-fall' }],
   ],
 });
 
 PL.nest({
-  id: 'piec', root: 'piec · piek-', gloss: 'bake', mod: 'building',
-  roots: { 'piek': 'bake', 'piecz': 'bake', 'piec': 'bake; stove' },
+  id: 'piec', root: 'piec · piek-', gloss: 'bake',
+  roots: { 'piek': 'bake', 'piecz': 'bake', 'piec': 'bake' },
   intro: '*piec* is both “to bake” and “a stove”. Watch *c / k / cz*: *piec, piekę, pieczesz*.',
   m: [
     ['piec', 'piec', 'to bake; a stove, oven', null, null],
@@ -279,19 +284,19 @@ PL.nest({
 });
 
 PL.nest({
-  id: 'lek', root: 'lek- · lecz-', gloss: 'medicine, cure', mod: 'building',
+  id: 'lek', root: 'lek- · lecz-', gloss: 'medicine, cure',
   roots: { 'lek': 'medicine', 'lecz': 'heal', 'lekar': 'doctor' },
   m: [
     ['lek', 'lek', 'medicine, drug', null, null],
     ['lekarz', 'lek|-arz', 'doctor', 'SFX:arz', 'lek', { lit: 'the medicine-man' }],
     ['lekarka', 'lekar|-ka', 'doctor (woman)', 'SFX:fem', 'lekarz'],
-    ['lekarstwo', 'lek|-arstwo', 'medicine (a remedy)', 'SFX:stwo', 'lekarz'],
-    ['leczyć', 'lecz|-yć', 'to treat, cure', 'VRB:ić', 'lek', { n: 'k → cz before *-yć*.' }],
+    ['lekarstwo', 'lek|-arstwo', 'medicine (a remedy)', 'SFX:stwo', 'lekarz', { gl: ['medicine', 'thing'] }],
+    ['leczyć', 'lecz|-yć', 'to treat, cure', 'VRB:ić', 'lek', { gl: ['heal', ''], n: 'k → cz before *-yć*.' }],
   ],
 });
 
 PL.nest({
-  id: 'mlody', root: 'młod- · młodz-', gloss: 'young', mod: 'building',
+  id: 'mlody', root: 'młod- · młodz-', gloss: 'young',
   roots: { 'młod': 'young', 'młodz': 'young' },
   m: [
     ['młody', 'młod|-y', 'young', null, null, { pos: 'adj' }],
@@ -299,63 +304,64 @@ PL.nest({
     ['młodzież', 'młodz|-ież', 'young people, youth (collective)', null, null],
     ['młodszy', 'młod|-szy', 'younger', 'ADJ:comp', 'młody', { pos: 'adj' }],
     ['młodnieć', 'młod|-nieć', 'to grow younger, look younger', 'VRB:eć', 'młody'],
-    ['odmłodzić', 'od-|młodz|-ić', 'to rejuvenate', 'VRB:ić', 'młody'],
+    ['odmłodzić', 'od-|młodz|-ić', 'to rejuvenate', 'VRB:ić', 'młody', { p: 'back' }],
     ['młodziutki', 'młodz|-iutki', 'very young', 'ADJ:dim', 'młody', { pos: 'adj' }],
   ],
 });
 
 PL.nest({
-  id: 'stary', root: 'star-', gloss: 'old', mod: 'building',
+  id: 'stary', root: 'star-', gloss: 'old',
   roots: { 'star': 'old', 'starz': 'old' },
   m: [
     ['stary', 'star|-y', 'old', null, null, { pos: 'adj' }],
     ['starość', 'star|-ość', 'old age', 'SFX:osc', 'stary'],
     ['starszy', 'star|-szy', 'older', 'ADJ:comp', 'stary', { pos: 'adj', n: '*starszy pan* = an elderly gentleman (politer than *stary*).' }],
-    ['starzec', 'starz|-ec', 'old man', 'SFX:agent', 'stary', { n: 'Literary (*Starzec i morze* — The Old Man and the Sea); in everyday speech *staruszek* or *starszy pan*.' }],
-    ['starzeć się', 'starz|-eć', 'to age, grow old', 'VRB:eć', 'stary', { gl: ['old', 'become'] }],
+    ['starzec', 'starz|-ec', 'old man', 'SFX:agent', 'stary', { n: 'Literary; in everyday speech *staruszek* or *starszy pan*.' }],
+    ['starzeć się', 'starz|-eć', 'to age, grow old', 'VRB:eć', 'stary'],
     ['staruszek', 'star|-uszek', 'little old man', 'DIM:m', 'stary'],
   ],
 });
 
 PL.nest({
-  id: 'czysty', root: 'czyst- · czyść-', gloss: 'clean', mod: 'building',
+  id: 'czysty', root: 'czyst- · czyść-', gloss: 'clean',
   roots: { 'czyst': 'clean', 'czyść': 'clean' },
   m: [
     ['czysty', 'czyst|-y', 'clean', null, null, { pos: 'adj' }],
     ['czystość', 'czyst|-ość', 'cleanliness', 'SFX:osc', 'czysty'],
     ['czysto', 'czyst|-o', 'cleanly; (it is) clean', 'ADV:o', 'czysty', { pos: 'adv' }],
     ['czyścić', 'czyść|-ić', 'to clean', 'VRB:ić', 'czysty', { n: 'st → ść before *-ić*.' }],
-    ['wyczyścić', 'wy-|czyść|-ić', 'to clean (thoroughly, pf.)', 'PFX:wy', 'czyścić'],
+    ['wyczyścić', 'wy-|czyść|-ić', 'to clean (thoroughly, pf.)', 'PFX:wy', 'czyścić', { p: 'done' }],
     ['nieczysty', 'nie-|czyst|-y', 'unclean, impure', 'ADJ:neg', 'czysty', { pos: 'adj' }],
   ],
 });
 
 PL.nest({
-  id: 'bialy', root: 'biał- · biel-', gloss: 'white', mod: 'building',
+  id: 'bialy', root: 'biał- · biel-', gloss: 'white',
   roots: { 'biał': 'white', 'biel': 'white' },
   m: [
     ['biały', 'biał|-y', 'white', null, null, { pos: 'adj' }],
     ['biel', 'biel', 'whiteness, (the colour) white', null, null],
-    ['bieleć', 'biel|-eć', 'to turn white', 'VRB:eć', 'biały', { gl: ['white', 'become'], n: 'ał → el before *-eć*.' }],
-    ['wybielić', 'wy-|biel|-ić', 'to whiten, bleach', 'VRB:ić', 'biały'],
+    ['bieleć', 'biel|-eć', 'to turn white', 'VRB:eć', 'biały', { n: 'ał → el before *-eć*.' }],
+    ['wybielić', 'wy-|biel|-ić', 'to whiten, bleach', 'VRB:ić', 'biały', { p: 'done' }],
     ['białawy', 'biał|-awy', 'whitish', 'ADJ:dim', 'biały', { pos: 'adj' }],
-    ['białko', 'biał|-ko', 'egg white; protein', null, null, { gl: ['white', '(the thing)'], lit: 'the white (part)', n: 'Not “small”: *-ko* names the white thing — like *żółtko* (yolk) from *żółty*.' }],
+    ['białko', 'biał|-ko', 'egg white; protein', null, null, { gl: ['white', 'thing'], lit: 'the white (part)', n: 'Not “small”: *-ko* names the white thing, like *żółtko* (yolk) from *żółty*.' }],
   ],
 });
 
 PL.nest({
-  id: 'ziemia', root: 'ziem-', gloss: 'earth, land', mod: 'building',
+  id: 'ziemia', root: 'ziem-', gloss: 'earth, land',
+  roots: { 'ziem': 'earth', 'cudz': 'another’s' },
   m: [
     ['ziemia', 'ziem|-ia', 'earth, ground, land; the Earth', null, null],
-    ['ziemniak', 'ziem|-niak', 'potato', 'SFX:nik', 'ziemia', { lit: 'the earth-thing', n: 'Like French *pomme de terre* — “earth apple”.' }],
+    ['ziemniak', 'ziem|-niak', 'potato', 'SFX:nik', 'ziemia', { lit: 'the earth-thing', n: 'Like French *pomme de terre*, “earth apple”.' }],
     ['ziemski', 'ziem|-ski', 'earthly, of the Earth', 'ADJ:ski', 'ziemia', { pos: 'adj' }],
-    ['podziemny', 'pod-|ziem|-ny', 'underground', 'ADJ:ny', 'ziemia', { pos: 'adj', n: '*przejście podziemne* = underpass.' }],
+    ['podziemny', 'pod-|ziem|-ny', 'underground', 'ADJ:ny', 'ziemia', { p: 'under', pos: 'adj', n: '*przejście podziemne* = underpass.' }],
     ['cudzoziemiec', 'cudz|-o-|ziem|-iec', 'foreigner', 'CMP:compound', null, { lit: 'one from another’s land', n: '*cudzy* = someone else’s.' }],
   ],
 });
 
 PL.nest({
-  id: 'slonce', root: 'słońc- · słonecz-', gloss: 'sun', mod: 'building',
+  id: 'slonce', root: 'słońc- · słonecz-', gloss: 'sun',
   roots: { 'słońc': 'sun', 'słonecz': 'sun' },
   m: [
     ['słońce', 'słońc|-e', 'sun', null, null],
@@ -366,61 +372,63 @@ PL.nest({
 });
 
 PL.nest({
-  id: 'praca', root: 'prac-', gloss: 'work', mod: 'building',
-  roots: { 'prac': 'work' },
+  id: 'praca', root: 'prac-', gloss: 'work',
+  roots: { 'prac': 'work', 'daw': 'give', 'robot': 'work' },
   m: [
     ['praca', 'prac|-a', 'work, job', null, null],
     ['pracownik', 'prac|-ownik', 'employee, worker', 'SFX:nik', 'praca'],
     ['pracownia', 'prac|-ownia', 'workshop, studio, lab', 'SFX:place', 'praca'],
     ['pracowity', 'prac|-owity', 'hard-working', 'ADJ:liwy', 'praca', { pos: 'adj' }],
     ['pracodawca', 'prac|-o-|daw|-ca', 'employer', 'CMP:compound', null, { lit: 'work-giver' }],
-    ['bezrobotny', 'bez-|robot|-ny', 'unemployed', 'ADJ:neg', 'robota', { pos: 'adj', fm: 'work (colloquial)', n: 'From *robota* (work), not *praca* — the family of *robić*.' }],
+    ['bezrobotny', 'bez-|robot|-ny', 'unemployed', 'ADJ:neg', 'robota', { pos: 'adj', fm: 'work (colloquial)', n: 'From *robota* (work), not *praca*: the family of *robić*.' }],
   ],
 });
 
 PL.nest({
-  id: 'gotowy', root: 'gotow-', gloss: 'ready', mod: 'building',
+  id: 'gotowy', root: 'gotow-', gloss: 'ready',
   roots: { 'gotow': 'ready', 'gotów': 'ready' },
   intro: 'A family with a surprise: cooking (*gotować*) is “making ready”, and cash (*gotówka*) is “ready money”.',
   m: [
     ['gotowy', 'gotow|-y', 'ready', null, null, { pos: 'adj' }],
     ['gotować', 'gotow|-ać', 'to cook; to boil', 'VRB:ić', 'gotowy', { lit: 'make ready' }],
-    ['przygotować', 'przy-|gotow|-ać', 'to prepare', 'PFX:przy', 'gotować', { ex: [['Kto {przygotował} kolację?', 'Who prepared dinner?']] }],
+    ['przygotować', 'przy-|gotow|-ać', 'to prepare', 'PFX:przy', 'gotować', { p: 'for something', ex: [['Kto {przygotował} kolację?', 'Who prepared dinner?']] }],
     ['gotowanie', 'gotow|-anie', 'cooking', 'NOM:vn', 'gotować'],
     ['gotowany', 'gotow|-any', 'boiled', 'PART:ny', 'gotować', { pos: 'adj', n: '*jajko gotowane* = boiled egg.' }],
-    ['gotówka', 'gotów|-ka', 'cash', null, null, { lit: '“ready” (money)', n: '*Płacę gotówką* = I’m paying in cash.' }],
+    ['gotówka', 'gotów|-ka', 'cash', null, null, { gl: ['ready', 'thing'], lit: '“ready” (money)', n: '*Płacę gotówką* = I’m paying in cash.' }],
   ],
 });
 PL.verb('przygotować', { from: ['przy', 'gotować'], m: 'to prepare', asp: 'pf' });
 
 PL.nest({
-  id: 'polska', root: 'Polsk- · Polak · polszcz-', gloss: 'Poland', mod: 'building',
-  roots: { 'Pol': 'Pole', 'pol': 'Polish', 'polszcz': 'Polish' },
+  id: 'polska', root: 'Polsk- · Polak · polszcz-', gloss: 'Poland',
+  roots: { 'Pol': 'Pole', 'pol': 'Pole', 'polszcz': 'Polish' },
   m: [
     ['Polska', 'Pol|-ska', 'Poland', null, null],
     ['Polak', 'Pol|-ak', 'Pole (man)', 'SFX:inhab', 'Polska'],
     ['Polka', 'Pol|-ka', 'Pole (woman)', 'SFX:fem', 'Polak'],
     ['polski', 'pol|-ski', 'Polish', 'ADJ:ski', 'Polska', { pos: 'adj', n: 'Adjectives of nationality are written with a small letter: *język polski*. *Polska* is itself this adjective: *(ziemia) polska*, “the Polish land”.' }],
-    ['po polsku', 'po|pol|-sku', 'in Polish', 'ADV:po', 'polski', { pos: 'adv', ex: [['Mówisz {po polsku}?', 'Do you speak Polish?']] }],
+    ['po polsku', 'po -|pol|-sku', 'in Polish', 'ADV:po', 'polski', { pos: 'adv', gl: ['in the … way', 'Polish', ''], ex: [['Mówisz {po polsku}?', 'Do you speak Polish?']] }],
     ['polszczyzna', 'polszcz|-yzna', 'the Polish language (as a whole)', null, null],
   ],
 });
 
 PL.nest({
-  id: 'finlandia', root: 'Fin-', gloss: 'Finland', mod: 'building',
+  id: 'finlandia', root: 'Fin-', gloss: 'Finland',
+  roots: { 'Fin': 'Finn', 'fiń': 'Finn' },
   m: [
     ['Finlandia', 'Fin|-landia', 'Finland', null, null],
     ['Fin', 'Fin', 'Finn (man)', null, null],
     ['Finka', 'Fin|-ka', 'Finn (woman)', 'SFX:fem', 'Fin'],
     ['fiński', 'fiń|-ski', 'Finnish', 'ADJ:ski', 'Fin', { pos: 'adj', n: 'n → ń before *-ski*.' }],
-    ['po fińsku', 'po|fiń|-sku', 'in Finnish', 'ADV:po', 'fiński', { pos: 'adv' }],
+    ['po fińsku', 'po -|fiń|-sku', 'in Finnish', 'ADV:po', 'fiński', { pos: 'adv', gl: ['in the … way', 'Finnish', ''] }],
   ],
 });
 
 /* ══ Thematic families ══ */
 
 PL.nest({
-  id: 'places', root: '-arnia · -alnia · -nia', gloss: 'shops and rooms', mod: 'building',
+  id: 'places', root: '-arnia · -alnia · -nia', gloss: 'shops and rooms', kind: 'pattern',
+  roots: { 'bier': 'take', 'pożycz': 'lend' },
   intro: '*-arnia* (often a shop or workshop) and *-alnia / -elnia* (a room or place for doing something).',
   m: [
     ['kwiaciarnia', 'kwiac|-iarnia', 'florist’s', 'SFX:place', 'kwiat', { fm: 'flower', n: 't → c before *-iarnia*.' }],
@@ -436,51 +444,53 @@ PL.nest({
 });
 
 PL.nest({
-  id: 'grounds', root: '-isko', gloss: 'grounds and sites', mod: 'building',
-  intro: 'Open places where something happens — and one surprise: *środowisko* (environment), literally “the middle-place” around you.',
+  id: 'grounds', root: '-isko', gloss: 'grounds and sites', kind: 'pattern',
+  roots: { 'chron': 'protect' },
+  intro: 'Open places where something happens, and one surprise: *środowisko* (environment), literally “the middle-place” around you.',
   m: [
     ['lotnisko', 'lot|-nisko', 'airport', 'SFX:isko', 'lot', { fm: 'flight', lit: 'flight-ground', ex: [['Jadę na {lotnisko}.', 'I’m going to the airport.']] }],
     ['kąpielisko', 'kąpiel|-isko', 'bathing area, lido', 'SFX:isko', 'kąpiel', { fm: 'bath, swim' }],
     ['targowisko', 'targ|-owisko', 'marketplace', 'SFX:isko', 'targ', { fm: 'market' }],
     ['ognisko', 'ogn|-isko', 'bonfire, campfire', 'SFX:isko', 'ogień', { fm: 'fire', n: 'Fleeting e: *ogień → ognia → ognisko*.' }],
-    ['schronisko', 's-|chron|-isko', 'shelter; mountain hostel', 'SFX:isko', 'schronić się', { fm: 'to take shelter', n: '*schronisko dla zwierząt* = animal shelter.' }],
-    ['środowisko', 'środ|-owisko', 'environment; milieu', 'SFX:isko', 'środek', { fm: 'middle, centre', lit: 'middle-place', n: 'What is all around you — you are in the middle of it.' }],
+    ['schronisko', 's-|chron|-isko', 'shelter; mountain hostel', 'SFX:isko', 'schronić się', { p: 'away', fm: 'to take shelter', n: '*schronisko dla zwierząt* = animal shelter.' }],
+    ['środowisko', 'środ|-owisko', 'environment; milieu', 'SFX:isko', 'środek', { fm: 'middle, centre', lit: 'middle-place', n: 'What is all around you, with you in the middle.' }],
   ],
 });
 
 PL.nest({
-  id: 'augment', root: '-isko · -ina', gloss: 'big, rough — or pitiful', mod: 'building',
+  id: 'augment', root: '-isko · -ina', gloss: 'big and rough, or pitiful', kind: 'pattern',
   roots: { 'ps': 'dog', 'koc': 'cat', 'chłop': 'man', 'dom': 'house' },
-  intro: 'The opposite of the diminutive: *-isko* makes things big and rough — often said fondly or with pity — and *-ina* makes them pitiful or dear.',
+  intro: 'The opposite of the diminutive: *-isko* makes things big and rough, often said fondly or with pity, and *-ina* makes them pitiful or dear.',
   m: [
-    ['psisko', 'ps|-isko', 'big dog; (fondly) old dog', 'DIM:aug', 'pies', { gl: ['dog', 'big (rough or fond)'] }],
-    ['kocisko', 'koc|-isko', 'big old tomcat', 'DIM:aug', 'kot', { gl: ['cat', 'big (rough or fond)'], n: 't → c before *-isko*.' }],
-    ['chłopisko', 'chłop|-isko', 'big fellow; (poor / good old) chap', 'DIM:aug', 'chłop', { gl: ['man', 'big (rough or fond)'], fm: 'man, bloke (colloquial)' }],
-    ['domisko', 'dom|-isko', 'huge (ugly) house', 'DIM:aug', 'dom', { gl: ['house', 'big (rough)'] }],
-    ['psina', 'ps|-ina', 'poor doggy', 'DIM:aug', 'pies', { n: '*-ina* adds pity or tenderness: *biedna psina* = the poor little dog.' }],
+    ['psisko', 'ps|-isko', 'big dog; (fondly) old dog', 'DIM:aug', 'pies'],
+    ['kocisko', 'koc|-isko', 'big old tomcat', 'DIM:aug', 'kot', { n: 't → c before *-isko*.' }],
+    ['chłopisko', 'chłop|-isko', 'big fellow; (poor / good old) chap', 'DIM:aug', 'chłop', { fm: 'man, bloke (colloquial)' }],
+    ['domisko', 'dom|-isko', 'huge (ugly) house', 'DIM:aug', 'dom'],
+    ['psina', 'ps|-ina', 'poor doggy', 'DIM:aug', 'pies', { gl: ['dog', 'poor, dear'], n: '*-ina* adds pity or tenderness: *biedna psina* = the poor little dog.' }],
   ],
 });
 
 PL.nest({
-  id: 'tools', root: '-arka · -acz · -ka', gloss: 'machines and tools', mod: 'building',
+  id: 'tools', root: '-arka · -acz · -ka', gloss: 'machines and tools', kind: 'pattern',
+  roots: { 'szuk': 'search', 'kurz': 'dust', 'pal': 'burn', 'czaj': 'tea' },
   intro: 'Household machines are named after what they do: *zmywać* (wash up) → *zmywarka* (dishwasher), *odkurzać* (dust off) → *odkurzacz* (vacuum cleaner).',
   m: [
     ['pralka', 'pra|-lka', 'washing machine', 'SFX:tool', 'prać', { fm: 'to wash (clothes)' }],
     ['drukarka', 'druk|-arka', 'printer', 'SFX:tool', 'drukować', { fm: 'to print' }],
-    ['ładowarka', 'ładow|-arka', 'charger', 'SFX:tool', 'ładować', { fm: 'to load; to charge' }],
+    ['ładowarka', 'ładow|-arka', 'charger', 'SFX:tool', 'ładować', { fm: 'to charge; to load' }],
     ['koparka', 'kop|-arka', 'excavator, digger', 'SFX:tool', 'kopać', { fm: 'to dig' }],
     ['suszarka', 'susz|-arka', 'dryer; hairdryer', 'SFX:tool', 'suszyć', { fm: 'to dry' }],
     ['wyszukiwarka', 'wy-|szuk|-iwarka', 'search engine', 'SFX:tool', 'wyszukiwać', { fm: 'to search out' }],
-    ['odkurzacz', 'od-|kurz|-acz', 'vacuum cleaner', 'SFX:tool', 'odkurzać', { fm: 'to dust, to vacuum', lit: 'de-duster', n: '*kurz* (dust) → *odkurzać* (dust off) → *odkurzacz* (the device).' }],
+    ['odkurzacz', 'od-|kurz|-acz', 'vacuum cleaner', 'SFX:tool', 'odkurzać', { p: 'off', fm: 'to dust, to vacuum', lit: 'de-duster', n: '*kurz* (dust) → *odkurzać* (dust off) → *odkurzacz* (the device).' }],
     ['otwieracz', 'otwier|-acz', 'opener (bottle, tin)', 'SFX:tool', 'otwierać'],
-    ['zapalniczka', 'za-|pal|-niczka', 'lighter', 'SFX:tool', 'zapalić', { fm: 'to light' }],
+    ['zapalniczka', 'za-|pal|-niczka', 'lighter', 'SFX:tool', 'zapalić', { p: 'starting', fm: 'to light' }],
     ['budzik', 'budz|-ik', 'alarm clock', 'SFX:nik', 'budzić', { fm: 'to wake (someone)' }],
-    ['czajnik', 'czaj|-nik', 'kettle', null, null, { n: 'Borrowed via Russian *чайник* — a “tea-thing”, from *чай* (tea).' }],
+    ['czajnik', 'czaj|-nik', 'kettle', null, null, { n: 'Borrowed via Russian *чайник*, a “tea-thing”, from *чай* (tea).' }],
   ],
 });
 
 PL.nest({
-  id: 'people', root: '-arz · -nik · -acz · -ca', gloss: 'people at work', mod: 'building',
+  id: 'people', root: '-arz · -nik · -acz · -ca', gloss: 'people at work', kind: 'pattern',
   m: [
     ['kucharz', 'kuch|-arz', 'cook, chef', 'SFX:arz', 'kuchnia'],
     ['malarz', 'mal|-arz', 'painter', 'SFX:arz', 'malować', { fm: 'to paint' }],
@@ -494,7 +504,7 @@ PL.nest({
     ['tłumacz', 'tłumacz', 'translator, interpreter', null, null, { n: 'Not *tłum* (crowd) + *-acz*: an old loanword (Turkic *tılmaç*, also the source of German *Dolmetscher*). The verb *tłumaczyć* is built from the noun.' }],
     ['kierowca', 'kier|-owca', 'driver', 'SFX:agent', 'kierować', { fm: 'to steer, drive' }],
     ['właściciel', 'właść|-iciel', 'owner', 'SFX:agent', 'własny', { fm: 'own' }],
-    ['kierowniczka', 'kier|-ownicz|-ka', 'manager (woman)', 'SFX:fem', 'kierownik', { n: 'k → cz before *-ka*.' }],
+    ['kierowniczka', 'kier|-ownicz|-ka', 'manager (woman)', 'SFX:fem', 'kierownik', { gl: ['manage', 'the … one', 'woman'], n: 'k → cz before *-ka*.' }],
     ['sprzedawczyni', 'sprzedaw|-czyni', 'shop assistant (woman)', 'SFX:fem', 'sprzedawca'],
     ['koleżanka', 'koleż|-anka', 'friend, colleague (woman)', 'SFX:fem', 'kolega', { n: 'g → ż before *-anka*.' }],
     ['przyjaciółka', 'przyjaciół|-ka', 'friend (woman)', 'SFX:fem', 'przyjaciel', { n: 'e → ó and l → ł: *przyjaciel → przyjaciółka*.' }],
@@ -504,21 +514,22 @@ PL.nest({
 });
 
 PL.nest({
-  id: 'inhab', root: '-anin · -ak · -iec', gloss: 'where people are from', mod: 'building',
+  id: 'inhab', root: '-anin · -ak · -iec', gloss: 'where people are from', kind: 'pattern',
   m: [
     ['Amerykanin', 'Ameryk|-anin', 'American (man)', 'SFX:inhab', 'Ameryka', { fm: 'America', n: 'Plural *Amerykanie* (the *-in* drops).' }],
     ['Amerykanka', 'Ameryk|-anka', 'American (woman)', 'SFX:fem', 'Amerykanin'],
     ['warszawiak', 'warszaw|-iak', 'Varsovian (man)', 'SFX:inhab', 'Warszawa'],
     ['krakowianin', 'krakow|-ianin', 'citizen of Kraków', 'SFX:inhab', 'Kraków'],
-    ['Niemiec', 'Niem|-iec', 'German (man)', 'SFX:inhab', 'niemy', { fm: 'mute', n: 'From *niemy* (mute): someone who could not speak (Polish) — once any foreigner. The country *Niemcy* is simply its plural, “the Germans”.' }],
+    ['Niemiec', 'Niem|-iec', 'German (man)', 'SFX:inhab', 'niemy', { fm: 'mute', n: 'From *niemy* (mute): someone who could not speak (Polish), so once any foreigner. The country *Niemcy* is simply its plural, “the Germans”.' }],
     ['mieszkaniec', 'mieszk|-aniec', 'inhabitant, resident', 'SFX:inhab', 'mieszkać'],
     ['Europejczyk', 'Europ|-ejczyk', 'European (man)', 'SFX:inhab', 'Europa', { fm: 'Europe' }],
   ],
 });
 
 PL.nest({
-  id: 'quality', root: '-ość · -stwo', gloss: 'qualities and states', mod: 'building',
-  intro: 'Abstract nouns. *-ość* (always feminine) from adjectives; *-stwo / -ctwo* (neuter) for states, fields and collectives. Look out for *wiadomość* — “known-ness” = news, a message.',
+  id: 'quality', root: '-ość · -stwo', gloss: 'qualities and states', kind: 'pattern',
+  roots: { 'mił': 'dear', 'szł': 'went', 'pań': 'lord', 'woln': 'free', 'wysok': 'high' },
+  intro: 'Abstract nouns. *-ość* (always feminine) from adjectives; *-stwo / -ctwo* (neuter) for states, fields and collectives. Look out for *wiadomość*: “known-ness”, so news, a message.',
   m: [
     ['radość', 'rad|-ość', 'joy', 'SFX:osc', 'rad', { fm: 'glad' }],
     ['miłość', 'mił|-ość', 'love', 'SFX:osc', 'miły', { lit: 'dear-ness' }],
@@ -527,7 +538,7 @@ PL.nest({
     ['wysokość', 'wysok|-ość', 'height, altitude', 'SFX:osc', 'wysoki'],
     ['ciemność', 'ciemn|-ość', 'darkness', 'SFX:osc', 'ciemny', { fm: 'dark' }],
     ['samotność', 'samotn|-ość', 'loneliness', 'SFX:osc', 'samotny', { fm: 'lonely' }],
-    ['przeszłość', 'prze-|szł|-ość', 'the past', 'SFX:osc', 'przeszły', { fm: 'past, former' }],
+    ['przeszłość', 'prze-|szł|-ość', 'the past', 'SFX:osc', 'przeszły', { p: 'past', lit: 'gone-past-ness', fm: 'past, former' }],
     ['wiadomość', 'wiadom|-ość', 'message; (piece of) news', 'SFX:osc', 'wiadomy', { fm: 'known', lit: 'known-ness', n: '*wiadomości* = the news. From the *wiedzieć* (know) family.' }],
     ['bogactwo', 'boga|-ctwo', 'wealth, riches', 'SFX:stwo', 'bogaty'],
     ['dzieciństwo', 'dzieciń|-stwo', 'childhood', 'SFX:stwo', 'dziecko'],
@@ -540,8 +551,8 @@ PL.nest({
 });
 
 PL.nest({
-  id: 'small', root: '-ek · -ka · -ko', gloss: 'little things', mod: 'building',
-  intro: 'Diminutives — everyday Polish is full of them. Some still just mean “small”; many have become words of their own (*kartka, okienko, łyżeczka*).',
+  id: 'small', root: '-ek · -ka · -ko', gloss: 'little things', kind: 'pattern',
+  intro: 'Diminutives: everyday Polish is full of them. Some still just mean “small”; many have become words of their own (*kartka, okienko, łyżeczka*).',
   m: [
     ['kotek', 'kot|-ek', 'kitty, kitten', 'DIM:m', 'kot'],
     ['piesek', 'pies|-ek', 'doggy, little dog', 'DIM:m', 'pies', { n: 'The *ie* stays here (*piesek*), though it drops in *psa*.' }],
@@ -560,12 +571,12 @@ PL.nest({
 });
 
 PL.nest({
-  id: 'names', root: 'Kasia · Tomek · mamusia', gloss: 'pet names', mod: 'building',
+  id: 'names', root: 'Kasia · Tomek · mamusia', gloss: 'pet names', kind: 'pattern',
   intro: 'Polish first names have everyday forms you will hear far more often than the full ones. Pet-name nouns in *-ia / -sia* take *-u* in the vocative: *Kasiu! Basiu!*',
   m: [
     ['Kasia', 'Kas|-ia', 'Kate (pet form)', 'DIM:pet', 'Katarzyna', { fm: 'Katherine' }],
     ['Tomek', 'Tom|-ek', 'Tom (pet form)', 'DIM:pet', 'Tomasz', { fm: 'Thomas' }],
-    ['Janek', 'Jan|-ek', 'Johnny (pet form)', 'DIM:pet', 'Jan', { n: 'Also *Jaś* (as in *Jaś i Małgosia* = Hansel and Gretel).' }],
+    ['Janek', 'Jan|-ek', 'Johnny (pet form)', 'DIM:pet', 'Jan', { fm: 'John', n: 'Also *Jaś* (as in *Jaś i Małgosia* = Hansel and Gretel).' }],
     ['Gosia', 'Gos|-ia', 'Maggie (pet form)', 'DIM:pet', 'Małgorzata', { fm: 'Margaret' }],
     ['Kuba', 'Kub|-a', 'Jake (pet form)', 'DIM:pet', 'Jakub', { fm: 'Jacob, James' }],
     ['Ola', 'Ol|-a', 'Alex (pet form, woman)', 'DIM:pet', 'Aleksandra', { fm: 'Alexandra' }],
@@ -579,7 +590,7 @@ PL.nest({
 });
 
 PL.nest({
-  id: 'soups', root: '-owa', gloss: 'soups', mod: 'building',
+  id: 'soups', root: '-owa', gloss: 'soups', kind: 'pattern',
   intro: 'Polish menus are full of adjectives without their noun: *zupa* (soup) is understood. *Poproszę pomidorową* = “the tomato (one), please”.',
   m: [
     ['pomidorowa', 'pomidor|-owa', 'tomato soup', 'ADJ:owy', 'pomidor', { fm: 'tomato' }],
@@ -592,12 +603,13 @@ PL.nest({
 });
 
 PL.nest({
-  id: 'adjplace', root: '-ski · -ny', gloss: 'of a place', mod: 'building',
+  id: 'adjplace', root: '-ski · -ny', gloss: 'of a place', kind: 'pattern',
+  roots: { 'mę': 'man' },
   m: [
     ['miejski', 'miej|-ski', 'urban, city-, municipal', 'ADJ:ski', 'miasto', { pos: 'adj', n: 'An irregular-looking pair worth memorising: *miasto → miejski*.' }],
     ['wiejski', 'wiej|-ski', 'rural, country-, village', 'ADJ:ski', 'wieś', { pos: 'adj' }],
     ['morski', 'mor|-ski', 'sea-, maritime', 'ADJ:ski', 'morze', { pos: 'adj' }],
-    ['nadmorski', 'nad-|mor|-ski', 'seaside', 'ADJ:ski', 'morze', { pos: 'adj', noroot: true, n: '*nad morzem* = at the seaside (*nad* = on the shore of).' }],
+    ['nadmorski', 'nad-|mor|-ski', 'seaside', 'ADJ:ski', 'morze', { p: 'by', pos: 'adj', noroot: true, n: '*nad morzem* = at the seaside (*nad* = on the shore of).' }],
     ['męski', 'mę|-ski', 'men’s, male, masculine', 'ADJ:ski', 'mąż', { pos: 'adj', n: 'ą → ę: *mąż → męski*. *Mąż* once meant simply “man” (still in *mąż stanu* = statesman).' }],
     ['ludzki', 'ludz|-ki', 'human; humane', 'ADJ:ski', 'ludzie', { pos: 'adj', fm: 'people' }],
     ['niebieski', 'nieb|-ieski', 'blue; heavenly', 'ADJ:ski', 'niebo', { pos: 'adj', fm: 'sky, heaven', lit: 'sky-ish' }],
@@ -612,7 +624,7 @@ PL.nest({
 });
 
 PL.nest({
-  id: 'having', root: '-aty · -isty · -liwy', gloss: 'having, full of, inclined to', mod: 'building',
+  id: 'having', root: '-aty · -isty · -liwy', gloss: 'having, full of, inclined to', kind: 'pattern',
   m: [
     ['brodaty', 'brod|-aty', 'bearded', 'ADJ:aty', 'broda', { pos: 'adj', fm: 'beard; chin' }],
     ['skrzydlaty', 'skrzydl|-aty', 'winged', 'ADJ:aty', 'skrzydło', { pos: 'adj', fm: 'wing' }],
@@ -628,7 +640,8 @@ PL.nest({
 });
 
 PL.nest({
-  id: 'able', root: '-alny · nie- · bez-', gloss: 'can be done; not; without', mod: 'building',
+  id: 'able', root: '-alny · nie- · bez-', gloss: 'can be done; not; without', kind: 'pattern',
+  roots: { 'moż': 'can', 'piecz': 'worry', 'sen': 'sleep', 'znaj': 'know' },
   m: [
     ['jadalny', 'jad|-alny', 'edible', 'ADJ:alny', 'jeść', { pos: 'adj', n: '*grzyby jadalne* = edible mushrooms.' }],
     ['pitny', 'pit|-ny', 'drinkable', 'ADJ:alny', 'pić', { pos: 'adj', n: '*woda pitna* = drinking water.' }],
@@ -645,14 +658,15 @@ PL.nest({
 });
 
 PL.nest({
-  id: 'comparison', root: '-szy · -ejszy · naj-', gloss: 'comparison', mod: 'building',
+  id: 'comparison', root: '-szy · -ejszy · naj-', gloss: 'comparison', kind: 'pattern',
+  roots: { 'lep': 'good', 'gor': 'bad', 'więk': 'big', 'mniej': 'small' },
   intro: 'Comparatives in *-szy / -ejszy* and superlatives with *naj-*. The irregular four (*lepszy, gorszy, większy, mniejszy*) are the most common of all.',
   m: [
-    ['lepszy', 'lep|-szy', 'better', 'ADJ:comp', 'dobry', { pos: 'adj', n: 'Irregular — another root.' }],
+    ['lepszy', 'lep|-szy', 'better', 'ADJ:comp', 'dobry', { pos: 'adj', n: 'Irregular: another root.' }],
     ['najlepszy', 'naj-|lep|-szy', 'the best', 'ADJ:comp', 'lepszy', { pos: 'adj' }],
-    ['gorszy', 'gor|-szy', 'worse', 'ADJ:comp', 'zły', { pos: 'adj', n: 'Irregular — another root.' }],
-    ['większy', 'więk|-szy', 'bigger', 'ADJ:comp', 'duży', { pos: 'adj', n: 'Irregular — another root (compare *wielki*).' }],
-    ['mniejszy', 'mniej|-szy', 'smaller', 'ADJ:comp', 'mały', { pos: 'adj', n: 'Irregular — another root.' }],
+    ['gorszy', 'gor|-szy', 'worse', 'ADJ:comp', 'zły', { pos: 'adj', n: 'Irregular: another root.' }],
+    ['większy', 'więk|-szy', 'bigger', 'ADJ:comp', 'duży', { pos: 'adj', n: 'Irregular: another root (compare *wielki*).' }],
+    ['mniejszy', 'mniej|-szy', 'smaller', 'ADJ:comp', 'mały', { pos: 'adj', n: 'Irregular: another root.' }],
     ['nowszy', 'now|-szy', 'newer', 'ADJ:comp', 'nowy', { pos: 'adj' }],
     ['ładniejszy', 'ładn|-iejszy', 'prettier, nicer', 'ADJ:comp', 'ładny', { pos: 'adj', n: 'After two consonants: *-ejszy*; n softens to ń, spelt *ni*: *ładn- → ładniejszy* (compare *ciepły → cieplejszy*).' }],
     ['trudniejszy', 'trudn|-iejszy', 'more difficult', 'ADJ:comp', 'trudny', { pos: 'adj' }],
@@ -662,17 +676,17 @@ PL.nest({
     ['wyższy', 'wyż|-szy', 'taller, higher', 'ADJ:comp', 'wysoki', { pos: 'adj', n: 'The *-ok-* drops and s → ż: *wysoki → wyższy*.' }],
     ['dłuższy', 'dłuż|-szy', 'longer', 'ADJ:comp', 'długi', { pos: 'adj' }],
     ['szybszy', 'szyb|-szy', 'faster', 'ADJ:comp', 'szybki', { pos: 'adj', n: 'The *-k-* simply drops: *szybki → szybszy*.' }],
-    ['ulepszyć', 'u-|lep|-szyć', 'to improve', 'VRB:ić', 'lepszy', { lit: 'make better' }],
-    ['pogorszyć', 'po-|gor|-szyć', 'to make worse', 'VRB:ić', 'gorszy'],
-    ['powiększyć', 'po-|więk|-szyć', 'to enlarge, zoom in', 'VRB:ić', 'większy'],
-    ['zmniejszyć', 'z-|mniej|-szyć', 'to reduce', 'VRB:ić', 'mniejszy'],
+    ['ulepszyć', 'u-|lep|-szyć', 'to improve', 'VRB:ić', 'lepszy', { p: 'make', lit: 'make better' }],
+    ['pogorszyć', 'po-|gor|-szyć', 'to make worse', 'VRB:ić', 'gorszy', { p: 'make' }],
+    ['powiększyć', 'po-|więk|-szyć', 'to enlarge, zoom in', 'VRB:ić', 'większy', { p: 'make' }],
+    ['zmniejszyć', 'z-|mniej|-szyć', 'to reduce', 'VRB:ić', 'mniejszy', { p: 'make' }],
   ],
 });
 
 PL.nest({
-  id: 'tiny', root: '-utki · -awy', gloss: 'very (fondly) and -ish', mod: 'building',
+  id: 'tiny', root: '-utki · -awy', gloss: 'very (fondly) and -ish', kind: 'pattern',
   m: [
-    ['malutki', 'mal|-utki', 'tiny, teeny', 'ADJ:dim', 'mały', { pos: 'adj', n: 'Also *maleńki, malusieńki* — each more tender.' }],
+    ['malutki', 'mal|-utki', 'tiny, teeny', 'ADJ:dim', 'mały', { pos: 'adj', n: 'Also *maleńki, malusieńki*, each more tender.' }],
     ['cichutki', 'cich|-utki', 'very quiet', 'ADJ:dim', 'cichy', { pos: 'adj' }],
     ['zielonkawy', 'zielon|-kawy', 'greenish', 'ADJ:dim', 'zielony', { pos: 'adj' }],
     ['słodkawy', 'słodk|-awy', 'sweetish', 'ADJ:dim', 'słodki', { pos: 'adj', fm: 'sweet' }],
@@ -681,7 +695,7 @@ PL.nest({
 });
 
 PL.nest({
-  id: 'adverbs', root: '-o · -e · po …-u', gloss: 'adverbs', mod: 'building',
+  id: 'adverbs', root: '-o · -e · po …-u', gloss: 'adverbs', kind: 'pattern',
   m: [
     ['szybko', 'szybk|-o', 'fast, quickly', 'ADV:o', 'szybki', { pos: 'adv', ex: [['Mówisz za {szybko}!', 'You speak too fast!']] }],
     ['cicho', 'cich|-o', 'quietly; (it is) quiet', 'ADV:o', 'cichy', { pos: 'adv', ex: [['Bądź {cicho}!', 'Be quiet!']] }],
@@ -694,29 +708,29 @@ PL.nest({
     ['zimno', 'zimn|-o', 'coldly; (it is) cold', 'ADV:o', 'zimny', { pos: 'adv', n: '*Zimno mi* = I’m cold.' }],
     ['wesoło', 'wesoł|-o', 'cheerfully', 'ADV:o', 'wesoły', { pos: 'adv' }],
     ['często', 'częst|-o', 'often', 'ADV:o', 'częsty', { pos: 'adv', fm: 'frequent' }],
-    ['po angielsku', 'po|angiel|-sku', 'in English', 'ADV:po', 'angielski', { pos: 'adv' }],
-    ['po cichu', 'po|cich|-u', 'quietly, on the quiet', 'ADV:po', 'cichy', { pos: 'adv' }],
-    ['po prostu', 'po|prost|-u', 'simply, just', 'ADV:po', 'prosty', { pos: 'adv', fm: 'simple; straight', n: 'One of the most frequent phrases in spoken Polish.' }],
-    ['po kolei', 'po|kolei', 'in turn, one after another', 'ADV:po', 'kolej', { pos: 'adv', fm: 'turn; railway', n: '*kolei* is just the locative of *kolej* (turn), not the *-u* pattern of *po polsku*.' }],
+    ['po angielsku', 'po -|angiel|-sku', 'in English', 'ADV:po', 'angielski', { pos: 'adv', gl: ['in the … way', 'English', ''] }],
+    ['po cichu', 'po -|cich|-u', 'quietly, on the quiet', 'ADV:po', 'cichy', { pos: 'adv', gl: ['in a … way', 'quiet', ''] }],
+    ['po prostu', 'po -|prost|-u', 'simply, just', 'ADV:po', 'prosty', { pos: 'adv', gl: ['in a … way', 'simple', ''], fm: 'simple; straight', n: 'One of the most frequent phrases in spoken Polish.' }],
+    ['po kolei', 'po -|kolei', 'in turn, one after another', 'ADV:po', 'kolej', { pos: 'adv', p: 'by', fm: 'turn; railway', n: '*kolei* is just the locative of *kolej* (turn), not the *-u* pattern of *po polsku*.' }],
   ],
 });
 
 PL.nest({
-  id: 'become', root: '-eć · -nąć · -ić', gloss: 'becoming and making', mod: 'building',
+  id: 'become', root: '-eć · -nąć · -ić', gloss: 'becoming and making', kind: 'pattern',
   m: [
-    ['czerwienieć', 'czerwien|-ieć', 'to go red, blush', 'VRB:eć', 'czerwony', { gl: ['red', 'become'] }],
-    ['chudnąć', 'chud|-nąć', 'to lose weight', 'VRB:eć', 'chudy', { gl: ['thin', 'become'], fm: 'thin' }],
-    ['siwieć', 'siw|-ieć', 'to go grey', 'VRB:eć', 'siwy', { gl: ['grey', 'become'], fm: 'grey (hair)' }],
-    ['ciemnieć', 'ciemn|-ieć', 'to get dark', 'VRB:eć', 'ciemny', { gl: ['dark', 'become'], fm: 'dark' }],
-    ['łysieć', 'łys|-ieć', 'to go bald', 'VRB:eć', 'łysy', { gl: ['bald', 'become'], fm: 'bald' }],
+    ['czerwienieć', 'czerwien|-ieć', 'to go red, blush', 'VRB:eć', 'czerwony'],
+    ['chudnąć', 'chud|-nąć', 'to lose weight', 'VRB:eć', 'chudy', { fm: 'thin' }],
+    ['siwieć', 'siw|-ieć', 'to go grey', 'VRB:eć', 'siwy', { fm: 'grey (hair)' }],
+    ['ciemnieć', 'ciemn|-ieć', 'to get dark', 'VRB:eć', 'ciemny', { fm: 'dark' }],
+    ['łysieć', 'łys|-ieć', 'to go bald', 'VRB:eć', 'łysy', { fm: 'bald' }],
     ['suszyć', 'susz|-yć', 'to dry', 'VRB:ić', 'suchy', { fm: 'dry', n: 'ch → sz before *-yć*.' }],
     ['słodzić', 'słodz|-ić', 'to sweeten', 'VRB:ić', 'słodki', { fm: 'sweet', n: '*Słodzisz?* = Do you take sugar?' }],
-    ['ułatwić', 'u-|łatw|-ić', 'to make easier', 'VRB:ić', 'łatwy', { fm: 'easy', ipf: 'ułatwiać' }],
+    ['ułatwić', 'u-|łatw|-ić', 'to make easier', 'VRB:ić', 'łatwy', { p: 'make', fm: 'easy', ipf: 'ułatwiać' }],
   ],
 });
 
 PL.nest({
-  id: 'participles', root: '-ący · -ąc · -ny · -ty', gloss: 'participles', mod: 'building',
+  id: 'participles', root: '-ący · -ąc · -ny · -ty', gloss: 'participles', kind: 'pattern',
   m: [
     ['śpiący', 'śpi|-ący', 'sleeping; sleepy', 'PART:acy', 'spać', { pos: 'adj', n: '*Śpiąca Królewna* = Sleeping Beauty. *Jestem śpiący* = I’m sleepy.' }],
     ['latający', 'lat|-ający', 'flying', 'PART:acy', 'latać', { pos: 'adj', n: '*latający talerz* = flying saucer.' }],
@@ -729,13 +743,18 @@ PL.nest({
     ['zajęty', 'zaję|-ty', 'busy; taken (seat)', 'PART:ny', 'zająć', { pos: 'adj', fm: 'to occupy, take up', n: '*Czy to miejsce jest zajęte?* = Is this seat taken?' }],
     ['smażony', 'smaż|-ony', 'fried', 'PART:ny', 'smażyć', { pos: 'adj', fm: 'to fry' }],
     ['znany', 'zn|-any', 'well-known, famous', 'PART:ny', 'znać', { pos: 'adj', lit: 'known' }],
-    ['zepsuty', 'ze-|psu|-ty', 'broken; spoiled', 'PART:ny', 'zepsuć', { pos: 'adj', fm: 'to break, spoil', ex: [['Winda jest {zepsuta}.', 'The lift is out of order.']] }],
+    ['zepsuty', 'ze-|psu|-ty', 'broken; spoiled', 'PART:ny', 'zepsuć', { p: 'done', pos: 'adj', fm: 'to break, spoil', ex: [['Winda jest {zepsuta}.', 'The lift is out of order.']] }],
   ],
 });
 
 PL.nest({
-  id: 'compounds', root: 'X-o-Y', gloss: 'compounds', mod: 'building',
-  intro: 'Two roots joined by a linking *-o-* — each one a little picture.',
+  id: 'compounds', root: 'X-o-Y', gloss: 'compounds', kind: 'pattern',
+  roots: {
+    'sam': 'self', 'lot': 'flight', 'list': 'letter', 'nosz': 'carry', 'śrub': 'screw', 'kręt': 'turn', 'kork': 'cork', 'ciąg': 'pull',
+    'gwiazd': 'star', 'zbiór': 'collection', 'język': 'language', 'znaw': 'know', 'krw': 'blood', 'daw': 'give',
+    'Wielka': 'great', 'noc': 'night', 'wszech': 'all', 'świat': 'world',
+  },
+  intro: 'Two roots joined by a linking *-o-*, each one a little picture.',
   m: [
     ['samolot', 'sam|-o-|lot', 'aeroplane', 'CMP:compound', null, { lit: 'self-flier' }],
     ['listonosz', 'list|-o-|nosz', 'postman', 'CMP:compound', null, { lit: 'letter-carrier', n: '*list* (letter) + *nosić* (carry).' }],
@@ -744,13 +763,13 @@ PL.nest({
     ['gwiazdozbiór', 'gwiazd|-o-|zbiór', 'constellation', 'CMP:compound', null, { lit: 'star-collection' }],
     ['językoznawca', 'język|-o-|znaw|-ca', 'linguist', 'CMP:compound', null, { lit: 'language-knower' }],
     ['krwiodawca', 'krw|-io-|daw|-ca', 'blood donor', 'CMP:compound', null, { lit: 'blood-giver' }],
-    ['Wielkanoc', 'Wielka|noc', 'Easter', 'CMP:compound', null, { lit: 'the great night', n: 'Not a linking vowel: *Wielka* is the adjective, and it still declines — *Wielkanocy* or *Wielkiej Nocy*.' }],
+    ['Wielkanoc', 'Wielka|noc', 'Easter', 'CMP:compound', null, { lit: 'the great night', n: 'Not a linking vowel: *Wielka* is the adjective, and it still declines: *Wielkanocy* or *Wielkiej Nocy*.' }],
     ['wszechświat', 'wszech|świat', 'universe', 'CMP:calque', null, { lit: 'all-world' }],
   ],
 });
 
 PL.nest({
-  id: 'npfx', root: 'przed- · po- · pod- · współ- · pra-', gloss: 'prefixes on nouns', mod: 'building',
+  id: 'npfx', root: 'przed- · po- · pod- · współ- · pra-', gloss: 'prefixes on nouns', kind: 'pattern',
   roots: {
     'wczoraj': 'yesterday', 'jutrz': 'tomorrow', 'południ': 'noon', 'wojen': 'war', 'szkol': 'school',
     'pokój': 'room', 'mieści': 'town', 'ziemi': 'earth', 'granic': 'border', 'granicz': 'border', 'morz': 'sea',
@@ -761,17 +780,17 @@ PL.nest({
   m: [
     ['przedwczoraj', 'przed-|wczoraj', 'the day before yesterday', 'NPFX:time', 'wczoraj', { pos: 'adv', fm: 'yesterday',
       ex: [['{Przedwczoraj} byłam u lekarza.', 'The day before yesterday I (f.) was at the doctor’s.']] }],
-    ['pojutrze', 'po-|jutrz|-e', 'the day after tomorrow', 'NPFX:time', 'jutro', { pos: 'adv', fm: 'tomorrow', gl: ['after', 'tomorrow', ''],
-      n: '*po* + locative = after (*po obiedzie* — after lunch); *jutrze* is the locative of the noun *jutro*, still used: *myśleć o jutrze* (to think about tomorrow).',
+    ['pojutrze', 'po-|jutrz|-e', 'the day after tomorrow', 'NPFX:time', 'jutro', { pos: 'adv', fm: 'tomorrow', p: 'after',
+      n: '*po* + locative = after (*po obiedzie* = after lunch); *jutrze* is the locative of the noun *jutro*, still used: *myśleć o jutrze* (to think about tomorrow).',
       ex: [['Wracamy {pojutrze} wieczorem.', 'We’re coming back the day after tomorrow, in the evening.']] }],
-    ['popołudnie', 'po-|południ|-e', 'afternoon', 'NPFX:time', 'południe', { fm: 'noon; south', gl: ['after', 'noon', ''],
-      n: '*po południu* (two words) = in the afternoon. *Południe* is “mid-day” (*pół* half + *dzień* day), and also “south” — where the sun stands at noon. Likewise *północ* (*pół* + *noc*): midnight and north.',
+    ['popołudnie', 'po-|południ|-e', 'afternoon', 'NPFX:time', 'południe', { fm: 'noon; south', p: 'after',
+      n: '*po południu* (two words) = in the afternoon. *Południe* is “mid-day” (*pół* half + *dzień* day), and also “south”, where the sun stands at noon. Likewise *północ* (*pół* + *noc*): midnight and north.',
       ex: [['Całe {popołudnie} padał deszcz.', 'It rained all afternoon.']] }],
     ['przedpołudnie', 'przed-|południ|-e', 'late morning, forenoon', 'NPFX:time', 'południe', { fm: 'noon; south',
       n: '*przed południem* = in the morning, before noon. Finnish cuts the day the same way: *przedpołudnie* = *aamupäivä*, *popołudnie* = *iltapäivä*.' }],
     ['przedwojenny', 'przed-|wojen|-ny', 'pre-war', 'NPFX:time', 'wojna', { pos: 'adj',
       n: 'An *e* slips in before *-ny*: *wojna → wojenny* (war-, of war). With no war named it means before 1939: *przedwojenna Warszawa* = Warsaw before WWII.' }],
-    ['powojenny', 'po-|wojen|-ny', 'post-war', 'NPFX:time', 'wojna', { pos: 'adj', gl: ['after', 'war', 'of, -al'] }],
+    ['powojenny', 'po-|wojen|-ny', 'post-war', 'NPFX:time', 'wojna', { pos: 'adj', p: 'after' }],
     ['przedszkole', 'przed-|szkol|-e', 'nursery school, kindergarten', 'NPFX:time', 'szkoła', { lit: 'the before-school',
       ex: [['Nasza córka chodzi do {przedszkola}.', 'Our daughter goes to nursery school.']] }],
 
@@ -781,55 +800,56 @@ PL.nest({
       n: '*a → ie* and *st → ść*, as in *w mieście* (in town).',
       ex: [['Mieszkamy na {przedmieściach} Krakowa.', 'We live in the suburbs of Kraków.']] }],
     ['podziemie', 'pod-|ziemi|-e', 'underground (space); the (political) underground', 'NPFX:place', 'ziemia', { lit: 'under the earth',
-      n: '*działać w podziemiu* = to work in the underground — the resistance in WWII, the opposition under communism.' }],
-    ['podręcznik', 'pod-|ręcz|-nik', 'textbook, handbook', 'NPFX:place', 'ręka', { lit: 'the at-hand (book)', rootAlt: ['podręczny'],
+      n: '*działać w podziemiu* = to work in the underground: the resistance in WWII, the opposition under communism.' }],
+    ['podręcznik', 'pod-|ręcz|-nik', 'textbook, handbook', 'NPFX:place', 'ręka', { p: 'at', lit: 'the at-hand (book)', rootAlt: ['podręczny'],
       n: '*pod ręką* = at hand → *podręczny* = handy, hand- (*bagaż podręczny* = hand luggage) → *podręcznik*, the book kept at hand. Not *pod* + *ręcznik* (towel)!' }],
-    ['zagranica', 'za-|granic|-a', 'foreign countries (as a whole)', 'NPFX:place', 'granica', { fm: 'border', gl: ['beyond', 'border', ''],
+    ['zagranica', 'za-|granic|-a', 'foreign countries (as a whole)', 'NPFX:place', 'granica', { fm: 'border', p: 'beyond',
       n: 'The phrase is two words: *za granicą* = abroad (where), *za granicę* = abroad (where to). The noun is one: *z zagranicy* = from abroad.' }],
-    ['zagraniczny', 'za-|granicz|-ny', 'foreign', 'NPFX:place', 'granica', { pos: 'adj', fm: 'border', gl: ['beyond', 'border', 'of, -al'],
+    ['zagraniczny', 'za-|granicz|-ny', 'foreign', 'NPFX:place', 'granica', { pos: 'adj', fm: 'border', p: 'beyond',
       n: 'c → cz before *-ny*.',
       ex: [['Latem jest tu dużo {zagranicznych} turystów.', 'In summer there are a lot of foreign tourists here.']] }],
-    ['Pomorze', 'Po-|morz|-e', 'Pomerania (the Baltic coast)', 'NPFX:place', 'morze', { lit: 'along the sea', gl: ['along', 'sea', ''],
-      n: 'A region named after what it lies along. Compare *Podkarpacie* — the land below the Carpathians.' }],
+    ['Pomorze', 'Po-|morz|-e', 'Pomerania (the Baltic coast)', 'NPFX:place', 'morze', { lit: 'along the sea', p: 'along',
+      n: 'A region named after what it lies along. Compare *Podkarpacie*, the land below the Carpathians.' }],
 
     ['współpraca', 'współ-|prac|-a', 'cooperation', 'NPFX:degree', 'praca', {
       ex: [['Dziękuję za {współpracę}!', 'Thank you for your cooperation!']] }],
     ['współlokator', 'współ-|lokator', 'flatmate, roommate', 'NPFX:degree', 'lokator', { fm: 'tenant, lodger',
       n: 'A woman: *współlokatorka*.' }],
-    ['pradziadek', 'pra-|dziadek', 'great-grandfather', 'NPFX:degree', 'dziadek', {
+    ['pradziadek', 'pra-|dziadek', 'great-grandfather', 'NPFX:degree', 'dziadek', { p: 'great-',
       n: '*prababcia* = great-grandmother; *prapradziadek* = great-great-grandfather.',
       ex: [['Mój {pradziadek} walczył na wojnie.', 'My great-grandfather fought in the war.']] }],
-    ['prawnuk', 'pra-|wnuk', 'great-grandson', 'NPFX:degree', 'wnuk', { fm: 'grandson' }],
+    ['prawnuk', 'pra-|wnuk', 'great-grandson', 'NPFX:degree', 'wnuk', { p: 'great-', fm: 'grandson' }],
     ['arcydzieło', 'arcy-|dzieło', 'masterpiece', 'NPFX:degree', 'dzieło', { fm: 'work (of art), creation',
       ex: [['Ten film to prawdziwe {arcydzieło}.', 'This film is a real masterpiece.']] }],
-    ['nadwaga', 'nad-|wag|-a', 'overweight, excess weight', 'NPFX:degree', 'waga', { fm: 'weight; scales', gl: ['over, too much', 'weight', ''],
-      n: 'Also *nadbagaż* — excess baggage.',
+    ['nadwaga', 'nad-|wag|-a', 'overweight, excess weight', 'NPFX:degree', 'waga', { fm: 'weight; scales', p: 'too much',
+      n: 'Also *nadbagaż*, excess baggage.',
       ex: [['Lekarz mówi, że mam {nadwagę}.', 'The doctor says I’m overweight.']] }],
-    ['nadgodziny', 'nad-|godzin|-y', 'overtime (hours)', 'NPFX:degree', 'godzina', { alt: ['nadgodzina'], gl: ['over, too much', 'hour', ''], n: 'Dictionary form *nadgodzina* (an hour of overtime), but usually plural: *robić nadgodziny* = to work overtime, *płatne nadgodziny* = paid overtime.' }],
+    ['nadgodziny', 'nad-|godzin|-y', 'overtime (hours)', 'NPFX:degree', 'godzina', { alt: ['nadgodzina'], p: 'extra', n: 'Dictionary form *nadgodzina* (an hour of overtime), but usually plural: *robić nadgodziny* = to work overtime, *płatne nadgodziny* = paid overtime.' }],
     ['przeciwbólowy', 'przeciw-|ból|-owy', 'painkilling', 'NPFX:degree', 'ból', { pos: 'adj', fm: 'pain',
       ex: [['Weź tabletkę {przeciwbólową}.', 'Take a painkiller.']] }],
   ],
 });
 
 PL.nest({
-  id: 'grammar', root: 'grammar words', gloss: 'the names of the cases', mod: 'building',
-  intro: 'Most Polish grammar terms copy Latin piece by piece (*czasownik* copies German *Zeitwort*) — and they explain themselves. *przypadek* (case) is Latin *casus* “a falling”. Three case names are Polish inventions that say what the case does: *dopełniacz, celownik, biernik*.',
+  id: 'grammar', root: 'grammar words', gloss: 'the names of the cases', kind: 'pattern',
+  roots: { 'pad': 'fall', 'miot': 'throw' },
+  intro: 'Most Polish grammar terms copy Latin piece by piece (*czasownik* copies German *Zeitwort*), and they explain themselves. *przypadek* (case) is Latin *casus* “a falling”. Three case names are Polish inventions that say what the case does: *dopełniacz, celownik, biernik*.',
   m: [
-    ['przypadek', 'przy-|pad|-ek', 'case (grammar); chance, coincidence; incident', 'CMP:calque', 'przypaść', { fm: 'to fall to', lit: 'a falling-to', n: 'Latin *casus* “a fall” (from *cadere*). *Przez przypadek* = by chance.' }],
+    ['przypadek', 'przy-|pad|-ek', 'case (grammar); chance, coincidence; incident', 'CMP:calque', 'przypaść', { p: 'to', fm: 'to fall to', lit: 'a falling-to', n: 'Latin *casus* “a fall” (from *cadere*). *Przez przypadek* = by chance.' }],
     ['mianownik', 'mian|-ownik', 'nominative', 'CMP:calque', 'mianować', { fm: 'to name', lit: 'the naming (case)' }],
-    ['dopełniacz', 'do-|pełn|-iacz', 'genitive', null, 'dopełnić', { fm: 'to complete', lit: 'the completer', n: 'Not a calque — the Polish name describes what the case does. It “completes” another noun: *dom ojca*.' }],
-    ['celownik', 'cel|-ownik', 'dative', null, 'cel', { fm: 'aim, target', lit: 'the aiming (case)', n: 'Not a calque — the Polish name describes what the case does. It names the target — the receiver.' }],
-    ['biernik', 'bier|-nik', 'accusative', null, 'bierny', { fm: 'passive', lit: 'the passive one', n: 'Not a calque — the Polish name describes what the case does. The thing that suffers the action.' }],
+    ['dopełniacz', 'do-|pełn|-iacz', 'genitive', null, 'dopełnić', { p: 'to the end', gl: ['', 'full', 'one who'], fm: 'to complete', lit: 'the completer', n: 'Not a calque. The Polish name describes what the case does: it “completes” another noun, as in *dom ojca*.' }],
+    ['celownik', 'cel|-ownik', 'dative', null, 'cel', { fm: 'aim, target', lit: 'the aiming (case)', n: 'Not a calque. The Polish name describes what the case does: it names the target, the receiver.' }],
+    ['biernik', 'bier|-nik', 'accusative', null, 'bierny', { fm: 'passive', lit: 'the passive one', n: 'Not a calque. The Polish name describes what the case does: it marks the thing that suffers the action.' }],
     ['narzędnik', 'narzęd|-nik', 'instrumental', 'CMP:calque', 'narzędzie', { fm: 'tool', lit: 'the tool (case)' }],
     ['miejscownik', 'miejsc|-ownik', 'locative', 'CMP:calque', 'miejsce', { fm: 'place', lit: 'the place (case)' }],
-    ['wołacz', 'woł|-acz', 'vocative', 'CMP:calque', 'wołać', { fm: 'to call', lit: 'the caller' }],
+    ['wołacz', 'woł|-acz', 'vocative', 'CMP:calque', 'wołać', { gl: ['call', 'one who'], fm: 'to call', lit: 'the caller' }],
     ['rzeczownik', 'rzecz|-ownik', 'noun', 'CMP:calque', 'rzecz', { lit: 'thing-word' }],
-    ['czasownik', 'czas|-ownik', 'verb', 'CMP:calque', 'czas', { lit: 'time-word', n: 'Like German *Zeitwort* — a word that has tenses (“times”).' }],
-    ['przymiotnik', 'przy-|miot|-nik', 'adjective', 'CMP:calque', 'przymiot', { fm: 'attribute, quality', lit: 'thrown-at', n: 'Latin *ad-iectivum* = “thrown to (the noun)”.' }],
-    ['przysłówek', 'przy-|słów|-ek', 'adverb', 'CMP:calque', 'słowo', { lit: 'by-the-word', n: 'Latin *ad-verbium* = “to the verb”. (*słowo* once also meant “verb”.)' }],
-    ['zaimek', 'za-|im|-ek', 'pronoun', 'CMP:calque', 'imię', { gl: ['instead of', 'name', ''], lit: 'for-a-name', n: 'Latin *pro-nomen* = “for, instead of a name”.' }],
-    ['podmiot', 'pod-|miot', 'subject (of a sentence)', 'CMP:calque', 'miotać', { fm: 'to throw', lit: 'thrown under', n: 'Latin *sub-iectum* = “thrown under”.' }],
-    ['przedmiot', 'przed-|miot', 'object; (school) subject', 'CMP:calque', 'miotać', { fm: 'to throw', lit: 'thrown in front', n: 'Latin *ob-iectum* = “thrown in front of”.' }],
+    ['czasownik', 'czas|-ownik', 'verb', 'CMP:calque', 'czas', { lit: 'time-word', n: 'Like German *Zeitwort*: a word that has tenses (“times”).' }],
+    ['przymiotnik', 'przy-|miot|-nik', 'adjective', 'CMP:calque', 'przymiot', { p: 'at', fm: 'attribute, quality', lit: 'thrown-at', n: 'Latin *ad-iectivum* = “thrown to (the noun)”.' }],
+    ['przysłówek', 'przy-|słów|-ek', 'adverb', 'CMP:calque', 'słowo', { p: 'by', lit: 'by-the-word', n: 'Latin *ad-verbium* = “to the verb”. (*słowo* once also meant “verb”.)' }],
+    ['zaimek', 'za-|im|-ek', 'pronoun', 'CMP:calque', 'imię', { p: 'instead of', lit: 'for-a-name', n: 'Latin *pro-nomen* = “for, instead of a name”.' }],
+    ['podmiot', 'pod-|miot', 'subject (of a sentence)', 'CMP:calque', 'miotać', { p: 'under', fm: 'to throw', lit: 'thrown under', n: 'Latin *sub-iectum* = “thrown under”.' }],
+    ['przedmiot', 'przed-|miot', 'object; (school) subject', 'CMP:calque', 'miotać', { p: 'in front', fm: 'to throw', lit: 'thrown in front', n: 'Latin *ob-iectum* = “thrown in front of”.' }],
   ],
 });
 

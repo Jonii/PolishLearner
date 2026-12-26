@@ -16,12 +16,12 @@ PL.module('verbs', {
 
 PL.groups('verbs', [
   { id: 'PRES', t: 'Present tense', pl: 'czas teraźniejszy', intro: 'Six persons, a few patterns. Look at the infinitive to guess the pattern: *-ać → -am*, *-ować → -uję*, *-awać → -aję*, *-ić / -yć* and most *-eć → -ę, -isz / -ysz* (but the short *pić, bić, myć, żyć, kryć → piję, pijesz*); the rest (*-ę, -esz*) usually change their stem.' },
-  { id: 'PAST', t: 'Past tense', pl: 'czas przeszły', pattern: 'v-past', intro: 'Replace *-ć* with *-ł* and add a person ending. The ending shows the gender of the subject — including “I” and “you”.' },
+  { id: 'PAST', t: 'Past tense', pl: 'czas przeszły', pattern: 'v-past', intro: 'Replace *-ć* with *-ł* and add a person ending. The ending shows the gender of the subject, even for “I” and “you”.' },
   { id: 'FUT', t: 'Future', pl: 'czas przyszły', pattern: 'v-fut', intro: 'Imperfective verbs: *będę* + infinitive. Perfective verbs: the present-tense form already means the future.' },
-  { id: 'IMP', t: 'Imperative', pl: 'tryb rozkazujący', pattern: 'v-imp', intro: 'Commands and requests: *czytaj!, czytajmy!, czytajcie!* — and the polite *proszę* + infinitive.' },
+  { id: 'IMP', t: 'Imperative', pl: 'tryb rozkazujący', pattern: 'v-imp', intro: 'Commands and requests: *czytaj!, czytajmy!, czytajcie!* Politely: *proszę* + infinitive.' },
   { id: 'COND', t: 'Conditional', pl: 'tryb przypuszczający', pattern: 'v-cond', intro: 'Would / could: *chciałbym, mogłabyś, zrobilibyśmy*.' },
   { id: 'MOT', t: 'Verbs of motion', pl: 'czasowniki ruchu', intro: 'Polish distinguishes walking from riding (*iść / jechać*) and one trip now from going regularly (*iść / chodzić*). English “go” covers all four.' },
-  { id: 'POL', t: 'Polite address', pl: 'forma grzecznościowa', intro: 'Strangers, shop staff and older people are addressed as *pan* (sir), *pani* (madam), *państwo* (ladies and gentlemen) — with the verb in the **third** person.' },
+  { id: 'POL', t: 'Polite address', pl: 'forma grzecznościowa', intro: 'Strangers, shop staff and older people are addressed as *pan* (sir), *pani* (madam), *państwo* (ladies and gentlemen), with the verb in the **third** person.' },
   { id: 'LEMV', t: 'Dictionary form', pl: 'bezokolicznik', pattern: 'alternations', intro: 'From a conjugated form back to the infinitive you would look up: *biorę → brać, szła → iść, mogę → móc*. Generated from all the verb sentences.' },
 ]);
 
@@ -31,11 +31,11 @@ PL.rules('verbs', 'PRES', {
   'PRES:byc-miec': { o: 1, f: 3, kind: 'pres', pattern: 'v-byc', t: '*być* (to be) and *mieć* (to have)',
     x: '*być*: jestem, jesteś, jest, jesteśmy, jesteście, są. *mieć*: mam, masz, ma, mamy, macie, mają. Age uses *mieć*: *Mam trzydzieści lat* (“I have thirty years”).' },
   'PRES:am': { o: 2, f: 3, kind: 'pres', pattern: 'v-am', t: 'Present: -ać → -am, -asz, -ają',
-    x: 'Most verbs in *-ać* keep the *a*: czyt-am, czyt-asz, czyt-a, czyt-amy, czyt-acie, czyt-ają. (Some *-ać* verbs change their stem instead — see *-ę, -esz*.)' },
+    x: 'Most verbs in *-ać* keep the *a*: czyt-am, czyt-asz, czyt-a, czyt-amy, czyt-acie, czyt-ają. (Some *-ać* verbs change their stem instead: see *-ę, -esz*.)' },
   'PRES:uje': { o: 3, f: 3, kind: 'pres', pattern: 'v-uje', t: 'Present: -ować → -uję, -ujesz',
     x: 'Practically every verb in *-ować* swaps *-owa-* for *-uj-*: prac-ować → prac-uję, prac-ujesz … prac-ują (the everyday exception: *chować*, to hide → *chowam*). Many verbs in *-ywać / -iwać* do the same: pokaz-ywać → pokaz-uję (but *odpoczywać → odpoczywam*).' },
   'PRES:isz': { o: 4, f: 3, kind: 'pres', pattern: 'v-isz', t: 'Present: -ić / -yć / -eć → -ę, -isz / -ysz',
-    x: '*mówić → mówię, mówisz, mówi … mówią*; *uczyć → uczę, uczysz*; *widzieć → widzę, widzisz*. “I” ends in *-ę*, “they” in *-ą*; the others have *i* (or *y* after cz, sz, rz, ż). Not the one-syllable *pić, bić, myć, żyć* — those go *piję, pijesz*.' },
+    x: '*mówić → mówię, mówisz, mówi … mówią*; *uczyć → uczę, uczysz*; *widzieć → widzę, widzisz*. “I” ends in *-ę*, “they” in *-ą*; the others have *i* (or *y* after cz, sz, rz, ż). Not the one-syllable *pić, bić, myć, żyć*: those go *piję, pijesz*.' },
   'PRES:modal': { o: 5, f: 3, kind: 'pres', t: '*chcieć, móc, musieć, woleć* + infinitive',
     x: 'These verbs are followed by an infinitive (*chcieć* and *woleć* can also take a noun: *Wolę herbatę*): *Chcę iść. Mogę pomóc. Muszę pracować. Wolę zostać.* Their own forms: chcę / chcesz; mogę / możesz (g → ż); muszę / musisz; wolę / wolisz.' },
   'PRES:esz': { o: 6, f: 3, kind: 'pres', pattern: 'v-esz', t: 'Present: -ę, -esz with a changing stem',
@@ -68,11 +68,11 @@ PL.rules('verbs', 'FUT', {
 
 PL.rules('verbs', 'IMP', {
   'IMP:sg': { o: 16, f: 3, kind: 'imp', t: 'Commands: czytaj! pisz! mów! chodź!',
-    x: 'Take the “he / she” form and drop its last vowel — a soft consonant stays soft: *pisze → pisz!*, *mówi → mów!*, *robi → rób!* (o → ó), *chodzi → chodź!*, *idzie → idź!*, *prosi → proś!*, *bierze → bierz!* After *-a* add *-j*: *czyta → czytaj!*, *da → daj!* If the leftover ends awkwardly, add *-ij / -yj*: *zamknie → zamknij!*, *śpi → śpij!*' },
+    x: 'Take the “he / she” form and drop its last vowel. A soft consonant stays soft: *pisze → pisz!*, *mówi → mów!*, *robi → rób!* (o → ó), *chodzi → chodź!*, *idzie → idź!*, *prosi → proś!*, *bierze → bierz!* After *-a* add *-j*: *czyta → czytaj!*, *da → daj!* If the leftover ends awkwardly, add *-ij / -yj*: *zamknie → zamknij!*, *śpi → śpij!*' },
   'IMP:pl': { o: 20, f: 2, kind: 'imp', t: 'Let’s (-my) and you all (-cie)',
     x: 'Add *-my* for “let’s” (*chodźmy! zróbmy!*) and *-cie* for several people (*czytajcie! zamknijcie!*).' },
   'IMP:irr': { o: 18, f: 2, kind: 'imp', t: 'Irregular commands: bądź, miej, jedz, weź, powiedz',
-    x: 'A few verbs break the rule — learn them by heart: *bądź!* (be), *miej!* (have), *jedz!* (eat — not the regular *jedź!*, go / drive, from *jedzie*), *weź!* (take), *powiedz!* (say). Verbs in *-awać* keep *-wa-*: *dawaj!, wstawaj!*' },
+    x: 'A few verbs break the rule and have to be learned by heart: *bądź!* (be), *miej!* (have), *jedz!* (eat; not the regular *jedź!*, go / drive, from *jedzie*), *weź!* (take), *powiedz!* (say). Verbs in *-awać* keep *-wa-*: *dawaj!, wstawaj!*' },
   'IMP:polite': { o: 17, f: 3, kind: 'inf', t: 'Polite requests: *Proszę* + infinitive',
     x: 'Signs, officials and polite speech use *proszę* (please) + infinitive instead of a command: *Proszę usiąść. Proszę czekać. Proszę mówić wolniej.*' },
 });
@@ -84,7 +84,7 @@ PL.rules('verbs', 'COND', {
 
 PL.rules('verbs', 'MOT', {
   'MOT:det': { o: 21, f: 3, t: 'Now, one way (iść) vs regularly (chodzić)',
-    x: 'Pairs of motion verbs: *iść / chodzić* (on foot), *jechać / jeździć* (by vehicle), *lecieć / latać* (fly), *biec / biegać* (run), *płynąć / pływać* (swim, sail), *nieść / nosić* (carry). The first is one trip in one direction — happening now, or a single trip planned for a set time (*Jutro lecę do Helsinek*); the second is habitual, back and forth, or ability: *Idę do szkoły* (I’m on my way) vs *Chodzę do szkoły* (I attend school).' },
+    x: 'Pairs of motion verbs: *iść / chodzić* (on foot), *jechać / jeździć* (by vehicle), *lecieć / latać* (fly), *biec / biegać* (run), *płynąć / pływać* (swim, sail), *nieść / nosić* (carry). The first is one trip in one direction, happening now or planned for a set time (*Jutro lecę do Helsinek*); the second is habitual, back and forth, or ability: *Idę do szkoły* (I’m on my way) vs *Chodzę do szkoły* (I attend school).' },
   'MOT:foot': { o: 22, f: 3, t: 'On foot (iść) or by vehicle (jechać)',
     x: '*iść / chodzić* = to go on foot; *jechać / jeździć* = to go by car, bus, train, bike. *Idę do sklepu* (walking), *jadę do pracy* (driving / by bus).' },
 });
@@ -181,7 +181,7 @@ PL.items('PRES:esz', [
   ['iść', 'Dokąd {idziecie}?', 'Where are you (all) going?'],
   ['pić', 'Polacy {piją} dużo herbaty.', 'Poles drink a lot of tea.'],
   ['nieść', 'Co {niesiesz} w tej torbie?', 'What are you carrying in that bag?'],
-  ['żyć', 'Jak {żyjesz}?', 'How’s life?', { n: 'Literally “how do you live?” — a casual greeting.' }],
+  ['żyć', 'Jak {żyjesz}?', 'How’s life?', { n: 'Literally “how do you live?”, a casual greeting.' }],
 ]);
 
 PL.items('PRES:em', [
@@ -295,7 +295,7 @@ PL.items('FUT:pf', [
   ['zobaczyć', 'Jeszcze {zobaczymy}!', 'We’ll see about that!'],
   ['wrócić', 'Kiedy {wrócisz}?', 'When will you be back?'],
   ['pomóc', 'Na pewno ci {pomogę}.', 'I’ll definitely help you.'],
-  ['dać', '{Dam} ci znać.', 'I’ll let you know.', { n: 'Literally “I’ll give you to know”: *dać* + infinitive = to let someone do something (*Daj mi skończyć* — let me finish).' }],
+  ['dać', '{Dam} ci znać.', 'I’ll let you know.', { n: 'Literally “I’ll give you to know”: *dać* + infinitive = to let someone do something (*Daj mi skończyć* = let me finish).' }],
   ['wziąć', '{Weźmiesz} mnie ze sobą?', 'Will you take me with you?'],
   ['zjeść', 'Co {zjecie} na obiad?', 'What will you (all) have for lunch?'],
   ['zacząć', 'Kiedy {zaczniemy}?', 'When shall we start?'],
@@ -373,7 +373,7 @@ PL.items('MOT:det', [
   ['jechać / jeździć', 'Właśnie {jadę} do pracy.', 'I’m on my way to work right now (by car).'],
   ['lecieć / latać', 'Jutro {lecę} do Helsinek.', 'Tomorrow I’m flying to Helsinki.'],
   ['lecieć / latać', 'Często {latasz} samolotem?', 'Do you fly often?'],
-  ['nieść / nosić', 'Ona zawsze {nosi} okulary.', 'She always wears glasses.', { n: '*nosić* (carry around) also means “to wear” — clothes you have on habitually.' }],
+  ['nieść / nosić', 'Ona zawsze {nosi} okulary.', 'She always wears glasses.', { n: '*nosić* (carry around) also means “to wear”: clothes you have on habitually.' }],
   ['nieść / nosić', 'Co {niesiesz}? Pomóc ci?', 'What are you carrying? Shall I help you?'],
   ['iść / chodzić', 'Moja córka już {chodzi} do szkoły.', 'My daughter already goes to school.'],
   ['biec / biegać', 'Dokąd tak {biegniesz}?', 'Where are you rushing off to?'],

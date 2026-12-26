@@ -18,8 +18,23 @@ test('the pieces of every form in the lexicon add up to the word', () => {
 
 test('every family word is cut into parts that spell it', () => {
   PL.NESTS.forEach(nest => nest.members.forEach(m => {
-    assert.equal(PL.wordParts(m).map(p => p.t).join(''), m.w.replace(/ się$/, '').replace(/ /g, ''), `${nest.id}: ${m.w}`);
+    assert.equal(PL.wordParts(m).map(p => p.t).join(''), m.w.replace(/ się$/, ''), `${nest.id}: ${m.w}`);
   }));
+});
+
+test('every prefix and root of a family word says what it means', () => {
+  // Pieces nobody can gloss honestly in one word: the o- of zostać, the za- of zawody.
+  const mute = ['zostać', 'zawody', 'zawodnik'];
+  PL.NESTS.forEach(nest => nest.members.filter(m => !mute.includes(m.w)).forEach(m => {
+    PL.wordParts(m).filter(p => p.r === 'pfx' || p.r === 'root').forEach(p => assert.ok(p.g, `${nest.id}: ${m.w}, piece ${p.t}`));
+  }));
+});
+
+test('a prefix means the same in a word and in the words built on it', () => {
+  const pre = w => PL.parts(w, { lemma: w }).filter(p => p.r === 'pfx').map(p => p.g).join(' + ');
+  assert.equal(pre('odpowiedzieć'), 'back + done');
+  assert.equal(pre('przepis'), pre('przepisać'));
+  assert.equal(pre('bezprzewodowy'), 'without + through');
 });
 
 test('no form is left without a root', () => {

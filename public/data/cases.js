@@ -32,7 +32,7 @@ PL.pattern('alternations', {
   t: 'Sound changes to undo when finding the dictionary form', kind: 'list',
   head: ['change', 'examples'],
   rows: [
-    ['e ↔ (nothing)', '*pies → psa, dzień → dnia, sen → snu, ojciec → ojca, Marek → Marka* — the “fleeting e”'],
+    ['e ↔ (nothing)', '*pies → psa, dzień → dnia, sen → snu, ojciec → ojca, Marek → Marka*: the “fleeting e”'],
     ['ó ↔ o', '*stół → stołu, samochód → samochodu, mój → moja, móc → mogę*'],
     ['ą ↔ ę', '*ręka → rąk, mąż → męża, wziął → wzięła, miesiąc → miesięcy*'],
     ['a ↔ e', '*miasto → w mieście, las → w lesie, obiad → po obiedzie, sąsiad → sąsiedzi*'],
@@ -52,7 +52,7 @@ PL.pattern('alternations', {
 
 PL.rules('cases', 'NOM', {
   'NOM:subject': { o: 1, f: 3, kind: 'NOM', t: 'The subject',
-    x: 'Whoever or whatever the sentence is about — the doer — stands in the nominative, the dictionary form: *Kot śpi.* (The cat is sleeping.) *Ta książka jest nowa.*' },
+    x: 'Whoever or whatever the sentence is about, the doer, stands in the nominative, the dictionary form: *Kot śpi.* (The cat is sleeping.) *Ta książka jest nowa.*' },
   'NOM:to-jest': { o: 14, f: 2, kind: 'NOM', t: '*To jest …* / *to są …*',
     x: 'After *to jest* (this is) and *to są* (these are) the noun stays in the nominative: *To jest mój brat.* Compare *być* with a noun but without *to*: *On jest lekarzem* (instrumental).' },
 });
@@ -61,26 +61,26 @@ PL.rules('cases', 'ACC', {
   'ACC:object': { o: 2, f: 3, kind: 'ACC', t: 'The direct object',
     x: 'The thing the verb acts on directly (*what* do you see / have / buy?) is in the accusative. Feminine *-a* → *-ę*: *mam siostrę, piję kawę*. Masculine things and neuter nouns look like the nominative: *mam dom, otwieram okno*.' },
   'ACC:anim': { o: 9, f: 3, kind: 'ACC', t: 'Men and animals: accusative = genitive',
-    x: 'For masculine people and animals the accusative borrows the genitive form: *widzę psa* (not *pies*), *znam twojego brata*. In the plural only men do this (*znam tych studentów*) — animals go back to the normal form: *lubię koty*.' },
+    x: 'For masculine people and animals the accusative borrows the genitive form: *widzę psa* (not *pies*), *znam twojego brata*. In the plural only men do this (*znam tych studentów*); animals go back to the normal form: *lubię koty*.' },
   'ACC:motion': { o: 8, f: 3, kind: 'ACC', t: '*na* + accusative: where to?',
     x: 'Places you are **na** (*na poczcie, na plaży, na koncercie*) are gone **to** with *na* + accusative: *idę na pocztę, na plażę, na koncert*. Places you are **w** are usually gone to with *do* + genitive instead (*w szkole → do szkoły, w Polsce → do Polski*); *w* + accusative survives only in set phrases like *w góry* (to the mountains) and *w podróż*.' },
   'ACC:prep': { o: 19, f: 2, kind: 'ACC', t: '*przez, za, po, o* + accusative',
-    x: '*przez* = through, across; because of (*przez park, przez ciebie*). *za* = for — thanks or payment (*dziękuję za pomoc, płacę za kawę*), and “in” a time (*za tydzień*). *po* = to go and get (*idę po chleb*). *prosić o* = to ask for (*proszę o rachunek*).' },
+    x: '*przez* = through, across; because of (*przez park, przez ciebie*). *za* = for, with thanks or payment (*dziękuję za pomoc, płacę za kawę*), and “in” a time (*za tydzień*). *po* = to go and get (*idę po chleb*). *prosić o* = to ask for (*proszę o rachunek*).' },
   'ACC:time': { o: 24, f: 2, kind: 'ACC', t: 'Days and lengths of time',
-    x: '*w* + accusative names the day: *w środę, w sobotę, w niedzielę*. *na* + accusative is a planned length of time (*jadę na tydzień* — for a week), *przez* + accusative how long something lasted (*przez godzinę*).' },
+    x: '*w* + accusative names the day: *w środę, w sobotę, w niedzielę*. *na* + accusative is a planned length of time (*jadę na tydzień* = I’m going for a week), *przez* + accusative how long something lasted (*przez godzinę*).' },
 });
 
 PL.rules('cases', 'GEN', {
   'GEN:nie-ma': { o: 4, f: 3, kind: 'GEN', t: '*nie ma*: there is no …',
-    x: 'Absence is *nie ma* + genitive: *Nie ma chleba.* (There is no bread.) *Nie ma Marka w domu.* (Marek is not at home.) Past *nie było*, future *nie będzie* — still the genitive.' },
+    x: 'Absence is *nie ma* + genitive: *Nie ma chleba.* (There is no bread.) *Nie ma Marka w domu.* (Marek is not at home.) Past *nie było*, future *nie będzie*, and still the genitive.' },
   'GEN:negation': { o: 7, f: 3, kind: 'GEN', t: 'Negated verb + genitive',
     x: 'When a verb that normally takes an accusative object is negated, the object switches to the genitive: *Mam czas* → *Nie mam czasu*. *Lubię kawę* → *Nie lubię kawy*.' },
   'GEN:of': { o: 10, f: 3, kind: 'GEN', t: '“of”: owner and whole',
     x: 'The owner, or the whole something belongs to, comes **after** in the genitive: *samochód ojca* (father’s car), *koniec filmu* (the end of the film), *centrum miasta* (the city centre).' },
   'GEN:quantity': { o: 11, f: 3, kind: 'GEN', t: 'Quantities: dużo, mało, ile, pięć…',
-    x: 'After words of quantity — *dużo, mało, trochę, ile, wiele, kilka* — containers and measures (*szklanka, butelka, kilo*) and numbers from five up, the noun is genitive (plural for things you can count): *dużo czasu, szklanka wody, pięć książek*. (Numbers ending in 2–4, like 22 or 34, take the nominative again: *dwadzieścia dwie książki*.)' },
+    x: 'After words of quantity (*dużo, mało, trochę, ile, wiele, kilka*), containers and measures (*szklanka, butelka, kilo*) and numbers from five up, the noun is genitive (plural for things you can count): *dużo czasu, szklanka wody, pięć książek*. (Numbers ending in 2–4, like 22 or 34, take the nominative again: *dwadzieścia dwie książki*.)' },
   'GEN:do-z-od': { o: 5, f: 3, kind: 'GEN', t: '*do, z, od*: to, from',
-    x: '*do* = to, into (*idę do domu, do sklepu*). *z* = from, out of (*wracam z pracy*). *od* = from a person, since a time (*list od mamy, od poniedziałku*). *do* and *od* always take the genitive; *z* takes it when it means “from” — meaning “with”, it takes the instrumental.' },
+    x: '*do* = to, into (*idę do domu, do sklepu*). *z* = from, out of (*wracam z pracy*). *od* = from a person, since a time (*list od mamy, od poniedziałku*). *do* and *od* always take the genitive; *z* takes it when it means “from”; meaning “with”, it takes the instrumental.' },
   'GEN:bez-dla': { o: 15, f: 2, kind: 'GEN', t: '*bez, dla, u, obok, podczas…*',
     x: 'Many prepositions always take the genitive: *bez* (without), *dla* (for), *u* (at someone’s: *u babci*), *obok, koło, blisko* (next to, near), *podczas* (during), *zamiast* (instead of), *oprócz* (apart from), *wśród* (among), *naprzeciwko* (opposite).' },
   'GEN:verbs': { o: 17, f: 2, kind: 'GEN', t: 'Verbs that take the genitive',
@@ -93,9 +93,9 @@ PL.rules('cases', 'DAT', {
   'DAT:verbs': { o: 18, f: 2, kind: 'DAT', t: 'Verbs that take the dative',
     x: '*pomagać* (help), *dziękować* (thank), *ufać* (trust), *wierzyć* (believe), *przeszkadzać* (disturb), *przyglądać się* (look closely at), *podobać się* (to please = to be liked) and *smakować* (to taste good to) take the dative: *pomagam bratu, dziękuję pani*.' },
   'DAT:feel': { o: 21, f: 2, kind: 'DAT', t: 'Feelings: zimno mi, dziecku jest smutno',
-    x: 'States and feelings put the person in the dative: *Zimno mi* (I’m cold), *Dziecku jest smutno* (the child is sad), *Podoba mi się* (I like it — “it pleases me”), *Chce mi się pić* (I’m thirsty).' },
+    x: 'States and feelings put the person in the dative: *Zimno mi* (I’m cold), *Dziecku jest smutno* (the child is sad), *Podoba mi się* (I like it, “it pleases me”), *Chce mi się pić* (I’m thirsty).' },
   'DAT:prep': { o: 31, f: 1, kind: 'DAT', t: '*dzięki, przeciwko, wbrew, ku*',
-    x: 'A few prepositions take the dative: *dzięki* (thanks to), *przeciw(ko)* (against), *wbrew* (contrary to), *ku* (towards — literary).' },
+    x: 'A few prepositions take the dative: *dzięki* (thanks to), *przeciw(ko)* (against), *wbrew* (contrary to), *ku* (towards; literary).' },
 });
 
 PL.rules('cases', 'INS', {
@@ -104,7 +104,7 @@ PL.rules('cases', 'INS', {
   'INS:place': { o: 13, f: 3, kind: 'INS', t: '*przed, za, nad, pod, między*: where?',
     x: 'For position these prepositions take the instrumental: *przed domem* (in front of), *za domem* (behind), *nad morzem* (above; at the seaside), *pod stołem* (under), *między* (between). With movement towards, *za / pod / nad / przed* take the accusative.' },
   'INS:byc': { o: 16, f: 3, kind: 'INS', t: '*być / zostać* + a noun: what someone is',
-    x: 'Saying what someone **is** — job, role, nationality — with *być* or *zostać* uses the instrumental: *Jestem studentem. Ona jest lekarką. Marek został ojcem.* (But *To jest Marek* — nominative after *to*.)' },
+    x: 'To say what someone **is** (job, role, nationality) with *być* or *zostać*, use the instrumental: *Jestem studentem. Ona jest lekarką. Marek został ojcem.* (But *To jest Marek*: nominative after *to*.)' },
   'INS:means': { o: 20, f: 2, kind: 'INS', t: 'By what means: autobusem, kartą',
     x: 'The tool or the means of transport, with no preposition, is in the instrumental: *jadę autobusem, piszę długopisem, płacę kartą*.' },
   'INS:verbs': { o: 23, f: 2, kind: 'INS', t: 'Verbs that take the instrumental',
@@ -396,7 +396,7 @@ PL.items('INS:place', [
   ['kino', 'Czekam na ciebie przed {kinem}.', 'I’m waiting for you in front of the cinema.'],
   ['drzwi', 'Ktoś stoi za {drzwiami}.', 'Someone’s standing behind the door.'],
   ['łóżko', 'Twoje buty są pod {łóżkiem}.', 'Your shoes are under the bed.'],
-  ['miasto', 'Mieszkamy za {miastem}.', 'We live just outside the town.', { n: '*za miastem* — literally “behind the town” — means out of town, in the countryside nearby.' }],
+  ['miasto', 'Mieszkamy za {miastem}.', 'We live just outside the town.', { n: '*za miastem*, literally “behind the town”, means out of town, in the countryside nearby.' }],
   ['góra', 'Nad {górami} latają ptaki.', 'Birds are flying over the mountains.'],
 ]);
 
@@ -494,7 +494,7 @@ PL.items('PRON:short', [
   ['on', 'Powiedz {mu}, że czekam.', 'Tell him I’m waiting.'],
   ['ty', 'Czy mogę {ci} pomóc?', 'Can I help you?'],
   ['ja', 'Możesz {mnie} odwieźć do domu?', 'Can you drive me home?'],
-  ['one', 'Dzieci? Widzę {je} w ogrodzie.', 'The kids? I can see them in the garden.', { n: '*dzieci* is the plural of neuter *dziecko*, so it is non-virile: “them” is *je*, not *ich* — even if they are all boys.' }],
+  ['one', 'Dzieci? Widzę {je} w ogrodzie.', 'The kids? I can see them in the garden.', { n: '*dzieci* is the plural of neuter *dziecko*, so it is non-virile: “them” is *je*, not *ich*, even if they are all boys.' }],
 ]);
 
 PL.items('PRON:n-forms', [
@@ -524,7 +524,7 @@ PL.items('ADJ:agree', [
   ['stary', 'Lubię {stare} filmy.', 'I like old films.'],
   ['ten', 'Znasz {tę} kobietę?', 'Do you know this woman?'],
   ['mój', 'To jest {moja} siostra.', 'This is my sister.'],
-  ['polski', 'Uczę się {polskiego}.', 'I’m learning Polish.', { n: 'Short for *uczę się (języka) polskiego* — the adjective takes the genitive of *język*.' }],
+  ['polski', 'Uczę się {polskiego}.', 'I’m learning Polish.', { n: 'Short for *uczę się (języka) polskiego*: the adjective takes the genitive of *język*.' }],
   ['duży', 'Mieszkam w {dużym} mieście.', 'I live in a big city.'],
   ['zimny', 'Poproszę {zimne} piwo.', 'A cold beer, please.'],
   ['ładny', 'Masz bardzo {ładną} sukienkę.', 'You have a very pretty dress.'],
@@ -544,7 +544,7 @@ PL.items('ADJ:virile', [
   ['szczęśliwy', 'Byliśmy bardzo {szczęśliwi}.', 'We were very happy.'],
   ['zmęczony', 'Dziewczyny są {zmęczone}.', 'The girls are tired.'],
   ['wysoki', 'Moi bracia są bardzo {wysocy}.', 'My brothers are very tall.'],
-  ['drogi', '{Drodzy} Państwo!', 'Ladies and gentlemen!', { c: 'VOC', n: 'An address, so strictly this is the vocative — for adjectives it looks exactly like the nominative.' }],
+  ['drogi', '{Drodzy} Państwo!', 'Ladies and gentlemen!', { c: 'VOC', n: 'An address, so strictly this is the vocative. For adjectives it looks exactly like the nominative.' }],
 ]);
 
 PL.items('PL:nom', [

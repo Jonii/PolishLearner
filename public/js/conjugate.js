@@ -49,38 +49,51 @@
     return /[yi]wać$/.test(ipf) && !rootVowel ? 'uje' : 'am';
   }
 
+  // zebrać but zbiorę, wezbrać but wzbiorę: the extra -e- goes where the root has a vowel.
+  const SHORT = { ze: 'z', ode: 'od', roze: 'roz', pode: 'pod', nade: 'nad', wez: 'wz' };
+
   const isVerb = w => PL.LEX[w] && PL.LEX[w].pos === 'verb';
 
   // The verb as prefix + known verb, or null.
   function onKnownBase(w, seg) {
     const first = seg ? seg.split('|')[0] : PL.PREFIX_SHAPES.map(p => `${p}-`).find(p => w.startsWith(p.slice(0, -1)) && isVerb(w.slice(p.length - 1)));
     if (!first || !/^[^-].*-$/.test(first)) return null;
-    const p = first.slice(0, -1);
-    return isVerb(w.slice(p.length)) ? [p, w.slice(p.length)] : null;
+    const p = first.slice(0, -1), base = w.slice(p.length);
+    if (!isVerb(base)) return null;
+    return [base === 'brać' && SHORT[p] ? `${p}/${SHORT[p]}` : p, base];
   }
 
   // Give every verb of every family a table, and every pair a shared meaning.
   function familyVerbs() {
-    PL.NESTS.forEach(n => n.m.forEach(([word, seg, m, , , extra]) => {
-      const w = bare(word), ipf = extra && extra.ipf && bare(extra.ipf);
-      if (/^to /.test(m) && !PL.LEX[w]) {
+    PL.NESTS.forEach(n => n.m.forEach(([word, seg, gloss, , , extra]) => {
+      const { ipf, pf, asp } = extra || {}, w = bare(word);
+      const m = w === word ? gloss : `(się) ${gloss}`;      // the lexicon lists verbs without their się
+      if (/^to /.test(gloss) && !PL.LEX[w]) {
         const from = onKnownBase(w, seg);
-        if (from) PL.verb(w, { from, m, asp: 'pf' });
+        if (from) PL.verb(w, { from, m, asp: asp || (pf ? 'impf' : 'pf') });
       }
-      if (!ipf) return;
-      if (!PL.LEX[ipf]) {
-        const from = onKnownBase(ipf);
-        PL.verb(ipf, Object.assign({ m: '', asp: 'impf' }, from ? { from } : regular(ipf, partnerClass(ipf, w))));
+      if (ipf) pair(bare(ipf), word, m, () => {
+        const from = onKnownBase(bare(ipf));
+        return Object.assign({ m: '', asp: 'impf' }, from ? { from } : regular(bare(ipf), partnerClass(bare(ipf), w)));
+      });
+      if (pf) {
+        if (!PL.LEX[bare(pf)]) PL.verb(bare(pf), { from: onKnownBase(bare(pf)), m, asp: 'pf' });
+        PL.LEX[w].ipfOf = pf;
       }
-      const I = PL.LEX[ipf];
-      I.ipfOf = I.ipfOf || word;
-      if (!I.m || /^\(impf/.test(I.m)) I.m = m;
     }));
     // Pairs written out in the lexicon only: "(impf. of …)".
     Object.values(PL.LEX).forEach(L => {
       const of = /^\(impf\. of (.+)\)$/.exec(L.m || '');
       if (of && PL.LEX[of[1]]) { L.ipfOf = of[1]; L.m = PL.LEX[of[1]].m; }
     });
+  }
+
+  // An imperfective partner: its table if it has none, and the meaning of the pair.
+  function pair(ipf, word, m, make) {
+    if (!PL.LEX[ipf]) PL.verb(ipf, make());
+    const I = PL.LEX[ipf];
+    I.ipfOf = I.ipfOf || word;
+    if (!I.m || /^\(impf/.test(I.m)) I.m = m;
   }
 
   Object.assign(PL, { regular, familyVerbs });

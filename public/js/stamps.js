@@ -69,7 +69,7 @@ const Stamps = (() => {
 
   // The picture in words.
   const SENSE = {
-    w: 'in', wy: 'out', przy: 'arriving', od: 'away, back', do: 'as far as', prze: 'through, across', z: 'together; down', roz: 'apart',
+    w: 'in', wy: 'out', przy: 'arriving', od: 'away, back', do: 'as far as', prze: 'through, across', z: 'together, down', roz: 'apart',
     za: 'behind', po: 'a little way', pod: 'under, up to', nad: 'over', na: 'onto', wz: 'up', o: 'around', u: 'away',
   };
 

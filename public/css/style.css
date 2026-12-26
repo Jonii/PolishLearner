@@ -323,6 +323,7 @@ abbr { text-decoration: none; }
 .matrix button { display: block; width: 100%; padding: 4px 4px; border: 0; border-radius: 4px; background: none; text-align: left; font-size: 13.5px; line-height: 1.22; hyphens: auto; }
 .matrix button.here { background: var(--ink); color: var(--glaze); }
 .drift { display: inline-flex; gap: 2px; margin-left: 5px; vertical-align: 2px; }
+.lead .drift { margin: 0; }
 .drift i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .75; }
 
 .dock {

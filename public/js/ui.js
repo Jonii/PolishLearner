@@ -104,8 +104,8 @@ const UI = (() => {
   function tense(t, verbs, mark) {
     const head = verbs.length > 1 ? [''].concat(verbs.map(L => link(L.lemma, lemmaWord(L)))) : null;
     if (t === 'imp') {
-      return table('verb', head, [['2sg', 'ty'], ['1pl', 'my (let’s)'], ['2pl', 'wy']]
-        .map(([p, w]) => `<tr><th scope="row">${w}</th>${verbs.map(L => cell(L, `imp.${p}`, mark)).join('')}</tr>`));
+      return table('verb', head, [['2sg', 'ty'], ['1pl', 'my'], ['2pl', 'wy']]
+        .map(([p, w]) => `<tr><th scope="row"><span lang="pl">${w}</span>${p === '1pl' ? ' <small>let’s</small>' : ''}</th>${verbs.map(L => cell(L, `imp.${p}`, mark)).join('')}</tr>`));
     }
     if (t === 'pres' || t === 'fut') {
       return table('verb', head, PL.PERSONS.map(p => `<tr>${who(p)}${verbs.map(L => cell(L, `${t}.${p}`, mark)).join('')}</tr>`));
@@ -170,6 +170,18 @@ const UI = (() => {
 
   /* ── Families, affixes, phrases ── */
 
+  // Where a meaning came from: what the parts add up to, then each step since. dostać: literally
+  // ‘get as far as’, then ‘reach’. The dots say how many steps there are to today’s meaning.
+  const way = m => (m.way.length ? `literally ${m.way.map(x => `‘${esc(x)}’`).join(', then ')}` : '');
+  const drift = m => (m.way.length ? `<span class="drift" role="img" aria-label="${m.way.length === 1 ? 'one step' : `${m.way.length} steps`} from the literal meaning">${'<i></i>'.repeat(m.way.length)}</span>` : '');
+
+  // A meaning with its dots, which never wrap onto a line of their own.
+  const drifted = (text, m) => {
+    if (!m.way.length) return esc(text);
+    const at = text.lastIndexOf(' ') + 1;
+    return `${esc(text.slice(0, at))}<span class="nowrap">${esc(text.slice(at))}${drift(m)}</span>`;
+  };
+
   // Words with their meanings; `now` marks the one the card is about.
   const words = (members, now) => `<table class="words"><tbody>${members.map(m => `<tr${m === now ? ' class="here"' : ''}><th scope="row">${link(m.w, member(m))}</th><td>${esc(PL.brief(m.m))}</td></tr>`).join('')}</tbody></table>`;
 
@@ -214,7 +226,7 @@ const UI = (() => {
 
   return {
     cap, nl, word, apart, comeApart, member, lemmaWord, link, wordHref, sentence, level, LEVELS,
-    paradigm, around, pattern, words, phrases, prefixes, affixes, examples, stampOfRule, ruleSense, toast,
+    paradigm, around, pattern, way, drift, drifted, words, phrases, prefixes, affixes, examples, stampOfRule, ruleSense, toast,
   };
 })();
 

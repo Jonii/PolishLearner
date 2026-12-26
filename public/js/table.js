@@ -41,7 +41,6 @@ const Table = (() => {
     return rows;
   }
 
-  const drift = m => (m.d ? `<span class="drift" role="img" aria-label="${m.d === 1 ? 'the meaning has moved' : 'the meaning has moved far'}">${'<i></i>'.repeat(m.d)}</span>` : '');
   const short = m => m.s || PL.gloss1(m.m);
 
   /* ── The whole table ── */
@@ -51,11 +50,11 @@ const Table = (() => {
     if (PL.NEST[id]) { familyPage(el, PL.NEST[id]); return; }
     const all = grid(), n = all.reduce((s, r) => s + Object.values(r.cells).flat().length, 0);
     const others = PL.NESTS.filter(x => !x.cue);
-    const roots = others.filter(x => !/^-|^[A-Z]\S* · |^prefix|^grammar|^X-|^przed-/.test(x.root)), kinds = others.filter(x => !roots.includes(x));
+    const roots = others.filter(x => x.kind !== 'pattern'), kinds = others.filter(x => x.kind === 'pattern');
     const chips = list => `<ul class="chips">${list.map(x => `<li><a href="#table/${x.id}"><span class="pl" lang="pl">${esc(x.root)}</span> <span class="soft">${esc(x.gloss)}</span></a></li>`).join('')}</ul>`;
     el.innerHTML = `
       <h1>The table</h1>
-      <p class="lead">${n} verbs from ${all.length} roots and 16 prefixes. You can work out the word in any square: it is the prefix and the verb. You cannot always work out the meaning, so that is what the squares show. <span class="nowrap">Dots <span class="drift"><i></i><i></i></span> count how far</span> a meaning has wandered from the sum of its parts.</p>
+      <p class="lead">${n} verbs from ${all.length} roots and 16 prefixes. You can work out the word in any square: it is the prefix and the verb. You cannot always work out the meaning, so that is what the squares show. A dot <span class="drift"><i></i></span> is one step away from the literal meaning.</p>
       <div class="phone-only">
         <h2>By prefix</h2>
         <ul class="stamp-list">${Stamps.ORDER.map(k => `<li><a href="#table/${k}">${Stamps.svg(k)}<b class="pfx pl" lang="pl">${PL.PREFIX_FAMILY[k][0]}-</b><span>${Stamps.SENSE[k]}</span></a></li>`).join('')}</ul>
@@ -64,7 +63,7 @@ const Table = (() => {
       <div class="matrix"><table>
         <thead><tr><td></td>${Stamps.ORDER.map(k => `<th scope="col"><a href="#table/${k}">${Stamps.svg(k)}<b class="pfx" lang="pl">${PL.PREFIX_FAMILY[k][0]}-</b><span>${Stamps.SENSE[k]}</span></a></th>`).join('')}</tr></thead>
         <tbody>${all.map(({ nest, cells }) => `<tr><th scope="row"><a href="#table/${nest.id}"><b lang="pl">${esc(nest.cue)}</b><span>${esc(nest.gloss)}</span></a></th>
-          ${Stamps.ORDER.map(k => `<td>${(cells[k] || []).map(m => `<button type="button" tabindex="-1" data-m="${nest.id}|${m.i}">${esc(short(m))}${drift(m)}</button>`).join('')}</td>`).join('')}</tr>`).join('')}</tbody>
+          ${Stamps.ORDER.map(k => `<td>${(cells[k] || []).map(m => `<button type="button" tabindex="-1" data-m="${nest.id}|${m.i}">${UI.drifted(short(m), m)}</button>`).join('')}</td>`).join('')}</tr>`).join('')}</tbody>
       </table></div>
       <div class="dock" id="dock" aria-live="polite"><p class="soft">Point at a square to see its word.</p></div>
       <h2>Families that start from a noun or an adjective</h2>${chips(roots)}
@@ -110,7 +109,7 @@ const Table = (() => {
     document.getElementById('dock').innerHTML = `
       ${key ? Stamps.svg(key) : ''}
       <div class="dock-word">${UI.apart(PL.parts(m.w, { nest: m.nest, member: m.i, lemma: m.w }))}</div>
-      <div class="dock-text"><p><b>${esc(m.m)}</b>${m.lit ? ` <span class="soft">literally ‘${esc(m.lit)}’</span>` : ''}</p>${m.how ? `<p>${md(m.how)}</p>` : ''}
+      <div class="dock-text"><p><b>${esc(m.m)}</b>${m.way.length ? ` <span class="soft">${UI.way(m)}</span>` : ''}</p>
         <p class="soft">${m.ipf ? `Ongoing or repeated: <span class="pl" lang="pl">${esc(m.ipf)}</span>. ` : ''}<a href="${UI.wordHref(m.w)}">All its forms</a></p></div>`;
   }
 
@@ -155,12 +154,13 @@ const Table = (() => {
     wire(el);
   }
 
-  // Dictionary entries: the word, what its parts add up to, what it means, and how it got there.
+  // Dictionary entries: the word, what it means, what its parts add up to, and how it got from there.
   function entries(list) {
     return `<ul class="entries">${list.map(m => {
-      const sum = PL.wordParts(m).filter(p => p.g && p.g !== 'to').map(p => `<span class="${p.r}">${esc(p.g)}</span>`);
-      return `<li><p class="head">${UI.link(m.w, UI.member(m))}${m.ipf ? `<span class="soft pl" lang="pl">, ${esc(m.ipf)}</span>` : ''}</p>
-        <div><p>${esc(m.m)}${drift(m)}</p>${sum.length > 1 || m.lit ? `<p class="sum">${m.lit ? `literally ‘${esc(m.lit)}’` : sum.join(' + ')}</p>` : ''}${m.how ? `<p class="how">${md(m.how)}</p>` : ''}${m.n && m.n !== m.how ? `<p class="how">${md(m.n)}</p>` : ''}</div></li>`;
+      const sum = PL.wordParts(m).filter(p => p.g && p.r !== 'end').map(p => `<span class="${p.r}">${esc(p.g)}</span>`);
+      const from = [sum.length > 1 ? sum.join(' + ') : '', UI.way(m)].filter(Boolean).join(', ');
+      return `<li><p class="head">${UI.link(m.w, UI.member(m))}${m.ipf || m.pf ? `<span class="soft pl" lang="pl">, ${esc(m.ipf || m.pf)}</span>` : ''}</p>
+        <div><p>${UI.drifted(m.m, m)}</p>${from ? `<p class="sum">${from}</p>` : ''}${m.n ? `<p class="how">${md(m.n)}</p>` : ''}</div></li>`;
     }).join('')}</ul>`;
   }
 

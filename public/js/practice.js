@@ -290,10 +290,15 @@ const Practice = (() => {
 
   const TABLE_IS = { phrases: 'the phrases of this kind', alternations: 'sounds that change', affixes: 'what each piece does', pattern: 'how words like it change' };
 
+  // Knowing that the prefix means "over again" here narrows it down without giving the word away.
+  // Not when the cue shows the prefix already (przepisać → przepis).
+  const prefixHelps = it => { const m = memberOf(it); return !!m && !!m.p && !it.ipf && it.type !== 'lemma' && (it.type !== 'build' || /^(PFX|ASP):/.test(it.rule)); };
+
   // The steps this card offers, smallest help first.
   function steps() {
     const { it, isNew } = cur, kind = tableKind(it);
     return [
+      prefixHelps(it) && ['prefix', 'Prefix', 'what it adds here'],
       !isNew && it.type !== 'why' && it.type !== 'stamp' && ['rule', 'Rule', 'what to look for'],
       kind && ['table', 'Table', TABLE_IS[kind]],
       (it.type === 'why' || it.type === 'sense') && ['tr', 'Translation', 'what the sentence says'],
@@ -307,6 +312,7 @@ const Practice = (() => {
     const left = steps().filter(([id]) => !used[id]);
     const pinnable = used.table && tableKind(it) === 'pattern';
     $('help').innerHTML = `
+      ${used.prefix ? `<section><h2>What the prefix adds here</h2><p><b class="pfx">${esc(memberOf(it).p)}</b></p></section>` : ''}
       ${used.rule ? `<section><h2>${md(rule.t)}</h2><p>${md(rule.x)}</p></section>` : ''}
       ${used.table ? `<section class="hint-table">${tableHTML(it)}${pinnable ? `<label class="pin"><input type="checkbox" id="pin"${SRS.state.prefs.table ? ' checked' : ''}> Keep tables like this open</label>` : ''}</section>` : ''}
       <ul class="ladder">${left.map(([id, name, what]) => `<li><button type="button" data-step="${id}"><b>${name}</b> <span>${what}</span></button></li>`).join('')}</ul>`;
@@ -338,7 +344,7 @@ const Practice = (() => {
   function resultOf() {
     if (cur.shown || cur.misses) return 'wrong';
     if (cur.used.choices) return 'choice';
-    return cur.used.rule || cur.used.table || cur.used.tr ? 'hint' : 'clean';
+    return Object.keys(cur.used).length ? 'hint' : 'clean';
   }
 
   function finish() {
@@ -386,7 +392,7 @@ const Practice = (() => {
     const lines = [];
     if (m) {
       const from = it.ipf ? m.w : m.from;
-      const bits = [m.lit && `literally ‘${esc(m.lit)}’`, from && `from ${UI.link(from)}${from !== it.cue && !it.ipf ? `, ${esc(PL.brief(m.fm || PL.meaningOf(from, PL.NEST[m.nest])))}` : ''}`].filter(Boolean);
+      const bits = [UI.way(m), from && `from ${UI.link(from)}${from !== it.cue && !it.ipf ? `, ${esc(PL.brief(m.fm || PL.meaningOf(from, PL.NEST[m.nest])))}` : ''}`].filter(Boolean);
       // In a sentence the translation shows one meaning; the word has others.
       const whole = it.type === 'cloze' || (it.type === 'decode' && it.ctx) ? `${UI.link(m.w)}: ${esc(m.m)}.` : '';
       lines.push(`<p>${whole} <span class="soft">${UI.cap(bits.join(', '))}${bits.length ? '.' : ''}</span></p>`);

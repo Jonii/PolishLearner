@@ -107,7 +107,7 @@ const Apart = (() => {
     if (r.kind === 'prefixed') return `<p>Not in my dictionary, but it is ${UI.link(r.base)}, ${esc(PL.brief(PL.LEX[r.base].m))}, with <span class="pfx pl" lang="pl">${esc(r.prefix)}-</span>.</p>`;
     const mem = r.member || (PL.MEMBER[r.word] || PL.MEMBER[`${r.word} się`] || [])[0];
     const why = x.after && r.key ? `<p>After <span class="pl" lang="pl">${esc(x.after)}</span> comes the ${PL.CASE_NAME[r.key.split('.').pop()]} here.</p>` : '';
-    return `<p>${label(r)}.</p>${why}${mem && mem.how ? `<p>${md(mem.how)}</p>` : mem && mem.lit ? `<p>Literally ‘${esc(mem.lit)}’.</p>` : ''}
+    return `<p>${label(r)}.</p>${why}${mem && mem.way.length ? `<p>${UI.cap(UI.way(mem))}.</p>` : ''}
       ${r.word && r.kind !== 'prep' && r.kind !== 'little' ? `<p><a href="${UI.wordHref(r.word)}">Everything about <span lang="pl">${esc(r.word)}</span></a></p>` : ''}`;
   }
 
@@ -122,11 +122,12 @@ const Apart = (() => {
       el.innerHTML = `<p class="up-link"><a href="#apart">Take apart</a></p><h1 lang="pl">${esc(w)}</h1><p class="lead">There is no page for this word yet.</p>`;
       return;
     }
-    const twin = L && PL.NESTS.flatMap(n => n.members).find(m => m.ipf && bare(m.ipf) === L.lemma);
+    const twin = L && PL.NESTS.flatMap(n => n.members).find(m => [m.ipf, m.pf].some(x => x && bare(x) === L.lemma));
     const family = mem || twin, nest = family && PL.NEST[family.nest];
     const name = mem ? mem.w : L.lemma;
     const parts = PL.parts(name, mem ? { nest: mem.nest, member: mem.i, lemma: mem.w } : { lemma: L.lemma });
-    const m = (L && !/^\(impf/.test(L.m || '') && (!mem || L.m.length >= mem.m.length) && L.m) || (mem && mem.m) || (twin && `${twin.m} (ongoing, or again and again)`) || '';
+    // The lexicon's meaning where it says more. "(się) …" and "(impf. of …)" are notes for a verb listed without its family.
+    const m = (L && !/^\((impf|się)/.test(L.m || '') && (!mem || L.m.length >= mem.m.length) && L.m) || (mem && mem.m) || (twin && `${twin.m} (ongoing, or again and again)`) || '';
     const near = nest ? nest.members.filter(x => x !== mem) : [];
     const sentences = [...new Map(PL.ITEMS.filter(it => it.type === 'cloze' && (it.lemma === name || (L && it.lemma === L.lemma) || (mem && it.nest === mem.nest && it.member === mem.i))).map(it => [it.pre + it.a + it.post, it])).values()].slice(0, 6);
     el.innerHTML = `
@@ -134,7 +135,7 @@ const Apart = (() => {
       <h1 class="big-word">${UI.apart(parts)}</h1>
       <p class="lead">${esc(m)}</p>
       <p class="soft">${facts(L, mem, twin).join('. ')}${Speech.available ? ` <button class="quiet" type="button" id="hear">Listen</button>` : ''}</p>
-      ${family && family.lit ? `<p class="text">Literally ‘${esc(family.lit)}’.</p>` : ''}${family && family.how ? `<p class="text">${md(family.how)}</p>` : ''}${family && family.n ? `<p class="text">${md(family.n)}</p>` : ''}${L && L.note ? `<p class="text">${md(L.note)}</p>` : ''}
+      ${family && family.way.length ? `<p class="text">${UI.cap(UI.way(family))}.</p>` : ''}${family && family.n ? `<p class="text">${md(family.n)}</p>` : ''}${L && L.note ? `<p class="text">${md(L.note)}</p>` : ''}
       ${L ? `<section class="sense"><h2>All its forms</h2>${UI.paradigm(L)}</section>` : ''}
       ${sentences.length ? `<section class="sense"><h2>In sentences</h2><ul class="examples">${sentences.map(it => `<li><span class="pl" lang="pl">${UI.sentence(it, UI.word(PL.cardParts(it)))}</span> <span class="soft">${esc(it.tr)}</span></li>`).join('')}</ul></section>` : ''}
       ${near.length ? `<section class="sense"><h2>Relatives</h2>${UI.words(near.slice(0, 12))}<p><a href="#table/${nest.id}">The whole family of <span class="pl" lang="pl">${esc(nest.root)}</span></a></p></section>` : ''}`;
@@ -149,7 +150,7 @@ const Apart = (() => {
       if (L.pos === 'adj') out.push('Adjective');
       if (L.pos === 'pron') out.push('Pronoun');
       if (L.pos === 'verb') {
-        const pair = L.pair || (mem && mem.ipf && bare(mem.ipf)) || (twin && bare(twin.w));
+        const pair = L.pair || (mem && (mem.ipf || mem.pf)) || (twin && twin.w);
         out.push(L.asp === 'pf' ? 'Perfective: the thing gets done' : 'Imperfective: ongoing, or again and again');
         if (pair) out.push(`${L.asp === 'pf' ? 'For ongoing or repeated' : 'For once and done'}: ${UI.link(pair)}`);
       }

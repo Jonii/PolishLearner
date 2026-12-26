@@ -15,7 +15,7 @@
 
    Depends on: PL (core.js); uses PL.keysOf / NEST / MEMBER at run
    time, i.e. after PL.compile().
-   Adds to PL: parts(), wordParts(), segParts(), gloss1(), stampOf(), PREFIX_FAMILY
+   Adds to PL: parts(), wordParts(), segParts(), gloss1(), stampOf(), prefixAt(), PREFIX_FAMILY
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -128,10 +128,10 @@
 
   /* ── Prefixes ── */
 
-  const PREFIXES = ['przed', 'przeciw', 'współ', 'prze', 'przy', 'roze', 'pode', 'nade', 'arcy', 'roz', 'pod', 'nad', 'ode', 'obe', 'wze', 'bez', 'pro', 'pra', 'wes', 'nie',
+  const PREFIXES = ['przed', 'przeciw', 'współ', 'prze', 'przy', 'roze', 'pode', 'nade', 'arcy', 'roz', 'pod', 'nad', 'ode', 'obe', 'wze', 'wez', 'bez', 'pro', 'pra', 'wes', 'nie',
     'wy', 'we', 'wz', 'ws', 'od', 'ob', 'do', 'za', 'ze', 'na', 'po', 'pó', 'w', 'z', 's', 'ś', 'o', 'u'];
 
-  // The family row of a word — or, for an imperfective partner, of its perfective twin.
+  // The family row of a word, or, for an aspect partner without a row, of its twin.
   let twins = null;
   function memberOf(lemma) {
     const w = bare(lemma);
@@ -139,7 +139,7 @@
     if (own) return own[0];
     if (!twins && PL.MEMBER && Object.keys(PL.MEMBER).length) {
       twins = {};
-      PL.NESTS.forEach(n => n.members.forEach(m => { if (m.ipf) twins[bare(m.ipf)] = twins[bare(m.ipf)] || m; }));
+      PL.NESTS.forEach(n => n.members.forEach(m => [m.ipf, m.pf].filter(Boolean).forEach(x => { twins[bare(x)] = twins[bare(x)] || m; })));
     }
     return (twins && twins[w]) || null;
   }
@@ -170,7 +170,7 @@
   const PREFIX_FAMILY = {
     w: ['w', 'we'], wy: ['wy'], przy: ['przy'], od: ['od', 'ode'], do: ['do'], prze: ['prze'], z: ['z', 's', 'ś', 'ze'],
     roz: ['roz', 'roze'], za: ['za'], po: ['po', 'pó'], pod: ['pod', 'pode'], nad: ['nad', 'nade'], na: ['na'],
-    wz: ['wz', 'ws', 'wze', 'wes'], o: ['o', 'ob', 'obe'], u: ['u'], przed: ['przed'],
+    wz: ['wz', 'ws', 'wze', 'wes', 'wez'], o: ['o', 'ob', 'obe'], u: ['u'], przed: ['przed'],
   };
 
   // Which prefix is this shape? 'ode-' → 'od'. In wstać the w- is a worn-down wz-, as its rule says.
@@ -187,7 +187,7 @@
       ze: ['ze', 'z', 's', 'ś'], z: ['ze', 'z', 's', 'ś'], s: ['ze', 's', 'z', 'ś'], ś: ['ze', 'ś', 's', 'z'],
       we: ['we', 'w'], w: ['we', 'w'], ode: ['ode', 'od'], od: ['ode', 'od'], roze: ['roze', 'roz'], roz: ['roze', 'roz'],
       pode: ['pode', 'pod'], pod: ['pode', 'pod'], nade: ['nade', 'nad'], nad: ['nade', 'nad'],
-      obe: ['obe', 'ob', 'o'], ob: ['obe', 'ob', 'o'], wze: ['wze', 'wz', 'ws', 'wes'], wz: ['wze', 'wz', 'ws', 'wes'], ws: ['wze', 'ws', 'wz'],
+      obe: ['obe', 'ob', 'o'], ob: ['obe', 'ob', 'o'], wze: ['wze', 'wz', 'ws', 'wes'], wz: ['wze', 'wz', 'ws', 'wes', 'wez'], wez: ['wez', 'wz'], ws: ['wze', 'ws', 'wz'],
       pó: ['pó', 'po'],
     }[p];
     // The dictionary's own shape first, then the longer ones.
@@ -249,12 +249,34 @@
 
   /* ── Family words (from their segmentation) ── */
 
+  // Which piece of a family word its `p` (the prefix's job here) belongs to: the prefix its rule
+  // is about (s|PRZE|da|ć), else the first one.
+  function prefixAt(mem) {
+    const raw = mem.seg.split('|'), k = /^PFX:(\w+)$/.exec((mem.rules && mem.rules[0]) || '');
+    const is = raw.map(p => /^[^-].*-$/.test(p));
+    const own = k ? raw.findIndex((p, i) => is[i] && stampOf(p, mem.rules[0]) === k[1]) : -1;
+    return own >= 0 ? own : is.indexOf(true);
+  }
+
+  // What a prefix or suffix says: by its shape, or by the rule the word belongs to (-ka is "little"
+  // in rączka, "woman" in studentka).
+  const affixGloss = (id, mem) => (id in PL.AFFIX ? PL.AFFIX[id] : (id.startsWith('-') && mem && PL.AFFIX[mem.rules[0]]) || '');
+
+  // What the root says: from the family's list, or from the word this one is built on (kwiac|iarnia ← kwiat, flower).
+  function rootSense(id, nest, mem, alone) {
+    if (nest && nest.roots && nest.roots[id]) return nest.roots[id];
+    if (nest && nest.root.replace(/-/g, '') === id) return gloss1(nest.gloss);
+    if (!mem || !alone) return '';
+    return gloss1(mem.fm || (mem.from ? PL.meaningOf(mem.from, nest) : mem.m));
+  }
+
   const SOFT = { ć: 'c', ś: 's', ń: 'n', ź: 'z' };
 
   // 'czyść|-ić' → parts with the real spelling (czyśc + ić). Role of the last piece of a verb: "to".
   function segParts(seg, nest, mem) {
     const raw = seg.split('|');
     const own = mem && mem.gl ? mem.gl : null;
+    const alone = raw.filter(p => !/^-|-$|^się$/.test(p.trim())).length === 1;   // compounds list their roots by hand
     const list = raw.map((p, i) => {
       let r = 'root', t = p.trim();
       if (t.length > 2 && t.startsWith('-') && t.endsWith('-')) { r = 'link'; t = t.slice(1, -1); }
@@ -263,18 +285,20 @@
       const id = p.trim();
       let g = own ? (own[i] || '') : '';
       if (!own) {
-        if (r === 'root') g = (nest && nest.roots && nest.roots[id]) || (nest && nest.root.replace(/-/g, '') === id ? gloss1(nest.gloss) : '') || PL.AFFIX[id] || '';
-        else g = PL.AFFIX[id] || '';
+        if (r === 'root') g = rootSense(id, nest, mem, alone);
+        else if (r !== 'link') g = affixGloss(id, mem);
       }
+      if (r === 'pfx' && mem && mem.ps && i in mem.ps) g = mem.ps[i];
       if (r === 'sfx' && /^[aoeęyi]$/.test(t) && !(mem && mem.pos === 'adv')) { r = 'end'; if (!own) g = ''; }
       if (raw[i + 1] && /^-?i/.test(raw[i + 1]) && SOFT[t.slice(-1)]) t = t.slice(0, -1) + SOFT[t.slice(-1)];
       return { t, r, g };
     }).filter(p => p.t && p.t !== 'się');
     const last = list[list.length - 1];
-    // Verbs: -ć is the ending, the vowel before it belongs to the stem (pod|pisa|ć, prze|pis|ywa|ć).
+    // Verbs: -ć is the ending, the vowel before it belongs to the stem (pod|pisa|ć, prze|pis|ywa|ć),
+    // unless that vowel is what makes the verb (siw|ie|ć: grey, become, to).
     if (mem && mem.pos === 'v' && /[ćc]$/.test(last.t) && (last.t.length > 1 || last.r === 'sfx')) {
       const v = last.t.slice(0, -1), c = last.t.slice(-1);
-      if (last.r === 'sfx' && v.length <= 2 && list.length > 1) { list.pop(); list[list.length - 1].t += v; }
+      if (last.r === 'sfx' && !last.g && v.length <= 2 && list.length > 1) { list.pop(); list[list.length - 1].t += v; }
       else if (v) last.t = v;
       list.push({ t: c, r: 'end', g: 'to' });
       return list;
@@ -293,7 +317,7 @@
 
   // ctx: { lemma, key, nest, member, eg (what the case ending means in this sentence) }
   function parts(form, ctx = {}) {
-    if (/ się$/i.test(form)) return parts(form.slice(0, -4), ctx).concat({ t: form.slice(-4), r: 'root', g: '' });
+    if (/ się$/i.test(form)) return parts(form.slice(0, -4), ctx).concat({ t: form.slice(-4), r: 'root', g: 'self' });
     const L = ctx.lemma ? PL.LEX[bare(ctx.lemma)] || PL.LEX[ctx.lemma] : null;
     const nest = ctx.nest != null ? PL.NEST[ctx.nest] : null;
     let mem = nest && ctx.member != null ? nest.members[ctx.member] : null;
@@ -376,7 +400,7 @@
     const plain = pre.length ? stripKnown(B) : bare(B.lemma);
     const g = rootGloss(L, B, home, mem);
     const [t, person] = key.split('.');
-    const out = pre.map((p, i) => ({ t: p, r: 'pfx', g: prefixGloss(p, mem, i) }));
+    const out = pre.map((p, i) => ({ t: p, r: 'pfx', g: prefixGloss(p, mem, i, L) }));
     const stem = x => out.push(...stemParts(x, plain, g));
     const end = (x, eg) => out.push({ t: x, r: 'end', g: eg });
     const ends = x => rest.endsWith(x) && rest.length > x.length;
@@ -426,11 +450,12 @@
     return w;
   }
 
-  function prefixGloss(p, mem, i) {
-    if (mem && mem.gl) {
+  // L.pair without a family row: the prefix only makes it perfective (zapłacić, zatańczyć).
+  function prefixGloss(p, mem, i, L) {
+    if (mem) {
       const k = mem.seg.split('|').map((x, j) => [x, j]).filter(([x]) => /^[^-].*-$/.test(x))[i];
-      if (k) return mem.gl[k[1]] || '';
-    }
+      if (k && mem.ps && k[1] in mem.ps) return mem.ps[k[1]];
+    } else if (L.pair && L.asp === 'pf') return 'done';
     return PL.AFFIX[`${p.toLowerCase()}-`] || '';
   }
 
@@ -452,5 +477,5 @@
     return segParts(mem.seg, PL.NEST[mem.nest], mem);
   }
 
-  Object.assign(PL, { parts, wordParts, segParts, gloss1, stampOf, wordDistance: distance, PREFIX_FAMILY, PREFIX_SHAPES: PREFIXES });
+  Object.assign(PL, { parts, wordParts, segParts, gloss1, stampOf, prefixAt, wordDistance: distance, PREFIX_FAMILY, PREFIX_SHAPES: PREFIXES });
 })();

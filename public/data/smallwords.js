@@ -16,8 +16,8 @@
 
 PL.module('small', {
   t: 'Small words', pl: 'Słówka i zwroty',
-  blurb: 'Greetings, reactions, particles — the glue of conversation.',
-  intro: 'The little words that grammar books leave for later and real conversations use in every sentence: how to say hello and goodbye at the right level of politeness, how to react (*Szkoda! Trudno! No coś ty!*), and the particles that give a sentence its colour — *przecież, chyba, właśnie, dopiero*. Literal meanings are shown wherever they help: *Nie ma za co* is “there is nothing for (which to thank)”, *Smacznego* is “(I wish you) something tasty”.',
+  blurb: 'Greetings, reactions, particles: the glue of conversation.',
+  intro: 'The little words that grammar books leave for later and real conversations use in every sentence: how to say hello and goodbye at the right level of politeness, how to react (*Szkoda! Trudno! No coś ty!*), and the particles that give a sentence its colour (*przecież, chyba, właśnie, dopiero*). Literal meanings are shown wherever they help: *Nie ma za co* is “there is nothing for (which to thank)”, *Smacznego* is “(I wish you) something tasty”.',
 });
 
 PL.groups('small', [
@@ -25,40 +25,40 @@ PL.groups('small', [
   { id: 'POLITE', t: 'Politeness', pl: 'zwroty grzecznościowe' },
   { id: 'ANSWER', t: 'Yes, no, maybe', pl: 'tak, nie, może' },
   { id: 'REACT', t: 'Reactions', pl: 'reakcje' },
-  { id: 'PARTICLE', t: 'Particles', pl: 'partykuły', intro: 'Short words that change the colour of a sentence. They are best learned in sentences — always check the translation.' },
+  { id: 'PARTICLE', t: 'Particles', pl: 'partykuły', intro: 'Short words that change the colour of a sentence. They are best learned in sentences, so always check the translation.' },
   { id: 'LINK', t: 'Linking words', pl: 'spójniki i wtrącenia' },
   { id: 'ASK', t: 'Asking and checking', pl: 'pytania' },
   { id: 'WISH', t: 'Wishes and occasions', pl: 'życzenia' },
   { id: 'PLACES', t: 'In shops, cafés, on the phone', pl: 'w sklepie, w kawiarni, przez telefon' },
   { id: 'FEEL', t: 'How you feel: …mi', pl: 'odczucia' },
-  { id: 'CASUAL', t: 'Casual Polish', pl: 'potocznie', intro: 'What friends say. Fine among friends — too casual for the office or older strangers.' },
+  { id: 'CASUAL', t: 'Casual Polish', pl: 'potocznie', intro: 'What friends say. Fine among friends, too casual for the office or older strangers.' },
 ]);
 
 /* ══ Rules ══ */
 
 PL.rules('small', 'MEET', {
   'SW:greet': { o: 1, f: 3, t: 'Hello and goodbye',
-    x: 'Formal: *Dzień dobry* (until evening), *Dobry wieczór*, *Do widzenia*. With friends: *Cześć* (both hi and bye), *Hej*, *Na razie*, *Pa!* Polish greets with the same phrase back: *— Dzień dobry! — Dzień dobry!*' },
+    x: 'Formal: *Dzień dobry* (until evening), *Dobry wieczór*, *Do widzenia*. With friends: *Cześć* (both hi and bye), *Hej*, *Na razie*, *Pa!* Polish greets with the same phrase back: *Dzień dobry!* is answered with *Dzień dobry!*' },
 });
 PL.rules('small', 'POLITE', {
   'SW:polite': { o: 2, f: 3, t: 'Please, thank you, sorry',
-    x: '*Proszę* does three jobs: please, here you are, and pardon? *Dziękuję* — thank you; the answer is *Nie ma za co* or *Proszę bardzo*. *Przepraszam* — sorry / excuse me; the answer is *Nic nie szkodzi*.' },
+    x: '*Proszę* does three jobs: please, here you are, and pardon? *Dziękuję* is thank you, and the answer is *Nie ma za co* or *Proszę bardzo*. *Przepraszam* is sorry or excuse me, and the answer is *Nic nie szkodzi*.' },
 });
 PL.rules('small', 'ANSWER', {
   'SW:yes': { o: 3, f: 3, t: 'Yes, sure, agreed',
     x: '*Tak* is yes, but in speech you will hear *no* just as often (it means “yeah”). Stronger: *Jasne! Oczywiście! Pewnie!* Accepting an invitation: *Chętnie!* (I’d love to). Agreeing: *Zgoda!* (Deal!), *Masz rację* (you’re right).' },
   'SW:no': { o: 4, f: 3, t: 'No, not really, no way',
-    x: '*Nie* — no. Softer: *Raczej nie* (probably not), *Chyba nie* (I don’t think so), *Niestety* (unfortunately). Stronger: *Wcale nie!* (not at all), *Ależ skąd!* (of course not!), *Nie ma mowy!* (no way!).' },
+    x: 'Plain *nie* is no. Softer: *Raczej nie* (probably not), *Chyba nie* (I don’t think so), *Niestety* (unfortunately). Stronger: *Wcale nie!* (not at all), *Ależ skąd!* (of course not!), *Nie ma mowy!* (no way!).' },
 });
 PL.rules('small', 'REACT', {
   'SW:react': { o: 5, f: 3, t: 'Reacting: Naprawdę? Szkoda! Trudno!',
-    x: 'Surprise: *Naprawdę? Serio? No coś ty!* Sympathy: *Szkoda!* (what a pity). Resignation: *Trudno* (oh well — it can’t be helped). Joy: *Super! Świetnie! Brawo!* And the very Polish shrug: *Zależy* (it depends).' },
+    x: 'Surprise: *Naprawdę? Serio? No coś ty!* Sympathy: *Szkoda!* (what a pity). Resignation: *Trudno* (oh well, it can’t be helped). Joy: *Super! Świetnie! Brawo!* And the very Polish shrug: *Zależy* (it depends).' },
 });
 PL.rules('small', 'PARTICLE', {
   'SW:particles': { o: 6, f: 3, t: '*chyba, przecież, właśnie, nawet, aż…*',
     x: '*chyba* = I guess, probably · *przecież* = but (obviously), after all · *właśnie* = exactly; just now · *nawet* = even · *aż* = as much as (more than expected) · *tylko* = only · *też* = too · *podobno* = apparently · *raczej* = rather, probably · *przynajmniej* = at least.' },
   'SW:when': { o: 9, f: 3, t: 'Time words: już, jeszcze, dopiero, zaraz',
-    x: '*już* = already, now (*już idę* — I’m coming) · *jeszcze* = still, yet, more (*jeszcze nie* — not yet) · *dopiero* = only just; not until (*dopiero jutro* — not until tomorrow) · *zaraz* = in a moment · *od razu* = straight away · *wreszcie* = at last · *kiedyś* = once; some day.' },
+    x: '*już* = already, now (*już idę* = I’m coming) · *jeszcze* = still, yet, more (*jeszcze nie* = not yet) · *dopiero* = only just; not until (*dopiero jutro* = not until tomorrow) · *zaraz* = in a moment · *od razu* = straight away · *wreszcie* = at last · *kiedyś* = once; some day.' },
 });
 PL.rules('small', 'LINK', {
   'SW:link': { o: 10, f: 2, t: 'Linking words: więc, bo, czyli, jednak…',
@@ -76,11 +76,11 @@ PL.rules('small', 'PLACES', {
   'SW:shop': { o: 11, f: 3, t: 'In a shop or café',
     x: 'Ask with *Poproszę…* + accusative: *Poproszę kawę*. You will hear *Coś jeszcze?* (anything else?), *Na miejscu czy na wynos?* (eat in or take away?), *Kartą czy gotówką?* (card or cash?). You might answer *To wszystko* (that’s all) or *Reszty nie trzeba* (keep the change).' },
   'SW:phone': { o: 12, f: 2, t: 'On the phone and in messages',
-    x: 'Answering: *Halo?* or *Słucham?* Asking who it is: *Kto mówi?* Wrong number: *Pomyłka*. Ending: *Do usłyszenia!* (“until hearing”) — in writing: *Pozdrawiam* (best regards); in speech and messages alike: *Daj znać* (let me know), *Odezwę się* (I’ll be in touch).' },
+    x: 'Answering: *Halo?* or *Słucham?* Asking who it is: *Kto mówi?* Wrong number: *Pomyłka*. Ending: *Do usłyszenia!* (“until hearing”). In writing: *Pozdrawiam* (best regards). In speech and messages alike: *Daj znać* (let me know), *Odezwę się* (I’ll be in touch).' },
 });
 PL.rules('small', 'FEEL', {
   'SW:feel': { o: 13, f: 3, t: 'Feelings with *mi*: zimno mi, przykro mi',
-    x: 'Polish says how you feel with the person in the dative: *Zimno mi* (I’m cold — “it’s cold to me”), *Przykro mi* (I’m sorry), *Wszystko mi jedno* (I don’t mind), *Nie chce mi się* (I can’t be bothered), *Głupio mi* (I feel awkward), *Brakuje mi ciebie* (I miss you).' },
+    x: 'Polish says how you feel with the person in the dative: *Zimno mi* (I’m cold, “it’s cold to me”), *Przykro mi* (I’m sorry), *Wszystko mi jedno* (I don’t mind), *Nie chce mi się* (I can’t be bothered), *Głupio mi* (I feel awkward), *Brakuje mi ciebie* (I miss you).' },
 });
 PL.rules('small', 'CASUAL', {
   'SW:casual': { o: 14, f: 2, t: 'Casual: spoko, luz, siema, masakra',
@@ -91,28 +91,28 @@ PL.rules('small', 'CASUAL', {
 
 PL.phrases('SW:greet', [
   ['Dzień dobry', 'Good morning / good afternoon (formal hello)', { lit: 'good day', use: 'Used until evening, to anyone you would call *pan / pani*, and when entering a shop.', say: 'You walk into a small shop in the morning. You say:' }],
-  ['Dobry wieczór', 'Good evening', { lit: 'good evening', use: 'A greeting on arrival — not a goodbye.', say: 'You walk into a restaurant at 8 pm. You greet the waiter:' }],
-  ['Cześć', 'Hi; bye (informal)', { lit: 'honour', use: 'With friends and anyone you call *ty* — both for hello and goodbye.', say: 'You meet a friend in the street. You say hi:', alt: ['Hej', 'Siema', 'Hejka', 'Siemka'] }],
+  ['Dobry wieczór', 'Good evening', { lit: 'good evening', use: 'A greeting on arrival, not a goodbye.', say: 'You walk into a restaurant at 8 pm. You greet the waiter:' }],
+  ['Cześć', 'Hi; bye (informal)', { lit: 'honour', use: 'With friends and anyone you call *ty*, both for hello and goodbye.', say: 'You meet a friend in the street. You say hi:', alt: ['Hej', 'Siema', 'Hejka', 'Siemka'] }],
   ['Hej', 'Hey, hi', { use: 'Casual, very common among younger people and in messages.' }],
   ['Do widzenia', 'Goodbye (formal)', { lit: 'until seeing', use: 'The formal goodbye: leaving a shop, an office, a doctor.', say: 'You leave the doctor’s surgery. You say:', alt: ['Dziękuję, do widzenia', 'Do widzenia, dziękuję'] }],
   ['Do zobaczenia', 'See you (later)', { lit: 'until seeing', use: 'Neutral; when you expect to meet again.' }],
   ['Na razie', 'Bye for now', { lit: 'for the time being', use: 'Casual goodbye. Inside a sentence it means “for now, so far”: *na razie wszystko dobrze* (so far so good).' }],
   ['Do jutra', 'See you tomorrow', { lit: 'until tomorrow' }],
   ['Pa!', 'Bye! (casual, affectionate)', { use: 'Often doubled: *Pa pa!* Used with family and friends.' }],
-  ['Dobranoc', 'Good night', { lit: 'good night', use: 'Only when going to bed or very late — not a greeting.', say: 'Your child is going to bed. You say:', alt: ['Śpij dobrze', 'Dobranoc, śpij dobrze', 'Kolorowych snów'] }],
-  ['Witam', 'Welcome; hello (from a host)', { lit: 'I welcome', use: 'Properly said by a host to guests. Very common at the start of e-mails, but many Poles find it presumptuous from a stranger — open a formal e-mail with *Dzień dobry*. *Witaj!* = welcome! / hello!' }],
+  ['Dobranoc', 'Good night', { lit: 'good night', use: 'Only when going to bed or very late. Not a greeting.', say: 'Your child is going to bed. You say:', alt: ['Śpij dobrze', 'Dobranoc, śpij dobrze', 'Kolorowych snów'] }],
+  ['Witam', 'Welcome; hello (from a host)', { lit: 'I welcome', use: 'Properly said by a host to guests. Very common at the start of e-mails, but many Poles find it presumptuous from a stranger, so open a formal e-mail with *Dzień dobry*. *Witaj!* = welcome! / hello!' }],
 ]);
 
 PL.phrases('SW:polite', [
   ['Proszę', 'Please; here you are; pardon?', { lit: 'I ask', use: 'Three jobs in one word: asking for something, handing something over, and asking someone to repeat.' }],
-  ['Dziękuję', 'Thank you', { lit: 'I thank', use: 'Said alone in answer to an offer (*Jeszcze kawy?*) it is often taken as “no, thank you” — unlike Finnish *kiitos*. To accept: *Tak, poproszę* or *Chętnie*.', say: 'Someone holds the door for you. You say:', alt: ['Dzięki', 'Dziękuję bardzo', 'Bardzo dziękuję'] }],
+  ['Dziękuję', 'Thank you', { lit: 'I thank', use: 'Said alone in answer to an offer (*Jeszcze kawy?*) it is often taken as “no, thank you”, unlike Finnish *kiitos*. To accept: *Tak, poproszę* or *Chętnie*.', say: 'Someone holds the door for you. You say:', alt: ['Dzięki', 'Dziękuję bardzo', 'Bardzo dziękuję'] }],
   ['Dzięki', 'Thanks (casual)', { lit: 'thanks (plural noun)' }],
   ['Nie ma za co', 'You’re welcome; don’t mention it', { lit: 'there’s nothing for which (to thank)', use: 'The standard reply to *dziękuję*.', say: 'Someone thanks you for your help. You answer:', alt: ['Proszę bardzo', 'Proszę', 'Nie ma sprawy', 'Drobiazg', 'Spoko'] }],
   ['Proszę bardzo', 'You’re welcome; here you are; go ahead', { lit: 'I ask very much' }],
   ['Przepraszam', 'Excuse me; sorry (apologising)', { lit: 'I apologise', use: 'Also to get past someone or to get attention: *Przepraszam, gdzie jest dworzec?*', say: 'You need to get past someone on a crowded tram. You say:', alt: ['Przepraszam, wysiadam', 'Przepraszam bardzo'] }],
   ['Nic nie szkodzi', 'Never mind; no harm done', { lit: 'nothing harms', use: 'The reply to *przepraszam*.' }],
   ['Bardzo mi miło', 'Nice to meet you', { lit: '(it is) very nice to me' }],
-  ['Mnie również', 'Likewise (= nice to meet you too)', { lit: 'to me also', use: 'The answer to *Bardzo mi miło* / *Miło mi* — *mnie* matches the *mi*. After *Lubię jazz*, “me too” is *Ja też*.' }],
+  ['Mnie również', 'Likewise (= nice to meet you too)', { lit: 'to me also', use: 'The answer to *Bardzo mi miło* or *Miło mi*: *mnie* matches the *mi*. After *Lubię jazz*, “me too” is *Ja też*.' }],
   ['Z przyjemnością', 'With pleasure; gladly', { lit: 'with pleasure' }],
   ['Nie trzeba', 'There’s no need; it’s not necessary', { lit: 'it is not needed', use: '*Dziękuję, nie trzeba* = no thanks (e.g. to a bag or a receipt).' }],
 ]);
@@ -128,7 +128,7 @@ PL.phrases('SW:yes', [
   ['W porządku', 'All right; fine', { lit: 'in order' }],
   ['Masz rację', 'You’re right', { lit: 'you have reason' }],
   ['Zgadza się', 'That’s right; correct', { lit: 'it tallies' }],
-  ['Owszem', 'Yes, actually; indeed', { use: 'A bookish, emphatic “yes” — usually contradicting an expected “no” (*— Nie byłeś tam? — Owszem, byłem.*) or conceding (*Owszem, ale…* = true, but…).' }],
+  ['Owszem', 'Yes, actually; indeed', { use: 'A bookish, emphatic “yes”, usually contradicting an expected “no” (*Nie byłeś tam?* You weren’t there? *Owszem, byłem.* Yes, I was) or conceding (*Owszem, ale…* = true, but…).' }],
 ]);
 
 PL.phrases('SW:no', [
@@ -136,12 +136,12 @@ PL.phrases('SW:no', [
   ['Nie, dziękuję', 'No, thank you'],
   ['Raczej nie', 'Probably not; not really', { lit: 'rather not', use: '*raczej* = “more likely”, not “prefer”: “I’d rather not” is *Wolałbym nie* (a woman: *Wolałabym nie*).' }],
   ['Chyba nie', 'I don’t think so', { lit: 'probably not' }],
-  ['Wcale nie', 'Not at all (= no, not so)', { lit: 'not at all', use: 'Contradicts: *— Jesteś zmęczony? — Wcale nie!* Not a reply to thanks — that is *Nie ma za co*.' }],
+  ['Wcale nie', 'Not at all (= no, not so)', { lit: 'not at all', use: 'Contradicts: *Jesteś zmęczony? Wcale nie!* (Are you tired? Not at all!) Not a reply to thanks: that is *Nie ma za co*.' }],
   ['Ależ skąd!', 'Not at all! Of course not!', { lit: 'but from where!' }],
   ['Nie ma mowy!', 'No way! Out of the question!', { lit: 'there is no talk (of it)' }],
   ['Niekoniecznie', 'Not necessarily'],
   ['Wątpię', 'I doubt it', { lit: 'I doubt' }],
-  ['Niestety', 'Unfortunately', { use: 'People joke *stety czy niestety* (for better or worse) — as if there were a word *stety*.', say: 'You have to say “unfortunately” (before saying you can’t come):' }],
+  ['Niestety', 'Unfortunately', { use: 'People joke *stety czy niestety* (for better or worse), as if there were a word *stety*.', say: 'You have to say “unfortunately” (before saying you can’t come):' }],
 ]);
 
 PL.phrases('SW:react', [
@@ -149,11 +149,11 @@ PL.phrases('SW:react', [
   ['Serio?', 'Seriously?'],
   ['Niemożliwe!', 'That’s impossible! No way! (disbelief)', { lit: 'impossible!' }],
   ['Szkoda', 'What a pity; (it’s) a shame', { lit: 'damage, loss', say: 'Your friend can’t come to your party. You say “What a pity!”:', alt: ['Jaka szkoda'] }],
-  ['Trudno', 'Oh well; it can’t be helped', { lit: '(it is) hard', use: 'Accepting something you can’t change — your own or a shared problem. Said about someone else’s bad luck it sounds like “tough luck”.' }],
+  ['Trudno', 'Oh well; it can’t be helped', { lit: '(it is) hard', use: 'Accepting something you can’t change, your own or a shared problem. Said about someone else’s bad luck it sounds like “tough luck”.' }],
   ['Świetnie!', 'Great! Excellent!', { lit: 'brilliantly' }],
   ['Brawo!', 'Well done! Bravo!'],
   ['Nareszcie!', 'At last! Finally!'],
-  ['O rany!', 'Oh my! Gosh!', { lit: 'oh, wounds!', use: 'From an old oath by Christ’s wounds — now completely harmless.' }],
+  ['O rany!', 'Oh my! Gosh!', { lit: 'oh, wounds!', use: 'From an old oath by Christ’s wounds. Now completely harmless.' }],
   ['No coś ty!', 'Come on, no way! (surprise); of course not!', { lit: 'well, what (are) you!' }],
   ['Nic dziwnego', 'No wonder', { lit: 'nothing strange' }],
   ['Zależy', 'It depends', { lit: '(it) depends' }],
@@ -222,7 +222,7 @@ PL.phrases('SW:ask', [
 ]);
 
 PL.phrases('SW:wish', [
-  ['Smacznego!', 'Enjoy your meal!', { lit: '(I wish you) something tasty', use: 'Said before eating — by the cook, the waiter, or anyone at the table.', say: 'Your friends are about to start eating. You say:' }],
+  ['Smacznego!', 'Enjoy your meal!', { lit: '(I wish you) something tasty', use: 'Said before eating by the cook, the waiter, or anyone at the table.', say: 'Your friends are about to start eating. You say:' }],
   ['Na zdrowie!', 'Cheers!; Bless you!', { lit: 'to health', use: 'For a toast, and when someone sneezes.', say: 'Someone sneezes. You say:' }],
   ['Sto lat!', 'Happy birthday! (the song)', { lit: 'a hundred years', use: 'The birthday song: “may he / she live a hundred years”.' }],
   ['Wszystkiego najlepszego!', 'All the best! Happy birthday!', { lit: '(I wish you) everything best' }],
@@ -279,15 +279,15 @@ PL.phrases('SW:feel', [
 ]);
 
 PL.phrases('SW:casual', [
-  ['Spoko', 'No worries; cool; OK', { lit: 'from *spokojnie* — calmly' }],
+  ['Spoko', 'No worries; cool; OK', { lit: 'from *spokojnie*, calmly' }],
   ['Luz', 'Relax; no stress', { lit: 'slack, looseness' }],
-  ['Siema', 'Hi (very casual)', { lit: 'from *(jak) się masz?* — how are you?' }],
+  ['Siema', 'Hi (very casual)', { lit: 'from *(jak) się masz?*, how are you?' }],
   ['Nara', 'See ya; bye (very casual)', { lit: 'from *na razie*' }],
   ['Masakra', 'A nightmare! Awful!', { lit: 'a massacre' }],
   ['Kurczę!', 'Darn! Damn!', { lit: 'chick (young chicken)', use: 'A polite stand-in for a much ruder word that starts the same way.' }],
   ['Nie ma sprawy', 'No problem', { lit: 'there’s no matter' }],
   ['Stary', 'Dude, mate', { lit: 'old (man)', use: 'Between friends: *Stary, co ty robisz?*' }],
-  ['Fajnie', 'Cool; nice', { use: 'From *fajny* (cool, nice) — from German *fein*.' }],
+  ['Fajnie', 'Cool; nice', { use: 'From *fajny* (cool, nice), from German *fein*.' }],
   ['Bez kitu', 'No kidding', { lit: 'without putty' }],
 ]);
 
@@ -298,7 +298,7 @@ PL.items('SW:greet', [
   { type: 'respond', s: '(Leaving a shop)\n— Dziękuję, {do widzenia}!', t: 'Thank you, goodbye!', o: ['dzień dobry', 'smacznego', 'proszę bardzo'] },
   { type: 'respond', s: '— Idę spać.\n— {Dobranoc}!', t: '— I’m going to bed. — Good night!', o: ['Dobry wieczór', 'Dzień dobry', 'Do widzenia'] },
   { type: 'respond', s: '— To na razie, do jutra!\n— {Pa}!', t: '— Well, bye for now, see you tomorrow! — Bye!', o: ['Dzień dobry', 'Witam', 'Smacznego'] },
-  { type: 'respond', s: '(9 pm, walking into a restaurant)\n— {Dobry wieczór}!', t: 'Good evening!', o: ['Dobranoc', 'Do zobaczenia', 'Na razie'], n: '*Dobranoc* is only for going to bed — on arrival it is *Dobry wieczór*.' },
+  { type: 'respond', s: '(9 pm, walking into a restaurant)\n— {Dobry wieczór}!', t: 'Good evening!', o: ['Dobranoc', 'Do zobaczenia', 'Na razie'], n: '*Dobranoc* is only for going to bed. On arrival it is *Dobry wieczór*.' },
 ]);
 
 PL.items('SW:polite', [
@@ -329,7 +329,7 @@ PL.items('SW:no', [
 PL.items('SW:react', [
   { type: 'respond', s: '— Wygrałem na loterii!\n— {Naprawdę}?', t: '— I won the lottery! — Really?', o: ['Smacznego', 'Dobranoc', 'Nie ma za co'] },
   { type: 'respond', s: '— Nie mogę przyjść na twoje urodziny.\n— {Szkoda}!', t: '— I can’t come to your birthday party. — What a pity!', o: ['Brawo', 'Smacznego', 'Na zdrowie'] },
-  { type: 'respond', s: '— Uciekł nam pociąg.\n— {Trudno}, pojedziemy następnym.', t: '— We’ve missed the train. — Oh well, we’ll take the next one.', o: ['Brawo', 'Smacznego', 'Sto lat'], n: '*Trudno* — literally “(it is) hard” — is how Poles shrug off what can’t be changed.' },
+  { type: 'respond', s: '— Uciekł nam pociąg.\n— {Trudno}, pojedziemy następnym.', t: '— We’ve missed the train. — Oh well, we’ll take the next one.', o: ['Brawo', 'Smacznego', 'Sto lat'], n: '*Trudno*, literally “(it is) hard”, is how Poles shrug off what can’t be changed.' },
   { type: 'respond', s: '— Zdałem egzamin!\n— {Brawo}!', t: '— I passed the exam! — Well done!', o: ['Szkoda', 'Przykro mi', 'Pomyłka'] },
   { type: 'respond', s: '— Jest bardzo zmęczony, bo pracował całą noc.\n— {Nic dziwnego}!', t: '— He’s very tired because he worked all night. — No wonder!', o: ['Smacznego', 'Gratulacje', 'Na zdrowie'] },
   { type: 'respond', s: '— Pójdziesz z nami?\n— {Zależy}. Dokąd idziecie?', t: '— Will you come with us? — It depends. Where are you going?', o: ['Smacznego', 'Dobranoc', 'Brawo'] },
@@ -375,12 +375,12 @@ PL.items('SW:ask', [
   { type: 'respond', s: '(You didn’t catch what was said)\n— {Słucham}?', t: 'Pardon?', o: ['Smacznego', 'Dziękuję', 'Na zdrowie'] },
   { type: 'respond', s: '— Cześć! {Co słychać}?\n— Wszystko dobrze, dzięki.', t: '— Hi! What’s new? — All good, thanks.', o: ['Ile płacę', 'Kto mówi', 'Która godzina'] },
   { type: 'respond', s: '— Wyglądasz na smutną. {Co się stało}?\n— Zgubiłam telefon.', t: '— You look sad. What happened? — I lost my phone.', o: ['Ile płacę', 'Kto mówi', 'Która godzina'] },
-  { type: 'respond', s: '— {Która godzina}?\n— Wpół do piątej.', t: '— What time is it? — Half past four.', o: ['Co słychać', 'Kto mówi', 'O co chodzi'], n: '*Wpół do piątej* = half past four — literally “half to five”.' },
+  { type: 'respond', s: '— {Która godzina}?\n— Wpół do piątej.', t: '— What time is it? — Half past four.', o: ['Co słychać', 'Kto mówi', 'O co chodzi'], n: '*Wpół do piątej* = half past four, literally “half to five”.' },
   { type: 'respond', s: '— Jutro nie ma lekcji.\n— {Jak to}? Dlaczego?', t: '— There are no lessons tomorrow. — What do you mean? Why?', o: ['Smacznego', 'Na zdrowie', 'Dobranoc'] },
 ]);
 
 PL.items('SW:wish', [
-  { type: 'respond', s: '(Just before eating)\n— {Smacznego}!', t: 'Enjoy your meal!', o: ['Na zdrowie', 'Sto lat', 'Powodzenia'], n: '*Na zdrowie* is for drinking (a toast) — before food it is *Smacznego*.' },
+  { type: 'respond', s: '(Just before eating)\n— {Smacznego}!', t: 'Enjoy your meal!', o: ['Na zdrowie', 'Sto lat', 'Powodzenia'], n: '*Na zdrowie* is for drinking (a toast). Before food it is *Smacznego*.' },
   { type: 'respond', s: '— Jutro mam egzamin.\n— {Powodzenia}!', t: '— I have an exam tomorrow. — Good luck!', o: ['Smacznego', 'Na zdrowie', 'Wesołych Świąt'] },
   { type: 'respond', s: '— Apsik!\n— {Na zdrowie}!', t: '— Atishoo! — Bless you!', o: ['Smacznego', 'Powodzenia', 'Dobranoc'] },
   { type: 'respond', s: '— Dzisiaj mam urodziny!\n— {Wszystkiego najlepszego}!', t: '— It’s my birthday today! — Happy birthday!', o: ['Smacznego', 'Na zdrowie', 'Dobranoc'] },

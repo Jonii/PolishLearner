@@ -12,7 +12,7 @@
 
 PL.pattern('n-m-hard', {
   t: 'Masculine nouns, hard stem (dom, stół)', kind: 'noun',
-  sg: ['—', '-u / -a', '-owi', '= NOM', '-em', '-e* / -u', '-e* / -u'],
+  sg: ['–', '-u / -a', '-owi', '= NOM', '-em', '-e* / -u', '-e* / -u'],
   pl: ['-y / -i', '-ów', '-om', '= NOM', '-ami', '-ach', '= NOM'],
   models: ['dom', 'stół', 'samochód', 'sklep'],
   note: 'GEN sg is *-u* for most things (domu, stołu) but *-a* for many everyday words (chleba, sera, Krakowa). LOC/VOC *-e* softens the stem: t→cie (świecie), d→dzie (ogrodzie), ł→le (stole), r→rze (serze), s→sie (lesie); after k, g, ch it is *-u* (w parku). *ó* in the dictionary form often becomes *o* once an ending is added: stół → stołu.',
@@ -20,7 +20,7 @@ PL.pattern('n-m-hard', {
 
 PL.pattern('n-m-soft', {
   t: 'Masculine nouns, soft stem (klucz, pokój)', kind: 'noun',
-  sg: ['—', '-a / -u', '-owi', '= NOM', '-em', '-u', '-u'],
+  sg: ['–', '-a / -u', '-owi', '= NOM', '-em', '-u', '-u'],
   pl: ['-e', '-y / -i / -ów', '-om', '= NOM', '-ami', '-ach', '= NOM'],
   models: ['klucz', 'pokój', 'kraj'],
   note: 'Stems ending in a soft or “historically soft” consonant (cz, sz, rz, ż, c, dz, j, l, ń, ś, ć…) take *-u* in LOC and *-e* in the plural.',
@@ -28,7 +28,7 @@ PL.pattern('n-m-soft', {
 
 PL.pattern('n-m-anim', {
   t: 'Masculine animals (kot, pies)', kind: 'noun',
-  sg: ['—', '-a', '-owi / -u', '= GEN', '-em', '-e* / -u', '-e* / -u'],
+  sg: ['–', '-a', '-owi / -u', '= GEN', '-em', '-e* / -u', '-e* / -u'],
   pl: ['-y / -i', '-ów / -i', '-om', '= NOM', '-ami', '-ach', '= NOM'],
   models: ['kot', 'pies', 'ptak'],
   note: 'Animate masculine nouns use the **genitive form for the accusative** in the singular: widzę kota, mam psa. In the plural only people do that; animals go back to ACC = NOM (widzę koty).',
@@ -36,7 +36,7 @@ PL.pattern('n-m-anim', {
 
 PL.pattern('n-m-pers', {
   t: 'Masculine nouns for people (student, Polak)', kind: 'noun',
-  sg: ['—', '-a', '-owi / -u', '= GEN', '-em', '-e* / -u', '-e* / -u'],
+  sg: ['–', '-a', '-owi / -u', '= GEN', '-em', '-e* / -u', '-e* / -u'],
   pl: ['-i / -y / -owie / -e', '-ów / -i / -y', '-om', '= GEN', '-ami', '-ach', '= NOM'],
   models: ['student', 'Polak', 'lekarz', 'pan'],
   note: 'Men: ACC = GEN in **both** numbers (znam tych studentów). The plural nominative has its own “virile” endings with consonant changes: student → studenci (t→ci), Polak → Polacy (k→c), sąsiad → sąsiedzi (d→dzi); some take *-owie* (panowie, synowie) or *-e* (lekarze).',
@@ -45,7 +45,7 @@ PL.pattern('n-m-pers', {
 PL.pattern('n-m-a', {
   t: 'Masculine nouns in -a (mężczyzna, kierowca)', kind: 'noun',
   sg: ['-a', '-y / -i', '-e* / -y', '-ę', '-ą', '-e* / -y', '-o'],
-  pl: ['-i / -y', '-ów / —', '-om', '= GEN', '-ami', '-ach', '= NOM'],
+  pl: ['-i / -y', '-ów / –', '-om', '= GEN', '-ami', '-ach', '= NOM'],
   models: ['mężczyzna', 'kierowca', 'kolega'],
   note: 'Men whose nouns end in -a decline like feminine nouns in the singular, but adjectives stay masculine: *ten miły kierowca*.',
 });
@@ -53,7 +53,7 @@ PL.pattern('n-m-a', {
 PL.pattern('n-f-a', {
   t: 'Feminine nouns in -a (kobieta, szkoła)', kind: 'noun',
   sg: ['-a', '-y / -i', '-e*', '-ę', '-ą', '-e*', '-o'],
-  pl: ['-y / -i', '— (zero)', '-om', '= NOM', '-ami', '-ach', '= NOM'],
+  pl: ['-y / -i', '– (zero)', '-om', '= NOM', '-ami', '-ach', '= NOM'],
   models: ['kobieta', 'szkoła', 'mama', 'książka'],
   note: '*-e* in DAT and LOC softens the consonant before it: t→cie (kobiecie), d→dzie (wodzie), ł→le (szkole), r→rze (siostrze), k→ce (książce), g→dze (nodze). Genitive plural has **no ending**, often with a vowel inserted: książka → książek, matka → matek, or ó: noga → nóg.',
 });
@@ -61,14 +61,14 @@ PL.pattern('n-f-a', {
 PL.pattern('n-f-soft', {
   t: 'Feminine nouns in -a, soft stem (ulica, praca, lekcja)', kind: 'noun',
   sg: ['-a', '-y / -i', '-y / -i', '-ę', '-ą', '-y / -i', '-o / -u'],
-  pl: ['-e', '— / -i / -y', '-om', '= NOM', '-ami', '-ach', '= NOM'],
+  pl: ['-e', '– / -i / -y', '-om', '= NOM', '-ami', '-ach', '= NOM'],
   models: ['ulica', 'praca', 'lekcja', 'kuchnia'],
   note: 'After soft consonants (ś, ć, ń, l, j…) and the hardened c, cz, sz, rz, ż, dz: GEN = DAT = LOC (ulicy, lekcji, plaży). In the vocative, pet names and family words take *-u* (Kasiu, Aniu, babciu); full names in *-ia* keep *-o* (Mario, Julio).',
 });
 
 PL.pattern('n-f-cons', {
   t: 'Feminine nouns ending in a consonant (noc, rzecz, miłość)', kind: 'noun',
-  sg: ['—', '-y / -i', '-y / -i', '= NOM', '-ą', '-y / -i', '-y / -i'],
+  sg: ['–', '-y / -i', '-y / -i', '= NOM', '-ą', '-y / -i', '-y / -i'],
   pl: ['-e / -y / -i', '-y / -i', '-om', '= NOM', '-ami', '-ach', '= NOM'],
   models: ['noc', 'rzecz', 'miłość'],
   note: 'All abstract nouns in *-ość* belong here (miłość, radość, młodość): GEN/DAT/LOC *-ości*, INS *-ością*.',
@@ -77,7 +77,7 @@ PL.pattern('n-f-cons', {
 PL.pattern('n-n-o', {
   t: 'Neuter nouns in -o (okno, miasto)', kind: 'noun',
   sg: ['-o', '-a', '-u', '= NOM', '-em', '-e* / -u', '= NOM'],
-  pl: ['-a', '— (zero)', '-om', '= NOM', '-ami', '-ach', '= NOM'],
+  pl: ['-a', '– (zero)', '-om', '= NOM', '-ami', '-ach', '= NOM'],
   models: ['okno', 'miasto', 'piwo', 'kino'],
   note: 'LOC *-e* softens like masculine nouns (w mieście, w kinie, w biurze); after k, g, ch it is *-u* (w łóżku). GEN plural has no ending: okien, miast, piw.',
 });
@@ -85,7 +85,7 @@ PL.pattern('n-n-o', {
 PL.pattern('n-n-e', {
   t: 'Neuter nouns in -e / -ie (mieszkanie, morze)', kind: 'noun',
   sg: ['-e', '-a', '-u', '= NOM', '-em', '-u', '= NOM'],
-  pl: ['-a', '— / -i', '-om', '= NOM', '-ami', '-ach', '= NOM'],
+  pl: ['-a', '– / -i', '-om', '= NOM', '-ami', '-ach', '= NOM'],
   models: ['mieszkanie', 'morze', 'zdjęcie'],
   note: 'All verbal nouns in *-nie / -cie* (pytanie, mieszkanie, życie) belong here. GEN plural: mieszkań, pytań, zdjęć, mórz.',
 });
@@ -160,7 +160,7 @@ PL.noun('świat', { g: 'm3', m: 'world', cls: 'n-m-hard',
 PL.noun('sen', { g: 'm3', m: 'sleep; dream', cls: 'n-m-hard',
   sg: 'sen snu snowi sen snem śnie śnie',
   pl: 'sny snów snom sny snami snach sny',
-  note: 'The *e* of *sen* disappears in every other form (snu, sny) — a “fleeting e”. Locative: *we śnie* (in a dream).' });
+  note: 'The *e* of *sen* disappears in every other form (snu, sny): a “fleeting e”. Locative: *we śnie* (in a dream).' });
 PL.noun('dzień', { g: 'm3', m: 'day', cls: 'n-m-soft',
   sg: 'dzień dnia dniowi dzień dniem dniu dniu',
   pl: 'dni/dnie dni dniom dni/dnie dniami dniach dni/dnie',
@@ -194,7 +194,7 @@ PL.noun('Gdańsk', { g: 'm3', m: 'Gdańsk (city)', cls: 'n-m-hard',
 PL.noun('pies', { g: 'm2', m: 'dog', cls: 'n-m-anim',
   sg: 'pies psa psu psa psem psie psie',
   pl: 'psy psów psom psy psami psach psy',
-  note: 'The *ie* of *pies* disappears in every other form: psa, psu, psem — a “fleeting e”.' });
+  note: 'The *ie* of *pies* disappears in every other form (psa, psu, psem): a “fleeting e”.' });
 PL.noun('kot', { g: 'm2', m: 'cat', cls: 'n-m-anim',
   sg: 'kot kota kotu kota kotem kocie kocie',
   pl: 'koty kotów kotom koty kotami kotach koty',
@@ -424,7 +424,7 @@ PL.noun('muzeum', { g: 'n', m: 'museum', cls: 'n-n-o',
 PL.noun('mieszkanie', { g: 'n', m: 'flat, apartment', cls: 'n-n-e',
   sg: 'mieszkanie mieszkania mieszkaniu mieszkanie mieszkaniem mieszkaniu mieszkanie',
   pl: 'mieszkania mieszkań mieszkaniom mieszkania mieszkaniami mieszkaniach mieszkania',
-  note: 'Literally “a living” — the verbal noun of *mieszkać* (to live somewhere).' });
+  note: 'Literally “a living”: the verbal noun of *mieszkać* (to live somewhere).' });
 PL.noun('morze', { g: 'n', m: 'sea', cls: 'n-n-e',
   sg: 'morze morza morzu morze morzem morzu morze',
   pl: 'morza mórz morzom morza morzami morzach morza',

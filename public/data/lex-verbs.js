@@ -57,7 +57,7 @@ PL.pattern('v-esz', {
   note: 'The stem often changes: it is one shape in “I / they” and another in the other persons: pisać → piszę / piszesz (s → sz everywhere), jechać → jadę / jedziesz, brać → biorę / bierzesz, móc → mogę / możesz, iść → idę / idziesz.',
 });
 PL.pattern('v-byc', {
-  t: 'być — to be (irregular)', kind: 'verb', tense: 'pres',
+  t: '*być*, to be (irregular)', kind: 'verb', tense: 'pres',
   rows: ['jestem', 'jesteś', 'jest', 'jesteśmy', 'jesteście', 'są'],
   models: ['mieć'],
   note: 'Unique, so it simply has to be learned. Future: będę, będziesz, będzie, będziemy, będziecie, będą. Past: był, była, było, byli, były.',
@@ -152,7 +152,7 @@ PL.verb('rozumieć', { m: 'to understand', asp: 'impf', pair: 'zrozumieć', cls:
 PL.verb('jeść', { m: 'to eat', asp: 'impf', pair: 'zjeść', cls: 'v-em',
   pres: 'jem jesz je jemy jecie jedzą', past: 'jadł jadła jadło jedli jadły', imp: 'jedz jedzmy jedzcie',
   vn: 'jedzenie', pa: 'jedzący', ap: 'jedząc',
-  note: 'Irregular: *jem … jedzą*; past *jadł, jadła* but *jedli*. Imperative *jedz!* (eat!) — not to be confused with *jedź!* (go / drive!).' });
+  note: 'Irregular: *jem … jedzą*; past *jadł, jadła* but *jedli*. Imperative *jedz!* (eat!), not to be confused with *jedź!* (go / drive!).' });
 PL.verb('wiedzieć', { m: 'to know (a fact)', asp: 'impf', cls: 'v-em',
   pres: 'wiem wiesz wie wiemy wiecie wiedzą', past: 'wiedział wiedziała wiedziało wiedzieli wiedziały',
   note: 'Irregular: *wiem … wiedzą*. Compare *znać* (to know a person or place).' });
@@ -340,7 +340,7 @@ PL.verb('słać', { m: 'to send', asp: 'impf', cls: 'v-esz',
   note: 'Rare on its own today, but the base of *wysłać* (to send), *przysłać*, *przesłać*… (*słać łóżko*, “to make the bed”, is a different verb: *ścielę, ścielesz*.)' });
 PL.verb('zacząć', { m: 'to begin (pf.)', asp: 'pf', pair: 'zaczynać', cls: 'v-esz',
   pres: 'zacznę zaczniesz zacznie zaczniemy zaczniecie zaczną', past: 'zaczął zaczęła zaczęło zaczęli zaczęły',
-  imp: 'zacznij zacznijmy zacznijcie', note: 'Past: *zaczął* (he) but *zaczęła* (she) — ą / ę.' });
+  imp: 'zacznij zacznijmy zacznijcie', note: 'Past: *zaczął* (he) but *zaczęła* (she): ą / ę.' });
 PL.verb('zamknąć', { m: 'to close (pf.)', asp: 'pf', pair: 'zamykać', cls: 'v-esz',
   pres: 'zamknę zamkniesz zamknie zamkniemy zamkniecie zamkną', past: 'zamknął zamknęła zamknęło zamknęli zamknęły',
   imp: 'zamknij zamknijmy zamknijcie', pp: 'zamknięty' });
