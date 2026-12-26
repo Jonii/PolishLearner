@@ -46,6 +46,7 @@ test('two words written as one are read as the two they are', () => {
   // and a word that begins like one of them is left whole
   assert.ok(!PL.analyze('niedawno').tokens[0].readings[0].split);
   assert.ok(!PL.analyze('nadzieja').tokens[0].readings[0].split);
+  ['Mówił nieciekawie.', 'Popatrzył nieprzyjaźnie.', 'Niezamknięcie drzwi to błąd.'].forEach(s => assert.equal(PL.proof(PL.analyze(s)).length, 0, s));
 });
 
 test('numbers, and the comparatives people make up', () => {

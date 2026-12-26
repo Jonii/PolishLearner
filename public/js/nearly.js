@@ -203,8 +203,8 @@
   function split(w) {
     const known = JOINED[PL.stripDiacritics(w)], no = /^nie(.{2,})$/.exec(w);
     if (known) return [{ t: known, by: 'join', cost: 1 }];
-    const not = no && [no[1], ...PL.marked(no[1])].find(t => exists(t) && (PL.FORM_INDEX[t] || []).some(f => /^(pres|past|fut|cond|imp)\./.test(f.key)));
-    if (not) return [{ t: `nie ${not}`, by: 'join', cost: 1 }];      // nielubię, niemoge
+    const not = no && (exists(no[1]) ? [no[1]] : PL.marked(no[1])).find(t => exists(t) && (PL.FORM_INDEX[t] || []).some(f => /^(pres|past|fut|cond|imp)\./.test(f.key)));
+    if (not) return [{ t: `nie ${not}`, by: 'join', cost: 1 }];      // nielubię, niemoge; not nieciekawie
     const p = /^(w|z|do|na)(....+)$/.exec(w);
     if (p && exists(p[2]) && (PL.FORM_INDEX[p[2]] || []).some(f => (PL.LEX[f.lemma] || {}).pos === 'noun' && rank(f.lemma) < 3000 && Object.keys(PL.PREP[p[1]]).includes(f.key.split('.').pop()))) return [{ t: `${p[1]} ${p[2]}`, by: 'join', cost: 2.4 }];      // wdomu
     return [];
