@@ -241,7 +241,7 @@ PL.verb('chodzić', { m: 'to go on foot (regularly, back and forth); to walk', a
   note: 'Soft *dzi* hardens to *dz* in “I” and “they”: chodzę, chodzą (but chodzisz, chodzi). Imperative *chodź!* = come (here)!' });
 PL.verb('jeździć', { m: 'to go by vehicle (regularly); to ride, drive', asp: 'impf', cls: 'v-isz',
   pres: 'jeżdżę jeździsz jeździ jeździmy jeździcie jeżdżą', past: 'jeździł jeździła jeździło jeździli jeździły',
-  imp: 'jeźdź jeźdźmy jeźdźcie', note: 'źdź → żdż in “I” and “they”: *jeżdżę, jeżdżą*.' });
+  imp: 'jeźdź/jeździj jeźdźmy/jeździjmy jeźdźcie/jeździjcie', note: 'źdź → żdż in “I” and “they”: *jeżdżę, jeżdżą*.' });
 PL.verb('płacić', { m: 'to pay', asp: 'impf', pair: 'zapłacić', cls: 'v-isz',
   pres: 'płacę płacisz płaci płacimy płacicie płacą', past: 'płacił płaciła płaciło płacili płaciły', imp: 'płać płaćmy płaćcie' });
 PL.verb('prosić', { m: 'to ask (for), request', asp: 'impf', pair: 'poprosić', cls: 'v-isz',
@@ -250,7 +250,7 @@ PL.verb('prosić', { m: 'to ask (for), request', asp: 'impf', pair: 'poprosić',
 PL.verb('nosić', { m: 'to carry (around, regularly); to wear', asp: 'impf', cls: 'v-isz',
   pres: 'noszę nosisz nosi nosimy nosicie noszą', past: 'nosił nosiła nosiło nosili nosiły', imp: 'noś nośmy noście' });
 PL.verb('wozić', { m: 'to transport, drive someone (regularly)', asp: 'impf', cls: 'v-isz',
-  pres: 'wożę wozisz wozi wozimy wozicie wożą', past: 'woził woziła woziło wozili woziły', imp: 'woź woźmy woźcie' });
+  pres: 'wożę wozisz wozi wozimy wozicie wożą', past: 'woził woziła woziło wozili woziły', imp: 'woź/wóź woźmy/wóźmy woźcie/wóźcie' });
 PL.verb('siedzieć', { m: 'to sit, be sitting', asp: 'impf', cls: 'v-isz',
   pres: 'siedzę siedzisz siedzi siedzimy siedzicie siedzą', past: 'siedział siedziała siedziało siedzieli siedziały', imp: 'siedź siedźmy siedźcie' });
 PL.verb('stać', { m: 'to stand', asp: 'impf', cls: 'v-isz',
@@ -278,7 +278,7 @@ PL.verb('zobaczyć', { m: 'to see, catch sight of (pf.)', asp: 'pf', pair: 'widz
   pres: 'zobaczę zobaczysz zobaczy zobaczymy zobaczycie zobaczą', past: 'zobaczył zobaczyła zobaczyło zobaczyli zobaczyły',
   imp: 'zobacz zobaczmy zobaczcie' });
 PL.verb('otworzyć', { m: 'to open (pf.)', asp: 'pf', pair: 'otwierać', cls: 'v-ysz',
-  pres: 'otworzę otworzysz otworzy otworzymy otworzycie otworzą', past: 'otworzył otworzyła otworzyło otworzyli otworzyły',
+  pres: 'otworzę otworzysz otworzy otworzymy otworzycie otworzą', past: 'otworzył/otwarł otworzyła/otwarła otworzyło/otwarło otworzyli/otwarli otworzyły/otwarły',
   imp: 'otwórz otwórzmy otwórzcie', pp: 'otwarty' });
 PL.verb('położyć', { m: 'to put, lay (pf.)', asp: 'pf', pair: 'kłaść', cls: 'v-ysz',
   pres: 'położę położysz położy położymy położycie położą', past: 'położył położyła położyło położyli położyły',
@@ -379,7 +379,7 @@ PL.verb('posłuchać', { from: ['po', 'słuchać'], m: 'to listen (for a while)'
 PL.verb('ugotować', { from: ['u', 'gotować'], m: 'to cook (pf.)', asp: 'pf', pair: 'gotować' });
 PL.verb('zbudować', { from: ['z', 'budować'], m: 'to build (pf.)', asp: 'pf', pair: 'budować' });
 PL.verb('nauczyć', { from: ['na', 'uczyć'], m: 'to teach (pf.); (się) to learn', asp: 'pf', pair: 'uczyć' });
-PL.verb('zrozumieć', { from: ['z', 'rozumieć'], m: 'to understand (pf.)', asp: 'pf', pair: 'rozumieć', imp: 'zrozum zrozummy zrozumcie' });
+PL.verb('zrozumieć', { from: ['z', 'rozumieć'], m: 'to understand (pf.)', asp: 'pf', pair: 'rozumieć', imp: 'zrozum/zrozumiej zrozummy/zrozumiejmy zrozumcie/zrozumiejcie' });
 PL.verb('podziękować', { from: ['po', 'dziękować'], m: 'to thank (pf.)', asp: 'pf', pair: 'dziękować' });
 PL.verb('zagrać', { from: ['za', 'grać'], m: 'to play (pf.)', asp: 'pf', pair: 'grać' });
 PL.verb('polubić', { from: ['po', 'lubić'], m: 'to come to like', asp: 'pf', pair: 'lubić' });
@@ -403,9 +403,9 @@ PL.verb('sprzedać', { from: ['sprze', 'dać'], m: 'to sell (pf.)', asp: 'pf', p
 PL.verb('wieść', { m: 'to lead (old, literary)', asp: 'impf', cls: 'v-esz', hidden: true,
   pres: 'wiodę wiedziesz wiedzie wiedziemy wiedziecie wiodą', past: 'wiódł wiodła wiodło wiedli wiodły', past1: 'wiodł', imp: 'wiedź wiedźmy wiedźcie' });
 PL.verb('wodzić', { m: 'to lead around', asp: 'impf', cls: 'v-isz',
-  pres: 'wodzę wodzisz wodzi wodzimy wodzicie wodzą', past: 'wodził wodziła wodziło wodzili wodziły', imp: 'wódź wódźmy wódźcie', vn: 'wodzenie', pa: 'wodzący', ap: 'wodząc' });
+  pres: 'wodzę wodzisz wodzi wodzimy wodzicie wodzą', past: 'wodził wodziła wodziło wodzili wodziły', imp: 'wódź/wodź wódźmy/wodźmy wódźcie/wodźcie', vn: 'wodzenie', pa: 'wodzący', ap: 'wodząc' });
 PL.verb('dowodzić', { from: ['do', 'wodzić'], m: 'to command; to argue, prove', asp: 'impf' });
-PL.verb('przewodzić', { from: ['prze', 'wodzić'], m: 'to conduct (electricity); to lead (a group)', asp: 'impf', imp: 'przewodź przewodźmy przewodźcie' });
+PL.verb('przewodzić', { from: ['prze', 'wodzić'], m: 'to conduct (electricity); to lead (a group)', asp: 'impf', imp: 'przewodź/przewódź przewodźmy/przewódźmy przewodźcie/przewódźcie' });
 PL.verb('stanąć', { m: 'to stop, come to a standstill; to stand up', asp: 'pf', cls: 'v-esz',
   pres: 'stanę staniesz stanie staniemy staniecie staną', past: 'stanął stanęła stanęło stanęli stanęły', imp: 'stań stańmy stańcie' });
 PL.verb('piec', { m: 'to bake', asp: 'impf', pair: 'upiec', cls: 'v-esz',
@@ -417,13 +417,13 @@ PL.verb('czyścić', { m: 'to clean', asp: 'impf', pair: 'wyczyścić', cls: 'v-
 PL.verb('suszyć', { m: 'to dry', asp: 'impf', pair: 'wysuszyć', cls: 'v-ysz',
   pres: 'suszę suszysz suszy suszymy suszycie suszą', past: 'suszył suszyła suszyło suszyli suszyły', imp: 'susz suszmy suszcie', vn: 'suszenie', pa: 'suszący', pp: 'suszony', ap: 'susząc' });
 PL.verb('słodzić', { m: 'to sweeten', asp: 'impf', pair: 'posłodzić', cls: 'v-isz',
-  pres: 'słodzę słodzisz słodzi słodzimy słodzicie słodzą', past: 'słodził słodziła słodziło słodzili słodziły', imp: 'słodź słodźmy słodźcie', vn: 'słodzenie', pa: 'słodzący', pp: 'słodzony', ap: 'słodząc' });
+  pres: 'słodzę słodzisz słodzi słodzimy słodzicie słodzą', past: 'słodził słodziła słodziło słodzili słodziły', imp: 'słodź/słódź słodźmy/słódźmy słodźcie/słódźcie', vn: 'słodzenie', pa: 'słodzący', pp: 'słodzony', ap: 'słodząc' });
 PL.verb('chudnąć', { m: 'to lose weight', asp: 'impf', pair: 'schudnąć', cls: 'v-esz',
   pres: 'chudnę chudniesz chudnie chudniemy chudniecie chudną', past: 'chudł chudła chudło chudli chudły', imp: 'chudnij chudnijmy chudnijcie', vn: 'chudnięcie', pa: 'chudnący', ap: 'chudnąc' });
 PL.verb('ułatwić', { m: 'to make easier', asp: 'pf', pair: 'ułatwiać', cls: 'v-isz',
   pres: 'ułatwię ułatwisz ułatwi ułatwimy ułatwicie ułatwią', past: 'ułatwił ułatwiła ułatwiło ułatwili ułatwiły', imp: 'ułatw ułatwmy ułatwcie', vn: 'ułatwienie', pp: 'ułatwiony' });
 PL.verb('odmłodzić', { m: 'to rejuvenate', asp: 'pf', cls: 'v-isz',
-  pres: 'odmłodzę odmłodzisz odmłodzi odmłodzimy odmłodzicie odmłodzą', past: 'odmłodził odmłodziła odmłodziło odmłodzili odmłodziły', imp: 'odmłódź odmłódźmy odmłódźcie', vn: 'odmłodzenie', pp: 'odmłodzony' });
+  pres: 'odmłodzę odmłodzisz odmłodzi odmłodzimy odmłodzicie odmłodzą', past: 'odmłodził odmłodziła odmłodziło odmłodzili odmłodziły', imp: 'odmłódź/odmłodź odmłódźmy/odmłodźmy odmłódźcie/odmłodźcie', vn: 'odmłodzenie', pp: 'odmłodzony' });
 PL.verb('wybielić', { m: 'to whiten, bleach', asp: 'pf', cls: 'v-isz',
   pres: 'wybielę wybielisz wybieli wybielimy wybielicie wybielą', past: 'wybielił wybieliła wybieliło wybielili wybieliły', imp: 'wybiel wybielmy wybielcie', vn: 'wybielenie', pp: 'wybielony' });
 // Made from comparatives: lepszy → ulepszyć

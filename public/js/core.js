@@ -252,7 +252,7 @@ const PL = (() => {
 
   // Verb forms from compact strings.
   //   pres:  'czytam czytasz czyta czytamy czytacie czytają' (the future for perfective verbs)
-  //   past:  'czytał czytała czytało czytali czytały'  (3rd person m f n virile non-virile)
+  //   past:  'czytał czytała czytało czytali czytały'  (3rd person m f n virile non-virile; variants with "/")
   //   past1: masc. stem for 1st/2nd sg if it differs (mógł → mogł-em, niósł → niosł-em)
   //   imp:   'czytaj czytajmy czytajcie'
   //   fut:   only for być: 'będę będziesz …'
@@ -261,19 +261,17 @@ const PL = (() => {
     if (d.pres) splitTokens(d.pres, 6, `verb ${lemma} pres`).forEach((x, i) => { if (x.length) f[`pres.${PERSONS[i]}`] = x; });
     if (d.fut) splitTokens(d.fut, 6, `verb ${lemma} fut`).forEach((x, i) => { if (x.length) f[`fut.${PERSONS[i]}`] = x; });
     if (d.past) {
-      const [m, fe, n, v, p] = splitTokens(d.past, 5, `verb ${lemma} past`).map(x => x[0]);
-      const m1 = d.past1 || m;
-      Object.assign(f, {
-        'past.1sg.m': [m1 + 'em'], 'past.2sg.m': [m1 + 'eś'], 'past.3sg.m': [m],
-        'past.1sg.f': [fe + 'm'], 'past.2sg.f': [fe + 'ś'], 'past.3sg.f': [fe],
-        'past.3sg.n': [n],
-        'past.1pl.v': [v + 'śmy'], 'past.2pl.v': [v + 'ście'], 'past.3pl.v': [v],
-        'past.1pl.p': [p + 'śmy'], 'past.2pl.p': [p + 'ście'], 'past.3pl.p': [p],
-        'cond.1sg.m': [m + 'bym'], 'cond.2sg.m': [m + 'byś'], 'cond.3sg.m': [m + 'by'],
-        'cond.1sg.f': [fe + 'bym'], 'cond.2sg.f': [fe + 'byś'], 'cond.3sg.f': [fe + 'by'],
-        'cond.3sg.n': [n + 'by'],
-        'cond.1pl.v': [v + 'byśmy'], 'cond.2pl.v': [v + 'byście'], 'cond.3pl.v': [v + 'by'],
-        'cond.1pl.p': [p + 'byśmy'], 'cond.2pl.p': [p + 'byście'], 'cond.3pl.p': [p + 'by'],
+      const [m, fem, n, v, p] = splitTokens(d.past, 5, `verb ${lemma} past`);
+      const m1 = d.past1 ? d.past1.split('/') : m;
+      const put = (k, stems, end) => { if (stems.length) f[k] = stems.map(x => x + end); };
+      [['1sg', 'm', m1, 'em', m, 'bym'], ['2sg', 'm', m1, 'eś', m, 'byś'], ['3sg', 'm', m, '', m, 'by'],
+        ['1sg', 'f', fem, 'm', fem, 'bym'], ['2sg', 'f', fem, 'ś', fem, 'byś'], ['3sg', 'f', fem, '', fem, 'by'],
+        ['3sg', 'n', n, '', n, 'by'],
+        ['1pl', 'v', v, 'śmy', v, 'byśmy'], ['2pl', 'v', v, 'ście', v, 'byście'], ['3pl', 'v', v, '', v, 'by'],
+        ['1pl', 'p', p, 'śmy', p, 'byśmy'], ['2pl', 'p', p, 'ście', p, 'byście'], ['3pl', 'p', p, '', p, 'by'],
+      ].forEach(([per, slot, st, end, cst, cend]) => {
+        put(`past.${per}.${slot}`, st, end);
+        put(`cond.${per}.${slot}`, cst, cend);
       });
     }
     if (d.imp) {

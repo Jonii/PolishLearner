@@ -534,7 +534,7 @@ PL.noun('długopis', { g: 'm3', m: 'ballpoint pen', cls: 'n-m-hard',
   note: 'Literally “long-writer”: *dług-o-pis*.' });
 PL.noun('tramwaj', { g: 'm3', m: 'tram', cls: 'n-m-soft',
   sg: 'tramwaj tramwaju tramwajowi tramwaj tramwajem tramwaju tramwaju',
-  pl: 'tramwaje tramwajów tramwajom tramwaje tramwajami tramwajach tramwaje' });
+  pl: 'tramwaje tramwajów/tramwai tramwajom tramwaje tramwajami tramwajach tramwaje' });
 PL.noun('rower', { g: 'm3', m: 'bicycle', cls: 'n-m-hard',
   sg: 'rower roweru rowerowi rower rowerem rowerze rowerze',
   pl: 'rowery rowerów rowerom rowery rowerami rowerach rowery' });
@@ -559,7 +559,7 @@ PL.noun('koncert', { g: 'm3', m: 'concert', cls: 'n-m-hard',
   pl: 'koncerty koncertów koncertom koncerty koncertami koncertach koncerty' });
 PL.noun('mecz', { g: 'm3', m: 'match (sports)', cls: 'n-m-soft',
   sg: 'mecz meczu meczowi mecz meczem meczu meczu',
-  pl: 'mecze meczów meczom mecze meczami meczach mecze' });
+  pl: 'mecze meczów/meczy meczom mecze meczami meczach mecze' });
 PL.noun('spacer', { g: 'm3', m: 'walk, stroll', cls: 'n-m-hard',
   sg: 'spacer spaceru spacerowi spacer spacerem spacerze spacerze',
   pl: 'spacery spacerów spacerom spacery spacerami spacerach spacery' });
@@ -596,7 +596,7 @@ PL.noun('Fin', { g: 'm1', m: 'Finn (man)', cls: 'n-m-pers',
   pl: 'Finowie Finów Finom Finów Finami Finach Finowie' });
 PL.noun('inżynier', { g: 'm1', m: 'engineer', cls: 'n-m-pers',
   sg: 'inżynier inżyniera inżynierowi inżyniera inżynierem inżynierze inżynierze',
-  pl: 'inżynierowie inżynierów inżynierom inżynierów inżynierami inżynierach inżynierowie' });
+  pl: 'inżynierowie/inżynierzy inżynierów inżynierom inżynierów inżynierami inżynierach inżynierowie/inżynierzy' });
 PL.noun('mąż', { g: 'm1', m: 'husband', cls: 'n-m-pers',
   sg: 'mąż męża mężowi męża mężem mężu mężu',
   pl: 'mężowie mężów mężom mężów mężami mężach mężowie',

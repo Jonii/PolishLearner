@@ -34,7 +34,7 @@ PL.verb('prowadzić', { m: 'to lead; to drive (a car); to run (a business)', asp
   pres: 'prowadzę prowadzisz prowadzi prowadzimy prowadzicie prowadzą', past: 'prowadził prowadziła prowadziło prowadzili prowadziły',
   imp: 'prowadź prowadźmy prowadźcie' });
 PL.verb('patrzeć', { m: 'to look', asp: 'impf', cls: 'v-ysz',
-  pres: 'patrzę patrzysz patrzy patrzymy patrzycie patrzą', past: 'patrzył patrzyła patrzyło patrzyli patrzyły',
+  pres: 'patrzę patrzysz patrzy patrzymy patrzycie patrzą', past: 'patrzył/patrzał patrzyła/patrzała patrzyło/patrzało patrzyli/patrzeli patrzyły/patrzały',
   imp: 'patrz patrzmy patrzcie' });
 PL.verb('rozmawiać', { m: 'to talk, have a conversation', asp: 'impf', cls: 'v-am',
   pres: 'rozmawiam rozmawiasz rozmawia rozmawiamy rozmawiacie rozmawiają', past: 'rozmawiał rozmawiała rozmawiało rozmawiali rozmawiały',
@@ -58,7 +58,7 @@ PL.verb('podejść', { m: 'to walk up to, approach', asp: 'pf', base: 'iść', c
 PL.verb('nadejść', { m: 'to come, arrive (of time, news)', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'nadejdę nadejdziesz nadejdzie nadejdziemy nadejdziecie nadejdą', past: 'nadszedł nadeszła nadeszło nadeszli nadeszły' });
 PL.verb('obejść', { m: 'to walk around', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'obejdę obejdziesz obejdzie obejdziemy obejdziecie obejdą', past: 'obszedł obeszła obeszło obeszli obeszły', imp: 'obejdź obejdźmy obejdźcie' });
 PL.verb('najść', { m: 'to come over (a mood, an urge)', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'najdę najdziesz najdzie najdziemy najdziecie najdą', past: 'naszedł naszła naszło naszli naszły', imp: 'najdź najdźmy najdźcie' });
-PL.verb('wzejść', { m: 'to rise (sun, moon); to come up (plants)', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'wzejdę wzejdziesz wzejdzie wzejdziemy wzejdziecie wzejdą', past: 'wzszedł wzeszła wzeszło wzeszli wzeszły' });
+PL.verb('wzejść', { m: 'to rise (sun, moon); to come up (plants)', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'wzejdę wzejdziesz wzejdzie wzejdziemy wzejdziecie wzejdą', past: 'wzeszedł wzeszła wzeszło wzeszli wzeszły' });
 PL.verb('rozejść', { m: '(się) to disperse; to split up', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'rozejdę rozejdziesz rozejdzie rozejdziemy rozejdziecie rozejdą', past: 'rozszedł rozeszła rozeszło rozeszli rozeszły', imp: 'rozejdź rozejdźmy rozejdźcie' });
 PL.verb('ujść', { m: 'to escape; to get away with', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'ujdę ujdziesz ujdzie ujdziemy ujdziecie ujdą', past: 'uszedł uszła uszło uszli uszły', imp: 'ujdź ujdźmy ujdźcie' });
 PL.verb('zajść', { m: 'to drop in; to set (sun)', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'zajdę zajdziesz zajdzie zajdziemy zajdziecie zajdą', past: 'zaszedł zaszła zaszło zaszli zaszły', imp: 'zajdź zajdźmy zajdźcie' });
