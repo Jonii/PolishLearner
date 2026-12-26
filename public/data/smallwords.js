@@ -110,7 +110,7 @@ PL.phrases('SW:polite', [
   ['Nie ma za co', 'You’re welcome; don’t mention it', { lit: 'there’s nothing for which (to thank)', use: 'The standard reply to *dziękuję*.', say: 'Someone thanks you for your help. You answer:', alt: ['Proszę bardzo', 'Proszę', 'Nie ma sprawy', 'Drobiazg', 'Spoko'] }],
   ['Proszę bardzo', 'You’re welcome; here you are; go ahead', { lit: 'I ask very much' }],
   ['Przepraszam', 'Excuse me; sorry (apologising)', { lit: 'I apologise', use: 'Also to get past someone or to get attention: *Przepraszam, gdzie jest dworzec?*', say: 'You need to get past someone on a crowded tram. You say:', alt: ['Przepraszam, wysiadam', 'Przepraszam bardzo'] }],
-  ['Nic nie szkodzi', 'Never mind; no harm done', { lit: 'nothing harms', use: 'The reply to *przepraszam*.' }],
+  ['Nic nie szkodzi', 'Never mind; no harm done', { lit: 'it does no harm at all', use: 'The reply to *przepraszam*.' }],
   ['Bardzo mi miło', 'Nice to meet you', { lit: '(it is) very nice to me' }],
   ['Mnie również', 'Likewise (= nice to meet you too)', { lit: 'to me also', use: 'The answer to *Bardzo mi miło* or *Miło mi*: *mnie* matches the *mi*. After *Lubię jazz*, “me too” is *Ja też*.' }],
   ['Z przyjemnością', 'With pleasure; gladly', { lit: 'with pleasure' }],
