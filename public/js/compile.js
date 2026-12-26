@@ -50,6 +50,7 @@
   function finishLexicon() {
     PL.pendingDerived.forEach(lemma => PL.resolveDerived(lemma, 0));
     PL.siteTables();
+    Object.values(PL.LEX).forEach(L => (L.lends || []).forEach(key => { delete L.forms[key]; }));
     Object.values(PL.LEX).forEach(indexForms);
   }
 
@@ -727,6 +728,7 @@
 
   // The hint word for a family sentence: the family's main word (nest.cue) if the member is built
   // on it, otherwise the plainest real word the member is built on (popatrzeć → patrzeć, not oglądać).
+  // The way back ends at a word nobody could build: krajowy comes from kraj, whatever kraj comes from.
   function rootCue(mem, nest) {
     if (!nest.cue) return mem.from || nest.base || nest.root;
     const bare = w => w.replace(/ się$/, '');
@@ -739,6 +741,7 @@
       const L = PL.lexOf(w);
       if (!(L && L.hidden)) plainest = w;
       const m = nest.members.find(x => x.w === w);
+      if (m && m.nobuild) break;
       w = m && m.from ? m.from : (L && L.base) || null;
     }
     return plainest || nest.cue;

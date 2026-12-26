@@ -273,6 +273,7 @@ const PL = (() => {
   const FOLLOWS = /^(ap|pa|pp|vn|imps|ant|(past|cond)\.[12]sg\.n)$/;
   function follows(L, key) {
     const f = L.forms || {}, first = k => (f[k] || [])[0] || '', inf = first('inf'), was = first('past.3sg.n'), he = first('past.3sg.m'), they = first('pres.3pl'), I = first('pres.1sg');
+    if (L.lends && L.lends.includes(key)) return [];
     if (key === 'ap' || key === 'pa') return L.asp !== 'pf' && /ą$/.test(they) ? [`${they.slice(0, -1)}ąc${key === 'pa' ? 'y' : ''}`] : [];
     if (/\.n$/.test(key)) return was ? [was + (key.startsWith('cond') ? 'by' : '') + (key.includes('1sg') ? 'm' : 'ś')] : [];
     if (key === 'ant') return L.asp !== 'pf' || !/ł$/.test(he) ? [] : [he.replace(/ł$/, /[aeiouyąęó]ł$/.test(he) ? 'wszy' : 'łszy')];
@@ -414,6 +415,7 @@ const PL = (() => {
       refl: !!d.refl, note: d.note || '', hidden: !!d.hidden, extra: !!d.extra, from: d.from || null,
       bound: d.hidden === 'bound',   // lives only inside prefixed verbs: -jąć
       base: d.base || null,      // for irregular prefixed verbs given in full (wyjść ← iść)
+      lends: d.lends || null,    // forms only its prefixed verbs have: zapięty, zapięcie, but nobody says pięty for piąć
       now: !!d.now,              // powinien: a past tense in shape, a present in meaning, and nothing else
     };
     if (d.from) {

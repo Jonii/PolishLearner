@@ -456,7 +456,8 @@ const Apart = (() => {
     const reflexive = / się$/.test(name), { own, sie } = PL.bySie(L && L.m && !/^\(impf/.test(L.m) ? L.m : ''), [its, others] = reflexive && !PL.LEX[name] ? [sie, own] : [own || sie, own && sie];
     const m = (its && (!mem || its.length >= mem.m.length) && its) || (mem && mem.m) || (twin && `${twin.m} (ongoing, or again and again)`) || its;
     const near = nest ? nest.members.filter(x => x !== mem) : [];
-    const sentences = [...new Map(PL.ITEMS.filter(it => it.type === 'cloze' && (it.lemma === name || (L && it.lemma === L.lemma) || (mem && it.nest === mem.nest && it.member === mem.i))).map(it => [it.pre + it.a + it.post, it])).values()].slice(0, 6);
+    const inSentence = it => (it.type === 'cloze' || (it.type === 'decode' && it.ctx)) && (it.lemma === name || (L && it.lemma === L.lemma) || (mem && it.nest === mem.nest && it.member === mem.i));
+    const sentences = [...new Map(PL.ITEMS.filter(inSentence).map(it => [it.pre + PL.wordOf(it) + it.post, it])).values()].slice(0, 6);
     el.innerHTML = `
       <p class="up-link"><a href="#apart">Take apart</a></p>
       <h1 class="big-word">${parts.length > 1 ? UI.apart(parts) : UI.word(parts)}</h1>

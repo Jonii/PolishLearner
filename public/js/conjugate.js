@@ -55,6 +55,7 @@
     'brać': { ze: 'z', ode: 'od', roze: 'roz', pode: 'pod', nade: 'nad', wez: 'wz' },
     'jąć': { zd: 'zde', od: 'ode', ob: 'obe', pod: 'pode' },
     'ciąć': { ś: 'ze', w: 'we', od: 'ode', ob: 'obe', pod: 'pode', roz: 'roze' },
+    'piąć': { s: 'ze', w: 'we', ws: 'wes', od: 'ode', pod: 'pode', roz: 'roze' },
   };
 
   const isVerb = w => PL.LEX[w] && PL.LEX[w].pos === 'verb';
@@ -98,7 +99,9 @@
         if (from) PL.verb(w, { from, m, asp: asp || (pf ? 'impf' : 'pf') });
       }
       if (ipf) pair(bare(ipf), word, m, () => {
-        const from = onKnownBase(bare(ipf));
+        // The partner has the same prefix: wspinać goes with wspiąć (ws-), it is not w- on spinać.
+        const pfx = seg.split('|')[0];
+        const from = onKnownBase(bare(ipf), pfx.endsWith('-') && ipf.startsWith(pfx.slice(0, -1)) ? pfx : '');
         return Object.assign({ m: '', asp: 'impf' }, from ? { from } : regular(bare(ipf), partnerClass(bare(ipf), w)));
       });
       if (pf) {
