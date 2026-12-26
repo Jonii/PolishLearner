@@ -182,7 +182,7 @@ const Practice = (() => {
     if (!cur || cur.state !== 'ask' || !norm(value)) return;
     if (cur.whole) { checkWhole(value); return; }
     if (cur.it.type === 'stamp') { checkStamp(norm(value)); return; }
-    if (isRight(value)) { finish(); return; }
+    if (isRight(value)) { cur.mine = value.trim(); finish(); return; }
     const plain = PL.stripDiacritics(norm(value));
     if (!cur.near && answers(cur.it).some(a => PL.stripDiacritics(norm(a)) === plain)) {
       almost('Only the Polish letters differ. Look again at ą ę ó ł ś ć ń ź ż.');
@@ -445,12 +445,25 @@ const Practice = (() => {
     onAnswer();
   }
 
+  // A sentence often has more than one right answer. If the learner found another than ours, say what it is.
+  function alsoRight() {
+    const { it, mine } = cur;
+    if (!mine || it.type !== 'cloze' || norm(mine) === norm(it.a)) return '';
+    PL.meet(norm(mine));
+    const L = lexOf(it), hits = PL.FORM_INDEX[norm(mine)] || [], own = hits.find(h => L && h.lemma === L.lemma), hit = own || hits[0];
+    if (!hit) return '<p>Yours is just as right.</p>';
+    const H = PL.LEX[hit.lemma], word = colour(mine, H.lemma, hit.key);
+    const sense = (PL.glossIn(H.m, it.tr) || PL.brief(H.m)).replace(/^(?!to )/, H.pos === 'verb' ? 'to ' : '');
+    if (!own) return `<p>Yours is just as right: ${H.lemma === norm(mine) ? UI.link(H.lemma, word) : `${word}, from ${UI.link(H.lemma)}`}, ${esc(sense)}.</p>`;
+    return `<p>Yours is just as right: ${word}, ${H.pos === 'verb' ? `‘${esc(PL.formSense(H, hit.key))}’` : esc(PL.formLabel(H, hit.key))}.</p>`;
+  }
+
   // One or two lines on why the word looks the way it does; the whole rule only while it is young
   // or was just missed.
   function afterHTML() {
     const { it, rule, isNew, level, result, used } = cur;
     const m = memberOf(it), L = lexOf(it), key = PL.cellOf(it);
-    const lines = [];
+    const lines = [alsoRight()];
     if (m) {
       const from = it.ipf ? m.w : m.from;
       const bits = [UI.way(m), from && `from ${UI.link(from)}${from !== it.cue && !it.ipf ? `, ${esc(PL.brief(m.fm || PL.meaningOf(from, PL.NEST[m.nest])))}` : ''}`].filter(Boolean);

@@ -132,8 +132,38 @@
       hand: true,
     };
     validateCloze(it, d);
+    otherReadings(it);
     addItem(it);
     return it;
+  }
+
+  /* ── What the English leaves open ── */
+
+  // "You" can be one person or several, "we" and "they" men or women. A Polish verb has to choose; the
+  // English does not say. Where the card is not about that choice, every reading of it is right.
+  const ABOUT_THE_FORM = /^(PRES|PAST|FUT|IMP|COND|PRON|VOC):/;
+  const TO_ONE = /^(ty|ci|cię|ciebie|tobie|tobą|twój|twoj\p{L}*|twoi\p{L}*|twym|sam|sama)$/u;
+  const speaksToOne = text => (PL.norm(text).match(/\p{L}+/gu) || [])
+    .some(w => TO_ONE.test(w) || (FORM_INDEX[w] || []).some(x => /2sg/.test(x.key)));
+
+  function otherReadings(it) {
+    const L = PL.LEX[bare(it.lemma || '')];
+    if (!L || L.pos !== 'verb' || ABOUT_THE_FORM.test(it.rule)) return;
+    const own = keysOf(L.lemma, it.a), rest = `${it.pre} ${it.post}`;
+    let from, to, spelt;
+    if (own.some(k => /^(pres|fut|imp)\.2sg$/.test(k)) && !speaksToOne(rest) && !/\(to (a|one)\b/.test(it.tr)) {
+      from = /^(pres|fut|imp)\.2sg$/; to = k => k.replace('2sg', '2pl');
+      spelt = w => (/sz$/.test(w) ? w.replace(/sz$/, 'cie') : `${w}cie`);
+    } else if (own.some(k => /^past\.[12]pl\.v$/.test(k)) || (own.includes('past.3pl.v') && /\bthey\b/i.test(it.tr))) {
+      from = /^past\.[123]pl\.v$/; to = k => k.replace(/v$/, 'p');
+      spelt = w => (/li(śmy|ście)?$/.test(w) ? w.replace(/li(śmy|ście)?$/, 'ły$1').replace(/eły(śmy|ście)?$/, 'ały$1') : null);
+    } else return;
+    const others = [it.a].concat(it.alt).map(w => {
+      const hits = FORM_INDEX[PL.norm(w)] || [], hit = hits.find(x => from.test(x.key));
+      const form = hit ? (PL.LEX[hit.lemma].forms[to(hit.key)] || [])[0] : hits.length ? null : spelt(w);
+      return form && (/^\p{Lu}/u.test(w) ? form[0].toUpperCase() + form.slice(1) : form);
+    });
+    others.forEach(w => { if (w && w !== it.a && !it.alt.includes(w)) it.alt.push(w); });
   }
 
   // The answer must be a real form of the cue word (or of a prefixed verb built on it).
@@ -411,14 +441,16 @@
             pre: b.pre, word: b.a, post: b.post, tr, cell, seg: mem.seg, a: mem.m, lit: mem.lit || '',
             q: `What does *${b.a}* mean here?`, note: mem.n || '', base: mem.w,
           });
-          // … and produce it
-          if (mem.from && !mem.nobuild) {
+          // … and produce it (unless the hint would be the word itself)
+          const cue = rootCue(mem, nest);
+          if (!mem.nobuild && bare(cue) !== bare(mem.w)) {
             const it = {
               type: 'cloze', fmt: 'type', rule, nest: nest.id, member: mem.i,
-              cue: rootCue(mem, nest), lemma: mem.w,
+              cue, lemma: mem.w,
               pre: b.pre, a: b.a, alt: b.alt, post: b.post, tr, cell, note: mem.n || '', seg: mem.seg,
             };
             if (lemmasOf(b.a).length) validateCloze(it, {});
+            otherReadings(it);
             addItem(it);
           }
         });
