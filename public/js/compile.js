@@ -168,14 +168,28 @@
   // What stands before the blank in its own clause.
   const clauseOf = pre => pre.split(/[.,;:!?…–—„”]/).pop().trim();
 
+  // Whose form is it, with this clue? większy ← duży, jadę ← iść / jechać, zaproszeni ← zaprosić, się powtórzy ← powtórzyć.
+  // Returns the word, or null if it is no form of the clue.
+  function ownerOf(cue, form) {
+    for (const c of cue.split(' / ')) {
+      const w = PL.LEX[c] ? c : bare(c);
+      if (!PL.LEX[w] && !PL.openWord(w)) continue;
+      if (!lemmasOf(form).includes(w)) PL.meet(verbIn(form));
+      const all = lemmasOf(form), graded = o => (PL.LEX[o].compOf || PL.LEX[o].supOf) === w;
+      const own = all.find(o => o === w) || all.find(graded) || all.find(o => derivesFrom(o, w));
+      if (own) return own;
+    }
+    return null;
+  }
+
   /* ── Cards of the learner's own ── */
 
   // { rule, cue, s: 'Nie mam {czasu}.', t, from: 'text' or 'claude' }. They are kept with the progress (srs.js).
   // Returns the exercise, or null: the answer is no form of its word, or the site has this very card.
   function addOwn(card) {
-    const R = PL.RULES[card.rule], before = PL.WARNINGS.length;
-    if (!R || !card.s || !PL.LEX[bare(card.cue)] && !PL.openWord(bare(card.cue))) return null;
-    const it = compileCloze(card.rule, { cue: card.cue, s: card.s, t: card.t });
+    const R = PL.RULES[card.rule], b = card.s && parseBlank(card.s), lem = b && ownerOf(card.cue || '', b.a), before = PL.WARNINGS.length;
+    if (!R || !lem) return null;
+    const it = compileCloze(card.rule, { cue: card.cue, lem, s: card.s, t: card.t });
     const sound = PL.WARNINGS.length === before;
     PL.WARNINGS.length = before;
     if (!it) return null;
@@ -783,7 +797,7 @@
 
   Object.assign(PL, {
     compile, ITEMS, ITEM, BY_RULE, FORM_INDEX, NEST, MEMBER, indexForms,
-    patternFor, formsOf, keysOf, lemmasOf, derivesFrom, parseBlank, nontrivial, meaningOf,
+    patternFor, formsOf, keysOf, lemmasOf, ownerOf, verbIn, derivesFrom, parseBlank, nontrivial, meaningOf,
     caseOf, cellOf, wordOf, tells, cardParts, movedIn, jointIn, brief, addOwn, dropOwn, clearOwn,
   });
 })();

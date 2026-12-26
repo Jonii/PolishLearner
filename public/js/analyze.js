@@ -247,7 +247,7 @@
   // The only word of its clause that could be a verb probably is one: Mamy mały domek; Czy może mi pan pomóc?
   // And where there is none, the only infinitive: Jak dojść do dworca?
   // After który or że there has to be one: o których wolę nie mówić, które piekła mama.
-  const WANTS_A_VERB = /^(że|bo|gdy|jeśli|jeżeli|ponieważ|gdyż|skoro|zanim|kiedy)$/, NO_VERB_NEEDED = /^(to|trzeba|można|warto|wolno|widać|słychać|brak|by)$/;
+  const WANTS_A_VERB = /^(że|bo|gdy|jeśli|jeżeli|ponieważ|gdyż|skoro|zanim|kiedy|choć|chociaż|dopóki|(gdy|jak|że|a)by(m|ś|śmy|ście)?)$/, NO_VERB_NEEDED = /^(to|trzeba|można|warto|wolno|widać|słychać|brak|by)$/;
   function markSoleVerbs(words) {
     let clause = [];
     const isInf = r => r.key === 'inf';
@@ -256,8 +256,15 @@
       if (could.length === 1) could[0].soleVerb = finite;
       const first = clause[0] && clause[0].readings[0].kind === 'prep' ? clause[1] : clause[0];
       if (could.length === 1 && first && first !== could[0] && (WANTS_A_VERB.test(PL.norm(first.t)) || first.readings.some(r => r.word === 'który'))
-        && !clause.some(x => x.readings[0].kind === 'guess' || !x.readings[0].word || x.readings.some(r => r.key === 'imps') || NO_VERB_NEEDED.test(PL.norm(x.t)))) could[0].must = true;
+        && !(/^(że|a)by/.test(PL.norm(first.t)) && inf.some(x => x !== could[0])) && !(/^(gdy|jak)by/.test(PL.norm(first.t)) && clause[1] && PL.norm(clause[1].t) === 'nie') && !clause.some(x => x.readings[0].kind === 'guess' || !x.readings[0].word || x.readings.some(r => r.key === 'imps') || NO_VERB_NEEDED.test(PL.norm(x.t)))) could[0].must = true;
       else if (!could.length && inf.length === 1) inf[0].soleVerb = isInf;
+      // Dopiero co je miałam: one of the two is a verb and nothing else. But: będę miał, będzie piła.
+      const surely = could.filter(x => x.readings.every(r => finite(r) || isInf(r)));
+      if (could.length > 1 && surely.length === 1 && !clause.some((x, i) => i && OPENS.test(PL.norm(x.t)) || /^(i|a|oraz|lub|albo|ani|ale|czy|to|niech|aż)$/.test(PL.norm(x.t)))) {
+        const will = surely[0].readings.some(r => r.word === 'być' && /^fut/.test(r.key));
+        // je: them. A noun or an adjective (była, minie, pali) says too little.
+        could.filter(x => x !== surely[0] && x.readings.some(r => r.pos === 'pron') && !(will && x.readings.some(r => /^past\.3/.test(r.key || '')))).forEach(x => { x.noVerb = true; });
+      }
       clause = [];
     };
     words.forEach(x => { if (x.breaks) close(); clause.push(x); });
@@ -324,6 +331,8 @@
       || (x.readings.some(r => r.pos === 'noun') && nouns.every(n => caseIn(n) === 'GEN'));
   }
 
+  const onlyPlural = r => r.pos === 'noun' && !!PL.LEX[r.word] && PL.LEX[r.word].pos === 'noun' && !PL.LEX[r.word].forms['sg.NOM'];
+  const HALF = /^(pół|półtora|ćwierć|jednego|około|o)$/, WHOM = /^(ja|ty|on|ona|ono|my|wy|oni|one|pan|pani|państwo)$/;
   const AND = /^(i|oraz|lub|albo|ani)$/, HIM = /^(on|ona|ono|oni|one)$/;
 
   // Pronouns that own nothing: dla mnie czasu is no "time of me".
@@ -339,10 +348,10 @@
     markSoleVerbs(words);
     // What has been said so far in this clause: the last preposition with its cases (and the one the verb
     // before it wants there), the verb and what it wants.
-    let gov = null, verb = null, name = '', asks = [], be = false, none = false, negated = false, subject = false, alone = false, object = false;
+    let gov = null, verb = null, name = '', asks = [], be = false, none = false, negated = false, subject = false, alone = false, object = false, whom = false;
     words.forEach((x, i) => {
       const k = PL.norm(x.t), prev = x.breaks ? null : words[i - 1], nextUp = next(words, i);
-      if (x.breaks) { gov = verb = null; name = ''; asks = []; be = none = negated = subject = alone = object = false; }
+      if (x.breaks) { gov = verb = null; name = ''; asks = []; be = none = negated = subject = alone = object = whom = false; }
       if (gov && byItself(prev, x) && verb && !object && PL.takesObject(verb.readings[0].word || '') && x.readings.some(r => r.pos === 'noun' && caseIn(r) === (negated ? 'GEN' : 'ACC'))) gov = null;
       const many = prev && (MANY.test(PL.norm(prev.t)) || isNumber(prev.readings[0])) ? prev : null;
       const few = prev && isFew(prev.readings[0]) ? prev : null;
@@ -368,11 +377,14 @@
           }
           else {
             if (c === 'LOC') s -= 4;
-            if (asks.includes(c) && !(negated && c === 'ACC')) s += 2.5;
+            // budzą mnie dzwony: the verb has its object already, so this is who does it
+            const second = whom && !subject && !joined && !ofNoun && !howLong(r, nextUp) && !counts(r) && !/^(wszyscy|sam|co|kto|nieco)$/.test(r.word || '') && x.readings.some(y => caseIn(y) === 'NOM');
+            if (second && /ACC|NOM/.test(c)) s += c === 'ACC' ? -1.5 : 1;
+            else if (asks.includes(c) && !(negated && c === 'ACC')) s += 2.5;
             else if (none) s += { GEN: 2.2, NOM: -1, ACC: -2 }[c] || 0;
             else if (be) s += { NOM: 1, ACC: -2.5, INS: 1 }[c] || 0;
             else if (verb) s += c === 'NOM' ? (subject ? -0.6 : 0.2) : c === 'ACC' ? (negated ? -1 : wantsObject(asks) || (alone && !subject && r.pos !== 'pron' && !howLong(r, nextUp)) ? -0.8 : 0.7) : c === 'GEN' ? (negated ? 1.3 : -0.9) : 0;
-            else if (c === 'NOM' && !subject) s += 0.8;
+            else if (c === 'NOM' && !subject) s += 0.85;
             else if (c === 'GEN' && !prev) s -= 0.8;
             if (r.pos === 'adj' && cell === 'm.ACC' && /ego$/.test(k)) s -= 0.6;     // only before a living noun
             if (ofNoun && c === 'GEN') s += 1.6;
@@ -383,12 +395,20 @@
           if (k === 'nie' && !(prev && prev.readings[0].kind === 'prep')) s -= 8;                               // "them" only right after a preposition
           if (k === 'mamy' && !gov && !none && !ofNoun) s -= prev && PL.norm(prev.t) === 'nie' ? 6 : nextUp && PL.norm(nextUp.t) === 'nie' ? 0 : 1.5;      // we have, more often than “of Mum”; but: Mamy nie ma
           if (gov && HIM.test(r.word || '') && k[0] !== 'n') s -= 8;                                           // na jego film: “him” would be niego there
-          if (joined && r.pos !== 'adj' && c === caseIn(joined.readings[0])) s += 1.5;                           // psów i ludzi
+          // psów i ludzi; o miłości i nienawiści: the preposition is meant for both
+          const both = joined && joined.had.gov && (r.pos !== 'pron' || joined.readings[0].pos === 'pron') && !(nextUp && PL.norm(nextUp.t) === joined.had.gov.word);      // czas na mówienie i czas na …
+          if (joined && r.pos !== 'adj' && c === caseIn(joined.readings[0])) s += !both ? 1.5 : c === 'LOC' ? 8 : 4;
           if (c === 'NOM' && prev && PL.norm(prev.t) === 'jak' && r.pos === 'noun') s += 1;                      // jak gnój na polu
           if (cell === 'sg.VOC' && nextUp && nextUp.readings.every(y => /VOC|LOC/.test(caseIn(y)))) s += 5;     // panie doktorze
+          if (r.word === 'wszystko' && c === 'INS' && !gov && !asks.includes('INS')) s -= 1;                    // wszystkim: to everybody
+          if (r.word === 'metr' && /^sg\.(GEN|INS|LOC)$/.test(cell) && !many && !(prev && HALF.test(PL.norm(prev.t))) && !(nextUp && /^(kwadrat|sześcien|nad|pod)/.test(PL.norm(nextUp.t)))) s -= 1.2;      // blisko metra
+          const passive = verb && /^(być|zosta(ć|wać))$/.test(verb.readings[0].word || '');
+          if (onlyPlural(r) && !x.readings.some(y => isVerb(y) || (passive && y.pos === 'adj'))) s += 0.6;       // lody: ice cream, not pieces of ice
+          if (k === 'nią' && c === 'ACC' && !gov) s -= 4;                                                       // with her; “her” is ją
           if (r.word === 'ono' && c === 'ACC') s -= 0.3;                                                        // je: them, more often than it
           if (verb && c === 'NOM') s -= mismatch(verb.readings[0], r);
         }
+        if (x.noVerb && finite(r)) s -= 3;
         if (isVerb(r)) s += x.must && finite(r) ? 12 : (gov ? -3 : verb || r.key === 'inf' ? 0.2 : 1.2) + (x.soleVerb && x.soleVerb(r) ? 2 : 0);
         if (isVerb(r) && nextUp && PL.norm(nextUp.t) === 'się') s += 2;
         if (r.key === 'inf' && verb && MODAL.test(verb.readings[0].word || '')) s += 2;      // nie mogę odkryć
@@ -425,13 +445,14 @@
         alone = !!best.word && (!PL.takesObject(best.word) || sieBy(words, i)) && !infinitiveAfter(words, i);
         verb = x;
         gov = null;
-        object = false;
+        object = whom = false;
         subject = lookBack(words, i, name, none, negated);
       } else if (nominal(best)) {
         if (!gov && /ACC|GEN/.test(caseIn(best)) && best.pos !== 'adj') object = true;
+        if (!gov && caseIn(best) === 'ACC' && WHOM.test(best.word || '') && !x.readings.some(r => caseIn(r) === 'NOM')) whom = true;
         if (!passes(best)) { gov = null; x.noun = !counts(best) && !SELF.test(best.word || ''); }
         if (caseIn(best) === 'NOM') subject = true;
-      }
+      } else if (OPENS.test(k)) whom = false;                                                       // zapytaj ich czy coś zjedzą
     });
     agree(words);
     subjects(words);

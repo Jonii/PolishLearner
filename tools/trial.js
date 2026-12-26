@@ -141,7 +141,7 @@ function readable(d) {
   const one = v => (v === null || v === undefined || v === '' ? '–' : Array.isArray(v) ? v.map(one).join(' + ') : typeof v !== 'object' ? String(v)
     : v.now !== undefined && v.was !== undefined ? `${v.was} → ${v.now || '(nothing)'} [${v.kind}, ${v.rule || 'no rule'}]\n      nudge: ${v.hint}\n      why: ${v.why}`
       : v.t && v.r ? `${v.t} (${v.r}${v.g ? `, ${v.g}` : ''})` : v.after ? v.en : v.token ? `${v.token.t}: ${v.base}, ${v.means}, ${v.form}; ${one(v.pieces)}${v.sure ? '' : ' (not sure)'}`
-        : v.words && v.text ? `${v.words.map(x => x.t).join(' ')}: ${v.text}` : v.s ? (v.why ? `${v.s} (${v.why})` : `${v.cue}: ${v.s} = ${v.t}`) : Object.values(v).map(one).join(' = '));
+        : v.words && v.text ? `${v.words.map(x => x.t).join(' ')}: ${v.text}` : v.s ? (v.why ? `${v.s} (${v.why})` : `${v.cue}: ${v.s} = ${v.t}`) : v.it && v.given ? `${v.it.a} ← ${v.given}` : Object.values(v).map(one).join(' = '));
   return Object.entries(d).filter(([k]) => !['words', 'text'].includes(k) || typeof d[k][0] === 'object')
     .map(([k, v]) => (Array.isArray(v) && k !== 'pieces' ? `${k}:${v.length ? v.map(x => `\n    ${one(x)}`).join('') : ' none'}` : `${k}: ${one(v)}`)).join('\n  ');
 }

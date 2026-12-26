@@ -161,6 +161,8 @@
     if (lead && !(onlyNoun(x) && none(lead, wantedHere(x, i, words)) && none(x, wantedHere(x, i, words)))) return null;                    // the adjective before it says enough, unless both are wrong
     if (could(x).every(r => EITHER.test(r.word))) return null;
     const objects = ['ACC', 'VOC', ...(mine(v) ? ['NOM'] : [])], asked = asks.filter(c => CASE_NAME[c]);
+    // Tu się łapie taksówkę: nobody in particular does it, and what it is done to stays the object
+    if (/ się$/.test(name) && /\.3sg(\.n)?$/.test(v.key) && PL.takesObject(v.word) && only(x, ['ACC']) && !words.slice(0, i).some((y, k) => is.nominal(y.readings[0]) && caseOf(y.readings[0]) === 'NOM' && !words.slice(k + 1, i + 1).some(z => z.breaks))) return null;
     if (asked.length) {
       if ((LATER.test(name) && !mine(v)) || !only(x, objects) || !none(x, asked)) return null;
       // Whom it is done to stands there already: Życzę ci | szczęście

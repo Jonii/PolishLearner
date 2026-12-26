@@ -264,6 +264,13 @@ PL.noun('kolega', { g: 'm1', m: 'friend, colleague (male)', cls: 'n-m-a',
   sg: 'kolega kolegi koledze kolegę kolegą koledze kolego',
   pl: 'koledzy kolegów kolegom kolegów kolegami kolegach koledzy',
   note: 'g → dz before *-e*: *koledze*, plural *koledzy*.' });
+PL.noun('SMS', { g: 'm2', m: 'text message', cls: 'n-m-hard',
+  sg: 'SMS SMS-a SMS-owi SMS-a/SMS SMS-em SMS-ie SMS-ie',
+  pl: 'SMS-y SMS-ów SMS-om SMS-y SMS-ami SMS-ach SMS-y',
+  note: 'Abbreviations take their endings after a hyphen: *SMS-a, SMS-em*. Said *es-em-es*. Written like a word it is *esemes, esemesa*.' });
+PL.noun('wi-fi', { g: 'n', m: 'wi-fi', cls: null,
+  sg: 'wi-fi wi-fi wi-fi wi-fi wi-fi wi-fi wi-fi',
+  note: 'Never changes its form.' });
 PL.noun('Marek', { g: 'm1', m: 'Marek (name)', cls: 'n-m-pers',
   sg: 'Marek Marka Markowi Marka Markiem Marku Marku',
   note: 'Fleeting *e*: Marka, Markowi.' });

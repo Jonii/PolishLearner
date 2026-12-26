@@ -228,6 +228,18 @@ test('a new card is taken only if the site itself can vouch for it', () => {
   assert.equal(Tutor.fits(PL.RULES['LOC:w-na'], { cue: 'góry', sentence: 'Rodzice są w {górach}.', translation: 'My parents are in the mountains.' }).cue, 'góra');
 });
 
+test('a new sentence is checked the way its rule works: pairs, comparatives, participles, się', () => {
+  const tried = (rule, cue, sentence) => { const x = Tutor.tried(PL.RULES[rule], { cue, sentence, translation: 'Something.' }); return x.card ? `${x.card.cue} → ${PL.ownerOf(x.card.cue, PL.parseBlank(x.card.s).a)}` : x.why; };
+  assert.equal(tried('MOT:foot', 'iść / jechać', 'Jutro {jedziemy} nad morze.'), 'iść / jechać → jechać');
+  assert.equal(tried('ADJ:comp', 'duży', 'Mój brat ma {większy} pokój ode mnie.'), 'duży → większy');
+  assert.equal(tried('SEN:passive', 'zaprosić', 'Jesteście {zaproszeni} na kolację w sobotę.'), 'zaprosić → zaprosić');
+  assert.equal(tried('SIE:self', 'umyć', 'Muszę {się umyć} przed kolacją.'), 'umyć → umyć');
+  assert.equal(tried('SEN:vn', 'gotować', 'Pomóż mi przy {gotowaniu} obiadu.'), 'gotować → gotować');
+  assert.equal(tried('SEN:ac', 'czekać', 'Dzwonię do ciebie, {czekając} na autobus.'), 'czekać → czekać');
+  assert.equal(tried('MOT:foot', 'iść / jechać', 'Jutro {biegniemy} do parku.'), 'biegniemy is not a form of iść / jechać');
+  assert.equal(tried('ACC:object', 'kawa', 'Rano piję {kawa}.'), 'the reader sees another case in it: sg.NOM');
+});
+
 test('new sentences are solved once more without the answers, and only what comes out the same stays', () => {
   const q = Tutor.sentences(PL.RULES['GEN:negation'], { n: 4, fresh: ['parasol'] });
   assert.match(q.user, /no sentence of the website has yet: parasol\./);
