@@ -51,7 +51,7 @@ test('typical mistakes are caught, with the right form', () => {
     'Rozmawiam z moją siostra.': 'siostra→siostrą',
     'Dziękuję za pomocy.': 'pomocy→pomoc',
     'Myślę o ty.': 'ty→tobie',
-    'Pomagam mój brat.': 'mój→mojemu/memu, brat→bratu',
+    'Pomagam mój brat.': 'mój→mojemu, brat→bratu',
     'Ja idzie do domu.': 'idzie→idę',
     'Ona poszedł do domu.': 'poszedł→poszła',
     'Mój brat mieszkam tutaj.': 'mieszkam→mieszka',
