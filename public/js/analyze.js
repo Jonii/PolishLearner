@@ -10,8 +10,9 @@
      form      the full tables of the lexicon and the dictionary
      family    family words that never change (po polsku, głównie)
      prefixed  a known verb with a prefix: do + czytała
+     form, with `made`: worked out from a known word, piernikarzom ← piernik (derive.js)
      guess     nothing known but the shape: prefix, suffix, ending
-   The last two are marked as guesses (sure: false). A word typed without
+   The last three are marked as guesses (sure: false). A word typed without
    its marks (sie, zeby) is read as the word it stands for (typed: 'się').
 
    Forms are ambiguous (domu: of the house / in the house), so the
@@ -54,10 +55,12 @@
     return { kind: 'form', word: lemma, key, slot, pos, m: L.m, rank: L.row ? L.row.rank : 0, sure: true };
   }
 
-  function readingsOf(w) {
+  // name: it has a capital letter in the middle of a sentence
+  function readingsOf(w, name) {
     const out = known(PL.norm(w));
     if (!out.length) out.push(...unmarked(w));
-    if (!out.length) out.push(...prefixed(PL.norm(w)));
+    if (!out.length && !name) out.push(...prefixed(PL.norm(w)));
+    if (!out.length) out.push(...worked(PL.norm(w), name));
     if (!out.length) out.push(...guesses(w));
     return out;
   }
@@ -72,14 +75,25 @@
       if (L.hidden && !Object.values(TOGETHER).includes(lemma) && (PL.FORM_INDEX[k] || []).some(x => !PL.LEX[x.lemma].hidden)) return;
       const r = formReading(lemma, key);
       if (L.goes && !/[ae]j$/.test(k)) r.men = PL.goesWith(L, key, k) === 'men';      // dwóch panów stoi, like pięć
-      out.push(r);
-      // spóźnienie, zepsuty (samochód): the same as the object
-      if (L.pos === 'verb' && /^(vn|pp|pa)$/.test(key)) out.push({ ...r, slot: r.slot.replace('NOM', 'ACC') });
+      out.push(r, ...twice(r));
     });
     (PL.MEMBER[k] || []).forEach(m => {
       if (!out.some(r => r.word === bare(m.w))) out.push({ kind: 'family', word: m.w, key: null, pos: m.pos, m: m.m, member: m, sure: true });
     });
     return out;
+  }
+
+  // spóźnienie, zepsuty (samochód): the same as the object
+  const twice = r => (/^(vn|pp|pa)$/.test(r.key) ? [{ ...r, slot: r.slot.replace('NOM', 'ACC') }] : []);
+
+  // piernikarzom: in no list, but it can be worked out from piernik (derive.js)
+  function worked(k, name) {
+    const all = PL.madeOf(k, name), best = Math.min(...all.map(L => L.made.cost));
+    return all.flatMap(L => {
+      const as = { m: L.m, sure: false, made: L.made, weight: (best - L.made.cost) * 8 };
+      if (L.pos === 'adv') return [{ kind: 'little', word: k, ...as }];
+      return Object.keys(L.forms).filter(key => L.forms[key].some(f => PL.norm(f) === k)).flatMap(key => { const r = { ...formReading(L.lemma, key), ...as }; return [r, ...twice(r)]; });
+    });
   }
 
   // Typed without the marks, as people do on a phone: sie → się, zeby → żeby, bedziesz → będziesz.
@@ -564,9 +578,10 @@
       // the adjectives before it, past other adjectives and numbers (moje dwie młodsze siostry), and one after it
       const near = [];
       for (let j = i; j > 0 && !words[j].breaks && (words[j - 1].readings.some(isAdj) || counts(words[j - 1].readings[0])); j--) if (words[j - 1].readings.some(isAdj)) near.push(words[j - 1]);
-      if (words[i + 1] && !words[i + 1].breaks && words[i + 1].readings.some(isAdj) && !(PL.norm(words[i + 1].t) === 'to' && words[i + 2] && !words[i + 2].breaks && words[i + 2].readings.some(r => r.key === 'inf'))) near.push(words[i + 1]);      // not: w stanie | to zrobić
+      if (words[i + 1] && !words[i + 1].breaks && words[i + 1].readings.some(isAdj) && !/^(prawa|dobra|zła)$/.test(PL.norm(words[i + 1].t)) && !(PL.norm(words[i + 1].t) === 'to' && words[i + 2] && !words[i + 2].breaks && words[i + 2].readings.some(r => r.key === 'inf'))) near.push(words[i + 1]);      // not: znajomość prawa, w stanie | to zrobić
       near.forEach(A => {
-        if (A.soleVerb && A.readings.some(A.soleVerb) && sieBy(words, words.indexOf(A))) return;      // Widzowie śmiali się: nobody bold
+        // Widzowie śmiali się: nobody bold; dostaną dużą zniżkę: they will get, no participle
+        if (A.soleVerb && A.readings.some(A.soleVerb) && (sieBy(words, words.indexOf(A)) || A.readings.filter(isAdj).every(r => DECLINED.test(r.key)))) return;
         let best = null;
         A.readings.filter(isAdj).forEach(a => N.readings.filter(isNoun).forEach(n => {
           const [slot, c] = (a.slot || a.key).split('.'), s = a.score + n.score;
@@ -788,12 +803,13 @@
     let gap = '';
     tokens.forEach(x => {
       if (!/\p{L}/u.test(x.t) || /^\d/.test(x.t) || /^(?!li$|il$)[ivxl]{2,}$/i.test(x.t)) { gap += x.t; return; }      // XIX wiek, 25go grudnia
-      x.readings = readingsOf(x.t);
+      x.name = /^\p{Lu}/u.test(x.t) && words.length > 0 && !/[.!?…\n]/.test(gap);
+      x.readings = readingsOf(x.t, x.name);
+      x.name = x.name && !x.readings[0].sure && !x.readings[0].made;
       x.breaks = /[.,;:!?…()"„”\n/–—]| -|- /.test(gap);
       x.digits = /\d/.test(gap);      // 10 lat
       x.starts = !words.length || /[.!?…\n„"]/.test(gap);
       x.anew = !words.length || /[.!?…\n]/.test(gap);      // the same without the quotation marks
-      x.name = !x.readings[0].sure && /^\p{Lu}/u.test(x.t) && words.length > 0 && !/[.!?…\n]/.test(gap);
       x.gap = gap.trim();
       gap = '';
       words.push(x);

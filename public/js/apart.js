@@ -301,7 +301,7 @@ const Apart = (() => {
   function panel(res, x) {
     const [r, ...others] = x.readings, odd = (res.odd || []).find(f => f.x === x), whole = inPhrases(res, x);
     return `${whole.length ? `<section class="whole-phrase"><h2>Part of an expression</h2>${whole.map(p => `<p>${expression(p)}${p.phrase.fi && SRS.state.prefs.finnish ? `<br><span class="soft">In Finnish: ${md(p.phrase.fi)}</span>` : ''}</p>`).join('')}</section>` : ''}<section><div class="big-word">${UI.apart(PL.readingParts(x))}</div>${odd ? `<p class="odd-note">${nudge(odd)}</p>` : ''}${about(res, x, r)}${cardOf(res, x) ? '<div><button class="quiet" type="button" data-keep>Keep the sentence as a card</button></div>' : ''}</section>
-      ${others.length && r.sure ? `<section><h2>It could also be</h2><ul class="plain">${dedupe(others, r).slice(0, 5).map(o => `<li>${label(o)}</li>`).join('')}</ul></section>` : ''}`;
+      ${others.length && (r.sure || r.made) ? `<section><h2>It could also be</h2><ul class="plain">${dedupe(others, r).slice(0, 5).map(o => `<li>${label(o)}</li>`).join('')}</ul></section>` : ''}`;
   }
 
   /* ── Cards from a text ── */
@@ -340,12 +340,25 @@ const Apart = (() => {
     return list.filter(r => { const l = label(r); if (seen.has(l) || (!r.sure && first.sure)) return false; seen.add(l); return true; });
   };
 
+  const everything = w => `<p><a href="${UI.wordHref(w)}">Everything about <span lang="pl">${esc(w)}</span></a></p>`;
+
   // podkopać: what can be said of a verb that is not in the dictionary, though it is with other prefixes
   function prefixedVerb(r) {
     const rule = `PFX:${PL.stampOf(`${r.prefix}-`)}`, future = r.asp === 'pf' && /^pres/.test(r.key);
     return `<p>Not in my dictionary, but it is ${UI.link(r.base)}, ${esc(PL.brief(PL.LEX[r.base].m))}, with <span class="pfx pl" lang="pl">${esc(r.prefix)}-</span>. What that prefix can say:</p>
       <ul class="plain"><li>${ruleLink(rule)}</li></ul>
-      <p>${r.asp === 'pf' ? `Most likely perfective: it gets done${future ? ', and this form is about the future' : ''}.` : 'Most likely imperfective: going on, or again and again.'}</p>`;
+      <p>${r.asp === 'pf' ? `Most likely perfective: it gets done${future ? ', and this form is about the future' : ''}.` : 'Most likely imperfective: going on, or again and again.'}</p>
+      ${everything(r.word)}`;
+  }
+
+  // piernikarzom: a word that is not in the dictionary, worked out from one that is (derive.js)
+  const madeFrom = ({ from }) => (from ? `it can be worked out from ${UI.link(from)}, ${esc(PL.brief(sieFirst(PL.glossOf(from))))}` : 'its pieces are');
+  function workedOut(res, x, r) {
+    const { rule } = r.made;
+    return `<p>${because(res, x)}<span class="soft">${label(r)}?</span></p>
+      <p>Not in my dictionary, but ${madeFrom(r.made)}.</p>
+      ${rule && PL.RULES[rule] && PL.RULES[rule].count ? `<ul class="plain"><li>${ruleLink(rule)}</li></ul>` : ''}
+      ${r.kind === 'little' ? '' : everything(r.word)}`;
   }
 
   // "Genitive singular of dom, house"
@@ -363,13 +376,14 @@ const Apart = (() => {
       return x.name ? '<p>Not in my dictionary. The capital letter says it is a name, and Polish names take endings too.</p>'
         : `<p>Not in my dictionary, so this is read from its shape alone${r.pos ? `: it looks like ${{ v: 'a verb', n: 'a noun', a: 'an adjective' }[r.pos]}` : ''}.</p>`;
     }
-    if (r.kind === 'claude') return `<p class="soft">${label(r)}.</p><p class="signed">Explained by Claude${r.sure ? '' : ', who is not certain about it'}.</p><p><a href="${UI.wordHref(r.word)}">Everything about <span lang="pl">${esc(r.word)}</span></a></p>`;
+    if (r.kind === 'claude') return `<p class="soft">${label(r)}.</p><p class="signed">Explained by Claude${r.sure ? '' : ', who is not certain about it'}.</p>${everything(r.word)}`;
     if (r.kind === 'prefixed') return prefixedVerb(r);
+    if (r.made) return workedOut(res, x, r);
     const mem = r.member || (PL.MEMBER[r.word] || PL.MEMBER[`${r.word} się`] || [])[0];
     const typed = r.typed ? `<p>Typed without its marks. In full: <span class="pl" lang="pl">${esc(r.typed)}</span>.</p>` : '';
     return `${joint(x)}<p>${because(res, x)}<span class="soft">${label(r)}.</span></p>${typed}${mem && mem.way.length ? `<p>${UI.cap(UI.way(mem))}.</p>` : ''}
       ${rules(x)}
-      ${r.word && r.kind !== 'prep' && r.kind !== 'little' ? `<p><a href="${UI.wordHref(r.word)}">Everything about <span lang="pl">${esc(r.word)}</span></a></p>` : ''}`;
+      ${r.word && r.kind !== 'prep' && r.kind !== 'little' ? everything(r.word) : ''}`;
   }
 
   const because = (res, x) => { const why = PL.reason(x, res); return why ? `<b>${md(UI.cap(why))}.</b> ` : ''; };
@@ -387,14 +401,15 @@ const Apart = (() => {
   /* ── One word ── */
 
   function wordPage(el, w) {
-    const L = PL.openWord(w), mem = (PL.MEMBER[w] || PL.MEMBER[`${w} się`] || PL.MEMBER[bare(w)] || [])[0];
+    let L = PL.openWord(w);
+    const mem = (PL.MEMBER[w] || PL.MEMBER[`${w} się`] || PL.MEMBER[bare(w)] || [])[0];
     if (!L && !mem && (PL.PREP[norm(w)] || PL.LITTLE[norm(w)])) { smallWord(el, norm(w)); return; }
     if (!L && !mem) {
       const best = PL.analyze(w).tokens.find(x => x.readings);
-      const r = best && best.readings[0];
-      if (r && r.sure && r.word && norm(r.word) !== norm(w) && r.kind !== 'prep' && r.kind !== 'little') { wordPage(el, r.word); return; }
-      unknownWord(el, w);
-      return;
+      const r = best && best.readings[0], other = r && r.word && norm(r.word) !== norm(w), made = r && (r.made || r.kind === 'prefixed') && r.kind !== 'little';
+      if (other && (r.sure || made) && r.kind !== 'prep' && r.kind !== 'little') { wordPage(el, r.word); return; }
+      L = made && !Ask.recall('word', w) ? (r.made ? PL.LEX[r.word] : PL.prefixedVerb(r)) : null;
+      if (!L) { unknownWord(el, w); return; }
     }
     const twin = L && PL.NESTS.flatMap(n => n.members).find(m => [m.ipf, m.pf].some(x => x && bare(x) === L.lemma));
     const family = mem || twin, nest = family && PL.NEST[family.nest];
@@ -408,7 +423,8 @@ const Apart = (() => {
     el.innerHTML = `
       <p class="up-link"><a href="#apart">Take apart</a></p>
       <h1 class="big-word">${parts.length > 1 ? UI.apart(parts) : UI.word(parts)}</h1>
-      <p class="lead">${esc(m)}</p>
+      <p class="lead">${esc(m)}${L && L.made ? '?' : ''}</p>
+      ${L && L.made ? `<p>This word is not in my dictionary, but ${madeFrom(L.made)}. So the meaning is a guess, and the table shows how such words go.</p>` : ''}
       ${others ? `<p>${reflexive ? 'Without' : 'With'} <span class="pl" lang="pl">się</span>: ${esc(others)}</p>` : ''}
       <p class="soft">${facts(L, mem, twin).join('. ')}${Speech.available ? ` <button class="quiet" type="button" id="hear">Listen</button>` : ''}</p>
       ${way(family, mem, L)}${family && family.n ? `<p class="text">${md(family.n)}</p>` : ''}${L && L.note ? `<p class="text">${md(L.note)}</p>` : ''}
@@ -417,17 +433,33 @@ const Apart = (() => {
       ${L ? `<section class="sense"><h2>All its forms</h2>${UI.paradigm(L)}</section>` : ''}
       ${sentences.length ? `<section class="sense"><h2>In sentences</h2><ul class="examples">${sentences.map(it => `<li><span class="pl" lang="pl">${UI.sentence(it, UI.word(PL.cardParts(it)))}</span> <span class="soft">${esc(it.tr)}</span></li>`).join('')}</ul></section>` : ''}
       ${built(name)}
+      ${mem ? '' : otherwise(L)}
       ${near.length ? relatives(nest, near) : ''}
-      ${L ? alsoSmall(norm(bare(name))) : ''}`;
+      ${L ? alsoSmall(norm(bare(name))) : ''}
+      ${L && L.made ? offerPage() : ''}`;
     if ($('hear')) $('hear').addEventListener('click', () => Speech.say(name));
+    if (L && L.made) pageByClaude(el, name);
+  }
+
+  // A verb without a family of its own: zakopać, and what odkopać and wykopać are.
+  function otherwise(L) {
+    const mem = L && L.pos === 'verb' && PL.wordRow(L.lemma), prefix = mem && (/^([^|-]+)-\|/.exec(mem.seg) || [])[1];
+    if (!prefix) return '';
+    const rest = bare(L.lemma).slice(prefix.length), list = PL.PREFIX_SHAPES.filter(p => PL.stampOf(p) && p !== prefix).map(p => p + rest).filter(w => PL.glossOf(w)).map(PL.openWord).filter(B => B && B.pos === 'verb' && !B.made);
+    return list.length ? `<section class="sense"><h2>With other prefixes</h2><table class="words"><tbody>${list.map(B => `<tr><th scope="row">${UI.link(B.lemma, UI.lemmaWord(B))}</th><td>${esc(PL.brief(sieFirst(B.m)))}</td></tr>`).join('')}</tbody></table></section>` : '';
   }
 
   // A word the dictionary lacks: Claude can write its page.
   function unknownWord(el, w) {
     const before = Ask.recall('word', w);
     if (before) { claudePage(el, w, before); return; }
-    el.innerHTML = `<p class="up-link"><a href="#apart">Take apart</a></p><h1 lang="pl">${esc(w)}</h1><p class="lead">This word is not in the dictionary.</p>
-      ${Claude.ready() ? '<div id="byClaude"><p><button class="btn plain" type="button">Ask Claude about it</button></p></div>' : '<p class="soft">With a key for Claude, under <a href="#settings">Settings</a>, pages for such words can be written on the spot.</p>'}`;
+    el.innerHTML = `<p class="up-link"><a href="#apart">Take apart</a></p><h1 lang="pl">${esc(w)}</h1><p class="lead">This word is not in the dictionary.</p>${offerPage()}`;
+    pageByClaude(el, w);
+  }
+
+  const offerPage = () => (Claude.ready() ? '<div id="byClaude"><p><button class="btn plain" type="button">Ask Claude about it</button></p></div>' : '<p class="soft">With a key for Claude, under <a href="#settings">Settings</a>, pages for such words can be written on the spot.</p>');
+
+  function pageByClaude(el, w) {
     const box = $('byClaude');
     if (box) box.querySelector('button').addEventListener('click', async () => {
       // the sentence it was met in, if it is in the text on the desk
@@ -519,7 +551,7 @@ const Apart = (() => {
       }
     } else if (mem) out.push({ n: 'Noun', v: 'Verb', adj: 'Adjective', adv: 'Adverb' }[mem.pos] || '');
     const base = (mem && mem.from) || (L && L.row && L.row.from);
-    if (base) out.push(from(base));
+    if (base && !(L && L.made)) out.push(from(base));
     return out.filter(Boolean);
   }
 

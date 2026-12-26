@@ -368,20 +368,12 @@
     return sieLast(words, i) === 'odd' ? { kind: 'place', now: [], why: '*się* does not like to come last: here it goes before the verb', rule: null } : null;
   }
 
-  // Some of its Polish letters are there, others are not: ksiażka. (With none of them, the reader has found the word already.)
-  const MARKED = { a: 'aą', c: 'cć', e: 'eę', l: 'lł', n: 'nń', o: 'oó', s: 'sś', z: 'zźż', ą: 'ąa', ć: 'ćc', ę: 'ęe', ł: 'łl', ń: 'ńn', ó: 'óo', ś: 'śs', ź: 'źżz', ż: 'żźz' };
-  function marked(w) {
-    let all = [''];
-    for (const ch of norm(w)) { all = all.flatMap(t => [...(MARKED[ch] || ch)].map(c => t + c)); if (all.length > 3000) return []; }
-    return all.filter(t => { PL.meet(t); return t !== norm(w) && (PL.FORM_INDEX[t] || PL.LITTLE[t] || PL.MEMBER[t]); }).slice(0, 2);
-  }
-
   function letter(x) {
     const r = x.readings[0];
     if (r.typed && capital(x) && (!x.starts || /^\p{Lu}/u.test(r.word || ''))) return null;      // Anne: a name, not Annę
     if (r.typed) return { kind: 'letter', now: [...new Set(x.readings.map(y => y.typed))].slice(0, 2), why: 'Its Polish letters are missing', rule: null };
     if (r.sure || r.kind === 'prefixed' || x.name || norm(x.t).length < 4) return null;
-    const now = marked(x.t);
+    const now = PL.marked(x.t);
     return now.length ? { kind: 'letter', now, why: 'One of its letters needs a mark, or has one too many', rule: null } : null;
   }
 

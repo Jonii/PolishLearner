@@ -19,7 +19,8 @@
      PL.find('borrow')        looks a word up: English, or any Polish form
 
    Depends on: PL (core.js, morph.js, compile.js)
-   Adds to PL: dictionary(), siteTables(), meet(), openWord(), wordRow(), glossOf(), builtFrom(), find(), wordCount(), takesObject()
+   Adds to PL: dictionary(), siteTables(), meet(), openWord(), wordRow(), glossOf(), builtFrom(), find(), wordCount(), takesObject(),
+     and for derive.js rows(), rowOf(), endingsOf(), newRow(), tableOf()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -218,7 +219,7 @@
     MEN.forEach(([re, y]) => { if (re.test(k)) from(k.replace(re, y), ['pp', 'pa'], 'v.NOM'); });
     VN.forEach(([e, key]) => { const s = k.slice(0, k.length - e.length); if (k.endsWith(e) && /[nc]i$/.test(s)) from(`${s}e`, ['vn'], key); });
     if (/[ńć]$/.test(k)) from(k.replace(/ń$/, 'nie').replace(/ć$/, 'cie'), ['vn'], 'pl.GEN');
-    if (/[sc]ku$/.test(k)) {       // po polsku
+    if (/([sc]|dz)ku$/.test(k)) {       // po polsku, po szwedzku
       const adj = k.replace(/u$/, 'i');
       meet(adj);
       (PL.FORM_INDEX[adj] || []).filter(x => x.key === 'm.NOM').forEach(x => note(k, x.lemma, 'po'));
@@ -244,6 +245,9 @@
     return mem ? PL.wordParts(mem) : [{ t: w, r: 'root', g: senseOf(w) }];
   }
 
+  // The same suffix in the longer word: ość – ości, ownik – ownicz(ka)
+  const alike = (a, b) => PL.wordDistance(a, b) < 2 || a.replace(/[kc]$/, 'cz') === b;
+
   // What each piece says. The list has it where it is not obvious; otherwise a piece says what it
   // says in the word this one is built from: roz- and wiąz- in rozwiązanie as in rozwiązać.
   function meanings(row, raw) {
@@ -260,8 +264,9 @@
       const q = same[r][at[r].indexOf(i)], last = i === raw.length - 1;
       if (r === 'root') return q ? q.g : senseOf(row.w);
       if (r === 'pfx') return q && PL.stampOf(q.t) === PL.stampOf(p) ? q.g : twin && row.p && row.p.kind === 'v' ? 'done' : PL.AFFIX[p] || '';
-      if (q && q.g && !(last && row.rule) && !/^-[aeiouy]$/.test(p) && PL.wordDistance(q.t, p.slice(1)) < 2) return q.g;      // -a in odnowa is no -ić
+      if (q && q.g && !(last && row.rule) && !/^-[aeiouy]$/.test(p) && alike(q.t, p.slice(1))) return q.g;      // -a in odnowa is no -ić
       if (last && !row.p && /^-(o|e|ie)$/.test(p)) return PL.AFFIX['ADV:o'];
+      if (last && /ć$/.test(p) && !(p in PL.AFFIX) && /^(NPFX|CMP):/.test(row.rule || '')) return '';      // współ|ży|ć: the rule is about its beginning
       return p in PL.AFFIX ? PL.AFFIX[p] : PL.AFFIX[(last && row.rule !== 'CMP:compound' && row.rule) || PL.affixRule(p)] || '';
     });
   }
@@ -275,7 +280,7 @@
     const raw = row.seg.split('|');
     const m = row.member = {
       w: row.w, seg: row.seg, gl: raw.map(() => ''), m: row.m, from: row.from, fm: '', rules: row.rule ? [row.rule] : [], way: [],
-      pos: row.p ? { n: 'n', v: 'v', a: 'adj' }[row.p.kind] : 'adv',
+      pos: row.pos || (row.p ? { n: 'n', v: 'v', a: 'adj' }[row.p.kind] : 'adv'),
     };
     m.gl = meanings(row, raw);
     m.ps = Object.fromEntries(m.gl.map((g, i) => [i, g]).filter(([i]) => role(raw[i]) === 'pfx'));
@@ -339,9 +344,17 @@
       .slice(0, limit).map(x => x.e);
   }
 
-  const openWord = w => { read(); const row = ROW[bare(w)]; return row && row.p ? open(row) : PL.LEX[w] || PL.LEX[bare(w)] || null; };
+  const openWord = w => { read(); const row = ROW[bare(w)]; return row && row.p && !row.made ? open(row) : PL.LEX[w] || PL.LEX[bare(w)] || null; };
   const builtFrom = w => { read(); return MADE[w] || []; };
   const wordCount = () => everything().length;
 
-  Object.assign(PL, { dictionary, siteTables, meet, openWord, wordRow, glossOf, builtFrom, find, wordCount, takesObject });
+  // For derive.js: every row, one row as { pos, sort, m, from }, and the endings of a pattern; and the way back, a row for
+  // a word that was worked out, and the table its pattern gives. Its forms stay out of FORM_INDEX: a guess is a guess the next time too.
+  const KIND = { n: 'noun', v: 'verb', a: 'adj', q: 'num' };
+  const rows = () => { read(); return WORDS; };
+  const rowNamed = w => { read(); const r = ROW[w]; return r ? { w, pos: r.p ? KIND[r.p.kind] : { n: 'noun', v: 'verb', adj: 'adj' }[r.pos] || 'other', sort: r.p ? r.p.sort : (PL.LEX[w] || {}).g || '', m: r.m, from: r.from } : null; };
+  const newRow = row => { read(); ROW[row.w] = { ...row, made: true }; };
+  const tableOf = row => enter(row, { extra: true });
+
+  Object.assign(PL, { dictionary, siteTables, meet, openWord, wordRow, glossOf, builtFrom, find, wordCount, takesObject, rows, rowOf: rowNamed, endingsOf: endings, newRow, tableOf });
 })();

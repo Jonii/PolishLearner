@@ -113,6 +113,7 @@ ${PL.RULE_LIST.filter(r => !r.only || finnish).map(r => `${r.id}: ${plain(r.t)}`
   // "szukać, to look for (present: I)"
   function told(r) {
     if (r.kind === 'guess' || r.kind === 'prefixed') return '?';
+    if (r.made) return `? (perhaps ${told({ ...r, made: null })})`;
     const L = PL.LEX[bare(r.word)];
     const form = r.kind === 'prep' ? Object.keys(r.cases).map(c => `+ ${PL.CASE_NAME[c]}`).join(' or ') : L && r.key ? PL.formLabel(L, r.key) : '';
     return `${r.word}, ${PL.brief(r.m || (L && L.m) || '')}${form ? ` (${form})` : ''}`;

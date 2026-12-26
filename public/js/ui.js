@@ -65,6 +65,7 @@ const UI = (() => {
     if (r.kind === 'guess') return '';
     if (r.kind === 'prefixed') return `${PL.glossIn(PL.LEX[r.base].m, said) || PL.gloss1(PL.LEX[r.base].m)}?`;      // podkopać: dig?
     if (r.kind === 'claude') return r.m;
+    if (r.made) return `${PL.brief(r.m)}?`;      // piernikarz: gingerbread person?
     const L = PL.LEX[(r.word || '').replace(/ się$/, '')];
     if (r.kind === 'little' || (L && L.pos === 'pron')) {
       // ktoś, potem: a word in several pieces means more than the first of them
