@@ -36,13 +36,12 @@
     return byPrep[`${prep} ${c}`] || OTHER[c] || null;
   }
 
-  const TIME = /^(poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela|weekend|sekunda|minuta|godzina|dzień|noc|tydzień|miesiąc|rok|chwila|moment|raz|kwadrans|doba|wieczór|ranek|święta|czas)$/;
   const ASKED = { many: 'GEN:quantity', of: 'GEN:of', be: 'INS:byc', none: 'GEN:nie-ma', not: 'GEN:negation' };
 
 
   function caseRule(x, r, c) {
     const L = PL.LEX[bare(r.word)] || {};
-    if (c === 'ACC' && TIME.test(r.word) && (!x.asked || /^wo?e?$|^na$/.test(x.after || ''))) return 'ACC:time';
+    if (c === 'ACC' && PL.is.time(r) && (!x.asked || /^wo?e?$|^na$/.test(x.after || ''))) return 'ACC:time';
     if (x.asked === 'prep' && c === 'ACC' && /^(we?|na)$/.test(x.after)) return x.had.verb && PL.isMotion(x.had.verb.readings[0].word) ? 'ACC:motion' : 'ACC:prep';
     if (x.asked === 'prep') return prepRule(x.after, c);
     if (x.asked === 'verb') return `${c}:verbs`;

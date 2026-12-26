@@ -33,8 +33,10 @@
 
   /* ── What a word could be ── */
 
-  // All it could be; a small letter rules out the names (idzie is no form of Ida).
-  const could = x => { const l = capital(x) ? x.readings : x.readings.filter(r => !/^\p{Lu}/u.test(r.word || '')); return l.length ? l : x.readings; };
+  // All it could be; a small letter rules out the names (idzie is no form of Ida). An adjective that has found its
+  // noun is one: dobra praca has nothing to do with dobro.
+  const paired = x => x.readings[0].pos === 'adj' && x.readings[0].paired;
+  const could = x => { const l = x.readings.filter(r => (capital(x) || !/^\p{Lu}/u.test(r.word || '')) && (r.pos !== 'noun' || !paired(x))); return l.length ? l : x.readings; };
   // Is it certain what the word is? A rare form (mango, the vocative of manga), or a name in small letters, is more likely a word I lack.
   const sure = x => x.readings.every(r => r.sure && !r.typed) && (capital(x) || could(x).some(r => !/^\p{Lu}/u.test(r.word || ''))) && !could(x).every(r => is.nominal(r) && caseOf(r) === 'VOC');
   const onlyNominal = x => sure(x) && could(x).every(r => is.nominal(r) && CASE_NAME[caseOf(r)]);
@@ -183,8 +185,10 @@
     const wanted = wantedHere(x, i, words), right = could(N).filter(r => wanted.includes(caseOf(r))), n = right[0] || N.readings[0];
     if (wanted.length && !right.length && could(x).some(a => wanted.includes(caseOf(a)) && [slotOf(n), slotOf(n) === 'p' ? 'v' : null].includes(cell(a).split('.')[0]))) return null;      // nowy samochodu: see matching()
     if (norm(x.t) === 'tą' && caseOf(n) === 'ACC') return { kind: 'agree', by: N.t, now: ['tę'], why: 'Written Polish has *tę* before an accusative; *tą* is common in speech', rule: 'ADJ:agree' };
-    const c = wanted.length && !right.length ? wanted[0] : caseOf(n), key = `${slotOf(n)}.${c}`, L = PL.LEX[bare(x.readings[0].word)];
-    return { kind: 'agree', by: N.t, noun: N, now: (L.forms[key] || []).slice(0, 1), why: `It has to match *${right.length || !wanted.length ? N.t : bare(N.readings[0].word)}*: ${PL.ADJ_SLOT_WORDS[key.split('.')[0]]}, ${CASE_NAME[c]}`, rule: 'ADJ:agree' };
+    // na stary biuro: na takes the accusative too, so the noun may be right as it stands
+    const asItIs = right.length || !wanted.length || (x.had.gov && x.had.gov.cases.includes(caseOf(n)) && !afterPreposition(N, i + 1, words));
+    const c = asItIs ? caseOf(n) : wanted[0], key = `${slotOf(n)}.${c}`, L = PL.LEX[bare(x.readings[0].word)];
+    return { kind: 'agree', by: N.t, noun: N, now: (L.forms[key] || []).slice(0, 1), why: `It has to match *${asItIs ? N.t : bare(N.readings[0].word)}*: ${PL.ADJ_SLOT_WORDS[key.split('.')[0]]}, ${CASE_NAME[c]}`, rule: 'ADJ:agree' };
   }
 
   // What the words before it ask for, where that is certain.

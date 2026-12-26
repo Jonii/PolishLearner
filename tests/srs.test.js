@@ -144,3 +144,21 @@ test('rules that went wrong in free writing are brought forward', () => {
   L.SRS.nudge(['GEN:negation', 'no-such-rule']);
   assert.equal(L.SRS.isDue('GEN:negation'), true);
 });
+
+test('whole sentences: known rules come with a sentence to write, new ones introduce themselves as always', () => {
+  const L = learner();
+  L.SRS.setPref('whole', true);
+  const seen = play(L, 200);
+  assert.ok(seen.filter(c => c.isNew).every(c => !c.whole));
+  assert.ok(seen.filter(c => !c.isNew && !c.again).every(c => c.whole && L.PL.canWrite(c.item)));
+  assert.ok(seen.filter(c => c.whole).length > 100);
+});
+
+test('a sentence in other words counts as a card, but the rule keeps its place', () => {
+  const L = learner(), it = some(L.PL, 'GEN:negation');
+  L.SRS.record(it, 'clean');
+  const before = JSON.stringify(L.SRS.state.skills['GEN:negation']);
+  L.SRS.record(it, 'other');
+  assert.equal(JSON.stringify(L.SRS.state.skills['GEN:negation']), before);
+  assert.equal(L.SRS.today().n, 2);
+});

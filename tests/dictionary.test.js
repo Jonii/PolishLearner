@@ -79,6 +79,12 @@ const READINGS = [
   ['Mamy nie ma w domu.', 'Mamy', 'mama', 'sg.GEN'],
   ['Nie ma się czego bać.', 'bać', 'bać się', 'inf'],
   ['Osiedli na wsi pod Poznaniem.', 'Poznaniem', 'Poznań', 'sg.INS'],
+  // who does it, and to whom: verbs that take no object, and spans of time
+  ['Wreszcie ustał wiatr.', 'wiatr', 'wiatr', 'sg.NOM'],
+  ['Minęły dwa lata.', 'lata', 'rok', 'pl.NOM'],
+  ['Dziecko śpi cały dzień.', 'dzień', 'dzień', 'sg.ACC'],
+  ['Jak dojść do dworca?', 'dojść', 'dojść', 'inf'],
+  ['To jest dobra praca.', 'dobra', 'dobry', 'f.NOM'],
 ];
 test('words that could be several things are settled by their neighbours', () => {
   READINGS.forEach(([text, word, lemma, key]) => {

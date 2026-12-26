@@ -60,7 +60,7 @@ const SRS = (() => {
       flags: {},             // exercises the learner doubts: { id: when }
       off: {},               // sections left out of mixed practice: { module id: true }
       scope: null,           // what is being practised: null (everything) or { kind, id }
-      prefs: { pace: 'steady', finnish: true, table: false },
+      prefs: { pace: 'steady', finnish: true, table: false, whole: false, words: false },
       stats: { total: 0, ok: 0, day: '', dayN: 0, dayOk: 0, days: 0 },
       lastRule: null,
       lastLemma: null,
@@ -206,8 +206,15 @@ const SRS = (() => {
   const weakness = r => { const s = st.skills[r.id]; return 1 + 2 * s.bad / (s.n + 2); };
   const common = r => 0.55 + 0.15 * r.f;
 
+  // Practising whole sentences: only rules that have some, if there are any here.
+  const writable = r => (PL.BY_RULE[r.id] || []).some(PL.canWrite);
+  function pool() {
+    const all = activeRules(), able = st.prefs.whole ? all.filter(writable) : all;
+    return able.length ? able : all;
+  }
+
   function pickRule() {
-    const act = activeRules();
+    const act = pool();
     if (act.length < 2) return act[0] || null;
     const seen = act.filter(r => met(r.id));
     const unseen = act.filter(r => !met(r.id));
@@ -226,9 +233,11 @@ const SRS = (() => {
   }
 
   function pickItem(rule) {
-    const list = PL.BY_RULE[rule.id] || [];
-    if (!list.length) return null;
+    const all = PL.BY_RULE[rule.id] || [];
+    if (!all.length) return null;
     const isNew = !met(rule.id);
+    // A new rule still introduces itself with one of its ordinary cards.
+    const list = st.prefs.whole && !isNew && writable(rule) ? all.filter(PL.canWrite) : all;
     const young = level(rule.id) <= 1;
     const recent = new Set(st.recent);
     return weighted(list, it => {
@@ -247,6 +256,11 @@ const SRS = (() => {
   }
 
   function next() {
+    const card = pick();
+    return card && { ...card, whole: st.prefs.whole && !card.isNew && PL.canWrite(card.item) };
+  }
+
+  function pick() {
     const on = new Set(activeRules().map(r => r.id));
     const again = st.redo.find(r => r.at <= st.pos && PL.ITEM[r.id] && on.has(PL.ITEM[r.id].rule));
     if (again) {
@@ -262,12 +276,15 @@ const SRS = (() => {
      result: 'clean'  — right first time, no hints
              'hint'   — right, but after the rule or the table
              'choice' — right, but picked from options
-             'wrong'  — a wrong attempt, or the answer was shown  */
+             'wrong'  — a wrong attempt, or the answer was shown
+             'other'  — a whole sentence said in other words: the card counts, but it
+                        tells nothing about the rule, which stays as it was  */
 
   function record(item, result) {
     const now = clock(), today = dayKey(now), pos = st.pos;
-    const s = st.skills[item.rule] || (st.skills[item.rule] = { n: 0, ok: 0, bad: 0, st: 0, ease: 2.3, ivl: 0, due: 0, t: 0, days: 0, day: '' });
     const before = level(item.rule);
+    if (result === 'other') { exercise(item, result, today, pos); return { from: before, to: before }; }
+    const s = st.skills[item.rule] || (st.skills[item.rule] = { n: 0, ok: 0, bad: 0, st: 0, ease: 2.3, ivl: 0, due: 0, t: 0, days: 0, day: '' });
     s.n++;
     if (result === 'wrong') {
       s.bad++;
@@ -290,8 +307,12 @@ const SRS = (() => {
     s.ivl = Math.min(s.ivl, 400);
     s.due = pos + Math.max(2, Math.round(s.ivl * (0.85 + Math.random() * 0.3)));
     s.t = now;
+    exercise(item, result, today, pos);
+    return { from: before, to: level(item.rule) };
+  }
 
-    // The exercise itself: missed ones come back until they are answered cleanly.
+  // The exercise itself: missed ones come back until they are answered cleanly.
+  function exercise(item, result, today, pos) {
     const x = st.items[item.id] || (st.items[item.id] = { n: 0, bad: 0, last: -1 });
     const waiting = st.redo.some(r => r.id === item.id);
     x.n++;
@@ -313,7 +334,6 @@ const SRS = (() => {
     S.dayN++;
     if (result !== 'wrong') { S.ok++; S.dayOk++; }
     save();
-    return { from: before, to: level(item.rule) };
   }
 
   // "Something is off with this card": kept with the progress, for whoever maintains the content.

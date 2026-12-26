@@ -1,13 +1,15 @@
 /* ═══════════════════════════════════════════════════════════════
    apart.js — Take any Polish apart
 
-     #apart                 paste a text, read it part by part; or look
+     #apart                 paste a text or write one, read it part by
+                            part, see what may be wrong in it; or look
                             a word up, in Polish or English
      #apart/przepisać       everything about one word: its pieces, all
                             its forms, its relatives, sentences with it
 
    With a key for Claude, a text can also be translated and what the
-   dictionary does not know filled in, and an unknown word gets a page.
+   dictionary does not know filled in, the learner's own Polish be
+   corrected, and an unknown word gets a page.
 
    Depends on: PL, UI, SRS, Speech, Practice, Ask, Claude, Tutor
    Exports: Apart (IIFE module)
@@ -41,10 +43,10 @@ const Apart = (() => {
     try { text = localStorage.getItem(KEY) || ''; } catch (e) { /* storage is blocked: start empty */ }
     el.innerHTML = `
       <h1>Take apart</h1>
-      <p class="lead">Paste Polish from anywhere: a message, a sign, the news. You get back what each word is built from and what its ending is doing there.</p>
+      <p class="lead">Paste Polish from anywhere: a message, a sign, the news. Or write your own. You get back what each word is built from, what its ending is doing there, and what looks wrong.</p>
       <textarea id="text" lang="pl" rows="3" spellcheck="false" placeholder="${esc(SAMPLES[0])}" aria-label="Polish text">${esc(text)}</textarea>
       <p class="samples" id="samples">Or try: ${SAMPLES.map((s, i) => `<button class="quiet" type="button" data-sample="${i}" lang="pl">${esc(s.split(' ').slice(0, 3).join(' '))}…</button>`).join('')}</p>
-      <div class="desk"><div><div class="reading" id="reading" lang="pl"></div><div id="byClaude"></div></div><aside class="margin" id="picked" aria-live="polite"></aside></div>
+      <div class="desk"><div><div class="reading" id="reading" lang="pl"></div><section id="odd"></section><div id="byClaude"></div></div><aside class="margin" id="picked" aria-live="polite"></aside></div>
       <section class="at-work" id="atWork"></section>
       <section class="lookup"><h2><label for="find">Look a word up</label></h2>
         <input type="search" id="find" placeholder="In Polish, in any form, or in English" autocomplete="off" autocapitalize="none" spellcheck="false">
@@ -55,9 +57,10 @@ const Apart = (() => {
       if (b) { $('text').value = SAMPLES[+b.dataset.sample]; read($('text').value); }
     });
     $('reading').addEventListener('click', e => { const b = e.target.closest('.tok'); if (b) pick(+b.dataset.i); });
+    $('odd').addEventListener('click', e => { const b = e.target.closest('[data-odd]'); if (b) b.outerHTML = rightForm(result.places[+b.dataset.odd]); });
     $('atWork').addEventListener('click', e => {
       if (!e.target.closest('#bring')) return;
-      SRS.nudge(PL.rulesAt(result).filter(({ rule }) => SRS.level(rule.id) < 3).map(({ rule }) => rule.id));
+      SRS.nudge([...new Set(result.odd.map(f => f.rule).filter(Boolean).concat(PL.rulesAt(result).filter(({ rule }) => SRS.level(rule.id) < 3).map(({ rule }) => rule.id)))]);
       Practice.refresh();
       location.hash = '#practice';
     });
@@ -82,6 +85,7 @@ const Apart = (() => {
     box.style.height = `${Math.min(box.scrollHeight + 2, innerHeight * 0.5)}px`;
     result = PL.analyze(text || SAMPLES[0]);
     result.text = text || SAMPLES[0];
+    result.odd = PL.proof(result);
     draw();
     offer();
   }
@@ -90,18 +94,42 @@ const Apart = (() => {
     $('reading').innerHTML = result.tokens.map((x, i) => {
       const before = result.tokens[i - 1], after = result.tokens[i + 1];
       if (!x.readings) return `<span class="gap-text">${UI.nl(x.t)}</span>${before ? translated(before) : ''}`;
-      const parts = PL.readingParts(x), r = x.readings[0];
-      const mine = meaning(x, r), ends = parts.filter(p => p.r === 'end' && p.g && p.g !== 'to').map(p => p.g).join(', ');
       const ph = result.phrases.find(p => p.from === x);
-      return `${ph ? `<span class="phrase-note">${esc(ph.phrase.en)}</span>` : ''}<button type="button" class="tok${r.sure ? '' : ' unsure'}" data-i="${i}">${UI.word(parts)}<span class="g" lang="en">${esc(mine) || '?'}</span><span class="g end" lang="en">${esc(ends)}</span></button>${after ? '' : translated(x)}`;
+      return `${ph ? `<span class="phrase-note">${esc(ph.phrase.en)}</span>` : ''}<button type="button" class="tok${x.readings[0].sure ? '' : ' unsure'}${result.odd.some(f => f.x === x) ? ' odd' : ''}" data-i="${i}">${UI.read(x, english(i))}</button>${after ? '' : translated(x)}`;
     }).join('');
+    drawOdd();
     drawRules();
     if (keep != null) { pick(keep, true); return; }
-    const first = result.tokens.findIndex(x => x.readings && PL.readingParts(x).length > 2);
-    pick(first >= 0 ? first : result.tokens.findIndex(x => x.readings), true);
+    // Open on what may be wrong, or else on a word with something to see.
+    const first = [x => result.odd.length && x === result.odd[0].x, x => PL.readingParts(x).length > 2, () => true].map(test => result.tokens.findIndex(x => x.readings && test(x))).find(i => i >= 0);
+    pick(first == null ? -1 : first, true);
   }
 
   const translated = x => { const t = (result.translations || []).find(y => y.after === x); return t ? `<p class="whole" lang="en">${esc(t.en)}</p>` : ''; };
+
+  const english = i => ((result.translations || []).find(t => result.tokens.indexOf(t.after) >= i) || {}).en;
+
+  /* ── What may be wrong ── */
+
+  const nudge = f => `${md(UI.cap(f.why))}.`;
+  const rightForm = fs => (fs.every(f => f.now.length) ? `<b class="pl" lang="pl">${esc(fs.map(f => f.now[0]).join(' '))}</b>${fs.length === 1 && fs[0].now[1] ? ` or <b class="pl" lang="pl">${esc(fs[0].now[1])}</b>` : ''}` : '<span class="soft">Its forms are on its own page.</span>');
+
+  // mój brat after z: two words, one reason
+  function together(odd) {
+    const words = result.tokens.filter(x => x.readings), out = [];
+    odd.forEach(f => {
+      const last = out[out.length - 1], before = last && last[last.length - 1];
+      if (before && before.why === f.why && words.indexOf(f.x) === words.indexOf(before.x) + 1) last.push(f); else out.push([f]);
+    });
+    return out;
+  }
+
+  function drawOdd() {
+    const places = result.places = together(result.odd), n = places.length;
+    $('odd').innerHTML = !n ? '' : `<h2>${n === 1 ? 'One place' : `${n} places`} to look at again</h2>
+      <ul class="diffs">${places.map((fs, i) => `<li><b class="pl" lang="pl">${esc(fs.map(f => f.x.t).join(' '))}</b> ${nudge(fs[0])} <button class="quiet" type="button" data-odd="${i}">Show it</button></li>`).join('')}</ul>
+      <p class="soft">That is, if the text is yours. If it is not, I have probably misread it.</p>`;
+  }
 
   /* ── What Claude adds to the reading ── */
 
@@ -116,12 +144,19 @@ const Apart = (() => {
       return;
     }
     if (result.text.length > Tutor.LONGEST) { box.innerHTML = `<p class="soft">Too long to ask Claude about in one go. Up to ${Tutor.LONGEST.toLocaleString('en')} characters work.</p>`; return; }
-    box.innerHTML = `<p><button class="btn plain" type="button">${open ? 'Translate and fill the gaps with Claude' : 'Translate with Claude'}</button></p>`;
-    box.querySelector('button').addEventListener('click', async () => {
+    box.innerHTML = `<p class="ctl"><button class="btn plain" type="button" id="translate">${open ? 'Translate and fill the gaps with Claude' : 'Translate with Claude'}</button>
+      <button class="quiet" type="button" id="correct">I wrote this: correct it</button></p>`;
+    $('translate').addEventListener('click', async () => {
       const text = result.text, answer = await Ask.run(box, Tutor.read(result), { waiting: 'Claude is reading', draw: () => {} });
       if (!answer) { if (!box.innerHTML) offer(); return; }
       Ask.remember('read', text, answer);
       if (result.text === text && $('byClaude')) filledIn(answer);
+    });
+    $('correct').addEventListener('click', async () => {
+      const text = result.text, answer = await Ask.run(box, Tutor.check(text), { waiting: 'Claude is reading yours', draw: Ask.checked(box) });
+      if (!answer && !box.innerHTML) { offer(); return; }
+      // The rules behind the mistakes, among those already met, come back sooner.
+      if (answer && result.text === text) SRS.nudge([...new Set(Tutor.check(text).clean(answer.raw).fixes.map(f => f.rule).filter(id => id && SRS.met(id)))]);
     });
   }
 
@@ -149,23 +184,14 @@ const Apart = (() => {
       ${all.some(e => e.l < 3) ? '<p><button class="btn" type="button" id="bring">Practise these first</button></p>' : ''}`;
   }
 
-  // One short meaning for the whole word (the parts have their own).
-  function meaning(x, r) {
-    if (r.kind === 'guess' || r.kind === 'prefixed') return '';
-    if (r.kind === 'claude') return r.m;
-    if (r.kind === 'little') return PL.readingParts(x, r)[0].g;
-    const L = PL.LEX[bare(r.word)];
-    if (L && L.pos === 'pron') return PL.readingParts(x, r)[0].g;
-    return PL.gloss1(r.m) || (r.m ? r.m.replace(/[()]/g, '') : '');
-  }
-
   function pick(i, quiet) {
     if (i < 0) { $('picked').innerHTML = ''; return; }
     document.querySelectorAll('.tok').forEach(b => b.classList.toggle('here', +b.dataset.i === i));
     const x = result.tokens[i], [r, ...others] = x.readings;
     const parts = PL.readingParts(x);
+    const odd = result.odd.find(f => f.x === x);
     $('picked').innerHTML = `
-      <section><div class="big-word">${UI.apart(parts)}</div>${about(x, r)}</section>
+      <section><div class="big-word">${UI.apart(parts)}</div>${odd ? `<p class="odd-note">${nudge(odd)}</p>` : ''}${about(x, r)}</section>
       ${others.length && r.sure ? `<section><h2>It could also be</h2><ul class="plain">${dedupe(others, r).slice(0, 5).map(o => `<li>${label(o)}</li>`).join('')}</ul></section>` : ''}`;
     if (!quiet) UI.comeApart($('picked').querySelector('.open'));
   }

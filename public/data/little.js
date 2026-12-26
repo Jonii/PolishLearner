@@ -125,7 +125,7 @@ PL.linking({ żeby: 'so that', gdyby: 'if', aby: 'so that', jakby: 'as if', by: 
 
 // Verbs that want another case than the accusative, and verbs that come with a preposition of their own.
 PL.governs({
-  GEN: `szukać, poszukać, słuchać, posłuchać, potrzebować, używać, użyć, nadużywać, uczyć się, nauczyć się, bać się, spodziewać się, życzyć, pilnować, przypilnować, dopilnować, unikać, uniknąć,
+  GEN: `szukać, poszukać, słuchać, posłuchać, potrzebować, używać, użyć, nadużywać, uczyć się, nauczyć się, oduczyć się, oduczać się, bać się, spodziewać się, życzyć, pilnować, przypilnować, dopilnować, unikać, uniknąć,
     wymagać, dotyczyć, żałować, pożałować, nienawidzić, znienawidzić, dotykać, dotknąć, próbować, spróbować, skosztować, oczekiwać, doczekać się, brakować, zabraknąć, napić się, najeść się,
     pragnąć, zapragnąć, wstydzić się, domagać się, trzymać się, pozbyć się, pozbywać się, podjąć się, dokonać, dokonywać, doświadczyć, doświadczać, udzielić, udzielać, odmówić, odmawiać,
     zazdrościć, przestrzegać, strzec, bronić, dożyć, żądać, zażądać, gratulować, pogratulować, dotrzymać, dowieść`,

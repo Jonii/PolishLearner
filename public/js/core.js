@@ -429,14 +429,17 @@ const PL = (() => {
     '3pl.v': '(a man among them)', '3pl.p': '(no man among them)',
   };
   function formSense(L, key) {
-    const other = { inf: 'to do it', vn: 'the doing of it, as a thing', pa: 'the one doing it', pp: 'the one it was done to', ap: 'while doing it' }[key];
+    const be = L.lemma === 'być';      // which is no doing
+    const other = (be ? { inf: 'to be', vn: 'being, as a thing', pa: 'the one being it', ap: 'while being' }
+      : { inf: 'to do it', vn: 'the doing of it, as a thing', pa: 'the one doing it', pp: 'the one it was done to', ap: 'while doing it' })[key];
     if (other) return other;
     const [t, p, g] = key.split('.');
-    if (t === 'imp') return { '2sg': 'do it!', '1pl': 'let’s do it!', '2pl': 'do it, all of you!' }[p];
+    if (t === 'imp') { const act = be ? 'be' : 'do it'; return { '2sg': `${act}!`, '1pl': `let’s ${act}!`, '2pl': `${act}, all of you!` }[p]; }
+    const who = p === '3sg' && g ? { m: 'he', f: 'she', n: 'it' }[g] : DOER[p], said = SPEAKER[`${p}.${g}`] ? ` ${SPEAKER[`${p}.${g}`]}` : '';
+    if (be) return `${who} ${{ fut: 'will be', cond: 'would be', pres: { '1sg': 'am', '3sg': 'is' }[p] || 'are' }[t] || (/^[13]sg$/.test(p) ? 'was' : 'were')}${said}`;
     if (t === 'fut' || (t === 'pres' && L.asp === 'pf')) return WILL_DO[p];
     if (t === 'pres') return DOING[p];
-    const who = p === '3sg' ? { m: 'he', f: 'she', n: 'it' }[g] : DOER[p];
-    return `${who} ${t === 'cond' ? 'would do it' : 'did it'}${SPEAKER[`${p}.${g}`] ? ` ${SPEAKER[`${p}.${g}`]}` : ''}`;
+    return `${who} ${t === 'cond' ? 'would do it' : 'did it'}${said}`;
   }
 
   return {

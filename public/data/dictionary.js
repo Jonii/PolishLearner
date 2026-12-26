@@ -16,6 +16,7 @@
               here (empty: as elsewhere); the commonest first
    families   word, pattern number; the meaning is in the family
    verbs      participles for the site's own verbs
+   alone      verbs without a passive participle: nothing is done to anything
    little     words that never change, written the same way
    ═══════════════════════════════════════════════════════════════ */
 
@@ -8681,6 +8682,39 @@ dograć pp=dograny
 dogrywać vn=dogrywanie
 rozpoczynać pp=rozpoczynany
 wszczynać pp=wszczynany
+`,
+alone: `
+apelować bazować bać biec biegać bieleć boleć braknąć brzmieć buchać bywać być błyskać błysnąć chodzić chorować chrapać chudnąć ciec ciemnieć ciążyć
+czerwienieć czołgać czuwać dbać dobiec dobiegać dojechać dojeżdżać dojrzewać dojrzeć dojść domagać domyślić dopłynąć dopływać dorastać dotyczyć
+dowiadywać dowiedzieć dozwalać drzemać działać dziękować dzwonić dążyć eksplodować emigrować funkcjonować gapić ginąć gospodarować gratulować grozić
+igrać imigrować imponować ingerować interweniować istnieć iść jawić jechać jeździć kaszleć kazać kichać kichnąć konkurować korespondować korzystać
+kpić kroczyć krzyczeć krzyknąć krążyć kwitnąć latać lecieć leżeć lądować maleć mawiać mdleć mieszkać migrować milczeć modlić musieć myśleć myślić móc
+młodnieć naczekać nadbiec nadbiegać nadchodzić nadejść nadjechać nadjeżdżać nadpłynąć nadpływać najadać najść należeć namyślać namyślić napłynąć
+napływać narzekać nastawać nastać nastąpić następować nawykać nawyknąć niknąć obawiać obejść ocaleć odbiec odbiegać odchodzić oddychać oddziałać
+oddziaływać odejść odetchnąć odezwać odjechać odjeżdżać odlatywać odlecieć odpadać odpoczywać odpowiadać odpowiedzieć odpłynąć odpływać odzywać
+odżywać odżyć opiekować osiadać osiąść oszaleć ożywać ożyć pachnieć padać panować patrzeć patrzyć paść piąć plunąć pluć pobiec pobyć pochodzić
+poczekać podbiec podbiegać podchodzić podejść podjechać podjeżdżać podlegać podobać podpadać podpłynąć podpływać podróżować podziękować podążać
+podążyć pogadać pogratulować pograć pojawiać pojawić pojechać polecieć polegać polować pomagać pomodlić pomóc popadać popatrzeć popatrzyć popisywać
+popracować popłynąć porozmawiać porozumiewać porozumieć posiedzieć poskutkować postarać postąpić postępować posługiwać posłużyć potrwać powiać
+powracać powrócić powstawać powstać powędrować pozbywać pozbyć pozostawać pozostać pozwalać pozwolić pracować promieniować przechodzić przeciekać
+przeciwdziałać przeczyć przejść przemawiać przemówić przepadać przepaść przesiadać przesiąść przestać przeszkadzać przeszkodzić przewodniczyć przybiec
+przybiegać przybywać przybyć przychodzić przyglądać przyjaźnić przyjechać przyjeżdżać przyjrzeć przyjść przynależeć przypadać przypaść przypłynąć
+przypływać przyrastać przystanąć przystawać przystać przystąpić przystępować przysługiwać przysłużyć przytyć przywyknąć puchnąć pójść pękać płakać
+płonąć płynąć pływać reagować rezydować rezygnować rosnąć rozbiec rozbiegać rozchodzić rozejrzeć rozejść rozglądać rozkazać rozkazywać rozmawiać
+rozpadać rozpływać rozstawać rozstać rozumować rywalizować ryzykować schodzić schudnąć siadać siedzieć siwieć siąść sięgać sięgnąć skakać skoczyć
+skorzystać skutkować skłamać spacerować spadać spać spaść spoczywać spocząć spodobać spoglądać spojrzeć sprostać sprzeciwiać sprzeciwić sprzeczać
+sprzyjać spóźniać spłonąć spłynąć spływać stanąć starać starczać starczyć startować starzeć stawać stać strzykać stygnąć stąpać stąpić swędzieć szaleć
+szkodzić szumieć służyć słynąć tkwić towarzyszyć troszczyć trudnić trwać tweetować twierdzić tyć tęsknić uchodzić uciec uciekać uczestniczyć ufać ujść
+ulec ulegać umierać umieć umrzeć upadać upaść uporać upłynąć upływać usiąść usiłować ustawać ustać uwierzyć uśmiechać walczyć wbiec wbiegać wchodzić
+wejść wiać widnieć wierzyć wisieć wjechać wjeżdżać wkraczać wkroczyć wkupić wkupywać wojować woleć wpadać wpłynąć wpływać wschodzić wsiadać wsiąść
+wskakiwać wskoczyć współczuć współpracować wstawać wstać wstąpić wstępować wybiec wybiegać wybuchać wybuchnąć wychodzić wyciec wyciekać wydarzać
+wyemigrować wyjechać wyjść wylądować wymiotować wynikać wyniknąć wypadać wypaść wypłynąć wypływać wyrastać wysiadać wysiąść wyskakiwać wyskoczyć
+wystarczać wystarczyć wystartować wystąpić występować wysypiać wzbierać wzejść wzrastać wzrosnąć wątpić wędrować zaapelować zabiegać zaboleć zabraknąć
+zabrzmieć zachodzić zachorować zadziałać zadzwonić zaginąć zaglądać zagrażać zagłosować zaimponować zaistnieć zajrzeć zajść zakochiwać zakpić zakwitać
+zależeć zamachnąć zaopiekować zapadać zapobiec zapobiegać zaprzyjaźniać zareagować zaryzykować zasiadać zasiąść zasnąć zasypiać zaszkodzić zasługiwać
+zatroszczyć zatweetować zaufać zawahać zaśmiać zażartować zbiec zbiegać zdołać zdrzemnąć zdążać zdążyć zejść zemdleć zemrzeć zezwalać zezwolić zgadzać
+zginąć ziewać ziewnąć zjawiać zmaleć zmartwychwstać zmierzchać znikać zniknąć zostawać zostać zsiadać zżywać łysieć ściec ściekać śmiać śmierdzieć
+świecić żalić żartować życzyć żyć
 `,
 little: `
 absolutn|-ie absolutely, completely <absolutny ~ADV:o

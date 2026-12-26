@@ -3,6 +3,7 @@
 
      Ask.run(box, question, …)   asks, says in `box` that the answer is on its way, then draws it
      Ask.recall / remember       answers already paid for, so that nobody pays twice
+     Ask.checked(box)            draws what Claude makes of the learner's own Polish (Tutor.check)
      Ask.talk(box, card)         questions and answers about an exercise
      Ask.settings(el)            the key, the model, the monthly limit
 
@@ -63,6 +64,17 @@ const Ask = (() => {
       return null;
     }
   }
+
+  /* ── The learner's own Polish, corrected ── */
+
+  // Each place first with a nudge; what should stand there is behind it. For run(box, …, { draw: checked(box) }).
+  const checked = box => (d, by) => {
+    const said = box.firstElementChild;
+    said.hidden = false;
+    said.innerHTML = `${d.fixes.length ? `<ul class="fixes">${d.fixes.map(f => `<li><details><summary><b class="pl" lang="pl">${esc(f.was)}</b> ${md(f.hint)}</summary>
+      <p>${f.now ? `<b class="pl" lang="pl">${esc(f.now)}</b> ` : 'It goes. '}${md(f.why)}${f.rule ? ` <a href="#rules/${encodeURIComponent(f.rule)}">${md(PL.RULES[f.rule].t)}</a>` : ''}</p></details></li>`).join('')}</ul>`
+      : '<p>It is right as it stands.</p>'}${d.says ? `<p>A Pole reads: “${esc(d.says)}”</p>` : ''}${signed(by)}`;
+  };
 
   /* ── Talking about an exercise ── */
 
@@ -129,5 +141,5 @@ const Ask = (() => {
     UI.toast('The key works.');
   }
 
-  return { run, recall, remember, forgetAnswer, prose, signed, talk, settings };
+  return { run, recall, remember, forgetAnswer, prose, signed, checked, talk, settings };
 })();

@@ -53,6 +53,24 @@ const UI = (() => {
   // A sentence with something in place of its blank.
   const sentence = (it, middle) => `${nl(it.pre)}${middle}${nl(it.post)}`;
 
+  /* ── A text, word by word ── */
+
+  // One short meaning for a word of a text (its parts have their own); said: the text in English, if it is known.
+  function meaning(x, said) {
+    const r = x.readings[0];
+    if (r.kind === 'guess' || r.kind === 'prefixed') return '';
+    if (r.kind === 'claude') return r.m;
+    const L = PL.LEX[(r.word || '').replace(/ się$/, '')];
+    if (r.kind === 'little' || (L && L.pos === 'pron')) return PL.readingParts(x, r)[0].g;
+    return PL.glossIn(r.m, said) || (r.m ? r.m.replace(/[()]/g, '') : '');
+  }
+
+  // The word in its colours, what it means, and what its endings say.
+  function read(x, said) {
+    const parts = PL.readingParts(x), ends = parts.filter(p => p.r === 'end' && p.g && p.g !== 'to').map(p => p.g).join(', ');
+    return `${word(parts)}<span class="g" lang="en">${esc(meaning(x, said)) || '?'}</span><span class="g end" lang="en">${esc(ends)}</span>`;
+  }
+
   /* ── Progress marks ── */
 
   const LEVELS = ['new', 'learning', 'familiar', 'mastered'];
@@ -108,7 +126,7 @@ const UI = (() => {
         const e = PL.parts(v, { lemma: L.lemma, key }).filter(p => p.r === 'end').map(p => p.t).join('');
         return `<span class="end">${e ? `-${esc(e)}` : '–'}</span>`;
       });
-      return `<td${key === mark ? ' class="here"' : ''} lang="pl">${all.join('<br>')}</td>`;
+      return `<td${key === mark ? ' class="here"' : ''} lang="pl">${[...new Set(all)].join('<br>')}</td>`;
     };
     return table('adj ends-only', [''].concat(PL.ADJ_SLOTS.map(s => ADJ_SHORT[s])),
       PL.CASES.slice(0, 6).map(c => `<tr>${caseHead(c)}${PL.ADJ_SLOTS.map(s => end(`${s}.${c}`)).join('')}</tr>`));
@@ -157,7 +175,10 @@ const UI = (() => {
     return (short ? `<div class="wide-only">${adjTable(L)}</div><div class="phone-only">${short}</div>` : adjTable(L)) + (extra.length ? `<p class="soft">${cap(extra.join(', '))}</p>` : '');
   }
 
-  // The part of it that matters for one form, narrow enough for the margin.
+  // The same, narrow enough for the margin.
+  const compact = L => (L.pos === 'adj' ? adjEndings(L) : paradigm(L));
+
+  // The part of it that matters for one form.
   function around(L, key) {
     if (L.pos === 'noun') return nounTable(L, key);
     if (L.pos === 'pron') return pronTable(L, key);
@@ -243,8 +264,8 @@ const UI = (() => {
   }
 
   return {
-    cap, nl, word, apart, comeApart, member, lemmaWord, cite, link, wordHref, sentence, level, LEVELS,
-    paradigm, around, pattern, way, drift, drifted, words, phrases, prefixes, affixes, examples, stampOfRule, ruleSense, toast,
+    cap, nl, word, apart, comeApart, member, lemmaWord, cite, link, wordHref, sentence, read, level, LEVELS,
+    paradigm, compact, around, pattern, way, drift, drifted, words, phrases, prefixes, affixes, examples, stampOfRule, ruleSense, toast,
   };
 })();
 

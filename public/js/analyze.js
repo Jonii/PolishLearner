@@ -177,6 +177,12 @@
   const FEW = /^(dwa|trzy|cztery|oba|obydwa)$/;
   const counts = r => r.kind === 'form' && !!PL.LEX[r.word].num;
   const isNumber = r => counts(r) && !FEW.test(r.word);
+  // śpi cały dzień, jeden dzień: an accusative after any verb at all
+  const TIME = /^(poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela|weekend|sekunda|minuta|godzina|dzień|noc|tydzień|miesiąc|rok|chwila|moment|raz|kwadrans|doba|wieczór|ranek|święta|czas)$/;
+  const isTime = r => TIME.test(r.word || '');
+  // But time itself comes and goes: minęły dwa lata
+  const COMES = /^(minąć|mijać|upłynąć|upływać|na(dejść|dchodzić|stać|stawać)|przy(jść|chodzić)|zbliż(ać|yć)|zacz(ąć|ynać)|(s|za)?kończyć|(po)?zosta(ć|wać))$/;
+  const howLong = (r, nextUp) => isTime(r) || (r.pos !== 'noun' && !!nextUp && nextUp.readings.some(isTime));
   // What a preposition or a verb asks for goes on past these to the noun: z dwoma nowymi kolegami; not past na pięć | minut.
   const passes = r => r.pos === 'adj' || r.pos === 'a' || (counts(r) && !(isNumber(r) && /NOM|ACC/.test(caseIn(r))));
 
@@ -192,13 +198,24 @@
     }
     return ASKS[w] || [];
   }
+  // A się beside the verb: ułamał mi się ząb. Not across another verb that has a się of its own.
+  const sieBy = (words, i) => [i - 1, i + 1, i - 2, i + 2].some(j => words[j] && PL.norm(words[j].t) === 'się' && !words.slice(Math.min(i, j) + 1, Math.max(i, j) + 1).some(y => y.breaks)
+    && !(j < i && j > 0 && isVerb(words[j - 1].readings[0]) && withSie(words[j - 1].readings[0])));
+  const infinitiveAfter = (words, i) => { for (let j = i + 1; j < words.length && !words[j].breaks; j++) if (words[j].readings.some(r => r.key === 'inf')) return true; return false; };
   const ownCases = (asks, prep) => asks.filter(a => a.startsWith(`${prep} `)).map(a => a.split(' ')[1]);
   const wantsObject = asks => asks.some(isCase);
 
   // The only word of its clause that could be a verb probably is one: Mamy mały domek; Czy może mi pan pomóc?
+  // And where there is none, the only infinitive: Jak dojść do dworca?
   function markSoleVerbs(words) {
     let clause = [];
-    const close = () => { const could = clause.filter(x => x.readings.some(finite)); if (could.length === 1) could[0].soleVerb = true; clause = []; };
+    const isInf = r => r.key === 'inf';
+    const close = () => {
+      const could = clause.filter(x => x.readings.some(finite)), inf = clause.filter(x => x.readings.some(isInf));
+      if (could.length === 1) could[0].soleVerb = finite;
+      else if (!could.length && inf.length === 1) inf[0].soleVerb = isInf;
+      clause = [];
+    };
     words.forEach(x => { if (x.breaks) close(); clause.push(x); });
     close();
   }
@@ -259,10 +276,10 @@
     markSoleVerbs(words);
     // What has been said so far in this clause: the last preposition with its cases (and the one the verb
     // before it wants there), the verb and what it wants.
-    let gov = null, verb = null, asks = [], be = false, none = false, negated = false, subject = false;
+    let gov = null, verb = null, asks = [], be = false, none = false, negated = false, subject = false, alone = false;
     words.forEach((x, i) => {
       const k = PL.norm(x.t), prev = x.breaks ? null : words[i - 1], nextUp = next(words, i);
-      if (x.breaks) { gov = verb = null; asks = []; be = none = negated = subject = false; }
+      if (x.breaks) { gov = verb = null; asks = []; be = none = negated = subject = alone = false; }
       const many = prev && (MANY.test(PL.norm(prev.t)) || isNumber(prev.readings[0])) ? prev : null;
       const few = prev && prev.readings[0].kind === 'form' && FEW.test(prev.readings[0].word) ? prev : null;
       const ofNoun = prev && prev.noun && caseIn(prev.readings[0]) !== 'DAT';        // centrum miasta
@@ -274,7 +291,7 @@
         // jej mąż: her husband; widzę ją / nie widzę jej: her, a pronoun
         if (r.kind === 'little' && POSSESSIVE.test(k)) s += nextUp && nextUp.readings.some(nominal) ? 3 : -3;
         if (nominal(r) && isCase(c)) {
-          s += PRIOR[c] - (cell.startsWith('pl') ? 0.15 : 0);
+          s += PRIOR[c] - (/^vn\.pl/.test(r.key || '') ? 1.5 : cell.startsWith('pl') ? 0.15 : 0);
           if (gov) {
             s += gov.cases.includes(c) ? 4 : -3;
             if (gov.own.length) s += gov.own.includes(c) ? 3 : 0;                                                          // Czekaj na mnie.
@@ -285,7 +302,7 @@
             if (asks.includes(c)) s += 2.5;
             else if (none) s += { GEN: 2.2, NOM: -1, ACC: -2 }[c] || 0;
             else if (be) s += { NOM: 1, ACC: -2.5, INS: 1 }[c] || 0;
-            else if (verb) s += c === 'NOM' ? (subject ? -0.6 : 0.2) : c === 'ACC' ? (negated ? -1 : wantsObject(asks) ? -0.8 : 0.7) : c === 'GEN' ? (negated ? 1.3 : -0.9) : 0;
+            else if (verb) s += c === 'NOM' ? (subject ? -0.6 : 0.2) : c === 'ACC' ? (negated ? -1 : wantsObject(asks) || (alone && !subject && r.pos !== 'pron' && !howLong(r, nextUp)) ? -0.8 : 0.7) : c === 'GEN' ? (negated ? 1.3 : -0.9) : 0;
             else if (c === 'NOM' && !subject) s += 0.8;
             else if (c === 'GEN' && !prev) s -= 0.8;
             if (r.pos === 'adj' && cell === 'm.ACC' && /ego$/.test(k)) s -= 0.6;     // only before a living noun
@@ -298,7 +315,7 @@
           if (r.word === 'ono' && c === 'ACC') s -= 0.3;                                                        // je: them, more often than it
           if (verb && c === 'NOM') s -= mismatch(verb.readings[0], r);
         }
-        if (isVerb(r)) s += (gov ? -3 : verb || r.key === 'inf' ? 0.2 : 1.2) + (x.soleVerb && finite(r) ? 2 : 0);
+        if (isVerb(r)) s += (gov ? -3 : verb || r.key === 'inf' ? 0.2 : 1.2) + (x.soleVerb && x.soleVerb(r) ? 2 : 0);
         if (isVerb(r) && nextUp && PL.norm(nextUp.t) === 'się') s += 2;
         if (finite(r) && verb && verb.readings[0].key !== 'inf' && !words.slice(words.indexOf(verb) + 1, i).some(y => JOINS.test(PL.norm(y.t)))) s -= 2;      // Przypraw zupę solą
         // Łódź and łódź: a small letter is no city, a capital inside the sentence hardly a boat
@@ -319,6 +336,8 @@
         be = best.word === 'być';
         none = negated && /^(mieć pres\.3sg|być past\.3sg\.n|być fut\.3sg)$/.test(`${best.word} ${best.key}`);      // nie ma, nie było, nie będzie
         asks = askedBy(words, i, best);
+        // ustał wiatr, ułamał się ząb: no object, so the subject. But: muszę to zrobić
+        alone = !!best.word && (!PL.takesObject(best.word) || sieBy(words, i)) && !infinitiveAfter(words, i);
         verb = x;
         gov = null;
         subject = lookBack(words, i, asks, none);
@@ -328,6 +347,32 @@
       }
     });
     agree(words);
+    subjects(words);
+    // dwie paczki: the number stands in the case of its noun
+    words.forEach((x, i) => {
+      const r = x.readings[0], n = r.kind === 'form' && FEW.test(r.word) && words.slice(i + 1, i + 4).find((y, k, l) => y.readings[0].pos === 'noun' && !l.slice(0, k + 1).some(z => z.breaks));
+      const same = n && x.readings.find(y => y.word === r.word && caseIn(y) === caseIn(n.readings[0]));
+      if (same && same !== r) { same.score = r.score + 0.1; rank(x); }
+    });
+  }
+
+  // After a verb that takes no object comes its subject: ustał wiatr, ułamał mi się ząb, stoi pięć książek.
+  function subjects(words) {
+    words.forEach((V, i) => {
+      const v = V.readings[0];
+      if (!finite(v) || !/\.3/.test(v.key) || !v.word) return;
+      const comes = COMES.test(v.word), never = !PL.takesObject(v.word) || sieBy(words, i);
+      if (!never && !comes) return;
+      const cut = words.findIndex((y, k) => k > i && y.breaks), rest = words.slice(i + 1, cut < 0 ? undefined : cut);
+      const from = i - words.slice(0, i + 1).reverse().findIndex(y => y.breaks), clause = words.slice(from > i ? 0 : from, i).concat(rest);
+      if (clause.some(y => nominal(y.readings[0]) && caseIn(y.readings[0]) === 'NOM')) return;
+      const raise = (y, r) => { r.score = y.readings[0].score + 1; rank(y); };
+      const nom = y => { const b = y.readings[0]; return y.readings.find(r => r.word === b.word && r.pos === b.pos && caseIn(r) === 'NOM' && !mismatch(v, r)); };
+      const N = rest.find((y, k) => { const b = y.readings[0]; return !y.had.gov && !y.with && caseIn(b) === 'ACC' && (b.pos === 'noun' || (isNumber(b) && !/^past.*[mf]$/.test(v.key))) && (howLong(b, rest[k + 1]) ? comes : never) && nom(y); });
+      if (!N) return;
+      raise(N, nom(N));
+      rest.filter(y => y.with === N && nom(y)).forEach(y => raise(y, y.readings.find(r => r.word === y.readings[0].word && caseIn(r) === 'NOM' && (r.slot || r.key).split('.')[0] === slotFor(N.readings[0])) || nom(y)));
+    });
   }
 
   const rank = x => x.readings.sort((a, b) => b.score - a.score);
@@ -347,12 +392,14 @@
         let best = null;
         A.readings.filter(isAdj).forEach(a => N.readings.filter(isNoun).forEach(n => {
           const [slot, c] = (a.slot || a.key).split('.'), s = a.score + n.score;
+          if (slot === 'm' && c === 'ACC' && /ego$/.test(PL.norm(A.t)) !== /^m[12]$/.test(PL.LEX[n.word].g)) return;      // mojego brata, but mój dom
           if (c === caseIn(n) && slot === slotFor(n) && (!best || s > best.s)) best = { a, n, s };
         }));
         if (!best) return;
         A.with = N;
         best.a.score += 5;
         best.n.score += 5;
+        best.a.paired = true;
         rank(A);
         rank(N);
       });
@@ -531,7 +578,7 @@
   Object.assign(PL, {
     analyze, readingParts: partsOf, LITTLE, PREP, isMotion: w => MOVES.test(w || ''),
     // What kind of reading is it? For what else looks at texts (why.js, proof.js).
-    is: { nominal, verb: isVerb, finite, passes, counts, number: isNumber, caseOf: caseIn },
+    is: { nominal, verb: isVerb, finite, passes, counts, number: isNumber, caseOf: caseIn, time: isTime },
     prepositions: map => Object.assign(PREP, map),
     little: map => Object.assign(LITTLE, map),
     abbreviations: map => { Object.assign(LITTLE, map); Object.keys(map).forEach(w => SHORT.add(w)); },

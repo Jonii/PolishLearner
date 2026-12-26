@@ -281,6 +281,30 @@ abbr { text-decoration: none; }
 .dia-key { min-width: 36px; padding: 6px 4px; border: 0; border-radius: 5px; background: none; font: 500 21px/1.2 var(--polish); }
 .dia-key:hover { background: var(--here); }
 
+/* A whole sentence to write */
+.is-whole textarea { margin: 0 0 20px; font-size: 27px; line-height: 1.35; resize: none; overflow: hidden; }
+.is-whole .reading { gap: 10px 0; }
+.is-whole .stage[lang=pl] { margin-left: -7px; }
+.mine { margin: 10px 0 8px; font: 500 24px/1.5 var(--polish); }
+.mine mark { background: none; color: inherit; text-decoration: underline dashed 2.5px; text-underline-offset: .28em; }
+.mine mark.maybe { text-decoration: underline dotted 2.5px var(--soft); }
+.lacks { display: inline-block; width: 1.3em; height: .8em; border: 2px dashed var(--ink); border-radius: 3px; }
+.diffs { max-width: 62ch; margin-bottom: 14px; }
+.diffs li { margin-bottom: 5px; }
+.diffs b { margin-right: 4px; font-size: 1.1em; }
+.wordlist { margin-bottom: 12px; }
+.wordlist li { padding: 5px 0; border-bottom: 1px solid var(--line); }
+.wordlist .pl { font-size: 1.12em; }
+.wordlist .tw, .wordlist .tenses { margin: 8px 0 12px; }
+.wordlist .tenses { gap: 18px; }
+.wordlist .forms th small { display: none; }
+.wordlist .forms th, .wordlist .forms td { padding: 4px 8px 4px 0; }
+.wordlist .forms td { font-size: 17px; }
+.say .ctl { margin: 14px 0 0; }
+.fixes li { padding: 4px 0; }
+.fixes b { font-size: 1.12em; }
+.fixes details p { margin: 4px 0 6px 20px; }
+
 .after { max-width: 62ch; margin-bottom: 26px; padding-top: 18px; border-top: 1px solid var(--line); }
 .after p { margin-bottom: 8px; }
 .therule { margin-top: 14px; }
@@ -297,7 +321,7 @@ abbr { text-decoration: none; }
 .trail:empty { display: none; }
 .trail li { display: grid; grid-template-columns: 9px minmax(0, 1fr) minmax(0, 1fr); gap: 2px 14px; padding: 9px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 .dot { width: 9px; height: 9px; border: 1.5px solid var(--ink); border-radius: 50%; background: var(--ink); }
-.hint .dot, .choice .dot { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
+.hint .dot, .choice .dot, .other .dot { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
 .wrong .dot { background: none; }
 .trail .soft { font-size: 16px; }
 
@@ -372,9 +396,13 @@ textarea { display: block; margin: 22px 0 8px; font: 500 21px/1.45 var(--polish)
 .tok .w { font: 500 27px/1.25 var(--polish); }
 .tok .g { max-width: 11em; color: var(--ink); font: 400 14.5px/1.2 var(--plain); min-height: 1.2em; }
 .tok .g.end { color: var(--rust); }
+a.tok { color: inherit; text-decoration: none; }
 .tok:hover { background: var(--here); }
 .tok.here { background: var(--here); }
 .tok.unsure .w { text-decoration: underline dotted 2px var(--soft); text-underline-offset: .2em; }
+.tok.odd .w { text-decoration: underline dashed 2.5px; text-underline-offset: .22em; }
+#odd { margin-top: 26px; }
+#odd h2 { font-size: 22px; }
 .gap-text { margin-left: -5px; padding-top: 5px; font: 500 27px/1.25 var(--polish); white-space: pre-wrap; }
 .phrase-note { flex-basis: 100%; }
 .big-word { margin-bottom: 14px; font: 500 34px/1.25 var(--polish); }

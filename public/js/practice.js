@@ -11,7 +11,11 @@
    and translation still earn half credit, choices a little less, the
    answer counts as a miss.
 
-   Depends on: PL, SRS, UI, Speech, Stamps, Input, Ask, Claude
+   A card with a sentence can also be written whole (the second choice
+   above the card): then the English is given, whole.js shows what is
+   off, and the ladder leads back to the sentence with one gap.
+
+   Depends on: PL, SRS, UI, Speech, Stamps, Input, Ask, Claude, Tutor, Whole
    Exports: Practice (IIFE module)
    ═══════════════════════════════════════════════════════════════ */
 
@@ -43,7 +47,7 @@ const Practice = (() => {
       $('card').innerHTML = '<p class="ask">Nothing to practise here. Choose something else above.</p>';
       return;
     }
-    cur = Object.assign(pick, { it: pick.item, state: 'ask', misses: 0, tried: [], near: false, shown: false, used: {}, opts: null, doneAt: 0 });
+    cur = Object.assign(pick, { it: pick.item, state: 'ask', misses: 0, tried: [], near: false, shown: false, used: {}, opts: null, doneAt: 0, slips: new Set(), judged: null, other: false });
     draw();
   }
 
@@ -92,15 +96,17 @@ const Practice = (() => {
   const translation = it => (it.type === 'decode' && !it.ctx ? '' : it.tr);
 
   function draw() {
-    const { it, rule, isNew } = cur;
-    const typed = it.fmt === 'type';
-    $('card').className = `card is-${it.type}`;
+    const { it, rule, isNew, whole } = cur;
+    const typed = whole || it.fmt === 'type';
+    $('card').className = `card is-${whole ? 'whole' : it.type}`;
     $('card').innerHTML = `
-      <p class="ask" id="ask">${md(question(it))}</p>
-      <div class="stage ${isPhrase(it) && it.type !== 'say' ? 'talk' : ''}" id="stage" lang="pl">${stage(it, false)}</div>
-      <p class="tr" id="tr"${secretTr(it) || !translation(it) ? ' hidden' : ''}>${UI.nl(translation(it))}</p>
+      <p class="ask" id="ask">${whole ? 'Say it in Polish, the whole sentence.' : md(question(it))}</p>
+      ${whole ? `<div class="stage talk" id="stage" lang="en">${UI.nl(it.tr)}</div>
+      <textarea id="answer" lang="pl" rows="1" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="The sentence in Polish"></textarea>`
+    : `<div class="stage ${isPhrase(it) && it.type !== 'say' ? 'talk' : ''}" id="stage" lang="pl">${stage(it, false)}</div>`}
+      <p class="tr" id="tr"${whole || secretTr(it) || !translation(it) ? ' hidden' : ''}>${UI.nl(translation(it))}</p>
       <div class="picks" id="picks"></div>
-      <p class="say" id="say" role="status"></p>
+      <div class="say" id="say" role="status"></div>
       <div class="ctl" id="ctl">${typed ? '<button class="btn" id="check" type="button">Check</button>' : ''}</div>`;
 
     const input = $('answer');
@@ -108,13 +114,17 @@ const Practice = (() => {
       Input.attach(input);
       $('ctl').append(Input.bar(input));
       $('check').addEventListener('click', () => check(input.value));
-      input.addEventListener('input', () => input.classList.remove('wrong'));
+      input.addEventListener('input', () => {
+        input.classList.remove('wrong');
+        if (cur.whole) { input.style.height = 'auto'; input.style.height = `${input.scrollHeight + 3}px`; }
+      });
     }
     if (it.type === 'stamp') drawStamps();
     else if (!typed) drawChoices();
+    if (whole && SRS.state.prefs.words) cur.used.words = true;
 
     $('intro').innerHTML = isNew ? introHTML(rule) : '';
-    if (SRS.state.prefs.table && tableKind(it) === 'pattern') cur.used.table = true;
+    if (!whole && SRS.state.prefs.table && tableKind(it) === 'pattern') cur.used.table = true;
     drawHelp();
     arrive(input);
   }
@@ -170,6 +180,7 @@ const Practice = (() => {
 
   function check(value) {
     if (!cur || cur.state !== 'ask' || !norm(value)) return;
+    if (cur.whole) { checkWhole(value); return; }
     if (cur.it.type === 'stamp') { checkStamp(norm(value)); return; }
     if (isRight(value)) { finish(); return; }
     const plain = PL.stripDiacritics(norm(value));
@@ -179,6 +190,36 @@ const Practice = (() => {
     }
     cur.tried.push(value);
     miss(whyNot(value, false), true);
+  }
+
+  // A whole sentence. The rule is judged by its own word; what goes wrong around it is worth half a point,
+  // and the rules behind that come back sooner.
+  function checkWhole(text) {
+    const j = PL.judge(cur.it, text), wrong = j.diffs.filter(d => d.wrong), letters = wrong.every(d => d.kind === 'letters');
+    cur.judged = j;
+    if (!wrong.length && !j.diffs.some(d => d.wrong === null)) { finish(); return; }
+    if (!cur.tried.includes(text.trim())) cur.tried.push(text.trim());
+    if (!wrong.length) { otherWords(j); return; }
+    if (letters && !cur.near) cur.near = true;
+    else {
+      if (j.own === 'wrong') cur.misses++;
+      else cur.used.slip = true;
+      wrong.forEach(d => { if (d.rule && d.rule !== cur.it.rule) cur.slips.add(d.rule); });
+    }
+    say(letters ? 'Prawie!' : 'Jeszcze raz.', Whole.marked(j));
+    $('answer').focus({ preventScroll: true });
+  }
+
+  // No mistake in it, but not our words: does it say the same? The learner may leave it at that.
+  function otherWords(j) {
+    say('Innymi słowami.', `There is no mistake to be seen, but these are not our words, so it may say the same or not.${Whole.maybe(j)}
+      <div id="opinion"></div>
+      <p class="ctl"><button class="btn plain" id="keep" type="button">Keep it and see ours</button>${Claude.ready() ? '<button class="quiet" id="askWhole" type="button">Ask Claude whether it works</button>' : ''}</p>`);
+    $('keep').addEventListener('click', () => { cur.other = true; finish(); });
+    if ($('askWhole')) $('askWhole').addEventListener('click', e => {
+      e.target.remove();
+      Ask.run($('opinion'), Tutor.check(cur.tried[cur.tried.length - 1], { meant: cur.it.tr, ours: cur.it.pre + cur.it.a + cur.it.post }), { waiting: 'Claude is reading yours', draw: Ask.checked($('opinion')) });
+    });
   }
 
   // The prefix alone, with its hyphen, or the whole word.
@@ -299,6 +340,10 @@ const Practice = (() => {
   // The steps this card offers, smallest help first.
   function steps() {
     const { it, isNew } = cur, kind = tableKind(it);
+    if (cur.whole) {
+      return [['words', 'Words', 'as in the dictionary; costs nothing'], ['rule', 'Rule', 'what to look for'],
+        ['gap', 'One gap', 'the sentence, with one word left to you'], ['answer', 'Answer', 'counts as a miss']];
+    }
     return [
       prefixHelps(it) && ['prefix', 'Prefix', 'what it adds here'],
       !isNew && it.type !== 'why' && it.type !== 'stamp' && ['rule', 'Rule', 'what to look for'],
@@ -314,11 +359,13 @@ const Practice = (() => {
     const left = steps().filter(([id]) => !used[id]);
     const pinnable = used.table && tableKind(it) === 'pattern';
     $('help').innerHTML = `
+      ${used.words && cur.whole ? `<section><h2>The words</h2>${Whole.words(it)}<label class="pin"><input type="checkbox" id="pinWords"${SRS.state.prefs.words ? ' checked' : ''}> Always show the words</label></section>` : ''}
       ${used.prefix ? `<section><h2>What the prefix adds here</h2><p><b class="pfx">${esc(memberOf(it).p)}</b></p></section>` : ''}
       ${used.rule ? `<section><h2>${md(rule.t)}</h2><p>${md(rule.x)}</p></section>` : ''}
       ${used.table ? `<section class="hint-table">${tableHTML(it)}${pinnable ? `<label class="pin"><input type="checkbox" id="pin"${SRS.state.prefs.table ? ' checked' : ''}> Keep tables like this open</label>` : ''}</section>` : ''}
       <ul class="ladder">${left.map(([id, name, what]) => `<li><button type="button" data-step="${id}"><b>${name}</b> <span>${what}</span></button></li>`).join('')}</ul>`;
     if (pinnable) $('pin').addEventListener('change', e => SRS.setPref('table', e.target.checked));
+    if ($('pinWords')) $('pinWords').addEventListener('change', e => SRS.setPref('words', e.target.checked));
   }
 
   function help(step) {
@@ -329,6 +376,7 @@ const Practice = (() => {
       else if (!drawChoices()) return;
     }
     cur.used[step] = true;
+    if (step === 'gap') { cur.whole = false; cur.near = false; draw(); return; }
     if (step === 'tr') $('tr').hidden = false;
     drawHelp();
     if ($('answer')) $('answer').focus({ preventScroll: true });
@@ -345,20 +393,25 @@ const Practice = (() => {
 
   function resultOf() {
     if (cur.shown || cur.misses) return 'wrong';
+    if (cur.other && cur.judged.own !== 'right') return 'other';
     if (cur.used.choices) return 'choice';
-    return Object.keys(cur.used).length ? 'hint' : 'clean';
+    return Object.keys(cur.used).some(k => k !== 'words') ? 'hint' : 'clean';
   }
 
   function finish() {
-    const { it, rule } = cur;
+    const { it, rule, whole } = cur;
     cur.state = 'done';
     cur.doneAt = Date.now();
     cur.result = resultOf();
     const step = SRS.record(it, cur.result);
-    const verdict = cur.shown ? '' : cur.misses ? 'Udało się!' : cur.result === 'clean' ? 'Dobrze!' : 'Dobrze.';
+    const verdict = cur.shown ? '' : cur.other ? 'Innymi słowami.' : cur.misses ? 'Udało się!' : cur.result === 'clean' ? 'Dobrze!' : 'Dobrze.';
+    const slips = [...cur.slips].filter(id => id !== rule.id && SRS.met(id));
+    if (slips.length) SRS.nudge(slips);
+    if (whole && !cur.judged) cur.judged = PL.judge(it, it.pre + it.a + it.post);
 
     $('ask').innerHTML = `${verdict ? `<b lang="pl">${verdict}</b> ` : ''}${step.to > step.from && step.to > 1 ? `<span class="up">${UI.level(rule.id)} This rule is now ${UI.LEVELS[step.to]}.</span>` : ''}` || '&nbsp;';
-    $('stage').innerHTML = stage(it, true);
+    $('stage').innerHTML = whole ? Whole.open(cur.judged, it.tr) : stage(it, true);
+    if (whole) { $('stage').lang = 'pl'; $('answer').remove(); }
     $('tr').hidden = !translation(it);
     document.querySelectorAll('.pick').forEach(b => { b.disabled = true; b.classList.toggle('right', isRight(cur.opts[+b.dataset.i])); });
     if (it.type === 'stamp') { $('picks').innerHTML = ''; }
@@ -368,7 +421,7 @@ const Practice = (() => {
       ${Speech.available ? '<button class="quiet" id="listen" type="button">Listen</button>' : ''}
       ${Claude.ready() ? '<button class="quiet" id="askClaude" type="button">Ask Claude</button>' : ''}
       <button class="quiet" id="flag" type="button" aria-pressed="false" title="Remember this card as doubtful; the list is under Settings">Something off?</button>`;
-    $('ctl').insertAdjacentHTML('beforebegin', `<div class="after" id="after">${afterHTML()}</div>`);
+    $('ctl').insertAdjacentHTML('beforebegin', `<div class="after" id="after">${!whole ? '' : cur.shown && cur.tried.length ? Whole.last(cur.judged) : Whole.yours(cur.judged)}${afterHTML()}${slips.length ? `<p class="soft">Back sooner after this: ${slips.map(id => `<a href="#rules/${encodeURIComponent(id)}">${md(PL.RULES[id].t)}</a>`).join(', ')}.</p>` : ''}</div>`);
     $('intro').innerHTML = '';
     $('help').innerHTML = marginHTML();
 
@@ -446,7 +499,7 @@ const Practice = (() => {
 
   /* ── Around the card ── */
 
-  // What to practise: everything, a section, a group, or (chosen under Rules) a single rule.
+  // What to practise: everything, a section, a group, or (chosen under Rules) a single rule. And how.
   function drawBar() {
     const { scope, off } = SRS.state;
     const now = scope ? `${scope.kind}|${scope.id}` : 'all|';
@@ -456,6 +509,9 @@ const Practice = (() => {
     $('scope').innerHTML = `${opt('all|', left.length ? `everything but ${left.join(', ')}` : 'everything')}
       ${scope && scope.kind === 'rule' ? opt(now, PL.RULES[scope.id].t.replace(/\*/g, '')) : ''}
       ${PL.MODULES.map(m => `<optgroup label="${esc(m.t)}">${opt(`module|${m.id}`, `all of ${m.t.toLowerCase()}`)}${PL.GROUPS.filter(g => g.module === m.id && has(r => r.group === g.id)).map(g => opt(`group|${g.id}`, g.t)).join('')}</optgroup>`).join('')}`;
+    const can = SRS.activeRules().some(r => PL.BY_RULE[r.id].some(PL.canWrite));
+    $('how').innerHTML = `<option value="gap">one word at a time</option><option value="whole"${can ? '' : ' disabled'}>in whole sentences${can ? '' : ' (none here)'}</option>`;
+    $('how').value = can && SRS.state.prefs.whole ? 'whole' : 'gap';
     const { n, ok } = SRS.today();
     $('tally').textContent = n ? `${n} today, ${ok} right` : '';
   }
@@ -476,7 +532,7 @@ const Practice = (() => {
     if (step) { e.preventDefault(); help(step); return; }
     if (cur.state === 'ask') {
       if (e.key === 'Enter' && e.target === $('answer')) { e.preventDefault(); check(e.target.value); }
-      else if (e.key === '?') {
+      else if (e.key === '?' && !cur.whole) {
         e.preventDefault();
         const up = steps().map(([id]) => id).find(id => !cur.used[id]);
         if (up) help(up);
@@ -494,6 +550,7 @@ const Practice = (() => {
       SRS.setScope(kind, id);
       next();
     });
+    $('how').addEventListener('change', e => { SRS.setPref('whole', e.target.value === 'whole'); next(); });
     $('help').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) help(b.dataset.step); });
   }
 

@@ -18,6 +18,7 @@ import os
 import re
 import subprocess
 import sys
+import textwrap
 
 import morfeusz2
 import wordfreq
@@ -129,6 +130,10 @@ def noun(word, es, want=None):
     tags = [e[1].split(':') for e in es]
     gender = 'pt' if not any(rows[0]) else next((g for g in (want, 'm1', 'm2', 'm3', 'f', 'n') if any(g in t for t in tags)), 'n')
     return 'n' + gender, stem, f'{ending(word, stem)}|{side[0]}|{side[1]}'
+
+
+def passive(es):
+    return any(e[1].startswith('ppas') for e in es)
 
 
 def verb_cells(es):
@@ -273,9 +278,14 @@ def main():
         else:
             warnings.append(f'{word}: family word without a table')
 
+    # Verbs that are never done to anything: SGJP knows no passive participle of them.
+    alone = {word for word, kind, *_ in rows if kind.startswith('verb') and not passive(entries(word.replace(' się', ''), kind))}
+
     # Participles the site's own verb tables leave out: mieć → mając, mający
     for word, (asp, *cells) in site['verbs'].items():
         es = entries(word.replace(' się', ''), f'verb {"pf" if asp == "pf" else "ipf"}')
+        if es and not passive(es):
+            alone.add(word)
         v = verb_cells(es) if es else {}
         extra = [f'{k}={"/".join(v[k])}' for k in ('vn', 'pp', 'pa', 'ap') if v.get(k) and k not in cells]
         if extra:
@@ -296,6 +306,7 @@ def main():
         assert '`' not in text and '${' not in text
         return f'`\n{text}\n`'
 
+    alone = textwrap.fill(' '.join(sorted({w.replace(' się', '') for w in alone})), 150)
     prep_lines = [f'  {w}: {{ {", ".join(f"{c}: {json.dumps(g, ensure_ascii=False)}" for c, g in cs.items())} }},' for w, cs in sorted(preps.items())]
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(f'''/* ═══════════════════════════════════════════════════════════════
@@ -316,6 +327,7 @@ def main():
               here (empty: as elsewhere); the commonest first
    families   word, pattern number; the meaning is in the family
    verbs      participles for the site's own verbs
+   alone      verbs without a passive participle: nothing is done to anything
    little     words that never change, written the same way
    ═══════════════════════════════════════════════════════════════ */
 
@@ -324,6 +336,7 @@ patterns: {block(order)},
 words: {block(line(w, f'{renum[n]} {gloss}', base, pair) for _, w, n, (gloss, base, pair) in words)},
 families: {block(f"{w} {renum[n]}" for w, n in families)},
 verbs: {block(fills)},
+alone: {block([alone])},
 little: {block(line(w, g, about.get(w, (g, None))[1], None) for w, g in sorted(little.items()))},
 prepositions: {{
 {chr(10).join(prep_lines)}

@@ -15,7 +15,7 @@
 
    Depends on: PL (core.js); uses PL.keysOf / NEST / MEMBER at run
    time, i.e. after PL.compile().
-   Adds to PL: parts(), wordParts(), segParts(), gloss1(), stampOf(), prefixAt(), PREFIX_FAMILY
+   Adds to PL: parts(), wordParts(), segParts(), gloss1(), glossIn(), stampOf(), prefixAt(), PREFIX_FAMILY
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -234,6 +234,18 @@
     if (!m) return '';
     const first = m.replace(/\s[—–]\s.*$/, '').replace(/\([^)]*\)/g, ' ').split(/[;,]/).map(x => x.trim()).filter(Boolean)[0] || '';
     return first.replace(/^to /, '').replace(/\s+/g, ' ').trim();
+  }
+
+  // The meaning a translation has settled on: założyć, 'to put on; to set up, found; to assume', is
+  // 'found' in “My grandad founded this company”. Without a match it is the first one.
+  const SMALL = /^(a|an|the|of|sth|sb|be|to)$/;
+  const stemOf = w => w.replace(/(’s|'s|ies|ied|es|ed|ing|s)$/, '').replace(/[ey]$/, '').replace(/(.)\1$/, '$1');
+  const wordsIn = s => (s.toLowerCase().match(/[a-z’']+/g) || []);
+  function glossIn(m, said) {
+    const there = new Set(wordsIn(said || '').map(stemOf));
+    const senses = (m || '').replace(/\([^)]*\)/g, ' ').split(/[;,]/).map(s => s.replace(/\s+/g, ' ').trim().replace(/^to /, '')).filter(Boolean);
+    const hit = senses.find(s => { const ws = wordsIn(s).filter(w => !SMALL.test(w)); return ws.length && ws.every(w => there.has(stemOf(w))); });
+    return hit || gloss1(m);
   }
 
   const CASE_GLOSS = { NOM: '', GEN: 'of', DAT: 'to', ACC: 'object', INS: 'with', LOC: 'place', VOC: 'hey!' };
@@ -515,5 +527,5 @@
     return segParts(mem.seg, PL.NEST[mem.nest], mem);
   }
 
-  Object.assign(PL, { parts, wordParts, segParts, gloss1, stampOf, prefixAt, wordDistance: distance, PREFIX_FAMILY, PREFIX_SHAPES: PREFIXES });
+  Object.assign(PL, { parts, wordParts, segParts, gloss1, glossIn, stampOf, prefixAt, wordDistance: distance, PREFIX_FAMILY, PREFIX_SHAPES: PREFIXES });
 })();

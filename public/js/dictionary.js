@@ -19,7 +19,7 @@
      PL.find('borrow')        looks a word up: English, or any Polish form
 
    Depends on: PL (core.js, morph.js, compile.js)
-   Adds to PL: dictionary(), siteTables(), meet(), openWord(), wordRow(), glossOf(), builtFrom(), find(), wordCount()
+   Adds to PL: dictionary(), siteTables(), meet(), openWord(), wordRow(), glossOf(), builtFrom(), find(), wordCount(), takesObject()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -52,6 +52,16 @@
       const end = (head === 'a' ? cells[0].split(' ')[0] : cells[0]).replace(/^0$/, '');
       return { kind: head[0], sort: head.slice(1), cells, end };
     }));
+  }
+
+  // Can this verb be done to something? czytać can, spać cannot. A few that lack the participle still take an object
+  // (wolę kawę), and a few that have one in the books hardly ever do.
+  const YET = /^(woleć|umieć|prze(jść|chodzić)|obejść|najść|(za)?ryzykować|odpowiedzieć)$/;
+  const HARDLY = /(lecieć|paść)$|^kosztować$/;
+  let alone = null;
+  function takesObject(w) {
+    alone = alone || new Set(data && data.alone ? data.alone.trim().split(/\s+/) : []);
+    return YET.test(bare(w)) || !(alone.has(bare(w)) || HARDLY.test(w));
   }
 
   /* ── From pattern to table ── */
@@ -326,5 +336,5 @@
   const builtFrom = w => { read(); return MADE[w] || []; };
   const wordCount = () => everything().length;
 
-  Object.assign(PL, { dictionary, siteTables, meet, openWord, wordRow, glossOf, builtFrom, find, wordCount });
+  Object.assign(PL, { dictionary, siteTables, meet, openWord, wordRow, glossOf, builtFrom, find, wordCount, takesObject });
 })();
