@@ -724,7 +724,7 @@ PL.nest({
     ['przewodzić', 'prze-|wodz|-ić', 'to conduct (electricity); to lead (a group)', 'PFX:prze', 'wodzić', { p: 'through' }],
     ['przewód', 'prze-|wód', 'wire, cable; duct, pipe', 'NOM:zero', 'przewodzić', { lit: 'what leads through',
       n: '*przewód pokarmowy* = digestive tract.' }],
-    ['przewodnik', 'prze-|wod|-nik', 'guide; guidebook', 'SFX:nik', 'przewodzić', { lit: 'one who leads through' }],
+    ['przewodnik', 'prze-|wod|-nik', 'guide', 'SFX:nik', 'przewodzić', { lit: 'one who leads through', n: 'The book that does it, the guidebook, is a *przewodnik* too. It is declined like a thing: *kupić przewodnik*, *dwa przewodniki*.' }],
     ['bezprzewodowy', 'bez-|prze-|wod|-owy', 'wireless', 'ADJ:neg', 'przewód', { lit: 'without-wire-ish', pos: 'adj' }],
     ['rozwieść się', 'roz-|wieść', 'to get divorced', 'PFX:roz', 'wodzić', { p: 'apart', lit: 'lead apart', ipf: 'rozwodzić się' }],
     ['rozwód', 'roz-|wód', 'divorce', 'NOM:zero', 'rozwieść się', { lit: 'a leading-apart' }],

@@ -20,7 +20,7 @@
 
   const { norm, CASE_NAME } = PL;
   const { matches, could, sure, cases, only, onlyNoun, loose, measures, inCase, subjectOf, settled, next, onlyVerb, capital, pron, withE, cell, BETWEEN, ORDINAL, INSTRUMENT, VEHICLE } = PL.proof;
-  const { word, key, person, lex, form, before, after, has, nearest, instead, said, stretch, sentence, nominative, JOINT } = PL.typical;
+  const { word, key, person, lex, form, before, after, has, nearest, instead, said, stretch, sentence, nominative, JOINT, NTH_EN } = PL.typical;
   const is = PL.is, { caseOf } = is;
   const at = (words, i) => (words[i] ? norm(words[i].t) : '');
   const named = r => /^\p{Lu}/u.test(r.word || '');
@@ -102,7 +102,7 @@
     const ride = RIDE[word(x)];
     if (!ride || !onlyVerb(x) || !(finite(x) || key(x) === 'inf')) return null;
     const right = after(words, i), k = right.findIndex(y => norm(y.t) === 'do' && isPrep(y)), N = right[k + 1];
-    if (k < 0 || right.slice(0, k).some(y => !BETWEEN.test(norm(y.t)) && !nominative(y) && !measures(y) && y.readings[0].pos !== 'adj') || !N || !capital(N) || !sure(N) || !place(N.readings[0]) || has(sentence(words, i), /^(pieszo|piechotą|piechotę|pielgrzym(ka|ką|ce|kę|i)|nog(ach|i)|spacerem)$/)) return null;
+    if (k < 0 || right.slice(0, k).some(y => !BETWEEN.test(norm(y.t)) && !nominative(y) && !measures(y) && y.readings[0].pos !== 'adj') || !N || !capital(N) || !sure(N) || !place(N.readings[0]) || has(sentence(words, i), /^(pieszo|piechotą|piechotę|pielgrzym(ka|ką|ce|kę|i)|nog(ach|i)|spacerem|jezus|mojżesz|maryja|józef|apostoł.*|pielgrzym.*|wojsk(o|a)|armia|żołnierz.*|rycerz.*|król(owie)?)$/)) return null;
     const now = form(ride, key(x));
     return now ? { now: [now], by: N.t, why: `*${word(x)}* is on foot. To another town or country you go by something: *${ride}*`, rule: 'MOT:foot' } : null;
   }
@@ -209,7 +209,7 @@
     const gift = words.slice(words.indexOf(V) + 1, i).concat(words[i - 1] || []).find(y => GIFT.test(word(y)));
     if (to === 'do' && gift && /^(kupić|kupować|mieć|zrobić|robić|przynieść|szukać|być)$/.test(word(V))) return { now: ['dla'], by: gift.t, why: 'Who a present is for is *dla* and the genitive', rule: 'GEN:bez-dla' };
     if (!GIVES.test(word(V)) || (to === 'dla' && !/^(pomóc|pomagać|podziękować|dziękować|przeszkadzać|ufać|zaufać|współczuć|zazdrościć)$/.test(word(V)))) return null;
-    const why = `Whom it is done for or given to stands in the dative after *${word(V)}*, without a preposition`;
+    const why = `After *${word(V)}* the person stands in the dative, without a preposition`;
     return WHOM[w] ? { now: [], fix: instead(words, i, i + 1, pron(WHOM[w], 'DAT')), by: V.t, why, rule: 'DAT:to-whom' } : swap(words, i, NP, 'DAT', { by: V.t, why, rule: 'DAT:to-whom' });
   }
 
@@ -235,14 +235,17 @@
 
   const LIKES = /^((po|za)?kochać( się)?|(po)?lubić|widzieć|zobaczyć|znać|poznać|(z)?rozumieć|(u)?słyszeć|zapr(osić|aszać)|odwiedz(ić|ać)|spot(kać|ykać)|(za)?pytać|(po)?prosić|przepr(osić|aszać)|boleć|zaboleć|(po)?całować|przytul(ić|ać)|interesować|(o)?budzić|(z)?denerwować|ciesz?yć|kocha(ć)|(na)?uczyć|podziwiać|szanować|obserwować|zaskoczyć|obrazić)$/;
   const HELPS = /^(pom(óc|agać)|(po)?dziękować|przeszk(odzić|adzać)|ufać|zaufać|(u)?wierzyć|zazdrościć|współczuć|(s)?podobać się|(za)?smakować|powiedzieć|mówić|odpowi(edzieć|adać)|(po)?gratulować|życzyć|(za)?szkodzić|towarzyszyć|(po)?radzić|(za)?proponować|(po)?służyć)$/;
+  const LONG = '*mnie* is the long form, for stress. Beside its verb it is *mi*';
   const CONTRAST = /^(i|a|tylko|też|także|również|właśnie|to|nawet|ale|albo|lub|niż|jak|ani|zwłaszcza|szczególnie)$/;
+  // Nie lubię go: it is the nie that asks for a genitive
+  const wants = (name, c) => (c === 'GEN' ? `*${name}* wants the accusative, and *nie* turns that into the genitive` : `*${name}* wants the ${CASE_NAME[c]}`);
   function whom(x, i, words) {
     const w = norm(x.t), V = x.had.verb, who = WHOM[w];
     if (!who || !V || x.had.gov || !sure(V) || V.readings[0].kind !== 'form' || x.breaks || !close(words, i, V) || after(words, i).some(y => finite(y) || key(y) === 'inf' || /^imp/.test(key(y)))) return null;
     const name = PL.dictionaryForm(V), all = stretch(words, i), N = next(words, i) ? words[i + 1] : null;
     if (N && CONTRAST.test(norm(N.t))) return null;                                                                       // Pomóż mnie i mojemu bratu
     const things = all.filter(y => y !== x && !y.had.gov && !measures(y) && is.nominal(y.readings[0]) && y.readings[0].pos !== 'adj' && !could(y).every(r => /NOM|VOC/.test(caseOf(r))));
-    const give = c => { const now = pron(who, c); return now && now !== w ? { now: [now], by: V.t, why: `*${name}* wants the ${CASE_NAME[c]}: *${now}*`, rule: name === 'boleć' ? 'PRON:short' : c === 'DAT' ? 'DAT:verbs' : c === 'GEN' ? 'GEN:negation' : 'PRON:short' } : null; };
+    const give = c => { const now = pron(who, c); return now && now !== w ? { now: [now], by: V.t, why: w === 'mnie' && now === 'mi' ? LONG : `${wants(name, c)}: *${now}*`, rule: name === 'boleć' ? 'PRON:short' : c === 'DAT' ? 'DAT:verbs' : c === 'GEN' ? 'GEN:negation' : 'PRON:short' } : null; };
     if (LIKES.test(name) && /^(mi|ci|mu|nam|wam|im|jej)$/.test(w) && !(/^(jej|im|ci)$/.test(w) && N && is.nominal(N.readings[0])) && !(words[i - 1] && /^(jej|ci)$/.test(w) && is.nominal(words[i - 1].readings[0]) && words[i - 1].readings[0].pos === 'noun')) {
       // Budzi mi dzieci: somebody else is woken
       if (things.some(y => caseOf(y.readings[0]) !== 'DAT') && !/^(boleć|zaboleć)$/.test(name)) return null;
@@ -265,7 +268,7 @@
     const NP = nounAt(words, i);
     if (!NP || !PL.isPerson(NP.N) || NP.adjs.some(a => !sure(a)) || !could(NP.N).every(r => /^(DAT|LOC)$/.test(caseOf(r))) || after(words, NP.to).some(y => !y.had.gov && is.nominal(y.readings[0]) && cases(y).has('ACC') && !measures(y))) return null;
     const c = x.had.negated ? 'GEN' : 'ACC';
-    return swap(words, i, NP, c, { by: V.t, why: `*${PL.dictionaryForm(V)}* wants the ${CASE_NAME[c]}`, rule: c === 'GEN' ? 'GEN:negation' : 'ACC:anim' });
+    return swap(words, i, NP, c, { by: V.t, why: wants(PL.dictionaryForm(V), c), rule: c === 'GEN' ? 'GEN:negation' : 'ACC:anim' });
   }
 
   // Bardzo ci lubię, Ja ci kocham: the same before the verb. But: Mama ci zaprosi gości; to ci przeszkadza
@@ -292,7 +295,7 @@
     const V = next(words, i) ? words[i + 1] : null, M = nearest(words, i), w = norm(x.t);
     if (!/^(mnie|cię|go|ją|ich|was|nas)$/.test(w) || x.had.gov || !V || key(V) !== 'inf' || !sure(V) || !/^(pomóc|pomagać|podziękować|przeszkadzać|zaufać|towarzyszyć|odpowiedzieć|pogratulować)$/.test(word(V)) || !M || !/^(chcieć|móc|musieć|umieć|zamierzać|próbować|spróbować)$/.test(word(M))) return null;
     const now = pron(WHOM[w], 'DAT');
-    return { now: [now], by: V.t, why: `*${word(V)}* wants the dative: *${now}*`, rule: 'DAT:verbs' };
+    return { now: [now], by: V.t, why: w === 'mnie' ? LONG : `*${word(V)}* wants the dative: *${now}*`, rule: 'DAT:verbs' };
   }
 
   // Nie rozumiem to, Szukam to → tego
@@ -341,12 +344,13 @@
   const SAYS = [
     [/^(z)?robić$/, /^decyzja$/, { robić: 'podejmować', zrobić: 'podjąć' }, 'A decision is something you take up'],
     [/^((z)?robić|(za)?pytać|dać|dawać)$/, /^pytanie$/, { robić: 'zadawać', zrobić: 'zadać', pytać: 'zadawać', zapytać: 'zadać', dawać: 'zadawać', dać: 'zadać' }, 'Questions are set, like tasks'],
-    [/^(brać|wziąć)$/, /^(zdjęcie|fotografia|fotka)$/, { brać: 'robić', wziąć: 'zrobić' }, 'Pictures are made, not taken'],
+    [/^(brać|wziąć)$/, /^(zdjęcie|fotografia|fotka)$/, { brać: 'robić', wziąć: 'zrobić' }, 'With a camera pictures are made, not taken'],
     [/^wyda(wa)?ć$/, /^(czas|dzień|wieczór|weekend|wakacje|urlop|noc|lato|święta|święto|godzina|popołudnie|tydzień|miesiąc|życie|sylwester)$/, { wydać: 'spędzić', wydawać: 'spędzać' }, '*wydać* is to spend money'],
     [/^(po)?patrzeć$/, /^(telewizja|film|serial|mecz|program|wiadomości)$/, { patrzeć: 'oglądać', popatrzeć: 'obejrzeć' }, 'What you watch from beginning to end is *oglądać*'],
     [/^(z)?robić$/, /^sport$/, { robić: 'uprawiać' }, 'A sport is practised'],
     [/^(z)?robić$/, /^sens$/, { robić: 'mieć', zrobić: 'mieć' }, 'Something has sense or has none'],
-    [/^(mówić|powiedzieć)$/, /^(historia|bajka|dowcip|żart|kawał)$/, { mówić: 'opowiadać', powiedzieć: 'opowiedzieć' }, 'What is told from beginning to end is *opowiadać*'],
+    [/^(mówić|powiedzieć)$/, /^(historia|bajka)$/, { mówić: 'opowiadać', powiedzieć: 'opowiedzieć' }, 'What is told from beginning to end is *opowiadać*'],
+    [/^mówić$/, /^(dowcip|żart|kawał)$/, { mówić: 'opowiadać' }, 'What is told from beginning to end is *opowiadać*'],
     [/^((z)?robić|brać|wziąć|pisać)$/, /^egzamin$/, { robić: 'zdawać', brać: 'zdawać', wziąć: 'zdawać', zrobić: 'zdać', pisać: '' }, '*zdawać* is to sit an exam, *zdać* to pass it'],
   ];
   function otherVerb(x, i, words) {
@@ -356,6 +360,9 @@
     if (!to || !row[3] || k > i || /^imp/.test(key(V)) && word(V) === 'wziąć' || / się$/.test(PL.dictionaryForm(V)) || stretch(words, i).some(y => /^(ze|sobą|do|na|od)$/.test(norm(y.t)) && word(V) === 'wziąć')) return null;      // Weź zdjęcie ze sobą
     if (word(V) === 'wydać' && !words.slice(k + 1, i + 1).some(y => cases(y).has('ACC') || cases(y).has('GEN'))) return null;
     if (/^wyda/.test(word(V)) && stretch(words, i).some(y => /^(pieniądz|pieniądze|złoty|dolar|euro|milion|tysiąc|książka|fortuna|majątek|dźwięk)$/.test(word(y)))) return null;
+    // Zrobiłam zły egzamin: that is not about sitting it, but about how it went
+    const how = word(x) === 'egzamin' && I(V) && k < i - 1 && { dobry: 'dobrze', zły: 'źle', świetny: 'świetnie' }[word(words[i - 1])], me = how && { '1sg': 'mi', '2sg': 'ci', '1pl': 'nam', '2pl': 'wam' }[person(V)];
+    if (me) return /^past/.test(key(V)) ? { now: [], fix: instead(words, k, i, `egzamin ${how} ${me} poszedł`), by: x.t, why: 'How an exam went is said with *pójść*: *dobrze mi poszedł, źle mi poszedł*', rule: null } : null;
     const now = form(to, key(V));
     return now ? { x: V, now: [now], by: x.t, why: `${row[3]}: *${to} ${(form(word(x), 'sg.ACC') || form(word(x), 'pl.ACC'))}*`, rule: null } : null;
   }
@@ -384,7 +391,7 @@
     const V = x.had.verb, A = x.breaks ? null : words[i - 1], how = { dobry: 'dobrze', świetny: 'świetnie', wspaniały: 'wspaniale', fajny: 'fajnie', cudowny: 'cudownie' }[A && word(A)];
     if (norm(x.t) !== 'czas' || !how || !V || word(V) !== 'mieć' || !I(V) || words.indexOf(V) !== i - 2 && !BETWEEN.test(norm(words[i - 2].t)) || has(stretch(words, i), /^(na|nie|mecie|biegu|start|kiedy)$/)) return null;
     const now = form('bawić', key(V));
-    return now ? { now: [], fix: instead(words, words.indexOf(V), i, `${how} się ${now}`), by: V.t, why: `Having a good time is *dobrze się bawić*; *${norm(A.t)} czas* is a fast time, or the right moment`, rule: null } : null;
+    return now ? { now: [], fix: instead(words, words.indexOf(V), i, [...words.slice(words.indexOf(V) + 1, i - 1).map(y => norm(y.t)), how, 'się', now].join(' ')), by: V.t, why: `Having a good time is *dobrze się bawić*; *${norm(A.t)} czas* is a period in one’s life, or a result on the clock`, rule: null } : null;
   }
 
   // Mogę mieć rachunek? → Mogę prosić o rachunek?
@@ -399,7 +406,7 @@
   function myName(x, i, words) {
     const P = words[i - 1], V = next(words, i) ? words[i + 1] : null, N = V && next(words, i + 1) ? words[i + 2] : null, has_ = { mój: 'mam', twój: 'masz', nasz: 'mamy' }[P && word(P)] || { jego: 'on ma', jej: 'ona ma' }[P && norm(P.t)];
     if (norm(x.t) !== 'imię' || x.breaks || !has_ || !V || word(V) !== 'być' || !/^pres\.3sg/.test(key(V)) || !N || !capital(N)) return null;
-    return { now: [], fix: instead(words, i - 1, i + 1, `${has_} na imię`), by: N.t, why: `*${has_} na imię ${N.t}*, or with the surname *nazywam się …*`, rule: null };
+    return { now: [], fix: instead(words, i - 1, i + 1, `${has_} na imię`), by: N.t, why: `*${has_} na imię ${N.t}*, or with the surname *${{ mam: 'nazywam', masz: 'nazywasz', mamy: 'nazywamy' }[has_] || 'nazywa'} się …*`, rule: null };
   }
 
   // Dziś patrzysz ładnie → wyglądasz
@@ -463,7 +470,7 @@
     let j = i + 2;
     while (words[j] && !words[j].breaks && /^(bardzo|tak|za|zbyt|dość|trochę|dziś|dzisiaj|teraz|już|tu|tam|tutaj|naprawdę)$/.test(norm(words[j].t))) j++;
     if (!words[j] || words[j].breaks || !/^(zimno|gorąco|ciepło|ciemno|jasno|ślisko|duszno|wietrznie|słonecznie|pochmurno|późno|chłodno|mroźno|głośno|cicho)$/.test(norm(words[j].t)) || (next(words, j) && !isPrep(words[j + 1]) && !/^(dziś|dzisiaj|tu|tutaj|tam|teraz)$/.test(at(words, j + 1))) || word(words[j + 1] || x) === 'który') return null;      // To jest zimno, które znam: the cold
-    return { now: [], fix: instead(words, i, i + 1, norm(V.t)), by: words[j].t, why: `Weather and the like have no “it”: *${norm(V.t)} ${norm(words[j].t)}*`, rule: null };
+    return { now: [], fix: instead(words, i, i + 1, norm(V.t)), by: words[j].t, why: `Weather, the hour and the like have no “it”: *${norm(V.t)} ${norm(words[j].t)}*`, rule: null };
   }
 
   // Jesteśmy pięcioro → Jest nas
@@ -538,7 +545,7 @@
     // Mój brat ożenił w sierpniu. Spotkałem z Anną. Przeprowadziłem do Krakowa.
     const row = SELF[w];
     if (!row || object(words, i, (subjectOf(words, i) || {}).x) || !row(x, i, words, right)) return null;
-    return back(`${norm(x.t)} się`, `Nobody else is named that it is done to: *${PL.unnumbered(w)} się*`);
+    return back(`${norm(x.t)} się`, /^(spot(kać|ykać)|umówić)$/.test(w) && prepAfter(right, /^ze?$/, 'INS') ? `With *z* and somebody it is *${PL.unnumbered(w)} się*` : `Nobody else is named that it is done to: *${PL.unnumbered(w)} się*`);
   }
   const prepAfter = (right, re, c) => right.some((y, k) => isPrep(y) && re.test(norm(y.t)) && (!c || (right[k + 1] && cases(right[k + 1]).has(c))));
   const calm = right => right.every(y => y.had.gov || isPrep(y) || BETWEEN.test(norm(y.t)) || /^(rano|wcześnie|późno|szybko|dopiero|zaraz|potem|wieczorem|dobrze|źle|razem|ładnie|ciepło|spać|trochę|strasznie|niedawno|ostatnio)$/.test(norm(y.t)) || measures(y));
@@ -589,7 +596,7 @@
     const late = N && /^(rano|wieczorem|po|w|i|a)$/.test(norm(N.t));
     // Jest już osiem; Jest godzina osiem
     const left = before(words, i), B = left.find(y => !/^(już|teraz|dopiero|prawie|dokładnie|godzina|pewnie|chyba)$/.test(norm(y.t)));
-    if ((!N || late) && B && word(B) === 'być' && /\.3sg/.test(key(B)) && !B.had.negated && has(left.slice(0, left.indexOf(B)).concat(before(words, words.indexOf(B)), N && /^(rano|wieczorem)$/.test(norm(N.t)) ? [N] : []), /^(już|teraz|dopiero|prawie|dokładnie|godzina|rano|wieczorem)$/) && !left.some(y => is.nominal(y.readings[0]) && word(y) !== 'godzina')) return { now: [HOUR[w]], by: B.t, why: `Hours are ordinals, “the eighth”: *jest ${HOUR[w]}*`, rule: 'NUM:hour' };
+    if ((!N || late) && B && word(B) === 'być' && /\.3sg/.test(key(B)) && !B.had.negated && has(left.slice(0, left.indexOf(B)).concat(before(words, words.indexOf(B)), N && /^(rano|wieczorem)$/.test(norm(N.t)) ? [N] : []), /^(już|teraz|dopiero|prawie|dokładnie|godzina|rano|wieczorem)$/) && !left.some(y => is.nominal(y.readings[0]) && word(y) !== 'godzina')) return { now: [HOUR[w]], by: B.t, why: `Hours are ordinals, “the ${NTH_EN[w]}”: *${norm(B.t)} ${HOUR[w]}*`, rule: 'NUM:hour' };
     // Pracuję od osiem do cztery
     const M = N && norm(N.t) === 'do' && words[i + 2] && HOUR[at(words, i + 2)] ? words[i + 2] : null;
     if ((norm(P.t) === 'od' && M && !(next(words, i + 2) && (is.nominal(words[i + 3].readings[0]) || measures(words[i + 3])))) || (norm(P.t) === 'do' && !N && words[i - 2] && !P.breaks && words[i - 3] && norm(words[i - 3].t) === 'od' && !words[i - 2].breaks && (HOUR[at(words, i - 2)] || /ej$/.test(at(words, i - 2))))) {
@@ -612,7 +619,7 @@
   function ofMay(x, i, words) {
     const P = x.breaks ? null : words[i - 1], now = MONTHS[norm(x.t)];
     if (!now || !P || (next(words, i) && !words[i + 1].digits) || !/(szy|gi|ci|ty|my|sty)$/.test(norm(P.t)) || !P.readings.some(r => is.counts(r) || ORDINAL.test(r.word || '')) || /^(ostatni|następny)$/.test(word(P)) || !has(before(words, i - 1), /^(jest|był|będzie|dziś|dzisiaj|jutro|wczoraj)$/)) return null;
-    return { now: [now], by: P.t, why: `The fifth of May: the month stands in the genitive, *${norm(P.t)} ${now}*`, rule: 'NUM:date' };
+    return { now: [now], by: P.t, why: `In a date the month stands in the genitive, “of ${PL.gloss1((lex(norm(x.t)) || { m: 'May' }).m)}”: *${norm(P.t)} ${now}*`, rule: 'NUM:date' };
   }
 
   // Uczę się polskiego dla dwóch lat → od dwóch lat; Mieszkałem tam dla roku → przez rok
@@ -637,6 +644,7 @@
     k = l.findIndex((y, n) => /^(zeszł|ubiegł)/.test(norm(y.t)) && l[n + 1] && (measures(l[n + 1]) || could(l[n + 1]).some(is.time)));
     return k < 0 ? null : [k && /^we?$/.test(norm(l[k - 1].t)) ? k - 1 : k, k + 1];
   }
+  const ONCE_THERE = { iść: 'pójść', jechać: 'pojechać', lecieć: 'polecieć', biec: 'pobiec', płynąć: 'popłynąć' };      // Wczoraj idę do kina: went, not was going
   function thenOrNow(x, i, words) {
     const k = key(x), L = lex(word(x));
     if (!onlyVerb(x) || !finite(x) || !L || x.had.verb) return null;
@@ -648,9 +656,10 @@
     const S = subjectOf(words, i), [t, p] = k.split('.');
     if (/^(pres|fut)$/.test(t) && (day(/^(przed)?wczoraj$/) || (back && beside(back)))) {
       const sex = S && S.who[0][1] ? S.who.map(s => s[1]) : /pl/.test(p) ? ['v', 'p'] : ['m', 'f'];
-      const now = [...new Set(sex.map(g => form(word(x), `past.${p}.${g}`) || form(word(x), `past.${p}.${{ v: 'm', p: 'f' }[g] || 'm'}`)))].filter(Boolean).slice(0, 2);
+      const once = after(words, i).some(y => isPrep(y) && /^(do|na|nad)$/.test(norm(y.t))) && ONCE_THERE[word(x)], name = once || word(x);
+      const now = [...new Set(sex.map(g => form(name, `past.${p}.${g}`) || form(name, `past.${p}.${{ v: 'm', p: 'f' }[g] || 'm'}`)))].filter(Boolean).slice(0, 2);
       const T = day(/^(przed)?wczoraj$/);
-      return now.length ? { now, by: T ? T.t : 'temu', why: `${T ? `*${norm(T.t)}*` : 'That time'} is over, so the verb stands in the past`, rule: 'PAST:sg' } : null;
+      return now.length ? { now, by: T ? T.t : 'temu', why: `${T ? `*${norm(T.t)}*` : 'That time'} is over, so the verb stands in the past${once ? `. For one trip there it is *${once}*; *${word(x)}* says that you were on the way` : ''}`, rule: 'PAST:sg' } : null;
     }
     const T = t === 'past' && day(/^(po)?jutro$/);
     if (!T || /^(mieć|chcieć|móc|musieć|planować|myśleć|zamierzać|wypadać)$/.test(word(x)) || (L.asp !== 'pf' && word(x) !== 'być')) return null;
@@ -744,7 +753,7 @@
     if (!x.breaks && !/^(dzień dobry|dobry wieczór|do widzenia|dobranoc)$/.test(greet)) return null;                       // Dziękuję pani Annie has no comma
     if (!/^(dzień dobry|dobry wieczór|do widzenia|witam|przepraszam|proszę|dziękuję|dziękuję bardzo|bardzo dziękuję|bardzo przepraszam|cześć|halo|dobranoc|tak|nie)$/.test(greet) || !n || (lady && !(named(n) && /name/.test((lex(n.word) || {}).m || '')))) return null;
     const voc = capital(N) && !/name/.test((lex(n.word) || {}).m || '') ? N.t : form(n.word, 'sg.VOC');
-    return voc && (!lady || voc !== N.t) ? { now: [], fix: instead(words, i, i + 1, `${lady ? 'pani' : 'panie'} ${voc}`), by: x.t, why: `Whom you speak to stands in the vocative: *${lady ? 'pani' : 'panie'} ${voc}*`, rule: 'VOC:address' } : null;
+    return voc && (!lady || voc !== N.t) ? { now: [], fix: instead(words, x.breaks ? i : i - 1, i + 1, `${x.breaks ? '' : `${said([words[i - 1]])}, `}${lady ? 'pani' : 'panie'} ${voc}`), by: x.t, why: `Whom you speak to stands in the vocative: *${lady ? 'pani' : 'panie'} ${voc}*`, rule: 'VOC:address' } : null;
   }
 
   // Dziewczyny, co robiliście? → robiłyście; Mamo, byłeś … → byłaś

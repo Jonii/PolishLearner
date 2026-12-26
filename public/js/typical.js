@@ -80,7 +80,7 @@
     const V = words[j];
     if (!V || V.breaks || !onlyVerb(V) || word(V) === 'być' || (/^pres/.test(key(V)) && (lex(word(V)) || {}).asp === 'pf') || person(V) !== person(x) || key(V).split('.')[0] !== key(x).split('.')[0] || has(before(words, i), JOINT)) return null;
     if (/^3/.test(person(x)) && !(j === i + 1 && subjectOf(words, i))) return null;
-    return { now: [], fix: instead(words, i, j, said(words.slice(i + 1, j + 1))), by: V.t, why: `Leave *${norm(x.t)}* out: *${norm(V.t)}* says it all, ${key(V).startsWith('past') ? '“I worked” as well as “I was working”' : '“I work” as well as “I am working”'}`, rule: null };
+    return { now: [], fix: instead(words, i, j, said(words.slice(i + 1, j + 1))), by: V.t, why: `Leave *${norm(x.t)}* out: the Polish ${key(V).startsWith('past') ? 'past is both “I did it” and “I was doing it”' : 'present is both “I do it” and “I am doing it”'}`, rule: null };
   }
 
   // Będziemy zrobimy: the perfective is a future already
@@ -95,12 +95,13 @@
       : { x: V, now: [inf], by: x.t, why: `After *${norm(x.t)}* the verb is an infinitive, or the form in *-ł*`, rule: 'FUT:bede' };
   }
 
-  // Będę zrobić obiad, Jutro będę kupił chleb
+  // Będę zrobić obiad, Jutro będę kupił chleb → Zrobię, kupię: whoever takes the perfective verb means one time
+  const LIGHT = /^(się|to|tego|go|ją|je|ich|mi|ci|mu|jej|im|wam|nam|sobie)$/;
   function willDo(x, i, words) {
     const V = x.had.verb, L = lex(word(x));
     if (!V || word(V) !== 'być' || !/^fut\./.test(key(V)) || x.breaks || !sure(x) || !L) return null;
     const [t, p, g] = key(x).split('.'), between = words.slice(words.indexOf(V) + 1, i);
-    if (!(t === 'inf' || (t === 'past' && could(x).every(is.finite))) || between.some(y => y.breaks || !(BETWEEN.test(norm(y.t)) || /^(to|go|ją|je|ich|mi|ci|mu|jej|im|wam|nam|sobie)$/.test(norm(y.t)) || (caseOf(y.readings[0]) === 'NOM' && y.readings[0].pos !== 'adj')))) return null;
+    if (!(t === 'inf' || (t === 'past' && could(x).every(is.finite))) || between.some(y => y.breaks || !(BETWEEN.test(norm(y.t)) || LIGHT.test(norm(y.t)) || (caseOf(y.readings[0]) === 'NOM' && y.readings[0].pos !== 'adj')))) return null;
     if (/^3/.test(person(V)) && !subjectOf(words, words.indexOf(V))) return null;                                         // Lepiej będzie zrobić to jutro.
     if (L.asp !== 'pf') {
       // będę robiłem: the person is said already
@@ -109,7 +110,13 @@
     }
     const twin = L.pair && lex(L.pair) && !L.pair.includes(' się') ? L.pair : '', own = form(word(x), `pres.${person(V)}`);
     const now = twin && form(twin, t === 'inf' ? 'inf' : `past.3${person(V).slice(1)}.${g || 'm'}`);
-    return { now: now ? [now] : [], fix: !now && own ? instead(words, words.indexOf(V), i, [...between.map(y => norm(y.t)), own].join(' ')) : null, by: V.t, why: `*${norm(V.t)}* goes only with imperfective verbs. The perfective *${PL.unnumbered(word(x))}* has a future of its own${own ? `: *${own}*` : ''}`, rule: 'FUT:pf' };
+    const v = words.indexOf(V), denied = v > 0 && !V.breaks && norm(words[v - 1].t) === 'nie', again = has(stretch(words, i), /^(zawsze|codziennie|często|zwykle|zazwyczaj|regularnie)$/);
+    const why = `*${norm(V.t)}* goes only with imperfective verbs. The perfective *${PL.unnumbered(word(x)).replace(/ się$/, '')}* has a future of its own${own ? `: *${own}*` : ''}`, name = said(between.concat({ ...x, t: now || '' })).trim();
+    if (!own || (again && now)) return { now: now ? [now] : [], by: V.t, why, rule: 'FUT:pf' };
+    // Będę to zrobić → Zrobię to; Jutro będę to zrobić → Jutro to zrobię; Nie będę tego zrobić → Nie zrobię tego
+    const light = between.filter(y => LIGHT.test(norm(y.t))).map(y => norm(y.t)), more = between.filter(y => !LIGHT.test(norm(y.t))).map(y => norm(y.t));
+    const text = denied ? [own, ...light, ...more] : V.starts || V.breaks ? (more.length ? [...more, ...light, own] : [own, ...light]) : [...light, ...more, own];
+    return { now: [], fix: instead(words, v, i, text.join(' ')), by: V.t, why: `${why}${now ? `. What goes on for a while, or happens again, would be *${norm(V.t)} ${name}*` : ''}`, rule: 'FUT:pf' };
   }
 
   // Zaczynam napisać → pisać
@@ -178,11 +185,12 @@
     const right = after(words, i).filter(y => !/^(już|teraz|dopiero|tylko|prawie)$/.test(norm(y.t))), Y = right[right.length - 1];
     if (!Y || !/^(lat|lata|rok)$/.test(norm(Y.t)) || !right.slice(0, -1).every(y => is.counts(y.readings[0])) || (right.length < 2 && !Y.digits)) return null;
     const now = form('mieć', key(x));
-    return { now: [now], by: Y.t, why: `Age is something you have: *${now} ${right.map(y => norm(y.t)).join(' ')}*`, rule: 'PRES:byc-miec' };
+    return { now: [now], by: Y.t, why: `Age is something you have: *${now} ${right.map(y => `${y.digits ? `${(y.gap || '').trim()} ` : ''}${norm(y.t)}`).join(' ')}*`, rule: 'PRES:byc-miec' };
   }
 
   // Wstaję o siedem → siódmej
   const HOURS = { jeden: 'pierwszej', dwa: 'drugiej', trzy: 'trzeciej', cztery: 'czwartej', pięć: 'piątej', sześć: 'szóstej', siedem: 'siódmej', osiem: 'ósmej', dziewięć: 'dziewiątej', dziesięć: 'dziesiątej', jedenaście: 'jedenastej', dwanaście: 'dwunastej' };
+  const NTH_EN = { jeden: 'first', dwa: 'second', trzy: 'third', cztery: 'fourth', pięć: 'fifth', sześć: 'sixth', siedem: 'seventh', osiem: 'eighth', dziewięć: 'ninth', dziesięć: 'tenth', jedenaście: 'eleventh', dwanaście: 'twelfth' };
   const DAILY = /^(być|wsta(wa)?ć|(o)?budzić|spotkać|spotykać|zacząć|zaczynać|(s)?kończyć|przyjść|przychodzić|przyjechać|przyjeżdżać|wyjść|wychodzić|wyjechać|wyjeżdżać|iść|pójść|chodzić|jechać|pojechać|jeść|zjeść|kłaść|położyć|wrócić|wracać|zadzwonić|dzwonić|pracować|mieć|otwierać|zamykać|odjeżdżać|odjechać)$/;
   const NTH = /^(pierwszy|drugi|trzeci|czwarty|piąty|szósty|siódmy|ósmy|dziewiąty|dziesiąty|jedenasty|dwunasty|(trzy|czter|pięt|szes|siedem|osiem|dziewięt)nasty|dwudziesty)$/;
   function hour(x, i, words) {
@@ -195,7 +203,7 @@
     if (!HOURS[w] || x.breaks || !i || norm(words[i - 1].t) !== 'o') return null;
     if (!before(words, i).concat(after(words, i)).some(y => DAILY.test(word(y)))) return null;
     if (next(words, i) && !(/^(rano|wieczorem|wieczór|dokładnie|jutro|dziś|dzisiaj)$/.test(norm(N.t)) || (norm(N.t) === 'po' && words[i + 2] && /^południu$/.test(norm(words[i + 2].t))))) return null;      // o pięć minut, o pięć po trzeciej
-    return { now: [HOURS[w]], by: 'o', why: `Hours are ordinals, “at the seventh”: *o ${HOURS[w]}*`, rule: 'NUM:hour' };
+    return { now: [HOURS[w]], by: 'o', why: `Hours are ordinals, “at the ${NTH_EN[w]}”: *o ${HOURS[w]}*`, rule: 'NUM:hour' };
   }
 
   // Mam 25 lata, Mam 2 kotów, Kupiłem 5 książki, Dziś jest 5 maj
@@ -205,7 +213,7 @@
     const P = x.breaks ? null : words[i - 1];
     if (n < 2 || n > 999 || !sure(x) || capital(x) || (P && is.nominal(P.readings[0]) && P.readings[0].pos !== 'pron')) return null;      // strona 5 książki
     const few = n % 10 > 1 && n % 10 < 5 && !(n % 100 > 11 && n % 100 < 15), cells = could(x).map(r => r.slot || r.key), money = w === 'złote', years = /^lata?$/.test(w);
-    if (could(x).every(r => MONTH.test(r.word))) return n < 32 && cells.includes('sg.NOM') ? { want: ['GEN'], by: String(n), why: 'In a date the month stands in the genitive: the fifth of May', rule: 'NUM:date' } : null;
+    if (could(x).every(r => MONTH.test(r.word))) return n < 32 && cells.includes('sg.NOM') ? { want: ['GEN'], by: String(n), why: `In a date the month stands in the genitive, “of ${PL.gloss1(L.m)}”: *${n} ${form(word(x), 'sg.GEN')}*`, rule: 'NUM:date' } : null;
     if (!(onlyNoun(x) || money || years)) return null;
     if (few) {
       const wants = negated || asks.includes('GEN') || (gov && (gov.cases.includes('GEN') || !gov.cases.includes('ACC')));      // od 2 lat, nie mam 2 kotów
@@ -422,9 +430,9 @@
     while (words[to + 1] && !words[to + 1].starts) to++;
     if (words.slice(from, to + 1).some(y => /^(się|siebie|sobie)$/.test(norm(y.t)))) return null;
     const N = next(words, i) ? words[i + 1] : null, always = / się$/.test(w) && could(x).every(r => / się$/.test(r.word || ''));
-    const named = /^nazywać( się)?$/.test(w) && /^[12]sg$/.test(person(x)) && N && capital(N) && ![...before(words, i), ...after(words, i + 1).filter((y, k, l) => !l.slice(0, k + 1).some(z => /^(i|a|ale|oraz)$/.test(norm(z.t))))].some(y => is.nominal(y.readings[0]) && caseOf(y.readings[0]) !== 'NOM') && (!N.readings[0].sure || caseOf(N.readings[0]) === 'NOM'), feels = w === 'czuć' && N && !next(words, i + 1) && (/^(dobrze|źle|lepiej|gorzej|świetnie|okropnie|fatalnie|doskonale)$/.test(norm(N.t)) || (N.readings.every(r => r.pos === 'adj') && caseOf(N.readings[0]) === 'NOM'));
+    const named = /^nazywać( się)?$/.test(w) && /^[12]sg$/.test(person(x)) && N && capital(N) && ![...before(words, i), ...after(words, i + 1).filter((y, k, l) => !capital(y) && !l.slice(0, k + 1).some(z => /^(i|a|ale|oraz)$/.test(norm(z.t))))].some(y => is.nominal(y.readings[0]) && caseOf(y.readings[0]) !== 'NOM') && (!N.readings[0].sure || caseOf(N.readings[0]) === 'NOM'), feels = w === 'czuć' && N && !next(words, i + 1) && (/^(dobrze|źle|lepiej|gorzej|świetnie|okropnie|fatalnie|doskonale)$/.test(norm(N.t)) || (N.readings.every(r => r.pos === 'adj') && caseOf(N.readings[0]) === 'NOM'));
     if (!always && !named && !feels) return null;
-    return { now: [`${norm(x.t)} się`], by: x.t, why: always ? `This verb never goes without *się*: *${w}*` : named ? '“My name is” is *nazywam się*, “I call myself”' : '“I feel well” is *czuję się dobrze*; *czuć* alone is to feel or smell a thing', rule: always ? 'SIE:always' : 'SIE:self' };
+    return { now: [`${norm(x.t)} się`], by: x.t, why: always ? `This verb never goes without *się*: *${w}*` : named ? `“My name is” is *nazywam się*, “I call myself”${next(words, i + 1) && capital(words[i + 2]) ? '' : `. With a first name alone people rather say *${key(x) === 'pres.2sg' ? 'masz' : 'mam'} na imię ${N.t}*`}` : '“I feel well” is *czuję się dobrze*; *czuć* alone is to feel or smell a thing', rule: always ? 'SIE:always' : 'SIE:self' };
   }
 
   // Wiem Polskę → Znam; Znam, że → Wiem
@@ -444,7 +452,7 @@
     if (norm(x.t) !== 'dużo' || next(words, i) || !x.had.verb && !before(words, i).length) return null;
     const left = before(words, i), V = left.find(y => is.verb(y.readings[0]));
     if (!V || !/^((po)?lubić|(po)?kochać|uwielbiać|dziękować|podobać( się)?|cieszyć|tęsknić|przepraszać|interesować)$/.test(word(V)) || (left[0] && norm(left[0].t) === 'bardzo')) return null;
-    return { now: ['bardzo'], by: V.t, why: 'How strongly is *bardzo*; *dużo* is how many or how often', rule: null };
+    return { now: ['bardzo'], by: V.t, why: 'How strongly is *bardzo*; *dużo* is how much or how many', rule: null };
   }
 
   /* ── Better, colder, me ── */
@@ -522,7 +530,7 @@
       const near = [...before(words, i)], to = near.find(y => /^(mi|ci|mu|jej|nam|wam|im)$/.test(norm(y.t)));
       if (!to || near.some(y => y.readings[0].pos === 'noun' || /^(on|ona|to|ten|ta)$/.test(norm(y.t)))) return null;
       const now = (PL.LEX[r.word] || {}).adv;
-      return now ? { now: [now], by: to.t, why: `Nobody is ${PL.gloss1(PL.LEX[r.word].m)} here, it is a state: *${norm(V.t)} ${norm(to.t)} ${now}*`, rule: 'DAT:feel' } : null;
+      return now ? { now: [now], by: to.t, why: `Nothing here is ${PL.gloss1(PL.LEX[r.word].m)}, it is how somebody feels: *${norm(V.t)} ${norm(to.t)} ${now}*`, rule: 'DAT:feel' } : null;
     }
     if (word(x) === 'być' && TO[person(x)] && /^pres/.test(key(x)) && next(words, i) && /^(zimno|gorąco|ciepło|smutno|nudno|przykro|wesoło|duszno|głupio)$/.test(norm(words[i + 1].t)) && !next(words, i + 1)) {
       return { now: [`jest ${TO[person(x)]}`], by: words[i + 1].t, why: `States and feelings come to you: *Jest ${TO[person(x)]} ${norm(words[i + 1].t)}*`, rule: 'DAT:feel' };
@@ -568,6 +576,6 @@
   }
 
   // What wording.js looks with, and where it adds its patterns.
-  Object.assign(typical, { patterns: ALL, word, key, person, lex, form, before, after, has, nearest, instead, said, stretch, sentence, nominative, JOINT });
+  Object.assign(typical, { patterns: ALL, NTH_EN, word, key, person, lex, form, before, after, has, nearest, instead, said, stretch, sentence, nominative, JOINT });
   Object.assign(PL, { typical });
 })();

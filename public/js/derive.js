@@ -726,8 +726,9 @@
   // Some of its Polish letters are there, others are not: ksiażka. (With none of them, the reader has found the word already.)
   const MARKED = { a: 'aą', c: 'cć', e: 'eę', l: 'lł', n: 'nń', o: 'oó', s: 'sś', z: 'zźż', ą: 'ąa', ć: 'ćc', ę: 'ęe', ł: 'łl', ń: 'ńn', ó: 'óo', ś: 'śs', ź: 'źżz', ż: 'żźz' };
   function marked(w) {
-    let all = [['', 0]];      // up to three letters may be wrong
-    for (const ch of PL.norm(w)) all = all.flatMap(([t, n]) => [...(MARKED[ch] || ch)].filter(c => c === ch || n < 3).map(c => [t + c, n + (c !== ch)]));
+    let all = [['', 0]];      // up to three letters may be wrong. A mark is left out sooner than put in: pięc is pięć, and hardly piec
+    const cost = (c, ch) => (c === ch ? 0 : c === PL.stripDiacritics(ch) ? 1.1 : 1);
+    for (const ch of PL.norm(w)) all = all.flatMap(([t, n]) => [...(MARKED[ch] || ch)].filter(c => c === ch || n < 2.5).map(c => [t + c, n + cost(c, ch)]));
     return all.sort((a, b) => a[1] - b[1]).map(([t]) => t).slice(1).filter(t => { PL.meet(t); return PL.FORM_INDEX[t] || PL.LITTLE[t] || PL.MEMBER[t]; }).slice(0, 2);
   }
 

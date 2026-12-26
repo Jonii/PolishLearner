@@ -627,6 +627,14 @@ PL.noun('wieść²', { g: 'f', m: 'a piece of news, tidings (bookish)', extra: t
   note: 'Mostly in the plural: *dobre wieści*, good news. Another word than the old verb *wieść*, to lead; it is related to *wiedzieć*, to know.' });
 PL.noun('lód²', { g: 'm2', m: '(one) ice cream', extra: true, rank: 4000, sg: 'lód loda lodowi loda lodem lodzie lodzie', pl: 'lody lodów lodom lody lodami lodach lody' });
 PL.noun('post²', { g: 'm2', m: 'post (on the internet)', extra: true, rank: 4000, sg: 'post posta postowi posta postem poście poście', pl: 'posty postów postom posty postami postach posty' });
+PL.noun('przewodnik²', { g: 'm3', m: 'guidebook', extra: true, rank: 3000, sg: 'przewodnik przewodnika przewodnikowi przewodnik przewodnikiem przewodniku przewodniku', pl: 'przewodniki przewodników przewodnikom przewodniki przewodnikami przewodnikach przewodniki',
+  note: 'The book is a thing: *dwa przewodniki*, *kupić przewodnik*. The person is a man, at least for the grammar: *dwaj przewodnicy*, *zapytać przewodnika*.' });
+PL.noun('informator²', { g: 'm3', m: 'guide, directory (a booklet)', extra: true, rank: 9000, sg: 'informator informatora informatorowi informator informatorem informatorze informatorze', pl: 'informatory informatorów informatorom informatory informatorami informatorach informatory' });
+PL.noun('grafik²', { g: 'm3', m: 'rota, schedule', extra: true, rank: 5000, sg: 'grafik grafiku grafikowi grafik grafikiem grafiku grafiku', pl: 'grafiki grafików grafikom grafiki grafikami grafikach grafiki' });
+PL.noun('pilot²', { g: 'm2', m: 'remote control', extra: true, rank: 5000, sg: 'pilot pilota pilotowi pilota/pilot pilotem pilocie pilocie', pl: 'piloty pilotów pilotom piloty pilotami pilotach piloty',
+  note: 'The man in the cockpit has a plural for men: *piloci*. The thing beside the television has *piloty*.' });
+PL.noun('model²', { g: 'm1', m: '(male) model', extra: true, rank: 8000, sg: 'model modela modelowi modela modelem modelu modelu', pl: 'modele modeli/modelów modelom modeli/modelów modelami modelach modele' });
+PL.noun('zbieg²', { g: 'm1', m: 'runaway, fugitive', extra: true, rank: 9000, sg: 'zbieg zbiega zbiegowi zbiega zbiegiem zbiegu zbiegu', pl: 'zbiegowie zbiegów zbiegom zbiegów zbiegami zbiegach zbiegowie' });
 PL.noun('kebab', { g: 'm3', m: 'kebab', extra: true, rank: 5000, sg: 'kebab kebaba/kebabu kebabowi kebaba/kebab kebabem kebabie kebabie', pl: 'kebaby kebabów kebabom kebaby kebabami kebabach kebaby' });
 PL.noun('logo', { g: 'n', m: 'logo', extra: true, rank: 5000, sg: 'logo logo/loga logo logo logo/logiem logo logo', pl: 'logo/loga logo logo/logom logo/loga logo/logami logo/logach logo/loga' });
 PL.noun('trio', { g: 'n', m: 'trio', extra: true, rank: 8000, sg: 'trio tria/trio triu/trio trio triem/trio triu/trio trio', pl: 'tria triów triom tria triami triach tria' });

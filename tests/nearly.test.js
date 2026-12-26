@@ -63,3 +63,33 @@ test('a slip of the finger: a letter missing, doubled, changed or in the wrong p
   Object.entries({ dizękuję: 'dziękuję', przyjacel: 'przyjaciel', czytatć: 'czytać', telewizr: 'telewizor' }).forEach(([w, want]) => assert.equal((PL.mistyped(w)[0] || {}).t, want));
   assert.ok(PL.mistyped('dizękuję').every(f => !/undefined/.test(PL.nearlyWhy('dizękuję', f))));
 });
+
+test('it says which mark is wrong, and what about it', () => {
+  [
+    ['ksiązka', 'książka', 'One of its letters still needs a mark: *książka*, with *ż*'],
+    ['szczegółny', 'szczególny', 'One of its letters has a mark too many: *szczególny*, with a plain *l*'],
+    ['żle', 'źle', 'It is written *źle*, with *ź* (a stroke), not *ż* (a dot)'],
+    ['zóltą', 'żółtą', 'Some of its letters still need a mark: *żółtą*'],
+    ['bral', 'brał', 'Its Polish letters are missing'],
+  ].forEach(([w, right, says]) => assert.equal(PL.marksWhy(w, right), says));
+});
+
+test('it says how two letters sound: the same, nearly the same, or not at all', () => {
+  const why = w => PL.nearlyWhy(w, PL.nearly(w)[0]);
+  assert.match(why('mojom'), /Some people say it like \*-om\*/);
+  assert.match(why('pienta'), /sounds the same/);
+  assert.match(why('mienso'), /nearly the same/);
+  assert.match(why('pżyjaciel'), /After \*p\* it sounds like \*sz\*/);
+  assert.match(why('szkowa'), /English “w” is an \*ł\*/);
+  assert.match(why('czciał'), /two different sounds/);
+  assert.match(why('chlep'), /sounds the same with \*p\*/);          // at the end of a word
+  assert.match(why('noka'), /two different sounds/);
+});
+
+test('one form that could be two verbs, and “we” without its last letter', () => {
+  const best = w => PL.nearly(w)[0].t, all = w => [...PL.nearly(w).map(f => f.t)];
+  assert.equal(best('jedą'), 'jadą');
+  assert.ok(all('jedą').includes('jedzą'));
+  meant({ idziem: 'idziemy', jedziem: 'jedziemy', chcem: 'chcę', pieniędze: 'pieniądze', pieniądzów: 'pieniędzy', jadziemy: 'jedziemy' });
+  assert.equal(PL.mistyped('piętnaściecie')[0].t, 'piętnaście');
+});

@@ -78,7 +78,7 @@ PL.little({
   // yes, no and the small colouring words
   tak: 'yes; so', nie: 'not, no', no: 'well, yeah', już: 'already, now', jeszcze: 'still, yet; more', tylko: 'only', też: 'also', także: 'also', również: 'also',
   nawet: 'even', właśnie: 'just, exactly', chyba: 'probably, I think', może: 'maybe', przecież: 'but, after all', prawie: 'almost', dopiero: 'only, not until',
-  aż: 'as much as, until', niech: 'let, may', oby: 'if only, I hope', ależ: 'but, oh', akurat: 'just then; as it happens', raczej: 'rather',
+  aż: 'as much as, until', niech: 'let, may', oby: 'if only, I hope', ależ: 'but, oh', nuż: '(a nuż) what if, perhaps', ano: '(informal) well then, so it is', zasię: '(old-fashioned) but, whereas', akurat: 'just then; as it happens', raczej: 'rather',
   naprawdę: 'really', oczywiście: 'of course', niestety: 'unfortunately', podobno: 'apparently, they say', zresztą: 'besides, anyway', wreszcie: 'at last',
   około: 'about', prosto: 'straight', trzeba: 'one has to', można: 'one can', warto: 'it’s worth', wolno: 'one is allowed; slowly', szkoda: 'pity',
   // question words
@@ -165,6 +165,7 @@ PL.fixed({
   'na przekór': 'in | defiance | in defiance of (+ dative)',
   'po omacku': 'by | feel | groping in the dark',
   'za bezcen': 'for | next to nothing | dirt cheap',
+  'a nuż': 'and | perhaps | what if (it works after all)',
   'o dziwo': 'oh | wonder | strangely enough',
   'a propos': 'à | propos | by the way; on the subject of',
   'w mig': 'in | a blink | in no time',

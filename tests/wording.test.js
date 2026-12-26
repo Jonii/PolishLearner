@@ -66,7 +66,7 @@ test('whom: me, you and him in the right case', () => {
 test('verbs that Polish uses otherwise than English', () => {
   pairs({
     'Musimy zrobić decyzję.': 'Musimy podjąć decyzję.',
-    'Zrobiłam zły egzamin.': 'Zdałam zły egzamin.',
+    'Zrobiłam zły egzamin.': 'Egzamin źle mi poszedł.',
     'Wzięliśmy dużo zdjęć.': 'Zrobiliśmy dużo zdjęć.',
     'Patrzę telewizję.': 'Oglądam telewizję.',
     'Dzisiaj patrzysz pięknie.': 'Dzisiaj wyglądasz pięknie.',
@@ -127,7 +127,7 @@ test('how two halves are joined, and whom you speak to', () => {
     'Wyszedł bez pożegnać.': 'Wyszedł bez pożegnania.',
     'Podczas gotowałam, zadzwonił telefon.': 'Kiedy gotowałam, zadzwonił telefon.',
     'Dzień dobry, pan profesor!': 'Dzień dobry, panie profesorze!',
-    'Dzień dobry pani Anna!': 'Dzień dobry pani Anno!',
+    'Dzień dobry pani Anna!': 'Dzień dobry, pani Anno!',
     'Mamo, kupiłeś chleb?': 'Mamo, kupiłaś chleb?',
     'Wszystkie studenci zdali.': 'Wszyscy studenci zdali.',
   });

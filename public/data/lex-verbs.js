@@ -228,7 +228,7 @@ PL.verb('myśleć', { m: 'to think', asp: 'impf', pair: 'pomyśleć', cls: 'v-is
 PL.verb('widzieć', { m: 'to see', asp: 'impf', pair: 'zobaczyć', cls: 'v-isz',
   pres: 'widzę widzisz widzi widzimy widzicie widzą', past: 'widział widziała widziało widzieli widziały' });
 PL.verb('słyszeć', { m: 'to hear', asp: 'impf', pair: 'usłyszeć', cls: 'v-ysz',
-  pres: 'słyszę słyszysz słyszy słyszymy słyszycie słyszą', past: 'słyszał słyszała słyszało słyszeli słyszały' });
+  pres: 'słyszę słyszysz słyszy słyszymy słyszycie słyszą', past: 'słyszał słyszała słyszało słyszeli słyszały', imp: 'słysz słyszmy słyszcie' });
 PL.verb('uczyć', { m: 'to teach; (się) to learn', asp: 'impf', pair: 'nauczyć', cls: 'v-ysz',
   pres: 'uczę uczysz uczy uczymy uczycie uczą', past: 'uczył uczyła uczyło uczyli uczyły', imp: 'ucz uczmy uczcie' });
 PL.verb('tańczyć', { m: 'to dance', asp: 'impf', pair: 'zatańczyć', cls: 'v-ysz',

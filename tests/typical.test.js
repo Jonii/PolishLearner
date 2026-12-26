@@ -13,7 +13,10 @@ test('two verbs in a row', () => {
     'Chcemy idziemy na plażę.': 'Chcemy iść na plażę.',
     'Jestem uczę się polskiego.': 'Uczę się polskiego.',
     'Moja ciocia jest pracuje w banku.': 'Moja ciocia pracuje w banku.',
-    'Jutro będę napisać list.': 'Jutro będę pisać list.',
+    'Jutro będę napisać list.': 'Jutro napiszę list.',
+    'Będę zadzwonić do ciebie wieczorem.': 'Zadzwonię do ciebie wieczorem.',
+    'Nie będę tego zjeść.': 'Nie zjem tego.',
+    'Będę codziennie napisać jedną stronę.': 'Będę codziennie pisać jedną stronę.',
     'W sobotę będziemy zrobimy porządek.': 'W sobotę zrobimy porządek.',
     'Jutro będę pracuję do piątej.': 'Jutro będę pracować do piątej.',
     'Zaczęłam przeczytać tę książkę.': 'Zaczęłam czytać tę książkę.',
@@ -144,4 +147,18 @@ test('an hour, a tool and a wished-for person each have their form', () => {
     'Chcę, żeby przyjdziesz wcześniej.': 'Chcę, żebyś przyszedł wcześniej.',
   });
   fine(['Myślałem o siódmym rozdziale.', 'Jem łyżkę zupy.', 'Kupiłem długopis.', 'Chcę, żebyś przyszła.']);
+});
+
+test('the reason names the very hour, month and person', () => {
+  const why = s => PL.proof(PL.analyze(s)).map(f => f.why).join(' | ');
+  assert.match(why('Jest już dziesięć.'), /“the tenth”: \*jest dziesiąta\*/);
+  assert.match(why('Zaczynamy o osiem.'), /“at the eighth”: \*o ósmej\*/);
+  assert.match(why('Dziś jest 6 grudzień.'), /“of December”: \*6 grudnia\*/);
+  assert.match(why('Mój syn jest 12 lat.'), /\*ma 12 lat\*/);
+  assert.match(why('Nie znam mu.'), /\*nie\* turns that into the genitive/);
+  assert.match(why('Znam mu.'), /\*znać\* wants the accusative: \*go\*/);
+  assert.match(why('Czy możesz mnie pomóc?'), /\*mnie\* is the long form/);
+  assert.match(why('Wczoraj spotkałem z Olą.'), /With \*z\* and somebody it is \*spotkać się\*/);
+  assert.match(why('Wczoraj jadę do babci.'), /For one trip there it is \*pojechać\*/);
+  assert.match(why('Nazywam Ewa.'), /\*mam na imię Ewa\*/);
 });

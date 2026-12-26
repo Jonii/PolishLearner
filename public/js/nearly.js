@@ -22,7 +22,7 @@
    for; which of them fits the sentence, the proofreader decides.
 
    Depends on: PL (core.js, compile.js, dictionary.js, derive.js)
-   Adds to PL: nearly(), nearlyWhy(), mistyped()
+   Adds to PL: nearly(), nearlyWhy(), mistyped(), marksWhy()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -59,10 +59,12 @@
   SWAPS.push(['łancz', 'łącz', 1], ['om', 'ą', 1, '$', '..'], ['on', 'ą', 1.5, '$', '..']);      // włanczać; mojom, piszom
   SWAPS.push(['e', 'ę', 0.5, '$'], ['a', 'ą', 0.7, '$']);      // szkołe: only the tail is missing
   both('i', 'y', 1.6);
+  SWAPS.push(['ś', 'ć', 1.3, '$']);      // powiedzieś
   // told apart only by those who grew up with it: a voiced letter and its voiceless one, sz and s; and ł, which sounds like the English w
   [['b', 'p'], ['d', 't'], ['g', 'k'], ['w', 'f'], ['s', 'sz'], ['c', 'cz'], ['ł', 'w'], ['ł', 'u']].forEach(([a, b]) => both(a, b, 1.9));
   // a mark left out, or one too many
-  [['a', 'ą'], ['c', 'ć'], ['e', 'ę'], ['l', 'ł'], ['n', 'ń'], ['o', 'ó'], ['s', 'ś'], ['z', 'ż'], ['z', 'ź'], ['ż', 'ź']].forEach(([a, b]) => both(a, b, 1));
+  [['a', 'ą'], ['c', 'ć'], ['e', 'ę'], ['l', 'ł'], ['n', 'ń'], ['o', 'ó'], ['s', 'ś'], ['z', 'ż'], ['z', 'ź']].forEach(([a, b]) => SWAPS.push([a, b, 0.95], [b, a, 1]));
+  both('ż', 'ź', 1);
   const AT = {};
   SWAPS.forEach(([a, b, cost, before, after]) => { (AT[a[0]] = AT[a[0]] || []).push({ a, b, cost, before: before && new RegExp(`^${before}`), after: after && new RegExp(`${after}$`) }); });
 
@@ -74,7 +76,7 @@
       walk(i + 1, said + w[i], cost, swaps);
       (AT[w[i]] || []).forEach(s => {
         if (cost + s.cost > FAR || !w.startsWith(s.a, i) || (s.before && !s.before.test(w.slice(i + s.a.length))) || (s.after && !s.after.test(w.slice(0, i)))) return;
-        walk(i + s.a.length, said + s.b, cost + s.cost, [...swaps, [s.a, s.b]]);
+        walk(i + s.a.length, said + s.b, cost + s.cost, [...swaps, [s.a, s.b, i]]);
       });
     };
     walk(0, '', 0, []);
@@ -149,8 +151,10 @@
     return FIRST[start(w)] || new Set();
   }
 
-  // Learners' own creations that no stem leads to
-  const ODD = { wziąść: ['wziąć', 'inf'], wziąśc: ['wziąć', 'inf'], możem: ['móc', 'pres.1sg', 'pres.1pl'], idłem: ['iść', 'past.1sg.m'], idłam: ['iść', 'past.1sg.f'], idł: ['iść', 'past.3sg.m'], idła: ['iść', 'past.3sg.f'], idli: ['iść', 'past.3pl.v'], roków: ['rok', 'pl.GEN'], roky: ['rok', 'pl.NOM'], roki: ['rok', 'pl.NOM'], latów: ['rok', 'pl.GEN'], jestę: ['być', 'pres.1sg'], jezdem: ['być', 'pres.1sg'], jezdeś: ['być', 'pres.2sg'], zjadnę: ['zjeść', 'pres.1sg'], zjadnie: ['zjeść', 'pres.3sg'], uszów: ['ucho', 'pl.GEN'], byłm: ['być', 'past.1sg.m'], tydzienie: ['tydzień', 'pl.NOM'], tydzieni: ['tydzień', 'pl.GEN'] };
+  // Learners' own creations that no stem leads to, or too many
+  const ODD = { pieniądzy: ['pieniądz', 'pl.GEN'], pieniądzów: ['pieniądz', 'pl.GEN'], pieniądzmi: ['pieniądz', 'pl.INS'], pieniądzami: ['pieniądz', 'pl.INS'], pieniędze: ['pieniądz', 'pl.NOM'], pieniędzom: ['pieniądz', 'pl.DAT'], pieniędzach: ['pieniądz', 'pl.LOC'],
+    jedę: ['jechać', 'pres.1sg'], jadziesz: ['jechać', 'pres.2sg'], jadzie: ['jechać', 'pres.3sg'], jadziemy: ['jechać', 'pres.1pl'], jadziecie: ['jechać', 'pres.2pl'], jedą: ['jechać', 'pres.3pl', 'jeść pres.3pl'],
+    wziąść: ['wziąć', 'inf'], wziąśc: ['wziąć', 'inf'], możem: ['móc', 'pres.1sg', 'pres.1pl'], idłem: ['iść', 'past.1sg.m'], idłam: ['iść', 'past.1sg.f'], idł: ['iść', 'past.3sg.m'], idła: ['iść', 'past.3sg.f'], idli: ['iść', 'past.3pl.v'], roków: ['rok', 'pl.GEN'], roky: ['rok', 'pl.NOM'], roki: ['rok', 'pl.NOM'], latów: ['rok', 'pl.GEN'], jestę: ['być', 'pres.1sg'], jezdem: ['być', 'pres.1sg'], jezdeś: ['być', 'pres.2sg'], zjadnę: ['zjeść', 'pres.1sg'], zjadnie: ['zjeść', 'pres.3sg'], byłm: ['być', 'past.1sg.m'], tydzienie: ['tydzień', 'pl.NOM'], tydzieni: ['tydzień', 'pl.GEN'] };
 
   // Words that do not follow from their neighbours: what people make of them, and what they are
   const NUMBERS = { cztery: ['Four', 'sztery szteri czteri'], sześć: ['Six', 'szejść szeźć sześc'], siedem: ['Seven', 'siedm śedem'], osiem: ['Eight', 'ośm ośem'], jedenaście: ['Eleven', 'jedynaście jednaście jedennaście'], czternaście: ['Fourteen', 'czterynaście czternajście'],
@@ -176,8 +180,13 @@
   }
 
   function byEnding(w, named) {
-    if (ODD[w]) { const [name, ...keys] = ODD[w], L = PL.openWord(name) || PL.LEX[name]; return L ? keys.map((key, i) => ({ t: L.forms[key][0], by: 'ending', lemma: name, key, cost: 0.8 + i / 10 })) : []; }
-    const out = [];
+    if (ODD[w]) {
+      const [name, ...keys] = ODD[w];
+      return keys.map((k, i) => { const [key, other] = k.split(' ').reverse(), lemma = other || name, L = PL.LEX[lemma] || PL.openWord(lemma); return L && { t: L.forms[key][0], by: 'ending', lemma, key, cost: 0.8 + i / 10 }; }).filter(Boolean);
+    }
+    // idziem, jedziem, chodzim: “we” without its last letter
+    const we = /[eiya]m$/.test(w) && formsLike(`${w}y`).find(f => f.key === 'pres.1pl');
+    const out = we ? [{ t: `${w}y`, by: 'ending', lemma: we.lemma, key: we.key, cost: 1.2 }] : [];
     starting(w).forEach(name => {
       const L = PL.LEX[name] || PL.openWord(name);
       if (!L || L.made || (/^\p{Lu}/u.test(name) && (!named || /name|pet form/.test(L.m)))) return;      // Jane is no form of Jan
@@ -191,7 +200,7 @@
       if (!cut) return;
       cut.keys.forEach((key, i) => {
         const t = (L.forms[key] || [])[0];
-        if (t && norm(t) !== w) out.push({ t, by: 'ending', lemma: name, key, cost: 1.4 + far + Math.min(PL.wordDistance(w, norm(t)), 4) / 4 - Math.min(cut.s.length, 5) / 5 + i * 0.35 + Math.min(rank(name), 9000) / 4500 + (/[iy]wać$/.test(name) ? 0.4 : 0) });
+        if (t && norm(t) !== w) out.push({ t, by: 'ending', lemma: name, key, cost: 1.4 + far + Math.min(PL.wordDistance(w, norm(t)), 4) / 4 - Math.min(cut.s.length, 5) / 5 + i * 0.35 + Math.min(rank(name), 9000) / 4500 + (/[iy]wać$|^(pijać|jadać|sypiać|mawiać)$/.test(name) ? 0.4 : 0) });
       });
     });
     return out.sort((a, b) => a.cost - b.cost);
@@ -223,11 +232,28 @@
       if (f.key === 'inf') return `The infinitive is ${pl(f.t)}`;
       return what ? `The ${what}${t === 'pl' ? ' plural' : ''} of ${pl(f.lemma)} is ${pl(f.t)}` : `“${PL.whoIs([who, sex])}” of ${pl(f.lemma)} is ${pl(f.t)}${t === 'past' ? ' in the past' : ''}`;
     }
-    if (f.swaps.every(([a, b]) => PL.stripDiacritics(a) === PL.stripDiacritics(b))) return f.swaps.every(([a, b]) => PL.stripDiacritics(a) === a) ? 'Its Polish letters are missing' : 'One of its letters needs a mark, or has one too many';
-    const [a, b] = f.swaps.find(([x, y]) => PL.stripDiacritics(x) !== PL.stripDiacritics(y) || /^[óu]$/.test(x)) || f.swaps[0];
-    return `It sounds ${SAME.has(`${a} ${b}`) ? 'the same' : 'nearly the same'} with ${pl(a)}, but it is written ${pl(f.t)}, with ${pl(b)}`;
+    if (f.swaps.every(([a, b]) => bareOf(a) === bareOf(b))) return marksWhy(w, f.t);
+    const [a, b, i] = f.swaps.find(([x, y]) => bareOf(x) !== bareOf(y) || /^[óu]$/.test(x)) || f.swaps[0], rest = w.slice(i + a.length), last = w[i - 1] || '', written = `it is written ${pl(f.t)}, with ${pl(b)}`;
+    if (a === 'w' && b === 'ł') return `The *w* is a “v” in Polish, and the sound of an English “w” is an *ł*: ${pl(f.t)}`;
+    if (a === 'ł' && b === 'w') return `The *ł* is the sound of an English “w”, and a “v” is written *w*: ${pl(f.t)}`;
+    const quiet = UNVOICED.has(`${a} ${b}`) && !/^[aeiouyąęó]/.test(rest);      // chlep: at the end of a word, or before a consonant, b and p are one
+    if (APART.has(`${a} ${b}`) && !quiet) return `${pl(a)} and ${pl(b)} are two different sounds: ${written}`;
+    if (b === 'rz' && a !== 'sz' && /[ptkh]/.test(last)) return `After ${pl(last === 'h' ? 'ch' : last)} it sounds like *sz*, but ${written}`;
+    if (!rest && /^o[mn]$/.test(a) && b === 'ą') return `Some people say it like *-om*, but ${written}`;
+    const nasal = /^[ąę]$/.test(a) !== /^[ąę]$/.test(b), same = nasal ? !/^([szśźżfwh]|ch|rz)/.test(rest) : SAME.has(`${a} ${b}`) || (!rest && quiet);      // mięso has a nasal e, pięta an en
+    return `It sounds ${same ? 'the same' : 'nearly the same'} with ${pl(a)}, but ${written}`;
   }
-  const SAME = new Set(['ó u', 'u ó', 'ch h', 'h ch', 'rz ż', 'ż rz', 'sz rz', 'ą on', 'on ą', 'ą om', 'om ą', 'ę en', 'en ę', 'ę em', 'em ę']);
+  const bareOf = PL.stripDiacritics, MARK = { ż: 'a dot', ź: 'a stroke' };
+  // książka, żle, szczegółnie: the right letters, but for their marks. The marks themselves are what is wrong.
+  function marksWhy(word, t) {
+    const w = norm(word), right = norm(t), off = [...w].map((c, i) => [c, right[i]]).filter(([a, b]) => a !== b), [a, b] = off[0] || ['', ''];
+    if (bareOf(w) === w) return 'Its Polish letters are missing';
+    if (off.length > 1) return `${off.every(([x]) => bareOf(x) === x) ? 'Some of its letters still need a mark' : 'Its marks are not on the right letters'}: ${pl(t)}`;
+    return bareOf(a) === a ? `One of its letters still needs a mark: ${pl(t)}, with ${pl(b)}` : bareOf(b) === b ? `One of its letters has a mark too many: ${pl(t)}, with a plain ${pl(b)}` : `It is written ${pl(t)}, with ${pl(b)}${MARK[b] ? ` (${MARK[b]}), not ${pl(a)} (${MARK[a]})` : ''}`;
+  }
+  const pairs = l => new Set(l.split(', ').flatMap(p => { const [a, b] = p.split(' '); return [`${a} ${b}`, `${b} ${a}`]; }));
+  const SAME = pairs('ó u, ch h, rz ż, sz rz'), UNVOICED = pairs('b p, d t, g k, w f, z s, ź ś, ż sz, rz sz, dź ć, dz c');
+  const APART = pairs('s sz, c cz, cz ch, b p, d t, g k, w f');
 
   const memo = new Map();
   function nearly(word) {
@@ -252,9 +278,10 @@
       if (b.length > 1) keep(a + b[1] + b[0] + b.slice(2), 'Two letters have changed places', 2);
       if (b) keep(a + b.slice(1), 'There is one letter too many', 2.1);
       LETTERS.forEach(c => { keep(a + c + b, 'A letter is missing', 2.1); if (b) keep(a + c + b.slice(1), 'One letter is another', 2.4); });
+      [2, 3].forEach(n => { if (b.length > n && b.slice(0, n) === b.slice(n, 2 * n)) keep(a + b.slice(n), 'A syllable is there twice', 1.9); });      // piętnaściecie
     }
     return [...out.values()].sort((a, b) => a.cost - b.cost).slice(0, 5);
   }
 
-  Object.assign(PL, { nearly, nearlyWhy, mistyped });
+  Object.assign(PL, { nearly, nearlyWhy, mistyped, marksWhy });
 })();

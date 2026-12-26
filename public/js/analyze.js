@@ -594,6 +594,9 @@
         if (r.key === 'inf' && verb && !gov && WITH_INF.test(verb.readings[0].word || '') && (!object || /uczyć$/.test(verb.readings[0].word))) s += 5;      // chcę wyjść: no exits; nauczę cię piec
         if (r.key === 'inf' && prev && /^(jak|gdzie|dokąd|kiedy|czy|czym)$/.test(PL.norm(prev.t)) && !finite(x.readings[0])) s += 3;      // jak piec ciasto: how to
         if (r.key === 'po') s += prev && PL.norm(prev.t) === 'po' ? 6 : -6;
+        if (r.near && counts(r) && ((prev && counts(prev.readings[0])) || (nextUp && caseIn(nextUp.readings[0]) === 'GEN'))) s += 2;      // dwadzieścia pięc lat: not to bake
+        // Dzieci nie jedą warzyw: of two verbs that may be meant, the one that takes what comes next
+        if (r.near && finite(r) && !PL.takesObject(r.word) && x.readings.some(y => y.near && y.word !== r.word) && nextUp && nextUp.readings.some(y => y.pos === 'noun' && caseIn(y) === (prev && PL.norm(prev.t) === 'nie' ? 'GEN' : 'ACC') && !isTime(y))) s -= 1;
         r.score = s;
       });
       rank(x);
@@ -828,11 +831,18 @@
   }
 
   // za duży, za późno: "too"
+  const SIZE = /^(duży|mały|wielki|drogi|tani|trudny|łatwy|ciężki|lekki|wysoki|niski|długi|krótki|szeroki|wąski|gruby|cienki|gorący|zimny|głośny|cichy|stary|młody|późny|wczesny|szybki|wolny|słodki|słony|ostry|mocny|słaby)$/;
   function tooMuch(words, i) {
-    const x = words[i], r = x.readings[0], after = next(words, i);
+    const x = words[i], r = x.readings[0], after = next(words, i), { gov, verb, be } = x.had;
     if (PL.norm(x.t) === 'blisko') return !(after && (after.digits || counts(after.readings[0])));      // but: za blisko dwa tygodnie
-    if (x.breaks || (after && after.readings[0].pos === 'noun' && caseIn(after.readings[0]) === caseIn(r))) return false;
-    return r.pos === 'adj' ? x.readings.some(y => caseIn(y) === 'NOM') && !!PL.LEX[bare(r.word)] && !counts(r) && !/^(ten|mój|twój|swój|nasz|wasz|jeden|który|jaki|każdy|to)$/.test(r.word) : r.kind === 'little' && /[oe]$/.test(x.t) && !/^(to|tyle|ile|tego)$/.test(PL.norm(x.t));
+    if (x.breaks) return false;
+    if (r.pos === 'adj' && ((gov && gov.word === 'za' && gov.own.length && verb && !be) || !x.readings.some(y => caseIn(y) === 'NOM') || !PL.LEX[bare(r.word)] || counts(r) || /^(ten|tamten|taki|inny|cały|sam|mój|twój|swój|nasz|wasz|czyj|jeden|który|jaki|każdy|to)$/.test(r.word))) return false;      // Dziękuję za taka pomoc
+    if (after && after.readings[0].pos === 'noun' && caseIn(after.readings[0]) === caseIn(r)) {
+      // To za duża kwota, Za mała ta sala: nothing here could be behind it or paid for. To jest za duży dom: that is said of a size
+      const only = c => !x.readings.some(y => c.includes(caseIn(y))), P = words[i - 2];
+      return (!verb || be) && !after.readings.some(isTime) && (only(['ACC', 'INS']) || (SIZE.test(r.word) && !!P && !words[i - 1].breaks && /^(to|jest|są|był|była|było|były|nie)$/.test(PL.norm(P.t))));
+    }
+    return r.pos === 'adj' ? true : r.kind === 'little' && /[oe]$/.test(x.t) && !/^(to|tyle|ile|tego)$/.test(PL.norm(x.t));
   }
 
   // o ósmej, przed szóstą: an hour, unless a noun follows that the number describes (o drugiej żonie).
@@ -917,9 +927,11 @@
       if (HOUR[r.word] && hourAfter(words, i)) r.hour = HOUR[r.word];
       if (r.word === 'za' && next && tooMuch(words, i + 1)) {
         r.m = 'too';
-        next.had.gov = null;
-        next.readings.forEach(y => { if (caseIn(y) === 'NOM') y.score += 8; });
-        rank(next);
+        for (let j = i + 1; words[j] && !words[j].breaks && (j === i + 1 || (words[j].had.gov && words[j].had.gov.word === 'za')); j++) {      // Nie za krótka ta spódniczka?
+          words[j].had.gov = null;
+          words[j].readings.forEach(y => { if (caseIn(y) === 'NOM') y.score += 8; });
+          rank(words[j]);
+        }
         return;
       }
       let own = null, held = null;      // held: the noun it stands with

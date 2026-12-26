@@ -147,3 +147,33 @@ test('z mamom, Pomagam siostrą, Niema mleka: endings and words that sound alike
   assert.deepEqual([...PL.proof(PL.analyze('Dziękuję kolegą.'))[0].now], ['koledze', 'kolegom']);
   ['Ona jest niema.', 'Pomagam im dobrą radą.', 'Woda jest potrzebna roślinom.', 'Woda jest roślinom niezbędna.', 'Kupiłem prezenty siostrom.', 'Byłom na górze.'].forEach(s => assert.equal(right(s), s));
 });
+
+test('of two words that could be meant, the one the sentence has room for', () => {
+  const right = s => PL.putRight(s).map(p => p.t).join('');
+  Object.entries({
+    'Króliki jedą marchewki.': 'Króliki jedzą marchewki.',
+    'Rodzice jedą do Gdańska.': 'Rodzice jadą do Gdańska.',
+    'Mam trzydzieści pięc lat.': 'Mam trzydzieści pięć lat.',
+    'Co chciałaś mi powiedzieś?': 'Co chciałaś mi powiedzieć?',
+    'Chodzę na basen w koleżanką.': 'Chodzę na basen z koleżanką.',
+    'Pojadę tam w tobą.': 'Pojadę tam z tobą.',
+  }).forEach(([s, want]) => assert.equal(right(s), want));
+});
+
+test('good Polish that looks like a slip', () => {
+  const still = s => assert.deepEqual([...PL.proof(PL.analyze(s)).map(f => `${f.x.t} in: ${s}`)], []);
+  // za: too, and not behind or for
+  ['To za duża odpowiedzialność.', 'To jest za mały stół na osiem osób.', 'Za ciasna ta kurtka!', 'Czy nie za długa ta przerwa?'].forEach(still);
+  // the guidebook and the guide, the rota and the graphic designer
+  ['Kupiłam dwa przewodniki po Rzymie.', 'Szukam pilota do telewizora, a mamy dwa piloty.', 'Grafiki na maj są już gotowe.', 'Zbieg wpadł w ręce policji.', 'To niezwykły zbieg okoliczności.'].forEach(still);
+  ['Kot znikł za płotem.', 'Zadzwoń, a nuż jest w domu.', 'Woda zmienia się w parę, to jest przejście w stan lotny.', 'Kto późno przychodzi, ten sam sobie szkodzi.', 'Opowiedz nam ten żart, a potem powiedz drugi żart.'].forEach(still);
+});
+
+test('the reason fits the sentence it stands under', () => {
+  const why = s => PL.proof(PL.analyze(s)).map(f => f.why).join(' | ');
+  assert.match(why('Czekam na tramwajem.'), /After \*czekać na\* comes the accusative/);
+  assert.match(why('Byłam zmęczony.'), /\*byłam\* is said by a woman: \*zmęczona\*/);
+  assert.match(why('Jesteś głodne?'), /\*głodny\* for a man, \*głodna\* for a woman/);
+  assert.match(why('Moja mama jest zmęczony.'), /said of \*mama\*: feminine/);
+  assert.match(why('Dziękuję za nowa kurtka.'), /After \*dziękować za\*/);
+});

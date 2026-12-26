@@ -51,9 +51,9 @@ TAGS = {'noun': 'subst', 'verb': VERB, 'adj': 'adj', 'adv': 'adv', 'num': 'num',
 # but these come second: moreli, pomarańczy
 SECOND = {'morel', 'pomarańcz', 'susz', 'col', 'kol'}
 # Men with a second plural, the one things have, that people use as much or more: chłopaki next to chłopacy, anioły next to
-# aniołowie. SGJP calls it "depreciative". With THINGS it is the accusative as well: grafiki, rotas; urodziła bliźniaki.
+# aniołowie. SGJP calls it "depreciative". With THINGS it is the accusative as well: urodziła bliźniaki.
 AS_THINGS = {'chłopak', 'anioł', 'diabeł', 'ziomek', 'głupek', 'gigant', 'mięczak', 'błazen', 'cham', 'dziad', 'chłop'}
-THINGS = {'android', 'klasyk', 'grafik', 'osobnik', 'bliźniak', 'wnuk'}
+THINGS = {'android', 'klasyk', 'osobnik', 'bliźniak', 'wnuk'}
 warnings = []
 
 
@@ -91,7 +91,7 @@ def entries(word, kind):
     return max(by.values(), key=lambda v: sum(fr(f) for f in {x[0] for x in v}))
 
 
-def pick(forms, limit=2, word=''):
+def pick(forms, limit=2, word='', share=0.08):
     """The usual form first, then a real alternative if there is one."""
     plain = [f for f, t, labels in forms if not any(m in l for l in labels for m in MARKED[t.startswith('subst:pl:gen'):])]
     # fal, not fali: "char." is the genitive plural that looks like no other form, and with feminine nouns the usual one
@@ -103,7 +103,7 @@ def pick(forms, limit=2, word=''):
         return []
     cand.sort(key=lambda f: -fr(f))
     top = fr(cand[0])
-    return [f for i, f in enumerate(cand) if i == 0 or (fr(f) > 0.08 * top and i < limit)]
+    return [f for i, f in enumerate(cand) if i == 0 or (fr(f) > share * top and i < limit)]
 
 
 def common_stem(word, cells):
@@ -159,8 +159,13 @@ def verb_cells(es):
     def g(*starts):
         return pick([e for e in es if e[1].startswith(starts)])
 
+    # znikł next to zniknął, zanikła next to zaniknęła: SGJP calls the short one rare, but people write it. Nobody writes błysł.
+    was = {(e[0], any('rzad' in l for l in e[2])) for e in es if e[1].startswith('praet')}
+    rare, usual = (sum(fr(f) for f, r in was if r == which) for which in (True, False))
+
     def praet(num, gender, agl=False):
-        return pick([e for e in es if e[1].startswith(f'praet:{num}:{gender}') and e[1].endswith(':agl') == agl])
+        here = [e for e in es if e[1].startswith(f'praet:{num}:{gender}') and e[1].endswith(':agl') == agl]
+        return pick([(f, t, [l for l in labels if 'rzad' not in l]) for f, t, labels in here] if rare > 0.05 * usual else here, share=0.01)
 
     persons = [(n, p) for n in ('sg', 'pl') for p in ('pri', 'sec', 'ter')]
     def used(form, tag):
