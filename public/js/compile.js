@@ -228,15 +228,20 @@
   }
 
   // A verb and the preposition it brings along: { type: 'gov', v: 'czekać', s: 'Czekam {na} autobus.', t }.
-  // `o`: a preposition that goes with this verb in another sense, so it has to be among the choices.
+  // `o`: a preposition that goes with this verb in another sense, so it has to be among the choices; or all the wrong
+  // choices, with a remark where one is needed: ['z', ['od', 'why not']].
   function compileGov(rule, d) {
     const b = parseBlank(d.s);
     if (!b) { PL.warn(`${rule}: no {blank} in "${d.s}"`); return null; }
-    return addItem({
+    const o = Array.isArray(d.o) ? d.o.map(x => [].concat(x)) : [];
+    const it = {
       type: 'cloze', fmt: 'type', rule, gov: d.v, cue: '', lemma: '', c: d.c || null,
-      pre: b.pre, a: b.a, alt: b.alt, post: b.post, tr: d.t || '', note: d.n || '', trap: d.o || null, hand: true,
+      pre: b.pre, a: b.a, alt: b.alt, post: b.post, tr: d.t || '', note: d.n || '', trap: o.length ? null : d.o || null, hand: true,
       q: `Which little word goes with *${d.v}* here?`,
-    });
+    };
+    if (o.length) it.opts = o.map(x => x[0]);
+    if (o.some(x => x[1])) it.whyNot = Object.fromEntries(o.filter(x => x[1]));
+    return addItem(it);
   }
 
   /* ── What the English leaves open ── */
@@ -462,10 +467,11 @@
 
   // What joins this word to another, for a card about that: { rule, why, to, stands } (see joints.js), or null.
   function jointIn(it) {
-    if (it.type !== 'cloze' || !/^SEN:/.test(it.rule)) return null;
+    const road = /^(ROAD|GOV|PFX):/.test(it.rule);      // odszedł od okna
+    if (it.type !== 'cloze' || !(road || /^SEN:/.test(it.rule))) return null;
     const x = tokenOf(it);
     if (!x) return null;
-    const here = z => z.joint && (z.joint.rule === it.rule || z.joint.also === it.rule);
+    const here = z => z.joint && (road ? /^ROAD:/.test(z.joint.rule) : z.joint.rule === it.rule || z.joint.also === it.rule);
     if (here(x)) return { ...x.joint, stands: x.stands };
     const all = PL.analyze(`${it.pre}${wordOf(it)}${it.post}`).tokens, y = all.find(z => here(z) && z.joint.to.some(w => all.indexOf(w) === x.at));
     if (y) return { ...y.joint };

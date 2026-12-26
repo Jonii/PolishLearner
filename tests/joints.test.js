@@ -101,3 +101,25 @@ test('a card of the section can say what its word is tied to', () => {
   cards.filter(it => it.rule === 'SEN:ktory').forEach(it => assert.ok(PL.jointIn(it).stands.to.length, it.id));
   cards.forEach(it => { const j = PL.jointIn(it); if (j) assert.ok(!/undefined|null|NaN|\*\*|\.$/.test(j.why), j.why); });
 });
+
+test('the preposition says again what the prefix has said', () => {
+  const said = (s, w) => { const x = word(s, w); return x.joint && /^ROAD:/.test(x.joint.rule) ? `${x.joint.rule} ${/the \*(\p{L}+)-\*/u.exec(x.joint.why)[1]}` : '-'; };
+  const cases = [
+    ['Odszedł od okna.', 'od', 'ROAD:go od'], ['Wyszliśmy z kina.', 'z', 'ROAD:go wy'], ['Weszła do kuchni.', 'do', 'ROAD:go w'], ['Kot wszedł na dach.', 'na', 'ROAD:go w'],
+    ['Nie da się przejść przez to błoto.', 'przez', 'ROAD:go prze'], ['Jabłko spadło z drzewa.', 'z', 'ROAD:mind s'], ['Podeszłam do okna.', 'do', 'ROAD:go pod'],
+    ['Zdjęła okulary z nosa.', 'z', 'ROAD:put z'], ['Przysuń krzesło do stołu.', 'do', 'ROAD:put przy'], ['Odwiąż łódkę od pomostu.', 'od', 'ROAD:put od'],
+    ['Nie mogę się przyzwyczaić do hałasu.', 'do', 'ROAD:mind przy'], ['Trudno odróżnić kruka od wrony.', 'od', 'ROAD:mind od'], ['Doszliśmy do wniosku, że to za drogo.', 'do', 'ROAD:go do'],
+    // the prefix has nothing to do with these
+    ['Zdał egzamin z fizyki.', 'z', '-'], ['Doniczka spadła z powodu wiatru.', 'z', '-'], ['Przynieś coś do picia.', 'do', '-'], ['Wyglądasz jak każdy z nas.', 'z', '-'], ['Odpoczywam od poniedziałku.', 'od', '-'],
+    ['Wstąpił na uniwersytet.', 'na', '-'], ['Wyszła z bratem.', 'z', '-'], ['Zrezygnowałam z pracy.', 'z', '-'],
+  ];
+  assert.equal(lines(cases.map(([s, w]) => `${s} ${said(s, w)}`)), lines(cases.map(([s, , want]) => `${s} ${want}`)));
+});
+
+test('the cards about prefix and preposition say so as well, whichever half was asked for', () => {
+  const why = s => { const it = PL.ITEMS.find(y => /^ROAD:/.test(y.rule) && y.type === 'cloze' && y.pre + y.a + y.post === s); assert.ok(it, s); return (PL.jointIn(it) || {}).why; };
+  assert.equal(why('Odejdź od drzwi, chcę wyjść!'), '*od* goes with the *od-* of *odejdź*: away from');
+  assert.equal(why('Wyjdź z wanny, woda już zimna!'), '*z* goes with the *wy-* of *wyjdź*: out of');
+  const of = PL.ITEMS.filter(it => /^ROAD:/.test(it.rule) && it.type === 'cloze'), some = of.filter(it => PL.jointIn(it));
+  assert.ok(some.length / of.length > 0.8, `${some.length} of ${of.length}`);
+});

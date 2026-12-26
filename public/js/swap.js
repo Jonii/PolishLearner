@@ -20,7 +20,7 @@
    Claude can (Tutor.swap).
 
    Depends on: PL (core.js, conjugate.js, dictionary.js, morph.js, analyze.js, why.js, proof.js, typical.js, wording.js)
-   Adds to PL: siblings(), swaps(), swapped(), prefixOf()
+   Adds to PL: siblings(), swaps(), swapped(), placeSort(), prefixOf()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -100,17 +100,24 @@
     return p === 'od' && RIDES.test(w) && sort === 'room' ? Z : (WAYS[sort] || {})[p] || '';      // odjechać z Krakowa
   }
 
+  // What kind of place a noun names: 'room' (do), 'open', 'land', 'event' (na) …, or ''.
+  function placeSort(N) {
+    const { place, INTO, LANDS } = PL.typical, n = N.readings[0], w = n.word || '';
+    if (n.pos !== 'noun') return '';
+    return PL.isPerson(N) ? 'person' : INTO.test(w) || (place(n) && !LANDS.test(w)) ? 'room' : LANDS.test(w) ? 'land' : Object.keys(SORT).find(s => SORT[s].test(w)) || '';
+  }
+
   // The words after a verb of motion that say where: { from, to, sort, put: case → the phrase in it }. None if there are two of
   // them (from one place to another), or one that is no place known here (doszedł do wniosku).
   function goal(words, x) {
-    const { nounAt, put, place, WHOM, INTO, LANDS } = PL.typical, { pron, measures } = PL.proof, found = [];
+    const { nounAt, put, WHOM } = PL.typical, { pron, measures } = PL.proof, found = [];
     words.forEach((P, i) => {
       if (P.readings[0].kind !== 'prep' || !P.had || P.had.verb !== x || !/^(do|na|ze?|ode?|przez|po)$/.test(norm(P.t)) || !words[i + 1] || words[i + 1].breaks) return;
       const who = WHOM[norm(words[i + 1].t)], NP = who ? null : nounAt(words, i + 1), prep = norm(P.t).replace(/^(z|od)e$/, '$1');
       if (who) { if (!/^(na|po)$/.test(prep) && !(prep === 'z' || /^(nim|nią|nami|wami|nimi)$/.test(norm(words[i + 1].t)))) found.push({ from: P, to: words[i + 1], sort: 'person', put: c => pron(who, c, true) }); return; }
       if (NP && (PL.is.caseOf(NP.n) === (/^(na|po)$/.test(prep) ? 'LOC' : 'INS') || measures(NP.N))) return;      // na poczcie, z siostrą, na tydzień
       if (!NP || prep === 'po') { found.push(null); return; }                                                       // po dzieci: to fetch them
-      const sort = PL.isPerson(NP.N) ? 'person' : INTO.test(NP.w) || (place(NP.n) && !LANDS.test(NP.w)) ? 'room' : LANDS.test(NP.w) ? 'land' : Object.keys(SORT).find(s => SORT[s].test(NP.w));
+      const sort = placeSort(NP.N);
       found.push(sort ? { from: P, to: NP.N, sort, put: c => put(NP, c) } : null);
     });
     return found.length === 1 ? found[0] : null;
@@ -214,5 +221,5 @@
     return { said: [...pieces(pre), { t, verb: true }, ...pieces(post)], why, text: a, x: a.tokens.filter(y => y.readings)[before] };
   }
 
-  Object.assign(PL, { siblings, swaps, swapped, prefixOf: w => prefixOf(bare(w)) });
+  Object.assign(PL, { siblings, swaps, swapped, placeSort, prefixOf: w => prefixOf(bare(w)) });
 })();

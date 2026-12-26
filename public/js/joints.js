@@ -280,6 +280,45 @@
   // As a word stands inside a sentence of ours, with its się: Zaciąłem się → zaciąłem się
   const quoted = V => (V.name ? V.t : V.t[0].toLowerCase() + V.t.slice(1)) + (V.sie ? ' się' : '');
 
+  /* ── The prefix and its preposition ── */
+
+  // odszedł od okna: what the prefix says is said once more before the noun. prefix → what it has to mean → preposition → in English
+  const TWICE = {
+    w: [/^in(to)?$/, { 'do GEN': 'into', 'w ACC': 'into', 'na ACC': 'onto' }],
+    wy: [/^out$/, { 'z GEN': 'out of' }],
+    przy: [/^(arriving|on(to)?|to|to, onto|close( by)?|to somebody|towards)$/, { 'do GEN': 'to' }],
+    od: [/^(away|away, back|off|apart|un-)$/, { 'od GEN': 'away from', 'z GEN': 'away from' }],
+    do: [/^(as far as|up to|extra|to fit)$/, { 'do GEN': 'to, as far as' }],
+    prze: [/^(across|through|over|past)$/, { 'przez ACC': 'across, through' }],
+    z: [/^(down|off)$/, { 'z GEN': 'down from, off' }],
+    pod: [/^(up to|under|under, up to)$/, { 'do GEN': 'up to', 'pod ACC': 'right up to' }],
+    na: [/^onto$/, { 'na ACC': 'onto' }],
+  };
+  const HANDS = /(jąć|jmować|łożyć|kładać|lać|lewać|sypać|sypywać|sunąć|suwać|wiązać|wiązywać|piąć|pinać|kleić|klejać|szyć|szywać|pisać|pisywać|nieść|nosić|ciągnąć|ciągać|trzeć|cierać|ciąć|cinać|bić|bijać|rzucić|rzucać|wieźć|wozić|stawić|stawiać|wiesić|wieszać|kręcić|kręcać|drapać|puścić|puszczać|mocować|dać|dawać|brać|bierać|kroić|krajać|łączyć|łączać|kopać|pchnąć|pychać|rwać|rywać)$/;
+  const ONE_OF = /^(każd|jed[ne]|któr|niektór|żad[ne]|inn|wiel|kilk|nikt|ktoś|częś|większość|razem|wraz|dw[aóiu]|trz[ey]|trój|obaj|obie|oba)/;
+  const WHY = /^(powód|przyczyna|wzgląd|okazja|zazdrość|radość|strach|ciekawość|zimno|złość|nuda|głód|miłość|rozpacz|wrażenie)$/;
+  const senses = {};
+  function firstPiece(verb) {      // spaść → { stamp: 'z', g: 'down', shape: 's' }
+    if (!senses[verb]) { const p = (PL.parts(verb, { lemma: verb, key: 'inf' }) || [])[0]; const stamp = p && p.r === 'pfx' && PL.stampOf(`${p.t}-`); senses[verb] = stamp ? { stamp, g: p.g || '', shape: /^[sś]/.test(p.t) ? p.t : stamp } : {}; }
+    return senses[verb];
+  }
+  function saidTwice(x, c) {
+    const V = x.had && x.had.verb, r = V && best(V), N = c.next && c.next.with ? c.next.with : c.next;
+    if (!V || !r.word || r.kind === 'prefixed' || !N || N.breaks || PL.is.time(best(N)) || PL.is.counts(best(N)) || x.breaks) return null;
+    const verb = r.word.replace(/ się$/, ''), { stamp, g, shape } = firstPiece(verb), prep = t(x).replace(/^(z|od|pod)e$/, '$1').replace(/^we$/, 'w');
+    const [means, says] = TWICE[stamp] || [], said = says && says[`${prep} ${caseOf(best(c.next))}`], between = c.before.slice(c.before.indexOf(V) + 1);
+    if (!said || !means.test(g) || (stamp === 'od' && prep === 'z' && !PL.isMotion(verb)) || (stamp === 'prze' && /^pp/.test(r.key || ''))) return null;
+    if (stamp === 'z' && /^(zdać|zdawać|sprowadzić|sprowadzać|złożyć|składać)$/.test(verb)) return null;      // zdała egzamin z fizyki
+    if (between.some(y => action(best(y)) || isInf(y) || /^p[ap](\.|$)/.test(best(y).key || '')) || t(c.prev) === 'co') return null;      // podejmują wysiłki zmierzające do, co do
+    if (between.length && prep === 'do' && (action(best(N)) || /^(jedzenie|picie)$/.test(lemma(N)))) return null;                       // przynieś coś do picia
+    if (prep === 'z' && WHY.test(lemma(N))) return null;                                                                                // spadł z powodu
+    if (prep === 'pod' && !PL.isMotion(verb)) return null;                                                                              // poddać pod głosowanie
+    if (prep === 'z' && c.prev && (ONE_OF.test(t(c.prev)) || most(c.prev))) return null;                            // każdy z nas, razem z Mary
+    if (prep === 'na' && (stamp === 'na' ? between.some(y => best(y).kind === 'prep') : /^(open|land|event)$/.test(PL.placeSort(N)))) return null;      // wstąpić na uniwersytet: it is the place that asks for na
+    const hands = HANDS.test(verb) && (PL.takesObject(verb) || V.sie), moves = /(sunąć|suwać|rzucić|rzucać)$/.test(verb);
+    return { rule: hands && (!V.sie || moves) ? 'ROAD:put' : PL.isMotion(verb) && !hands ? 'ROAD:go' : 'ROAD:mind', why: `*${t(x)}* goes with the *${shape}-* of *${quoted(V)}*: ${said}` };
+  }
+
   function joints(words) {
     const tie = (x, rule, why, to = [], also) => {      // `also`: a second rule it would do for
       if (!x || x.joint) return;
@@ -437,6 +476,9 @@
         const V = action(best(c.prev));
         if (V && V !== true && PL.takesObject(V)) tie(x, 'SEN:vn', `What would be the object of *${V}* stands in the genitive after the noun *${c.prev.t.toLowerCase()}*`, [c.prev]);
       }
+
+      // odszedł od okna
+      if (r.kind === 'prep' && !x.joint) { const s = saidTwice(x, c); if (s) tie(x, s.rule, s.why, [x.had.verb]); }
 
       // Idąc do pracy, kupiłem gazetę.
       if (r.key === 'ap') {

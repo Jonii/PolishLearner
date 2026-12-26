@@ -407,6 +407,11 @@ const Practice = (() => {
   const standsFor = it => { const j = it.rule === 'SEN:ktory' && it.fmt === 'type' ? PL.jointIn(it) : null; return j && j.stands ? j.stands.to : null; };
 
   // The steps this card offers, smallest help first.
+  // A list says what it lists: “telling the time”. The rest are tables of forms.
+  function tableIs(it, kind) {
+    const p = kind === 'pattern' && PL.patternFor(it);
+    return p && p.kind === 'list' ? md(p.t.replace(/^\p{Lu}(?=\p{Ll}| )/u, c => c.toLowerCase())) : TABLE_IS[kind];
+  }
   function steps() {
     const { it, isNew } = cur, kind = tableKind(it);
     if (cur.whole) {
@@ -418,7 +423,7 @@ const Practice = (() => {
       roadHelps(it) && ['road', 'Literally', isPhrase(it) ? 'what it says word for word' : 'what it said at first'],
       standsFor(it) && ['stands', 'Stands for', 'where it takes its gender from'],
       !isNew && it.type !== 'why' && it.type !== 'stamp' && ['rule', 'Rule', 'what to look for'],
-      kind && ['table', 'Table', TABLE_IS[kind]],
+      kind && ['table', 'Table', tableIs(it, kind)],
       (it.type === 'why' || it.type === 'sense') && ['tr', 'Translation', 'what the sentence says'],
       it.kin && ['tr', 'Meaning', 'what the Polish word means'],
       it.fmt === 'type' && ['choices', 'Choices', 'pick one of four'],

@@ -119,3 +119,19 @@ test('the clue under a gap says something', () => {
   const empty = PL.ITEMS.filter(it => it.type === 'cloze' && !it.like && /^[^-].* · /.test(it.cue));
   assert.equal(empty.map(it => `${it.pre}{${it.a}}${it.post} (${it.cue})`).join('\n'), '');
 });
+
+test('a card about a preposition can bring its own wrong choices, with a word on why not', () => {
+  const it = find('Odejdź od drzwi, chcę wyjść!');
+  assert.deepEqual([...PL.optionsFor(it)].sort(), ['do', 'od', 'przez', 'z']);
+  assert.match(it.whyNot.z, /only standing beside the door/);
+  assert.equal(it.q, 'Which little word goes with *odejść* here?');
+});
+
+test('what the rules on prefix and preposition say does not answer their own cards', () => {
+  const told = [];
+  PL.RULE_LIST.filter(r => /^ROAD:/.test(r.id)).forEach(r => PL.BY_RULE[r.id].filter(it => it.type === 'cloze').forEach(it => {
+    const verb = it.gov || it.lemma;
+    [r.t, r.x].forEach(s => { if (s.includes(`${verb} ${it.gov ? it.a : ''}`.trim())) told.push(`${r.id}: ${verb}`); });
+  }));
+  assert.deepEqual([...new Set(told)], ['ROAD:go: obejść']);      // the one prefix that needs no preposition
+});

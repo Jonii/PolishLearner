@@ -53,7 +53,7 @@ const Swaps = (() => {
 
   function lead(x, list) {
     if (!list[0].s.from && list.every(r => r.s.asp === 'pf')) return `A prefix makes one finished act of it${/^pres/.test(x.readings[0].key) ? ', and so this form speaks of the future' : ''}.`;
-    return list.some(r => r.n && / goes with /.test(r.n.why)) ? 'The prefix also picks the preposition.' : 'The same form, and what it means then.';
+    return list.some(r => r.n && / goes with /.test(r.n.why)) ? '<a href="#rules/ROAD%3Ago">The prefix also picks the preposition.</a>' : 'The same form, and what it means then.';
   }
 
   function rows(res, x) {

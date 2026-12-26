@@ -598,6 +598,7 @@
         if (r.word === 'były' && (x.soleVerb || (prev && (PL.norm(prev.t) === 'to' || /^(noun|pron)$/.test(prev.readings[0].pos))))) s -= 8;                       // "was", unless another verb leaves room for "former"
         if (r.kind === 'prep') s += nextUp && !(x.readings.some(y => y.pos === 'noun') && nextUp.readings.every(y => y.kind === 'prep')) ? 0.5 : -2;      // Narysował koło za pomocą kompasu.
         if (r.key === 'inf' && verb && !gov && WITH_INF.test(verb.readings[0].word || '') && (!object || /uczyć$/.test(verb.readings[0].word))) s += 5;      // chcę wyjść: no exits; nauczę cię piec
+        if (r.key === 'inf' && verb && !gov && verb.readings[0].word === 'dać' && /3sg/.test(verb.readings[0].key || '') && words.slice(Math.max(0, i - 5), i).some(y => PL.norm(y.t) === 'się')) s += 5;      // nie da się przejść
         if (r.key === 'inf' && prev && /^(jak|gdzie|dokąd|kiedy|czy|czym)$/.test(PL.norm(prev.t)) && !finite(x.readings[0])) s += 3;      // jak piec ciasto: how to
         if (r.key === 'po') s += prev && PL.norm(prev.t) === 'po' ? 6 : -6;
         if (r.near && counts(r) && ((prev && counts(prev.readings[0])) || (nextUp && caseIn(nextUp.readings[0]) === 'GEN'))) s += 2;      // dwadzieścia pięc lat: not to bake
