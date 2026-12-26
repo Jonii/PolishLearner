@@ -1,0 +1,244 @@
+/* ═══════════════════════════════════════════════════════════════
+   ui.js — Drawing words, tables and families
+
+   One visual rule for the whole site: colour means structure, and
+   nothing else. Prefix cobalt, root ink, word-building suffix green,
+   ending rust. Every table and list is drawn through here so that
+   the rule holds everywhere.
+
+   Functions return HTML strings; the views put them on the page.
+
+   Depends on: PL, SRS, Stamps
+   Exports: UI, Speech (IIFE modules)
+   ═══════════════════════════════════════════════════════════════ */
+
+const UI = (() => {
+  'use strict';
+
+  const { esc, md } = PL;
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const nl = s => esc(s || '').replace(/\n/g, '<br>');
+
+  /* ── Words ── */
+
+  // A whole word in its colours.
+  const word = parts => `<span class="w" lang="pl">${parts.map(p => `<span class="${p.r}">${esc(p.t)}</span>`).join('')}</span>`;
+
+  // The same word taken apart, each part above its meaning. An ending can be nothing at all
+  // (książek: "of, plural"); then the empty place is what carries the meaning, so it is drawn.
+  const apart = parts => `<span class="open" lang="pl">${parts.map(p => (p.t.trim() || p.g
+    ? `<span class="pt ${p.r}"><span class="t">${p.t ? esc(p.t.trim()) : '<i class="zero"></i>'}</span><span class="g" lang="en">${esc(p.g)}</span></span>` : '')).join('')}</span>`;
+
+  // Let a drawn word come apart: the parts start where the whole word had them and slide outwards.
+  function comeApart(el) {
+    if (!el || !el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const texts = [...el.querySelectorAll('.pt > .t')].map(t => ({ t, box: t.getBoundingClientRect() }));
+    if (texts.length < 2) return;
+    const move = { duration: 460, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'backwards' };
+    let x = texts[0].box.left;
+    texts.forEach(({ t, box }) => {
+      if (Math.abs(box.top - texts[0].box.top) < 4) t.animate([{ transform: `translateX(${x - box.left}px)` }, { transform: 'none' }], move);
+      x += box.width;
+      t.nextElementSibling.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 220, fill: 'backwards' });
+    });
+  }
+
+  const wordHref = w => `#apart/${encodeURIComponent(w)}`;
+  const member = m => word(PL.parts(m.w, { nest: m.nest, member: m.i, lemma: m.w }));
+  const lemmaWord = L => word(PL.parts(L.lemma, { lemma: L.lemma }));
+  const link = (w, html) => `<a class="wl" href="${wordHref(w)}">${html || `<span lang="pl">${esc(w)}</span>`}</a>`;
+
+  // A sentence with something in place of its blank.
+  const sentence = (it, middle) => `${nl(it.pre)}${middle}${nl(it.post)}`;
+
+  /* ── Progress marks ── */
+
+  const LEVELS = ['new', 'learning', 'familiar', 'mastered'];
+  const level = id => {
+    const l = SRS.level(id);
+    return `<span class="lv" data-l="${l}" role="img" aria-label="${LEVELS[l]}" title="${LEVELS[l]}"><i></i><i></i><i></i></span>`;
+  };
+
+  /* ── Full tables of one word ── */
+
+  function cell(L, key, mark, extra = '') {
+    const vals = L.forms && L.forms[key];
+    const html = vals ? vals.map(v => word(PL.parts(v, { lemma: L.lemma, key }))).join('<span class="or"> / </span>') : '<span class="none">–</span>';
+    return `<td${key === mark ? ' class="here"' : ''}>${html}${extra}</td>`;
+  }
+
+  const caseHead = c => `<th scope="row">${PL.CASE_NAME[c]}<small lang="pl">${esc(PL.CASE_Q[c])}</small></th>`;
+  const table = (cls, head, rows) => `<div class="tw"><table class="forms ${cls}">${head ? `<thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>` : ''}<tbody>${rows.join('')}</tbody></table></div>`;
+
+  // ends: the pattern's endings for each number, shown where words of this kind differ (-u / -a)
+  function nounTable(L, mark, ends = {}) {
+    const nums = ['sg', 'pl'].filter(n => PL.CASES.some(c => L.forms[`${n}.${c}`]));
+    const others = (n, i) => { const e = ends[n] && ends[n][i]; return e && e.includes('/') ? `<small class="ends">${esc(e)}</small>` : ''; };
+    return table('noun', [''].concat(nums.map(n => (n === 'sg' ? 'singular' : 'plural'))),
+      PL.CASES.map((c, i) => `<tr>${caseHead(c)}${nums.map(n => cell(L, `${n}.${c}`, mark, others(n, i))).join('')}</tr>`));
+  }
+
+  const pronTable = (L, mark) => table('pron', null, PL.CASES.filter(c => L.forms[c]).map(c => `<tr>${caseHead(c)}${cell(L, c, mark)}</tr>`));
+
+  function adjTable(L, mark) {
+    return table('adj', [''].concat(['masculine', 'feminine', 'neuter', 'men, plural', 'others, plural']),
+      PL.CASES.slice(0, 6).map(c => `<tr>${caseHead(c)}${PL.ADJ_SLOTS.map(s => cell(L, `${s}.${c}`, mark)).join('')}</tr>`));
+  }
+
+  // The endings alone, for the narrow margin: every adjective shares them.
+  function adjEndings(L, mark) {
+    const end = key => {
+      const all = (L.forms[key] || []).map(v => {
+        const e = PL.parts(v, { lemma: L.lemma, key }).filter(p => p.r === 'end').map(p => p.t).join('');
+        return `<span class="end">${e ? `-${esc(e)}` : '–'}</span>`;
+      });
+      return `<td${key === mark ? ' class="here"' : ''} lang="pl">${all.join('<br>')}</td>`;
+    };
+    return table('adj ends-only', ['', 'm.', 'f.', 'n.', '<abbr title="plural, with at least one man">men</abbr>', '<abbr title="plural, women and things">pl.</abbr>'],
+      PL.CASES.slice(0, 6).map(c => `<tr>${caseHead(c)}${PL.ADJ_SLOTS.map(s => end(`${s}.${c}`)).join('')}</tr>`));
+  }
+
+  const who = p => `<th scope="row" lang="pl">${{ '3sg': 'on, ona, ono', '3pl': 'oni, one' }[p] || PL.PERSON_PL[p]}</th>`;
+
+  // One tense of one or more verbs side by side. t: pres fut imp past cond
+  function tense(t, verbs, mark) {
+    const head = verbs.length > 1 ? [''].concat(verbs.map(L => link(L.lemma, lemmaWord(L)))) : null;
+    if (t === 'imp') {
+      return table('verb', head, [['2sg', 'ty'], ['1pl', 'my (let’s)'], ['2pl', 'wy']]
+        .map(([p, w]) => `<tr><th scope="row">${w}</th>${verbs.map(L => cell(L, `imp.${p}`, mark)).join('')}</tr>`));
+    }
+    if (t === 'pres' || t === 'fut') {
+      return table('verb', head, PL.PERSONS.map(p => `<tr>${who(p)}${verbs.map(L => cell(L, `${t}.${p}`, mark)).join('')}</tr>`));
+    }
+    const L = verbs[0], k = (p, g) => cell(L, `${t}.${p}.${g}`, mark);
+    const row = (w, cells) => `<tr><th scope="row" lang="pl">${w}</th>${cells}</tr>`;
+    return table('verb past', ['', 'a man', 'a woman'], [
+      row('ja', k('1sg', 'm') + k('1sg', 'f')), row('ty', k('2sg', 'm') + k('2sg', 'f')), row('on, ona', k('3sg', 'm') + k('3sg', 'f')),
+      row('ono', `<td></td>${k('3sg', 'n')}`),
+      '<tr class="sub"><td></td><th scope="col">with a man</th><th scope="col">no men</th></tr>',
+      row('my', k('1pl', 'v') + k('1pl', 'p')), row('wy', k('2pl', 'v') + k('2pl', 'p')), row('oni, one', k('3pl', 'v') + k('3pl', 'p')),
+    ]);
+  }
+
+  const TENSES = [['pres', 'Present'], ['imp', 'Imperative'], ['past', 'Past'], ['cond', 'Conditional'], ['fut', 'Future']];
+  const tenseName = (L, t) => (t === 'pres' && L.asp === 'pf' ? 'Future' : TENSES.find(x => x[0] === t)[1]);
+
+  function verbTables(L) {
+    const has = t => Object.keys(L.forms).some(k => k.startsWith(`${t}.`));
+    const more = [['vn', 'the doing'], ['pa', 'doing'], ['ap', 'while doing'], ['pp', 'done']].filter(([k]) => L.forms[k]);
+    return `<div class="tenses">${TENSES.filter(([t]) => has(t)).map(([t]) => `<section><h3>${tenseName(L, t)}</h3>${tense(t, [L])}</section>`).join('')}
+      ${more.length ? `<section><h3>Built from it</h3>${table('verb', null, more.map(([k, name]) => `<tr><th scope="row">${name}</th>${cell(L, k)}</tr>`))}</section>` : ''}</div>`;
+  }
+
+  // Everything one word can become.
+  function paradigm(L) {
+    if (L.pos === 'noun') return nounTable(L);
+    if (L.pos === 'pron') return pronTable(L);
+    if (L.pos === 'verb') return verbTables(L);
+    const extra = [L.comp && `more: ${link(L.comp)}`, L.sup && `most: <span lang="pl" class="pl">${esc(L.sup)}</span>`, L.adv && `adverb: <span lang="pl" class="pl">${esc(L.adv)}</span>`].filter(Boolean);
+    return adjTable(L) + (extra.length ? `<p class="soft">${cap(extra.join(', '))}</p>` : '');
+  }
+
+  // The part of it that matters for one form, narrow enough for the margin.
+  function around(L, key) {
+    if (L.pos === 'noun') return nounTable(L, key);
+    if (L.pos === 'pron') return pronTable(L, key);
+    if (L.pos === 'adj') return adjEndings(L, key);
+    const t = (key || '').split('.')[0];
+    return TENSES.some(x => x[0] === t) ? `<p class="soft">${tenseName(L, t)}</p>${tense(t, [L], key)}` : '';
+  }
+
+  /* ── Pattern tables: how words of this kind behave, shown on other words ── */
+
+  function pattern(p, avoid) {
+    const models = (p.models || []).filter(m => m !== avoid && PL.LEX[m]).map(m => PL.LEX[m]);
+    const title = `<h2>${md(p.t)}</h2>`;
+    const also = list => (list.length ? `<p class="soft">The same way: ${list.map(L => link(L.lemma)).join(', ')}.</p>` : '');
+    let body = '';
+    if (p.kind === 'noun') body = nounTable(models[0], null, { sg: p.sg, pl: p.pl }) + also(models.slice(1));
+    else if (p.kind === 'verb') {
+      const t = p.tense || 'pres', n = { pres: 2, imp: 2 }[t] || 1;
+      body = (n === 1 ? `<p class="soft">${link(models[0].lemma, lemmaWord(models[0]))}</p>` : '') + tense(t, models.slice(0, n)) + also(models.slice(n));
+    } else if (p.kind === 'adj') body = `<p class="soft">On ${link(models[0].lemma)}:</p>${adjEndings(models[0])}`;
+    else if (p.kind === 'pron') body = pronouns(models);
+    else if (p.kind === 'list') body = table('changes', null, p.rows.map(([a, b]) => `<tr><th scope="row" class="pl">${esc(a)}</th><td>${md(b)}</td></tr>`));
+    return title + body + (p.note ? `<p class="note">${md(p.note)}</p>` : '');
+  }
+
+  const pronouns = list => table('pronouns', [''].concat(['of', 'to', 'object', 'with', 'about']), list.map(L =>
+    `<tr><th scope="row">${link(L.lemma)}</th>${PL.CASES.slice(1, 6).map(c => `<td lang="pl">${(L.forms[c] || ['–']).map(esc).join('<br>')}</td>`).join('')}</tr>`));
+
+  /* ── Families, affixes, phrases ── */
+
+  // Words with their meanings; `now` marks the one the card is about.
+  const words = (members, now) => `<table class="words"><tbody>${members.map(m => `<tr${m === now ? ' class="here"' : ''}><th scope="row">${link(m.w, member(m))}</th><td>${esc(PL.brief(m.m))}</td></tr>`).join('')}</tbody></table>`;
+
+  const phrases = (list, now) => `<table class="words phrases"><tbody>${list.map(p => `<tr${p === now ? ' class="here"' : ''}><th scope="row" lang="pl">${esc(p.pl)}</th><td>${esc(p.en)}${p.lit ? `<small>literally: ${esc(p.lit)}</small>` : ''}</td></tr>`).join('')}</tbody></table>`;
+
+  // What each prefix does, with its stamp.
+  const stampOfRule = r => (/^PFX:/.test(r.id) ? r.id.slice(4) : null);
+  const ruleSense = r => r.t.replace(/^[^:]*:\s*/, '');
+  const prefixes = () => `<table class="words stamps-key"><tbody>${Stamps.ORDER.map(k => `<tr><th scope="row">${Stamps.svg(k)}<span lang="pl" class="pfx">${esc(PL.PREFIX_FAMILY[k][0])}-</span></th><td>${md(ruleSense(PL.RULES[`PFX:${k}`]))}</td></tr>`).join('')}</tbody></table>`;
+
+  // Every rule of a group, each with a few words from families other than the one being asked about.
+  function affixes(rule, avoidNest) {
+    const g = PL.GROUP[rule.group];
+    if (g.key === 'PFX') return `<h2>What each prefix does</h2>${prefixes()}`;
+    const rows = PL.RULE_LIST.filter(r => r.group === rule.group).map(r => {
+      const eg = examples(r.id, 3, avoidNest);
+      return `<tr><th scope="row">${md(r.t)}</th><td>${eg.map(m => `${link(m.w, member(m))} ${esc(PL.brief(m.m))}`).join('<br>')}</td></tr>`;
+    });
+    return `<h2>${esc(g.t)}</h2><table class="words affixes"><tbody>${rows.join('')}</tbody></table>`;
+  }
+
+  // Family words that show a rule, from as many different families as possible.
+  function examples(ruleId, n, avoidNest) {
+    const byNest = {};
+    PL.NESTS.forEach(ns => { if (ns.id !== avoidNest) ns.members.forEach(m => { if (m.rules[0] === ruleId) (byNest[ns.id] = byNest[ns.id] || []).push(m); }); });
+    const lists = PL.shuffle(Object.values(byNest)).map(l => PL.shuffle(l));
+    const out = [];
+    for (let i = 0; out.length < n && lists.some(l => l[i]); i++) lists.forEach(l => { if (l[i] && out.length < n) out.push(l[i]); });
+    return out;
+  }
+
+  /* ── Messages ── */
+
+  let timer = null;
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(() => t.classList.remove('show'), 3600);
+  }
+
+  return {
+    cap, nl, word, apart, comeApart, member, lemmaWord, link, wordHref, sentence, level, LEVELS,
+    paradigm, around, pattern, words, phrases, prefixes, affixes, examples, stampOfRule, ruleSense, toast,
+  };
+})();
+
+/* ── Speech: the browser's own voices, offered only if one of them is Polish ── */
+
+const Speech = (() => {
+  'use strict';
+  const synth = window.speechSynthesis;
+  let voice = null;
+  const pick = () => { voice = synth.getVoices().find(v => /^pl(-|_|$)/i.test(v.lang)) || null; };
+  if (synth) {
+    pick();
+    synth.addEventListener('voiceschanged', pick);
+  }
+  return {
+    get available() { return !!voice; },
+    say(text) {
+      if (!voice || !text) return;
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(text.replace(/[—–]/g, ',').replace(/\n/g, ' '));
+      u.voice = voice;
+      u.lang = voice.lang;
+      u.rate = 0.9;
+      synth.speak(u);
+    },
+  };
+})();

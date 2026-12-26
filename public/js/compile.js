@@ -2,19 +2,23 @@
    compile.js — Turns registered content into practice items
 
    Runs once after all data/*.js files are loaded:
-     1. finishes the lexicon (prefixed verbs, reverse form index)
+     1. finishes the lexicon (verbs from the families, prefixed verbs,
+        reverse form index)
      2. compiles hand-written items (sentences with a {blank})
      3. generates extra items automatically:
-          identify — "which case / which form is this?"   (from sentences)
+          why      — "what is this ending doing here?"      (nouns in sentences)
+          sense    — "what does czytałam tell you?"        (verbs in sentences)
           lemma    — "what is the dictionary form?"        (from sentences)
-          build    — "pisać → ? 'to sign'"                 (from nests)
+          stamp    — "which prefix? __pisać 'to sign'"     (from nests)
+          build    — "pisać → ? 'writer'"                  (from nests)
           decode   — "what does przepisać mean?"           (from nests)
           meaning  — "what does 'Trudno' mean?"            (from phrases)
           say      — "someone sneezes: you say …"          (from phrases)
      4. builds indexes and collects warnings
 
-   Depends on: PL (core.js)
-   Adds to PL: compile(), ITEMS, ITEM, BY_RULE, FORM_INDEX, optionsFor(), …
+   Depends on: PL (core.js, morph.js, conjugate.js)
+   Adds to PL: compile(), ITEMS, ITEM, BY_RULE, FORM_INDEX, NEST, MEMBER,
+     patternFor(), cardParts(), cellOf(), …
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -27,7 +31,7 @@
   const NEST = {};           // nest id → nest
   const MEMBER = {};         // word → [{ nest, member }]
 
-  const RECOGNITION = new Set(['decode', 'identify', 'meaning', 'respond']);
+  const RECOGNITION = new Set(['decode', 'why', 'sense', 'meaning', 'respond']);
 
   function addItem(it) {
     if (!PL.RULES[it.rule]) { PL.warn(`item for unknown rule "${it.rule}": ${it.pre || ''}{${it.a}}${it.post || ''}`); return null; }
@@ -121,7 +125,7 @@
       type: 'cloze', fmt: 'type', rule,
       cue: d.cue || '', lemma: d.lem || d.cue || '',
       pre: b.pre, a: b.a, alt, post: b.post,
-      tr: d.t || '', note: d.n || '', c: d.c || null, opts: d.o || null,
+      tr: d.t || '', note: d.n || '', c: d.c || null, num: d.num || null, opts: d.o || null,
       hand: true,
     };
     validateCloze(it, d);
@@ -191,43 +195,91 @@
     });
   }
 
-  /* ── Generated: identify the case / form ── */
+  /* ── The word a card is about ── */
+
+  const bare = w => (w || '').replace(/ się$/, '');
 
   function caseOf(it) {
     if (it.c) return it.c;
     const r = PL.RULES[it.rule];
     if (r.kind && PL.CASES.includes(r.kind)) return r.kind;
-    const L = PL.LEX[it.lemma];
+    const L = PL.LEX[bare(it.lemma)];
     if (!L || (L.pos !== 'noun' && L.pos !== 'pron' && L.pos !== 'adj')) return null;
-    const cs = [...new Set(keysOf(L.lemma, it.a).map(k => k.split('.').pop()))];
+    const cs = [...new Set(keysOf(L.lemma, wordOf(it)).map(k => k.split('.').pop()))];
     return cs.length === 1 ? cs[0] : null;
   }
 
-  function genIdentify() {
+  // The form in question: what the learner produces, or what the card asks about.
+  function wordOf(it) {
+    if (it.type === 'stamp') return PL.NEST[it.nest].members[it.member].w;
+    return it.type === 'cloze' || it.type === 'build' || it.type === 'say' ? it.a : it.word;
+  }
+
+  // Which cell of its table the word sits in. One form often fills several (kawy: of coffee, or
+  // coffees); the case the card is about decides, and `num` in the data where that is not enough.
+  function cellOf(it) {
+    const L = PL.LEX[bare(it.lemma)];
+    if (!L || !L.forms) return null;
+    const keys = keysOf(L.lemma, wordOf(it)), cs = caseOf(it);
+    const num = it.num || PL.RULES[it.rule].num;
+    const fits = keys.filter(k => (!cs || k.split('.').pop() === cs) && (!num || k.startsWith(`${num}.`)));
+    return fits[0] || keys[0] || null;
+  }
+
+  // What the case ending stands for in this sentence: "after do", or the rule's own gloss.
+  function endingSense(it) {
+    const eg = PL.RULES[it.rule].eg;
+    if (!Array.isArray(eg)) return eg || '';
+    const before = PL.norm(it.pre || '').split(' ').reverse();
+    const hit = before.find(w => eg.includes(w));
+    return hit ? `after ${hit}` : '';
+  }
+
+  // The word taken apart, every part with its meaning in this sentence.
+  function cardParts(it) {
+    const form = wordOf(it);
+    if (!form || it.type === 'say' || it.type === 'meaning' || it.type === 'respond') return null;
+    const mem = it.nest != null ? NEST[it.nest].members[it.member] : null;
+    if (mem && !it.ipf) return PL.parts(form, { nest: it.nest, member: it.member, lemma: mem.w });
+    return PL.parts(form, { lemma: it.ipf ? it.a : it.lemma, key: it.ipf ? null : cellOf(it), eg: endingSense(it) });
+  }
+
+  // A meaning short enough to stand under a word: 'to go (on foot), walk — now' → 'to go (on foot)'.
+  function brief(m) {
+    if (!m) return '';
+    let depth = 0, cut = m.length;
+    for (let i = 0; i < m.length && cut === m.length; i++) {
+      if (m[i] === '(') depth++;
+      else if (m[i] === ')') depth--;
+      else if (!depth && (/[,;]/.test(m[i]) || /^\s[—–]\s/.test(m.slice(i, i + 3)))) cut = i;
+    }
+    return m.slice(0, cut).trim();
+  }
+
+  /* ── Generated: what is this form doing here? ── */
+
+  // "Why gazetę?" for nouns, "what does czytałam tell you?" for verbs. The answers say what the
+  // ending does, not what it is called: knowing that -ę means "something is done to it" is
+  // reading Polish, knowing the word "accusative" is not.
+  const nominal = L => L.pos === 'noun' || L.pos === 'pron' || L.pos === 'adj';
+
+  function genReading() {
     ITEMS.filter(it => it.type === 'cloze' && it.hand).forEach(src => {
-      const L = PL.LEX[src.lemma];
+      const L = PL.LEX[src.lemma], rule = PL.RULES[src.rule];
       if (!L) return;
-      if (src.module === 'cases' && (L.pos === 'noun' || L.pos === 'pron' || L.pos === 'adj')) {
-        const cs = caseOf(src);
-        if (!cs) return;
-        // distractors: cases where this word looks the same first (they are the real trap)
-        const same = [...new Set(keysOf(L.lemma, src.a).map(k => k.split('.').pop()))].filter(c => c !== cs);
-        addItem({
-          type: 'identify', fmt: 'choice', rule: src.rule, src: src.id,
-          pre: src.pre, word: src.a, post: src.post, tr: src.tr, lemma: src.lemma, cue: src.cue,
-          a: PL.CASE_NAME[cs], idCase: cs, trap: same.map(c => PL.CASE_NAME[c]),
-          q: 'Which case is the highlighted word in?', note: src.note,
-        });
+      const shared = {
+        fmt: 'choice', rule: src.rule, src: src.id, pre: src.pre, word: src.a, post: src.post,
+        tr: src.tr, lemma: src.lemma, note: src.note, c: src.c, num: src.num,
+      };
+      if (rule.why && nominal(L)) {
+        const wrong = rule.not.map(id => PL.RULES[id] && PL.RULES[id].why).filter(Boolean);
+        if (wrong.length < 3) PL.warn(`${rule.id}: needs 3+ rules with reasons in "not"`);
+        addItem({ type: 'why', ...shared, a: rule.why, opts: wrong, idCase: caseOf(src), q: `What is *${src.a}* doing here?` });
       } else if (src.module === 'verbs' && L.pos === 'verb') {
         const keys = keysOf(L.lemma, src.a);
-        const labels = [...new Set(keys.map(k => PL.formLabel(L, k)))];
-        if (labels.length !== 1 || keys[0] === 'inf') return;
-        addItem({
-          type: 'identify', fmt: 'choice', rule: src.rule, src: src.id,
-          pre: src.pre, word: src.a, post: src.post, tr: src.tr, lemma: src.lemma, cue: src.cue,
-          a: labels[0], idKey: keys[0],
-          q: 'Which form is the highlighted word?', note: src.note,
-        });
+        const senses = [...new Set(keys.map(k => PL.formSense(L, k)))];
+        if (senses.length !== 1 || keys[0] === 'inf') return;
+        addItem({ type: 'sense', ...shared, a: senses[0], idKey: keys[0], q: `What does the form *${src.a}* tell you?` });
       }
     });
   }
@@ -267,9 +319,9 @@
       else if (L.pos === 'verb' && /\bsię\b/.test(src.pre + src.post)) alt.push(L.lemma + ' się');
       addItem({
         type: 'lemma', fmt: 'type', rule, src: src.id,
-        pre: src.pre, word: src.a, post: src.post, tr: src.tr,
+        pre: src.pre, word: src.a, post: src.post, tr: src.tr, c: caseOf(src), num: src.num,
         a: L.lemma, alt, lemma: L.lemma,
-        q: 'What is the dictionary form of the highlighted word?',
+        q: `Which dictionary word is *${src.a}* a form of?`,
         note: L.note || '',
       });
     });
@@ -305,20 +357,21 @@
         const rule = mem.rules[0];
         if (!rule || !PL.RULES[rule]) return;
         if (mem.from && !mem.nobuild) {
-          addItem({
-            type: 'build', fmt: 'type', rule, nest: nest.id, member: mem.i,
-            cue: mem.from, cueM: mem.fm || meaningOf(mem.from, nest) || '',
-            a: mem.w, alt: withoutSie(mem.w).concat(mem.alt || []), tr: mem.m, lit: mem.lit || '',
-            q: 'Build the word', note: mem.n || '', seg: mem.seg,
-          });
+          const made = {
+            fmt: 'type', rule, nest: nest.id, member: mem.i, cue: mem.from, cueM: mem.fm || meaningOf(mem.from, nest) || '',
+            tr: mem.m, lit: mem.lit || '', note: mem.n || '', seg: mem.seg,
+          };
+          const slot = prefixSlot(mem, rule);
+          addItem(slot ? { type: 'stamp', ...made, ...slot, q: 'Which prefix?' }
+            : { type: 'build', ...made, a: mem.w, alt: withoutSie(mem.w).concat(mem.alt || []), q: 'Build the word' });
         }
         // Perfective member with an imperfective partner: "make it imperfective".
         if (mem.ipf && PL.RULES['ASP:ipf']) {
           addItem({
             type: 'build', fmt: 'type', rule: 'ASP:ipf', nest: nest.id, member: mem.i, ipf: true,
             cue: mem.w, cueM: mem.m,
-            a: mem.ipf, alt: withoutSie(mem.ipf), tr: `${mem.m} — imperfective: ongoing, repeated`,
-            q: 'Make it imperfective', note: mem.n || '', seg: mem.seg,
+            a: mem.ipf, alt: withoutSie(mem.ipf), tr: mem.m,
+            q: `Make *${mem.w}* imperfective: ongoing, or again and again`, note: mem.n || '', seg: mem.seg,
           });
         }
         if (!mem.nodecode) {
@@ -351,6 +404,16 @@
         });
       });
     });
+  }
+
+  // Prefix rules ask for the prefix alone: __pisać 'to sign'. Not when the rule is about an
+  // inner prefix (s-prze-dać): there is no slot at the front to fill.
+  function prefixSlot(mem, rule) {
+    const m = /^PFX:(\w+)$/.exec(rule);
+    const first = mem.seg.split('|')[0];
+    if (!m || PL.stampOf(first, rule) !== m[1]) return null;
+    const a = first.slice(0, -1);
+    return { a, alt: [], word: mem.w.slice(a.length), stamp: m[1] };
   }
 
   function withoutSie(w) {
@@ -412,7 +475,7 @@
         type: 'lemma', fmt: 'type', rule: rule.id, nest: nest.id, member: mem.i, root: true,
         pre: '', word: mem.w, post: '', tr: mem.m,
         a: mem.from, alt: mem.rootAlt || [], lemma: mem.from,
-        q: 'Which word is it built from?',
+        q: `Which word is *${mem.w}* built from?`,
         note: mem.n || '', seg: mem.seg,
       });
     }));
@@ -438,233 +501,6 @@
     });
   }
 
-  /* ── Options for multiple choice (built fresh each time a card is shown) ── */
-
-  function shuffle(a) {
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
-
-  function pickDistinct(pool, n, exclude) {
-    const ex = new Set(exclude.map(PL.norm));
-    const out = [];
-    shuffle(pool.slice()).forEach(x => {
-      if (out.length >= n) return;
-      const k = PL.norm(x);
-      if (ex.has(k)) return;
-      ex.add(k);
-      out.push(x);
-    });
-    return out;
-  }
-
-  // Returns the options (answer included, shuffled) for an item, or null.
-  function optionsFor(it) {
-    const n = 3;
-    let wrong = [];
-    const answers = [it.a].concat(it.alt || []);
-    if (it.type === 'respond') {
-      wrong = it.opts.slice(0, 4);
-    } else if (it.type === 'identify') {
-      if (it.idCase) {
-        const others = PL.CASES.filter(c => c !== it.idCase).map(c => PL.CASE_NAME[c]);
-        wrong = pickDistinct(it.trap, 2, answers);
-        wrong = wrong.concat(pickDistinct(others, n - wrong.length, answers.concat(wrong)));
-      } else {
-        const L = PL.LEX[it.lemma];
-        const [tense] = it.idKey.split('.');
-        const keys = Object.keys(L.forms).filter(k => k.includes('.') && !L.forms[k].some(v => PL.norm(v) === PL.norm(it.word)));
-        const same = keys.filter(k => k.startsWith(tense + '.')).map(k => PL.formLabel(L, k));
-        const other = keys.filter(k => !k.startsWith(tense + '.') && !k.startsWith('cond')).map(k => PL.formLabel(L, k));
-        wrong = pickDistinct(same, 2, answers);
-        wrong = wrong.concat(pickDistinct(other, n - wrong.length, answers.concat(wrong)));
-      }
-    } else if (it.type === 'decode') {
-      wrong = decodeDistractors(it, n);
-    } else if (it.type === 'meaning') {
-      const pool = PL.PHRASES.filter(p => p.rule !== it.rule && unlike(p.en, it.a)).map(p => p.en);
-      wrong = pickDistinct(pool, n, answers);
-    } else if (it.type === 'cloze') {
-      wrong = clozeDistractors(it, n);
-    } else if (it.type === 'build' && it.ipf) {
-      // other imperfectives, preferably with the same prefix, so the prefix gives nothing away
-      const pfx = (it.seg || '').split('|')[0];
-      const all = [];
-      PL.NESTS.forEach(ns => ns.members.forEach(x => { if (x.ipf && x.ipf !== it.a) all.push(x); }));
-      const same = all.filter(x => x.seg.split('|')[0] === pfx).map(x => x.ipf);
-      wrong = pickDistinct(same, 2, answers.concat([it.cue]));
-      wrong = wrong.concat(pickDistinct([it.cue], 1, answers.concat(wrong)));
-      if (wrong.length < n) wrong = wrong.concat(pickDistinct(all.map(x => x.ipf), n - wrong.length, answers.concat(wrong)));
-    } else if (it.type === 'build') {
-      const nest = NEST[it.nest];
-      const me = nest.members[it.member];
-      const cap = w => /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(w);
-      const alike = x => x.pos === me.pos && x.w !== it.cue && cap(x.w) === cap(me.w);
-      wrong = pickDistinct(nest.members.filter(x => x.i !== it.member && alike(x)).map(x => x.w), n, answers.concat([it.cue]));
-      if (wrong.length < n) {
-        // words built by the same rule in other families, then any word of the same kind
-        const same = [], any = [];
-        PL.NESTS.forEach(ns => ns.members.forEach(x => {
-          if (ns !== nest && alike(x)) (x.rules[0] === it.rule ? same : any).push(x.w);
-        }));
-        wrong = wrong.concat(pickDistinct(same, n - wrong.length, answers.concat(wrong, [it.cue])));
-        if (wrong.length < n) wrong = wrong.concat(pickDistinct(any, n - wrong.length, answers.concat(wrong, [it.cue])));
-      }
-    } else if (it.type === 'lemma' && it.root) {
-      const pool = [];
-      PL.NESTS.forEach(ns => ns.members.forEach(x => { if (x.from && !/ /.test(x.from)) pool.push(x.from); }));
-      wrong = pickDistinct(pool.filter(w => w[0] === it.a[0]), n, answers.concat([it.word]));
-      if (wrong.length < n) wrong = wrong.concat(pickDistinct(pool, n - wrong.length, answers.concat(wrong, [it.word])));
-    } else if (it.type === 'lemma') {
-      const L = PL.LEX[it.a];
-      const pool = Object.values(PL.LEX)
-        .filter(x => x.pos === L.pos && !x.hidden && x.lemma !== L.lemma && x.lemma[0] === L.lemma[0])
-        .map(x => x.lemma);
-      wrong = pickDistinct(pool, n, answers.concat([it.word]));
-      if (wrong.length < n) {
-        const more = Object.values(PL.LEX).filter(x => x.pos === L.pos && !x.hidden).map(x => x.lemma);
-        wrong = wrong.concat(pickDistinct(more, n - wrong.length, answers.concat(wrong, [it.word])));
-      }
-    } else if (it.type === 'say') {
-      const pool = it.opts && it.opts.length ? it.opts
-        : PL.PHRASES.filter(p => p.rule !== it.rule && unlike(p.en, it.tr)).map(p => p.pl);
-      wrong = pickDistinct(pool, n, answers);
-    }
-    if (!wrong.length) return null;
-    // An answer that starts the sentence is capitalised; the wrong options must be too.
-    if ((it.type === 'cloze' || it.type === 'build') && /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(it.a)) {
-      wrong = wrong.map(w => w.charAt(0).toUpperCase() + w.slice(1));
-    }
-    return shuffle([it.a].concat(wrong.slice(0, n)));
-  }
-
-  // A family word's siblings in the same form as the answer: the same table cell where the
-  // sibling has a table (położyłeś → włożyłeś), otherwise the answer's ending moved onto siblings
-  // that end the same way (przedmieście → przedmieściach, so przedszkole → przedszkolach).
-  function siblingForms(it, me, nest) {
-    const bare = w => w.replace(/ się$/, '');
-    const L = PL.LEX[it.lemma];
-    const keys = L && L.forms ? keysOf(L.lemma, it.a) : [];
-    const pool = [];
-    if (keys.length) {
-      nest.members.forEach(x => {
-        const XL = PL.LEX[bare(x.w)];
-        if (x.i !== it.member && XL && XL.forms && XL.pos === L.pos) keys.forEach(k => (XL.forms[k] || []).forEach(v => pool.push(v)));
-      });
-      if (pool.length >= 2) return pool;
-    }
-    const lemma = bare(me.w), ans = it.a;
-    let i = 0;
-    while (i < lemma.length && i < ans.length && lemma[i].toLowerCase() === ans[i].toLowerCase()) i++;
-    const lemEnd = lemma.slice(i), ansEnd = ans.slice(i);
-    if ((!lemEnd && !ansEnd) || i < 3) return pool;            // a dictionary form, or too different
-    const proper = /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(lemma);
-    nest.members.forEach(x => {
-      const w = bare(x.w);
-      if (x.i === it.member || x.pos !== me.pos || / /.test(w) || /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(w) !== proper) return;
-      if (w.endsWith(lemEnd) && w.length > lemEnd.length + 2) pool.push(w.slice(0, w.length - lemEnd.length) + ansEnd);
-    });
-    return pool;
-  }
-
-  function clozeDistractors(it, n) {
-    const answers = [it.a].concat(it.alt || []);
-    if (it.opts && it.opts.length) return pickDistinct(it.opts, n, answers);
-    const L = PL.LEX[it.lemma];
-    // Derived (prefixed) verb in a nest: offer the same form with sibling prefixes.
-    if (it.nest != null && L && L.base) {
-      const keys = keysOf(L.lemma, it.a);
-      const sibs = Object.values(PL.LEX).filter(x => x.base === L.base && x.lemma !== L.lemma && x.forms);
-      const pool = [];
-      sibs.forEach(x => keys.forEach(k => (x.forms[k] || []).forEach(v => pool.push(v))));
-      const got = pickDistinct(pool, n, answers);
-      if (got.length >= 2) return got;
-    }
-    if (it.nest != null) {
-      const nest = NEST[it.nest];
-      const me = nest.members[it.member];
-      // 1. siblings in the same form; 2. the word's own dictionary form, if the answer is inflected;
-      // 3. dictionary forms of words of the same kind — this family first, then the others.
-      const bare = w => w.replace(/ się$/, '');
-      const cap = w => /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(w);
-      const inflected = PL.norm(it.a) !== PL.norm(bare(me.w));
-      let out = pickDistinct(siblingForms(it, me, nest), n, answers);
-      if (out.length < n && inflected) out = out.concat(pickDistinct([bare(me.w)], 1, answers.concat(out)));
-      if (out.length < n && (!inflected || out.length < 2)) {
-        const alike = x => x.pos === me.pos && !/ /.test(bare(x.w)) && cap(x.w) === cap(me.w);
-        out = out.concat(pickDistinct(nest.members.filter(x => x.i !== it.member && alike(x)).map(x => bare(x.w)), n - out.length, answers.concat(out)));
-        if (out.length < n && !inflected) {
-          const more = [];
-          PL.NESTS.forEach(ns => ns.members.forEach(x => { if (ns !== nest && alike(x)) more.push(bare(x.w)); }));
-          out = out.concat(pickDistinct(more, n - out.length, answers.concat(out)));
-        }
-      }
-      return out;
-    }
-    if (!L) return [];
-    const keys = keysOf(L.lemma, it.a);
-    const first = keys[0] || '';
-    const prefix = first.split('.')[0];
-    const all = Object.entries(L.forms).filter(([k]) => k !== 'inf' && k !== 'vn' && k !== 'pa' && k !== 'pp' && k !== 'ap');
-    const near = all.filter(([k]) => k.split('.')[0] === prefix).flatMap(([, v]) => v);
-    const far = all.flatMap(([, v]) => v);
-    let out = pickDistinct(near, n, answers);
-    if (out.length < n) out = out.concat(pickDistinct(far, n - out.length, answers.concat(out)));
-    return out;
-  }
-
-  // The separate glosses of a meaning, without bracketed notes:
-  //   'to put, lay (pf.)' → ['to put', 'lay'];  'to go (on foot), walk — now, one way' → ['to go', 'walk']
-  function glosses(m) {
-    return m.toLowerCase().replace(/\s[—–]\s.*$/, '').replace(/\([^)]*\)/g, '')
-      .split(/[;,]/).map(g => g.replace(/[!?.…]+/g, '').trim()).filter(Boolean);
-  }
-
-  // Two meanings share a gloss: as options, the learner could not tell them apart.
-  function overlaps(m1, m2) {
-    const b = glosses(m2);
-    return glosses(m1).some(g => b.includes(g));
-  }
-
-  // Phrase meanings are short, so compare words: "See you (later)" and "See ya" are too close.
-  const STOP = new Set(('a an the to of for in on at it is be am are was i me my you your we he she they ' +
-    'them his her its and or with that this so as by do what how i\'m it\'s don\'t let\'s that\'s there\'s').split(' '));
-  function sharesWord(m1, m2) {
-    const words = m => m.toLowerCase().replace(/[^a-z\' ]+/g, ' ').split(/\s+/).filter(w => w && !STOP.has(w));
-    const b = new Set(words(m2));
-    return words(m1).some(w => b.has(w));
-  }
-  const unlike = (m1, m2) => !overlaps(m1, m2) && !sharesWord(m1, m2);
-
-  // Is a family member's meaning a fair wrong option for `me`? Not if the meanings overlap —
-  // unless telling them apart is the point: a verb against a non-verb ("to approach" /
-  // "approach; attitude"), or a word against its own base when only a bracketed note or the
-  // aspect differs ("to write" / "to write (and finish)", "Pole (man)" / "Pole (woman)").
-  function fairSibling(me, x) {
-    if (!overlaps(me.m, x.m)) return true;
-    if (me.pos !== x.pos && (me.pos === 'v' || x.pos === 'v')) return true;
-    if (x.w !== me.from && me.w !== x.from) return false;
-    return glosses(me.m).join('|') === glosses(x.m).join('|') || [me, x].some(y => /^ASP:/.test(y.rules[0] || ''));
-  }
-
-  function decodeDistractors(it, n) {
-    const answers = [it.a];
-    const nest = NEST[it.nest];
-    const me = nest.members[it.member];
-    const sameNest = nest.members.filter(x => x.i !== it.member && x.m !== me.m && fairSibling(me, x));
-    let out = pickDistinct(sameNest.filter(x => x.pos === me.pos).map(x => x.m), n, answers);
-    if (out.length < n) out = out.concat(pickDistinct(sameNest.map(x => x.m), n - out.length, answers.concat(out)));
-    if (out.length < n) {
-      const pool = [];
-      PL.NESTS.forEach(ns => ns.members.forEach(x => { if (ns.id !== nest.id && x.pos === me.pos && !overlaps(me.m, x.m)) pool.push(x.m); }));
-      out = out.concat(pickDistinct(pool, n - out.length, answers.concat(out)));
-    }
-    return out;
-  }
-
   /* ── Hint data ── */
 
   // The declension / conjugation pattern table for an item's word, if any.
@@ -681,11 +517,12 @@
   /* ── Compile ── */
 
   function compile() {
+    PL.familyVerbs();
     finishLexicon();
     compileRaw();
     compileNests();
     compilePhrases();
-    genIdentify();
+    genReading();
     genLemma();
     genRoots();
     PL.RULE_LIST.forEach(r => {
@@ -699,6 +536,7 @@
 
   Object.assign(PL, {
     compile, ITEMS, ITEM, BY_RULE, FORM_INDEX, NEST, MEMBER,
-    optionsFor, patternFor, formsOf, keysOf, lemmasOf, derivesFrom, parseBlank, shuffle, nontrivial, meaningOf,
+    patternFor, formsOf, keysOf, lemmasOf, derivesFrom, parseBlank, nontrivial, meaningOf,
+    caseOf, cellOf, wordOf, cardParts, brief,
   });
 })();

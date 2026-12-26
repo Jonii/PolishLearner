@@ -1,0 +1,239 @@
+/* ═══════════════════════════════════════════════════════════════
+   options.js — Wrong answers worth thinking about
+
+   Builds the choices for a card, fresh each time it is shown. A good
+   wrong option is tempting and still clearly wrong: the same word in
+   another form, the same form of a sibling word, a meaning from the
+   same family. Meanings that overlap are never offered together.
+
+   Depends on: PL (core.js, compile.js), at run time after compile()
+   Adds to PL: optionsFor(), shuffle()
+   ═══════════════════════════════════════════════════════════════ */
+
+(() => {
+  'use strict';
+
+  function shuffle(a) {
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function pickDistinct(pool, n, exclude) {
+    const ex = new Set(exclude.map(PL.norm));
+    const out = [];
+    shuffle(pool.slice()).forEach(x => {
+      if (out.length >= n) return;
+      const k = PL.norm(x);
+      if (ex.has(k)) return;
+      ex.add(k);
+      out.push(x);
+    });
+    return out;
+  }
+
+  // Returns the options (answer included, shuffled) for an item, or null.
+  function optionsFor(it) {
+    const n = 3;
+    let wrong = [];
+    const answers = [it.a].concat(it.alt || []);
+    if (it.type === 'respond') {
+      wrong = it.opts.slice(0, 4);
+    } else if (it.type === 'why') {
+      wrong = pickDistinct(it.opts, n, answers);
+    } else if (it.type === 'sense') {
+      // two other people in the same tense, and one other tense
+      const L = PL.LEX[it.lemma];
+      const [tense, person] = it.idKey.split('.');
+      const keys = Object.keys(L.forms).filter(k => k.includes('.') && !L.forms[k].some(v => PL.norm(v) === PL.norm(it.word)));
+      const senses = f => [...new Set(keys.filter(f).map(k => PL.formSense(L, k)))];
+      wrong = pickDistinct(senses(k => k.startsWith(`${tense}.`)), 2, answers);
+      const elsewhere = senses(k => !k.startsWith(`${tense}.`) && k.split('.')[1] === person);
+      wrong = wrong.concat(pickDistinct(elsewhere, n - wrong.length, answers.concat(wrong)));
+    } else if (it.type === 'decode') {
+      wrong = decodeDistractors(it, n);
+    } else if (it.type === 'meaning') {
+      const pool = PL.PHRASES.filter(p => p.rule !== it.rule && unlike(p.en, it.a)).map(p => p.en);
+      wrong = pickDistinct(pool, n, answers);
+    } else if (it.type === 'cloze') {
+      wrong = clozeDistractors(it, n);
+    } else if (it.type === 'build' && it.ipf) {
+      // other imperfectives, preferably with the same prefix, so the prefix gives nothing away
+      const pfx = (it.seg || '').split('|')[0];
+      const all = [];
+      PL.NESTS.forEach(ns => ns.members.forEach(x => { if (x.ipf && x.ipf !== it.a) all.push(x); }));
+      const same = all.filter(x => x.seg.split('|')[0] === pfx).map(x => x.ipf);
+      wrong = pickDistinct(same, 2, answers.concat([it.cue]));
+      wrong = wrong.concat(pickDistinct([it.cue], 1, answers.concat(wrong)));
+      if (wrong.length < n) wrong = wrong.concat(pickDistinct(all.map(x => x.ipf), n - wrong.length, answers.concat(wrong)));
+    } else if (it.type === 'build') {
+      const nest = PL.NEST[it.nest];
+      const me = nest.members[it.member];
+      const cap = w => /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(w);
+      const alike = x => x.pos === me.pos && x.w !== it.cue && cap(x.w) === cap(me.w);
+      wrong = pickDistinct(nest.members.filter(x => x.i !== it.member && alike(x)).map(x => x.w), n, answers.concat([it.cue]));
+      if (wrong.length < n) {
+        // words built by the same rule in other families, then any word of the same kind
+        const same = [], any = [];
+        PL.NESTS.forEach(ns => ns.members.forEach(x => {
+          if (ns !== nest && alike(x)) (x.rules[0] === it.rule ? same : any).push(x.w);
+        }));
+        wrong = wrong.concat(pickDistinct(same, n - wrong.length, answers.concat(wrong, [it.cue])));
+        if (wrong.length < n) wrong = wrong.concat(pickDistinct(any, n - wrong.length, answers.concat(wrong, [it.cue])));
+      }
+    } else if (it.type === 'lemma' && it.root) {
+      const pool = [];
+      PL.NESTS.forEach(ns => ns.members.forEach(x => { if (x.from && !/ /.test(x.from)) pool.push(x.from); }));
+      wrong = pickDistinct(pool.filter(w => w[0] === it.a[0]), n, answers.concat([it.word]));
+      if (wrong.length < n) wrong = wrong.concat(pickDistinct(pool, n - wrong.length, answers.concat(wrong, [it.word])));
+    } else if (it.type === 'lemma') {
+      const L = PL.LEX[it.a];
+      const pool = Object.values(PL.LEX)
+        .filter(x => x.pos === L.pos && !x.hidden && x.lemma !== L.lemma && x.lemma[0] === L.lemma[0])
+        .map(x => x.lemma);
+      wrong = pickDistinct(pool, n, answers.concat([it.word]));
+      if (wrong.length < n) {
+        const more = Object.values(PL.LEX).filter(x => x.pos === L.pos && !x.hidden).map(x => x.lemma);
+        wrong = wrong.concat(pickDistinct(more, n - wrong.length, answers.concat(wrong, [it.word])));
+      }
+    } else if (it.type === 'say') {
+      const pool = it.opts && it.opts.length ? it.opts
+        : PL.PHRASES.filter(p => p.rule !== it.rule && unlike(p.en, it.tr)).map(p => p.pl);
+      wrong = pickDistinct(pool, n, answers);
+    }
+    if (!wrong.length) return null;
+    // An answer that starts the sentence is capitalised; the wrong options must be too.
+    if ((it.type === 'cloze' || it.type === 'build') && /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(it.a)) {
+      wrong = wrong.map(w => w.charAt(0).toUpperCase() + w.slice(1));
+    }
+    return shuffle([it.a].concat(wrong.slice(0, n)));
+  }
+
+  // A family word's siblings in the same form as the answer: the same table cell where the
+  // sibling has a table (położyłeś → włożyłeś), otherwise the answer's ending moved onto siblings
+  // that end the same way (przedmieście → przedmieściach, so przedszkole → przedszkolach).
+  function siblingForms(it, me, nest) {
+    const bare = w => w.replace(/ się$/, '');
+    const L = PL.LEX[it.lemma];
+    const keys = L && L.forms ? PL.keysOf(L.lemma, it.a) : [];
+    const pool = [];
+    if (keys.length) {
+      nest.members.forEach(x => {
+        const XL = PL.LEX[bare(x.w)];
+        if (x.i !== it.member && XL && XL.forms && XL.pos === L.pos) keys.forEach(k => (XL.forms[k] || []).forEach(v => pool.push(v)));
+      });
+      if (pool.length >= 2) return pool;
+    }
+    const lemma = bare(me.w), ans = it.a;
+    let i = 0;
+    while (i < lemma.length && i < ans.length && lemma[i].toLowerCase() === ans[i].toLowerCase()) i++;
+    const lemEnd = lemma.slice(i), ansEnd = ans.slice(i);
+    if ((!lemEnd && !ansEnd) || i < 3) return pool;            // a dictionary form, or too different
+    const proper = /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(lemma);
+    nest.members.forEach(x => {
+      const w = bare(x.w);
+      if (x.i === it.member || x.pos !== me.pos || / /.test(w) || /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(w) !== proper) return;
+      if (w.endsWith(lemEnd) && w.length > lemEnd.length + 2) pool.push(w.slice(0, w.length - lemEnd.length) + ansEnd);
+    });
+    return pool;
+  }
+
+  function clozeDistractors(it, n) {
+    const answers = [it.a].concat(it.alt || []);
+    if (it.opts && it.opts.length) return pickDistinct(it.opts, n, answers);
+    const L = PL.LEX[it.lemma];
+    // Derived (prefixed) verb in a nest: offer the same form with sibling prefixes.
+    if (it.nest != null && L && L.base) {
+      const keys = PL.keysOf(L.lemma, it.a);
+      const sibs = Object.values(PL.LEX).filter(x => x.base === L.base && x.lemma !== L.lemma && x.forms);
+      const pool = [];
+      sibs.forEach(x => keys.forEach(k => (x.forms[k] || []).forEach(v => pool.push(v))));
+      const got = pickDistinct(pool, n, answers);
+      if (got.length >= 2) return got;
+    }
+    if (it.nest != null) {
+      const nest = PL.NEST[it.nest];
+      const me = nest.members[it.member];
+      // 1. siblings in the same form; 2. the word's own dictionary form, if the answer is inflected;
+      // 3. dictionary forms of words of the same kind — this family first, then the others.
+      const bare = w => w.replace(/ się$/, '');
+      const cap = w => /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(w);
+      const inflected = PL.norm(it.a) !== PL.norm(bare(me.w));
+      let out = pickDistinct(siblingForms(it, me, nest), n, answers);
+      if (out.length < n && inflected) out = out.concat(pickDistinct([bare(me.w)], 1, answers.concat(out)));
+      if (out.length < n && (!inflected || out.length < 2)) {
+        const alike = x => x.pos === me.pos && !/ /.test(bare(x.w)) && cap(x.w) === cap(me.w);
+        out = out.concat(pickDistinct(nest.members.filter(x => x.i !== it.member && alike(x)).map(x => bare(x.w)), n - out.length, answers.concat(out)));
+        if (out.length < n && !inflected) {
+          const more = [];
+          PL.NESTS.forEach(ns => ns.members.forEach(x => { if (ns !== nest && alike(x)) more.push(bare(x.w)); }));
+          out = out.concat(pickDistinct(more, n - out.length, answers.concat(out)));
+        }
+      }
+      return out;
+    }
+    if (!L) return [];
+    const keys = PL.keysOf(L.lemma, it.a);
+    const first = keys[0] || '';
+    const prefix = first.split('.')[0];
+    const all = Object.entries(L.forms).filter(([k]) => k !== 'inf' && k !== 'vn' && k !== 'pa' && k !== 'pp' && k !== 'ap');
+    const near = all.filter(([k]) => k.split('.')[0] === prefix).flatMap(([, v]) => v);
+    const far = all.flatMap(([, v]) => v);
+    let out = pickDistinct(near, n, answers);
+    if (out.length < n) out = out.concat(pickDistinct(far, n - out.length, answers.concat(out)));
+    return out;
+  }
+
+  // The separate glosses of a meaning, without bracketed notes:
+  //   'to put, lay (pf.)' → ['to put', 'lay'];  'to go (on foot), walk — now, one way' → ['to go', 'walk']
+  function glosses(m) {
+    return m.toLowerCase().replace(/\s[—–]\s.*$/, '').replace(/\([^)]*\)/g, '')
+      .split(/[;,]/).map(g => g.replace(/[!?.…]+/g, '').trim()).filter(Boolean);
+  }
+
+  // Two meanings share a gloss: as options, the learner could not tell them apart.
+  function overlaps(m1, m2) {
+    const b = glosses(m2);
+    return glosses(m1).some(g => b.includes(g));
+  }
+
+  // Phrase meanings are short, so compare words: "See you (later)" and "See ya" are too close.
+  const STOP = new Set(('a an the to of for in on at it is be am are was i me my you your we he she they ' +
+    'them his her its and or with that this so as by do what how i\'m it\'s don\'t let\'s that\'s there\'s').split(' '));
+  function sharesWord(m1, m2) {
+    const words = m => m.toLowerCase().replace(/[^a-z\' ]+/g, ' ').split(/\s+/).filter(w => w && !STOP.has(w));
+    const b = new Set(words(m2));
+    return words(m1).some(w => b.has(w));
+  }
+  const unlike = (m1, m2) => !overlaps(m1, m2) && !sharesWord(m1, m2);
+
+  // Is a family member's meaning a fair wrong option for `me`? Not if the meanings overlap —
+  // unless telling them apart is the point: a verb against a non-verb ("to approach" /
+  // "approach; attitude"), or a word against its own base when only a bracketed note or the
+  // aspect differs ("to write" / "to write (and finish)", "Pole (man)" / "Pole (woman)").
+  function fairSibling(me, x) {
+    if (!overlaps(me.m, x.m)) return true;
+    if (me.pos !== x.pos && (me.pos === 'v' || x.pos === 'v')) return true;
+    if (x.w !== me.from && me.w !== x.from) return false;
+    return glosses(me.m).join('|') === glosses(x.m).join('|') || [me, x].some(y => /^ASP:/.test(y.rules[0] || ''));
+  }
+
+  function decodeDistractors(it, n) {
+    const answers = [it.a];
+    const nest = PL.NEST[it.nest];
+    const me = nest.members[it.member];
+    const sameNest = nest.members.filter(x => x.i !== it.member && x.m !== me.m && fairSibling(me, x));
+    let out = pickDistinct(sameNest.filter(x => x.pos === me.pos).map(x => x.m), n, answers);
+    if (out.length < n) out = out.concat(pickDistinct(sameNest.map(x => x.m), n - out.length, answers.concat(out)));
+    if (out.length < n) {
+      const pool = [];
+      PL.NESTS.forEach(ns => ns.members.forEach(x => { if (ns.id !== nest.id && x.pos === me.pos && !overlaps(me.m, x.m)) pool.push(x.m); }));
+      out = out.concat(pickDistinct(pool, n - out.length, answers.concat(out)));
+    }
+    return out;
+  }
+
+  Object.assign(PL, { optionsFor, shuffle });
+})();

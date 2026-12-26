@@ -23,7 +23,7 @@ PL.pattern('n-m-soft', {
   sg: ['—', '-a / -u', '-owi', '= NOM', '-em', '-u', '-u'],
   pl: ['-e', '-y / -i / -ów', '-om', '= NOM', '-ami', '-ach', '= NOM'],
   models: ['klucz', 'pokój', 'kraj'],
-  note: 'Stems ending in a soft or "historically soft" consonant (cz, sz, rz, ż, c, dz, j, l, ń, ś, ć…) take *-u* in LOC and *-e* in the plural.',
+  note: 'Stems ending in a soft or “historically soft” consonant (cz, sz, rz, ż, c, dz, j, l, ń, ś, ć…) take *-u* in LOC and *-e* in the plural.',
 });
 
 PL.pattern('n-m-anim', {
@@ -39,7 +39,7 @@ PL.pattern('n-m-pers', {
   sg: ['—', '-a', '-owi / -u', '= GEN', '-em', '-e* / -u', '-e* / -u'],
   pl: ['-i / -y / -owie / -e', '-ów / -i / -y', '-om', '= GEN', '-ami', '-ach', '= NOM'],
   models: ['student', 'Polak', 'lekarz', 'pan'],
-  note: 'Men: ACC = GEN in **both** numbers (znam tych studentów). The plural nominative has its own "virile" endings with consonant changes: student → studenci (t→ci), Polak → Polacy (k→c), sąsiad → sąsiedzi (d→dzi); some take *-owie* (panowie, synowie) or *-e* (lekarze).',
+  note: 'Men: ACC = GEN in **both** numbers (znam tych studentów). The plural nominative has its own “virile” endings with consonant changes: student → studenci (t→ci), Polak → Polacy (k→c), sąsiad → sąsiedzi (d→dzi); some take *-owie* (panowie, synowie) or *-e* (lekarze).',
 });
 
 PL.pattern('n-m-a', {
@@ -160,7 +160,7 @@ PL.noun('świat', { g: 'm3', m: 'world', cls: 'n-m-hard',
 PL.noun('sen', { g: 'm3', m: 'sleep; dream', cls: 'n-m-hard',
   sg: 'sen snu snowi sen snem śnie śnie',
   pl: 'sny snów snom sny snami snach sny',
-  note: 'The *e* of *sen* disappears in every other form (snu, sny) — a "fleeting e". Locative: *we śnie* (in a dream).' });
+  note: 'The *e* of *sen* disappears in every other form (snu, sny) — a “fleeting e”. Locative: *we śnie* (in a dream).' });
 PL.noun('dzień', { g: 'm3', m: 'day', cls: 'n-m-soft',
   sg: 'dzień dnia dniowi dzień dniem dniu dniu',
   pl: 'dni/dnie dni dniom dni/dnie dniami dniach dni/dnie',
@@ -172,7 +172,7 @@ PL.noun('tydzień', { g: 'm3', m: 'week', cls: 'n-m-soft',
 PL.noun('rok', { g: 'm3', m: 'year', cls: 'n-m-hard',
   sg: 'rok roku rokowi rok rokiem roku roku',
   pl: 'lata lat latom lata latami latach lata',
-  note: 'The plural is a different word: *lata* (literally "summers"): dwa lata, pięć lat.' });
+  note: 'The plural is a different word: *lata* (literally “summers”): dwa lata, pięć lat.' });
 PL.noun('pokój', { g: 'm3', m: 'room; peace', cls: 'n-m-soft',
   sg: 'pokój pokoju pokojowi pokój pokojem pokoju pokoju',
   pl: 'pokoje pokoi/pokojów pokojom pokoje pokojami pokojach pokoje',
@@ -194,7 +194,7 @@ PL.noun('Gdańsk', { g: 'm3', m: 'Gdańsk (city)', cls: 'n-m-hard',
 PL.noun('pies', { g: 'm2', m: 'dog', cls: 'n-m-anim',
   sg: 'pies psa psu psa psem psie psie',
   pl: 'psy psów psom psy psami psach psy',
-  note: 'The *ie* of *pies* disappears in every other form: psa, psu, psem — a "fleeting e".' });
+  note: 'The *ie* of *pies* disappears in every other form: psa, psu, psem — a “fleeting e”.' });
 PL.noun('kot', { g: 'm2', m: 'cat', cls: 'n-m-anim',
   sg: 'kot kota kotu kota kotem kocie kocie',
   pl: 'koty kotów kotom koty kotami kotach koty',
@@ -216,10 +216,10 @@ PL.noun('brat', { g: 'm1', m: 'brother', cls: 'n-m-pers',
 PL.noun('student', { g: 'm1', m: 'student (male)', cls: 'n-m-pers',
   sg: 'student studenta studentowi studenta studentem studencie studencie',
   pl: 'studenci studentów studentom studentów studentami studentach studenci' });
-PL.noun('pan', { g: 'm1', m: 'gentleman, Mr; "you" (polite, to a man)', cls: 'n-m-pers',
+PL.noun('pan', { g: 'm1', m: 'gentleman, Mr; “you” (polite, to a man)', cls: 'n-m-pers',
   sg: 'pan pana panu pana panem panu panie',
   pl: 'panowie panów panom panów panami panach panowie',
-  note: 'Dative and locative *panu*; vocative *panie* (*Panie Janie!*). As a polite "you": *Czy pan wie…?*' });
+  note: 'Dative and locative *panu*; vocative *panie* (*Panie Janie!*). As a polite “you”: *Czy pan wie…?*' });
 PL.noun('lekarz', { g: 'm1', m: 'doctor', cls: 'n-m-pers',
   sg: 'lekarz lekarza lekarzowi lekarza lekarzem lekarzu lekarzu',
   pl: 'lekarze lekarzy lekarzom lekarzy lekarzami lekarzach lekarze' });
@@ -355,7 +355,7 @@ PL.noun('babcia', { g: 'f', m: 'grandma', cls: 'n-f-soft',
   note: 'Pet names and family words in *-ia / -cia / -sia* take *-u* in the vocative: *babciu!*' });
 PL.noun('Kasia', { g: 'f', m: 'Kasia (name; short for Katarzyna)', cls: 'n-f-soft',
   sg: 'Kasia Kasi Kasi Kasię Kasią Kasi Kasiu' });
-PL.noun('pani', { g: 'f', m: 'lady, Mrs; "you" (polite, to a woman)', cls: 'n-f-soft',
+PL.noun('pani', { g: 'f', m: 'lady, Mrs; “you” (polite, to a woman)', cls: 'n-f-soft',
   sg: 'pani pani pani panią panią pani pani',
   pl: 'panie pań paniom panie paniami paniach panie',
   note: 'Irregular: almost every singular form is *pani*, except ACC/INS *panią*.' });
@@ -424,7 +424,7 @@ PL.noun('muzeum', { g: 'n', m: 'museum', cls: 'n-n-o',
 PL.noun('mieszkanie', { g: 'n', m: 'flat, apartment', cls: 'n-n-e',
   sg: 'mieszkanie mieszkania mieszkaniu mieszkanie mieszkaniem mieszkaniu mieszkanie',
   pl: 'mieszkania mieszkań mieszkaniom mieszkania mieszkaniami mieszkaniach mieszkania',
-  note: 'Literally "a living" — the verbal noun of *mieszkać* (to live somewhere).' });
+  note: 'Literally “a living” — the verbal noun of *mieszkać* (to live somewhere).' });
 PL.noun('morze', { g: 'n', m: 'sea', cls: 'n-n-e',
   sg: 'morze morza morzu morze morzem morzu morze',
   pl: 'morza mórz morzom morza morzami morzach morza',
@@ -432,7 +432,7 @@ PL.noun('morze', { g: 'n', m: 'sea', cls: 'n-n-e',
 PL.noun('zdjęcie', { g: 'n', m: 'photo', cls: 'n-n-e',
   sg: 'zdjęcie zdjęcia zdjęciu zdjęcie zdjęciem zdjęciu zdjęcie',
   pl: 'zdjęcia zdjęć zdjęciom zdjęcia zdjęciami zdjęciach zdjęcia',
-  note: 'The verbal noun of *zdjąć* (to take off / take down): a photo is "taken" off the scene.' });
+  note: 'The verbal noun of *zdjąć* (to take off / take down): a photo is “taken” off the scene.' });
 PL.noun('pytanie', { g: 'n', m: 'question', cls: 'n-n-e',
   sg: 'pytanie pytania pytaniu pytanie pytaniem pytaniu pytanie',
   pl: 'pytania pytań pytaniom pytania pytaniami pytaniach pytania' });
@@ -462,7 +462,7 @@ PL.noun('okulary', { g: 'pt', m: 'glasses', cls: 'n-pt',
   pl: 'okulary okularów okularom okulary okularami okularach okulary' });
 PL.noun('Niemcy', { g: 'pt', m: 'Germany', cls: 'n-pt',
   pl: 'Niemcy Niemiec Niemcom Niemcy Niemcami Niemczech Niemcy',
-  note: 'The country is plural ("the Germans"): *w Niemczech*, *do Niemiec*.' });
+  note: 'The country is plural (“the Germans”): *w Niemczech*, *do Niemiec*.' });
 
 /* ── More everyday nouns (used by the exercises) ── */
 
@@ -481,7 +481,7 @@ PL.noun('sobota', { g: 'f', m: 'Saturday', cls: 'n-f-a',
 PL.noun('niedziela', { g: 'f', m: 'Sunday', cls: 'n-f-soft',
   sg: 'niedziela niedzieli niedzieli niedzielę niedzielą niedzieli niedzielo',
   pl: 'niedziele niedziel niedzielom niedziele niedzielami niedzielach niedziele',
-  note: 'Literally "the day of not working": *nie* + the root of *działać* (to work, to act).' });
+  note: 'Literally “the day of not working”: *nie* + the root of *działać* (to work, to act).' });
 PL.noun('godzina', { g: 'f', m: 'hour', cls: 'n-f-a',
   sg: 'godzina godziny godzinie godzinę godziną godzinie godzino',
   pl: 'godziny godzin godzinom godziny godzinami godzinach godziny' });
@@ -518,7 +518,7 @@ PL.noun('wojna', { g: 'f', m: 'war', cls: 'n-f-a',
   pl: 'wojny wojen wojnom wojny wojnami wojnach wojny' });
 PL.noun('przyszłość', { g: 'f', m: 'the future', cls: 'n-f-cons',
   sg: 'przyszłość przyszłości przyszłości przyszłość przyszłością przyszłości przyszłości',
-  note: 'From *przyszły* (coming, next): "the coming-ness".' });
+  note: 'From *przyszły* (coming, next): “the coming-ness”.' });
 PL.noun('uniwersytet', { g: 'm3', m: 'university', cls: 'n-m-hard',
   sg: 'uniwersytet uniwersytetu uniwersytetowi uniwersytet uniwersytetem uniwersytecie uniwersytecie',
   pl: 'uniwersytety uniwersytetów uniwersytetom uniwersytety uniwersytetami uniwersytetach uniwersytety' });
@@ -531,7 +531,7 @@ PL.noun('karta', { g: 'f', m: 'card', cls: 'n-f-a',
 PL.noun('długopis', { g: 'm3', m: 'ballpoint pen', cls: 'n-m-hard',
   sg: 'długopis długopisu długopisowi długopis długopisem długopisie długopisie',
   pl: 'długopisy długopisów długopisom długopisy długopisami długopisach długopisy',
-  note: 'Literally "long-writer": *dług-o-pis*.' });
+  note: 'Literally “long-writer”: *dług-o-pis*.' });
 PL.noun('tramwaj', { g: 'm3', m: 'tram', cls: 'n-m-soft',
   sg: 'tramwaj tramwaju tramwajowi tramwaj tramwajem tramwaju tramwaju',
   pl: 'tramwaje tramwajów tramwajom tramwaje tramwajami tramwajach tramwaje' });
@@ -541,7 +541,7 @@ PL.noun('rower', { g: 'm3', m: 'bicycle', cls: 'n-m-hard',
 PL.noun('samolot', { g: 'm3', m: 'aeroplane', cls: 'n-m-hard',
   sg: 'samolot samolotu samolotowi samolot samolotem samolocie samolocie',
   pl: 'samoloty samolotów samolotom samoloty samolotami samolotach samoloty',
-  note: 'Literally "self-flight": *sam-o-lot*.' });
+  note: 'Literally “self-flight”: *sam-o-lot*.' });
 PL.noun('pogoda', { g: 'f', m: 'weather', cls: 'n-f-a',
   sg: 'pogoda pogody pogodzie pogodę pogodą pogodzie pogodo' });
 PL.noun('łóżko', { g: 'n', m: 'bed', cls: 'n-n-o',
@@ -550,7 +550,7 @@ PL.noun('łóżko', { g: 'n', m: 'bed', cls: 'n-n-o',
 PL.noun('lodówka', { g: 'f', m: 'fridge', cls: 'n-f-a',
   sg: 'lodówka lodówki lodówce lodówkę lodówką lodówce lodówko',
   pl: 'lodówki lodówek lodówkom lodówki lodówkami lodówkach lodówki',
-  note: 'From *lód* (ice): "the ice-thing".' });
+  note: 'From *lód* (ice): “the ice-thing”.' });
 PL.noun('plaża', { g: 'f', m: 'beach', cls: 'n-f-soft',
   sg: 'plaża plaży plaży plażę plażą plaży plażo',
   pl: 'plaże plaż plażom plaże plażami plażach plaże' });
@@ -607,4 +607,4 @@ PL.noun('żona', { g: 'f', m: 'wife', cls: 'n-f-a',
 PL.noun('dziadek', { g: 'm1', m: 'grandad', cls: 'n-m-pers',
   sg: 'dziadek dziadka dziadkowi dziadka dziadkiem dziadku dziadku',
   pl: 'dziadkowie dziadków dziadkom dziadków dziadkami dziadkach dziadkowie',
-  note: 'Plural *dziadkowie* also means "grandparents".' });
+  note: 'Plural *dziadkowie* also means “grandparents”.' });

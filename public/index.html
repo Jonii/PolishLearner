@@ -2,55 +2,60 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Polski — roots, prefixes, endings</title>
-<meta name="description" content="Grind Polish grammar the way it works: cases, conjugation, prefixes, word families and everyday small words — with real sentences and hints that teach the pattern.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polski</title>
+<meta name="description" content="Practise Polish the way it is built: prefixes, roots, suffixes and endings. Every form is taken apart, and nothing is held back for later.">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c0392b'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%23fffdf8'%3E%C5%82%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#213f9a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b3484" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23213f9a'/%3E%3Cg transform='translate(8 8)' fill='%23fff' color='%23fff'%3E%3Ccircle cx='24' cy='24' r='4.6'/%3E%3Cpath transform='translate(31.36 7.77) rotate(6) scale(0.84)' d='M0 0C-4.2-5-9.8-7.6-17-6.6C-14.4-2.4-14.4 2.4-17 6.6C-9.8 7.6-4.2 5 0 0Z' stroke='currentColor' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath transform='translate(40.23 31.36) rotate(96) scale(0.84)' d='M0 0C-4.2-5-9.8-7.6-17-6.6C-14.4-2.4-14.4 2.4-17 6.6C-9.8 7.6-4.2 5 0 0Z' stroke='currentColor' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath transform='translate(16.64 40.23) rotate(186) scale(0.84)' d='M0 0C-4.2-5-9.8-7.6-17-6.6C-14.4-2.4-14.4 2.4-17 6.6C-9.8 7.6-4.2 5 0 0Z' stroke='currentColor' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath transform='translate(7.77 16.64) rotate(276) scale(0.84)' d='M0 0C-4.2-5-9.8-7.6-17-6.6C-14.4-2.4-14.4 2.4-17 6.6C-9.8 7.6-4.2 5 0 0Z' stroke='currentColor' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="logo">Po<span>l</span>ski</div>
-    <div class="tagline">Roots · prefixes · endings</div>
-  </header>
+<header class="band">
+  <div class="wrap">
+    <a class="logo" href="#practice" lang="pl">Polski</a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#practice" data-view="practice">Practice</a>
+      <a href="#table" data-view="table">Table</a>
+      <a href="#apart" data-view="apart">Take apart</a>
+      <a href="#rules" data-view="rules">Rules</a>
+    </nav>
+    <div class="frieze" id="frieze"></div>
+  </div>
+</header>
 
-  <nav class="tabs" id="tabs" role="tablist" aria-label="Sections">
-    <button type="button" role="tab" data-view="practice">Practice</button>
-    <button type="button" role="tab" data-view="progress">Progress</button>
-    <button type="button" role="tab" data-view="reference">Reference</button>
-  </nav>
+<main class="wrap">
+  <noscript><p class="lead">This site is a program that runs in your browser, so it needs JavaScript. It sends nothing anywhere.</p></noscript>
 
-  <main>
-    <section class="view" id="view-practice" aria-label="Practice">
-      <div class="module-bar" id="moduleBar"></div>
-      <div class="focus-bar" id="focusBar" hidden></div>
-      <div class="session-stats" id="sessionStats"></div>
-      <div class="card-area" id="cardArea"></div>
-      <div class="completed-trail" id="trail" aria-label="Recent answers"></div>
-      <p class="keys-help">
-        <kbd>Enter</kbd> check / next · <kbd>F2</kbd> rule · <kbd>F1</kbd> table · <kbd>F3</kbd> options · <kbd>1</kbd>–<kbd>4</kbd> pick · <kbd>Alt</kbd>+<kbd>a</kbd> → ą (also c e l n o s x z)
-      </p>
-    </section>
-    <section class="view" id="view-progress" aria-label="Progress"></section>
-    <section class="view" id="view-reference" aria-label="Reference"></section>
-  </main>
+  <section class="view" id="view-practice" aria-label="Practice">
+    <p class="scope"><label for="scope">Practising</label> <select id="scope"></select> <span class="soft" id="tally"></span></p>
+    <div class="desk" id="desk">
+      <aside class="margin" id="intro"></aside>
+      <div class="card" id="card" tabindex="-1"></div>
+      <aside class="margin" id="help" aria-label="Help"></aside>
+    </div>
+    <ul class="trail" id="trail" aria-label="Recent answers"></ul>
+  </section>
+  <section class="view" id="view-table" aria-label="Table" hidden></section>
+  <section class="view" id="view-apart" aria-label="Take apart" hidden></section>
+  <section class="view" id="view-rules" aria-label="Rules" hidden></section>
+  <section class="view" id="view-settings" aria-label="Settings" hidden></section>
+</main>
 
-  <footer>
-    Słowo po słowie — word by word<br>
-    <span id="itemCount"></span>
-  </footer>
-</div>
+<footer class="wrap">
+  <p><a href="#settings">Settings and your data</a></p>
+</footer>
 
-<div class="popup" id="popup" aria-hidden="true">
-  <div class="popup-inner" id="popupInner" role="dialog" tabindex="-1"></div>
-</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/core.js"></script>
+<script src="js/morph.js"></script>
+<script src="js/conjugate.js"></script>
 <script src="js/compile.js"></script>
+<script src="js/options.js"></script>
+<script src="js/analyze.js"></script>
 <script src="data/lex-nouns.js"></script>
 <script src="data/lex-adjectives.js"></script>
 <script src="data/lex-verbs.js"></script>
@@ -59,10 +64,16 @@
 <script src="data/prefixes.js"></script>
 <script src="data/building.js"></script>
 <script src="data/smallwords.js"></script>
+<script src="data/little.js"></script>
 <script src="js/srs.js"></script>
+<script src="js/stamps.js"></script>
 <script src="js/input.js"></script>
-<script src="js/card.js"></script>
-<script src="js/views.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/practice.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/table.js"></script>
+<script src="js/apart.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,493 @@
+/* ═══════════════════════════════════════════════════════════════
+   practice.js — One card at a time
+
+   ask   the learner types, stamps or picks; a wrong answer stays on
+         the card with an explanation of what it would have meant
+   done  the word comes apart where it stands, with a one-line reason;
+         the margin shows its table or its family
+   Nothing moves on by itself: Enter or Next does.
+
+   Help is a ladder in the margin, smallest step first. Rule, table
+   and translation still earn half credit, choices a little less, the
+   answer counts as a miss.
+
+   Depends on: PL, SRS, UI, Speech, Stamps, Input
+   Exports: Practice (IIFE module)
+   ═══════════════════════════════════════════════════════════════ */
+
+const Practice = (() => {
+  'use strict';
+
+  const { esc, md, norm } = PL;
+  const $ = id => document.getElementById(id);
+  const bare = w => (w || '').replace(/ się$/, '');
+  const pl = w => `<em class="pl" lang="pl">${esc(w)}</em>`;
+
+  let cur = null;          // the card on the table
+  let stale = true;        // settings changed elsewhere: draw a new card when the view returns
+  let onAnswer = () => {};
+
+  const memberOf = it => (it.nest != null ? PL.NEST[it.nest].members[it.member] : null);
+  const lexOf = it => PL.LEX[bare(it.ipf ? it.a : it.lemma)] || null;
+  const isPhrase = it => it.type === 'meaning' || it.type === 'say' || it.type === 'respond';
+
+  /* ── Drawing a card ── */
+
+  function next() {
+    const pick = SRS.next();
+    stale = false;
+    drawBar();
+    if (!pick) {
+      cur = null;
+      $('intro').innerHTML = $('help').innerHTML = '';
+      $('card').innerHTML = '<p class="ask">Nothing to practise here. Choose something else above.</p>';
+      return;
+    }
+    cur = Object.assign(pick, { it: pick.item, state: 'ask', misses: 0, near: false, shown: false, used: {}, opts: null, doneAt: 0 });
+    draw();
+  }
+
+  // The meaning of the word in the cue, without the finer points in brackets.
+  const cueMeaning = it => {
+    const m = PL.brief(it.cueM || (it.cue && PL.LEX[bare(it.cue)] && PL.LEX[bare(it.cue)].m) || '');
+    return m.replace(/\s*\([^)]*\)/g, '') || m;
+  };
+
+  const blank = (it, size = '') => {
+    const cue = it.cue && it.type !== 'say' && it.type !== 'stamp' ? `<span class="under">${pl(it.cue)} ${esc(cueMeaning(it))}</span>` : '';
+    return `<span class="slot ${size}"><input id="answer" type="text" lang="pl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Your answer">${cue}</span>`;
+  };
+
+  // The big line of the card. `done`: with the answer in it, taken apart.
+  function stage(it, done) {
+    const parts = PL.cardParts(it);
+    const open = () => UI.apart(parts);
+    // While the meaning is being asked, only the root is explained.
+    const rootOnly = () => UI.apart(parts.map(p => (p.r === 'root' ? p : { ...p, g: '' })));
+    const mark = () => `<span class="mark">${UI.word(parts)}</span>`;
+    switch (it.type) {
+      case 'cloze': return UI.sentence(it, done ? open() : blank(it));
+      case 'build': return done ? open() : blank(it, 'wide');
+      case 'stamp': return done ? open() : `${blank(it, 'pfx')}<span class="rest"><span lang="pl">${esc(it.word)}</span><span class="under">${esc(cueMeaning(it))}</span></span>`;
+      case 'say': return done ? `<span lang="pl">${esc(it.a)}</span>` : blank(it, 'wide');
+      case 'decode': {
+        const w = done ? open() : rootOnly();
+        return it.ctx ? UI.sentence(it, w) : w;
+      }
+      case 'why': case 'sense': return UI.sentence(it, done ? open() : mark());
+      case 'lemma': {
+        const line = it.root ? '' : UI.sentence(it, done ? open() : mark());
+        const from = `<span class="from">${it.root ? (done ? open() : mark()) : pl(it.word)} <span class="says">${it.root ? 'is built from' : 'is a form of'}</span> ${
+          done ? UI.link(it.a) : blank({ type: 'lemma' })}</span>`;
+        return line + from;
+      }
+      case 'meaning': return `<span lang="pl">${esc(it.word)}</span>`;
+      default: return it.pre || it.post ? UI.sentence(it, done ? `<b>${esc(it.a)}</b>` : '<span class="gap" aria-label="missing"></span>') : done ? `<b lang="pl">${esc(it.a)}</b>` : '';
+    }
+  }
+
+  // Would the translation give the answer away?
+  const secretTr = it => it.type === 'why' || it.type === 'sense' || (it.type === 'decode' && it.ctx) || (it.type === 'respond' && !it.showTr);
+  const question = it => it.q || (it.nest != null ? 'Which word of this family fits?' : 'Which form fits?');
+  const translation = it => (it.type === 'decode' && !it.ctx ? '' : it.tr);
+
+  function draw() {
+    const { it, rule, isNew } = cur;
+    const typed = it.fmt === 'type';
+    $('card').className = `card is-${it.type}`;
+    $('card').innerHTML = `
+      <p class="ask" id="ask">${md(question(it))}</p>
+      <div class="stage ${isPhrase(it) && it.type !== 'say' ? 'talk' : ''}" id="stage" lang="pl">${stage(it, false)}</div>
+      <p class="tr" id="tr"${secretTr(it) || !translation(it) ? ' hidden' : ''}>${UI.nl(translation(it))}</p>
+      <div class="picks" id="picks"></div>
+      <p class="say" id="say" role="status"></p>
+      <div class="ctl" id="ctl">${typed ? '<button class="btn" id="check" type="button">Check</button>' : ''}</div>`;
+
+    const input = $('answer');
+    if (input) {
+      Input.attach(input);
+      $('ctl').append(Input.bar(input));
+      $('check').addEventListener('click', () => check(input.value));
+      input.addEventListener('input', () => input.classList.remove('wrong'));
+    }
+    if (it.type === 'stamp') drawStamps();
+    else if (!typed) drawChoices();
+
+    $('intro').innerHTML = isNew ? introHTML(rule) : '';
+    if (SRS.state.prefs.table && tableKind(it) === 'pattern') cur.used.table = true;
+    drawHelp();
+    arrive(input);
+  }
+
+  function introHTML(rule) {
+    const stamp = UI.stampOfRule(rule);
+    return `${stamp ? Stamps.svg(stamp, 'big') : ''}<p class="soft">New rule</p><h2>${md(rule.t)}</h2><p>${md(rule.x)}</p>`;
+  }
+
+  // Put the card in view and the cursor where the answer goes.
+  function arrive(input) {
+    if ($('card').getBoundingClientRect().top < 0) $('desk').scrollIntoView({ block: 'start' });
+    (input || $('card')).focus({ preventScroll: true });
+  }
+
+  /* ── Choices and stamps ── */
+
+  function drawChoices() {
+    if (cur.opts) return true;
+    cur.opts = PL.optionsFor(cur.it);
+    if (!cur.opts) return false;
+    const polish = cur.it.fmt === 'type' || cur.it.type === 'respond';
+    $('picks').className = 'picks';
+    $('picks').innerHTML = cur.opts.map((o, i) => `<button class="pick" type="button" data-i="${i}"><kbd>${i + 1}</kbd><span${polish ? ' class="pl" lang="pl"' : ''}>${md(o)}</span></button>`).join('');
+    $('picks').onclick = e => { const b = e.target.closest('.pick'); if (b) choose(+b.dataset.i); };
+    return true;
+  }
+
+  function choose(i) {
+    const b = document.querySelector(`.pick[data-i="${i}"]`);
+    if (!cur || cur.state !== 'ask' || !cur.opts || !b || b.disabled) return;
+    const value = cur.opts[i];
+    if (isRight(value)) finish();
+    else { b.disabled = true; miss(whyNot(value, true)); }
+  }
+
+  function drawStamps(only) {
+    $('picks').className = `picks stamps${only ? ' few' : ''}`;
+    $('picks').innerHTML = (only || Stamps.ORDER).map(k => `<button class="stamp-key" type="button" data-k="${k}">${Stamps.svg(k)}<span lang="pl">${PL.PREFIX_FAMILY[k][0]}-</span></button>`).join('');
+    $('picks').onclick = e => {
+      const b = e.target.closest('.stamp-key');
+      if (!b || b.disabled || cur.state !== 'ask') return;
+      if (b.dataset.k === cur.it.stamp) { finish(); return; }
+      b.disabled = true;
+      miss(notThisPrefix(b.dataset.k));
+    };
+  }
+
+  /* ── Checking ── */
+
+  const answers = it => [it.a].concat(it.alt || []);
+  const isRight = v => answers(cur.it).some(a => norm(a) === norm(v));
+
+  function check(value) {
+    if (!cur || cur.state !== 'ask' || !norm(value)) return;
+    if (cur.it.type === 'stamp') { checkStamp(norm(value)); return; }
+    if (isRight(value)) { finish(); return; }
+    const plain = PL.stripDiacritics(norm(value));
+    if (!cur.near && answers(cur.it).some(a => PL.stripDiacritics(norm(a)) === plain)) {
+      almost('Only the Polish letters differ. Look again at ą ę ó ł ś ć ń ź ż.');
+      return;
+    }
+    miss(whyNot(value, false), true);
+  }
+
+  // The prefix alone, with its hyphen, or the whole word.
+  function checkStamp(v) {
+    const { it } = cur, whole = norm(it.a + it.word);
+    const typed = v.replace(/\s*-\s*$/, '');
+    if (typed === norm(it.a) || v === whole || v === bare(whole)) { finish(); return; }
+    const key = PL.stampOf(typed);
+    if (key === it.stamp && !cur.near) { almost('The right prefix, but it changes its spelling before this verb.'); return; }
+    miss(key && key !== it.stamp ? notThisPrefix(key) : 'Not this time.', true);
+  }
+
+  // Right idea, wrong letters: one free correction.
+  function almost(text) {
+    cur.near = true;
+    say('Prawie!', text);
+    $('answer').focus();
+  }
+
+  function miss(html, typed) {
+    cur.misses++;
+    say('Jeszcze raz.', html);
+    const input = $('answer');
+    if (typed) { input.classList.add('wrong'); input.select(); }
+    const shaken = typed ? input : $('picks');
+    shaken.classList.remove('shake');
+    void shaken.offsetWidth;
+    shaken.classList.add('shake');
+  }
+
+  const say = (verdict, html) => { $('say').innerHTML = `<b lang="pl">${verdict}</b> ${html}`; };
+
+  /* ── What the wrong answer would have meant ── */
+
+  const colour = (form, lemma, key) => UI.word(PL.parts(form, { lemma, key }));
+  const meansLine = m => `${UI.member(m)} is ‘${esc(PL.brief(m.m))}’.`;
+
+  function whyNot(value, picked) {
+    const { it } = cur, v = norm(value);
+    if (it.type === 'why') return wrongReason(value);
+    if (it.type === 'sense') {
+      const L = lexOf(it), key = Object.keys(L.forms).find(k => k.includes('.') && PL.formSense(L, k) === value);
+      return key ? `That would be ${colour(L.forms[key][0], L.lemma, key)}.` : 'Not this one.';
+    }
+    if (it.type === 'decode') {
+      const other = PL.NEST[it.nest].members.find(m => m.m === value) || PL.NESTS.flatMap(n => n.members).find(m => m.m === value);
+      return other ? `That is ${UI.member(other)}.` : 'Not this one.';
+    }
+    if (it.type === 'meaning') {
+      const p = PL.PHRASES.find(x => x.en === value);
+      return p ? `That is ${pl(p.pl)}.` : 'Not this one.';
+    }
+    if (isPhrase(it)) {
+      const p = PL.PHRASES.find(x => norm(x.pl) === v);
+      return p ? `${pl(p.pl)} means ‘${esc(p.en)}’.` : 'Not this one.';
+    }
+    if (it.type === 'lemma') {
+      if (PL.LEX[v] || PL.MEMBER[v]) return `${pl(value)} is a word, but not the one behind ${pl(it.word)}.`;
+      return it.root ? 'Look for a shorter word inside it. Sounds may have changed.' : 'The dictionary has verbs in <span class="pl">-ć</span> and nouns in the singular, as the subject of a sentence.';
+    }
+    const relative = (PL.MEMBER[value] || PL.MEMBER[v] || [])[0];
+    if (it.nest != null && relative) return meansLine(relative);
+    const hits = PL.FORM_INDEX[v] || [], L = lexOf(it);
+    const own = L && hits.filter(h => h.lemma === L.lemma);
+    if (own && own.length) {
+      const labels = [...new Set(own.map(h => PL.formLabel(L, h.key)))].slice(0, 2);
+      return `${colour(value.trim(), L.lemma, own[0].key)} is the ${esc(labels.join(' or '))}.`;
+    }
+    if (hits.length) {
+      const H = PL.LEX[hits[0].lemma];
+      return `${colour(value.trim(), H.lemma, hits[0].key)} is a form of ${UI.link(H.lemma)}, ${esc(PL.brief(H.m))}.`;
+    }
+    return picked ? 'Not this one.' : 'Not a form I know.';
+  }
+
+  // "It receives something" → "Then it would be gazecie."
+  function wrongReason(value) {
+    const { it, rule } = cur, L = lexOf(it), key = PL.cellOf(it) || '';
+    const other = rule.not.map(id => PL.RULES[id]).find(r => r.why === value);
+    const cell = other && key.replace(/[A-Z]+$/, other.kind);
+    const form = cell && L.forms[cell] && L.forms[cell][0];
+    if (!form) return 'Not this one.';
+    if (norm(form) === norm(it.word)) return 'The form would be the same, but look at the words around it.';
+    return `Then it would be ${colour(form, L.lemma, cell)}.`;
+  }
+
+  function notThisPrefix(key) {
+    const { it } = cur;
+    const made = PL.PREFIX_FAMILY[key].map(p => PL.MEMBER[p + it.word]).find(Boolean);
+    return made ? meansLine(made[0]) : `<span class="pfx pl" lang="pl">${PL.PREFIX_FAMILY[key][0]}-</span>: ${md(UI.ruleSense(PL.RULES[`PFX:${key}`]))}.`;
+  }
+
+  /* ── Help ── */
+
+  function tableKind(it) {
+    if (isPhrase(it)) return PL.PHRASES.some(p => p.rule === it.rule) ? 'phrases' : null;
+    if (it.type === 'lemma') return 'alternations';
+    if (it.nest != null) return 'affixes';
+    return PL.patternFor(it) ? 'pattern' : null;
+  }
+
+  function tableHTML(it) {
+    switch (tableKind(it)) {
+      case 'phrases': return `<h2>${md(PL.RULES[it.rule].t)}</h2>${UI.phrases(PL.PHRASES.filter(p => p.rule === it.rule))}`;
+      case 'alternations': return UI.pattern(PL.PATTERNS.alternations);
+      case 'affixes': return UI.affixes(cur.rule, it.nest);
+      default: return UI.pattern(PL.patternFor(it), bare(it.lemma));
+    }
+  }
+
+  const TABLE_IS = { phrases: 'the phrases of this kind', alternations: 'sounds that change', affixes: 'what each piece does', pattern: 'how words like it change' };
+
+  // The steps this card offers, smallest help first.
+  function steps() {
+    const { it, isNew } = cur, kind = tableKind(it);
+    return [
+      !isNew && it.type !== 'why' && it.type !== 'stamp' && ['rule', 'Rule', 'what to look for'],
+      kind && ['table', 'Table', TABLE_IS[kind]],
+      (it.type === 'why' || it.type === 'sense') && ['tr', 'Translation', 'what the sentence says'],
+      it.fmt === 'type' && ['choices', 'Choices', 'pick one of four'],
+      ['answer', 'Answer', 'counts as a miss'],
+    ].filter(Boolean);
+  }
+
+  function drawHelp() {
+    const { it, rule, used } = cur;
+    const left = steps().filter(([id]) => !used[id]);
+    const pinnable = used.table && tableKind(it) === 'pattern';
+    $('help').innerHTML = `
+      ${used.rule ? `<section><h2>${md(rule.t)}</h2><p>${md(rule.x)}</p></section>` : ''}
+      ${used.table ? `<section class="hint-table">${tableHTML(it)}${pinnable ? `<label class="pin"><input type="checkbox" id="pin"${SRS.state.prefs.table ? ' checked' : ''}> Keep tables like this open</label>` : ''}</section>` : ''}
+      <ul class="ladder">${left.map(([id, name, what]) => `<li><button type="button" data-step="${id}"><b>${name}</b> <span>${what}</span></button></li>`).join('')}</ul>`;
+    if (pinnable) $('pin').addEventListener('change', e => SRS.setPref('table', e.target.checked));
+  }
+
+  function help(step) {
+    if (!cur || cur.state !== 'ask' || cur.used[step] || !steps().some(([id]) => id === step)) return;
+    if (step === 'answer') { cur.shown = true; finish(); return; }
+    if (step === 'choices') {
+      if (cur.it.type === 'stamp') drawStamps(fourStamps(cur.it.stamp));
+      else if (!drawChoices()) return;
+    }
+    cur.used[step] = true;
+    if (step === 'tr') $('tr').hidden = false;
+    drawHelp();
+    if ($('answer')) $('answer').focus({ preventScroll: true });
+  }
+
+  // The right stamp and three that also make a real verb here, in their usual order.
+  function fourStamps(right) {
+    const exists = k => PL.PREFIX_FAMILY[k].some(p => PL.MEMBER[p + cur.it.word]);
+    const others = PL.shuffle(Stamps.ORDER.filter(k => k !== right)).sort((a, b) => exists(b) - exists(a)).slice(0, 3);
+    return Stamps.ORDER.filter(k => k === right || others.includes(k));
+  }
+
+  /* ── After the answer ── */
+
+  function resultOf() {
+    if (cur.shown || cur.misses) return 'wrong';
+    if (cur.used.choices) return 'choice';
+    return cur.used.rule || cur.used.table || cur.used.tr ? 'hint' : 'clean';
+  }
+
+  function finish() {
+    const { it, rule } = cur;
+    cur.state = 'done';
+    cur.doneAt = Date.now();
+    cur.result = resultOf();
+    const step = SRS.record(it, cur.result);
+    const verdict = cur.shown ? '' : cur.misses ? 'Udało się!' : cur.result === 'clean' ? 'Dobrze!' : 'Dobrze.';
+
+    $('ask').innerHTML = `${verdict ? `<b lang="pl">${verdict}</b> ` : ''}${step.to > step.from && step.to > 1 ? `<span class="up">${UI.level(rule.id)} This rule is now ${UI.LEVELS[step.to]}.</span>` : ''}` || '&nbsp;';
+    $('stage').innerHTML = stage(it, true);
+    $('tr').hidden = !translation(it);
+    document.querySelectorAll('.pick').forEach(b => { b.disabled = true; b.classList.toggle('right', isRight(cur.opts[+b.dataset.i])); });
+    if (it.type === 'stamp') { $('picks').innerHTML = ''; }
+    if (it.fmt === 'type' && it.type !== 'stamp') $('picks').innerHTML = '';
+    $('say').innerHTML = '';
+    $('ctl').innerHTML = `<button class="btn" id="next" type="button">Next</button>
+      ${Speech.available ? '<button class="quiet" id="listen" type="button">Listen</button>' : ''}
+      <button class="quiet" id="flag" type="button" aria-pressed="false" title="Remember this card as doubtful; the list is under Settings">Something off?</button>`;
+    $('ctl').insertAdjacentHTML('beforebegin', `<div class="after" id="after">${afterHTML()}</div>`);
+    $('intro').innerHTML = '';
+    $('help').innerHTML = marginHTML();
+
+    $('next').addEventListener('click', next);
+    if ($('listen')) $('listen').addEventListener('click', () => Speech.say(spoken(it)));
+    $('flag').addEventListener('click', e => {
+      const on = SRS.flag(it.id);
+      e.target.setAttribute('aria-pressed', on);
+      e.target.textContent = on ? 'Noted, thank you' : 'Something off?';
+    });
+    UI.comeApart(document.querySelector('#stage .open'));
+    $('next').focus({ preventScroll: true });
+    if ($('next').getBoundingClientRect().bottom > innerHeight) $('next').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    addTrail(it, cur.result);
+    drawBar();
+    onAnswer();
+  }
+
+  // One or two lines on why the word looks the way it does; the whole rule only while it is young
+  // or was just missed.
+  function afterHTML() {
+    const { it, rule, isNew, level, result, used } = cur;
+    const m = memberOf(it), L = lexOf(it), key = PL.cellOf(it);
+    const lines = [];
+    if (m) {
+      const from = it.ipf ? m.w : m.from;
+      const bits = [m.lit && `literally ‘${esc(m.lit)}’`, from && `from ${UI.link(from)}${from !== it.cue && !it.ipf ? `, ${esc(PL.brief(m.fm || PL.meaningOf(from, PL.NEST[m.nest])))}` : ''}`].filter(Boolean);
+      // In a sentence the translation shows one meaning; the word has others.
+      const whole = it.type === 'cloze' || (it.type === 'decode' && it.ctx) ? `${UI.link(m.w)}: ${esc(m.m)}.` : '';
+      lines.push(`<p>${whole} <span class="soft">${UI.cap(bits.join(', '))}${bits.length ? '.' : ''}</span></p>`);
+    } else if (isPhrase(it)) {
+      if (it.lit) lines.push(`<p>Literally ‘${esc(it.lit)}’.</p>`);
+    } else if (L && key) {
+      const cs = PL.caseOf(it), verb = L.pos === 'verb';
+      const why = it.type === 'why' || it.type === 'lemma' ? '' : verb ? PL.formSense(L, key) : rule.why;
+      const label = `${UI.cap(PL.formLabel(L, key))}${cs && L.pos !== 'verb' ? ` (<span lang="pl">${PL.CASE_PL[cs]}</span>)` : ''} of ${UI.link(L.lemma)}, ${esc(PL.brief(L.m))}.`;
+      lines.push(`<p>${why ? `<b>${md(UI.cap(why))}.</b> ` : ''}<span class="soft">${label}</span></p>`);
+    }
+    if (it.note) lines.push(`<p>${md(it.note)}</p>`);
+    const full = !isNew && !used.rule && (result === 'wrong' || level <= 1);
+    const title = `<a href="#rules/${encodeURIComponent(rule.id)}">${md(rule.t)}</a>`;
+    lines.push(full ? `<div class="therule"><p>${title}</p><p>${md(rule.x)}</p></div>` : `<p class="soft">Rule: ${title}</p>`);
+    return lines.join('');
+  }
+
+  // The word's own table with this form marked, or its relatives.
+  function marginHTML() {
+    const { it, rule } = cur, m = memberOf(it), L = lexOf(it);
+    if (m) {
+      const nest = PL.NEST[m.nest], i = nest.members.indexOf(m);
+      const near = nest.members.filter((x, k) => k === 0 || Math.abs(k - i) <= 3 || (i < 4 && k < 8));
+      const same = UI.examples(rule.id, 5, nest.id);
+      return `<section><h2>The family of ${pl(nest.root)}</h2>${UI.words(near, m)}<p><a href="#table/${nest.id}">All ${nest.members.length} words</a></p></section>
+        ${same.length ? `<section><h2>${UI.stampOfRule(rule) ? `More with <span class="pfx pl" lang="pl">${PL.PREFIX_FAMILY[UI.stampOfRule(rule)][0]}-</span>` : 'Built the same way'}</h2>${UI.words(same)}</section>` : ''}`;
+    }
+    if (isPhrase(it)) {
+      const list = PL.PHRASES.filter(p => p.rule === it.rule);
+      return list.length ? `<section><h2>${md(rule.t)}</h2>${UI.phrases(PL.shuffle(list.filter(p => p !== it.phrase)).slice(0, 5).concat(it.phrase || []), it.phrase)}</section>` : '';
+    }
+    if (!L) return '';
+    const table = UI.around(L, PL.cellOf(it));
+    return `<section><h2>${UI.link(L.lemma, UI.lemmaWord(L))} <span class="soft">${esc(PL.brief(L.m))}</span></h2>${table}<p><a href="${UI.wordHref(L.lemma)}">Everything about this word</a></p></section>`;
+  }
+
+  function spoken(it) {
+    if (it.type === 'cloze' || it.type === 'respond') return `${it.pre}${it.a}${it.post}`;
+    if (it.type === 'build' || it.type === 'say') return it.a;
+    return it.pre || it.post ? `${it.pre}${it.word}${it.post}` : PL.wordOf(it);
+  }
+
+  /* ── Around the card ── */
+
+  // What to practise: everything, a section, a group, or (chosen under Rules) a single rule.
+  function drawBar() {
+    const { scope, off } = SRS.state;
+    const now = scope ? `${scope.kind}|${scope.id}` : 'all|';
+    const opt = (v, t) => `<option value="${esc(v)}"${v === now ? ' selected' : ''}>${esc(t)}</option>`;
+    const has = f => PL.RULE_LIST.some(r => r.count && f(r));
+    const left = PL.MODULES.filter(m => off[m.id]).map(m => m.t.toLowerCase());
+    $('scope').innerHTML = `${opt('all|', left.length ? `everything but ${left.join(', ')}` : 'everything')}
+      ${scope && scope.kind === 'rule' ? opt(now, PL.RULES[scope.id].t.replace(/\*/g, '')) : ''}
+      ${PL.MODULES.map(m => `<optgroup label="${esc(m.t)}">${opt(`module|${m.id}`, `all of ${m.t.toLowerCase()}`)}${PL.GROUPS.filter(g => g.module === m.id && has(r => r.group === g.id)).map(g => opt(`group|${g.id}`, g.t)).join('')}</optgroup>`).join('')}`;
+    const { n, ok } = SRS.today();
+    $('tally').textContent = n ? `${n} today, ${ok} right` : '';
+  }
+
+  function addTrail(it, result) {
+    const m = memberOf(it), parts = PL.cardParts(it);
+    const w = parts ? UI.word(parts) : `<span lang="pl">${esc(it.type === 'meaning' ? it.word : it.a)}</span>`;
+    const inSentence = it.pre || it.post;
+    const line = inSentence ? UI.sentence(it, w).replace(/<br>/g, ' ') : w;
+    const en = m && !inSentence ? m.m : it.type === 'meaning' ? it.a : it.tr;
+    $('trail').insertAdjacentHTML('afterbegin', `<li class="${result}"><i class="dot" role="img" aria-label="${result === 'wrong' ? 'missed' : 'right'}"></i><span class="pl" lang="pl">${line}</span><span class="soft">${esc((en || '').replace(/\n/g, ' '))}</span></li>`);
+    while ($('trail').children.length > 12) $('trail').lastElementChild.remove();
+  }
+
+  function onKey(e) {
+    if (!cur || e.ctrlKey || e.metaKey) return;
+    const step = { F1: 'table', F2: 'rule', F3: 'choices' }[e.key];
+    if (step) { e.preventDefault(); help(step); return; }
+    if (cur.state === 'ask') {
+      if (e.key === 'Enter' && e.target === $('answer')) { e.preventDefault(); check(e.target.value); }
+      else if (e.key === '?') {
+        e.preventDefault();
+        const up = steps().map(([id]) => id).find(id => !cur.used[id]);
+        if (up) help(up);
+      } else if (/^[1-9]$/.test(e.key) && cur.opts && !e.altKey) { e.preventDefault(); choose(+e.key - 1); }
+    } else if (e.key === 'Enter' && (e.target === $('next') || e.target === document.body || e.target === $('card'))) {
+      e.preventDefault();
+      // Not on a held key or a double tap: the answer deserves a look.
+      if (!e.repeat && Date.now() - cur.doneAt > 350) next();
+    }
+  }
+
+  function init() {
+    $('scope').addEventListener('change', e => {
+      const [kind, id] = e.target.value.split('|');
+      SRS.setScope(kind, id);
+      next();
+    });
+    $('help').addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) help(b.dataset.step); });
+  }
+
+  // The view is shown again: go on where the learner left off, unless the choice of rules changed.
+  function enter() {
+    if (stale || !cur) next();
+    else { drawBar(); (cur.state === 'done' ? $('next') : $('answer') || $('card')).focus({ preventScroll: true }); }
+  }
+
+  return { init, enter, onKey, refresh() { stale = true; }, set onAnswer(fn) { onAnswer = fn; } };
+})();

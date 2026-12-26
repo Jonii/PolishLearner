@@ -104,13 +104,13 @@ PL.adj('twój', { m: 'your, yours (one person)', forms: {
   'p.NOM': 'twoje', 'p.GEN': 'twoich', 'p.DAT': 'twoim', 'p.ACC': 'twoje', 'p.INS': 'twoimi', 'p.LOC': 'twoich',
 } });
 
-PL.adj('swój', { m: "one's own (my/your/his… own)", forms: {
+PL.adj('swój', { m: "one’s own (my/your/his… own)", forms: {
   'm.NOM': 'swój', 'm.GEN': 'swojego/swego', 'm.DAT': 'swojemu/swemu', 'm.ACC': 'swój/swojego', 'm.INS': 'swoim', 'm.LOC': 'swoim',
   'f.NOM': 'swoja', 'f.GEN': 'swojej', 'f.DAT': 'swojej', 'f.ACC': 'swoją', 'f.INS': 'swoją', 'f.LOC': 'swojej',
   'n.NOM': 'swoje', 'n.GEN': 'swojego/swego', 'n.DAT': 'swojemu/swemu', 'n.ACC': 'swoje', 'n.INS': 'swoim', 'n.LOC': 'swoim',
   'v.NOM': 'swoi', 'v.GEN': 'swoich', 'v.DAT': 'swoim', 'v.ACC': 'swoich', 'v.INS': 'swoimi', 'v.LOC': 'swoich',
   'p.NOM': 'swoje', 'p.GEN': 'swoich', 'p.DAT': 'swoim', 'p.ACC': 'swoje', 'p.INS': 'swoimi', 'p.LOC': 'swoich',
-}, note: '*swój* refers back to the subject: *Marek kocha swoją żonę* (his own wife) vs *Marek kocha jego żonę* (someone else\'s).' });
+}, note: '*swój* refers back to the subject: *Marek kocha swoją żonę* (his own wife) vs *Marek kocha jego żonę* (someone else’s).' });
 
 PL.adj('nasz', { m: 'our, ours', forms: {
   'm.NOM': 'nasz', 'm.GEN': 'naszego', 'm.DAT': 'naszemu', 'm.ACC': 'nasz/naszego', 'm.INS': 'naszym', 'm.LOC': 'naszym',

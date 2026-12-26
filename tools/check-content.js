@@ -18,27 +18,10 @@
 
 'use strict';
 
-const fs = require('fs');
-const path = require('path');
-const vm = require('vm');
-
-const ROOT = path.join(__dirname, '..', 'public');
+const { PL } = require('./load').content();
 const args = process.argv.slice(2);
 const STRICT = args.includes('--strict');
 const LIST_RULES = args.includes('--rules');
-
-// Scripts in page order, skipping the browser-only UI files.
-const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1])
-  .filter(src => src.startsWith('data/') || src === 'js/core.js' || src === 'js/compile.js');
-
-const ctx = vm.createContext({ console });
-scripts.forEach(src => {
-  const file = path.join(ROOT, src);
-  vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: src });
-});
-const PL = vm.runInContext('PL', ctx);
-PL.compile();
 
 const warnings = PL.WARNINGS.slice();
 const warn = msg => warnings.push(msg);

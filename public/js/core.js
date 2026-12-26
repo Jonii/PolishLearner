@@ -110,6 +110,7 @@ const PL = (() => {
   function md(s) {
     if (!s) return '';
     return esc(s)
+      .replace(/(^|[^\p{L}])-(?=\p{L})/gu, '$1-\u2060')     // never break a line inside "-ach"
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*(.+?)\*/g, '<em class="pl">$1</em>')
       .replace(/\n/g, '<br>');
@@ -148,12 +149,23 @@ const PL = (() => {
         id, module: moduleId, group: groupId,
         t: d.t, x: d.x || '', f: d.f || 2, ex: d.ex || '',
         kind: d.kind || null,     // e.g. the case a case-rule belongs to
+        num: d.num || null,       // 'pl' for rules about plural forms
         pattern: d.pattern || null,
         // teaching order inside the module: o if given, else declaration order
         ord: d.o != null ? d.o : 100 + ruleList.length,
       };
       rules[id] = r;
       ruleList.push(r);
+    });
+  }
+
+  // PL.reasons({ 'GEN:nie-ma': ['nie ma: it isn’t there', 'none', ['NOM:subject', …]], … })
+  //   why = the reason for the ending, eg = its gloss (or the prepositions that trigger it),
+  //   not = rules whose reasons are tempting wrong answers
+  function reasons(map) {
+    Object.entries(map).forEach(([id, [why, eg, not]]) => {
+      if (!rules[id]) { warn(`reasons: unknown rule "${id}"`); return; }
+      Object.assign(rules[id], { why: why || null, eg: eg || '', not: not || [] });
     });
   }
 
@@ -397,6 +409,26 @@ const PL = (() => {
     return key;
   }
 
+  // What a verb form says, in plain words: "I did it (a woman speaking)".
+  const DOER = { '1sg': 'I', '2sg': 'you', '3sg': 'he or she', '1pl': 'we', '2pl': 'you all', '3pl': 'they' };
+  const DOING = { '1sg': 'I’m doing it', '2sg': 'you’re doing it', '3sg': 'he or she is doing it', '1pl': 'we’re doing it', '2pl': 'you’re all doing it', '3pl': 'they’re doing it' };
+  const WILL_DO = { '1sg': 'I’ll do it', '2sg': 'you’ll do it', '3sg': 'he or she will do it', '1pl': 'we’ll do it', '2pl': 'you’ll all do it', '3pl': 'they’ll do it' };
+  const SPEAKER = {
+    '1sg.m': '(a man speaking)', '1sg.f': '(a woman speaking)', '2sg.m': '(said to a man)', '2sg.f': '(said to a woman)',
+    '1pl.v': '(a man among us)', '1pl.p': '(women only)', '2pl.v': '(a man among you)', '2pl.p': '(women only)',
+    '3pl.v': '(a man among them)', '3pl.p': '(no man among them)',
+  };
+  function formSense(L, key) {
+    const other = { inf: 'to do it', vn: 'the doing of it, as a thing', pa: 'the one doing it', pp: 'the one it was done to', ap: 'while doing it' }[key];
+    if (other) return other;
+    const [t, p, g] = key.split('.');
+    if (t === 'imp') return { '2sg': 'do it!', '1pl': 'let’s do it!', '2pl': 'do it, all of you!' }[p];
+    if (t === 'fut' || (t === 'pres' && L.asp === 'pf')) return WILL_DO[p];
+    if (t === 'pres') return DOING[p];
+    const who = p === '3sg' ? { m: 'he', f: 'she', n: 'it' }[g] : DOER[p];
+    return `${who} ${t === 'cond' ? 'would do it' : 'did it'}${SPEAKER[`${p}.${g}`] ? ` ${SPEAKER[`${p}.${g}`]}` : ''}`;
+  }
+
   return {
     // vocabulary
     CASES, CASE_NAME, CASE_PL, CASE_Q, PERSONS, PERSON_EN, PERSON_PL, GENDER_EN, ADJ_SLOTS, ADJ_SLOT_EN,
@@ -406,10 +438,10 @@ const PL = (() => {
     RAW_ITEMS: rawItems, NESTS: nests, PHRASES: phrases, AFFIX: affix, WARNINGS: warnings,
     warn, pendingDerived, resolveDerived,
     // registration API (used by data/*.js)
-    module, groups: groupList, rules: ruleSet, noun, pronoun, adj, verb, pattern, items, nest,
+    module, groups: groupList, rules: ruleSet, reasons, noun, pronoun, adj, verb, pattern, items, nest,
     phrases: phraseList, affixes,
     // helpers
-    norm, stripDiacritics, hash, esc, md, formLabel, adjForms, verbForms,
+    norm, stripDiacritics, hash, esc, md, formLabel, formSense, adjForms, verbForms,
   };
 })();
 

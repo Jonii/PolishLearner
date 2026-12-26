@@ -1,0 +1,456 @@
+/* ═══════════════════════════════════════════════════════════════
+   morph.js — Takes Polish words apart
+
+     PL.parts('przepisywałabym', { lemma: 'przepisywać', key: 'cond.1sg.f' })
+       → prze|pis|ywa|ł|a|by|m
+         through · write · keep …ing · past · she · would · I
+
+   Every part is { t: text, r: role, g: gloss }. The texts always add
+   back up to the word (tests check this for the whole lexicon).
+   Roles:  pfx prefix · root · sfx word-building suffix ·
+           link joining vowel · end inflection (person, case, tense)
+
+   Endings follow the pattern tables: a softening "i" belongs to the
+   stem (kobieci-e, roki-em, mówi-ę), not to the ending.
+
+   Depends on: PL (core.js); uses PL.keysOf / NEST / MEMBER at run
+   time, i.e. after PL.compile().
+   Adds to PL: parts(), wordParts(), segParts(), gloss1(), stampOf(), PREFIX_FAMILY
+   ═══════════════════════════════════════════════════════════════ */
+
+(() => {
+  'use strict';
+
+  const bare = w => w.replace(/ się$/, '');
+
+  /* ── Comparing stems ──
+     Used to choose between possible cuts: the stem that looks most like the dictionary stem wins. */
+
+  function distance(a, b) {
+    a = a.toLowerCase(); b = b.toLowerCase();
+    let row = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const next = [i];
+      for (let j = 1; j <= b.length; j++) {
+        const same = a[i - 1] === b[j - 1] ? 0 : PL.stripDiacritics(a[i - 1]) === PL.stripDiacritics(b[j - 1]) ? 0.4 : 1;
+        next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + same);
+      }
+      row = next;
+    }
+    return row[b.length];
+  }
+
+  // Cut `form` into [stem, ending]: of the endings that fit, the one leaving the stem closest to `ref`.
+  // `noZero`: how much to hold against "no ending" (plural forms nearly always have one).
+  function cut(form, endings, ref, noZero = 0) {
+    let best = null;
+    endings.forEach(e => {
+      if (!form.endsWith(e) || form.length <= e.length) return;
+      const stem = form.slice(0, form.length - e.length);
+      const cost = distance(stem, ref) - e.length * 0.01 + (e ? 0 : noZero);   // on a tie, the longer ending
+      if (!best || cost < best.cost) best = { cost, stem, end: e };
+    });
+    return best ? [best.stem, best.end] : [form, ''];
+  }
+
+  /* ── Nouns and adjectives ── */
+
+  const NOUN_END = {
+    'sg.NOM': ['', 'a', 'o', 'e', 'ę', 'i', 'y', 'um'],
+    'sg.GEN': ['a', 'u', 'y', 'i', 'ego', 'ej', 'um'],
+    'sg.DAT': ['owi', 'u', 'e', 'y', 'i', 'emu', 'ej', 'um'],
+    'sg.ACC': ['', 'a', 'ę', 'ą', 'o', 'e', 'i', 'y', 'ego', 'um'],
+    'sg.INS': ['em', 'ą', 'ym', 'im', 'um'],
+    'sg.LOC': ['e', 'u', 'y', 'i', 'ym', 'im', 'ej', 'um'],
+    'sg.VOC': ['', 'e', 'u', 'o', 'y', 'i', 'a', 'ę', 'um'],
+    'pl.NOM': ['y', 'i', 'e', 'owie', 'a'],
+    'pl.GEN': ['', 'ów', 'y', 'i', 'ych', 'ich', 'u'],
+    'pl.DAT': ['om', 'ym', 'im'],
+    'pl.ACC': ['', 'y', 'i', 'e', 'a', 'ów', 'ych', 'ich', 'u'],
+    'pl.INS': ['ami', 'mi', 'ymi', 'imi', 'oma', 'yma'],
+    'pl.LOC': ['ach', 'ech', 'ych', 'ich'],
+    'pl.VOC': ['y', 'i', 'e', 'owie', 'a'],
+  };
+  const ADJ_END = ['', 'y', 'i', 'a', 'e', 'ą', 'ę', 'ego', 'emu', 'ej', 'ym', 'im', 'ych', 'ich', 'ymi', 'imi'];
+
+  // The dictionary form without its ending: kaw(a), okn(o), dom, now(y).
+  function nounStem(lemma, g) {
+    if (/um$/.test(lemma)) return lemma.slice(0, -2);
+    if (g === 'n' || g === 'f' || /a$/.test(lemma)) return lemma.replace(/[aoeęiy]$/, '');
+    if (g === 'pt') return lemma.replace(/[yaei]$/, '');
+    return lemma;
+  }
+  const adjStem = lemma => lemma.replace(/[yi]$/, '');
+
+  /* ── Verbs ──
+     The vowel before the ending stays with the stem, so one small set of endings serves every
+     verb: czyta-m, czyta-sz, czyta, czyta-my, czyta-cie, czytaj-ą; mówi-ę, mówi-sz …
+     The past tense and "być" share another: czytał-a-m, czytał-a-ś; jeste-m, jeste-ś. */
+
+  const PRES_END = { '1sg': ['m', 'ę'], '2sg': ['sz', 'ś'], '3sg': [''], '1pl': ['śmy', 'my'], '2pl': ['ście', 'cie'], '3pl': ['ą'] };
+  const PAST_TAIL = {
+    '1sg.m': ['ł', 'e', 'm'], '2sg.m': ['ł', 'e', 'ś'], '3sg.m': ['ł'],
+    '1sg.f': ['ł', 'a', 'm'], '2sg.f': ['ł', 'a', 'ś'], '3sg.f': ['ł', 'a'], '3sg.n': ['ł', 'o'],
+    '1pl.v': ['l', 'i', 'śmy'], '2pl.v': ['l', 'i', 'ście'], '3pl.v': ['l', 'i'],
+    '1pl.p': ['ł', 'y', 'śmy'], '2pl.p': ['ł', 'y', 'ście'], '3pl.p': ['ł', 'y'],
+  };
+  const COND_TAIL = {
+    '1sg.m': ['ł', 'by', 'm'], '2sg.m': ['ł', 'by', 'ś'], '3sg.m': ['ł', 'by'],
+    '1sg.f': ['ł', 'a', 'by', 'm'], '2sg.f': ['ł', 'a', 'by', 'ś'], '3sg.f': ['ł', 'a', 'by'], '3sg.n': ['ł', 'o', 'by'],
+    '1pl.v': ['l', 'i', 'by', 'śmy'], '2pl.v': ['l', 'i', 'by', 'ście'], '3pl.v': ['l', 'i', 'by'],
+    '1pl.p': ['ł', 'y', 'by', 'śmy'], '2pl.p': ['ł', 'y', 'by', 'ście'], '3pl.p': ['ł', 'y', 'by'],
+  };
+  // "men": a group with at least one man in it
+  const TAIL_GLOSS = { m: 'I', ś: 'you', śmy: 'we', ście: 'you all', by: 'would', a: 'she', e: 'he', o: 'it', i: 'men', y: 'no men' };
+  const WHO = { '1sg': 'I', '2sg': 'you', '3sg': 'he, she', '1pl': 'we', '2pl': 'you all', '3pl': 'they' };
+  const WHO_WILL = { '1sg': 'I’ll', '2sg': 'you’ll', '3sg': 'he’ll, she’ll', '1pl': 'we’ll', '2pl': 'you’ll all', '3pl': 'they’ll' };
+
+  // Is this an "again and again" verb in -ywać / -iwać built on another verb (pisywać ← pisać)?
+  // Returns the root, or ''. Not pływać, bywać: there the -yw- is part of the root.
+  function ywRoot(lemma) {
+    const m = /^(.+?)(yw|iw)ać$/.exec(lemma);
+    if (!m) return '';
+    return ['ać', 'ić', 'yć', 'nąć', 'eć'].some(e => PL.LEX[m[1] + e]) ? m[1] : '';
+  }
+
+  // Split a verb stem into root + verb-making suffix: prac|owa, prac|uj, pis|ywa, pis|uje.
+  function stemParts(stem, plain, g) {
+    const yw = ywRoot(plain);
+    if (yw && stem.startsWith(yw) && /^(yw|iw|uj)/.test(stem.slice(yw.length))) {
+      return [{ t: yw, r: 'root', g }, { t: stem.slice(yw.length), r: 'sfx', g: 'keep …ing' }];
+    }
+    const ow = /^(.{2,})ować$/.exec(plain);
+    if (ow && stem.startsWith(ow[1]) && /^(owa|uj)/.test(stem.slice(ow[1].length))) {
+      return [{ t: ow[1], r: 'root', g }, { t: stem.slice(ow[1].length), r: 'sfx', g: '(verb)' }];
+    }
+    return [{ t: stem, r: 'root', g }];
+  }
+
+  /* ── Prefixes ── */
+
+  const PREFIXES = ['przed', 'przeciw', 'współ', 'prze', 'przy', 'roze', 'pode', 'nade', 'arcy', 'roz', 'pod', 'nad', 'ode', 'obe', 'wze', 'bez', 'pro', 'pra', 'wes', 'nie',
+    'wy', 'we', 'wz', 'ws', 'od', 'ob', 'do', 'za', 'ze', 'na', 'po', 'pó', 'w', 'z', 's', 'ś', 'o', 'u'];
+
+  // The family row of a word — or, for an imperfective partner, of its perfective twin.
+  let twins = null;
+  function memberOf(lemma) {
+    const w = bare(lemma);
+    const own = PL.MEMBER && (PL.MEMBER[w] || PL.MEMBER[`${w} się`]);
+    if (own) return own[0];
+    if (!twins && PL.MEMBER && Object.keys(PL.MEMBER).length) {
+      twins = {};
+      PL.NESTS.forEach(n => n.members.forEach(m => { if (m.ipf) twins[bare(m.ipf)] = twins[bare(m.ipf)] || m; }));
+    }
+    return (twins && twins[w]) || null;
+  }
+
+  // The prefixes of a verb, each with the shapes it can take: rozebrać → [['roze', 'roz']].
+  function prefixesOf(L) {
+    const mem = memberOf(L.lemma);
+    let list = null;
+    if (mem) list = mem.seg.split('|').filter(p => /^[^-].*-$/.test(p)).map(p => p.slice(0, -1));
+    else if (L.from) list = [L.from[0].split('/')[0]].concat(nestedPrefixes(L.from[1]));
+    else if (L.base) {
+      const p = PREFIXES.find(x => L.lemma.startsWith(x) && L.lemma.length > x.length + 1 && plausible(L.lemma.slice(x.length), L.base));
+      list = p ? [p] : [];
+    }
+    return (list || []).map(p => shapes(p));
+  }
+
+  function nestedPrefixes(lemma) {
+    const B = PL.LEX[lemma];
+    if (!B) return [];
+    const mem = PL.MEMBER && PL.MEMBER[lemma];
+    if (mem) return mem[0].seg.split('|').filter(p => /^[^-].*-$/.test(p)).map(p => p.slice(0, -1));
+    return B.from ? [B.from[0].split('/')[0]].concat(nestedPrefixes(B.from[1])) : [];
+  }
+
+  // The shapes of each prefix: we-, w- are one prefix, z-, s-, ś-, ze- another. The keys are the
+  // ids of the prefix rules and of the stamps.
+  const PREFIX_FAMILY = {
+    w: ['w', 'we'], wy: ['wy'], przy: ['przy'], od: ['od', 'ode'], do: ['do'], prze: ['prze'], z: ['z', 's', 'ś', 'ze'],
+    roz: ['roz', 'roze'], za: ['za'], po: ['po', 'pó'], pod: ['pod', 'pode'], nad: ['nad', 'nade'], na: ['na'],
+    wz: ['wz', 'ws', 'wze', 'wes'], o: ['o', 'ob', 'obe'], u: ['u'], przed: ['przed'],
+  };
+
+  // Which prefix is this shape? 'ode-' → 'od'. In wstać the w- is a worn-down wz-, as its rule says.
+  function stampOf(shape, rule) {
+    const p = shape.toLowerCase().replace(/-$/, '');
+    if (p === 'w' && rule === 'PFX:wz') return 'wz';
+    return Object.keys(PREFIX_FAMILY).find(k => PREFIX_FAMILY[k].includes(p)) || null;
+  }
+
+  const plausible = (rest, base) => rest === base || distance(rest, base) <= Math.max(2, base.length / 2);
+
+  function shapes(p) {
+    const alt = {
+      ze: ['ze', 'z', 's', 'ś'], z: ['ze', 'z', 's', 'ś'], s: ['ze', 's', 'z', 'ś'], ś: ['ze', 'ś', 's', 'z'],
+      we: ['we', 'w'], w: ['we', 'w'], ode: ['ode', 'od'], od: ['ode', 'od'], roze: ['roze', 'roz'], roz: ['roze', 'roz'],
+      pode: ['pode', 'pod'], pod: ['pode', 'pod'], nade: ['nade', 'nad'], nad: ['nade', 'nad'],
+      obe: ['obe', 'ob', 'o'], ob: ['obe', 'ob', 'o'], wze: ['wze', 'wz', 'ws', 'wes'], wz: ['wze', 'wz', 'ws', 'wes'], ws: ['wze', 'ws', 'wz'],
+      pó: ['pó', 'po'],
+    }[p];
+    // The dictionary's own shape first, then the longer ones.
+    return alt ? [p].concat(alt.filter(x => x !== p)) : [p];
+  }
+
+  // Take the prefixes off a form; returns { pre: ['prze'], rest }.
+  function peel(form, L) {
+    const pre = [];
+    let rest = form;
+    prefixesOf(L).forEach((opts, i, all) => {
+      // Prefer the shape that leaves a remainder resembling the base verb's.
+      const fits = opts.filter(p => rest.toLowerCase().startsWith(p) && rest.length > p.length + 1);
+      if (!fits.length) return;
+      let best = fits[0];
+      if (fits.length > 1 && i === all.length - 1) {
+        const known = p => (PL.FORM_INDEX && PL.FORM_INDEX[PL.norm(rest.slice(p.length))] ? 0 : 1);
+        best = fits.slice().sort((a, b) => known(a) - known(b) || b.length - a.length)[0];
+      }
+      pre.push(rest.slice(0, best.length));
+      rest = rest.slice(best.length);
+    });
+    return { pre, rest };
+  }
+
+  // The plain verb a prefixed one is built on: przepisywać → pisywać.
+  function plainVerb(L) {
+    let B = L;
+    for (let i = 0; i < 5 && B && B.base && PL.LEX[B.base]; i++) B = PL.LEX[B.base];
+    return B;
+  }
+
+  /* ── Glosses ── */
+
+  // The first, shortest meaning: 'to put, lay (pf.)' → 'put'; 'house, home' → 'house'.
+  function gloss1(m) {
+    if (!m) return '';
+    const first = m.replace(/\s[—–]\s.*$/, '').replace(/\([^)]*\)/g, ' ').split(/[;,]/).map(x => x.trim()).filter(Boolean)[0] || '';
+    return first.replace(/^to /, '').replace(/\s+/g, ' ').trim();
+  }
+
+  const CASE_GLOSS = { NOM: '', GEN: 'of', DAT: 'to', ACC: 'object', INS: 'with', LOC: 'place', VOC: 'hey!' };
+  const SLOT_GLOSS = { m: 'masc.', f: 'fem.', n: 'neut.', v: 'men', p: 'plural' };
+
+  function caseGloss(L, key, ctx) {
+    const [num, cs] = L.pos === 'pron' ? ['', key] : key.split('.');
+    const g = ctx.eg || CASE_GLOSS[cs] || '';
+    if (L.pos === 'adj') return [SLOT_GLOSS[num], g].filter(Boolean).join(', ');
+    if (num === 'pl') return g ? `${g}, plural` : 'plural';
+    return g;
+  }
+
+  // jemu is "to him", not "he".
+  const OBJECT = { ja: 'me', on: 'him', ona: 'her', my: 'us', oni: 'them', one: 'them', kto: 'whom' };
+  function pronounGloss(L, key) {
+    const g = key === 'NOM' ? gloss1(L.m) : OBJECT[L.lemma] || gloss1(L.m);
+    return { DAT: `to ${g}`, INS: `with ${g}`, LOC: `about ${g}` }[key] || g;
+  }
+
+  /* ── Family words (from their segmentation) ── */
+
+  const SOFT = { ć: 'c', ś: 's', ń: 'n', ź: 'z' };
+
+  // 'czyść|-ić' → parts with the real spelling (czyśc + ić). Role of the last piece of a verb: "to".
+  function segParts(seg, nest, mem) {
+    const raw = seg.split('|');
+    const own = mem && mem.gl ? mem.gl : null;
+    const list = raw.map((p, i) => {
+      let r = 'root', t = p.trim();
+      if (t.length > 2 && t.startsWith('-') && t.endsWith('-')) { r = 'link'; t = t.slice(1, -1); }
+      else if (t.endsWith('-')) { r = 'pfx'; t = t.slice(0, -1); }
+      else if (t.startsWith('-')) { r = 'sfx'; t = t.slice(1); }
+      const id = p.trim();
+      let g = own ? (own[i] || '') : '';
+      if (!own) {
+        if (r === 'root') g = (nest && nest.roots && nest.roots[id]) || (nest && nest.root.replace(/-/g, '') === id ? gloss1(nest.gloss) : '') || PL.AFFIX[id] || '';
+        else g = PL.AFFIX[id] || '';
+      }
+      if (r === 'sfx' && /^[aoeęyi]$/.test(t) && !(mem && mem.pos === 'adv')) { r = 'end'; if (!own) g = ''; }
+      if (raw[i + 1] && /^-?i/.test(raw[i + 1]) && SOFT[t.slice(-1)]) t = t.slice(0, -1) + SOFT[t.slice(-1)];
+      return { t, r, g };
+    }).filter(p => p.t && p.t !== 'się');
+    const last = list[list.length - 1];
+    // Verbs: -ć is the ending, the vowel before it belongs to the stem (pod|pisa|ć, prze|pis|ywa|ć).
+    if (mem && mem.pos === 'v' && /[ćc]$/.test(last.t) && (last.t.length > 1 || last.r === 'sfx')) {
+      const v = last.t.slice(0, -1), c = last.t.slice(-1);
+      if (last.r === 'sfx' && v.length <= 2 && list.length > 1) { list.pop(); list[list.length - 1].t += v; }
+      else if (v) last.t = v;
+      list.push({ t: c, r: 'end', g: 'to' });
+      return list;
+    }
+    // Nouns and adjectives: the last vowel is the ending (kaw|iarni|a, dom|ow|y).
+    if (mem && (mem.pos === 'n' || mem.pos === 'adj') && last.r === 'sfx' && last.t.length > 1 && /[aoeęyi]$/.test(last.t)) {
+      const v = last.t.slice(-1);
+      last.t = last.t.slice(0, -1);
+      if (last.t === 'i' && list.length > 1) { list.pop(); list[list.length - 1].t += 'i'; }   // Kasi|a, not Kas|i|a
+      list.push({ t: v, r: 'end', g: '' });
+    }
+    return list;
+  }
+
+  /* ── The main entry ── */
+
+  // ctx: { lemma, key, nest, member, eg (what the case ending means in this sentence) }
+  function parts(form, ctx = {}) {
+    if (/ się$/i.test(form)) return parts(form.slice(0, -4), ctx).concat({ t: form.slice(-4), r: 'root', g: '' });
+    const L = ctx.lemma ? PL.LEX[bare(ctx.lemma)] || PL.LEX[ctx.lemma] : null;
+    const nest = ctx.nest != null ? PL.NEST[ctx.nest] : null;
+    let mem = nest && ctx.member != null ? nest.members[ctx.member] : null;
+    if (!mem && ctx.lemma) mem = memberOf(ctx.lemma);
+    const home = nest || (mem && PL.NEST[mem.nest]) || null;
+    let out = null;
+
+    if (mem && PL.norm(bare(mem.w)) === PL.norm(form)) out = recase(segParts(mem.seg, home, mem), form);
+    else if (L && L.forms) {
+      const key = ctx.key || (PL.keysOf(L.lemma, form)[0] || null);
+      if (key) {
+        if (L.pos === 'verb') out = verbParts(L, key, form, home, mem);
+        else if (L.pos === 'noun' || L.pos === 'adj') out = nominalParts(L, key, form, home, mem, ctx);
+        else out = [{ t: form, r: 'root', g: pronounGloss(L, key) }];
+      }
+    }
+    if (!out && mem) out = memberForm(form, mem, home, ctx);
+    if (!out) out = [{ t: form, r: 'root', g: L ? gloss1(L.m) : '' }];
+    return check(out, form);
+  }
+
+  // Whatever happens above, the pieces must add up to the word.
+  function check(out, form) {
+    return out.map(p => p.t).join('') === form ? out : [{ t: form, r: 'root', g: (out.find(p => p.r === 'root') || {}).g || '' }];
+  }
+
+  // Give the pieces the capital letters of the form as written.
+  function recase(ps, form) {
+    let i = 0;
+    return ps.map(p => { const t = form.slice(i, i + p.t.length); i += p.t.length; return PL.norm(t) === PL.norm(p.t) ? { ...p, t } : p; });
+  }
+
+  function nominalParts(L, key, form, home, mem, ctx) {
+    const ends = L.pos === 'noun' ? NOUN_END[key] || [''] : ADJ_END;
+    let ref = L.pos === 'noun' ? nounStem(L.lemma, L.g) : adjStem(L.lemma);
+    // człowiek / ludzie, rok / lata: compare plural forms with the plural stem
+    if (L.pos === 'noun' && key.startsWith('pl.') && L.forms['pl.NOM']) {
+      const pl = L.forms['pl.NOM'][0];
+      if (pl.slice(0, 2).toLowerCase() !== L.lemma.slice(0, 2).toLowerCase()) ref = pl.replace(/(owie|[yiea])$/, '');
+    }
+    const [stem, end] = cut(form, ends, ref, key.startsWith('pl.') ? 1.5 : 0);
+    const out = mem ? overlay(stem, mem, home) : [{ t: stem, r: 'root', g: gloss1(L.m) }];
+    const g = caseGloss(L, key, ctx);
+    if (end || (g && key === 'pl.GEN')) out.push({ t: end, r: 'end', g });
+    else if (g && key !== 'sg.NOM') out.push({ t: '', r: 'end', g });
+    return out;
+  }
+
+  // Lay a family word's segmentation over an inflected stem: 'przedszkol' + przed-|szkol|-e.
+  function overlay(stem, mem, home) {
+    const ps = segParts(mem.seg, home, mem);
+    const out = [];
+    let i = 0;
+    for (let k = 0; k < ps.length && i < stem.length; k++) {
+      const last = k === ps.length - 1 || i + ps[k].t.length >= stem.length;
+      const t = last ? stem.slice(i) : stem.slice(i, i + ps[k].t.length);
+      if (ps[k].r === 'end' && out.length) { out[out.length - 1].t += t; i += t.length; continue; }
+      out.push({ ...ps[k], t });
+      i += t.length;
+    }
+    if (i < stem.length) out[out.length - 1].t += stem.slice(i);
+    return out;
+  }
+
+  // An inflected family word that has no table of its own (przedszkola, przeciwbólową).
+  function memberForm(form, mem, home, ctx) {
+    const w = bare(mem.w);
+    const isAdj = mem.pos === 'adj';
+    const ends = isAdj ? ADJ_END : [...new Set(Object.values(NOUN_END).flat())];
+    const ref = isAdj ? adjStem(w) : nounStem(w, /[aoeęi]$/.test(w) ? 'n' : 'm');
+    const [stem, end] = cut(form, ends, ref);
+    const out = overlay(stem, mem, home);
+    if (end) out.push({ t: end, r: 'end', g: ctx.eg || '' });
+    return out;
+  }
+
+  function verbParts(L, key, form, home, mem) {
+    const { pre, rest } = peel(form, L);
+    const B = pre.length ? plainVerb(L) : L;
+    const plain = pre.length ? stripKnown(B) : bare(B.lemma);
+    const g = rootGloss(L, B, home, mem);
+    const [t, person] = key.split('.');
+    const out = pre.map((p, i) => ({ t: p, r: 'pfx', g: prefixGloss(p, mem, i) }));
+    const stem = x => out.push(...stemParts(x, plain, g));
+    const end = (x, eg) => out.push({ t: x, r: 'end', g: eg });
+    const ends = x => rest.endsWith(x) && rest.length > x.length;
+
+    if (t === 'past' || t === 'cond') {
+      const who = key.slice(5), tail = (t === 'past' ? PAST_TAIL : COND_TAIL)[who] || [];
+      if (!tail.length || !ends(tail.join(''))) { stem(rest); return out; }
+      stem(rest.slice(0, rest.length - tail.join('').length));
+      tail.forEach((x, i) => {
+        const alone = i === tail.length - 1 && person[0] === '3';      // no person ending: he / they
+        if (i === 0) end(x, tail.length === 1 ? 'past: he' : 'past');
+        else if (x === 'by') end(x, who === '3sg.m' ? 'he would' : who.startsWith('3pl') ? 'they would' : 'would');
+        else end(x, alone && who === '3pl.v' ? 'they (men)' : alone && who === '3pl.p' ? 'they (no men)' : TAIL_GLOSS[x]);
+      });
+      return out;
+    }
+    if (t === 'pres' || t === 'fut') {
+      const x = PRES_END[person].find(e => ends(e)) || '';
+      stem(x ? rest.slice(0, -x.length) : rest);
+      end(x, (L.asp === 'pf' || t === 'fut' ? WHO_WILL : WHO)[person]);
+      return out;
+    }
+    if (t === 'imp') {
+      const x = person === '1pl' ? 'my' : person === '2pl' ? 'cie' : '';
+      stem(x && ends(x) ? rest.slice(0, -x.length) : rest);
+      end(x, { '1pl': 'let’s', '2pl': 'you all!', '2sg': 'you!' }[person]);
+      return out;
+    }
+    if (t === 'inf') { stem(rest.slice(0, -1)); end(rest.slice(-1), 'to'); return out; }
+    // verbal noun and participles: czyta|ni|e, zrobi|on|y, czytaj|ąc|y, czytaj|ąc
+    const [re, sg] = {
+      vn: [/(?:(en|n)(i)|(c)(i))(e)$/, '…-ing'], pp: [/(on|n|t)(y)$/, '…-ed'], pa: [/(ąc)(y)$/, '…-ing'], ap: [/(ąc)$/, 'while …-ing'],
+    }[t] || [];
+    const m = re && re.exec(rest);
+    if (!m || m[0].length >= rest.length) { stem(rest); return out; }
+    stem(rest.slice(0, rest.length - m[0].length));
+    const v = /[ey]$/.test(m[0]) ? m[0].slice(-1) : '';
+    out.push({ t: v ? m[0].slice(0, -1) : m[0], r: 'sfx', g: sg });
+    if (v) end(v, '');
+    return out;
+  }
+
+  // Base verbs can carry a prefix of their own (powiedzieć, prowadzić): drop it, it was peeled already.
+  function stripKnown(B) {
+    let w = bare(B.lemma);
+    prefixesOf(B).forEach(opts => { const p = opts.find(x => w.startsWith(x)); if (p) w = w.slice(p.length); });
+    return w;
+  }
+
+  function prefixGloss(p, mem, i) {
+    if (mem && mem.gl) {
+      const k = mem.seg.split('|').map((x, j) => [x, j]).filter(([x]) => /^[^-].*-$/.test(x))[i];
+      if (k) return mem.gl[k[1]] || '';
+    }
+    return PL.AFFIX[`${p.toLowerCase()}-`] || '';
+  }
+
+  function rootGloss(L, B, home, mem) {
+    if (mem) {
+      const root = mem.seg.split('|').findIndex(p => !p.startsWith('-') && !p.endsWith('-'));
+      if (root >= 0) {
+        if (mem.gl && mem.gl[root]) return mem.gl[root];
+        const id = mem.seg.split('|')[root];
+        if (home && home.roots && home.roots[id]) return home.roots[id];
+        if (home && home.root.replace(/-/g, '') === id) return gloss1(home.gloss);
+      }
+    }
+    return gloss1(B.m);
+  }
+
+  // A family word in its dictionary form.
+  function wordParts(mem) {
+    return segParts(mem.seg, PL.NEST[mem.nest], mem);
+  }
+
+  Object.assign(PL, { parts, wordParts, segParts, gloss1, stampOf, wordDistance: distance, PREFIX_FAMILY, PREFIX_SHAPES: PREFIXES });
+})();

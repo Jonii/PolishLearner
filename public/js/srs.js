@@ -1,18 +1,25 @@
 /* ═══════════════════════════════════════════════════════════════
    srs.js — Scheduler and progress (pure logic, no DOM)
 
-   Progress is tracked per RULE (e.g. "GEN after negation",
-   "prefix wy- = out"), never per sentence: sentences are just
-   fresh examples of a rule. Spacing is measured in cards answered
-   ("positions"), so it suits grinding sessions of any length.
+   Progress is tracked per RULE ("GEN after negation", "wy- = out"),
+   never per sentence: sentences are fresh examples of a rule.
+
+   A rule comes due in two ways, whichever happens first:
+     - by cards: after a growing number of other cards, so a long
+       session keeps mixing things;
+     - by days: after a growing number of days, so a break of a week
+       or a season is noticed.
+
+   Levels: new → learning → familiar (3 clean answers in a row)
+           → mastered (6 in a row, on at least 3 different days).
+   One sitting can make a rule familiar, never mastered.
 
    Choosing the next card:
-     1. pick a rule — due reviews first, plus a steady trickle of
-        new rules (balanced across sections) while only a limited
-        number of rules are still "learning"; frequent rules and
-        rules you keep missing come up more often
-     2. pick an item of that rule — least seen first, mixing
-        recognition (multiple choice) and production (typing)
+     1. something you missed a few cards ago, if it is time for it
+     2. otherwise a rule: due ones first, plus a trickle of new ones
+        while not too many are still being learned
+     3. then an exercise for that rule: least seen first; recognising
+        while the rule is young, producing once it is known
 
    Depends on: PL (core.js + compile.js)
    Exports: SRS (IIFE module)
@@ -21,52 +28,89 @@
 const SRS = (() => {
   'use strict';
 
-  const KEY = 'polski_v4';
+  const KEY = 'polski_v5';
+  const OLD_KEY = 'polski_v4';
+  const DAY = 86400000;
   const FAMILIAR = 3;
   const MASTERED = 6;
-  const NEW_RATE = {
-    fewer: { learning: 5, p: 0.2 },
-    normal: { learning: 10, p: 0.35 },
-    more: { learning: 20, p: 0.55 },
+  const MASTER_DAYS = 3;
+  // Days a rule can rest, by streak: 0, 1, 2, 3 …
+  const REST = [0.5, 1, 1, 2, 4, 8, 16, 30, 60];
+  // learning: how many rules may be "learning" at once; p: chance of a new rule while others wait
+  const PACE = {
+    gentle: { learning: 5, p: 0.2 },
+    steady: { learning: 10, p: 0.35 },
+    brisk: { learning: 20, p: 0.55 },
   };
-  const RESULT_LABEL = { clean: 'correct', hint: 'with hints', choice: 'with options', wrong: 'missed' };
+  const REDO_AFTER = 6;      // cards until a missed exercise comes back
 
   let st = null;
   let storageOk = true;
+  let clock = () => Date.now();
 
   /* ── State ── */
 
   function fresh() {
     return {
-      v: 4,
-      pos: 0,
-      skills: {},
-      items: {},
-      off: { modules: {}, groups: {} },
-      focus: null,
-      newRate: 'normal',
-      stats: { total: 0, ok: 0, day: '', dayN: 0, dayOk: 0, run: 0, best: 0 },
+      v: 5,
+      pos: 0,                // cards answered so far
+      skills: {},            // rule id → { n, ok, bad, st, ease, ivl, due, t, days, day }
+      items: {},             // exercise id → { n, bad, last }
+      redo: [],              // missed exercises waiting to return: { id, at }
+      flags: {},             // exercises the learner doubts: { id: when }
+      off: {},               // sections left out of mixed practice: { module id: true }
+      scope: null,           // what is being practised: null (everything) or { kind, id }
+      prefs: { pace: 'steady', finnish: true, table: false },
+      stats: { total: 0, ok: 0, day: '', dayN: 0, dayOk: 0, days: 0 },
       lastRule: null,
       lastLemma: null,
       recent: [],
     };
   }
 
+  // The learner's own calendar day, not UTC: 1 a.m. in Helsinki is already tomorrow.
+  function dayKey(ms) {
+    const d = new Date(ms);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  // Progress saved by the previous version (no dates, sections and drilling stored differently).
+  function fromV4(old) {
+    const s = fresh();
+    const now = clock();
+    s.pos = old.pos || 0;
+    Object.entries(old.skills || {}).forEach(([id, k]) => {
+      if (k.n) s.skills[id] = { n: k.n, ok: k.ok, bad: k.bad, st: k.st, ease: k.ease, ivl: k.ivl, due: k.due, t: now, days: 1, day: dayKey(now) };
+    });
+    Object.entries(old.items || {}).forEach(([id, k]) => { s.items[id] = { n: k.n, bad: k.bad, last: k.last }; });
+    Object.entries((old.off && old.off.modules) || {}).forEach(([id, off]) => { if (off) s.off[id] = true; });
+    s.prefs.pace = { fewer: 'gentle', normal: 'steady', more: 'brisk' }[old.newRate] || 'steady';
+    s.stats = Object.assign(s.stats, { total: (old.stats || {}).total || 0, ok: (old.stats || {}).ok || 0 });
+    return s;
+  }
+
+  function adopt(data) {
+    if (data && data.v === 4 && data.skills) data = fromV4(data);
+    if (!data || data.v !== 5 || typeof data.skills !== 'object') throw new Error('this is not a Polski progress file');
+    const base = fresh();
+    st = Object.assign(base, data, {
+      prefs: Object.assign(base.prefs, data.prefs), stats: Object.assign(base.stats, data.stats),
+      off: Object.assign({}, data.off), flags: Object.assign({}, data.flags), redo: (data.redo || []).filter(r => PL.ITEM[r.id]),
+    });
+    delete st.exported;
+    if (!PACE[st.prefs.pace]) st.prefs.pace = 'steady';
+    if (st.scope && !rulesIn(st.scope).length) st.scope = null;
+  }
+
   function load() {
     st = fresh();
     try {
-      const raw = localStorage.getItem(KEY);
-      if (raw) {
-        const saved = JSON.parse(raw);
-        if (saved && saved.v === 4) st = Object.assign(fresh(), saved);
-      }
+      const raw = localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY);
+      if (raw) adopt(JSON.parse(raw));
     } catch (e) {
-      storageOk = false;
+      if (e instanceof SyntaxError || /not a Polski/.test(e.message)) st = fresh();
+      else storageOk = false;
     }
-    st.off = Object.assign({ modules: {}, groups: {} }, st.off);
-    st.stats = Object.assign(fresh().stats, st.stats);
-    if (!NEW_RATE[st.newRate]) st.newRate = 'normal';
-    if (st.focus && !st.focus.rules.some(id => PL.RULES[id])) st.focus = null;
     return st;
   }
 
@@ -79,48 +123,58 @@ const SRS = (() => {
     }
   }
 
-  function skill(id) {
-    return st.skills[id] || (st.skills[id] = { n: 0, ok: 0, bad: 0, st: 0, ease: 2.3, ivl: 0, due: 0, last: -1 });
-  }
-
-  function peek(id) { return st.skills[id] || null; }
+  const skill = id => st.skills[id] || null;
+  const met = id => !!(st.skills[id] && st.skills[id].n);
 
   function level(id) {
     const s = st.skills[id];
     if (!s || !s.n) return 0;
-    if (s.st >= MASTERED) return 3;
-    if (s.st >= FAMILIAR) return 2;
-    return 1;
+    if (s.st >= MASTERED && s.days >= MASTER_DAYS) return 3;
+    return s.st >= FAMILIAR ? 2 : 1;
   }
 
-  /* ── Which rules are in play ── */
+  /* ── Coming due ── */
 
-  function isRuleOn(r) {
-    if (!r.count) return false;
-    if (st.focus) return st.focus.rules.includes(r.id);
-    return !st.off.modules[r.module] && !st.off.groups[r.group];
+  const rest = s => REST[Math.min(Math.max(0, Math.floor(s.st)), REST.length - 1)] * DAY;
+
+  function isDue(id) {
+    const s = st.skills[id];
+    return !!s && s.n > 0 && (s.due <= st.pos || clock() - s.t >= rest(s));
   }
 
-  function activeRules() {
-    return PL.RULE_LIST.filter(isRuleOn);
+  // How far past due, on a scale of 0 (just now) to about 6 (long ago).
+  function lateness(id) {
+    const s = st.skills[id];
+    const cards = Math.max(0, Math.min(st.pos - s.due, 40)) / 7;
+    const days = Math.max(0, Math.min((clock() - s.t) / rest(s) - 1, 6));
+    return Math.max(cards, days);
   }
 
-  function setModule(id, on) {
-    st.off.modules[id] = !on;
-    if (!on && !activeRules().length) st.off.modules[id] = false;   // never switch everything off
-    save();
+  /* ── What is being practised ── */
+
+  function rulesIn(scope) {
+    const all = PL.RULE_LIST.filter(r => r.count);
+    if (!scope) return all.filter(r => !st.off[r.module]);
+    if (scope.kind === 'module') return all.filter(r => r.module === scope.id);
+    if (scope.kind === 'group') return all.filter(r => r.group === scope.id);
+    return all.filter(r => r.id === scope.id);
   }
 
-  function setGroup(id, on) {
-    st.off.groups[id] = !on;
-    if (!on && !activeRules().length) st.off.groups[id] = false;
-    save();
-  }
+  const activeRules = () => rulesIn(st.scope);
 
-  function setFocus(ruleIds, label) {
-    st.focus = ruleIds && ruleIds.length ? { rules: ruleIds, label } : null;
+  function setScope(kind, id) {
+    st.scope = kind && kind !== 'all' ? { kind, id } : null;
+    if (st.scope && !rulesIn(st.scope).length) st.scope = null;
     st.lastRule = null;
     save();
+  }
+
+  // Leave a section out of mixed practice (or bring it back). The last one always stays.
+  function setModule(id, on) {
+    if (on) delete st.off[id]; else st.off[id] = true;
+    if (!rulesIn(null).length) delete st.off[id];
+    save();
+    return !st.off[id];
   }
 
   /* ── Picking ── */
@@ -137,180 +191,191 @@ const SRS = (() => {
     return list[list.length - 1];
   }
 
-  function pickFresh(freshRules) {
-    // Balance sections: favour the module where the smallest share of rules has been started.
+  function pickFresh(rules) {
+    // Balance sections: favour the one where the smallest share of rules has been met.
     const byMod = {};
-    freshRules.forEach(r => { (byMod[r.module] = byMod[r.module] || []).push(r); });
-    const mods = Object.keys(byMod);
-    const mod = weighted(mods, m => {
+    rules.forEach(r => { (byMod[r.module] = byMod[r.module] || []).push(r); });
+    const mod = weighted(Object.keys(byMod), m => {
       const all = PL.RULE_LIST.filter(r => r.module === m && r.count);
-      const started = all.filter(r => skill(r.id).n).length;
-      return 1.15 - started / all.length;
+      return 1.15 - all.filter(r => met(r.id)).length / all.length;
     });
-    // Within a module: roughly in teaching order, but not strictly — any of the next few.
-    const pool = byMod[mod].slice().sort((a, b) => a.ord - b.ord).slice(0, 3);
-    return weighted(pool, r => r.f);
+    // Roughly in teaching order, but not strictly: any of the next few.
+    return weighted(byMod[mod].slice().sort((a, b) => a.ord - b.ord).slice(0, 3), r => r.f);
   }
+
+  const weakness = r => { const s = st.skills[r.id]; return 1 + 2 * s.bad / (s.n + 2); };
+  const common = r => 0.55 + 0.15 * r.f;
 
   function pickRule() {
     const act = activeRules();
-    if (!act.length) return null;
-    if (act.length === 1) return act[0];
-    const pos = st.pos;
-    const seen = act.filter(r => skill(r.id).n);
-    const freshRules = act.filter(r => !skill(r.id).n);
+    if (act.length < 2) return act[0] || null;
+    const seen = act.filter(r => met(r.id));
+    const unseen = act.filter(r => !met(r.id));
     const notLast = r => r.id !== st.lastRule;
     const learning = seen.filter(r => level(r.id) < 2).length;
-    const due = seen.filter(r => skill(r.id).due <= pos && notLast(r));
-    const cfg = NEW_RATE[st.newRate];
+    const due = seen.filter(r => isDue(r.id) && notLast(r));
+    const pace = PACE[st.prefs.pace];
 
-    const wantNew = freshRules.length && learning < cfg.learning && (!due.length || Math.random() < cfg.p);
-    if (wantNew) return pickFresh(freshRules);
-    if (due.length) {
-      return weighted(due, r => {
-        const s = skill(r.id);
-        const overdue = Math.min(pos - s.due, 40);
-        const weak = 1 + 2 * s.bad / (s.n + 2);
-        return (1 + overdue / 6) * weak * (0.55 + 0.15 * r.f);
-      });
-    }
-    if (freshRules.length && learning < cfg.learning * 1.5) return pickFresh(freshRules);
-    // Nothing due: take one of the soonest-due rules, favouring weak ones.
-    const pool = seen.filter(notLast).sort((a, b) => skill(a.id).due - skill(b.id).due).slice(0, 6);
-    if (!pool.length) return freshRules.length ? pickFresh(freshRules) : act[0];
-    return weighted(pool, r => {
-      const s = skill(r.id);
-      return (1 + 2 * s.bad / (s.n + 2)) * (0.55 + 0.15 * r.f);
-    });
+    if (unseen.length && learning < pace.learning && (!due.length || Math.random() < pace.p)) return pickFresh(unseen);
+    if (due.length) return weighted(due, r => (1 + lateness(r.id)) * weakness(r) * common(r));
+    if (unseen.length && learning < pace.learning * 1.5) return pickFresh(unseen);
+    // Nothing is due: one of the soonest, favouring weak ones.
+    const soon = seen.filter(notLast).sort((a, b) => st.skills[a.id].due - st.skills[b.id].due).slice(0, 6);
+    if (!soon.length) return unseen.length ? pickFresh(unseen) : act[0];
+    return weighted(soon, r => weakness(r) * common(r));
   }
 
   function pickItem(rule) {
     const list = PL.BY_RULE[rule.id] || [];
     if (!list.length) return null;
-    const lvl = level(rule.id);
-    const recentIds = new Set(st.recent);
+    const isNew = !met(rule.id);
+    const young = level(rule.id) <= 1;
+    const recent = new Set(st.recent);
     return weighted(list, it => {
       const seen = st.items[it.id];
-      const n = seen ? seen.n : 0;
-      let w = 1 / (1 + 1.5 * n);
-      if (seen && seen.bad) w *= 1.3;                         // revisit sentences you missed
-      if (recentIds.has(it.id)) w *= 0.05;
+      let w = 1 / (1 + 1.5 * (seen ? seen.n : 0));
+      if (seen && seen.bad) w *= 1.3;
+      if (recent.has(it.id)) w *= 0.05;
       if (it.lemma && it.lemma === st.lastLemma) w *= 0.5;
-      if (it.recog) w *= lvl <= 1 ? 1.25 : 0.6;               // recognise first, produce later
-      else w *= lvl <= 1 ? 0.9 : 1.3;
-      if (it.type === 'identify' || it.type === 'lemma') w *= 0.7;
+      if (it.recog) w *= young ? 1.25 : 0.6;
+      else w *= young ? 0.9 : 1.3;
+      if (it.type === 'why' || it.type === 'sense' || it.type === 'lemma') w *= 0.6;
+      // A new rule introduces itself first, so these questions would answer themselves.
+      if (isNew && (it.type === 'why' || it.type === 'stamp')) w *= 0.0001;
       return w;
     });
   }
 
   function next() {
+    const on = new Set(activeRules().map(r => r.id));
+    const again = st.redo.find(r => r.at <= st.pos && PL.ITEM[r.id] && on.has(PL.ITEM[r.id].rule));
+    if (again) {
+      const item = PL.ITEM[again.id];
+      return { item, rule: PL.RULES[item.rule], level: level(item.rule), isNew: false, again: true };
+    }
     const rule = pickRule();
-    if (!rule) return null;
-    const item = pickItem(rule);
-    if (!item) return null;
-    return { rule, item, level: level(rule.id), isNew: !skill(rule.id).n };
+    const item = rule && pickItem(rule);
+    return item ? { item, rule, level: level(rule.id), isNew: !met(rule.id), again: false } : null;
   }
 
   /* ── Recording an answer ──
      result: 'clean'  — right first time, no hints
-             'hint'   — right, but after the rule or table hint
+             'hint'   — right, but after the rule or the table
              'choice' — right, but picked from options
-             'wrong'  — a wrong attempt, or revealed            */
+             'wrong'  — a wrong attempt, or the answer was shown  */
 
   function record(item, result) {
-    const s = skill(item.rule);
-    const pos = st.pos;
+    const now = clock(), today = dayKey(now), pos = st.pos;
+    const s = st.skills[item.rule] || (st.skills[item.rule] = { n: 0, ok: 0, bad: 0, st: 0, ease: 2.3, ivl: 0, due: 0, t: 0, days: 0, day: '' });
+    const before = level(item.rule);
     s.n++;
-    s.last = pos;
-    if (result === 'clean') {
-      s.ok++;
-      s.st += 1;
-      s.ease = Math.min(3, s.ease + 0.1);
-      s.ivl = s.ivl < 3 ? 4 : s.ivl * s.ease;
-    } else if (result === 'hint') {
-      s.ok++;
-      s.st += 0.5;
-      s.ivl = Math.max(3, s.ivl * 1.3);
-    } else if (result === 'choice') {
-      s.ok++;
-      s.ivl = 3;
-    } else {
+    if (result === 'wrong') {
       s.bad++;
-      s.st = 0;
+      // One level down, not back to zero: a slip on a known rule is not a rule forgotten.
+      s.st = before === 3 || s.st >= MASTERED ? FAMILIAR : before === 2 ? 1 : 0;
       s.ease = Math.max(1.3, s.ease - 0.2);
       s.ivl = 2;
+    } else {
+      s.ok++;
+      if (result === 'clean') {
+        s.st += 1;
+        s.ease = Math.min(3, s.ease + 0.1);
+        s.ivl = s.ivl < 3 ? 4 : s.ivl * s.ease;
+        if (s.day !== today) { s.days++; s.day = today; }
+      } else if (result === 'hint') {
+        s.st += 0.5;
+        s.ivl = Math.max(3, s.ivl * 1.3);
+      } else s.ivl = 3;
     }
-    s.ivl = Math.min(s.ivl, 500);
-    const jitter = 0.85 + Math.random() * 0.3;
-    s.due = pos + Math.max(2, Math.round(s.ivl * jitter));
+    s.ivl = Math.min(s.ivl, 400);
+    s.due = pos + Math.max(2, Math.round(s.ivl * (0.85 + Math.random() * 0.3)));
+    s.t = now;
 
-    const is = st.items[item.id] || (st.items[item.id] = { n: 0, bad: 0, last: -1 });
-    is.n++;
-    is.last = pos;
-    if (result === 'wrong') is.bad++;
+    // The exercise itself: missed ones come back until they are answered cleanly.
+    const x = st.items[item.id] || (st.items[item.id] = { n: 0, bad: 0, last: -1 });
+    const waiting = st.redo.some(r => r.id === item.id);
+    x.n++;
+    x.last = pos;
+    if (result === 'wrong') x.bad++;
+    st.redo = st.redo.filter(r => r.id !== item.id);
+    if (result === 'wrong') st.redo.push({ id: item.id, at: pos + REDO_AFTER });
+    else if (waiting && result !== 'clean') st.redo.push({ id: item.id, at: pos + 2 * REDO_AFTER });
+    st.redo = st.redo.slice(-15);
 
     st.pos++;
     st.lastRule = item.rule;
     st.lastLemma = item.lemma || null;
     st.recent = st.recent.concat(item.id).slice(-25);
 
-    const today = new Date().toISOString().slice(0, 10);
     const S = st.stats;
-    if (S.day !== today) { S.day = today; S.dayN = 0; S.dayOk = 0; }
+    if (S.day !== today) { S.day = today; S.dayN = 0; S.dayOk = 0; S.days++; }
     S.total++;
     S.dayN++;
     if (result !== 'wrong') { S.ok++; S.dayOk++; }
-    S.run = result === 'clean' ? S.run + 1 : 0;
-    S.best = Math.max(S.best, S.run);
+    save();
+    return { from: before, to: level(item.rule) };
+  }
+
+  // "Something is off with this card": kept with the progress, for whoever maintains the content.
+  function flag(id) {
+    if (st.flags[id]) delete st.flags[id]; else st.flags[id] = dayKey(clock());
+    save();
+    return !!st.flags[id];
+  }
+
+  // Evidence from outside the cards (free writing): these rules went wrong, bring them forward.
+  function nudge(ruleIds) {
+    ruleIds.filter(id => PL.RULES[id] && PL.RULES[id].count).forEach(id => {
+      const s = st.skills[id] || (st.skills[id] = { n: 0, ok: 0, bad: 0, st: 0, ease: 2.3, ivl: 0, due: 0, t: clock(), days: 0, day: '' });
+      if (!s.n) { s.n = 1; s.bad = 1; }
+      s.due = st.pos;
+      s.st = Math.max(0, s.st - 1);
+    });
     save();
   }
 
   /* ── Summaries ── */
 
   function counts(ruleIds) {
-    const c = { total: 0, started: 0, familiar: 0, mastered: 0 };
+    const c = { total: 0, met: 0, familiar: 0, mastered: 0 };
     ruleIds.forEach(id => {
       if (!PL.RULES[id] || !PL.RULES[id].count) return;
-      c.total++;
       const l = level(id);
-      if (l >= 1) c.started++;
+      c.total++;
+      if (l >= 1) c.met++;
       if (l >= 2) c.familiar++;
       if (l >= 3) c.mastered++;
     });
     return c;
   }
 
-  function dueCount() {
-    return activeRules().filter(r => { const s = peek(r.id); return s && s.n && s.due <= st.pos; }).length;
-  }
+  const today = () => (st.stats.day === dayKey(clock()) ? { n: st.stats.dayN, ok: st.stats.dayOk } : { n: 0, ok: 0 });
 
   /* ── Export / import / reset ── */
 
   function exportJSON() {
-    return JSON.stringify(Object.assign({ exported: new Date().toISOString() }, st), null, 1);
+    return JSON.stringify(Object.assign({ exported: new Date(clock()).toISOString() }, st), null, 1);
   }
 
   function importJSON(text) {
-    const data = JSON.parse(text);
-    if (!data || data.v !== 4 || typeof data.skills !== 'object') throw new Error('Not a Polski progress file');
-    delete data.exported;
-    st = Object.assign(fresh(), data);
+    const keep = st;
+    try { adopt(JSON.parse(text)); } catch (e) { st = keep; throw e; }
     save();
-    load();
   }
 
   function reset() {
-    st = fresh();
-    try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+    const prefs = st.prefs;
+    st = Object.assign(fresh(), { prefs });
+    try { localStorage.removeItem(KEY); localStorage.removeItem(OLD_KEY); } catch (e) { /* nothing to remove */ }
     save();
   }
 
   return {
     get state() { return st; },
     get storageOk() { return storageOk; },
-    RESULT_LABEL, NEW_RATE,
-    load, save, skill, peek, level, isRuleOn, activeRules, setModule, setGroup, setFocus,
-    next, pickItem, record, counts, dueCount, exportJSON, importJSON, reset,
-    setNewRate(r) { if (NEW_RATE[r]) { st.newRate = r; save(); } },
+    set clock(fn) { clock = fn; },          // for tests
+    PACE, load, save, skill, met, level, isDue, activeRules, rulesIn, setScope, setModule,
+    next, pickItem, record, flag, nudge, counts, today, exportJSON, importJSON, reset,
+    setPref(k, v) { st.prefs[k] = v; save(); },
   };
 })();

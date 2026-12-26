@@ -1,0 +1,77 @@
+// Taking words apart: the pieces must add up, and known words must be cut in the right places.
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { PL } = require('../tools/load').content();
+
+const cutOf = (form, ctx) => PL.parts(form, ctx).map(p => p.t || '∅').join('|');
+
+test('the pieces of every form in the lexicon add up to the word', () => {
+  let n = 0;
+  Object.values(PL.LEX).forEach(L => Object.entries(L.forms).forEach(([key, forms]) => forms.forEach(form => {
+    n++;
+    assert.equal(PL.parts(form, { lemma: L.lemma, key }).map(p => p.t).join(''), form, `${L.lemma} ${key}`);
+  })));
+  assert.ok(n > 15000, `only ${n} forms checked`);
+});
+
+test('every family word is cut into parts that spell it', () => {
+  PL.NESTS.forEach(nest => nest.members.forEach(m => {
+    assert.equal(PL.wordParts(m).map(p => p.t).join(''), m.w.replace(/ się$/, '').replace(/ /g, ''), `${nest.id}: ${m.w}`);
+  }));
+});
+
+test('no form is left without a root', () => {
+  Object.values(PL.LEX).filter(L => !L.hidden).forEach(L => Object.entries(L.forms).forEach(([key, forms]) => forms.forEach(form => {
+    const roots = PL.parts(form, { lemma: L.lemma, key }).filter(p => p.r === 'root');
+    assert.ok(roots.length && roots[0].t.length, `${form} (${L.lemma} ${key})`);
+  })));
+});
+
+const NOUNS = [
+  ['kawę', 'kawa', 'sg.ACC', 'kaw|ę'], ['kaw', 'kawa', 'pl.GEN', 'kaw|∅'], ['kobiecie', 'kobieta', 'sg.LOC', 'kobieci|e'],
+  ['ręce', 'ręka', 'sg.LOC', 'ręc|e'], ['rąk', 'ręka', 'pl.GEN', 'rąk|∅'], ['rękoma', 'ręka', 'pl.INS', 'ręk|oma'],
+  ['domu', 'dom', 'sg.GEN', 'dom|u'], ['stole', 'stół', 'sg.LOC', 'stol|e'], ['rokiem', 'rok', 'sg.INS', 'roki|em'],
+  ['lat', 'rok', 'pl.GEN', 'lat|∅'], ['tygodnie', 'tydzień', 'pl.NOM', 'tygodni|e'], ['mieście', 'miasto', 'sg.LOC', 'mieści|e'],
+  ['ludzie', 'człowiek', 'pl.NOM', 'ludzi|e'], ['ludzi', 'człowiek', 'pl.GEN', 'ludz|i'], ['ludźmi', 'człowiek', 'pl.INS', 'ludź|mi'],
+  ['dziećmi', 'dziecko', 'pl.INS', 'dzieć|mi'], ['oczu', 'oko', 'pl.GEN', 'ocz|u'], ['Niemczech', 'Niemcy', 'pl.LOC', 'Niemcz|ech'],
+  ['imienia', 'imię', 'sg.GEN', 'imieni|a'], ['książki', 'książka', 'sg.GEN', 'książ|k|i'], ['lodówce', 'lodówka', 'sg.LOC', 'lod|ówc|e'],
+];
+const VERBS = [
+  // one set of person endings for every verb
+  ['czytam', 'czytać', 'pres.1sg', 'czyta|m'], ['czytasz', 'czytać', 'pres.2sg', 'czyta|sz'], ['czyta', 'czytać', 'pres.3sg', 'czyta|∅'],
+  ['czytają', 'czytać', 'pres.3pl', 'czytaj|ą'], ['mówię', 'mówić', 'pres.1sg', 'mówi|ę'], ['piszesz', 'pisać', 'pres.2sg', 'pisze|sz'],
+  ['wiedzą', 'wiedzieć', 'pres.3pl', 'wiedz|ą'], ['jestem', 'być', 'pres.1sg', 'jeste|m'], ['są', 'być', 'pres.3pl', 's|ą'],
+  ['pracuję', 'pracować', 'pres.1sg', 'prac|uj|ę'], ['pracowałam', 'pracować', 'past.1sg.f', 'prac|owa|ł|a|m'], ['daję', 'dawać', 'pres.1sg', 'daj|ę'],
+  // the past tense, layer by layer
+  ['czytałam', 'czytać', 'past.1sg.f', 'czyta|ł|a|m'], ['czytałem', 'czytać', 'past.1sg.m', 'czyta|ł|e|m'], ['czytaliście', 'czytać', 'past.2pl.v', 'czyta|l|i|ście'],
+  ['chciałbym', 'chcieć', 'cond.1sg.m', 'chcia|ł|by|m'], ['chciałabym', 'chcieć', 'cond.1sg.f', 'chcia|ł|a|by|m'],
+  // prefixes, in whatever shape they take
+  ['wszedł', 'wejść', 'past.3sg.m', 'w|szed|ł'], ['weszła', 'wejść', 'past.3sg.f', 'we|sz|ł|a'], ['zszedł', 'zejść', 'past.3sg.m', 'z|szed|ł'],
+  ['zbiorę', 'zebrać', 'pres.1sg', 'z|bior|ę'], ['rozebrał', 'rozebrać', 'past.3sg.m', 'roze|bra|ł'], ['poszłam', 'pójść', 'past.1sg.f', 'po|sz|ł|a|m'],
+  ['sprzedaję', 'sprzedawać', 'pres.1sg', 's|prze|daj|ę'], ['odpowiedzieliśmy', 'odpowiedzieć', 'past.1pl.v', 'od|po|wiedzie|l|i|śmy'],
+  ['przepisywałabym', 'przepisywać', 'cond.1sg.f', 'prze|pis|ywa|ł|a|by|m'], ['przepisuję', 'przepisywać', 'pres.1sg', 'prze|pis|uj|ę'],
+  // -yw- that is not a suffix
+  ['pływam', 'pływać', 'pres.1sg', 'pływa|m'],
+  ['zamknijcie', 'zamknąć', 'imp.2pl', 'zamknij|cie'], ['chodź', 'chodzić', 'imp.2sg', 'chodź|∅'], ['czytający', 'czytać', 'pa', 'czytaj|ąc|y'],
+];
+const ADJ = [['nowego', 'nowy', 'm.GEN', 'now|ego'], ['dobrzy', 'dobry', 'v.NOM', 'dobrz|y'], ['polskiej', 'polski', 'f.GEN', 'pol|ski|ej'], ['mojego', 'mój', 'm.GEN', 'moj|ego']];
+
+[['nouns', NOUNS], ['verbs', VERBS], ['adjectives', ADJ]].forEach(([name, list]) => test(`${name} are cut where a grammarian would cut them`, () => {
+  list.forEach(([form, lemma, key, want]) => assert.equal(cutOf(form, { lemma, key }), want));
+}));
+
+test('the showpiece reads as a sentence', () => {
+  const g = PL.parts('przepisywałabym', { lemma: 'przepisywać', key: 'cond.1sg.f' }).map(p => p.g);
+  assert.equal(g.slice(1).join(' · '), 'write · keep …ing · past · she · would · I');
+});
+
+test('person endings are the same for every verb', () => {
+  const allowed = { '1sg': ['m', 'ę'], '2sg': ['sz', 'ś'], '3sg': [''], '1pl': ['my', 'śmy'], '2pl': ['cie', 'ście'], '3pl': ['ą'] };
+  Object.values(PL.LEX).filter(L => L.pos === 'verb').forEach(L => Object.entries(allowed).forEach(([p, ends]) => (L.forms[`pres.${p}`] || []).forEach(f => {
+    const last = PL.parts(f, { lemma: L.lemma, key: `pres.${p}` }).at(-1);
+    assert.equal(last.r, 'end', f);
+    assert.ok(ends.includes(last.t), `${f}: ending "${last.t}"`);
+  })));
+});

@@ -24,7 +24,7 @@ PL.pattern('v-em', {
   t: 'Present tense: -em, -esz', kind: 'verb', tense: 'pres',
   rows: ['-em', '-esz', '-e', '-emy', '-ecie', '-eją / -dzą'],
   models: ['umieć', 'rozumieć', 'jeść', 'wiedzieć'],
-  note: '*umieć, rozumieć*: -eją in "they". The two old irregulars *jeść* and *wiedzieć* (and *powiedzieć*) also have -em but end in *-dzą*: jedzą, wiedzą.',
+  note: '*umieć, rozumieć*: -eją in “they”. The two old irregulars *jeść* and *wiedzieć* (and *powiedzieć*) also have -em but end in *-dzą*: jedzą, wiedzą.',
 });
 PL.pattern('v-uje', {
   t: 'Present tense: -ować → -uję', kind: 'verb', tense: 'pres',
@@ -42,7 +42,7 @@ PL.pattern('v-isz', {
   t: 'Present tense: -ę, -isz', kind: 'verb', tense: 'pres',
   rows: ['-ę', '-isz', '-i', '-imy', '-icie', '-ą'],
   models: ['mówić', 'robić', 'chodzić', 'widzieć'],
-  note: 'Verbs in *-ić* and many in *-eć*. In "I" and "they", s/z/c/dz/ś/ź/ć/dź before the ending turn hard: prosić → proszę, chodzić → chodzę, płacić → płacę, jeździć → jeżdżę.',
+  note: 'Verbs in *-ić* and many in *-eć*. In “I” and “they”, s/z/c/dz/ś/ź/ć/dź before the ending turn hard: prosić → proszę, chodzić → chodzę, płacić → płacę, jeździć → jeżdżę.',
 });
 PL.pattern('v-ysz', {
   t: 'Present tense: -ę, -ysz', kind: 'verb', tense: 'pres',
@@ -54,7 +54,7 @@ PL.pattern('v-esz', {
   t: 'Present tense: -ę, -esz, -ą', kind: 'verb', tense: 'pres',
   rows: ['-ę', '-esz', '-e', '-emy', '-ecie', '-ą'],
   models: ['pisać', 'pić', 'jechać', 'brać'],
-  note: 'The stem often changes: it is one shape in "I / they" and another in the other persons: pisać → piszę / piszesz (s → sz everywhere), jechać → jadę / jedziesz, brać → biorę / bierzesz, móc → mogę / możesz, iść → idę / idziesz.',
+  note: 'The stem often changes: it is one shape in “I / they” and another in the other persons: pisać → piszę / piszesz (s → sz everywhere), jechać → jadę / jedziesz, brać → biorę / bierzesz, móc → mogę / możesz, iść → idę / idziesz.',
 });
 PL.pattern('v-byc', {
   t: 'być — to be (irregular)', kind: 'verb', tense: 'pres',
@@ -70,13 +70,13 @@ PL.pattern('v-past', {
 PL.pattern('v-cond', {
   t: 'Conditional: -ł + by + person ending', kind: 'verb', tense: 'cond',
   models: ['chcieć', 'czytać', 'mieć'],
-  note: 'Take the past-tense "he/she/they" form and add *by* + the person ending: chciał → chciałbym, chciała → chciałabym, chcieli → chcielibyśmy. *Chciałbym / chciałabym* = I would like.',
+  note: 'Take the past-tense “he/she/they” form and add *by* + the person ending: chciał → chciałbym, chciała → chciałabym, chcieli → chcielibyśmy. *Chciałbym / chciałabym* = I would like.',
 });
 PL.pattern('v-imp', {
   t: 'Imperative', kind: 'verb', tense: 'imp',
   rows: ['he / she form − last vowel', '+ -my (let’s)', '+ -cie (you all)'],
   models: ['czytać', 'pisać', 'chodzić', 'robić'],
-  note: 'Start from the "he / she" form and drop the last vowel; a soft consonant stays soft: pisze → pisz!, mówi → mów!, robi → rób! (o → ó), chodzi → chodź!, idzie → idź!, bierze → bierz!, pomoże → pomóż! After *-a* add *-j*: czyta → czytaj! If what remains is hard to pronounce, add *-ij / -yj*: zamknie → zamknij!, śpi → śpij! Learn separately: bądź, miej, jedz, weź, powiedz, and -awać → -awaj (dawaj!, wstawaj!).',
+  note: 'Start from the “he / she” form and drop the last vowel; a soft consonant stays soft: pisze → pisz!, mówi → mów!, robi → rób! (o → ó), chodzi → chodź!, idzie → idź!, bierze → bierz!, pomoże → pomóż! After *-a* add *-j*: czyta → czytaj! If what remains is hard to pronounce, add *-ij / -yj*: zamknie → zamknij!, śpi → śpij! Learn separately: bądź, miej, jedz, weź, powiedz, and -awać → -awaj (dawaj!, wstawaj!).',
 });
 PL.pattern('v-fut', {
   t: 'Future of być + compound future', kind: 'verb', tense: 'fut',
@@ -138,7 +138,7 @@ PL.verb('pomagać', { m: 'to help (impf.)', asp: 'impf', pair: 'pomóc', cls: 'v
   pres: 'pomagam pomagasz pomaga pomagamy pomagacie pomagają', past: 'pomagał pomagała pomagało pomagali pomagały', imp: 'pomagaj pomagajmy pomagajcie' });
 PL.verb('dać', { m: 'to give (pf.)', asp: 'pf', pair: 'dawać', cls: 'v-am',
   pres: 'dam dasz da damy dacie dadzą', past: 'dał dała dało dali dały', imp: 'daj dajmy dajcie',
-  note: 'Like the -am verbs, but "they" is irregular: *dadzą*.' });
+  note: 'Like the -am verbs, but “they” is irregular: *dadzą*.' });
 PL.verb('spotkać', { m: 'to meet (pf.)', asp: 'pf', pair: 'spotykać', cls: 'v-am',
   pres: 'spotkam spotkasz spotka spotkamy spotkacie spotkają', past: 'spotkał spotkała spotkało spotkali spotkały', imp: 'spotkaj spotkajmy spotkajcie',
   vn: 'spotkanie', pp: 'spotkany' });
@@ -159,7 +159,7 @@ PL.verb('wiedzieć', { m: 'to know (a fact)', asp: 'impf', cls: 'v-em',
 PL.verb('powiedzieć', { m: 'to say, tell (pf.)', asp: 'pf', pair: 'mówić', cls: 'v-em',
   pres: 'powiem powiesz powie powiemy powiecie powiedzą', past: 'powiedział powiedziała powiedziało powiedzieli powiedziały',
   imp: 'powiedz powiedzmy powiedzcie',
-  note: 'Built on *wiedzieć* (to know): to say = "to make known". It conjugates like wiedzieć: powiem … powiedzą.' });
+  note: 'Built on *wiedzieć* (to know): to say = “to make known”. It conjugates like wiedzieć: powiem … powiedzą.' });
 
 /* ── -ować → -uję ── */
 
@@ -178,7 +178,7 @@ PL.verb('dziękować', { m: 'to thank', asp: 'impf', pair: 'podziękować', cls:
 PL.verb('gotować', { m: 'to cook', asp: 'impf', pair: 'ugotować', cls: 'v-uje',
   pres: 'gotuję gotujesz gotuje gotujemy gotujecie gotują', past: 'gotował gotowała gotowało gotowali gotowały',
   imp: 'gotuj gotujmy gotujcie', vn: 'gotowanie', pp: 'gotowany',
-  note: 'From *gotowy* (ready): to cook = "to make ready".' });
+  note: 'From *gotowy* (ready): to cook = “to make ready”.' });
 PL.verb('budować', { m: 'to build', asp: 'impf', pair: 'zbudować', cls: 'v-uje',
   pres: 'buduję budujesz buduje budujemy budujecie budują', past: 'budował budowała budowało budowali budowały',
   imp: 'buduj budujmy budujcie', pp: 'budowany' });
@@ -238,15 +238,15 @@ PL.verb('leżeć', { m: 'to lie (be lying)', asp: 'impf', cls: 'v-ysz',
 PL.verb('chodzić', { m: 'to go on foot (regularly, back and forth); to walk', asp: 'impf', cls: 'v-isz',
   pres: 'chodzę chodzisz chodzi chodzimy chodzicie chodzą', past: 'chodził chodziła chodziło chodzili chodziły',
   imp: 'chodź chodźmy chodźcie', pa: 'chodzący',
-  note: 'Soft *dzi* hardens to *dz* in "I" and "they": chodzę, chodzą (but chodzisz, chodzi). Imperative *chodź!* = come (here)!' });
+  note: 'Soft *dzi* hardens to *dz* in “I” and “they”: chodzę, chodzą (but chodzisz, chodzi). Imperative *chodź!* = come (here)!' });
 PL.verb('jeździć', { m: 'to go by vehicle (regularly); to ride, drive', asp: 'impf', cls: 'v-isz',
   pres: 'jeżdżę jeździsz jeździ jeździmy jeździcie jeżdżą', past: 'jeździł jeździła jeździło jeździli jeździły',
-  imp: 'jeźdź jeźdźmy jeźdźcie', note: 'źdź → żdż in "I" and "they": *jeżdżę, jeżdżą*.' });
+  imp: 'jeźdź jeźdźmy jeźdźcie', note: 'źdź → żdż in “I” and “they”: *jeżdżę, jeżdżą*.' });
 PL.verb('płacić', { m: 'to pay', asp: 'impf', pair: 'zapłacić', cls: 'v-isz',
   pres: 'płacę płacisz płaci płacimy płacicie płacą', past: 'płacił płaciła płaciło płacili płaciły', imp: 'płać płaćmy płaćcie' });
 PL.verb('prosić', { m: 'to ask (for), request', asp: 'impf', pair: 'poprosić', cls: 'v-isz',
   pres: 'proszę prosisz prosi prosimy prosicie proszą', past: 'prosił prosiła prosiło prosili prosiły', imp: 'proś prośmy proście',
-  note: '*Proszę* (please) is simply "I ask".' });
+  note: '*Proszę* (please) is simply “I ask”.' });
 PL.verb('nosić', { m: 'to carry (around, regularly); to wear', asp: 'impf', cls: 'v-isz',
   pres: 'noszę nosisz nosi nosimy nosicie noszą', past: 'nosił nosiła nosiło nosili nosiły', imp: 'noś nośmy noście' });
 PL.verb('wozić', { m: 'to transport, drive someone (regularly)', asp: 'impf', cls: 'v-isz',
@@ -258,7 +258,7 @@ PL.verb('stać', { m: 'to stand', asp: 'impf', cls: 'v-isz',
   note: 'Present *stoję, stoisz*; imperative *stój!* (stop!).' });
 PL.verb('bać się', { m: 'to be afraid', asp: 'impf', cls: 'v-isz',
   pres: 'boję boisz boi boimy boicie boją', past: 'bał bała bało bali bały', imp: 'bój bójmy bójcie',
-  note: 'Always with *się*: *boję się* (I am afraid), *nie bój się!* (don\'t be afraid!). Takes the genitive: *boję się psa*.' });
+  note: 'Always with *się*: *boję się* (I am afraid), *nie bój się!* (don’t be afraid!). Takes the genitive: *boję się psa*.' });
 PL.verb('spać', { m: 'to sleep', asp: 'impf', cls: 'v-isz',
   pres: 'śpię śpisz śpi śpimy śpicie śpią', past: 'spał spała spało spali spały', imp: 'śpij śpijmy śpijcie',
   note: 's → ś in the present: *śpię, śpisz*.' });
@@ -337,7 +337,7 @@ PL.verb('kłaść', { m: 'to put, lay (impf.)', asp: 'impf', pair: 'położyć',
   pres: 'kładę kładziesz kładzie kładziemy kładziecie kładą', past: 'kładł kładła kładło kładli kładły', imp: 'kładź kładźmy kładźcie' });
 PL.verb('słać', { m: 'to send', asp: 'impf', cls: 'v-esz',
   pres: 'ślę ślesz śle ślemy ślecie ślą', past: 'słał słała słało słali słały', imp: 'ślij ślijmy ślijcie',
-  note: 'Rare on its own today, but the base of *wysłać* (to send), *przysłać*, *przesłać*… (*słać łóżko*, "to make the bed", is a different verb: *ścielę, ścielesz*.)' });
+  note: 'Rare on its own today, but the base of *wysłać* (to send), *przysłać*, *przesłać*… (*słać łóżko*, “to make the bed”, is a different verb: *ścielę, ścielesz*.)' });
 PL.verb('zacząć', { m: 'to begin (pf.)', asp: 'pf', pair: 'zaczynać', cls: 'v-esz',
   pres: 'zacznę zaczniesz zacznie zaczniemy zaczniecie zaczną', past: 'zaczął zaczęła zaczęło zaczęli zaczęły',
   imp: 'zacznij zacznijmy zacznijcie', note: 'Past: *zaczął* (he) but *zaczęła* (she) — ą / ę.' });
@@ -392,8 +392,43 @@ PL.verb('umyć', { from: ['u', 'myć'], m: 'to wash (pf.)', asp: 'pf', pair: 'my
 PL.verb('pojechać', { from: ['po', 'jechać'], m: 'to go, set off (by vehicle)', asp: 'pf' });
 PL.verb('pójść', { m: 'to go, set off (on foot)', asp: 'pf', cls: 'v-esz',
   pres: 'pójdę pójdziesz pójdzie pójdziemy pójdziecie pójdą', past: 'poszedł poszła poszło poszli poszły', imp: 'pójdź pójdźmy pójdźcie',
-  note: 'po + iść, with the *ó* of the old form: *pójdę* (I\'ll go), *poszedł* (he went). The imperative *pójdź!* is bookish; in speech people say *idź!* or *chodź!*.' });
+  note: 'po + iść, with the *ó* of the old form: *pójdę* (I’ll go), *poszedł* (he went). The imperative *pójdź!* is bookish; in speech people say *idź!* or *chodź!*.' });
 PL.verb('poprosić', { from: ['po', 'prosić'], m: 'to ask for (pf.)', asp: 'pf', pair: 'prosić' });
 PL.verb('pokazać', { m: 'to show (pf.)', asp: 'pf', pair: 'pokazywać', cls: 'v-esz',
   pres: 'pokażę pokażesz pokaże pokażemy pokażecie pokażą', past: 'pokazał pokazała pokazało pokazali pokazały', imp: 'pokaż pokażmy pokażcie' });
 PL.verb('sprzedać', { from: ['sprze', 'dać'], m: 'to sell (pf.)', asp: 'pf', pair: 'sprzedawać' });
+
+/* ── Verbs the word families need that no rule could build ── */
+
+PL.verb('wieść', { m: 'to lead (old, literary)', asp: 'impf', cls: 'v-esz', hidden: true,
+  pres: 'wiodę wiedziesz wiedzie wiedziemy wiedziecie wiodą', past: 'wiódł wiodła wiodło wiedli wiodły', past1: 'wiodł', imp: 'wiedź wiedźmy wiedźcie' });
+PL.verb('wodzić', { m: 'to lead around', asp: 'impf', cls: 'v-isz',
+  pres: 'wodzę wodzisz wodzi wodzimy wodzicie wodzą', past: 'wodził wodziła wodziło wodzili wodziły', imp: 'wódź wódźmy wódźcie', vn: 'wodzenie', pa: 'wodzący', ap: 'wodząc' });
+PL.verb('dowodzić', { from: ['do', 'wodzić'], m: 'to command; to argue, prove', asp: 'impf' });
+PL.verb('przewodzić', { from: ['prze', 'wodzić'], m: 'to conduct (electricity); to lead (a group)', asp: 'impf', imp: 'przewodź przewodźmy przewodźcie' });
+PL.verb('stanąć', { m: 'to stop, come to a standstill; to stand up', asp: 'pf', cls: 'v-esz',
+  pres: 'stanę staniesz stanie staniemy staniecie staną', past: 'stanął stanęła stanęło stanęli stanęły', imp: 'stań stańmy stańcie' });
+PL.verb('piec', { m: 'to bake', asp: 'impf', pair: 'upiec', cls: 'v-esz',
+  pres: 'piekę pieczesz piecze pieczemy pieczecie pieką', past: 'piekł piekła piekło piekli piekły', imp: 'piecz pieczmy pieczcie', vn: 'pieczenie', pa: 'piekący', pp: 'pieczony', ap: 'piekąc' });
+PL.verb('leczyć', { m: 'to treat (an illness, a patient)', asp: 'impf', pair: 'wyleczyć', cls: 'v-ysz',
+  pres: 'leczę leczysz leczy leczymy leczycie leczą', past: 'leczył leczyła leczyło leczyli leczyły', imp: 'lecz leczmy leczcie', vn: 'leczenie', pa: 'leczący', pp: 'leczony', ap: 'lecząc' });
+PL.verb('czyścić', { m: 'to clean', asp: 'impf', pair: 'wyczyścić', cls: 'v-isz',
+  pres: 'czyszczę czyścisz czyści czyścimy czyścicie czyszczą', past: 'czyścił czyściła czyściło czyścili czyściły', imp: 'czyść czyśćmy czyśćcie', vn: 'czyszczenie', pa: 'czyszczący', pp: 'czyszczony', ap: 'czyszcząc' });
+PL.verb('suszyć', { m: 'to dry', asp: 'impf', pair: 'wysuszyć', cls: 'v-ysz',
+  pres: 'suszę suszysz suszy suszymy suszycie suszą', past: 'suszył suszyła suszyło suszyli suszyły', imp: 'susz suszmy suszcie', vn: 'suszenie', pa: 'suszący', pp: 'suszony', ap: 'susząc' });
+PL.verb('słodzić', { m: 'to sweeten', asp: 'impf', pair: 'posłodzić', cls: 'v-isz',
+  pres: 'słodzę słodzisz słodzi słodzimy słodzicie słodzą', past: 'słodził słodziła słodziło słodzili słodziły', imp: 'słodź słodźmy słodźcie', vn: 'słodzenie', pa: 'słodzący', pp: 'słodzony', ap: 'słodząc' });
+PL.verb('chudnąć', { m: 'to lose weight', asp: 'impf', pair: 'schudnąć', cls: 'v-esz',
+  pres: 'chudnę chudniesz chudnie chudniemy chudniecie chudną', past: 'chudł chudła chudło chudli chudły', imp: 'chudnij chudnijmy chudnijcie', vn: 'chudnięcie', pa: 'chudnący', ap: 'chudnąc' });
+PL.verb('ułatwić', { m: 'to make easier', asp: 'pf', pair: 'ułatwiać', cls: 'v-isz',
+  pres: 'ułatwię ułatwisz ułatwi ułatwimy ułatwicie ułatwią', past: 'ułatwił ułatwiła ułatwiło ułatwili ułatwiły', imp: 'ułatw ułatwmy ułatwcie', vn: 'ułatwienie', pp: 'ułatwiony' });
+PL.verb('odmłodzić', { m: 'to rejuvenate', asp: 'pf', cls: 'v-isz',
+  pres: 'odmłodzę odmłodzisz odmłodzi odmłodzimy odmłodzicie odmłodzą', past: 'odmłodził odmłodziła odmłodziło odmłodzili odmłodziły', imp: 'odmłódź odmłódźmy odmłódźcie', vn: 'odmłodzenie', pp: 'odmłodzony' });
+PL.verb('wybielić', { m: 'to whiten, bleach', asp: 'pf', cls: 'v-isz',
+  pres: 'wybielę wybielisz wybieli wybielimy wybielicie wybielą', past: 'wybielił wybieliła wybieliło wybielili wybieliły', imp: 'wybiel wybielmy wybielcie', vn: 'wybielenie', pp: 'wybielony' });
+// Made from comparatives: lepszy → ulepszyć
+[['ulepsz', 'to improve'], ['pogorsz', 'to make worse'], ['powiększ', 'to enlarge'], ['zmniejsz', 'to reduce']].forEach(([s, m]) => PL.verb(`${s}yć`, { m, asp: 'pf', cls: 'v-ysz',
+  pres: `${s}ę ${s}ysz ${s}y ${s}ymy ${s}ycie ${s}ą`, past: `${s}ył ${s}yła ${s}yło ${s}yli ${s}yły`, imp: `${s} ${s}my ${s}cie`, vn: `${s}enie`, pp: `${s}ony` }));
+// Becoming something: -eć → -eję
+[['młodnieć', 'to look younger, get younger'], ['starzeć', '(się) to grow old'], ['bieleć', 'to turn white'], ['czerwienieć', 'to turn red'],
+  ['siwieć', 'to go grey (hair)'], ['ciemnieć', 'to get dark'], ['łysieć', 'to go bald']].forEach(([w, m]) => PL.verb(w, Object.assign({ m, asp: 'impf' }, PL.regular(w, 'eje'))));

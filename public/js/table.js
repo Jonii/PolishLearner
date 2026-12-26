@@ -1,0 +1,175 @@
+/* ═══════════════════════════════════════════════════════════════
+   table.js — The multiplication table of Polish verbs
+
+   Sixteen prefixes across, the common verbs down. The word in each
+   square is predictable; the meaning often is not, so the squares
+   hold the meanings, and dots show how far each one has travelled
+   from the sum of its parts.
+     #table          the whole table
+     #table/prze     one prefix: everything it does
+     #table/pisac    one family: every word grown from one root
+
+   Depends on: PL, SRS, UI, Stamps
+   Exports: Table (IIFE module)
+   ═══════════════════════════════════════════════════════════════ */
+
+const Table = (() => {
+  'use strict';
+
+  const { esc, md } = PL;
+  let onPractise = () => {};
+
+  /* ── What goes where ── */
+
+  // The column of a family word: the prefix its rule is about, else its first one.
+  function columnOf(m) {
+    const first = m.seg.split('|')[0];
+    if (m.pos !== 'v' || !/^[^-].*-$/.test(first)) return null;
+    const r = /^PFX:(\w+)$/.exec(m.rules[0] || '');
+    return r ? r[1] : PL.stampOf(first, m.rules[0]);
+  }
+
+  // One row per verb family, in the order of the data: { nest, base, cells: { prze: [members] } }
+  let rows = null;
+  function grid() {
+    if (rows) return rows;
+    rows = PL.NESTS.filter(n => n.cue).map(nest => {
+      const cells = {};
+      nest.members.forEach(m => { const k = columnOf(m); if (k && Stamps.has(k)) (cells[k] = cells[k] || []).push(m); });
+      return { nest, cells };
+    });
+    return rows;
+  }
+
+  const drift = m => (m.d ? `<span class="drift" role="img" aria-label="${m.d === 1 ? 'the meaning has moved' : 'the meaning has moved far'}">${'<i></i>'.repeat(m.d)}</span>` : '');
+  const short = m => m.s || PL.gloss1(m.m);
+
+  /* ── The whole table ── */
+
+  function show(el, id) {
+    if (Stamps.has(id)) { prefixPage(el, id); return; }
+    if (PL.NEST[id]) { familyPage(el, PL.NEST[id]); return; }
+    const all = grid(), n = all.reduce((s, r) => s + Object.values(r.cells).flat().length, 0);
+    const others = PL.NESTS.filter(x => !x.cue);
+    const roots = others.filter(x => !/^-|^[A-Z]\S* · |^prefix|^grammar|^X-|^przed-/.test(x.root)), kinds = others.filter(x => !roots.includes(x));
+    const chips = list => `<ul class="chips">${list.map(x => `<li><a href="#table/${x.id}"><span class="pl" lang="pl">${esc(x.root)}</span> <span class="soft">${esc(x.gloss)}</span></a></li>`).join('')}</ul>`;
+    el.innerHTML = `
+      <h1>The table</h1>
+      <p class="lead">${n} verbs from ${all.length} roots and 16 prefixes. You can work out the word in any square: it is the prefix and the verb. You cannot always work out the meaning, so that is what the squares show. <span class="nowrap">Dots <span class="drift"><i></i><i></i></span> count how far</span> a meaning has wandered from the sum of its parts.</p>
+      <div class="phone-only">
+        <h2>By prefix</h2>
+        <ul class="stamp-list">${Stamps.ORDER.map(k => `<li><a href="#table/${k}">${Stamps.svg(k)}<b class="pfx pl" lang="pl">${PL.PREFIX_FAMILY[k][0]}-</b><span>${Stamps.SENSE[k]}</span></a></li>`).join('')}</ul>
+        <h2>By verb</h2>${chips(all.map(r => r.nest))}
+      </div>
+      <div class="matrix"><table>
+        <thead><tr><td></td>${Stamps.ORDER.map(k => `<th scope="col"><a href="#table/${k}">${Stamps.svg(k)}<b class="pfx" lang="pl">${PL.PREFIX_FAMILY[k][0]}-</b><span>${Stamps.SENSE[k]}</span></a></th>`).join('')}</tr></thead>
+        <tbody>${all.map(({ nest, cells }) => `<tr><th scope="row"><a href="#table/${nest.id}"><b lang="pl">${esc(nest.cue)}</b><span>${esc(nest.gloss)}</span></a></th>
+          ${Stamps.ORDER.map(k => `<td>${(cells[k] || []).map(m => `<button type="button" tabindex="-1" data-m="${nest.id}|${m.i}">${esc(short(m))}${drift(m)}</button>`).join('')}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table></div>
+      <div class="dock" id="dock" aria-live="polite"><p class="soft">Point at a square to see its word.</p></div>
+      <h2>Families that start from a noun or an adjective</h2>${chips(roots)}
+      <h2>Words made the same way</h2>${chips(kinds)}`;
+    wireMatrix(el.querySelector('.matrix'));
+  }
+
+  // Pointing, tabbing and arrow keys all pick a square; the word appears below the table.
+  function wireMatrix(box) {
+    const all = [...box.querySelectorAll('button')];
+    let here = null;
+    const pick = b => {
+      if (!b || b === here) return;
+      if (here) { here.classList.remove('here'); here.tabIndex = -1; }
+      here = b;
+      b.classList.add('here');
+      b.tabIndex = 0;
+      const [id, i] = b.dataset.m.split('|');
+      dock(PL.NEST[id].members[+i]);
+    };
+    all[0].tabIndex = 0;
+    box.addEventListener('pointerover', e => { if (e.pointerType === 'mouse') pick(e.target.closest('button')); });
+    box.addEventListener('focusin', e => pick(e.target.closest('button')));
+    box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { pick(b); if (e.detail > 1 || e.detail === 0) location.hash = UI.wordHref(memberOf(b).w); } });
+    box.addEventListener('keydown', e => {
+      const step = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key];
+      if (!step || !here) return;
+      e.preventDefault();
+      let td = here.closest('td'), next = null;
+      while (td && !next) {
+        const tr = step[1] ? td.parentElement[step[1] > 0 ? 'nextElementSibling' : 'previousElementSibling'] : td.parentElement;
+        td = step[1] ? tr && tr.cells[td.cellIndex] : td[step[0] > 0 ? 'nextElementSibling' : 'previousElementSibling'];
+        next = td && td.querySelector('button');
+      }
+      if (next) next.focus();
+    });
+  }
+
+  const memberOf = b => { const [id, i] = b.dataset.m.split('|'); return PL.NEST[id].members[+i]; };
+
+  function dock(m) {
+    const key = columnOf(m);
+    document.getElementById('dock').innerHTML = `
+      ${key ? Stamps.svg(key) : ''}
+      <div class="dock-word">${UI.apart(PL.parts(m.w, { nest: m.nest, member: m.i, lemma: m.w }))}</div>
+      <div class="dock-text"><p><b>${esc(m.m)}</b>${m.lit ? ` <span class="soft">literally ‘${esc(m.lit)}’</span>` : ''}</p>${m.how ? `<p>${md(m.how)}</p>` : ''}
+        <p class="soft">${m.ipf ? `Ongoing or repeated: <span class="pl" lang="pl">${esc(m.ipf)}</span>. ` : ''}<a href="${UI.wordHref(m.w)}">All its forms</a></p></div>`;
+  }
+
+  /* ── One prefix ── */
+
+  function prefixPage(el, key) {
+    const rule = PL.RULES[`PFX:${key}`], shapes = PL.PREFIX_FAMILY[key];
+    const list = grid().flatMap(r => r.cells[key] || []);
+    // Grouped by what the prefix does in each word, the commonest sense first.
+    const senses = {};
+    list.forEach(m => { const s = senseIn(m); (senses[s] = senses[s] || []).push(m); });
+    const groups = Object.entries(senses).sort((a, b) => b[1].length - a[1].length);
+    el.innerHTML = `
+      <p class="up-link"><a href="#table">The table</a></p>
+      <header class="page-head">${Stamps.svg(key, 'big')}<div><h1><span class="pfx" lang="pl">${shapes.map(s => `${s}-`).join(', ')}</span></h1><p class="lead">${md(UI.ruleSense(rule))}</p></div></header>
+      <p class="text">${md(rule.x)}</p>
+      <p class="foot"><button class="btn" type="button" data-practise="rule|PFX:${key}">Practise it</button>${UI.level(rule.id)}<span class="soft">${UI.LEVELS[SRS.level(rule.id)]}</span></p>
+      ${groups.map(([s, ms]) => `<section class="sense"><h2>${esc(UI.cap(s))}</h2>${entries(ms)}</section>`).join('')}
+      ${neighbours(key)}`;
+    wire(el);
+  }
+
+  // What the prefix stands for in this word.
+  function senseIn(m) {
+    return m.p || (m.rules[0] === 'ASP:pf' ? 'done' : (PL.wordParts(m)[0] || {}).g || '');
+  }
+
+  const neighbours = key => `<nav class="frieze-nav" aria-label="Other prefixes">${Stamps.ORDER.map(k => `<a href="#table/${k}"${k === key ? ' aria-current="page"' : ''}>${Stamps.svg(k)}<span lang="pl">${PL.PREFIX_FAMILY[k][0]}-</span></a>`).join('')}</nav>`;
+
+  /* ── One family ── */
+
+  function familyPage(el, nest) {
+    const verbs = nest.members.filter(m => m.pos === 'v'), rest = nest.members.filter(m => m.pos !== 'v');
+    const both = verbs.length && rest.length && nest.cue;
+    const list = grid(), i = list.findIndex(r => r.nest === nest);
+    el.innerHTML = `
+      <p class="up-link"><a href="#table">The table</a></p>
+      <header class="page-head"><div><h1><span lang="pl">${esc(nest.root)}</span></h1><p class="lead">${esc(nest.gloss)}</p></div></header>
+      ${nest.intro ? `<p class="text">${md(nest.intro)}</p>` : ''}
+      ${both ? `<section class="sense"><h2>Verbs</h2>${entries(verbs)}</section><section class="sense"><h2>And what grew from them</h2>${entries(rest)}</section>` : entries(nest.members)}
+      ${i >= 0 ? `<p class="foot">${[list[i - 1], list[i + 1]].filter(Boolean).map(r => `<a href="#table/${r.nest.id}"><span class="pl" lang="pl">${esc(r.nest.cue)}</span> ${esc(r.nest.gloss)}</a>`).join('')}</p>` : ''}`;
+    wire(el);
+  }
+
+  // Dictionary entries: the word, what its parts add up to, what it means, and how it got there.
+  function entries(list) {
+    return `<ul class="entries">${list.map(m => {
+      const sum = PL.wordParts(m).filter(p => p.g && p.g !== 'to').map(p => `<span class="${p.r}">${esc(p.g)}</span>`);
+      return `<li><p class="head">${UI.link(m.w, UI.member(m))}${m.ipf ? `<span class="soft pl" lang="pl">, ${esc(m.ipf)}</span>` : ''}</p>
+        <div><p>${esc(m.m)}${drift(m)}</p>${sum.length > 1 || m.lit ? `<p class="sum">${m.lit ? `literally ‘${esc(m.lit)}’` : sum.join(' + ')}</p>` : ''}${m.how ? `<p class="how">${md(m.how)}</p>` : ''}${m.n && m.n !== m.how ? `<p class="how">${md(m.n)}</p>` : ''}</div></li>`;
+    }).join('')}</ul>`;
+  }
+
+  function wire(el) {
+    el.onclick = e => {
+      const b = e.target.closest('[data-practise]');
+      if (b) { const [kind, id] = b.dataset.practise.split('|'); onPractise(kind, id); }
+    };
+  }
+
+  return { show, columnOf, grid, set onPractise(fn) { onPractise = fn; } };
+})();
