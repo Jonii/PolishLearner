@@ -33,6 +33,11 @@ test('more and most of an adverb can have a meaning of their own', () => same([
   ['Mów uważniej.', 'uważniej', 'more carefully'], ['Ten list brzmi smutniej.', 'smutniej', 'sadder'],
 ]));
 
+test('an adjective may say one thing of a noun and another after a verb', () => same([
+  ['Nie budź śpiącego kota.', 'śpiącego', 'sleeping'], ['Jestem śpiąca.', 'śpiąca', 'sleepy'],
+  ['Kto jest winny wypadku?', 'winny', 'at fault'], ['Ile jestem panu winna?', 'winna', 'owing'], ['Znaleźli winnego człowieka.', 'winnego', 'guilty'],
+]));
+
 test('to is “this”, “is”, “then” or nothing but a link', () => same([
   ['Motyl to owad.', 'to', 'is'], ['Jeśli pada, to zostaję w domu.', 'to', 'then'], ['To ja.', 'To', 'it is'], ['Kto to kupił?', 'to', 'this'],
 ]));
@@ -145,6 +150,7 @@ test('an adverb after “it is” says how things are, not how somebody does som
     ['Można było spokojnie spać.', 'spokojnie', 'calmly, peacefully; take it easy'], ['Obecnie jest w szpitalu.', 'obecnie', 'currently, at present'],
     ['Jest strasznie zimno.', 'strasznie', 'terribly, awfully'], ['To nie będzie brzmieć zbyt poważnie.', 'poważnie', 'seriously'],
     ['Rób to samodzielnie.', 'samodzielnie', 'independently, on one’s own'], ['Uczyć się w hałasie nie jest łatwo.', 'łatwo', '(it’s) easy'],
+    ['Niedobrze jest o tym mówić.', 'niedobrze', '(it’s) not good'], ['Niedobrze mi po tej rybie.', 'niedobrze', '(to feel) sick'],
   ];
   assert.deepEqual(cases.map(([text, w]) => `${text} ${how(text, w)}`), cases.map(([text, , m]) => `${text} ${m}`));
 });

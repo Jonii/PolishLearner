@@ -402,7 +402,7 @@ PL.sie({
     'rozwiązać': 'to come undone; to be solved, to solve itself',
     'rzucić': 'to throw oneself, to rush (at: na)',
     'składać': 'to consist (of: z)',
-    'słuchać': 'to do as one is told, to obey (GEN)',
+    'słuchać': 'to do as one is told, to obey (GEN; informal)',
     'spiąć': 'to tense up, to get worked up (informal)',
     'spisać': 'to do, to perform (well, badly)',
     'sprawić': 'to prove oneself, to do (well: dobrze)',

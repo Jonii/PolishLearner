@@ -268,7 +268,11 @@ NO_MORE = set('''calszy czynniejszy dostateczniejszy górniejszy karniejszy obro
 
 def adj(word, es):
     vir = pick([e for e in es if e[1].startswith('adj:pl:nom:m1:pos')])
-    comp = pick([(f, t, l) for f, le, t, n, l in morf.generate(word) if t.startswith('adj:sg:nom:m1:com')], 1)
+    comps = [(f, t, l) for f, le, t, n, l in morf.generate(word) if t.startswith('adj:sg:nom:m1:com')]
+    comp = pick(comps, 1)
+    # kreatywniejszy, chwiejniejszy: rare or dated in SGJP, and nobody counted one. People say bardziej kreatywny.
+    if comp and fr(comp[0]) < 1e-8 and all(any(m in x for x in l for m in ('rzad', 'daw', 'przest', 'fraz')) for f, _, l in comps if f == comp[0]):
+        comp = []
     if not vir:   # not an adjective of its own in SGJP but a participle: otwarty, śpiący
         for _, _, (form, lemma, tag, *_r) in morf.analyse(word):
             if re.match(r'(ppas|pact):sg:nom:m1.*:aff', tag):
@@ -442,7 +446,7 @@ def main():
             as_listed = next((w for w in (word, word.lower()) if entries(w, kind)), word)
             es = entries(as_listed, kind)
             # There is one Gaza, and gauze is not counted. Their plurals would only be in the way: gaz is gas.
-            if 'singular only' in kind or (re.match('noun (m3|f|n)$', kind) and word[0].isupper() and not re.search('woman|name', gloss) and word not in TWO_OF):
+            if 'singular only' in kind or (re.match('noun (m2|m3|f|n)$', kind) and word[0].isupper() and not re.search('woman|name', gloss) and word not in TWO_OF):
                 es = [e for e in es if not e[1].startswith('subst:pl')]
             p = TABLE[pos](as_listed, es, *(kind.split()[1:2] if pos == 'noun' else []))
             if not p:

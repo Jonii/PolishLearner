@@ -32,6 +32,7 @@
   const PREP = {};       // word → { CASE: meaning }
   const LITTLE = {};     // word → meaning
   const SHORT = new Set();   // abbreviations written with a dot
+  const AFTER_VERB = {};     // gotów: { of: gotowy, m }
   const LINKED = {};     // żebym → { t: 'żeby', g: 'so that', who: 'I' }
   const ASKS = {};       // szukać → ['GEN'], czekać → ['na ACC'], bać się → ['GEN', 'o ACC']; with 'ACC' where that is right as well
   const FRAME = {};      // uczyć → 'kogoś czegoś'
@@ -86,6 +87,7 @@
       const L = PL.LEX[lemma];
       if (L.hidden && !Object.values(TOGETHER).includes(lemma) && (PL.FORM_INDEX[k] || []).some(x => !PL.LEX[x.lemma].hidden)) return;
       const r = formReading(lemma, key);
+      if (PL.shortOf(lemma) === k) r.m = PL.AFTER_VERB[k].m;      // ciekaw is curious, never interesting
       const things = L.pos === 'noun' && PL.asThings(L, key, k);
       if (things) r.things = true;      // te dzieciaki
       if (L.goes && !/[ae]j$/.test(k)) r.men = PL.goesWith(L, key, k) === 'men';      // dwóch panów stoi, like pięć
@@ -852,6 +854,16 @@
       x.readings.filter(isAdj).forEach(a => { const [t, c] = (a.slot || a.key).split('.'); if (c === 'NOM') a.score += t === slot ? 2 : !slot && /[pv]/.test(t) === many ? 1 : 0; });
       rank(x);
     });
+    // pewna kobieta: a certain woman. Jestem pewna, kobieta pewna siebie: sure.
+    words.forEach((x, i) => {
+      const is = w => x.readings.some(r => r.word === w), top = x.readings[0];
+      if (!is('pewny') || !is('pewien')) return;
+      const N = x.with && x.with.readings[0], after = next(words, i);
+      const some = N || (after && after.readings.some(r => isAdj(r) && (r.slot || r.key) === (top.slot || top.key)));      // pewnego wielkiego męża stanu
+      const sure = !some || PL.norm((words[i + 1] || x).t) === 'siebie' || (N && /^(śmierć|zwycięstwo|wygrana|porażka|klęska|zguba|sukces|zysk)$/.test(N.word));
+      const best = x.readings.find(r => r.word === (sure ? 'pewny' : 'pewien') && (r.slot || r.key) === (top.slot || top.key));
+      if (best && best !== top) { best.score = top.score + 1; rank(x); }
+    });
   }
 
   /* ── Why is it in that case? ──
@@ -1343,6 +1355,8 @@
     is: { nominal, verb: isVerb, finite, passes, counts, number: isNumber, caseOf: caseIn, time: isTime, slotOf: slotFor },
     prepositions: map => Object.assign(PREP, map),
     little: map => Object.assign(LITTLE, map),
+    afterVerb: map => Object.entries(map).forEach(([w, s]) => { const [of, m] = s.split(' | '); AFTER_VERB[w] = { of, m }; }),
+    AFTER_VERB, shortOf: lemma => Object.keys(AFTER_VERB).find(w => AFTER_VERB[w].of === lemma) || '',
     abbreviations: map => { Object.assign(LITTLE, map); Object.keys(map).forEach(w => SHORT.add(w)); },
     linking: map => Object.entries(map).forEach(([t, m]) => Object.entries(PAST).forEach(([end, who]) => {
       LITTLE[t + end] = `${PL.gloss1(m)} ${who}`;

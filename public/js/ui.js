@@ -214,6 +214,8 @@ const UI = (() => {
     if (L.pos === 'verb') return verbTables(L);
     const extra = [L.comp && `more: ${link(L.comp)}`, L.sup && `most: <span lang="pl" class="pl">${esc(L.sup)}</span>`, L.adv && `adverb: <span lang="pl" class="pl">${esc(L.adv)}</span>`].filter(Boolean);
     if (shortOf(L).length) extra.push(`short forms, for books and songs: <span lang="pl" class="pl">${shortOf(L).map(esc).join(', ')}</span>`);
+    const brief = PL.shortOf(L.lemma);
+    if (brief) extra.push(`of him or something masculine, after a verb, also <span lang="pl" class="pl">${esc(brief)}</span>`);
     const short = adjShort(L);
     return (short ? `<div class="wide-only">${adjTable(L)}</div><div class="phone-only">${short}</div>` : adjTable(L)) + (extra.length ? `<p class="soft">${cap(extra.join(', '))}</p>` : '');
   }

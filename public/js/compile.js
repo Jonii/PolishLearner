@@ -62,6 +62,9 @@
         if (!list.some(x => x.lemma === L.lemma && x.key === key)) list.push({ lemma: L.lemma, key });
       }
     }
+    // gotów, beside gotowy
+    const short = L.pos === 'adj' && PL.shortOf(L.lemma), list = short && (FORM_INDEX[short] = FORM_INDEX[short] || []);
+    if (short && !list.some(x => x.lemma === L.lemma)) list.push({ lemma: L.lemma, key: 'm.NOM' });
   }
 
   // All forms of a lexeme as a flat list of distinct strings.
@@ -261,8 +264,12 @@
   });
 
   // usiedli, wszyscy: the rest of the sentence has chosen already
-  const saysMen = text => (PL.norm(text).match(/\p{L}+/gu) || [])
-    .some(w => /^(wszyscy|oni|obaj|sami)$/.test(w) || ((FORM_INDEX[w] || []).length && FORM_INDEX[w].every(x => /^(past|cond)\.\dpl\.v$/.test(x.key))));
+  const saysMen = text => (PL.norm(text).match(/\p{L}+/gu) || []).some(w => {
+    if (/^(wszyscy|oni|obaj|sami)$/.test(w)) return true;
+    if (!/li(by)?(śmy|ście)?$/.test(w)) return false;
+    PL.meet(w);
+    return (FORM_INDEX[w] || []).length > 0 && FORM_INDEX[w].every(x => /^(past|cond)\.\dpl\.v$/.test(x.key));
+  });
 
   // To a stranger "you" is pan or pani with the "he, she" form, to a couple państwo with "they". The verb often goes
   // first, and after nie it has to: Czego się pan boi? Nie ma pan psa?
@@ -311,13 +318,15 @@
       from = /^past\.[123]pl\.v$/; to = k => k.replace(/v$/, 'p');
       spelt = w => (/li(śmy|ście)?$/.test(w) ? w.replace(/li(śmy|ście)?$/, 'ły$1').replace(/eły(śmy|ście)?$/, 'ały$1') : null);
     } else return;
-    const others = [it.a].concat(it.alt).map(all => {
+    const twin = all => {
       const [, before = '', w, after = ''] = /^((?:się|sobie) )?(.+?)( (?:się|sobie))?$/.exec(all);
       const hits = FORM_INDEX[PL.norm(w)] || [], hit = hits.find(x => from.test(x.key));
       const form = hit ? ((PL.LEX[hit.lemma].forms[to(hit.key)] || [])[0] || '').replace(/ się$/, '') : hits.length ? null : spelt(w);
       return form && before + (/^\p{Lu}/u.test(w) ? form[0].toUpperCase() + form.slice(1) : form) + after;
-    });
-    others.forEach(w => { if (w && w !== it.a && !it.alt.includes(w)) it.alt.push(w); });
+    };
+    const add = (list, words) => words.map(twin).forEach(w => { if (w && w !== it.a && !it.alt.includes(w) && !list.includes(w)) list.push(w); });
+    add(it.alt, [it.a].concat(it.alt));
+    if (it.also) add(it.also, it.also);
   }
 
   // The answer must be a real form of the cue word (or of a prefixed verb built on it).
@@ -641,7 +650,7 @@
             : { type: 'build', ...made, a: word, alt: withoutSie(mem.w).concat(mem.alt || []), q: 'Build the word' });
         }
         // Perfective member with an imperfective partner: "make it imperfective".
-        if (mem.ipf && PL.RULES['ASP:ipf']) {
+        if (mem.ipf && PL.RULES['ASP:ipf'] && !(BY_RULE['ASP:ipf'] || []).some(x => x.ipf && x.a === mem.ipf)) {      // najeść się stands in two families
           // zdać to pass, zdawać to take an exam: it may have a meaning of its own
           const own = / się$/.test(mem.ipf) ? '' : ((PL.LEX[mem.ipf] || {}).m || '').replace(/;? ?\(się\).*$/, '').replace(/ \(impf\.\)/, '');
           addItem({

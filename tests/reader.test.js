@@ -23,6 +23,26 @@ test('co and nic are the object where somebody else has done it', () => same([
   ['Co to był za hałas?', 'Co=co NOM'],
 ]));
 
+test('pewna kobieta is a certain woman, jestem pewna: I am sure', () => same([
+  ['Pewna kobieta pytała o ciebie.', 'Pewna=pewien NOM'],
+  ['Pewnego dnia zniknął.', 'Pewnego=pewien GEN'],
+  ['To pomnik pewnego wielkiego męża stanu.', 'pewnego=pewien GEN'],
+  ['Jestem pewna, że przyjdzie.', 'pewna=pewny NOM'],
+  ['Nie jestem pewien jego uczciwości.', 'pewien=pewny NOM'],
+  ['To kobieta pewna siebie.', 'pewna=pewny NOM'],
+  ['Czeka ich pewna śmierć.', 'pewna=pewny NOM'],
+]));
+
+test('a short adjective belongs to the full one: gotów, gotowy', () => {
+  same([
+    ['Jestem gotów do drogi.', 'gotów=gotowy NOM'], ['Ciekaw jestem, co powie.', 'Ciekaw=ciekawy NOM'], ['Bądź zdrów!', 'zdrów=zdrowy NOM'],
+    ['Nie był świadom ryzyka.', 'świadom=świadomy NOM'], ['Jestem ci winien sto złotych.', 'winien=winny NOM'], ['Ona nie jest niczego winna.', 'winna=winny NOM'],
+  ]);
+  assert.equal(read('Jestem ciekaw.')[1].readings[0].m, 'curious');
+  assert.deepEqual(PL.proof(PL.analyze('Moja siostra jest gotów.')).map(f => [f.x.t, ...f.now]), [['gotów', 'gotowa']]);
+  assert.deepEqual([...PL.proof(PL.analyze('Mój brat jest gotów.'))], []);
+});
+
 test('who does something agrees with the verb in number and gender', () => same([
   ['Listonosz pokazał pani paczkę.', 'pani=pani DAT', 'paczkę=paczka ACC'],
   ['Czy pokazała pani bilet?', 'pani=pani NOM', 'bilet=bilet ACC'],

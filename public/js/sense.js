@@ -158,6 +158,9 @@
       return (close && !is(c.prev, /^(to|tak|ten|ta|taki|taka|o|i|dlatego|tu|tutaj|tam|wtedy|tego|tym)$/)) || is(c.next, /^(przed|teraz|w|wróci.*)$/) || (c.prev && finite(best(c.prev)) && best(c.prev).word !== 'być') ? 'just' : 'exactly';
     },
     lekko: c => (is(c.next, /^ubran/) ? 'lightly' : isAdj(c.next) ? 'slightly' : ''),
+    słono: c => (c.clause.some(y => /^(za)?(płacić|kosztować)$/.test(lemma(y))) ? 'dearly, a lot' : ''),
+    zaocznie: c => (c.clause.some(y => /^(skaz(yw)?ać|o?sądzić)$/.test(lemma(y))) ? 'in one’s absence' : ''),
+    niedobrze: c => (c.clause.some(y => inCase(y, 'DAT') && !y.had.gov) ? '(to feel) sick' : ''),      // Niedobrze mi. But: Niedobrze jest o tym mówić
     dobrze(c) {
       if (!c.prev && !c.next && c.first) return is(c.words[c.i + 1], /^że$/) ? 'good' : 'all right';
       if (c.clause.some(y => TASTES.test(lemma(y)))) return 'good';                            // To smakuje dobrze.
@@ -268,6 +271,9 @@
       return is(c.prev, /^a$/) ? { m: 'himself, itself', f: 'herself, itself', n: 'itself' }[(c.r.slot || c.r.key || '')[0]] || 'themselves' : '';      // a sam smoli
     },
     iść: c => (c.after.some(isInf) || has(c.after, /^(łóżka|spać)$/) ? 'go' : ''),
+    śpiący: c => (c.x.with ? 'sleeping' : ''),      // śpiący kot; jestem śpiąca: sleepy
+    // Jestem ci winien sto złotych: owing. Kto jest winny, winny wypadku: at fault.
+    winny: c => (c.clause.some(y => y !== c.x && !y.had.gov && (/^(co|ile|nic|coś|wiele|tyle|komu|nikomu|komuś|mi|ci|mu|jej|im|nam|wam)$/.test(t(y)) || inCase(y, 'DAT') || MONEY.test(lemma(y)) || MONEY.test(t(y)))) ? 'owing' : c.x.with ? 'guilty' : 'at fault'),
   };
   WORDS.zostawać = WORDS.zostać;
   Object.assign(WORDS, {

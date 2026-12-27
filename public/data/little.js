@@ -262,6 +262,17 @@ PL.fixed({
   'na myśli': 'in | mind | in mind | myśl',
 });
 
+/* ── Short adjectives ──
+   Some adjectives have a second form, for him or for a masculine thing, and only after a verb: jestem gotów, but gotowy obiad,
+   and a woman is gotowa. With the meaning it has there. */
+
+PL.afterVerb({
+  gotów: 'gotowy | ready', zdrów: 'zdrowy | well, healthy', ciekaw: 'ciekawy | curious', pewien: 'pewny | sure, certain',
+  świadom: 'świadomy | aware (of: GEN)', nieświadom: 'nieświadomy | unaware (of: GEN)', godzien: 'godny | worthy (of: GEN)',
+  niegodzien: 'niegodny | unworthy (of: GEN)', łaskaw: 'łaskawy | kind', wesół: 'wesoły | cheerful', żyw: 'żywy | alive',
+  syt: 'syty | full, not hungry any more', winien: 'winny | owing; guilty, at fault',
+});
+
 /* ── Irregular everyday words ──
    Adjectives that lose or change something in the nominative: jeden, but jednego, jedna. */
 
@@ -270,10 +281,11 @@ PL.fixed({
   PL.adj('jeden', { extra, m: 'one; a certain', like: 'jedny', vir: 'jedni', n: 'jedno' });
   PL.adj('niejeden', { extra, m: 'more than one, many a', like: 'niejedny', vir: 'niejedni', n: 'niejedno' });
   PL.adj('żaden', { extra, m: 'no, not any', like: 'żadny', vir: 'żadni', note: 'Always with *nie*: *Nie mam żadnych pytań*, I have no questions.' });
-  PL.adj('pewien', { extra, m: 'a certain, some', like: 'pewny', vir: 'pewni', note: '*pewnego dnia*, one day. *pewny* is another word: sure, certain.' });
+  PL.adj('pewien', { extra, m: 'a certain, some', like: 'pewny', vir: 'pewni', note: '*pewnego dnia*, one day. *Jestem pewien*, I’m sure, belongs to another word: *pewny*.' });
   PL.adj('sam', { extra, m: 'alone, by oneself; the very', like: 'samy', vir: 'sami', n: 'samo', note: '*Zrobiłam to sama*, I did it myself. With *ten*: *ten sam*, the same.' });
   PL.adj('pełen', { extra, m: 'full (of)', like: 'pełny', vir: 'pełni' });
   PL.adj('wart', { extra, m: 'worth', like: 'warty', vir: 'warci' });
+  PL.adj('niewart', { extra, m: 'not worth', like: 'niewarty', vir: 'niewarci' });
   PL.adj('ów', { extra, m: 'that (one), the said', like: 'owy', vir: 'owi', n: 'owo' });
   PL.adj('tamten', { extra, m: 'that (one over there)', forms: Object.fromEntries(Object.entries({ ...PL.LEX.ten.forms, 'f.ACC': ['tą'] }).map(([k, v]) => [k, `tam${v.join('/tam')}`])) });
   PL.adj('czyj', { extra, m: 'whose', forms: {

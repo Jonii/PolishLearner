@@ -190,6 +190,7 @@
     for (let cut = k.length; cut >= 0; cut--) {
       (STEMS[k.slice(0, cut)] || []).forEach(row => { if (endings(row.p).has(k.slice(cut))) open(row); });
     }
+    if (PL.AFTER_VERB[k]) openWord(PL.AFTER_VERB[k].of);
     superlative(k);
     followed(k);
     declined(k);
@@ -343,10 +344,11 @@
     if (!ADVERB) { ADVERB = {}; Object.values(PL.LEX).forEach(L => { if (L.adv && !L.hidden) ADVERB[L.adv] = L.lemma; }); }
     return ADVERB;
   };
-  // cicho → cichy
+  // cicho → cichy, nieładnie → ładnie → ładny
   const adjectiveOf = w => {
     const row = ROW[w], mem = (PL.MEMBER[w] || []).find(y => y.rules[0] === 'ADV:o');
-    return adverbs()[w] || (mem ? mem.from : row && !row.p && /-(o|e|ie)$/.test(row.seg || '') && /[yi]$/.test(row.from || '') ? row.from : '');
+    const from = mem ? mem.from : row && !row.p && /-(o|e|ie)$/.test(row.seg || '') ? row.from || '' : '';
+    return adverbs()[w] || (mem || /[yi]$/.test(from) ? from : from && w === 'nie' + from ? adjectiveOf(from) : '');
   };
   function adverb(w) {
     const from = adverbs()[w], cut = from && /^(.{2,}?)(ie|o|e)$/.exec(w);

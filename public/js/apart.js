@@ -581,7 +581,7 @@ const Apart = (() => {
     const row = PL.wordRow(w);
     el.innerHTML = `<p class="up-link"><a href="#apart">Take apart</a></p>${row ? `<h1 class="big-word">${UI.apart(PL.wordParts(row))}</h1>` : `<h1 lang="pl">${esc(w)}</h1>`}
       ${cases(w)}
-      ${PL.LITTLE[w] ? `<p class="lead">${esc(PL.LITTLE[w])}</p>` : ''}<p class="soft">It never changes its form.${row && row.from ? ` ${from(row.from)}.` : ''}</p>${row ? way(null, row, null) : ''}${built(w)}`;
+      ${PL.LITTLE[w] ? `<p class="lead">${esc(PL.LITTLE[w])}</p>` : ''}<p class="soft">${/a woman is/.test(PL.LITTLE[w]) ? '' : 'It never changes its form.'}${row && row.from ? ` ${from(row.from)}.` : ''}</p>${row ? way(null, row, null) : ''}${built(w)}`;
   }
 
   // What kind of word it is, in a few plain facts.
