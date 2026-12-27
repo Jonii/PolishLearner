@@ -83,7 +83,7 @@
     } else if (it.type === 'build') {
       const nest = PL.NEST[it.nest];
       const me = nest.members[it.member];
-      const alike = x => x.pos === me.pos && x.w !== it.cue && cap(x.w) === cap(me.w);
+      const alike = x => x.pos === me.pos && x.w !== it.cue && cap(x.w) === cap(me.w) && !bound(x);
       wrong = pickDistinct(nest.members.filter(x => x.i !== it.member && alike(x)).map(x => x.w), n, answers.concat([it.cue]));
       if (wrong.length < n) {
         // words built by the same rule in other families, then any word of the same kind
@@ -120,6 +120,9 @@
     return shuffle([it.a].concat(wrong.slice(0, n)));
   }
 
+  // jrzeć, the root of spojrzeć, is no word of its own, and so no wrong answer either.
+  const bound = x => !!(PL.LEX[x.w] || {}).bound;
+
   // The siblings of a family word in the form the sentence asks for: położyłeś → włożyłeś,
   // przedmieściach → przedszkolach. Names only among names.
   const proper = w => /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(w);
@@ -130,7 +133,7 @@
     if (!L || !key) return [];
     return nest.members.filter(x => x.i !== it.member && proper(x.w) === proper(me.w)).flatMap(x => {
       const X = PL.openWord(word(x));
-      return X && X.pos === L.pos && X.forms ? (X.forms[key] || []).slice(0, 1) : [];
+      return X && X.pos === L.pos && X.forms && !bound(x) ? (X.forms[key] || []).slice(0, 1) : [];
     });
   }
 
@@ -227,7 +230,7 @@
       let out = pickDistinct(siblingForms(it, me, nest), n, answers);
       if (out.length < n && inflected) out = out.concat(pickDistinct([bare(me.w)], 1, answers.concat(out)));
       if (out.length < n && (!inflected || out.length < 2)) {
-        const alike = x => x.pos === me.pos && !/ /.test(bare(x.w)) && proper(x.w) === proper(me.w);
+        const alike = x => x.pos === me.pos && !/ /.test(bare(x.w)) && proper(x.w) === proper(me.w) && !bound(x);
         out = out.concat(pickDistinct(nest.members.filter(x => x.i !== it.member && alike(x)).map(x => bare(x.w)), n - out.length, answers.concat(out)));
         if (out.length < n && !inflected) {
           // from other families: words made the same way first, for zagrożenie zaskoczenie rather than listopad

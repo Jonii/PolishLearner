@@ -115,3 +115,14 @@ test('an adjective is no wrong choice for a noun', () => {
   const wrong = PL.NESTS.flatMap(nest => nest.members.filter(m => m.pos === 'n' && (PL.lexOf(m.w) || { forms: {} }).forms['m.NOM']).map(m => `${nest.id} ${m.w}`));
   assert.deepEqual([...wrong], []);
 });
+
+// jrzeć, słonić, glądać exist only behind a prefix. As a wrong choice they would be words that nobody has ever met.
+test('no verb that lives only behind prefixes is offered as a word', () => {
+  const bound = new Set(), known = new Set();
+  Object.values(PL.LEX).forEach(L => Object.values(L.forms || {}).flat().forEach(f => (L.bound ? bound : known).add(PL.norm(f))));
+  known.forEach(f => bound.delete(f));
+  assert.ok(bound.size > 500, `${bound.size} forms`);
+  all.filter(d => d.it.nest != null && d.it.type === 'cloze').forEach(({ it, opts }) => {
+    assert.deepEqual([...opts.filter(o => PL.norm(o) !== PL.norm(it.a) && bound.has(PL.norm(o)))], [], text(it));
+  });
+});

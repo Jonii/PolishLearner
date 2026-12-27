@@ -300,7 +300,7 @@ PL.nest({
     ['odczekać', 'od-|czek|-ać', 'to wait (for as long as one has to)', 'PFX:od', 'czekać', { p: 'the full time', s: 'wait the full time', ipf: 'odczekiwać',
       ex: [['{Odczekaj|Poczekaj|Zaczekaj} pięć minut i spróbuj jeszcze raz.', 'Wait five minutes and try again. (to a friend)']] }],
     ['wyczekiwać', 'wy-|czek|-iwać', 'to wait eagerly (for: GEN)', 'PFX:wy', 'czekać', { p: 'on and on', s: 'wait eagerly', asp: 'impf',
-      ex: [['Dzieci {wyczekiwały|oczekiwały} pierwszej gwiazdki.', 'The children were watching out for the first star.']],
+      ex: [['Dzieci {wyczekiwały|oczekiwały|czekały} pierwszej gwiazdki.', 'The children were watching out for the first star.']],
       n: 'On Christmas Eve supper begins when the first star is out.' }],
     ['oczekiwać', 'o-|czek|-iwać', 'to expect, await (GEN)', 'PFX:o', 'czekać', { p: '(faded)', asp: 'impf',
       ex: [['Nikt nie {oczekiwał} takiego wyniku.', 'Nobody expected a result like that.']] }],

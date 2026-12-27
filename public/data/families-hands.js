@@ -123,7 +123,7 @@ PL.nest({
     ['napiąć', 'na-|pią|-ć', 'to tighten, tense', 'PFX:na', 'piąć', { p: 'onto', lit: 'stretch onto (a bow, a drum)', ipf: 'napinać',
       ex: [['Kot {napiął|spiął|naprężył} mięśnie i skoczył.', 'The cat tensed its muscles and jumped.']] }],
     ['wspiąć się', 'ws-|pią|-ć', 'to climb up', 'PFX:wz', 'piąć', { p: 'up', lit: 'stretch upwards', ipf: 'wspinać się',
-      ex: [['W weekend {wspięliśmy|wspinaliśmy} się na Giewont.', 'At the weekend we climbed Giewont.']],
+      ex: [['W weekend {wspięliśmy|wspinaliśmy|pięliśmy} się na Giewont.', 'At the weekend we climbed Giewont.']],
       n: 'Giewont is the mountain above Zakopane. From the town it looks like a sleeping knight.' }],
     ['napięcie', 'na-|pię|-cie', 'tension; voltage', 'NOM:vn', 'napiąć', {
       ex: [['{Napięcie} rosło z każdą minutą meczu.', 'The tension grew with every minute of the match.']],
@@ -311,7 +311,7 @@ PL.nest({
       ex: [['{Wykręć|Odkręć} żarówkę, bo się przepaliła.', 'Take the light bulb out, it’s gone.']],
       n: '*wykręcić numer* = to dial a number, from the days when a telephone had a dial to turn.' }],
     ['przykręcić', 'przy-|kręc|-ić', 'to screw on; to turn down (the gas)', 'PFX:przy', 'kręcić', { p: 'onto', s: 'screw on', ipf: 'przykręcać',
-      ex: [['Trzeba {przykręcić} półkę do ściany.', 'The shelf has to be screwed to the wall.']] }],
+      ex: [['Trzeba {przykręcić|dokręcić} półkę do ściany.', 'The shelf has to be screwed to the wall.']] }],
     ['odkręcić', 'od-|kręc|-ić', 'to unscrew; to turn on (a tap)', 'PFX:od', 'kręcić', { p: 'un-', s: 'unscrew', ipf: 'odkręcać',
       ex: [['Nie mogę {odkręcić|otworzyć} tego słoika.', 'I can’t get this jar open.']],
       n: '*odkręcić wodę* = to turn the water on, *zakręcić wodę* = to turn it off.' }],
