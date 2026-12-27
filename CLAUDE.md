@@ -25,6 +25,8 @@ Polish, so they have to be able to trust it. That is behind most of the rules be
 ```
 node --test                               all tests, under a minute; one file: node --test tests/proof.test.js
 node tools/check-content.js               what does not add up in the content. Goal: “No warnings.”
+node tools/look.js                        draws cards of every kind, all pages and all stories in a browser, wide and
+                                          narrow; or only cards, pages, stories. Needs Playwright; half a minute
 node tools/cards.js GEN:negation          every card of a rule, a group (GEN) or a family (pisac), with wrong choices
 node tools/read.js "Nie mam czas."        how a text is read, word by word, and what the proofreader says; -v all readings
 node tools/measure.js                     how well the proofreader does; see the top of the file for --diff, --alarms, --gaps
@@ -51,6 +53,9 @@ Commit only when the tests and the content check are green.
 | a name of a place that is new in `words.tsv` | does it go with *w* or *na*? `LANDS` (na) and `EITHER` in `wording.js`; the rest are taken for towns and countries |
 | `derive.js` below the cutter | `tools/guesses.js` before and after. The cutter itself also cuts the dictionary: build it again and look at what moved |
 | `proof.js`, `typical.js`, `wording.js` | `measure.js` (no false alarm in `good.txt`) and `--alarms` before and after |
+| the layout: `style.css`, `practice.js`, a pattern, a new kind of card | `tools/look.js`, and look at a card of each kind yourself: it finds what is broken, not what is ugly |
+| a story | the content check, then `tools/look.js stories` |
+| the brackets in a gloss, `beside.js`, `families-labels.js` | they decide which meaning the reader shows: `measure.js --diff` |
 | a rule's title or text | they stand above its first card: they must not contain the answer of any of its cards |
 | cards | read them with `cards.js`, and look at one in the browser |
 | add a script | put it into `index.html` at its place; if it has no page in it, into `LOGIC` in `tools/load.js` as well |
@@ -73,6 +78,11 @@ does not know the proofreader.
   `PL.lexOf(word)` rather than `PL.LEX[word]`.
 - The second of two words with one spelling is numbered, `piec²`. The number must not reach a
   form, a clue, an answer or the voice: `PL.unnumbered()`.
+- A page that has been left stays in the document, only hidden. **Two pages must not use the same
+  element id** (a test looks). Try a page by walking to it from Practice, not by opening it directly.
+- A new family with a `cue` needs a place on a shelf, and an adjective in a family without an `ADJ:` or
+  `PART:` rule needs `pos: 'adj'`. The content check says both.
+- A verb that exists only behind prefixes (`hidden: 'bound'`) is `L.bound` in the lexicon.
 - `\b` and `\w` do not know Polish letters. Use `\p{L}` with the `u` flag.
 - A family word without a rule makes no cards. Two words of one family that mean the same need the
   same gloss, letter by letter, or one becomes a wrong answer for the other.
@@ -128,7 +138,7 @@ own answer was right, it goes into `alt` or, better, into a rule for all such ca
   tobie* are among them.
 - The reader does not see: a genitive of comparison after a far verb, most appositions, the
   difference between *Mnie na to nie stać* and *stać*, abbreviations that are names (USA, PKP).
-- Eighteen of the 217 rules have no Finnish note, because nothing worth saying came to mind.
+- Eighteen of the 220 rules have no Finnish note, because nothing worth saying came to mind.
 - Nobody has tried the Claude features with a real key in a browser yet; they were tested against
   a stand-in and, for the wording of the questions, by Claude sessions on paper (TUTOR.md).
 - The speech was never heard: there was no Polish voice where it was built.

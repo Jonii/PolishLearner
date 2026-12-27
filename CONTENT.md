@@ -23,9 +23,11 @@ share. A new file has to be added to `public/index.html`, among the others.
 | `cases.js`, `verbs.js`, `prefixes.js`, `building.js`, `sentences.js`, `smallwords.js` | the six sections: rules, sentences, phrases |
 | `partners.js`, `numbers.js`, `reflexive.js`, `questions.js`, `building-more.js`, `international.js`, `stories.js`, `signs.js`, `roads.js`, `pairs.js`, `twists.js` | more rules for them, each with a theme of its own |
 | `families.js`, `families-more.js`, `families-hands.js`, `families-senses.js`, `families-hidden.js`, `families-drift.js` | verb families: one root, every prefix |
+| `families-labels.js` | what the prefix says in a word's other meanings (*zajść*: behind, for the sun; to a place, for a visit) |
+| `tales.js` | the stories |
 | `lex-nouns.js`, `lex-adjectives.js`, `lex-verbs.js` | words with all their forms, written by hand |
 | `dictionary.js` | generated from `tools/dictionary/words.tsv`; never edit it |
-| `little.js`, `governs.js`, `idioms.js` | for the reader: small words, what verbs bring along, set expressions |
+| `little.js`, `governs.js`, `idioms.js`, `beside.js` | for the reader: small words, what verbs bring along, set expressions, which words go with which meaning of a verb |
 | `finnish.js` | how Finnish does it, a note for each rule; words that both have from somewhere else |
 | `alike.js` | words that Finnish builds the same way, or draws the same line around |
 | `scenes.js` | where a conversation with Claude can take place |
@@ -59,7 +61,7 @@ The rule is what the learner makes progress in; every exercise belongs to exactl
 | `f` | how common, 1 to 3 |
 | `o` | place in the teaching order of its section (lower is earlier) |
 | `kind` | the case (`GEN`) or tense (`pres past fut imp cond inf`) every answer must be in; the checker holds you to it |
-| `pattern` | the table beside its cards, if the answer itself does not say which |
+| `pattern` | the table beside its cards, if the answer itself does not say which. A pattern can have `instead: { być: 'v-jest' }`, another table for the cards of a word that is itself its model |
 | `q` | the question over its cards, if not “Which form fits?” |
 | `wants` | said to an answer that is right too: “This card is after …” |
 | `only` | a preference the rule hangs on (`'finnish'`) |
@@ -166,6 +168,26 @@ Good to know:
 - Bases that exist only with a prefix (*-jąć, -kładać*) are verbs with `hidden: 'bound'`.
   `lends: ['pp']` is for a form that only the prefixed ones have.
 
+## Stories
+
+```js
+{ id: 'kot', t: 'Kot', en: 'The cat', root: 'iść', nest: 'isc', lines: [
+  ['Rano kot {wy-szedł} z domu.', 'In the morning the cat left the house.'],
+  ['Kiedy {nad-szedł|przy} wieczór, …', 'When evening came, …'],
+] }
+```
+
+The gap is what stands before the hyphen. The whole format, with choices of aspect, names and
+paragraphs, is described at the top of `tales.js`. What makes a good one:
+
+- The English line settles the prefix. Read it alone: could another one be meant? Then it goes
+  behind the `|`, or the line has to say more.
+- Every word in a gap has the root of the story, and stands nowhere else in it.
+- It is a story, with a beginning and an end, and not a list of sentences.
+- The English is English. Reviewers found more to say about it than about the Polish.
+
+`node tools/look.js stories` plays them all to the end.
+
 ## Words that Finnish builds alike
 
 ```js
@@ -190,6 +212,8 @@ already, in a family or in the dictionary. `|` divides the Finnish word where th
 |---|---|
 | `m` | the meaning, if the one that the Finnish word has is not the first |
 | `set` | words that English does not keep apart: they are each other’s wrong answers |
+| `also`, `alt` | Polish words that are right too: *also* is “right as well, but …”, *alt* simply right |
+| `not` | Finnish words that would be right too, and are therefore never offered as wrong answers |
 | `build` | (of the nest) also a card that asks for the Polish word |
 
 Look up the Finnish word and its origin before you write it down. Whoever reads this knows Finnish.
@@ -268,6 +292,9 @@ homonyms or variants is meant. Each has a comment.
   before and after (CLAUDE.md).
 - **`idioms.js`**: expressions that mean more than their words. An entry with a literal meaning,
   `['in no time at all', 'in the blinking of an eye']`, also becomes a card.
+- **The brackets in a gloss decide meanings.** *to rely (on: na)*, *to drop (prices, temperature)*,
+  *to undress (somebody)*: the reader takes the meaning whose brackets fit the sentence. So write
+  there what goes with this meaning and not with the others. Longer lists stand in **`beside.js`**.
 - **`little.js`**: small words, frozen expressions, abbreviations, and the few adjectives that stand only after
   the verb (`PL.afterVerb`: *gotów, zdrów, pewien*).
 

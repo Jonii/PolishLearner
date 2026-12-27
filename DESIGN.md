@@ -62,19 +62,20 @@ public/js/
   swap.js        the same sentence with another prefix on its verb
   compare.js     the learner's answer beside ours
   mixups.js      what a wrong answer says about the one who gave it
+  tale.js        a story, cut into text and gaps
 
   srs.js         scheduler and progress              → SRS
   stamps.js      the sixteen pictures                → Stamps
   input.js       ą ć ę on any keyboard               → Input
   ui.js          how words are drawn; speech         → UI, Speech
-  practice.js, whole.js, table.js, apart.js, swapview.js, rules.js, settings.js, talk.js, app.js
+  practice.js, whole.js, taleview.js, table.js, apart.js, swapview.js, rules.js, settings.js, talk.js, app.js
   claude.js, tutor.js, ask.js     Claude, see TUTOR.md
 
 public/data/     the content, see CONTENT.md; dictionary.js is generated
 tools/           checks and builders, see CLAUDE.md
 ```
 
-Everything from `core.js` to `mixups.js` has no page in it: the tests and tools load the
+Everything from `core.js` to `tale.js` has no page in it: the tests and tools load the
 same files in Node (`tools/load.js`).
 
 ## From content to exercises
@@ -87,7 +88,7 @@ lexicon (words with all forms) · families · phrases · dictionary
 
 A **rule** is the unit of progress: “after a denied verb: the genitive”, “*wy-*: out”.
 Sentences are fresh examples of it. `PL.compile()` runs once when the page opens and
-makes about 12,000 exercises out of some 3,800 sentences and 2,000 family words:
+makes about 15,000 exercises out of some 6,000 sentences and 2,700 family words:
 
 | Card | Made from | Asks for |
 |---|---|---|
@@ -103,6 +104,19 @@ makes about 12,000 exercises out of some 3,800 sentences and 2,000 family words:
 Wrong choices are made fresh each time (`options.js`): the same word in another form, a
 word of the same family, a meaning from the same family. Two meanings that overlap are
 never offered together.
+
+## Stories
+
+Cards show one word at a time, and one word at a time hardly needs a prefix. A story does:
+*Kot wyszedł z domu, wszedł do sklepu i podszedł do lady*. So each story (`data/tales.js`) is built
+on one word, and wherever that word turns up it has lost its prefix. The English line beside
+the Polish one settles which it was; where two would do, both are right. In the aspect stories
+the gap is *czytałem* or *przeczytałem*, and the learner is told why. All of them were read by
+a reviewer, and solved by a reader who had not seen the answers.
+
+A story remembers which gaps were found at once and which with help, and prints a stamp for
+each into its border. A gap whose word has a card “Which prefix?” counts as that card, once
+the rule has been met.
 
 ## What an answer is worth
 
@@ -146,7 +160,12 @@ readings, and then the words around it vote:
 3. **Voting**: a preposition asks for its cases, so do verbs (`data/governs.js`), an
    adjective agrees with its noun, a clause wants one verb. Points are added, the best
    reading goes first. The rules of thumb stand in `score()`, most with an example.
-4. **Meaning**: which sense of *to*, *jak*, *się*, *zamek* is meant (`sense.js`).
+4. **Meaning**: which sense of *to*, *jak*, *się*, *zamek* is meant (`sense.js`). Verbs with
+   several meanings are told apart by their company: the sun *zachodzi* (sets), a change
+   *zachodzi* (occurs), I *zachodzę* to see a neighbour. Most of it stands in the glosses
+   themselves, as *to rely (on: na)*; the rest in `data/beside.js`. The prefix then says what
+   it does in that meaning (`data/families-labels.js`). Prepositions go by their noun: *po
+   głosie* (by), *po schodach* (up or down), *przez korek* (because of).
 5. **Joints**: what *który* stands for, whose *swój* is, which preposition repeats the
    prefix (`joints.js`).
 
@@ -166,7 +185,7 @@ It speaks up only when nothing the word could be would fit.
 How well it does, on sentences that somebody else wrote and that nobody looked at while
 working on it (`tools/measure.js`):
 
-- 110 sentences with 132 beginner's mistakes: 53 sentences put right as a whole, 67 of the
+- 110 sentences with 132 beginner's mistakes: 54 sentences put right as a whole, 68 of the
   mistakes noticed.
 - 220 correct sentences of the kind a learner writes: no false alarm.
 
@@ -178,8 +197,9 @@ have Claude look at a text that matters.
 `tools/dictionary/words.tsv` says which words there are, what they mean, what they are
 built from and, where the automatic cut fails, how they come apart. `build.py` fetches all
 their forms from Morfeusz 2 (SGJP), finds the patterns they share, and writes
-`public/data/dictionary.js`: one short line a word, 940 KB (360 KB on the wire) for a quarter of a million forms. A
-word joins the lexicon only when a text or a link asks for it.
+`public/data/dictionary.js`: one short line a word, 975 KB (365 KB on the wire) for some 350,000
+different forms, the families' words included. A word joins the lexicon only when a text or a
+link asks for it.
 
 **No form in it was made up by a language model.** The meanings were, and have been
 reviewed.
@@ -193,7 +213,7 @@ reviewed.
 - **Generated exercises.** One sentence gives up to three cards. It costs care: a card
   nobody has seen can be silly. `tools/check-content.js` and the tests look for that.
 - **Content by Claude, reviewed by other Claudes.** The reviewers got a written brief and no
-  view of the author's reasons, and found several hundred mistakes in all. What none of them
+  view of the author's reasons, and found well over a thousand mistakes in all. What none of them
   is, is a Polish teacher. If you know one, the cards marked “Something off?” and the
   pages of the families are the best place to begin.
 
@@ -202,10 +222,10 @@ reviewed.
 - **Listening.** The site speaks, but never asks you to write down what you heard. For ears that
   do not tell *ś* from *sz* yet, that would be worth more than another hundred cards.
   Needs a device with a Polish voice, which this workshop did not have.
-- **Aspect in a story.** A page of text in which every gap is *pisałem* or *napisałem*, and the
-  rest of the story decides.
-- **More families.** *ruszyć, sądzić, wierzyć, tworzyć, chować, rwać, lecieć, skoczyć, przeć* and
-  *raz* (*wyrazić, obrazić, zarazić, przerazić*) are in the dictionary, cut into pieces, but have
-  no page of their own.
+- **More stories**, longer ones, and some that mix the roots.
+- **More families.** Among the roots that have many everyday verbs and no page of their own yet are
+  *zwać* (nazwać, wezwać, odezwać się), *być* (odbyć, przybyć, nabyć), *puścić, pełnić, twierdzić,
+  wołać, mieścić, głosić, palić, rosnąć, budować, szukać, cenić, pracować*. All of these verbs are in
+  the dictionary, cut into pieces.
 - **Offline as an app**: a manifest and a service worker, some thirty lines.
 - Everything in [TUTOR.md](TUTOR.md).
