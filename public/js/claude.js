@@ -33,10 +33,13 @@ const Claude = (() => {
   const UNKNOWN = [5, 6.25, 0.5, 25];      // a stand-in model that is not in the list
   const DEFAULTS = { key: '', model: 'claude-opus-5-6', limit: 5, month: '', spent: 0, asked: 0 };
 
+  // Where the browser blocks storage, the mere mention of it throws, and that must not take the site down.
+  function storage() { try { return typeof localStorage === 'undefined' ? null : localStorage; } catch (e) { return null; } }
+
   // Replaced in tests and in the command-line tools.
   const env = {
     fetch: (...a) => fetch(...a),
-    storage: typeof localStorage === 'undefined' ? null : localStorage,
+    storage: storage(),
     now: () => new Date(),
     wait: ms => new Promise(done => { setTimeout(done, ms); }),
   };

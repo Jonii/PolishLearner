@@ -320,3 +320,13 @@ test('every conversation has a first line the site can read and has nothing agai
     assert.ok(s.t && s.who && s.en, s.id);
   });
 });
+
+test('a browser that blocks storage: the site still loads, and nothing is kept', () => {
+  const blocked = vm.createContext({ console, setTimeout });
+  Object.defineProperty(blocked, 'localStorage', { get() { throw new Error('The document is sandboxed'); } });
+  const fs = require('node:fs'), path = require('node:path');
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '../public/js/claude.js'), 'utf8'), blocked);
+  const its = vm.runInContext('Claude', blocked);
+  assert.equal(its.get().key, '');
+  assert.equal(its.set({ limit: 3 }), false);
+});
