@@ -57,6 +57,8 @@ PL.idioms({
   'spać/zasnąć jak zabity/zabita/zabici/zabite': ['to sleep very soundly', 'to sleep like one killed', '_nukkua kuin tukki_, like a log.'],
   'czuć/poczuć/wyczuć pismo nosem': ['to sense that something is up', 'to smell the writing with one’s nose', '_haistaa palaneen käryä_, to smell something burning.'],
   'wisieć/zawisnąć na_włosku': ['to be in danger of ending badly at any moment', 'to hang on a little hair', '_olla hiuskarvan varassa_, to be left to a hair.'],
+  'zaprzeć/zapierać dech/tchu (w piersiach)': ['to take one’s breath away', 'to block the breath in one’s chest', '_henkeäsalpaava_, breath-blocking, is what such a view is called.'],
+  'wytknąć/wytykać (kogoś) palcami/palcem': ['to point the finger at', 'to poke at somebody with one’s fingers', '_osoittaa sormella_, to point with the finger.'],
   'mieć muchy w nosie': ['to be in a bad mood', 'to have flies in one’s nose'],
   'mieć po_dziurki w_nosie (czegoś)': ['to be fed up with', 'to have something up to the holes in one’s nose', '_olla kurkkuaan myöten täynnä jotakin_, to be full of it up to one’s throat.'],
   'mieć węża w kieszeni': ['to be stingy', 'to have a snake in one’s pocket'],
@@ -98,6 +100,9 @@ PL.idioms({
 
 PL.sayings({
   'chcąc nie chcąc': 'like it or not',
+  'z zapartym tchem': ['with bated breath', 'with one’s breath blocked', '_henkeä pidätellen_, holding one’s breath.'],
+  'za pół darmo': ['for next to nothing', 'for half of nothing', '_puoli-ilmaiseksi_ halves it as well.'],
+  '~porażenie prądem': 'an electric shock',
   'twarzą w twarz': ['face to face', 'with the face into the face'],
   'każda potwora znajdzie swego amatora': ['there’s somebody for everybody', 'every (she-)monster will find her admirer'],
   'mądrej głowie dość dwie słowie': ['a word to the wise is enough', 'for a wise head two words are enough'],
@@ -236,6 +241,7 @@ PL.idioms({
   'rzucać/rzucić się w_oczy': 'to be striking, stand out',
   'przywiązywać wagę/wagi (do czegoś)': 'to attach importance to',
   'zdawać/zdać sobie sprawę/sprawy (z czegoś)': 'to realise, be aware of',
+  'uświadomić/uświadamiać sobie (coś)': 'to realise',
   'zadać/zadawać pytanie/pytania/pytań': 'to ask a question',
   'złożyć/składać życzenia/życzeń (komuś)': 'to give one’s best wishes',
   'złożyć/składać wizytę/wizyty (komuś)': 'to pay a visit',

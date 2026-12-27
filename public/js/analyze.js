@@ -56,7 +56,7 @@
   // How rare a word is: its place in the dictionary. Among the rarer half the places say less and less: they must not
   // cost a word more only because the dictionary has grown.
   function rarity(L) {
-    const place = L.row ? L.row.rank : L.rank || 0;
+    const place = PL.placeOf(L);
     return place > 6000 ? 6000 + (place - 6000) / 2 : place;
   }
   function formReading(lemma, key) {
@@ -338,7 +338,9 @@
       const framed = (x, i) => { const B = clause[i - 1], N = clause[i + 1], cells = x.readings.filter(r => r.pos === 'adj').map(r => r.slot || r.key); return !!B && !!N && OWNER.test(PL.norm(B.t)) && N.readings.some(n => n.pos === 'noun' && cells.includes(`${slotFor(n)}.${caseIn(n)}`)); };
       // Motyl to dorosła postać gąsienicy: nor after the "to" that says what something is
       const thatIs = x => { const i = clause.indexOf(x); return i > 1 && PL.norm(clause[i - 1].t) === 'to' && !!clause[i + 1] && clause[i + 1].readings.some(n => n.pos === 'noun') && x.readings.some(r => LOOKS.test(r.key || '') && r.word !== 'być'); };
-      const verbs = clause.filter(x => x.readings.some(here)), free = verbs.filter(x => !framed(x, clause.indexOf(x)) && !thatIs(x));
+      // osiedli nad rzeką: nor is anything that the preposition before it can have
+      const held = x => { const i = clause.indexOf(x), p = i > 0 && clause[i - 1].readings.find(r => r.kind === 'prep'); return !!p && x.readings.some(r => nominal(r) && caseIn(r) in p.cases); };
+      const verbs = clause.filter(x => x.readings.some(here) && !held(x)), free = verbs.filter(x => !framed(x, clause.indexOf(x)) && !thatIs(x));
       verbs.forEach(x => { if (free.length ? !free.includes(x) : thatIs(x)) x.noVerb = true; });
       const could = (free.length ? free : verbs).filter(x => !x.noVerb), inf = clause.filter(x => x.readings.some(isInf));
       if (could.length === 1) could[0].soleVerb = here;
@@ -517,8 +519,10 @@
       x.readings.forEach(r => {
         const c = caseIn(r), cell = r.slot || r.key || '';
         let s = { prep: 3.6, little: gov ? 1.6 : 3.6, form: 2, family: 1.6, prefixed: 1.4, guess: 0 }[r.kind] + (r.weight || 0) * 0.4 - (r.rank || 0) / 6000;
-        // wzbroniony, zagrożony: an adjective at least as common as its verb is a word of its own
-        if (r.rank > 4000 && /^pp(\.|$)/.test(r.key || '') && x.readings.some(y => y.pos === 'adj' && y.word !== r.word && y.rank && y.rank < r.rank + 3500)) s -= 0.45;
+        // zajęty, śpiący, interesujący: an adjective that has an entry of its own comes before the participle of its verb.
+        // But: kochany przez rodziców, został zamknięty
+        const byWhom = nextUp && PL.norm(nextUp.t) === 'przez' && !words.slice(i + 2, i + 5).some(y => y.readings.some(isTime)), wasDone = verb && /^zosta(ć|wać)$/.test(verb.readings[0].word || '');
+        if (/^p[pa](\.|$)/.test(r.key || '') && !byWhom && !(wasDone && caseIn(r) === 'NOM') && x.readings.some(y => y.pos === 'adj' && y.word !== r.word && !/^p[pa](\.|$)/.test(y.key || ''))) s -= 1.2;
         if (r.fixed) s += heldBy(x, nextUp) ? -6 : gov && gov.own.length ? 9 : 6;
         // spotkanie: a meeting, before "the act of meeting"; krążenie, which has an entry of its own, all the more
         if (/^vn/.test(r.key || '')) s -= x.readings.some(y => y.kind === 'form' && y.pos === 'noun' && !/^vn/.test(y.key || '') && y.slot === r.slot) ? 1 : 0.6;
@@ -546,7 +550,7 @@
             else if (c === 'NOM' && !subject) s += 0.85;
             else if (c === 'GEN' && !prev) s -= 0.8;
             if (r.pos === 'adj' && cell === 'm.ACC' && /ego$/.test(k)) s -= 0.6;     // only before a living noun
-            if (ofNoun && c === 'GEN' && (past === prev || r.pos === 'noun')) s += 1.6;
+            if (ofNoun && c === 'GEN' && (past === prev || r.pos === 'noun') && !/^(ja|ty|my|wy)$/.test(r.word || '')) s += 1.6;      // ta myśl mnie przeraziła
             if (ofNoun && object && c === 'ACC' && r.pos === 'noun' && !howLong(r, nextUp) && caseIn(prev.readings[0]) === 'ACC' && x.readings.some(y => y.word === r.word && caseIn(y) === 'GEN')) s -= 1;      // zrozumieli humor autora
             if (owned && c === 'ACC') s -= 1.5;
             if (owned && c === 'GEN' && !ofNoun) s += 1.6;
@@ -554,6 +558,7 @@
             if (r.pos === 'noun' && prev && isDoing(prev.readings[0]) && !!prev.readings[0].word && PL.takesObject(prev.readings[0].word) && !wantsObject(ASKS[prev.readings[0].word] || []) && !x.readings.some(y => y.pos === 'noun' && prev.readings.some(a => a.pos === 'adj' && (a.slot || a.key) === `${slotFor(y)}.${caseIn(y)}`))) s += { ACC: 1.5, NOM: -1 }[c] || 0;
             if (r.pos !== 'adj' && byWhich && byWhich.includes(c)) s += 2.5;      // ręce pełne roboty
             if (c === 'DAT' && r.pos === 'noun' && prev && prev.noun && caseIn(prev.readings[0]) === 'DAT') s -= 1.5;      // poddany transfuzji krwi
+            if (cell === 'pl.DAT' && !asks.includes('DAT') && !gives(name)) s -= 0.8;      // Uderzył grom: a thunderbolt, not “to the games”
             if (c === 'DAT' && /m$/.test(k) && clauseAt(words, i).some(y => /^(wz|za)broni/.test(PL.norm(y.t)))) s += 4;      // Nieupoważnionym wstęp wzbroniony: whom it is forbidden to
             // Położyłem na stole ciastka: what the verb still lacks. But: w centrum miasta
             if (ofNoun && c === 'ACC' && cell === 'pl.ACC' && prev.had.gov && verb && !object && !negated && !wantsObject(asks) && PL.takesObject(verb.readings[0].word || '') && KEEPS.test(prev.readings[0].word || '')) s += 0.6;
@@ -593,16 +598,25 @@
           const passive = verb && /^(być|zosta(ć|wać))$/.test(verb.readings[0].word || '');
           // To gra dla dzieci, To gra planszowa: a game. But: To gra ważną rolę
           if (r.pos === 'noun' && c === 'NOM' && !gov && prev && !x.breaks && prev.starts && PL.norm(prev.t) === 'to' && x.readings.some(finite) && (!nextUp || PL.norm(nextUp.t) === 'dla' || nextUp.readings.some(y => y.pos === 'adj' && (y.slot || y.key) === `${slotFor(r)}.NOM`))) s += 2.5;
-          if (onlyPlural(r) && !x.readings.some(y => isVerb(y) || (passive && y.pos === 'adj'))) s += 0.6;       // lody: ice cream, not pieces of ice
+          if (onlyPlural(r) && !x.readings.some(y => isVerb(y) || (passive && y.pos === 'adj'))) s += x.readings.some(y => y.word !== r.word && y.pos === 'noun' && y.slot === r.slot && !/^\p{Lu}/u.test(y.word)) ? 1.6 : 0.6;       // lody: ice cream, not pieces of ice
+          // Tom to fizyk: a physicist, not “of physics”
+          if (/^(NOM|GEN)$/.test(c) && r.pos === 'noun' && !gov && !verb && prev && PL.norm(prev.t) === 'to' && x.readings.every(y => y.pos === 'noun') && x.readings.some(y => y.word !== r.word) && words[i - 2] && !prev.breaks && words[i - 2].noun && caseIn(words[i - 2].readings[0]) === 'NOM') s += c === 'NOM' ? 1 : -1;
           if (k === 'nią' && c === 'ACC' && !gov) s -= 4;                                                       // with her; “her” is ją
           if (r.word === 'ono' && c === 'ACC') s -= 0.3;                                                        // je: them, more often than it
           if (verb && c === 'NOM' && !(joined && caseIn(joined.readings[0]) === 'NOM')) s -= mismatch(verb.readings[0], r);
         }
         if (x.noVerb && finite(r)) s -= 3;
-        if (isVerb(r)) s += x.must && finite(r) ? 12 : (gov ? -3 : verb || r.key === 'inf' ? 0.2 : 1.2) + (x.soleVerb && x.soleVerb(r) ? (prev && !verb && prev.had.gov && nominal(prev.readings[0]) ? 4 : 2) : 0);      // Na stole stała zupa.
+        if (isVerb(r)) s += x.must && finite(r) ? 12 : (gov ? -3 : verb || r.key === 'inf' ? 0.2 : 1.2) + (x.soleVerb && x.soleVerb(r) ? (prev && !verb && prev.had.gov && nominal(prev.readings[0]) ? 4 : 2.1) : 0)      // Na stole stała zupa.
+          + (x.soleVerb && x.soleVerb(r) && who && !verb && /^past\.3/.test(r.key || '') && r.key.slice(6, 8) === (who.slot || who.key || '').slice(0, 2) && !mismatch(r, who) ? 0.5 : 0);      // Członkowie plemienia osiedli tu: no housing estates
         if (isVerb(r) && nextUp && PL.norm(nextUp.t) === 'się') s += 2;
         if (finite(r) && verb && verb.readings[0].key === r.key && prev && AND.test(PL.norm(prev.t))) s += 1.5;      // siedzi i gada: no reptile
+        if (/^imp\./.test(r.key || '') && prev && !x.breaks) {
+          if (verb && verb.readings[0].key === r.key && AND.test(PL.norm(prev.t))) s += 1.5;      // Zakryj oczy i podstaw dłoń: no foundations
+          if (prev.readings.some(a => a.pos === 'adj' && x.readings.some(n => n.pos === 'noun' && `${slotFor(n)}.${caseIn(n)}` === (a.slot || a.key)))) s -= 2;      // jaka myśl: a thought
+        }
         if (/^past\.3/.test(r.key || '') && verb && verb.readings[0].word === 'być' && verb.readings[0].key.startsWith('fut') && verb.readings[0].key.endsWith(r.key.slice(6, 8))) s += 6;      // będzie żył: no veins
+        if (k === 'mieć' && /^imp/.test(r.key || '')) s -= 6;      // to have, no order to sweep
+        if (k === 'trzecie' && isVerb(r)) s -= 3;      // the third, hardly ever “you rub”
         if (r.word === 'zwyknąć' && !infinitiveAfter(words, i)) s -= 8;      // zwykły dzień; but: zwykł mawiać
         if (r.key === 'inf' && verb && MODAL.test(verb.readings[0].word || '')) s += 2;      // nie mogę odkryć
         if (k === 'proszę') s += (r.kind === 'little') === !(nextUp && (ASKED_FOR.test(PL.norm(nextUp.t)) || (/^(pana|panią|państwa)$/.test(PL.norm(nextUp.t)) && words[i + 2] && PL.norm(words[i + 2].t) === 'o'))) ? 3 : -3;      // please; but proszę o ciszę, proszę cię
@@ -618,7 +632,7 @@
         // "of dams", "plagues" and "to Annie" have to be asked for; otherwise these are there, at once and nor
         if (r.pos === 'noun' && (!gov || (k === 'gorąco' && gov.word === 'za')) && (MOSTLY.test(k) || (k === 'potem' && !prev)) && !(prev && !x.breaks && (counts(prev.readings[0]) || (prev.readings[0].pos === 'adj' && caseIn(prev.readings[0]) === caseIn(r))))) s -= gov ? 6 : 3;
         // Nie odważył się wyjść, nie mam ochoty wyjść: to go out, hardly “of exits”. But: nie ma wyjść, liczba wyjść, szukam przejść
-        if (cell === 'pl.GEN' && /ć$/.test(k) && !gov && !many && !few && (!ofNoun || TO_DO.test(prev.readings[0].word || '')) && x.readings.some(y => y.key === 'inf')) s -= none || (asks.includes('GEN') && !/^(potrzebować|bać|(na)?uczyć|od(mówić|mawiać)|za(bronić|braniać|kazać|kazywać))( się)?$/.test(name)) ? 1.5 : 4;
+        if (cell === 'pl.GEN' && /ć$/.test(k) && !gov && !many && !few && !(x.digits && fiveOn(x)) && (!ofNoun || TO_DO.test(prev.readings[0].word || '')) && x.readings.some(y => y.key === 'inf')) s -= none || (asks.includes('GEN') && !/^(potrzebować|bać|(na)?uczyć|od(mówić|mawiać)|za(bronić|braniać|kazać|kazywać))( się)?$/.test(name)) ? 1.5 : 4;
         if (k === 'je' && finite(r) && nextUp && nextUp.readings[0].key === 'inf') s -= 4;      // je realizować: them
         if (/^pp/.test(r.key || '') && c === 'NOM' && verb && /^zosta(ć|wać)$/.test(verb.readings[0].word || '')) s += 0.6;      // został oskarżony: was accused, no defendant yet
         // stało się: happened; stało: stood
@@ -863,6 +877,13 @@
       const sure = !some || PL.norm((words[i + 1] || x).t) === 'siebie' || (N && /^(śmierć|zwycięstwo|wygrana|porażka|klęska|zguba|sukces|zysk)$/.test(N.word));
       const best = x.readings.find(r => r.word === (sure ? 'pewny' : 'pewien') && (r.slot || r.key) === (top.slot || top.key));
       if (best && best !== top) { best.score = top.score + 1; rank(x); }
+    });
+    // Zrobił to sam: he, not what he did
+    words.forEach((x, i) => {
+      const top = x.readings[0], himself = /^sam[ei]?$/.test(PL.norm(x.t)) && top.word === 'sam' && caseIn(top) === 'ACC' && !x.with && !x.had.gov
+        && !(words[i - 1] && !x.breaks && words[i - 1].readings[0].pos === 'adj' && caseIn(words[i - 1].readings[0]) === 'ACC' && (words[i - 1].readings[0].slot || words[i - 1].readings[0].key) === (top.slot || top.key));
+      const best = himself && x.readings.find(r => r.word === 'sam' && caseIn(r) === 'NOM');
+      if (best) { best.score = top.score + 1; rank(x); }
     });
   }
 

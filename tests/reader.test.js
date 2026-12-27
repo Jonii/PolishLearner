@@ -322,3 +322,24 @@ test('whose: a possessive between two nouns does not part them', () => {
   assert.equal(cell('Pamiętam smak jego dłoni.', 'dłoni'), 'sg.GEN');
   assert.equal(cell('Dał siostrze jej książkę.', 'książkę'), 'sg.ACC');
 });
+
+test('an adjective that has an entry of its own comes before the participle of its verb, unless somebody does it', () => same([
+  ['Jestem dziś bardzo zajęty.', 'zajęty=zajęty NOM'], ['Był zajęty przez cały dzień.', 'zajęty=zajęty NOM'], ['Ten sklep jest otwarty.', 'otwarty=otwarty NOM'],
+  ['Obejrzałem bardzo interesujący film.', 'interesujący=interesujący ACC'], ['Jestem śpiąca.', 'śpiąca=śpiący NOM'],
+  ['Drzwi zostały zamknięte.', 'zamknięte=zamknąć NOM'], ['Pies jest kochany przez całą rodzinę.', 'kochany=kochać NOM'],
+]));
+
+test('whom something hurts, frightens or knows is no genitive, only because a noun stands before it', () => same([
+  ['Brzuch mnie boli.', 'mnie=ja ACC'], ['Twój brat cię pozdrawia.', 'cię=ty ACC'], ['Kto nas zna?', 'nas=my ACC'],
+  ['Nikt mnie nie lubi.', 'mnie=ja GEN'], ['Tom mnie słucha.', 'mnie=ja GEN'], ['Ta sprawa mnie nie dotyczy.', 'mnie=ja GEN'],
+]));
+
+test('sam is the one who does it, unless it says “the same”', () => same([
+  ['Zrobił to sam.', 'sam=sam NOM'], ['Musiałyśmy zrobić wszystko same.', 'same=sam NOM'], ['Mam ten sam problem.', 'sam=sam ACC'], ['Kupiłam takie same buty.', 'same=sam ACC'],
+]));
+
+test('the only verb a sentence can have is its verb', () => same([
+  ['Członkowie plemienia osiedli nad rzeką.', 'osiedli=osiąść past.3pl.v'], ['To kłamstwo ciąży mi na sumieniu.', 'ciąży=ciążyć pres.3sg'],
+  ['Zamknij oczy i podstaw dłoń.', 'podstaw=podstawić imp.2sg'], ['Jaka myśl przyszła ci do głowy?', 'myśl=myśl NOM', 'przyszła=przyjść past.3sg.f'],
+  ['Mam sałatkę z octem i solą.', 'solą=sól INS'], ['Tom to fizyk.', 'fizyk=fizyk NOM'],
+]));

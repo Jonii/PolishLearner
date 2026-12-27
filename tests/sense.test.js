@@ -186,3 +186,12 @@ test('a card with a picture says what it is good for among other pictures', () =
   const others = PL.ITEMS.filter(it => it.type === 'meaning' && it.rule !== 'SW:idiom');
   others.forEach(it => assert.ok(!PL.optionsFor(it).some(o => pictures.has(o)), it.word));
 });
+
+test('of a word that has drifted, the meaning that fits what stands around it', () => same([
+  ['Zwiedziliśmy stary zamek.', 'zamek', 'castle'], ['Klucz nie pasuje do zamka.', 'zamka', 'lock'],
+  ['Podkreśl wszystkie czasowniki.', 'Podkreśl', 'underline'], ['Lekarz podkreślał wagę snu.', 'podkreślał', 'emphasise'],
+  ['Dokonali ważnego odkrycia.', 'Dokonali', 'make'], ['Kto dokonał tej zbrodni?', 'dokonał', 'commit'],
+  ['Ta teoria opiera się na badaniach.', 'opiera', 'base'], ['Nie mogłam oprzeć się pokusie.', 'oprzeć', 'resist'],
+  ['Ktoś zaczepił mnie na ulicy.', 'zaczepił', 'accost'], ['Policja szuka podejrzanego.', 'podejrzanego', 'suspect'], ['To podejrzany typ.', 'podejrzany', 'suspicious'],
+  ['Każdy chce być kochany.', 'kochany', 'loved'], ['Dokonał tego sam.', 'sam', 'alone'], ['Zrób to sam!', 'to', 'this'],
+]));

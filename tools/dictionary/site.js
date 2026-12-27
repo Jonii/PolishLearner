@@ -34,7 +34,7 @@ function missing() {
     adverbs: [...adverbs],
     tables: Object.keys(PL.LEX),
     lines: [...Object.keys(PL.LITTLE), ...Object.keys(PL.PREP)],
-    own: words.filter(L => !L.hidden).map(L => [L.lemma.replace(/ się$|²/g, ''), L.pos === 'noun' ? `noun ${L.g}` : L.pos === 'verb' ? `verb ${L.asp === 'pf' ? 'pf' : 'ipf'}` : L.pos]),
+    own: words.filter(L => !L.hidden && !/²/.test(L.lemma)).map(L => [L.lemma.replace(/ się$/, ''), L.pos === 'noun' ? `noun ${L.g}` : L.pos === 'verb' ? `verb ${L.asp === 'pf' ? 'pf' : 'ipf'}` : L.pos]),
   };
 }
 

@@ -99,6 +99,7 @@ PL.governs({
     about: `pytać, zapytać, spytać, dowiadywać się, martwić się, niepokoić się, zaniepokoić się, troszczyć się, zatroszczyć się, kłócić się, pokłócić się, spierać się, obrażać się, obrazić się, chodzić, pytanie, kłótnia`,
     of: 'dbać, zadbać, oskarżać, oskarżyć, podejrzewać, zazdrosny',
     over: 'potykać się, potknąć się',
+    on: 'zaczepić, zaczepiać, zahaczyć, zahaczać',
     against: 'opierać, oprzeć, opierać się, oprzeć się, uderzać, uderzyć',
   },
   'o LOC': {

@@ -459,9 +459,6 @@ bach	interj	bang!	-	-	-
 bachor	noun m1	brat (contemptuous)	-	-	-
 backup	noun m3	backup	-	-	-
 bacznie	adv	closely, watchfully	baczny	-	-
-baczność	noun f	attention (a military posture); (mieć się na baczności) to be on one’s guard	-	-	-
-baczny	adj	watchful, attentive	baczyć	-	-
-baczyć	verb ipf	to mind, to be careful (of: na) (formal)	-	-	-
 badacz	noun m1	researcher, scholar	badać	-	-
 badać	verb ipf	to study, to research; to examine	-	zbadać	-
 badanie	noun n	examination, test; (plural) research	badać	-	-
@@ -670,7 +667,7 @@ bezpiecznie	adv	safely, securely	bezpieczny	-	-
 bezpiecznik	noun m3	fuse; safety catch	bezpieczny	-	-
 bezpłatnie	adv	free of charge	bezpłatny	-	-
 bezpodstawnie	adv	without grounds	bezpodstawny	-	-
-bezpodstawny	adj	groundless	podstawa	-	-
+bezpodstawny	adj	groundless	podstawa	-	bez-:without|pod-:under|staw:make stand|-ny:(adjective)~ADJ:ny
 bezpośredni	adj	direct, immediate; straightforward	pośredni	-	bez-|po-|średni~ADJ:neg
 bezpośrednio	adv	directly, immediately	bezpośredni	-	bez-|po-:(faded)|średni:middle|-o
 bezpowrotnie	adv	irretrievably, for good	-	-	bez-:without|powrot:return|-n|-ie~ADV:o
@@ -1083,7 +1080,7 @@ całodzienny	adj	all-day	dzień	-	cał:whole|-o-|dzien:day|-ny
 całokształt	noun m3	the whole, the entirety	kształt	-	cał:whole|-o-|kształt:shape
 całościowy	adj	comprehensive, overall	całość	-	-
 całość	noun f	the whole, entirety	cały	-	-
-całus	noun m2	kiss	całować	-	-
+całus	noun m2	kiss	całować	-	cał:kiss|-us:(noun)~-
 cały	adj	whole, all; unharmed	-	-	-
 Cambridge	noun n	Cambridge	-	-	-
 cappuccino	noun n	cappuccino	-	-	-
@@ -1279,7 +1276,6 @@ chwyt	noun m3	grip, hold; trick	chwytać	-	chwyt
 chwytać	verb ipf	to grab; (się) to clutch, to grab hold (of: GEN, za)	chwycić	chwycić	-
 chybiać	verb ipf	to miss (a target)	-	chybić	!
 chybić	verb pf	to miss (a target)	-	chybiać	!
-chylić	verb ipf	to bend, to bow (one’s head)	-	-	-
 chytry	adj	sly, cunning; greedy (informal)	-	-	-
 ciałko	noun n	little body; corpuscle	ciało	-	-
 ciało	noun n	body	-	-	-
@@ -1459,8 +1455,6 @@ czekoladka	noun f	chocolate (one of a box)	czekolada	-	-
 czekoladowy	adj	chocolate (as in chocolate cake)	czekolada	-	-
 czelność	noun f	nerve, cheek (impudence)	czoło	-	czel:forehead|-n|-ość
 czepek	noun m3	cap (close-fitting, as for swimming), bonnet	-	-	-
-czepiać	verb ipf	(się) to pick on, to nitpick; to cling (to)	czepić	czepić	-
-czepić	verb pf	(się) to latch on to, to cling (to)	-	czepiać	-
 czereśnia	noun f	sweet cherry	-	-	-
 czerń	noun f	black, blackness	czarny	-	-
 czerpać	verb ipf	to draw, to get, to derive (from: z)	-	zaczerpnąć	-
@@ -1563,16 +1557,12 @@ Daniel	noun m1	a man’s name	-	-	-
 danina	noun f	levy, tribute	-	-	-
 Danka	noun f	a woman’s name (short for Danuta)	-	-	-
 dany	adj	given, the one in question	dać	-	da|-ny~PART:ny
-dar	noun m3	gift; talent	-	-	-
 darczyńca	noun m1	donor	dar	-	dar:gift|czyń:do|-ca
 daremnie	adv	in vain	daremny	-	-
 daremny	adj	futile, vain	-	-	-
 Dariusz	noun m1	a man’s name	-	-	-
-darmo	adv	(za darmo) for free; (na darmo) in vain	-	-	-
-darmowy	adj	free, free of charge	darmo	-	-
 darowizna	noun f	donation	darować	-	-
 darowywać	verb ipf	to give as a gift, to let (somebody) off	darować	darować	-
-darzyć	verb ipf	to hold in (trust, affection); literally to gift with	dar	-	-
 daszek	noun m3	peak (of a cap); small roof, canopy	dach	-	-
 datek	noun m3	donation, contribution	dać	-	-
 datować	verb ipf	to date (a letter, a find); (się) to date (from a time)	data	-	-
@@ -1785,7 +1775,6 @@ dojrzewać	verb ipf	to ripen, to mature	dojrzeć	dojrzeć	-
 dojrzewanie	noun n	puberty; ripening	dojrzewać	-	-
 dojście	noun n	access, approach	dojść	-	-
 dok	noun m3	dock	-	-	-
-dokańczać	verb ipf	to finish, to complete	dokończyć	dokończyć	-
 dokarmiać	verb ipf	to feed (birds in winter), to give extra food	dokarmić	dokarmić	:extra
 dokarmić	verb pf	to feed up, to give extra food	karmić	dokarmiać	:extra
 dokładka	noun f	second helping	dokładać	-	-
@@ -1793,10 +1782,7 @@ dokładnie	adv	exactly, precisely; thoroughly	dokładny	-	-
 dokładność	noun f	accuracy, precision	dokładny	-	-
 dokładny	adj	exact, precise; thorough	-	-	-
 dokoła	adv	all around	-	-	-
-dokonać	verb pf	to carry out, to make; to accomplish; (się) to take place, to come about	-	dokonywać	-
 dokonanie	noun n	accomplishment	dokonać	-	-
-dokonywać	verb ipf	to carry out, to make; to accomplish; (się) to take place, to come about	dokonać	dokonać	-
-dokończyć	verb pf	to finish, to complete	kończyć	dokańczać	:to the end
 dokopać	verb pf	to thrash, to give a beating (DAT) (informal); (się) to dig down (to: do)	kopać	-	do-:as far as|kopać:kick, dig
 doktor	noun m1	doctor (medical or PhD)	-	-	-
 doktorancki	adj	PhD, doctoral	doktorant	-	-
@@ -1917,32 +1903,22 @@ dostawczy	adj	delivery (as in delivery van)	dostawa	-	-
 dostępność	noun f	availability, accessibility	dostępny	-	-
 dostosować	verb pf	to adapt, to adjust (to: do); (się) to adapt, to fit in (with: do)	stosować	dostosowywać	:to fit
 dostosowywać	verb ipf	to adapt, to adjust (to: do); (się) to adapt, to fit in (with: do)	dostosować	dostosować	-
-dostrzec	verb pf	to notice, to spot	-	dostrzegać	-
-dostrzegać	verb ipf	to notice, to see	dostrzec	dostrzec	-
 dosunąć	verb pf	to push up close; (się) to move closer	sunąć	dosuwać	:up to
 dosuwać	verb ipf	to push up close; (się) to move closer	dosunąć	dosunąć	-
 dosypiać	verb ipf	to sleep on a little longer; to get enough sleep (mostly with nie)	dospać	dospać	do-:to the end|sypi:sleep|-ać
 doszczętnie	adv	completely (destroyed)	szczątek	-	do-:to the end|szczęt:scraps|-n|-ie
 doszukać	verb pf	(się) to find, to discover (after a search)	szukać	doszukiwać	:as far as
 doszukiwać	verb ipf	(się) to look for, to try to see (in: w)	doszukać	doszukać	:as far as
-doświadczać	verb ipf	to experience, to undergo	doświadczyć	doświadczyć	-
 doświadczalny	adj	experimental	doświadczyć	-	doświadcz:experience|-alny~ADJ:ny
-doświadczenie	noun n	experience; experiment	doświadczyć	-	-
-doświadczony	adj	experienced	doświadczyć	-	-
-doświadczyć	verb pf	to experience, to undergo	-	doświadczać	-
 dotacja	noun f	subsidy, grant	dotować	-	-
 dotąd	adv	so far, until now; up to here	-	-	-
 dotkliwie	adv	severely, painfully	dotkliwy	-	-
-dotkliwy	adj	severe, painful	dotknąć	-	-
 dotować	verb ipf	to subsidise	-	-	-
 dotrwać	verb pf	to last, to hold out (until: do)	trwać	-	:to the end
 dotrzeć	verb pf	to reach, to get (to: do)	-	docierać	-
 dotychczas	adv	so far, until now	czas	-	do-:until|tych:these|czas:times~-
 dotychczasowy	adj	previous, existing up to now	dotychczas	-	-
 dotyczyć	verb ipf	to concern, to be about, to apply to	-	-	-
-dotyk	noun m3	touch	dotykać	-	do-:as far as|tyk:touch
-dotykać	verb ipf	to touch; to affect	dotknąć	dotknąć	-
-dotykowy	adj	touch (as in touch screen)	dotyk	-	-
 doustnie	adv	by mouth	doustny	-	-
 doustny	adj	oral (of a medicine)	usta	-	do-:into|ust:mouth|-ny
 dowalić	verb pf	to add (something nasty) (informal); to let (somebody) have it, to hit (DAT) (informal)	walić	-	:extra
@@ -2075,7 +2051,7 @@ dworka	noun f	lady-in-waiting	dwór	-	dwor:court|-ka:female~SFX:fem
 dworski	adj	court, courtly	dwór	-	dwor:court|-ski
 dwójka	noun f	two, number two; pair	dwa	-	-
 dwór	noun m3	manor house; court; (na dworze) outside	-	-	-
-dwudziestka	noun f	(number) twenty	dwadzieścia	-	-
+dwudziestka	noun f	(number) twenty	dwadzieścia	-	dwu:two|-dziest:tens|-ka:thing~NOM:ek
 dwudziestolecie	noun n	twenty years; twentieth anniversary	rok	-	dwudziest:twenty|-o-|leci:year|-e
 dwukrotnie	adv	twice, twofold	dwukrotny	-	-
 dwukrotny	adj	double, twofold	-	-	-
@@ -4089,7 +4065,6 @@ kłamca	noun m1	liar	kłamać	-	-
 kłamczucha	noun f	liar, fibber (a woman)	kłamczuch	-	kłam:lie|-czuch:one who|-a:female~-
 kłamliwy	adj	lying, untrue	kłamać	-	-
 kłamstwo	noun n	lie, falsehood	kłamać	-	-
-kłaniać	verb ipf	(się) to bow; to greet	-	ukłonić	-
 kłapać	verb ipf	to snap, to flap	-	-	-
 kłębek	noun m3	ball (of wool)	-	-	-
 kłoda	noun f	log	-	-	-
@@ -4280,7 +4255,6 @@ komunikator	noun m3	messaging app	komunikować	-	-
 komunikować	verb ipf	to communicate, to announce; (się) to communicate (with: z)	-	zakomunikować	-
 komunista	noun m1	communist	komunizm	-	-
 komunistyczny	adj	communist	komunista	-	-
-konać	verb ipf	to be dying (bookish)	-	skonać	-
 koncentracja	noun f	concentration	koncentrować	-	-
 koncentracyjny	adj	concentration- (of a camp)	koncentracja	-	koncentrac:concentrate|-yjny
 koncentrować	verb ipf	to focus; (się) to concentrate (on: na)	-	skoncentrować	-
@@ -4312,10 +4286,8 @@ kongresmen	noun m1	congressman	kongres	-	-
 kongresowy	adj	congress	kongres	-	-
 koniczyna	noun f	clover	-	-	-
 koniczynka	noun f	(little) clover	koniczyna	-	-
-koniec	noun m3	end	-	-	-
 koniecznie	adv	necessarily, by all means	konieczny	-	-
 konieczność	noun f	necessity, need	konieczny	-	-
-konieczny	adj	necessary, essential	-	-	-
 konik	noun m2	little horse, pony	koń	-	-
 konina	noun f	horse meat	koń	-	kon:horse|-ina:meat~SFX:ina
 koniunktura	noun f	economic situation, boom	-	-	-
@@ -4404,10 +4376,9 @@ konwersacja	noun f	conversation	-	-	-
 konwersja	noun f	conversion	-	-	-
 konwertować	verb ipf	to convert (a file)	-	przekonwertować	-
 konwój	noun m3	convoy	-	-	-
-końcowy	adj	final, closing	koniec	-	-
-końcówka	noun f	ending, final part; tip	końcowy	-	-
-kończyć	verb ipf	to finish; (się) to end, run out	koniec	skończyć	-
-kończyna	noun f	limb	koniec	-	-
+końcowy	adj	final, closing	koniec	-	końc:end|-owy:of …~ADJ:owy
+końcówka	noun f	ending, final part; tip	końcowy	-	końc:end|-ówka:the … one~SFX:owka
+kończyna	noun f	limb	koniec	-	kończ:end|-yna:(noun)~-
 kooperacja	noun f	cooperation	-	-	-
 koordynacja	noun f	coordination	koordynować	-	-
 koordynator	noun m1	coordinator	koordynować	-	-
@@ -4501,7 +4472,7 @@ koszulka	noun f	T-shirt, sports shirt	koszula	-	-
 koszyczek	noun m3	little basket	koszyk	-	-
 koszyk	noun m3	basket	kosz	-	-
 koszykarski	adj	basketball	koszykarz	-	-
-koszykarz	noun m1	basketball player	koszykówka	-	-
+koszykarz	noun m1	basketball player	koszykówka	-	koszyk:basket|-arz:one who~SFX:arz
 kościelny	adj	church, ecclesiastical	kościół	-	kościel:church|-ny:of …~ADJ:ny
 kościółek	noun m3	little church	kościół	-	kościół:church|-ek:little~DIM:m
 kość	noun f	bone; (plural) dice	-	-	-
@@ -4557,10 +4528,7 @@ krem	noun m3	cream (for the skin or in cakes)	-	-	-
 Kreml	noun m3	the Kremlin	-	-	-
 kremowy	adj	cream, creamy	krem	-	-
 kreować	verb ipf	to create, shape	-	wykreować	-
-kres	noun m3	end, limit	-	-	-
-kreska	noun f	line, dash, stroke	-	-	-
 kreskówka	noun f	cartoon	kreska	-	kresk:line|-ówka:thing~SFX:owka
-kreślić	verb ipf	to draw, to sketch	-	nakreślić	-
 kret	noun m2	mole (the animal)	-	-	-
 kretyn	noun m1	idiot, moron (an insult)	-	-	-
 krew	noun f	blood	-	-	-
@@ -4582,8 +4550,8 @@ kropka	noun f	dot, spot; full stop	-	-	-
 kropla	noun f	drop (of liquid)	-	-	-
 kroplówka	noun f	drip (in hospital)	kropla	-	kropl:drop|-ówka:thing~SFX:owka
 krowa	noun f	cow	-	-	-
-królewicz	noun m1	prince (a king’s son)	król	-	-
-królewna	noun f	princess, king’s daughter	król	-	-
+królewicz	noun m1	prince (a king’s son)	król	-	król:king|-ewicz:son of~-
+królewna	noun f	princess, king’s daughter	król	-	król:king|-ewna:daughter of~-
 królewski	adj	royal, king’s	król	-	król:king|-ewski:of …~ADJ:ski
 króliczek	noun m2	bunny, little rabbit	królik	-	królicz:rabbit|-ek:little~DIM:m
 królik	noun m2	rabbit	król	-	król:king|-ik:little~DIM:m
@@ -5477,7 +5445,6 @@ Miami	noun n	Miami	-	-	-
 miano	noun n	name, title (formal)	-	-	-
 mianować	verb both	to appoint, name (to a post)	miano	-	-
 mianowicie	conj	namely, that is	-	-	-
-miara	noun f	measure, measurement; extent	-	-	-
 miarka	noun f	measuring cup or tape	miara	-	-
 miasteczko	noun n	small town	miasto	-	-
 miau	interj	miaow	-	-	-
@@ -5502,7 +5469,6 @@ miernik	noun m3	meter, gauge; measure	mierzyć	-	-
 miernota	noun f	mediocrity	mierny	-	-
 mierny	adj	mediocre, poor	-	-	-
 mierzeja	noun f	spit (of land)	-	-	-
-mierzyć	verb ipf	to measure; to try on; to aim (at: do)	miara	zmierzyć	-
 miesiączka	noun f	(menstrual) period	miesiąc	-	miesiącz:month|-ka:thing~-
 miesięcznica	noun f	monthly anniversary	miesiąc	-	-
 miesięcznie	adv	monthly, per month	miesięczny	-	-
@@ -5625,12 +5591,11 @@ mit	noun m3	myth	-	-	-
 mitologia	noun f	mythology	mit	-	mit|-o-|logia:study
 mityczny	adj	mythical	mit	-	-
 mix	noun m3	mix, mixture	-	-	-
-mknąć	verb ipf	to speed along	-	-	-
 mleczko	noun n	cleansing milk, lotion; (ptasie mleczko) chocolate-covered marshmallow	mleko	-	-
 mleć	verb ipf	to grind, to mince (in everyday speech often mielić)	-	zemleć	-
 młodo	adv	young (as in to look young)	młody	-	-
 młodociany	adj	juvenile, underage	młody	-	młod:young|-ociany
-młodzieniec	noun m1	young man, youth (bookish)	młody	-	-
+młodzieniec	noun m1	young man, youth (bookish)	młody	-	młodz:young|-ieniec:one who~SFX:agent
 młodzieńczy	adj	youthful	młodzieniec	-	-
 młodzieżowy	adj	youth, for young people	młodzież	-	-
 młodzieżówka	noun f	youth team, youth wing (informal)	młodzież	-	-
@@ -5836,8 +5801,6 @@ nabywca	noun m1	buyer	nabywać	-	-
 nabywczy	adj	purchasing (as in purchasing power)	nabywca	-	-
 nachalny	adj	pushy	-	-	-
 nachmurzyć	verb pf	(się) to scowl, to frown	chmura	-	na-:(faded)|chmurz:cloud|-yć
-nachylać	verb ipf	to bend, to tilt (something); (się) to bend over, to lean over	nachylić	nachylić	-
-nachylić	verb pf	to bend, to tilt (something); (się) to bend over, to lean over	-	nachylać	na-:over|chyl:bend|-ić
 nacierać	verb ipf	to rub (with: INS); to attack (na)	natrzeć	natrzeć	:onto
 nacierpieć	verb pf	(się) to suffer a great deal	cierpieć	-	:one’s fill
 nacieszyć	verb pf	(się) to enjoy to the full, to get enough (of: INS)	cieszyć	-	:one’s fill
@@ -5870,9 +5833,7 @@ nadganiać	verb ipf	to catch up on	-	nadgonić	:(faded)
 nadgarstek	noun m3	wrist	garść	-	nad-:above|garst:cupped hand|-ek:thing
 nadgonić	verb pf	to catch up on	gonić	nadganiać	:(faded)
 nadleśnictwo	noun n	forest district (and its office)	leśnictwo	-	nad-:over|leś:forest|-nictwo
-nadmiar	noun m3	excess, surplus	miara	-	:over
 nadmiernie	adv	excessively, too much	nadmierny	-	-
-nadmierny	adj	excessive	nadmiar	-	-
 nadprzyrodzony	adj	supernatural	-	-	nad-:beyond|przyrodz:nature|-ony
 nadrzędny	adj	overriding, superior	-	-	nad-:over|rzęd:rank|-ny
 nadstawiać	verb ipf	to hold out; (uszu) to prick up (one’s ears)	nadstawić	nadstawić	:(faded)
@@ -5892,7 +5853,6 @@ nadziewać	verb ipf	to stuff, fill	-	nadziać	!
 nadzorca	noun m1	overseer	nadzór	-	-
 nadzorczy	adj	supervisory	nadzór	-	-
 nadzorować	verb ipf	to supervise, oversee	nadzór	-	-
-nadzór	noun m3	supervision, oversight	-	-	-
 nadzwyczaj	adv	exceptionally	-	-	-
 nadzwyczajnie	adv	extraordinarily	nadzwyczajny	-	-
 nafta	noun f	paraffin, kerosene	-	-	-
@@ -5933,8 +5893,6 @@ najprzeróżniejszy	adj	all sorts of, every kind of	przeróżny	-	naj-:the most|
 najróżniejszy	adj	all sorts of, the most varied	różny	-	naj-:the most|różn:different|-iejszy:-er
 nakarmić	verb pf	to feed; to breastfeed	karmić	karmić	-
 nakład	noun m3	print run; (plural) expenditure	nakładać	-	-
-nakłaniać	verb ipf	to persuade, induce	-	nakłonić	!
-nakłonić	verb pf	to persuade, induce	-	nakłaniać	!
 nakreślić	verb pf	to sketch, to outline	kreślić	kreślić	-
 nakrzyczeć	verb pf	to shout (at: na)	krzyczeć	-	:onto
 nalegać	verb ipf	to insist, press	-	-	-
@@ -5959,8 +5917,6 @@ namaścić	verb pf	to anoint	maść	namaszczać	:onto
 namęczyć	verb pf	(się) to go to a lot of trouble, to toil	męczyć	-	:one’s fill
 namiar	noun m3	(mostly plural, namiary) contact details, where to find somebody (informal)	-	-	-
 namiastka	noun f	(poor) substitute	-	-	-
-namierzać	verb ipf	to locate, to track down	namierzyć	namierzyć	:onto
-namierzyć	verb pf	to locate, to track down	mierzyć	namierzać	:onto
 namiestnik	noun m1	governor (of a province)	-	-	!
 namieszać	verb pf	to cause confusion, to stir up trouble (informal)	mieszać	-	:a lot
 namiętnie	adv	passionately	namiętny	-	-
@@ -6083,7 +6039,6 @@ natarcie	noun n	attack, charge	natrzeć	-	-
 natarczywy	adj	pushy, insistent	-	-	!
 natchnienie	noun n	inspiration	-	-	na-:into|tchn:breathe|-ienie
 natężenie	noun n	intensity	-	-	-
-natknąć	verb pf	(się) to come across, to run into (na)	tknąć	natykać	:onto
 natrafiać	verb ipf	to come across, to encounter (na)	natrafić	natrafić	-
 natrafić	verb pf	to come across, to hit upon (na)	trafić	natrafiać	:onto
 natrudzić	verb pf	(się) to go to a lot of trouble	trudzić	-	:a lot
@@ -6093,7 +6048,6 @@ natura	noun f	nature	-	-	-
 naturalnie	adv	naturally, of course	naturalny	-	-
 natychmiastowo	adv	instantly	natychmiastowy	-	-
 natychmiastowy	adj	immediate, instant	natychmiast	-	-
-natykać	verb ipf	(się) to come across, to run into (na)	natknąć	natknąć	-
 nauczać	verb ipf	to teach (formal)	nauczyć	nauczyć	-
 nauczanie	noun n	teaching	nauczać	-	-
 nauczycielski	adj	teacher’s, teaching	nauczyciel	-	-
@@ -6221,13 +6175,13 @@ niedługi	adj	short, not long	długi	-	-
 niedobór	noun m3	shortage, deficiency	-	-	-
 niedobry	adj	bad, not good	dobry	-	-
 niedobrze	adv	badly, not well; (to feel) sick	dobrze	-	-
-niedociągnięcie	noun n	shortcoming, flaw	dociągnąć	-	-
+niedociągnięcie	noun n	shortcoming, flaw	dociągnąć	-	nie-:not|do-:as far as|ciąg:pull|-nięcie:…-ing~NOM:vn
 niedogodność	noun f	inconvenience	niedogodny	-	-
 niedogodny	adj	inconvenient	dogodny	-	-
 niedojrzały	adj	immature, unripe	dojrzały	-	-
 niedokładnie	adv	inaccurately	niedokładny	-	-
 niedokładny	adj	inaccurate, imprecise	dokładny	-	-
-niedokończony	adj	unfinished	dokończyć	-	-
+niedokończony	adj	unfinished	dokończyć	-	nie-:not|do-:to the end|kończ:end|-ony:…-ed~ADJ:neg
 niedola	noun f	misery, hard lot (literary)	-	-	nie-:not|dola:lot~-
 niedopatrzenie	noun n	oversight	-	-	-
 niedopuszczalny	adj	unacceptable	dopuszczalny	-	nie-:not|do-:as far as|puszcz:let go|-alny:-able~ADJ:neg
@@ -6239,7 +6193,7 @@ niedostatecznie	adv	insufficiently, not enough	niedostateczny	-	-
 niedostateczny	adj	insufficient; fail (the lowest school mark)	dostateczny	-	-
 niedostatek	noun m3	shortage; poverty	dostatek	-	-
 niedostępny	adj	inaccessible, unavailable	dostępny	-	-
-niedoświadczony	adj	inexperienced	doświadczyć	-	-
+niedoświadczony	adj	inexperienced	doświadczyć	-	nie-:not|do-:(faded)|świadcz:bear witness|-ony:…-ed~ADJ:neg
 niedouczony	adj	ill-educated	uczony	-	nie-:not|do-:to the end|ucz:learn|-ony~ADJ:neg
 niedowidzieć	verb ipf	to have poor eyesight	widzieć	-	nie-:not|do-:to the end|widz:see|-ieć:(verb)~-
 niedowierzanie	noun n	disbelief	dowierzać	-	-
@@ -6324,7 +6278,7 @@ nienawiść	noun f	hatred, hate	nienawidzić	-	-
 nienormalny	adj	abnormal; mad (informal)	normalny	-	-
 nieobecność	noun f	absence	nieobecny	-	-
 nieobecny	adj	absent	obecny	-	-
-nieobliczalny	adj	unpredictable, capable of anything	obliczyć	-	-
+nieobliczalny	adj	unpredictable, capable of anything	obliczyć	-	nie-:not|ob-:all around|licz:count|-alny:-able~ADJ:neg
 nieoceniony	adj	invaluable	ocenić	-	-
 nieodłączny	adj	inseparable, inherent	-	-	nie-:not|od-:away|łącz:join|-ny~ADJ:neg
 nieodpowiedni	adj	unsuitable, inappropriate	odpowiedni	-	-
@@ -6337,7 +6291,6 @@ nieodzowny	adj	indispensable	-	-	!
 nieoficjalnie	adv	unofficially	nieoficjalny	-	-
 nieoficjalny	adj	unofficial, informal	oficjalny	-	-
 nieograniczony	adj	unlimited	ograniczyć	-	-
-nieokreślony	adj	indefinite, vague	określony	-	-
 nieopodal	adv	nearby	-	-	-
 nieosiągalny	adj	unattainable, unreachable	osiągalny	-	-
 nieostrożnie	adv	carelessly	nieostrożny	-	-
@@ -6359,11 +6312,11 @@ niepodległość	noun f	independence (of a country)	niepodległy	-	-
 niepodległy	adj	independent, sovereign	podległy	-	-
 niepodobny	adj	unlike, not similar	podobny	-	-
 niepodważalny	adj	indisputable	podważać	-	nie-:not|pod-:under|waż:lever|-alny
-niepojęty	adj	inconceivable	pojąć	-	-
+niepojęty	adj	inconceivable	pojąć	-	nie-:not|po-:done|ję:take|-ty:…-ed~ADJ:neg
 niepokalany	adj	immaculate	-	-	-
 niepokoić	verb ipf	to worry, disturb; (się) to be anxious	niepokój	zaniepokoić	nie-|poko:peace|-ić
 niepokojąco	adv	worryingly	niepokoić	-	-
-niepokonany	adj	undefeated, invincible	pokonać	-	-
+niepokonany	adj	undefeated, invincible	pokonać	-	nie-:not|po-:done|kon:end|-any:…-ed~ADJ:neg
 niepokój	noun m3	anxiety, concern; unrest	pokój	-	nie-:not|pokój:peace~ADJ:neg
 niepoprawnie	adv	incorrectly	niepoprawny	-	-
 niepoprawny	adj	incorrect; incorrigible	poprawny	-	-
@@ -6433,7 +6386,6 @@ niesamowity	adj	incredible, amazing; uncanny	-	-	-
 nieskomplikowany	adj	simple, uncomplicated	skomplikować	-	nie-:not|skomplikow:complicate|-any:…-ed~ADJ:neg
 nieskończenie	adv	infinitely	-	-	-
 nieskończoność	noun f	infinity	nieskończony	-	-
-nieskończony	adj	infinite, endless	skończyć	-	nie-:not|s-:done|kończ:end|-ony
 nieskuteczny	adj	ineffective	skuteczny	-	-
 niesłusznie	adv	wrongly, unjustly	niesłuszny	-	-
 niesłuszny	adj	wrong, unjustified	słuszny	-	-
@@ -6472,7 +6424,6 @@ nieśmiertelność	noun f	immortality	nieśmiertelny	-	-
 nieśmiertelny	adj	immortal	śmiertelny	-	-
 nieśmieszny	adj	unfunny	śmieszny	-	-
 nieświadomie	adv	unknowingly, unconsciously	nieświadomy	-	-
-nieświadomy	adj	unaware, unconscious	świadomy	-	-
 nietakt	noun m3	tactlessness, faux pas	takt	-	-
 nietaktowny	adj	tactless	taktowny	-	-
 nietknięty	adj	untouched, intact	tknąć	-	nie-:not|tk:touch|-nięty:…-ed
@@ -6483,7 +6434,6 @@ nietowarzyski	adj	unsociable	towarzyski	-	-
 nietrudno	adv	not hard, easy	trudny	-	-
 nietrzeźwy	adj	drunk, not sober	trzeźwy	-	-
 nietykalność	noun f	inviolability	nietykalny	-	nie-:not|tyk:touch|-aln|-ość
-nietykalny	adj	untouchable	-	-	nie-:not|tyk:touch|-alny:-able
 nietypowo	adv	unusually	nietypowy	-	-
 nietypowy	adj	unusual, atypical	typowy	-	-
 nieuchronnie	adv	inevitably	nieuchronny	-	-
@@ -6492,7 +6442,7 @@ nieuchwytny	adj	elusive	uchwycić	-	nie-:not|u-:managing it|chwyt:grasp|-ny:-abl
 nieuczciwie	adv	dishonestly	nieuczciwy	-	-
 nieuczciwość	noun f	dishonesty	nieuczciwy	-	-
 nieuczciwy	adj	dishonest, unfair	uczciwy	-	-
-nieudacznik	noun m1	loser, failure (a person)	udać	-	-
+nieudacznik	noun m1	loser, failure (a person)	udać	-	nie-:not|u-:managing it|da:give|-cznik:the … one~SFX:nik
 nieudany	adj	unsuccessful, failed	udany	-	-
 nieudolnie	adv	ineptly, clumsily	nieudolny	-	-
 nieudolność	noun f	incompetence	nieudolny	-	-
@@ -6503,7 +6453,6 @@ nieugięty	adj	unyielding	ugiąć	-	-
 nieuleczalny	adj	incurable	uleczyć	-	nie-:not|u-:done|lecz:cure|-alny:-able~ADJ:neg
 nieumyślnie	adv	unintentionally	nieumyślny	-	-
 nieumyślny	adj	unintentional	umyślny	-	-
-nieunikniony	adj	inevitable	uniknąć	-	nie-:not|u-:away|nik:vanish|-niony
 nieuprzejmie	adv	rudely	nieuprzejmy	-	-
 nieuprzejmość	noun f	rudeness	nieuprzejmy	-	-
 nieuprzejmy	adj	impolite, rude	uprzejmy	-	-
@@ -6542,7 +6491,6 @@ niewolnica	noun f	slave (a woman)	niewolnik	-	-
 niewolnictwo	noun n	slavery	niewolnik	-	-
 niewolniczy	adj	slave	niewolnik	-	-
 niewolnik	noun m1	slave	niewola	-	-
-niewybaczalny	adj	unforgivable	wybaczać	-	-
 niewydolność	noun f	failure (of an organ)	-	-	nie-:not|wydol:cope|-ność
 niewygodnie	adv	uncomfortably	niewygodny	-	-
 niewygodny	adj	uncomfortable; inconvenient, awkward	wygodny	-	-
@@ -6550,7 +6498,7 @@ niewykluczony	adj	(niewykluczone, że …) it may well be that …, it cannot be
 niewykonalny	adj	not feasible	wykonać	-	nie-:not|wy-:to the end|kon:do|-alny:-able~ADJ:neg
 niewykształcony	adj	uneducated	wykształcony	-	-
 niewyobrażalnie	adv	unimaginably	niewyobrażalny	-	-
-niewyobrażalny	adj	unimaginable	wyobrażać	-	-
+niewyobrażalny	adj	unimaginable	wyobrażać	-	nie-:not|wy-:out|ob-:all around|raż:strike|-alny:-able~ADJ:neg
 niewypał	noun m3	unexploded shell; flop, dud	wypalić	-	nie-:not|wy-:off|pał:fire~-
 niewyraźnie	adv	unclearly, indistinctly	niewyraźny	-	-
 niewyraźny	adj	unclear, blurred; off-colour	wyraźny	-	-
@@ -6568,7 +6516,7 @@ niezaprzeczalnie	adv	undeniably	niezaprzeczalny	-	-
 niezaprzeczalny	adj	undeniable	zaprzeczać	-	-
 niezastąpiony	adj	irreplaceable	zastąpić	-	nie-:not|zastąp:replace|-iony:…-ed~ADJ:neg
 niezauważalny	adj	imperceptible	zauważalny	-	nie-:not|zauważ:notice|-alny:-able~ADJ:neg
-niezauważony	adj	unnoticed	zauważyć	-	-
+niezauważony	adj	unnoticed	zauważyć	-	nie-:not|za-:done|u-:(faded)|waż:weigh|-ony:…-ed~ADJ:neg
 niezawisłość	noun f	independence (of judges)	-	-	nie-:not|za-:(faded)|wis:hang|-ł|-ość
 niezawodny	adj	reliable, unfailing	zawieść	-	nie-:not|za-:astray|wod:lead|-ny:-able
 niezbadany	adj	unexplored; unfathomable	zbadać	-	nie-:not|zbad:explore|-any:…-ed~ADJ:neg
@@ -6606,7 +6554,7 @@ niezrozumiały	adj	incomprehensible	zrozumiały	-	-
 niezrozumienie	noun n	lack of understanding	zrozumieć	-	-
 niezrównany	adj	incomparable, unmatched	-	-	nie-:not|z-:done|równ:equal|-any~ADJ:neg
 niezupełnie	adv	not quite	zupełny	-	-
-niezwiązany	adj	unrelated (to: z)	związać	-	-
+niezwiązany	adj	unrelated (to: z)	związać	-	nie-:not|z-:together|wiąz:tie|-any:…-ed~ADJ:neg
 niezwłocznie	adv	without delay	niezwłoczny	-	nie-|z-|włocz|-n|-ie
 niezwłoczny	adj	immediate, prompt	zwlekać	-	nie-|z-|włocz|-ny
 nieźle	adv	not badly, quite well	niezły	-	-
@@ -6616,8 +6564,6 @@ Nigeria	noun f	Nigeria	-	-	-
 nigeryjski	adj	Nigerian	Nigeria	-	-
 nikąd	adv	(donikąd) nowhere; (znikąd) from nowhere	-	-	!
 nikiel	noun m3	nickel	-	-	-
-nikły	adj	faint, slight, very small	niknąć	-	nik:fade|-ły:that has …~PART:ly
-niknąć	verb ipf	to fade, to disappear	-	zniknąć	-
 nikotyna	noun f	nicotine	-	-	-
 Nil	noun m3	the Nile	-	-	-
 Nina	noun f	a woman’s name	-	-	-
@@ -6739,8 +6685,6 @@ obcy	adj	foreign, strange; a stranger	-	-	-
 obczyzna	noun f	foreign parts, exile	obcy	-	-
 obdarować	verb pf	to give presents to	darować	obdarowywać	:(faded)
 obdarowywać	verb ipf	to give presents to	obdarować	obdarować	:(faded)
-obdarzać	verb ipf	to bestow (on somebody), endow	obdarzyć	obdarzyć	:all over
-obdarzyć	verb pf	to bestow (on somebody), endow	darzyć	obdarzać	:all over
 obecnie	adv	currently, at present	obecny	-	-
 obecność	noun f	presence, attendance	obecny	-	-
 obecny	adj	present, current	-	-	-
@@ -6818,15 +6762,10 @@ obóz	noun m3	camp	-	-	-
 obrabować	verb pf	to rob	rabować	rabować	:all over
 obradować	verb ipf	to sit in session, to debate	obrady	-	-
 obrady	noun	debates, proceedings	radzić	-	ob-:about|rad:advise|-y
-obraz	noun m3	picture, painting, image	-	-	-
-obraza	noun f	insult, offence	obrazić	-	ob-|raz|-a~NOM:zero
-obrazek	noun m3	small picture, illustration	obraz	-	-
-obrazić	verb pf	to offend; (się) to take offence (at: na)	razić	obrażać	ob-:(faded)|razić:strike
 obrazkowy	adj	picture (historyjka obrazkowa: picture story)	obrazek	-	-
 obrazować	verb ipf	to illustrate, show	obraz	zobrazować	-
 obraźliwie	adv	offensively	obraźliwy	-	ob-:(faded)|raź:strike|-liw|-ie
 obraźliwy	adj	offensive, insulting	obrazić	-	ob-:(faded)|raź:strike|-liwy
-obrażać	verb ipf	to offend; (się) to take offence (at: na)	obrazić	obrazić	ob-:(faded)|rażać:strike
 obrażenie	noun n	injury	obrazić	-	ob-:(faded)|raż:strike|-enie
 obrączka	noun f	wedding ring	-	-	-
 obręb	noun m3	area, bounds; (w obrębie) within	-	-	-
@@ -6971,9 +6910,6 @@ odchrząknąć	verb pf	to clear one’s throat	chrząknąć	-	:away
 odchudzać	verb ipf	to slim down; (się) to be on a diet, to try to lose weight	odchudzić	odchudzić	:make
 odchudzanie	noun n	slimming, losing weight	odchudzać	-	od-:make|chudz:thin|-anie
 odchudzić	verb pf	to slim down; (się) to slim, to lose weight	chudy	odchudzać	:make
-odchylać	verb ipf	to tilt back; (się) to deviate	odchylić	odchylić	-
-odchylenie	noun n	deviation	odchylić	-	-
-odchylić	verb pf	to tilt back; (się) to deviate	-	odchylać	-
 odciążać	verb ipf	to relieve, to take a load off	odciążyć	odciążyć	od-:off|ciąż:weight|-ać
 odciążyć	verb pf	to relieve, to take a load off	-	odciążać	od-:off|ciąż:weight|-yć
 odcień	noun m3	shade, hue	cień	-	:off
@@ -6981,8 +6917,6 @@ odcinkowy	adj	in sections, by section	odcinek	-	-
 odcisk	noun m3	print, imprint; corn (on a foot)	odcisnąć	-	od-:off|cisk:press~NOM:zero
 odciskać	verb ipf	to leave (a print, a mark); to press out	odcisnąć	odcisnąć	-
 odcisnąć	verb pf	to leave (a print, a mark); to press out	cisnąć	odciskać	:off
-odczepiać	verb ipf	to detach, to unhook; (się) to come off; to leave alone (od) (informal)	odczepić	odczepić	:off
-odczepić	verb pf	to detach, to unhook; (się) to come off; to leave alone (od) (informal)	czepić	odczepiać	:off
 odczucie	noun n	feeling, sensation	odczuć	-	-
 odczuć	verb pf	to feel, to sense	czuć	odczuwać	:back
 odczuwać	verb ipf	to feel, to sense	odczuć	odczuć	-
@@ -7006,7 +6940,6 @@ odechcieć	verb pf	(się) to be put off, to lose the wish (odechciało mi się: 
 odechciewać	verb ipf	(się) to be put off, to lose the wish (odechciewa mi się: I’m losing the wish)	odechcieć	odechcieć	:un-
 odejście	noun n	departure	odejść	-	-
 odepchnąć	verb pf	to push away, to repel	pchnąć	odpychać	:away
-odeprzeć	verb pf	to repel, to beat back; to refute; to retort	-	odpierać	ode-:back|prze:push|-ć
 oderwać	verb pf	to tear off, to tear away; (się) to come off, to break away; to tear oneself away (from: od)	rwać	odrywać	:off
 odetchnąć	verb pf	to take a breath; to breathe a sigh of relief	dech	oddychać	ode-:(faded)|tch:breath|-nąć
 odezwać	verb pf	(się) to speak up; to get in touch	zwać	odzywać	:back
@@ -7041,8 +6974,6 @@ odmalować	verb pf	to repaint; (się) to show (on somebody’s face: na)	malowa�
 odmiennie	adv	differently	odmienny	-	-
 odmienność	noun f	otherness, difference	odmienny	-	-
 odmienny	adj	different, dissimilar	odmienić	-	-
-odmierzać	verb ipf	to measure out	odmierzyć	odmierzyć	:off
-odmierzyć	verb pf	to measure out	mierzyć	odmierzać	:off
 odmowa	noun f	refusal	odmówić	-	-
 odmrażać	verb ipf	to defrost	odmrozić	odmrozić	:un-
 odmrozić	verb pf	to defrost; to get frostbite in	mrozić	odmrażać	:un-
@@ -7063,15 +6994,12 @@ odosobniony	adj	isolated, solitary	-	-	-
 odpadek	noun m3	scrap, piece of waste	odpaść	-	-
 odpalać	verb ipf	to start (an engine); to fire, to launch	odpalić	odpalić	od-:off|palać:fire
 odpalić	verb pf	to start (an engine); to fire, to launch	palić	odpalać	od-:off|palić:fire
-odpierać	verb ipf	to repel, to beat back; to refute	odeprzeć	odeprzeć	od-:back|pier:push|-ać
 odpierdalać	verb ipf	to do (something stupid) (vulgar); (się) to piss off, to leave alone (od) (vulgar)	odpierdolić	odpierdolić	:off
 odpierdolić	verb pf	to do (something stupid) (vulgar); (się) to piss off, to leave alone (od) (vulgar)	pierdolić	odpierdalać	:off
 odpis	noun m3	copy (of a document); tax write-off	odpisać	-	od-:off|pis:write
 odpoczynek	noun m3	rest	odpocząć	-	od-:(faded)|po-:(faded)|czyn:rest|-ek
 odpokutować	verb pf	to atone for	pokutować	pokutować	-
 odpornościowy	adj	immune	odporność	-	-
-odporność	noun f	resistance, immunity	odporny	-	-
-odporny	adj	resistant, immune (to: na)	-	-	-
 odpowiedni	adj	suitable, appropriate, right	odpowiadać	-	-
 odpowiednik	noun m3	equivalent, counterpart	odpowiedni	-	-
 odpowiednio	adv	appropriately, accordingly; respectively	odpowiedni	-	-
@@ -7089,7 +7017,6 @@ odra	noun f	measles; (Odra) the river Oder	-	-	-
 odraczać	verb ipf	to postpone, adjourn (formal)	-	odroczyć	!
 odradzić	verb pf	to advise against	radzić	odradzać	:against
 odrastać	verb ipf	to grow back	odrosnąć	odrosnąć	:again
-odraza	noun f	disgust, revulsion	-	-	-
 odrażający	adj	repulsive, disgusting	-	-	-
 odreagować	verb pf	to unwind, to work off (stress)	reagować	odreagowywać	:off
 odreagowywać	verb ipf	to unwind, to work off (stress)	odreagować	odreagować	:off
@@ -7118,9 +7045,6 @@ odsiadywać	verb ipf	to serve (a sentence)	odsiedzieć	odsiedzieć	:the full tim
 odsiedzieć	verb pf	to serve (a sentence)	siedzieć	odsiadywać	od-:the full time|siedz:sit|-ieć:(verb)~-
 odskakiwać	verb ipf	to jump aside, to jump back; to bounce off	odskoczyć	odskoczyć	-
 odskoczyć	verb pf	to jump aside, to jump back; to bounce off	skoczyć	odskakiwać	:away
-odsłaniać	verb ipf	to uncover, to reveal, to unveil	odsłonić	odsłonić	-
-odsłona	noun f	new version; page view; scene (of a play)	odsłonić	-	-
-odsłonić	verb pf	to uncover, to reveal, to unveil	-	odsłaniać	-
 odsprzedać	verb pf	to resell, to sell on	sprzedać	odsprzedawać	:again
 odsprzedawać	verb ipf	to resell, to sell on	odsprzedać	odsprzedać	:again
 odstać	verb pf	to stand (one’s time in a queue); (się) to settle (of a liquid)	stać	-	:the full time
@@ -7172,8 +7096,8 @@ odwrotnie	adv	the other way round, conversely	odwrotny	-	-
 odwrotność	noun f	reverse, opposite	odwrotny	-	-
 odwzajemniać	verb ipf	to return, reciprocate	odwzajemnić	odwzajemnić	:back
 odwzajemnić	verb pf	to return, reciprocate	wzajemny	odwzajemniać	:back
-odwzorować	verb pf	to reproduce, to copy; to map	wzór	odwzorowywać	:after a model
-odwzorowywać	verb ipf	to reproduce, to copy; to map	odwzorować	odwzorować	:after a model
+odwzorować	verb pf	to reproduce, to copy; to map	wzór	odwzorowywać	od-:after a model|w-:up|zor:look|-ować:(verb)~-
+odwzorowywać	verb ipf	to reproduce, to copy; to map	odwzorować	odwzorować	od-:after a model|w-:up|zor:look|-owywać:keep …ing~ASP:ipf
 odzew	noun m3	response	-	-	od-:back|zew:call
 odziać	verb pf	to clothe, to dress (formal)	-	odziewać	o-:around|dzi:dress|-ać
 odziedziczyć	verb pf	to inherit	dziedziczyć	dziedziczyć	o-:done|dziedzicz:heir|-yć
@@ -7282,13 +7206,7 @@ okrągły	adj	round	krąg	-	:all around
 okrążać	verb ipf	to circle, go round	okrążyć	okrążyć	-
 okrążenie	noun n	lap	okrążyć	-	-
 okrążyć	verb pf	to circle, go round	krążyć	okrążać	:around
-okres	noun m3	period, time; (menstrual) period	-	-	-
 okresowo	adv	periodically, from time to time	okresowy	-	-
-okresowy	adj	periodic, temporary	okres	-	-
-określać	verb ipf	to define, to describe, to determine	określić	określić	-
-określenie	noun n	term, expression	określić	-	-
-określić	verb pf	to define, to describe, to determine	kreślić	określać	:around
-określony	adj	specific, certain, definite	określić	-	-
 okręg	noun m3	district; (electoral) constituency	krąg	-	:around
 okręgowy	adj	district, regional	okręg	-	-
 okręt	noun m3	ship, warship	-	-	-
@@ -7355,7 +7273,6 @@ opanować	verb pf	to bring under control; to master (a skill); (się) to control
 opanowany	adj	composed, calm	opanować	-	-
 opanowywać	verb ipf	to bring under control; to master (a skill)	opanować	opanować	o-:all over|panow:master|-ywać
 opar	noun m3	(opary) fumes, vapour	-	-	!
-oparcie	noun n	back (of a chair); support	oprzeć	-	-
 oparzenie	noun n	burn, scald	oparzyć	-	o-|parz:scald|-enie
 oparzyć	verb pf	to burn, to scald	parzyć	parzyć	o-|parz:scald|-yć
 opaska	noun f	band (round the head or the arm); (opaska uciskowa) tourniquet	pas	-	o-:around|pas:belt|-ka:thing~NOM:ek
@@ -7379,7 +7296,6 @@ opiekować	verb ipf	(się) to look after, to take care of	opieka	zaopiekować	-
 opiekun	noun m1	guardian, carer, supervisor	opieka	-	opiek|-un:one who
 opiekunka	noun f	carer, babysitter (a woman)	opiekun	-	-
 opiekuńczy	adj	caring, protective; welfare (state)	opiekun	-	opiek|-uń:one who|-czy
-opierać	verb ipf	to lean, to base (on: na); (się) to lean (on, against); to resist	oprzeć	oprzeć	-
 opierdalać	verb ipf	to tell off (vulgar); (się) to loaf about (vulgar)	opierdolić	opierdolić	:(faded)
 opierdolić	verb pf	to tell off (vulgar); to eat up (vulgar)	pierdolić	opierdalać	:(faded)
 opieszałość	noun f	tardiness, sluggishness	opieszały	-	-
@@ -7408,7 +7324,6 @@ opowieść	noun f	story, tale	opowiedzieć	-	o-|po-|wieść
 opozycja	noun f	opposition	-	-	-
 opozycjonista	noun m1	member of the opposition	opozycja	-	-
 opozycyjny	adj	opposition (party, politician)	opozycja	-	-
-opór	noun m3	resistance, opposition	oprzeć	-	-
 opóźniać	verb ipf	to delay, to hold up; (się) to be delayed, to be running late	opóźnić	opóźnić	-
 opóźnić	verb pf	to delay, to hold up; (się) to be delayed, to be running late	późny	opóźniać	:make
 opóźnienie	noun n	delay	opóźnić	-	-
@@ -7421,7 +7336,6 @@ oprocentowanie	noun n	interest rate	procent	-	o-:(faded)|procent:per cent|-owani
 oprogramowanie	noun n	software	program	-	o-:put on|program:(computer) program|-owanie
 opróżniać	verb ipf	to empty	-	opróżnić	:make
 opróżnić	verb pf	to empty	próżny	opróżniać	o-:make|próżn:empty|-ić:make~VRB:ić
-oprzeć	verb pf	to lean, to base (on: na); (się) to lean (on, against); to resist	przeć	opierać	:against
 optycznie	adv	optically, visually	optyczny	-	-
 optyczny	adj	optical	optyka	-	-
 optyk	noun m1	optician	-	-	-
@@ -7522,9 +7436,6 @@ osłabiać	verb ipf	to weaken	osłabić	osłabić	-
 osłabić	verb pf	to weaken	słaby	osłabiać	:make
 osłabienie	noun n	weakness, weakening	osłabić	-	-
 osłabnąć	verb pf	to weaken, grow weak	słabnąć	słabnąć	o-:done|słab:weak|-nąć:become~VRB:eć
-osłaniać	verb ipf	to shield	osłonić	osłonić	-
-osłona	noun f	cover, shield, protection	osłonić	-	-
-osłonić	verb pf	to shield	-	osłaniać	-
 osłuchać	verb pf	to listen to (somebody’s chest, with a stethoscope); (się) to get used to the sound of	słuchać	osłuchiwać	:all over
 osłuchiwać	verb ipf	to listen to (somebody’s chest, with a stethoscope); (się) to get used to the sound of	osłuchać	osłuchać	o-:all over|słuch:listen|-iwać
 osłupieć	verb pf	to be dumbfounded	słup	-	:done
@@ -7557,16 +7468,12 @@ ostro	adv	sharply, harshly	ostry	-	-
 ostrość	noun f	sharpness	ostry	-	-
 ostrożnie	adv	carefully	ostrożny	-	-
 ostrożność	noun f	caution, care	ostrożny	-	-
-ostrożny	adj	careful	-	-	-
 ostry	adj	sharp; hot, spicy; severe, acute	-	-	-
 ostryga	noun f	oyster	-	-	-
 ostrzał	noun m3	shelling, fire	ostrzelać	-	o-:all over|strzał:shot~NOM:zero
 ostrze	noun n	blade	ostry	-	-
-ostrzec	verb pf	to warn (of: przed)	strzec	ostrzegać	:(faded)
-ostrzegać	verb ipf	to warn (of: przed)	ostrzec	ostrzec	-
-ostrzegawczy	adj	warning	ostrzegać	-	-
+ostrzegawczy	adj	warning	ostrzegać	-	o-:(faded)|strzeg:guard|-awczy:(adjective)~-
 ostrzelać	verb pf	to fire at, to shell	strzelać	-	:all over
-ostrzeżenie	noun n	warning	ostrzec	-	-
 ostrzyc	verb pf	to cut (somebody’s hair), to shear; (się) to have one’s hair cut	strzyc	strzyc	:done
 ostrzyć	verb ipf	to sharpen	ostry	naostrzyć	-
 osuszać	verb ipf	to dry; to drain	-	osuszyć	:all over
@@ -7607,9 +7514,6 @@ ośmioletni	adj	eight-year-old, eight-year	osiem	-	ośmio:eight|let:year|-ni~CMP
 ośmiornica	noun f	octopus	osiem	-	-
 ośmioro	num	eight (children, or a mixed group)	osiem	-	-
 ośrodek	noun m3	centre (a place, an institution); resort	środek	-	-
-oświadczać	verb ipf	to declare; (się) to propose marriage (to)	oświadczyć	oświadczyć	-
-oświadczenie	noun n	statement	oświadczyć	-	-
-oświadczyć	verb pf	to declare; (się) to propose marriage (to)	świadczyć	oświadczać	:all around
 oświadczyny	noun n plural only	proposal (of marriage)	oświadczyć	-	-
 oświata	noun f	education (as a public system)	oświecić	-	-
 oświatowy	adj	educational	oświata	-	-
@@ -7980,7 +7884,7 @@ piecyk	noun m3	small stove, heater	piec²	-	piec:stove|-yk:little~DIM:m
 piecza	noun f	care, custody (formal); (piecza zastępcza) foster care	-	-	-
 pieczarka	noun f	button mushroom	-	-	-
 pieczątka	noun f	rubber stamp, stamp	pieczęć	-	-
-pieczeń	noun f	roast, roast meat	piec	-	-
+pieczeń	noun f	roast, roast meat	piec	-	piecz:roast|-eń:(noun)~-
 pieczęć	noun f	seal, stamp	-	-	-
 pieczołowicie	adv	with great care	-	-	-
 pieg	noun m3	freckle	-	-	-
@@ -8049,7 +7953,7 @@ piętrowy	adj	two-storey, multi-storey; (łóżko piętrowe) bunk bed	piętro	-	
 pigment	noun m3	pigment	-	-	-
 pigułka	noun f	pill	-	-	-
 pijaństwo	noun n	drunkenness	pijany	-	-
-pijawka	noun f	leech	pić	-	-
+pijawka	noun f	leech	pić	-	pij:drink|-awka:thing for~SFX:tool
 pikantny	adj	spicy, hot	-	-	-
 piknik	noun m3	picnic	-	-	-
 piknikowy	adj	picnic	piknik	-	-
@@ -8255,10 +8159,7 @@ pochwa	noun f	vagina; sheath, scabbard	-	-	-
 pochwalać	verb ipf	to approve of	chwalić	-	po-:(faded)|chwal:praise|-ać
 pochwalić	verb pf	to praise; (się) to boast, to show off	chwalić	chwalić	-
 pochwała	noun f	praise	pochwalić	-	po-:done|chwał:praise|-a~NOM:zero
-pochylać	verb ipf	to bend, tilt; (się) to bend down, lean	-	pochylić	!
-pochylić	verb pf	to bend, tilt; (się) to bend down, lean	-	pochylać	!
 pochylnia	noun f	ramp (for wheelchairs)	pochylić	-	-
-pochyły	adj	sloping, slanting	pochylić	-	po-:down|chył:bend|-y
 pociągać	verb ipf	to attract, to appeal to; to pull (at: za)	pociągnąć	pociągnąć	po-:(faded)|ciągać
 pocić	verb ipf	(się) to sweat	pot	spocić	-
 pociecha	noun f	comfort, joy; kid (informal)	-	-	-
@@ -8279,7 +8180,6 @@ poczucie	noun n	feeling, sense (of)	poczuć	-	-
 poczuć	verb pf	to feel, to sense; to smell; (się) to feel, to start to feel (well, tired)	czuć	czuć	-
 poczynić	verb pf	to make (progress, arrangements; formal)	czynić	-	:done
 poćwiczyć	verb pf	to practise, to exercise, to train	ćwiczyć	ćwiczyć	po-:a while|ćwiczyć:practise~ASP:pf
-podarować	verb pf	to give (as a present)	darować	-	-
 podatkowy	adj	tax, fiscal	podatek	-	-
 podatnik	noun m1	taxpayer	podatek	-	-
 podatność	noun f	susceptibility, vulnerability	podatny	-	-
@@ -8290,17 +8190,13 @@ podążyć	verb pf	to follow, to head (for)	dążyć	podążać	po-:off|dążyć
 podbiał	noun m3	coltsfoot	-	-	!
 podbródek	noun m3	chin	broda	-	pod-:under|bród:chin|-ek:(noun)~NPFX:place
 podcast	noun m3	podcast	-	-	-
+podchwytliwy	adj	tricky (of a question)	chwytać	-	pod-:on the sly|chwyt:catch|-liwy~ADJ:liwy
 poddasze	noun n	attic, loft	dach	-	pod-:under|dasz:roof|-e
 poddenerwowany	adj	on edge (informal; the standard spelling is podenerwowany)	denerwować	-	pod-:a little|de-:out of|nerwow:nerve|-any
 podejrzanie	adv	suspiciously, oddly	podejrzany	-	-
-podejrzany	adj	suspicious, suspect	podejrzewać	-	-
-podejrzenie	noun n	suspicion	podejrzeć	-	-
-podejrzewać	verb ipf	to suspect	-	-	-
 podejrzliwie	adv	suspiciously, with mistrust	podejrzliwy	-	podejrz:suspect|-liw|-ie~ADV:o
-podejrzliwy	adj	suspicious, mistrustful	podejrzewać	-	podejrz:suspect|-liwy~ADJ:liwy
 podekscytować	verb pf	to excite	ekscytować	ekscytować	-
 podenerwowany	adj	on edge, a little nervous	denerwować	-	po-:a little|de-:out of|nerwow:nerve|-any
-podeprzeć	verb pf	to prop up, to support; (się) to lean (on a stick)	przeć	podpierać	pode-:under|przeć:push
 podeptać	verb pf	to trample	deptać	deptać	po-:all over|dept:tread|-ać
 poderwać	verb pf	to chat up, to pick up (informal); to pull up, to stir into action; (się) to jump up	rwać	podrywać	:up
 poderżnąć	verb pf	(gardło) to slit	-	podrzynać	!
@@ -8319,9 +8215,7 @@ podkoszulek	noun m3	vest, T-shirt	koszula	-	pod-:under|koszul:shirt|-ek:(noun)~-
 podkowa	noun f	horseshoe	kuć	-	pod-:under|kow:forge|-a
 podkradać	verb ipf	to pilfer; (się) to sneak up	-	podkraść	:secretly
 podkraść	verb pf	to pilfer; (się) to sneak up	kraść	podkradać	:secretly
-podkreślać	verb ipf	to emphasise, to stress; to underline	podkreślić	podkreślić	-
 podkreślenie	noun n	underlining; emphasis	podkreślić	-	-
-podkreślić	verb pf	to emphasise, to stress; to underline	kreślić	podkreślać	:under
 podkusić	verb pf	to tempt	kusić	-	:(faded)
 Podlasie	noun n	Podlasie (a region in the east)	-	-	-
 podlaski	adj	of Podlasie (a region in the north-east)	Podlasie	-	-
@@ -8355,9 +8249,7 @@ podopieczny	noun m1	person in one’s care	opieka	-	:under
 podpalać	verb ipf	to set fire to, to set alight	podpalić	podpalić	pod-:under|palać:burn
 podpalić	verb pf	to set fire to, to set alight	palić	podpalać	pod-:under|palić:burn
 podpić	verb pf	(sobie) to have a drop too much	pić	-	:a little
-podpierać	verb ipf	to prop up, to support; (się) to lean (on a stick)	podeprzeć	podeprzeć	pod-:under|pier:push|-ać:keep …ing
 podpity	adj	tipsy	podpić	-	pod-:a little|pi:drink|-ty
-podpora	noun f	support, prop	podeprzeć	-	pod-:under|por:push|-a~NOM:zero
 podporządkować	verb pf	to subordinate; (się) to submit, to comply	porządkować	podporządkowywać	pod-:under|po-:along|rząd:row|-k:thing|-ować
 podporządkowywać	verb ipf	to subordinate; (się) to submit, to comply	podporządkować	podporządkować	pod-:under|po-:along|rządkow:row|-ywać
 podpowiadać	verb ipf	to prompt, to suggest	podpowiedzieć	podpowiedzieć	-
@@ -8392,7 +8284,6 @@ podsypywać	verb ipf	to sprinkle a little underneath, to add a little more	podsy
 podszyć	verb pf	to line (a garment); (się) to pass oneself off as (somebody: pod)	szyć	podszywać	:under
 podszywać	verb ipf	to line (a garment); (się) to pass oneself off as (somebody: pod)	podszyć	podszyć	pod-:under|szy:sew|-wać:keep …ing
 podświadomie	adv	subconsciously	podświadomy	-	-
-podświadomość	noun f	the subconscious	podświadomy	-	pod-:under|świadom:conscious|-ość
 podświadomy	adj	subconscious	świadomy	-	pod-:under|świadom:conscious|-y
 podtekst	noun m3	subtext, hidden meaning	tekst	-	pod-:under|tekst:text
 poducha	noun f	big pillow, cushion	poduszka	-	-
@@ -8507,7 +8398,6 @@ poklepać	verb pf	to pat	klepać	klepać	-
 pokład	noun m3	deck; (na pokładzie) on board; (coal) seam	-	-	-
 pokładać	verb ipf	(nadzieję) to place (one’s hopes)	-	-	po-:(faded)|kład:lay|-ać~-
 pokładowy	adj	on-board	pokład	-	-
-pokłon	noun m3	deep bow	pokłonić	-	po-:down|kłon:bend
 pokłonić	verb pf	(się) to bow (to: DAT) (literary)	kłaniać	-	:done
 pokłócić	verb pf	(się) to quarrel, argue	kłócić	kłócić	-
 pokochać	verb pf	to come to love, to fall in love with	kochać	kochać	-
@@ -8517,8 +8407,6 @@ pokojowy	adj	peace, peaceful; room (temperature)	pokój	-	pokoj:peace; room|-owy
 pokojówka	noun f	chambermaid	pokój	-	-
 pokolenie	noun n	generation	-	-	-
 pokolorować	verb pf	to colour in	kolorować	kolorować	-
-pokonać	verb pf	to defeat, to beat, to overcome	-	pokonywać	-
-pokonywać	verb ipf	to defeat, to beat, to overcome	pokonać	pokonać	-
 pokora	noun f	humility	-	-	-
 pokornie	adv	humbly	pokorny	-	-
 pokorny	adj	humble	pokora	-	-
@@ -8606,7 +8494,6 @@ pomału	adv	slowly, bit by bit	-	-	-
 pomarańcza	noun f	orange (the fruit)	-	-	-
 pomarańczowy	adj	orange (colour, juice)	pomarańcza	-	-
 pomarzyć	verb pf	to dream for a while	marzyć	-	:a while
-pomiar	noun m3	measurement	mierzyć	-	:done
 pomiarowy	adj	measuring	pomiar	-	-
 pomieszać	verb pf	to mix up, to muddle; to stir; (się) to get mixed up	mieszać	-	:done
 pomieszczenie	noun n	room, space	pomieścić	-	-
@@ -8660,7 +8547,6 @@ pończocha	noun f	stocking	-	-	-
 pooglądać	verb pf	to watch for a while	oglądać	-	:a while
 pop	noun m3	pop (music)	-	-	-
 popamiętać	verb pf	to remember (as a threat: popamiętasz!)	pamiętać	-	:done
-poparcie	noun n	support, backing	poprzeć	-	-
 poparzenie	noun n	burn, scald	poparzyć	-	-
 poparzyć	verb pf	to burn, scald	parzyć	parzyć	:done
 popatrzyć	verb pf	to look (at: na), to have a look	patrzyć	patrzyć	-
@@ -8674,7 +8560,6 @@ popękać	verb pf	to crack (all over)	pękać	-	:all over
 popielniczka	noun f	ashtray	popiół	-	-
 popieprzony	adj	crazy, messed up (crude)	popieprzyć	-	-
 popieprzyć	verb pf	to mix up (crude)	pieprzyć	-	:(faded)
-popierać	verb ipf	to support, to back	poprzeć	poprzeć	-
 popierdolić	verb pf	to mix up (vulgar); (popierdoliło cię?) are you out of your mind? (vulgar)	pierdolić	-	:(faded)
 popierdolony	adj	crazy, sick (vulgar)	popierdolić	-	-
 popieścić	verb pf	to caress	pieścić	pieścić	-
@@ -8694,7 +8579,6 @@ poprawnie	adv	correctly	poprawny	-	-
 poprawność	noun f	correctness	poprawny	-	-
 poprzeczka	noun f	crossbar	poprzeczny	-	-
 poprzeczny	adj	transverse, cross-	-	-	-
-poprzeć	verb pf	to support, to back	przeć	popierać	:along
 poprzedni	adj	previous, former	przed	-	:(faded)
 poprzednik	noun m1	predecessor	poprzedni	-	-
 poprzednio	adv	previously, before	poprzedni	-	-
@@ -8707,7 +8591,7 @@ populacja	noun f	population	-	-	-
 popularnie	adv	popularly, commonly	popularny	-	-
 popularnonaukowy	adj	popular science	naukowy	-	popularn:popular|-o-|nauk:science|-owy
 popularność	noun f	popularity	popularny	-	-
-popularyzacja	noun f	popularisation	popularny	-	-
+popularyzacja	noun f	popularisation	popularny	-	popul:people|-aryz:make|-acja:…-ing~INTL:cja
 populista	noun m1	populist	-	-	-
 populistyczny	adj	populist	populista	-	-
 popuszczać	verb ipf	to loosen; to let up	puszczać	popuścić	po-:a little|puszczać:let go
@@ -8725,9 +8609,6 @@ poradzić	verb pf	to advise; (sobie) to cope, to manage; (się) to ask (somebody
 poranek	noun m3	morning	ranek	-	:(faded)
 poranny	adj	morning (coffee, train)	poranek	-	-
 porastać	verb ipf	to grow over, to cover	porosnąć	porosnąć	po-:all over|rast:grow|-ać
-porazić	verb pf	to paralyse, to shock (electricity)	-	porażać	-
-porażać	verb ipf	to paralyse, to shock (electricity)	porazić	porazić	-
-porażka	noun f	defeat, failure	porazić	-	poraż:strike down|-ka
 porąbać	verb pf	to chop up	rąbać	rąbać	:to pieces
 porcelana	noun f	porcelain, china	-	-	-
 porcja	noun f	portion, helping	-	-	-
@@ -8826,9 +8707,6 @@ pospolity	adj	common, ordinary	-	-	!
 posprzątać	verb pf	to tidy up, to clean up	sprzątać	sprzątać	-
 posprzeczać	verb pf	(się) to have an argument (with: z)	sprzeczać	-	:done
 postać	noun f	character, figure; form, shape (w postaci: in the form of)	-	-	-
-postanawiać	verb ipf	to decide, to resolve	postanowić	postanowić	po-:done|stanawiać:decide
-postanowić	verb pf	to decide, to resolve	stanowić	postanawiać	po-:done|stanowić:decide
-postanowienie	noun n	decision, resolution	postanowić	-	po-:done|stanow:decide|-ienie
 postarać	verb pf	(się) to try, to make an effort	starać	starać	-
 postarzeć	verb pf	(się) to age, grow older	starzeć	starzeć	:done
 posterunek	noun m3	police station; post (of a guard)	-	-	-
@@ -8841,7 +8719,6 @@ postronny	adj	outside (osoba postronna: outsider)	strona	-	:(faded)
 postrzał	noun m3	gunshot wound	postrzelić	-	-
 postrzałowy	adj	gunshot (wound)	postrzał	-	-
 postrzec	verb pf	to perceive	-	postrzegać	-
-postrzegać	verb ipf	to perceive, to see (as: jako)	postrzec	postrzec	-
 postrzelić	verb pf	to shoot and wound	strzelić	-	po-:(faded)|strzel:shoot|-ić
 postulat	noun m3	demand, proposal	-	-	-
 postulować	verb ipf	to call for, to demand	postulat	-	postul:demand|-ować:(verb)
@@ -8886,8 +8763,6 @@ pośrednik	noun m1	middleman, agent	-	-	-
 pośrednio	adv	indirectly	pośredni	-	po-:(faded)|średni:middle|-o
 pośrodku	adv	in the middle	środek	-	po-:in|środk:middle|-u
 pośród	prep	among, amid	-	-	-
-poświadczać	verb ipf	to certify, to attest	poświadczyć	poświadczyć	:done
-poświadczyć	verb pf	to certify, to attest	świadczyć	poświadczać	:done
 poświęcać	verb ipf	to devote, to sacrifice; to consecrate; (się) to devote oneself (to: DAT); to sacrifice oneself	poświęcić	poświęcić	-
 poświęcenie	noun n	sacrifice, dedication	poświęcić	-	-
 poświęcić	verb pf	to devote, to sacrifice; to consecrate; (się) to devote oneself (to: DAT); to sacrifice oneself	święcić	poświęcać	-
@@ -8909,7 +8784,6 @@ potępiać	verb ipf	to condemn	potępić	potępić	-
 potępić	verb pf	to condemn	-	potępiać	-
 potężnie	adv	powerfully, massively	potężny	-	-
 potężny	adj	powerful, mighty; huge	potęga	-	-
-potknąć	verb pf	(się) to stumble, to trip (over: o)	-	potykać	-
 potłuc	verb pf	to smash; (się) to get broken; to get bruised	tłuc	tłuc	:done
 potocznie	adv	colloquially	potoczny	-	-
 potoczny	adj	colloquial, everyday	potoczyć	-	po-:along|tocz:roll|-ny
@@ -8940,7 +8814,6 @@ potwornie	adv	terribly, monstrously	potworny	-	-
 potworny	adj	monstrous, horrible	potwór	-	-
 potwór	noun m2	monster	-	-	-
 potyczka	noun f	skirmish	-	-	-
-potykać	verb ipf	(się) to stumble, to trip (over: o)	potknąć	potknąć	-
 poufność	noun f	confidentiality	poufny	-	-
 poufny	adj	confidential	-	-	-
 poukładać	verb pf	to put in order, to arrange (one after another)	układać	-	:one by one
@@ -9036,7 +8909,6 @@ Poznań	noun m3	Poznań (city)	-	-	-
 poznański	adj	of Poznań	Poznań	-	-
 poznawczy	adj	cognitive	poznawać	-	-
 pozornie	adv	seemingly, apparently	pozorny	-	-
-pozorny	adj	apparent, seeming	-	-	-
 pozorować	verb ipf	to feign, to fake	pozór	-	-
 pozostać	verb pf	to remain, to stay, to be left	zostać	pozostawać	:behind
 pozostałość	noun f	remnant, relic, residue	pozostały	-	-
@@ -9045,7 +8917,6 @@ pozostawać	verb ipf	to remain, to stay	pozostać	pozostać	-
 pozostawiać	verb ipf	to leave, to leave behind	pozostawić	pozostawić	-
 pozostawić	verb pf	to leave, to leave behind	zostawić	pozostawiać	:behind
 pozować	verb ipf	to pose	poza²	-	poz:pose|-ować:(verb)
-pozór	noun m3	(false) appearance; (na pozór) seemingly	-	-	-
 pozwać	verb pf	to sue, to take to court	zwać	pozywać	:done
 pozwalać	verb ipf	to allow, to let	pozwolić	pozwolić	-
 pozwolenie	noun n	permission, permit	pozwolić	-	-
@@ -9328,9 +9199,7 @@ prywatyzować	verb ipf	to privatise	prywatny	sprywatyzować	-
 pryzmat	noun m3	prism; (przez pryzmat) in the light of	-	-	-
 prząść	verb ipf	to spin (thread)	-	-	-
 przeanalizować	verb pf	to analyse	analizować	analizować	-
-przebaczać	verb ipf	to forgive	przebaczyć	przebaczyć	-
 przebaczenie	noun n	forgiveness	przebaczyć	-	-
-przebaczyć	verb pf	to forgive	-	przebaczać	-
 przebadać	verb pf	to examine thoroughly, to test	badać	-	:through
 przebieraniec	noun m1	person in disguise	przebierać	-	-
 przebłysk	noun m3	glimmer, flash (of genius)	błysk	-	:through
@@ -9358,8 +9227,6 @@ przechwalać	verb ipf	(się) to boast, show off	chwalić	-	:too much
 przechwałka	noun f	boast	przechwalać	-	-
 przechwycić	verb pf	to intercept, to seize	chwycić	przechwytywać	:over
 przechwytywać	verb ipf	to intercept, to seize	przechwycić	przechwycić	:over
-przechylać	verb ipf	to tilt; (się) to lean over, to tilt	przechylić	przechylić	:over
-przechylić	verb pf	to tilt; (się) to lean over, to tilt	chylić	przechylać	:over
 przeciążać	verb ipf	to overload	przeciążyć	przeciążyć	prze-:too much|ciąż:weight|-ać
 przeciążyć	verb pf	to overload	-	przeciążać	prze-:too much|ciąż:weight|-yć
 przeciec	verb pf	to leak, to seep through	ciec	przeciekać	:through
@@ -9392,7 +9259,6 @@ przeczucie	noun n	premonition, hunch	przeczuć	-	-
 przeczuć	verb pf	to sense, have a hunch	czuć	przeczuwać	:beforehand
 przeczuwać	verb ipf	to sense, have a hunch	przeczuć	przeczuć	-
 przeczyć	verb ipf	to deny, to contradict	-	zaprzeczyć	-
-przeć	verb ipf	to push, to press (for: do)	-	-	-
 przedawkować	verb pf	to overdose	dawkować	-	prze-:too much|dawk:dose|-ować
 przedawniać	verb ipf	(się) to lapse, to expire (of a legal claim)	przedawnić	przedawnić	:past
 przedawnić	verb pf	(się) to lapse, to expire (of a legal claim)	dawny	przedawniać	:past
@@ -9459,7 +9325,6 @@ przejęcie	noun n	takeover; excitement	przejąć	-	-
 przejęty	adj	excited, moved, worried	przejąć	-	prze-:through|j:take|-ęty~PART:ny
 przejęzyczyć	verb pf	(się) to make a slip of the tongue	język	-	prze-:wrongly|języcz:tongue|-yć
 przejrzystość	noun f	transparency, clarity	przejrzysty	-	-
-przejrzysty	adj	clear, transparent	-	-	-
 przejściowo	adv	temporarily, for a while	przejściowy	-	-
 przejściowy	adj	temporary, transitional	przejście	-	-
 przekartkować	verb pf	to leaf through	kartkować	kartkować	prze-:through|kart:page|-k:(noun)|-ować
@@ -9476,12 +9341,8 @@ przeklinać	verb ipf	to swear, curse	-	przekląć	:(faded)
 przekładnia	noun f	gear, transmission	-	-	-
 przekłuć	verb pf	to pierce	kłuć	-	:through
 przekomarzać	verb ipf	(się) to banter, to tease each other (with: z)	-	-	!
-przekonać	verb pf	to convince, to persuade; (się) to find out	-	przekonywać	-
-przekonanie	noun n	conviction, belief	przekonać	-	-
 przekonująco	adv	convincingly	przekonujący	-	-
-przekonujący	adj	convincing	przekonywać	-	-
 przekonwertować	verb pf	to convert (a file)	konwertować	konwertować	:over
-przekonywać	verb ipf	to persuade, to try to convince	przekonać	przekonać	-
 przekora	noun f	contrariness, defiance	-	-	-
 przekraczać	verb ipf	to cross, to exceed, to go beyond	przekroczyć	przekroczyć	-
 przekrajać	verb pf	to cut in two (less common than przekroić)	krajać	-	:through
@@ -9514,8 +9375,6 @@ przemarznąć	verb pf	to freeze through, to get chilled	marznąć	przemarzać	:t
 przemęczać	verb ipf	to overtire, to strain; (się) to overdo it, to get overtired	przemęczyć	przemęczyć	:too much
 przemęczyć	verb pf	to overtire, to strain; (się) to overdo it, to get overtired	męczyć	przemęczać	:too much
 przemienny	adj	alternating	przemiana	-	prze-:(faded)|mien:change|-ny~ADJ:ny
-przemierzać	verb ipf	to travel across, to roam	przemierzyć	przemierzyć	:across
-przemierzyć	verb pf	to travel across, to cover (a distance)	mierzyć	przemierzać	:across
 przemieszczać	verb ipf	to move, to shift; (się) to travel about	przemieścić	przemieścić	-
 przemieścić	verb pf	to move, to shift	miejsce	przemieszczać	:across
 przemijać	verb ipf	to pass, be fleeting (bookish)	mijać	przeminąć	:through
@@ -9523,7 +9382,6 @@ przemilczać	verb ipf	to pass over in silence, to keep quiet about	przemilczeć	
 przemilczeć	verb pf	to pass over in silence, to keep quiet about	milczeć	przemilczać	:over
 przemiły	adj	most kind, charming	miły	-	:very
 przeminąć	verb pf	to pass, be over (bookish)	minąć	przemijać	:through
-przemknąć	verb pf	to flash by, to slip past	-	przemykać	:past
 przemoc	noun f	violence, force	moc	-	:over
 przemoczyć	verb pf	to soak through	moczyć	-	:through
 przemoknąć	verb pf	to get soaked, to let the wet in	moknąć	przemakać	:through
@@ -9532,7 +9390,6 @@ przemóc	verb pf	to overcome; (się) to bring oneself (to do something)	móc	prz
 przemówienie	noun n	speech	przemówić	-	-
 przemycać	verb ipf	to smuggle	przemycić	przemycić	!
 przemycić	verb pf	to smuggle	-	przemycać	!
-przemykać	verb ipf	to flash by, to slip past; (się) to steal through, to slip through	przemknąć	przemknąć	:past
 przemysłowo	adv	industrially	przemysłowy	-	-
 przemysłowy	adj	industrial	przemysł	-	-
 przemyślenie	noun n	reflection, thought	przemyśleć	-	-
@@ -9540,9 +9397,6 @@ przemyt	noun m3	smuggling	przemycić	-	!
 przemytnik	noun m1	smuggler	przemyt	-	-
 przeniesienie	noun n	transfer	przenieść	-	-
 przenigdy	adv	never ever	-	-	-
-przenikać	verb ipf	to penetrate, to seep through	przeniknąć	przeniknąć	prze-:through|nik:pass|-ać
-przenikliwy	adj	piercing, shrill; perceptive	przeniknąć	-	:through
-przeniknąć	verb pf	to penetrate, to seep through	-	przenikać	prze-:through|nik:pass|-nąć
 przenocować	verb pf	to stay the night; to put up for the night	nocować	nocować	prze-:through|noc:night|-ować
 przeobrazić	verb pf	to transform; (się) to change (into: w)	obraz	przeobrażać	prze-:over again|obraz:shape|-ić
 przeobrażać	verb ipf	to transform; (się) to change (into: w)	przeobrazić	przeobrazić	prze-:over again|obraż:shape|-ać:keep …ing
@@ -9581,9 +9435,7 @@ przepytać	verb pf	to question, to test (a pupil)	pytać	przepytywać	:through
 przepytywać	verb ipf	to question, to test (a pupil)	przepytać	przepytać	:through
 przeradzać	verb ipf	(się) to turn, to develop (into: w)	przerodzić	przerodzić	:over again
 przerastać	verb ipf	to exceed, surpass; to be too much (for somebody); to grow taller than	rosnąć	przerosnąć	:over
-przerazić	verb pf	to terrify, to horrify; (się) to be horrified, to take fright	-	przerażać	-
 przeraźliwie	adv	terribly, piercingly	-	-	-
-przerażać	verb ipf	to terrify, to scare, to horrify; (się) to be terrified	przerazić	przerazić	-
 przerażająco	adv	terrifyingly, frighteningly	przerażający	-	-
 przerażający	adj	terrifying	przerażać	-	-
 przerąbać	verb pf	to chop through; (mieć przerąbane) to be in trouble (informal)	rąbać	-	:through
@@ -9613,21 +9465,17 @@ przesiedlić	verb pf	to resettle, to relocate	-	przesiedlać	prze-:over|siedl:se
 przesilenie	noun n	solstice; turning point, crisis	-	-	prze-:over|sil:strength|-enie
 przeskakiwać	verb ipf	to jump over; to skip	-	przeskoczyć	:over
 przeskoczyć	verb pf	to jump over; to skip	skoczyć	przeskakiwać	:over
-przesłaniać	verb ipf	to obscure, to cover	przesłonić	przesłonić	prze-:across|słan:cover|-iać:keep …ing~ASP:ipf
 przesłanie	noun n	message (of a book, a film)	przesłać	-	-
 przesłanka	noun f	premise, indication	przesłać	-	prze-:ahead|sł:send|-anka:thing~-
 przesłodzić	verb pf	to put too much sugar in	słodzić	-	:too much
-przesłonić	verb pf	to obscure, to cover	-	przesłaniać	prze-:across|słon:cover|-ić:(verb)~-
 przesolić	verb pf	to put too much salt in	solić	-	:too much
 przesrać	verb pf	to blow, to waste (vulgar); (mieć przesrane) to be in deep trouble (vulgar)	srać	-	:away
 przestarzały	adj	outdated, obsolete	stary	-	!
 przestępczość	noun f	crime, crime rate	przestępczy	-	-
 przestępczy	adj	criminal	-	-	-
 przestraszyć	verb pf	to frighten, to scare; (się) to get frightened	straszyć	straszyć	-
-przestroga	noun f	warning, caution	-	-	!
 przestronny	adj	spacious, roomy	-	-	!
 przestrzec	verb pf	to warn (against: przed)	-	przestrzegać	-
-przestrzegać	verb ipf	to obey, to observe (rules); to warn	przestrzec	przestrzec	-
 przestrzenny	adj	spatial, three-dimensional	przestrzeń	-	-
 przestrzeń	noun f	space, expanse	-	-	-
 przestudiować	verb pf	to study closely	studiować	studiować	:through
@@ -9726,16 +9574,12 @@ przychylać	verb ipf	to tilt towards; (się) to agree, to be inclined to agree (
 przychylić	verb pf	to tilt towards; (się) to agree, to grant (a request)	chylić	przychylać	:towards
 przychylnie	adv	favourably	przychylny	-	-
 przychylność	noun f	goodwill, favour	przychylny	-	przy-:towards|chyl:bend|-n:(adjective)|-ość
-przychylny	adj	favourable, well-disposed	przychylić	-	przy-:towards|chyl:bend|-ny:(adjective)
 przycisk	noun m3	button, push-button	przycisnąć	-	-
 przyciskać	verb ipf	to press (down, against)	przycisnąć	przycisnąć	-
 przycisnąć	verb pf	to press (down, against)	cisnąć	przyciskać	:onto
 przyciszać	verb ipf	to turn down (the sound)	przyciszyć	przyciszyć	:a little
 przyciszyć	verb pf	to turn down (the sound)	cisza	przyciszać	:a little
 przyczaić	verb pf	(się) to lie in wait	czaić	-	:close
-przyczepa	noun f	trailer; (przyczepa kempingowa) caravan	przyczepić	-	-
-przyczepiać	verb ipf	to attach, to fasten; (się) to stick, to cling (to: do); to pick on (do) (informal)	przyczepić	przyczepić	:onto
-przyczepić	verb pf	to attach, to fasten; (się) to stick, to cling (to: do); to pick on (do) (informal)	czepić	przyczepiać	:onto
 przyczółek	noun m3	bridgehead, foothold	czoło	-	przy-:close|czół:forehead|-ek:thing~-
 przyczyna	noun f	cause, reason	-	-	-
 przyczyniać	verb ipf	(się) to contribute (to: do)	przyczynić	przyczynić	-
@@ -9783,11 +9627,8 @@ przylot	noun m3	arrival (by air)	przylecieć	-	-
 przyłapać	verb pf	to catch (in the act)	łapać	-	:on
 przyłączać	verb ipf	to attach, to connect; (się) to join in	przyłączyć	przyłączyć	-
 przyłączyć	verb pf	to attach, to connect; (się) to join in	łączyć	przyłączać	:onto
-przymierzać	verb ipf	to try on; (się) to be about to	-	przymierzyć	:to
 przymierze	noun n	alliance, covenant	-	-	przy-:to|mierz:peace|-e
-przymierzyć	verb pf	to try on	mierzyć	przymierzać	:to
 przymilać	verb ipf	(się) to make up to, to wheedle (to: do)	miły	-	przy-:to|mil:nice|-ać
-przymknąć	verb pf	to half-close; (się) to shut up (slang)	-	przymykać	:a little
 przymocować	verb pf	to fix, fasten (to: do)	-	-	:onto
 przymówić	verb pf	to make a cutting remark (to: DAT); (się) to drop a hint (that one would like: o)	mówić	-	:to somebody
 przymrozek	noun m3	ground frost	mróz	-	przy-:a little|mroz:frost|-ek:thing~-
@@ -9797,7 +9638,6 @@ przymusić	verb pf	to force, to compel (to: do)	musieć	przymuszać	przy-:to|mus
 przymusowo	adv	forcibly, under compulsion	przymusowy	-	przy-:to|mus:have to|-ow|-o
 przymusowy	adj	compulsory, forced	przymus	-	przy-:to|mus:have to|-owy
 przymuszać	verb ipf	to force, to compel (to: do)	przymusić	przymusić	-
-przymykać	verb ipf	to half-close	-	przymknąć	:a little
 przynajmniej	part	at least	najmniej	-	-
 przynależeć	verb ipf	to belong, to be a member (of: do)	należeć	-	:to
 przynależność	noun f	belonging, membership, affiliation	przynależny	-	-
@@ -10081,9 +9921,7 @@ ratowniczy	adj	rescue	ratownik	-	-
 ratownik	noun m1	rescuer, lifeguard	ratować	-	-
 ratunkowy	adj	rescue, emergency	ratunek	-	-
 raz	noun m3	time (as in three times), occasion; once	-	-	-
-razić	verb both	to dazzle; to offend, to jar	-	-	-
 rażąco	adv	glaringly, grossly	rażący	-	raż:dazzle|-ąc:…-ing|-o:-ly~ADV:o
-rażący	adj	glaring, blatant	razić	-	-
 rąbać	verb ipf	to chop (wood)	-	porąbać	-
 rąbek	noun m3	hem, edge	-	-	-
 rdza	noun f	rust	-	-	-
@@ -10301,7 +10139,7 @@ rocznik	noun m3	year group, vintage; yearbook	roczny	-	-
 rodowity	adj	native, born and bred	rodowy	-	rod:birth, kin|-owity:(adjective)~-
 rodowód	noun m3	pedigree, origins	ród	-	rod:family|-o-|wód:lead
 rodowy	adj	family, ancestral	ród	-	-
-rodzic	noun m1	parent	rodzić	-	-
+rodzic	noun m1	parent	rodzić	-	rodz:birth|-ic:one who~-
 rodziciel	noun m1	parent (old-fashioned)	rodzić	-	rodzi:give birth|-ciel:one who
 rodzicielski	adj	parental	rodziciel	-	rodzi:give birth|-ciel:one who|-ski:of …~ADJ:ski
 rodzicielstwo	noun n	parenthood	rodzic	-	-
@@ -10438,11 +10276,11 @@ rozluźnić	verb pf	to loosen; (się) to relax	luźny	rozluźniać	:apart
 rozładować	verb pf	to unload; to run down (a battery); (się) to run down, go flat	ładować	rozładowywać	:un-
 rozładowywać	verb ipf	to unload; to run down (a battery); (się) to run down, go flat	rozładować	rozładować	-
 rozładunek	noun m3	unloading	rozładować	-	roz-:un-|ład:load|-unek:(noun)~-
+rozłożysty	adj	spreading (of a tree)	rozłożyć	-	roz-:apart|łoż:lay|-ysty~ADJ:aty
 rozmach	noun m3	panache; (large) scale; swing	machać	-	roz-:(faded)|mach:wave
 rozmaity	adj	various, all sorts of	-	-	-
 rozmaryn	noun m3	rosemary	-	-	-
 rozmarzyć	verb pf	(się) to drift off into daydreams	marzyć	-	:starting
-rozmiar	noun m3	size, dimension, extent	miara	-	:(faded)
 rozmieszczać	verb ipf	to place, distribute	rozmieścić	rozmieścić	roz-:around|mieszczać:place
 rozmieszczenie	noun n	distribution, layout	rozmieścić	-	roz-:around|mieszcz:place|-enie
 rozmieścić	verb pf	to place, distribute	mieścić	rozmieszczać	roz-:around|mieścić:place
@@ -10484,7 +10322,7 @@ rozporządzenie	noun n	regulation, decree	-	-	-
 rozpostrzeć	verb pf	to spread out (bookish)	-	rozpościerać	:outwards
 rozpościerać	verb ipf	to spread out (wings, arms); (się) to stretch, to extend	rozpostrzeć	rozpostrzeć	roz-:outwards|po-:(faded)|ścier:spread|-ać
 rozpowszechniać	verb ipf	to spread, to popularise, to distribute	rozpowszechnić	rozpowszechnić	-
-rozpowszechnić	verb pf	to spread, to popularise, to distribute	powszechny	rozpowszechniać	:to many
+rozpowszechnić	verb pf	to spread, to popularise, to distribute	powszechny	rozpowszechniać	roz-:to many|po-:over|wszech:all|-nić:make~-
 rozpoznanie	noun n	diagnosis; recognition	rozpoznać	-	-
 rozpoznawalny	adj	recognisable, well known	rozpoznawać	-	-
 rozpoznawczy	adj	reconnaissance; (znak rozpoznawczy) hallmark	rozpoznawać	-	-
@@ -10760,7 +10598,7 @@ rżeć	verb ipf	to neigh	-	-	-
 rżnąć	verb ipf	to saw, to cut; (vulgar) to screw	-	-	-
 sabotaż	noun m3	sabotage	-	-	-
 sadzawka	noun f	small pond	-	-	-
-sadzonka	noun f	seedling	sadzić	-	-
+sadzonka	noun f	seedling	sadzić	-	sadz:plant|-onka:(noun)~NOM:ek
 safari	noun n	safari	-	-	-
 saga	noun f	saga	-	-	-
 Sahara	noun f	the Sahara	-	-	-
@@ -10810,6 +10648,7 @@ samotny	adj	lonely, solitary, single	sam	-	samot|-ny
 samouczek	noun m3	tutorial, teach-yourself book	uczyć	-	sam:by oneself|-o-|ucz:learn|-ek~CMP:compound
 samowystarczalny	adj	self-sufficient	wystarczyć	-	samo-:self|wystarcz:be enough|-alny:-able~ADJ:alny
 samozachowawczy	adj	self-preservation (instinct)	zachować	-	samo-:self|zachow:keep|-awczy
+samozaparcie	noun n	perseverance, self-denial	-	-	samo-:self|za-:shut|par:push|-cie~NOM:vn
 samozwaniec	noun m1	impostor, pretender	zwać	-	sam:self|-o-|zwan:call|-iec:one who
 samozwańczy	adj	self-proclaimed	samozwaniec	-	sam:self|-o-|zwań:call|-cz:one who|-y
 samuraj	noun m1	samurai	-	-	-
@@ -10889,8 +10728,6 @@ schronienie	noun n	shelter, refuge	schronić	-	-
 schrupać	verb pf	to crunch up, to munch	chrupać	chrupać	:done
 schudnąć	verb pf	to lose weight	chudnąć	chudnąć	-
 schwytać	verb pf	to catch, seize	chwytać	chwytać	:done
-schylać	verb ipf	to bow (one’s head); (się) to bend down	-	schylić	:down
-schylić	verb pf	to bow (one’s head); (się) to bend down	-	schylać	:down
 scyzoryk	noun m3	penknife	-	-	-
 seans	noun m3	showing (at a cinema); séance	-	-	-
 Sebastian	noun m1	a man’s name	-	-	-
@@ -11112,10 +10949,6 @@ składowa	noun f	component (in maths)	składowy	-	s-:together|kład:put|-owa:(no
 składować	verb ipf	to store, to stockpile	skład	-	-
 składowy	adj	component, constituent	skład	-	-
 skłamać	verb pf	to lie, tell lies	kłamać	kłamać	-
-skłaniać	verb ipf	to induce, to prompt, to persuade; (się) to be inclined, to lean (towards: do, ku)	skłonić	skłonić	-
-skłonić	verb pf	to induce, to prompt, to persuade; (się) to bow (to: DAT)	-	skłaniać	-
-skłonność	noun f	tendency, inclination	skłonny	-	skłon:incline|-n|-ość
-skłonny	adj	inclined, willing, prone (to: do)	skłonić	-	skłon:incline|-ny
 skłócić	verb pf	to set against each other, to divide	kłócić	-	:(faded)
 skłócony	adj	at odds (with: z)	skłócić	-	-
 sknera	noun m1	miser (informal)	-	-	-
@@ -11145,7 +10978,6 @@ skonsultować	verb pf	to consult; (się) to ask the advice, to talk it over (wit
 skonsumować	verb pf	to consume	konsumować	konsumować	-
 skontaktować	verb pf	to put in touch; (się) to get in touch	kontaktować	kontaktować	-
 skontrolować	verb pf	to check, to control	kontrolować	kontrolować	-
-skończyć	verb pf	to finish, to end; (się) to end, run out	kończyć	kończyć	-
 skoordynować	verb pf	to coordinate	koordynować	koordynować	:done
 skopać	verb pf	to kick, to give a kicking; to dig over; to botch (informal)	kopać	-	s-:done|kopać:kick, dig
 skopiować	verb pf	to copy	kopiować	kopiować	-
@@ -11173,8 +11005,6 @@ skrajność	noun f	extreme	skrajny	-	-
 skrajny	adj	extreme; outermost	skraj	-	-
 skraść	verb pf	to steal	kraść	kraść	:off
 skrawać	verb ipf	to shave off, to cut off (in thin layers)	krajać	-	s-:off|kraw:cut|-ać
-skreślać	verb ipf	to cross out	-	skreślić	:off
-skreślić	verb pf	to cross out	-	skreślać	:off
 skrępować	verb pf	to tie up; to hamper	krępować	krępować	s-:done|krępować:tie up
 skrobać	verb ipf	to scrape, to scratch	-	-	-
 skrobia	noun f	starch	-	-	-
@@ -11283,7 +11113,7 @@ słuszny	adj	right, fair, justified	-	-	-
 służbowo	adv	on business, officially	służbowy	-	służ:serve|-b|-ow|-o
 służbowy	adj	business-, work-, official	służba	-	służ:serve|-b|-owy
 służyć	verb ipf	to serve; to be used (for: do)	sługa	posłużyć	-
-słychać	verb ipf	can be heard; (co słychać?) how are things?	słyszeć	-	-
+słychać	verb ipf	can be heard; (co słychać?) how are things?	słyszeć	-	słych:hear|-ać:(verb)~-
 słynąć	verb ipf	to be famous (for: z)	-	zasłynąć	-
 słynny	adj	famous, renowned	słynąć	-	-
 smaczek	noun m3	flavour, piquant detail	smak	-	-
@@ -11431,7 +11261,6 @@ spędzić	verb pf	to spend (time)	pędzić	spędzać	:(faded)
 spiec	verb pf	to burn, to scorch; (się) to get sunburnt	piec	-	:done
 spieprzać	verb ipf	to run off, to clear off (crude)	spieprzyć	spieprzyć	s-:off|pieprz:pepper|-ać:keep …ing
 spieprzyć	verb pf	to mess up, to botch (crude); to run off (crude)	pieprzyć	spieprzać	:done
-spierać	verb ipf	(się) to argue	-	-	-
 spierdalać	verb ipf	to run off, to clear off (vulgar); (spierdalaj!) fuck off! (vulgar)	-	spierdolić	-
 spierdolić	verb pf	to screw up, to wreck (vulgar); to run off (vulgar)	pierdolić	spierdalać	:done
 spieszyć	verb ipf	(się) to hurry	-	pospieszyć	!
@@ -11467,10 +11296,7 @@ spodenki	noun	shorts	spodnie	-	spoden|-ki~DIM:fn
 spodnie	noun n plural only	trousers	-	-	-
 spodobać	verb pf	(się) to appeal (to), to be liked	podobać	podobać	-
 spodziewać	verb ipf	(się) to expect	-	-	-
-spoglądać	verb ipf	to look, to glance (at: na)	-	spojrzeć	s-:(faded)|po-|gląda|-ć
 spoiler	noun m3	spoiler	-	-	-
-spojrzeć	verb pf	to look, to glance (at: na)	-	spoglądać	-
-spojrzenie	noun n	look, glance	spojrzeć	-	-
 spoko	adj0	cool, OK, no worries (informal)	spokojnie	-	!
 spokojnie	adv	calmly, peacefully; take it easy	spokojny	-	-
 spokojny	adj	calm, quiet, peaceful	spokój	-	-
@@ -11499,10 +11325,6 @@ sporządzać	verb ipf	to draw up, to prepare, to make	sporządzić	sporządzić	
 sporządzić	verb pf	to draw up, to prepare, to make	-	sporządzać	-
 sposobność	noun f	opportunity	sposób	-	sposob:way|-n:(adjective)|-ość
 sposób	noun m3	way, manner, method	-	-	-
-spostrzec	verb pf	to notice, spot; (się) to realise, to catch on	-	spostrzegać	-
-spostrzegać	verb ipf	to notice, spot	spostrzec	spostrzec	-
-spostrzegawczy	adj	observant	spostrzegać	-	-
-spostrzeżenie	noun n	observation	spostrzec	-	-
 spot	noun m3	advert, (TV or radio) spot	-	-	-
 spotęgować	verb pf	to intensify; (się) to grow, to intensify	potęgować	potęgować	:done
 spotkanie	noun n	meeting	spotkać	-	-
@@ -11531,7 +11353,6 @@ spółdzielczy	adj	cooperative (of a bank, of housing)	spółdzielnia	-	-
 spółdzielnia	noun f	cooperative, housing cooperative	-	-	-
 spółgłoska	noun f	consonant	głos	-	spół:together|głos:voice|-ka:thing~NPFX:degree
 spółka	noun f	company, partnership	-	-	-
-spór	noun m3	dispute, argument	spierać	-	-
 spóźniać	verb ipf	(się) to be late (for: na)	spóźnić	spóźnić	-
 spóźnić	verb pf	(się) to be late (for: na)	późny	spóźniać	:make
 spóźniony	adj	late, delayed	spóźnić	-	-
@@ -11627,8 +11448,6 @@ stanieć	verb pf	to come down in price	tanieć	tanieć	s-:done|tan:cheap|-ieć:b
 stanik	noun m3	bra	-	-	-
 Stanisław	noun m1	a first name	-	-	-
 stanowczo	adv	firmly, decidedly	stanowczy	-	-
-stanowczy	adj	firm, decisive	-	-	-
-stanowić	verb ipf	to be, to make up, to constitute	-	-	-
 stanowy	adj	state-, of a (US) state	stan	-	stan:state|-owy
 starać	verb ipf	(się) to try; to apply (for: o)	-	postarać	-
 staranie	noun n	effort	starać	-	-
@@ -11651,7 +11470,7 @@ starszyzna	noun f	the elders	starszy	-	-
 start	noun m3	start; take-off, launch	-	-	-
 startować	verb ipf	to start, to take off; to compete	start	wystartować	-
 startowy	adj	starting, initial; launch-	start	-	-
-staruszka	noun f	old lady	stary	-	-
+staruszka	noun f	old lady	stary	-	star:old|-uszka:little~DIM:pet
 statek	noun m3	ship	-	-	-
 statua	noun f	statue	-	-	-
 statuetka	noun f	statuette	statua	-	-
@@ -11745,10 +11564,7 @@ strategia	noun f	strategy	-	-	-
 strategicznie	adv	strategically	strategiczny	-	-
 strategiczny	adj	strategic	strategia	-	-
 strawić	verb pf	to digest	trawić	trawić	-
-straż	noun f	guard, watch; (fire) brigade	-	-	-
 strażacki	adj	fire brigade, fireman’s	strażak	-	-
-strażak	noun m1	firefighter	straż	-	-
-strażnik	noun m1	guard, warden	straż	-	-
 strączek	noun m3	pod (a small one); (plural) pulses	strąk	-	-
 strączkowy	adj	(rośliny strączkowe) pulses	strączek	-	-
 strąk	noun m3	pod	-	-	-
@@ -11771,7 +11587,6 @@ stronniczy	adj	biased, partial	stronnik	-	stron:side|-nicz:the … one|-y
 stronnik	noun m1	supporter, follower	strona	-	-
 strop	noun m3	ceiling (as part of a building)	-	-	-
 strój	noun m3	outfit, dress, costume	-	-	-
-stróż	noun m1	caretaker, watchman; (anioł stróż) guardian angel	-	-	-
 strugać	verb ipf	to whittle; to peel	-	-	-
 struktura	noun f	structure	-	-	-
 strukturalny	adj	structural	struktura	-	-
@@ -11784,7 +11599,6 @@ stryj	noun m1	uncle (father’s brother)	-	-	-
 strzał	noun m3	shot	strzelić	-	-
 strzała	noun f	arrow	-	-	-
 strzałka	noun f	arrow (the sign); dart	strzała	-	-
-strzec	verb ipf	to guard, to protect; (się) to beware (of)	-	-	-
 strzelać	verb ipf	to shoot, to fire	strzelić	strzelić	!
 strzelanina	noun f	shooting, gunfight	strzelać	-	-
 strzelba	noun f	shotgun, rifle	strzelać	-	strzel:shoot|-ba:(noun)~SFX:ba
@@ -11822,7 +11636,6 @@ styczność	noun f	contact	styczny	-	-
 styczny	adj	tangent, touching at one point	stykać	-	s-:together|tycz:touch|-ny:of …~ADJ:ny
 stygnąć	verb ipf	to cool down, go cold	-	wystygnąć	-
 styk	noun m3	contact, point of contact	stykać	-	s-:together|tyk:touch
-stykać	verb ipf	(się) to touch, be in contact	-	zetknąć	:together
 styl	noun m3	style	-	-	-
 stylistyczny	adj	stylistic	stylistyka	-	-
 stylistyka	noun f	style, stylistics	styl	-	-
@@ -11934,7 +11747,7 @@ synowa	noun f	daughter-in-law	syn	-	syn:son|-owa:female
 syntetyczny	adj	synthetic	-	-	-
 synteza	noun f	synthesis	-	-	-
 sypialny	adj	sleeping (wagon sypialny: sleeping car)	sypiać	-	sypi:sleep|-alny:for …ing~ADJ:alny
-sypnąć	verb pf	to toss in (a handful); to rat on somebody (informal)	sypać	sypać	-
+sypnąć	verb pf	to toss in (a handful); to rat on somebody (informal)	sypać	sypać	syp:pour|-nąć:once~VRB:once
 syrena	noun f	mermaid; siren	-	-	-
 syrenka	noun f	little mermaid	syrena	-	-
 Syria	noun f	Syria	-	-	-
@@ -12097,7 +11910,7 @@ Szkot	noun m1	Scot, Scotsman	Szkocja	-	-
 Szkotka	noun f	Scot (woman)	Szkot	-	-
 szkółka	noun f	nursery (for plants); small school	szkoła	-	-
 szlaban	noun m3	barrier; grounding (as a punishment)	-	-	-
-szlachcic	noun m1	nobleman	szlachta	-	-
+szlachcic	noun m1	nobleman	szlachta	-	szlachc:nobility|-ic:one of~-
 szlachecki	adj	noble, of the gentry	szlachta	-	szlache:the gentry|-cki:of …~ADJ:ski
 szlachetnie	adv	nobly	szlachetny	-	-
 szlachetny	adj	noble; precious (of metals, stones)	szlachta	-	szlachet:the gentry|-ny:of …~ADJ:ny
@@ -12290,16 +12103,10 @@ szyszka	noun f	cone (of a pine)	-	-	-
 środowiskowy	adj	environmental; community (nurse, work)	środowisko	-	-
 śródmieście	noun n	city centre	miasto	-	śród-:in the middle of|mieści|-e
 śródziemnomorski	adj	Mediterranean	morski	-	śród-:middle|ziemn:land|-o-|mor:sea|-ski
-śródziemny	adj	Mediterranean (lying in the middle of land)	ziemia	-	-
+śródziemny	adj	Mediterranean (lying in the middle of land)	ziemia	-	śród-:in the middle of|ziem:land|-ny:(adjective)~ADJ:ny
 śruba	noun f	screw, bolt	-	-	-
 śrubka	noun f	(little) screw	śruba	-	-
-świadczenie	noun n	benefit (payment), service	świadczyć	-	świadcz:provide|-enie
-świadczyć	verb ipf	to testify; to be a sign (of: o); to provide	świadek	-	-
-świadectwo	noun n	certificate, school report; testimony	świadek	-	-
-świadek	noun m1	witness	-	-	-
 świadomie	adv	consciously, deliberately, knowingly	świadomy	-	-
-świadomość	noun f	awareness, consciousness	świadomy	-	-
-świadomy	adj	aware, conscious; deliberate	-	-	-
 światełko	noun n	(little) light	światło	-	-
 światło	noun n	light	-	-	-
 światłość	noun f	light, radiance (literary)	światło	-	-
@@ -12520,8 +12327,6 @@ tik	noun m3	tic	-	-	-
 tkać	verb ipf	to weave	-	utkać	-
 tkanina	noun f	fabric	tkać	-	-
 tkanka	noun f	tissue (in the body)	tkać	-	-
-tknąć	verb pf	to touch (at all)	-	-	-
-tkwić	verb ipf	to be stuck, to stay; to lie (in: w)	-	-	-
 tlen	noun m3	oxygen	-	-	-
 tlenek	noun m3	oxide	tlen	-	tlen:oxygen|-ek:(noun)~-
 tlenowy	adj	oxygen	tlen	-	-
@@ -12874,8 +12679,6 @@ uchwała	noun f	resolution (a formal decision)	uchwalić	-	u-|chwał|-a~NOM:zero
 uchwycić	verb pf	to grasp, to capture	chwycić	-	:managing it
 uchwyt	noun m3	handle, grip	uchwycić	-	u-:(faded)|chwyt:grasp
 uchybienie	noun n	breach, failing	-	-	u-:(faded)|chyb:miss|-ienie
-uchylać	verb ipf	to open a little; to lift, to repeal; (się) to dodge, to evade (od)	uchylić	uchylić	:away
-uchylić	verb pf	to open a little; to lift, to repeal; (się) to dodge, to evade (od)	chylić	uchylać	:away
 uciążliwy	adj	burdensome, tiresome	-	-	-
 ucichnąć	verb pf	to fall silent, die down	cichnąć	cichnąć	u-:done|cich:quiet|-nąć:become~VRB:eć
 uciec	verb pf	to run away, to escape	ciec	uciekać	:away
@@ -12902,7 +12705,7 @@ uczestniczka	noun f	participant (a woman)	uczestnik	-	-
 uczestniczyć	verb ipf	to take part, to participate (in: w)	uczestnik	-	-
 uczestnik	noun m1	participant	-	-	-
 uczęszczać	verb ipf	to attend (a school, a course)	częsty	-	:(faded)
-uczniowski	adj	pupils’, school (as in school council)	uczeń	-	-
+uczniowski	adj	pupils’, school (as in school council)	uczeń	-	ucz:learn|-niow:one who|-ski:of …~ADJ:ski
 uczony	noun m1	scholar, scientist	uczyć	-	-
 uczta	noun f	feast	-	-	-
 uczucie	noun n	feeling, emotion	czuć	-	:done
@@ -12966,7 +12769,6 @@ ujednolicić	verb pf	to standardise, to unify	jednolity	ujednolicać	:make
 ujemnie	adv	negatively	ujemny	-	-
 ujęcie	noun n	shot, take; approach; capture	ująć	-	-
 ujmujący	adj	charming, winning	ujmować	-	-
-ujrzeć	verb pf	to see, to catch sight of	-	-	-
 ujście	noun n	mouth (of a river); outlet	ujść	-	-
 ukarać	verb pf	to punish	karać	karać	-
 ukąsić	verb pf	to bite, sting (of a snake, an insect)	kąsać	kąsać	:(faded)
@@ -12974,8 +12776,6 @@ ukąszenie	noun n	bite, sting	ukąsić	-	-
 ukierunkować	verb pf	to direct, to orient	kierunek	-	u-:make|kierunk:direction|-ować
 uklęknąć	verb pf	to kneel down	klęknąć	klękać	:done
 układanka	noun f	jigsaw puzzle	układać	-	-
-ukłon	noun m3	bow (of the head or body); (in the plural) regards	-	-	-
-ukłonić	verb pf	(się) to bow; to greet	-	kłaniać	-
 ukłuć	verb pf	to prick, to sting; (się) to prick oneself	kłuć	kłuć	-
 uknuć	verb pf	to hatch (a plot)	knuć	knuć	:done
 ukochać	verb pf	to love dearly (literary); to give a hug (informal)	kochać	-	:(faded)
@@ -12983,7 +12783,6 @@ ukochany	adj	beloved, favourite	kochać	-	:done
 ukoić	verb pf	to soothe	koić	koić	:done
 ukojenie	noun n	solace, relief	ukoić	-	-
 ukończenie	noun n	completion	ukończyć	-	-
-ukończyć	verb pf	to finish, to complete	kończyć	kończyć	:done
 ukoronować	verb pf	to crown	koronować	koronować	-
 ukradkiem	adv	furtively, on the sly	kraść	-	u-:(faded)|krad:steal|-kiem:(adverb)~-
 Ukraina	noun f	Ukraine	-	-	-
@@ -13031,9 +12830,8 @@ umartwiać	verb ipf	(się) to mortify the flesh, deny oneself; to fret	martwić	
 umarzać	verb ipf	to write off (a debt); to discontinue (proceedings)	-	umorzyć	!
 umeblować	verb pf	to furnish	meblować	meblować	:done
 umęczyć	verb pf	to wear out, to torment; (się) to wear oneself out	męczyć	-	:done
-umiar	noun m3	moderation	miara	-	u-:(faded)|miar:measure
 umiarkowanie	adv	moderately; (as a noun) moderation	umiarkowany	-	-
-umiarkowany	adj	moderate, temperate	umiar	-	-
+umiarkowany	adj	moderate, temperate	umiar	-	u-:(faded)|miark:measure|-owany:…-ed~-
 umiejętnie	adv	skilfully	umiejętny	-	-
 umiejętność	noun f	skill, ability	umiejętny	-	-
 umiejętny	adj	skilful	umieć	-	umiejęt|-ny
@@ -13045,7 +12843,6 @@ umieścić	verb pf	to place, to put	mieścić	umieszczać	u-:settled|mieścić:p
 umięśniony	adj	muscular	mięsień	-	u-:make|mięśni:muscle|-ony:(adjective)
 umiłować	verb pf	to come to love (literary)	miłować	-	u-:done|mił:dear|-ować
 umiłowany	adj	beloved (bookish)	umiłować	-	u-:done|miłow:love|-any:…-ed~PART:ny
-umknąć	verb pf	to escape, slip away	-	umykać	:away
 umniejszać	verb ipf	to diminish, to belittle	-	-	u-:make|mniejsz:smaller|-ać
 umocnić	verb pf	to strengthen; (się) to grow stronger	mocny	umacniać	:make
 umocnienie	noun n	strengthening; (umocnienia) fortifications	umocnić	-	-
@@ -13056,7 +12853,6 @@ umożliwiać	verb ipf	to enable, to make possible	umożliwić	umożliwić	:make
 umożliwić	verb pf	to enable, to make possible	możliwy	umożliwiać	:make
 umówiony	adj	having an appointment; arranged, agreed	umówić	-	-
 umundurowanie	noun n	uniforms	mundur	-	u-:(faded)|mundur:uniform|-owanie
-umykać	verb ipf	to escape, slip away	-	umknąć	:away
 umysłowo	adv	mentally, intellectually	umysłowy	-	-
 umysłowy	adj	mental, intellectual	umysł	-	-
 umyślnie	adv	on purpose	umyślny	-	-
@@ -13076,10 +12872,8 @@ uniezależniać	verb ipf	to make independent	-	uniezależnić	!
 uniezależnić	verb pf	to make independent; (się) to become independent (of: od)	niezależny	uniezależniać	u-:make|nie-:not|zależn:dependent|-ić:make~VRB:ić
 uniform	noun m3	uniform	-	-	-
 unijny	adj	EU-, of the European Union	unia	-	-
-unikać	verb ipf	to avoid	uniknąć	uniknąć	-
 unikalny	adj	unique	-	-	-
 unikatowy	adj	unique	-	-	-
-uniknąć	verb pf	to avoid, to escape	-	unikać	-
 uniwersalny	adj	universal; all-purpose	-	-	-
 uniwersum	noun n	universe (of a film, of a series of books)	-	-	-
 uniwersytecki	adj	university-	uniwersytet	-	-
@@ -13095,13 +12889,11 @@ upał	noun m3	heat, hot weather	-	-	-
 upamiętniać	verb ipf	to commemorate	-	upamiętnić	:make
 upamiętnić	verb pf	to commemorate	pamiętny	upamiętniać	:make
 uparcie	adv	stubbornly, persistently	uparty	-	!
-uparty	adj	stubborn	-	-	!
 upatrywać	verb ipf	to see (a cause in: w); to look out for, to try to pick out	upatrzyć	upatrzyć	:(faded)
 upatrzyć	verb pf	(sobie) to set one’s sights on	patrzyć	upatrywać	:(faded)
 upewniać	verb ipf	to assure; (się) to make sure	upewnić	upewnić	-
 upewnić	verb pf	to assure; (się) to make sure	pewny	upewniać	:make
 upiec	verb pf	to bake, to roast	piec	piec	-
-upierać	verb ipf	(się) to insist (on: przy)	-	uprzeć	!
 upierdliwy	adj	annoying, a pain (crude)	-	-	!
 upiorny	adj	ghostly, ghastly	upiór	-	-
 upiór	noun m2	phantom, ghost	-	-	-
@@ -13125,10 +12917,9 @@ upośledzony	adj	impaired (hearing, sight); mentally handicapped (now mostly off
 upoważniać	verb ipf	to authorise	-	upoważnić	!
 upoważnić	verb pf	to authorise	-	upoważniać	!
 upowszechniać	verb ipf	to spread, to make widely known; (się) to become common	upowszechnić	upowszechnić	:make
-upowszechnić	verb pf	to spread, to make widely known; (się) to become common	powszechny	upowszechniać	:make
+upowszechnić	verb pf	to spread, to make widely known; (się) to become common	powszechny	upowszechniać	u-:make|po-:over|wszech:all|-nić:make~-
 upowszechnienie	noun n	spreading, making widely known	upowszechnić	-	u-:make|powszechn:widespread|-ienie:…-ing
 upozorować	verb pf	to stage, to fake	pozorować	-	:done
-upór	noun m3	stubbornness, obstinacy	uprzeć	-	u-:(faded)|pór:push~NOM:zero
 upracować	verb pf	(się) to tire oneself out with work (informal)	pracować	-	:done
 uprać	verb pf	to wash (clothes)	prać	prać	:done
 upragniony	adj	longed-for	pragnąć	-	u-:(faded)|pragn:long|-iony
@@ -13143,7 +12934,6 @@ uproszczenie	noun n	simplification	uprościć	-	-
 uprościć	verb pf	to simplify	prosty	upraszczać	:make
 uprzątać	verb ipf	to clear away, to tidy up	uprzątnąć	uprzątnąć	u-:away|prząt:tidy|-ać:keep …ing~ASP:ipf
 uprzątnąć	verb pf	to clear away, to tidy up	-	uprzątać	u-:away|prząt:tidy|-nąć:(verb)~-
-uprzeć	verb pf	(się) to dig one’s heels in, insist	-	upierać	!
 uprzedni	adj	previous, prior	przed	-	u-:(faded)|przed:before|-ni
 uprzednio	adv	previously	uprzedni	-	-
 uprzedzać	verb ipf	to warn (in advance); to forestall	uprzedzić	uprzedzić	-
@@ -13163,9 +12953,6 @@ upuścić	verb pf	to drop, let fall	puścić	upuszczać	:away
 uradować	verb pf	to gladden, delight; (się) to be delighted	radować	radować	u-:done|rad:glad|-ować:make
 uran	noun m3	uranium	-	-	-
 uratować	verb pf	to save, to rescue	ratować	ratować	-
-uraz	noun m3	injury, trauma	urazić	-	-
-urazić	verb pf	to offend, to hurt	-	urażać	-
-urażać	verb ipf	to offend, to hurt	urazić	urazić	-
 urbanizacja	noun f	urbanisation	-	-	-
 uregulować	verb pf	to regulate, to adjust; to settle (a bill)	regulować	regulować	-
 urlop	noun m3	holiday, leave (from work)	-	-	-
@@ -13224,15 +13011,13 @@ usprawiedliwiać	verb ipf	to justify, to excuse; (się) to make excuses, to just
 usprawiedliwić	verb pf	to justify, to excuse; (się) to make excuses, to justify oneself	sprawiedliwy	usprawiedliwiać	:make
 usprawiedliwienie	noun n	excuse; note (for school)	usprawiedliwić	-	-
 usprawniać	verb ipf	to improve, to make more efficient	usprawnić	usprawnić	-
-usprawnić	verb pf	to improve, to make more efficient	sprawny	usprawniać	-
+usprawnić	verb pf	to improve, to make more efficient	sprawny	usprawniać	u-:make|s-:done|praw:right|-nić:make~-
 usprawnienie	noun n	improvement (making something work better)	usprawnić	-	-
 usta	noun n plural only	mouth, lips	-	-	-
 ustabilizować	verb pf	to stabilise; (się) to settle, to become stable	stabilizować	stabilizować	-
 ustalać	verb ipf	to set, to agree on; to establish	ustalić	ustalić	-
 ustalenie	noun n	finding, arrangement	ustalić	-	-
 ustalić	verb pf	to set, to agree on; to establish	stały	ustalać	:make
-ustanawiać	verb ipf	to establish; to set (a record)	ustanowić	ustanowić	u-:settled|stanawiać:lay down
-ustanowić	verb pf	to establish; to set (a record)	stanowić	ustanawiać	u-:settled|stanowić:lay down
 ustatkować	verb pf	(się) to settle down	-	-	!
 ustawienie	noun n	setting	ustawić	-	-
 ustawka	noun f	arranged fight (between hooligans); set-up (informal)	ustawić	-	-
@@ -13271,13 +13056,10 @@ uśmiercić	verb pf	to kill, to put to death	śmierć	uśmiercać	:make
 uśmierzać	verb ipf	to relieve (pain), to quell	uśmierzyć	uśmierzyć	-
 uśmierzyć	verb pf	to relieve (pain), to quell	-	uśmierzać	-
 uśmieszek	noun m3	smirk	uśmiech	-	-
-uświadamiać	verb ipf	to make aware; (sobie) to realise	uświadomić	uświadomić	-
-uświadomić	verb pf	to make aware; (sobie) to realise	świadomy	uświadamiać	:make
 uświęcać	verb ipf	to sanctify (cel uświęca środki: the end justifies the means)	uświęcić	uświęcić	:make
 uświęcić	verb pf	to sanctify	święty	uświęcać	:make
 utalentowany	adj	talented, gifted	talent	-	u-:(faded)|talent|-owany
 utkać	verb pf	to weave	tkać	tkać	-
-utknąć	verb pf	to get stuck	-	-	-
 utkwić	verb pf	to get stuck; to fix (one’s eyes on)	tkwić	-	:done
 utleniać	verb ipf	to oxidise; to bleach (hair)	utlenić	utlenić	:make
 utlenić	verb pf	to oxidise; to bleach (hair)	tlen	utleniać	:make
@@ -13504,7 +13286,6 @@ wegetarianin	noun m1	vegetarian	-	-	-
 wegetarianka	noun f	vegetarian (a woman)	wegetarianin	-	wegetarian:vegetarian|-ka:female
 wegetariański	adj	vegetarian	wegetarianin	-	-
 wehikuł	noun m3	strange or old-fashioned vehicle; (wehikuł czasu) time machine	-	-	-
-wejrzenie	noun n	look, glance (old word; od pierwszego wejrzenia: at first sight)	-	-	-
 wejściowy	adj	entrance, front (as in front door)	wejście	-	-
 wejściówka	noun f	ticket without a seat (in a theatre)	wejście	-	-
 wektor	noun m3	vector	-	-	-
@@ -13536,7 +13317,6 @@ weryfikować	verb ipf	to verify	-	zweryfikować	-
 wesele	noun n	wedding reception, wedding	wesoły	-	-
 weselić	verb ipf	to gladden (literary); (się) to make merry, to be glad	wesoły	rozweselić	-
 weselny	adj	wedding	wesele	-	-
-wesprzeć	verb pf	to support, to help	przeć	wspierać	wes-:up|przeć
 westchnąć	verb pf	to sigh	-	wzdychać	!
 westchnienie	noun n	sigh	westchnąć	-	-
 western	noun m3	western (the film)	-	-	-
@@ -13545,7 +13325,6 @@ weteran	noun m1	veteran	-	-	-
 weterynaria	noun f	veterinary medicine	weterynarz	-	-
 weterynaryjny	adj	veterinary	weterynaria	-	-
 weterynarz	noun m1	vet	-	-	-
-wetknąć	verb pf	to stick in, to insert	tknąć	wtykać	we-:in|tk:stick|-nąć
 weto	noun n	veto	-	-	-
 wetrzeć	verb pf	to rub in	trzeć	wcierać	-
 wewnętrznie	adv	internally, inwardly	wewnętrzny	-	-
@@ -13816,10 +13595,7 @@ wnerwić	verb pf	to get on (someone’s) nerves (informal)	nerw	wnerwiać	-
 wnet	adv	soon, presently (old-fashioned)	-	-	-
 wnętrze	noun n	interior, inside	-	-	-
 wniebowzięcie	noun n	(Wniebowzięcie) the Assumption	niebo	-	w-:into|niebo:heaven|wzię:take|-cie:…-ing
-wnikać	verb ipf	to penetrate; to go into, to ask closely (about: w)	wniknąć	wniknąć	w-:into|nik:pass|-ać
 wnikliwie	adv	thoroughly, closely	wnikliwy	-	-
-wnikliwy	adj	penetrating, thorough	-	-	-
-wniknąć	verb pf	to penetrate, to get into (w)	-	wnikać	w-:into|nik:pass|-nąć
 wnioskować	verb ipf	to conclude, to infer; to apply (for: o)	wniosek	wywnioskować	-
 wnuczę	noun n	grandchild	wnuk	-	-
 wnuczka	noun f	granddaughter	wnuk	-	-
@@ -13829,7 +13605,7 @@ wodociąg	noun m3	water pipes, waterworks	woda	-	wod:water|-o-|ciąg:pull~CMP:co
 wodociągowy	adj	water supply, water (pipe)	wodociąg	-	-
 wodoodporny	adj	waterproof	odporny	-	wod:water|-o-|odporn:resistant|-y~CMP:compound
 wodorost	noun m3	seaweed	woda	-	wod:water|-o-|rost:grow~CMP:compound
-wodór	noun m3	hydrogen	woda	-	-
+wodór	noun m3	hydrogen	woda	-	wod:water|-ór:(noun)~-
 wodza	noun f	command (pod wodzą: led by); (mostly plural) rein (na wodzy: in check)	-	-	-
 woj	noun m1	warrior (long ago)	-	-	-
 Wojciech	noun m1	a first name	-	-	-
@@ -13900,9 +13676,7 @@ wpuścić	verb pf	to let in, to admit	puścić	wpuszczać	:in
 wpychać	verb ipf	to push in, stuff in; (się) to push in, to jump the queue	-	wepchnąć	:in
 wrak	noun m3	wreck	-	-	-
 wraz	adv	together (with z)	-	-	-
-wrażenie	noun n	impression, sensation	-	-	-
 wrażliwość	noun f	sensitivity	wrażliwy	-	-
-wrażliwy	adj	sensitive (to: na)	-	-	-
 wredny	adj	mean, nasty (informal)	-	-	-
 wręczać	verb ipf	to hand over, to present	wręczyć	wręczyć	-
 wręczyć	verb pf	to hand over, to present	ręka	wręczać	:in
@@ -13940,8 +13714,6 @@ wskrzeszać	verb ipf	to bring back to life	-	wskrzesić	:up
 wskutek	prep	as a result of, because of	skutek	-	-
 wspaniale	adv	wonderfully, splendidly	wspaniały	-	-
 wspaniały	adj	wonderful, magnificent, splendid	-	-	-
-wsparcie	noun n	support	wesprzeć	-	ws-:up|par|-cie
-wspierać	verb ipf	to support, to back	wesprzeć	wesprzeć	ws-:up|pierać
 wspinacz	noun m1	climber	wspinać	-	-
 wspinaczkowy	adj	climbing	wspinaczka	-	-
 wspomagać	verb ipf	to support, to assist, to aid	wspomóc	wspomóc	-
@@ -14029,8 +13801,6 @@ wtrącić	verb pf	to throw in (a remark); (się) to interfere	trącić	wtrącać
 wtrysk	noun m3	injection (of fuel)	-	-	!
 wtulać	verb ipf	to nestle (one’s face into: w); (się) to nestle, to snuggle (into: w)	wtulić	wtulić	w-:into|tul:cuddle|-ać
 wtulić	verb pf	to nestle (one’s face into: w); (się) to nestle, to snuggle (into: w)	tulić	wtulać	:into
-wtyczka	noun f	plug; plug-in	wtykać	-	w-:in|tycz:stick|-ka
-wtykać	verb ipf	to stick in, to insert	wetknąć	wetknąć	w-:in|tyk:stick|-ać
 wuj	noun m1	uncle	-	-	-
 wujek	noun m1	uncle	wuj	-	wuj|-ek:little, fondly
 wulgarny	adj	vulgar	-	-	-
@@ -14038,9 +13808,7 @@ wulgaryzm	noun m3	swear word	wulgarny	-	-
 wulkan	noun m3	volcano	-	-	-
 wulkaniczny	adj	volcanic	wulkan	-	-
 wulkanizacja	noun f	tyre repairs; vulcanisation	-	-	-
-wybaczać	verb ipf	to forgive, to excuse	wybaczyć	wybaczyć	-
 wybaczenie	noun n	forgiveness	wybaczyć	-	-
-wybaczyć	verb pf	to forgive, to excuse	-	wybaczać	-
 wybawiać	verb ipf	to save, to deliver (from: od)	wybawić	wybawić	!
 wybawić	verb pf	to save, to deliver (from: od)	-	wybawiać	!
 wybieg	noun m3	catwalk; run, paddock (for animals)	wybiec	-	wy-:out|bieg:run
@@ -14082,8 +13850,6 @@ wychowawczyni	noun f	class teacher (a woman)	wychowawca	-	-
 wychowywać	verb ipf	to bring up, to raise; (się) to grow up, to be brought up	wychować	wychować	wy-:to the end|chow:rear|-ywać
 wychudnąć	verb pf	to grow thin	chudnąć	-	:done
 wychwalać	verb ipf	to praise, to extol	chwalić	-	:(faded)
-wychylać	verb ipf	to stick out (one’s head); to drain (a glass); (się) to lean out	-	wychylić	:out
-wychylić	verb pf	to stick out (one’s head); to drain (a glass); (się) to lean out	-	wychylać	:out
 wyciec	verb pf	to leak out	ciec	wyciekać	:out
 wycieczkowy	adj	excursion, cruise	wycieczka	-	-
 wyciek	noun m3	leak, spill	wyciec	-	-
@@ -14118,8 +13884,6 @@ wydajny	adj	efficient, productive	wydać	-	-
 wydalać	verb ipf	to expel; to excrete	wydalić	wydalić	wy-:out|dal:far|-ać
 wydalić	verb pf	to expel; to excrete	-	wydalać	wy-:out|dal:far|-ić
 wydarzać	verb ipf	(się) to happen, to occur	wydarzyć	wydarzyć	-
-wydarzenie	noun n	event	wydarzyć	-	-
-wydarzyć	verb pf	(się) to happen, to occur	-	wydarzać	-
 wydawnictwo	noun n	publishing house, publisher	wydawać	-	wydaw:publish|-nictwo
 wydawniczy	adj	publishing, publisher’s	wydawnictwo	-	wydaw:publish|-niczy
 wydąć	verb pf	to puff out, to fill (a sail)	dąć	-	wy-:out|dąć:blow
@@ -14186,10 +13950,8 @@ wyjątkowo	adv	exceptionally, unusually	wyjątkowy	-	-
 wyjątkowość	noun f	uniqueness	wyjątkowy	-	-
 wyjątkowy	adj	exceptional, unique, special	wyjątek	-	-
 wyjebać	verb pf	to throw out, to chuck out (vulgar); (mieć wyjebane) not to give a damn (vulgar)	jebać	-	:out
-wyjrzeć	verb pf	to look out	-	-	:out
 wyjściowy	adj	starting, initial; output	wyjście	-	-
 wykałaczka	noun f	toothpick	-	-	!
-wykańczać	verb ipf	to finish off; to wear out	wykończyć	wykończyć	-
 wykąpać	verb pf	to bath, to bathe; (się) to have a bath	kąpać	kąpać	-
 wykipieć	verb pf	to boil over	kipieć	kipieć	:out
 wykląć	verb pf	to curse, to disown	kląć	wyklinać	:out
@@ -14205,14 +13967,7 @@ wykładzina	noun f	fitted carpet, floor covering	wykładać	-	wy-:all over|kład
 wykoleić	verb pf	to derail (a train); (się) to go off the rails	kolej	wykolejać	wy-:out|kole:track|-ić
 wykolejać	verb ipf	to derail (a train); (się) to go off the rails	wykoleić	wykoleić	wy-:out|kolej:track|-ać:keep …ing~ASP:ipf
 wykombinować	verb pf	to figure out, come up with (informal)	kombinować	kombinować	:out
-wykonać	verb pf	to carry out, to perform, to make	-	wykonywać	-
-wykonalny	adj	feasible	wykonać	-	-
-wykonanie	noun n	performance, execution	wykonać	-	-
-wykonawca	noun m1	performer; contractor	wykonać	-	-
 wykonawczy	adj	executive	wykonać	-	-
-wykonywać	verb ipf	to carry out, to perform, to do	wykonać	wykonać	-
-wykończony	adj	exhausted, worn out (informal); finished	wykończyć	-	-
-wykończyć	verb pf	to finish off; to wear out	kończyć	wykańczać	:to the end
 wykopać	verb pf	to dig up, to dig out	kopać	wykopywać	:out
 wykopalisko	noun n	(wykopaliska) archaeological dig, finds	wykopać	-	wy-:out|kop:dig|-alisko
 wykopywać	verb ipf	to dig up, to dig out	wykopać	wykopać	-
@@ -14224,9 +13979,6 @@ wykraczać	verb ipf	to go beyond (poza)	-	-	:out
 wykradać	verb ipf	to steal, to abduct; (się) to slip out	wykraść	wykraść	-
 wykraść	verb pf	to steal, to abduct; (się) to slip out	kraść	wykradać	-
 wykreować	verb pf	to create, shape	kreować	kreować	-
-wykres	noun m3	graph, chart, diagram	wykreślić	-	-
-wykreślać	verb ipf	to cross out; to plot	wykreślić	wykreślić	-
-wykreślić	verb pf	to cross out; to plot	kreślić	wykreślać	:out
 wykroczenie	noun n	minor offence	-	-	-
 wykrwawić	verb pf	(się) to bleed to death	krwawić	-	:to the end
 wykrywacz	noun m3	detector	wykrywać	-	-
@@ -14284,26 +14036,21 @@ wymazywać	verb ipf	to erase, rub out	-	wymazać	:out
 wymeldować	verb pf	(się) to check out	meldować	wymeldowywać	:out
 wymeldowywać	verb ipf	(się) to check out	-	wymeldować	:out
 wymęczyć	verb pf	to tire out	męczyć	-	-
-wymiar	noun m3	dimension, size, measurement	wymierzyć	-	-
 wymiatać	verb ipf	to sweep out; to be brilliant, to rock (slang)	-	-	wy-:out|miat:sweep|-ać
 wymierać	verb ipf	to die out	wymrzeć	wymrzeć	wy-:to the end|mier:die|-ać:keep …ing~ASP:ipf
 wymierny	adj	measurable, tangible	wymierzyć	-	wy-:out|mier:measure|-ny
-wymierzać	verb ipf	to measure out; to aim	wymierzyć	wymierzyć	-
-wymierzyć	verb pf	to measure out; to aim	mierzyć	wymierzać	:out
 wymieszać	verb pf	to mix, to stir	mieszać	mieszać	-
 wymięknąć	verb pf	to chicken out (slang)	mięknąć	-	:out
 wymigać	verb pf	(się) to wriggle out (of: od) (informal)	migać	wymigiwać	:out
 wymigiwać	verb ipf	(się) to try to wriggle out (of: od) (informal)	wymigać	wymigać	:out
 wymiotować	verb ipf	to vomit	wymioty	zwymiotować	-
 wymioty	noun	vomiting	wymiotować	-	wy-:out|miot:throw|-y
-wymknąć	verb pf	(się) to slip out	-	wymykać	:out
 wymordować	verb pf	to murder, to slaughter (all of them)	mordować	-	:to the end
 wymowny	adj	eloquent, telling	wymowa	-	-
 wymóg	noun m3	requirement	wymagać	-	-
 wymrzeć	verb pf	to die out	-	wymierać	:to the end
 wymusić	verb pf	to force, to extort	musieć	wymuszać	:out
 wymuszać	verb ipf	to force, to extort	wymusić	wymusić	-
-wymykać	verb ipf	(się) to slip out	-	wymknąć	:out
 wynagradzać	verb ipf	to reward, to compensate, to make up for	wynagrodzić	wynagrodzić	-
 wynagrodzenie	noun n	pay, remuneration	wynagrodzić	-	-
 wynagrodzić	verb pf	to reward, to compensate, to make up for	nagrodzić	wynagradzać	:to the end
@@ -14312,18 +14059,12 @@ wynalazca	noun m1	inventor	wynaleźć	-	-
 wynalazek	noun m3	invention	wynaleźć	-	-
 wynaleźć	verb pf	to invent	znaleźć	wynajdować	:out
 wynegocjować	verb pf	to negotiate	negocjować	negocjować	-
-wynik	noun m3	result, score, outcome	wynikać	-	-
-wynikać	verb ipf	to result, to follow (from: z)	wyniknąć	wyniknąć	-
-wyniknąć	verb pf	to result, to follow (from: z)	-	wynikać	-
 wyniszczać	verb ipf	to devastate, to ravage; to exhaust (the body)	wyniszczyć	wyniszczyć	-
 wyniszczyć	verb pf	to devastate, to ravage; to exhaust (the body)	niszczyć	wyniszczać	-
 wynocha	interj	get out! (rude)	-	-	!
 wynudzić	verb pf	(się) to be bored to death	nudzić	-	:to the end
 wynurzać	verb ipf	to bring to the surface; (się) to surface, to emerge (from: z)	wynurzyć	wynurzyć	wy-:out|nurz:dive|-ać
 wynurzyć	verb pf	to bring to the surface; (się) to surface, to emerge (from: z)	-	wynurzać	wy-:out|nurz:dive|-yć
-wyobrazić	verb pf	to imagine (with: sobie)	obraz	wyobrażać	:out
-wyobraźnia	noun f	imagination	wyobrazić	-	wy-|obraź|-nia:(noun)
-wyobrażać	verb ipf	to imagine (with: sobie); to depict	wyobrazić	wyobrazić	-
 wyobrażenie	noun n	idea, notion	wyobrazić	-	-
 wyodrębnić	verb pf	to separate out, distinguish	odrębny	-	:out
 wypaczać	verb ipf	to warp, distort	-	wypaczyć	!
@@ -14346,7 +14087,6 @@ wypędzić	verb pf	to drive out, to expel	pędzić	wypędzać	:out
 wypiec	verb pf	to bake (bread, cakes)	piec	-	:done
 wypiek	noun m3	(wypieki) baking, cakes; flushed cheeks	wypiec	-	wy-:done|piek:bake
 wypiekać	verb ipf	to bake (bread, cakes)	wypiec	wypiec	-
-wypierać	verb ipf	to oust; (się) to deny, disown	-	wyprzeć	:out
 wypierdalać	verb ipf	(wypierdalaj!) get the fuck out! (vulgar)	-	wypierdolić	-
 wypierdolić	verb pf	to throw out, to kick out (vulgar); (się) to fall over (vulgar)	pierdolić	wypierdalać	:out
 wypijać	verb ipf	to drink up	pić	wypić	:to the end
@@ -14390,7 +14130,6 @@ wypróżniać	verb ipf	to empty; (się) to empty one’s bowels	wypróżnić	wyp
 wypróżnić	verb pf	to empty; (się) to empty one’s bowels	próżny	wypróżniać	wy-:out|próżn:empty|-ić
 wypruć	verb pf	to rip out	pruć	wypruwać	-
 wypruwać	verb ipf	to rip out	wypruć	wypruć	-
-wyprzeć	verb pf	to oust; (się) to deny, disown	-	wypierać	:out
 wyprzedać	verb pf	to sell out, to sell off	sprzedać	wyprzedawać	wy-:to the end|przedać:sell
 wyprzedawać	verb ipf	to sell out, to sell off	wyprzedać	wyprzedać	-
 wyprzedaż	noun f	sale, clearance	wyprzedać	-	wy-:to the end|przeda:sell|-ż:(noun)
@@ -14404,13 +14143,8 @@ wypytywać	verb ipf	to question (about: o)	wypytać	wypytać	:out
 wyrachowany	adj	calculating, cold	rachować	-	-
 wyrafinowany	adj	refined, sophisticated	-	-	-
 wyrastać	verb ipf	to grow, to grow up; to grow out (of: z)	wyrosnąć	wyrosnąć	-
-wyraz	noun m3	word; expression	wyrazić	-	-
-wyrazić	verb pf	to express; (się) to express oneself, to put it (well, badly)	-	wyrażać	-
 wyrazisty	adj	expressive, distinct	wyraz	-	wyraz:expression|-isty:full of …~ADJ:aty
 wyraźnie	adv	clearly, distinctly	wyraźny	-	-
-wyraźny	adj	clear, distinct	wyrazić	-	-
-wyrażać	verb ipf	to express; (się) to express oneself, to put it (well, badly)	wyrazić	wyrazić	-
-wyrażenie	noun n	expression	wyrazić	-	-
 wyrecytować	verb pf	to recite	recytować	recytować	:out
 wyregulować	verb pf	to adjust	regulować	regulować	:to the end
 wyremontować	verb pf	to renovate, redecorate	remontować	remontować	:done
@@ -14503,8 +14237,6 @@ wyślizgiwać	verb ipf	(się) to slip out (of: z)	wyślizgnąć	wyślizgnąć	:o
 wyślizgnąć	verb pf	(się) to slip out (of: z)	ślizgać	wyślizgiwać	:out
 wyśmienicie	adv	excellently, superbly	wyśmienity	-	-
 wyśmienity	adj	excellent, exquisite	-	-	!
-wyświadczać	verb ipf	to do (somebody a favour)	-	wyświadczyć	-
-wyświadczyć	verb pf	to do (somebody a favour)	-	wyświadczać	-
 wyświetlacz	noun m3	display, screen	wyświetlać	-	-
 wyświetlać	verb ipf	to display, to show, to project; (się) to be displayed, to come up (on the screen)	wyświetlić	wyświetlić	-
 wyświetlić	verb pf	to display, to show, to project; (się) to be displayed, to come up (on the screen)	światło	wyświetlać	:out
@@ -14512,7 +14244,6 @@ wytaczać	verb ipf	to roll out; to bring (a case against: DAT); (się) to roll o
 wytańczyć	verb pf	(się) to dance to one’s heart’s content	tańczyć	-	:to the end
 wytatuować	verb pf	to tattoo; (się) to get a tattoo	tatuować	tatuować	-
 wytchnienie	noun n	respite, breather	-	-	wy-:out|tchn:breathe|-ienie
-wytknąć	verb pf	to point out, to reproach (somebody with: DAT ACC)	-	wytykać	wy-:out|tk:poke|-nąć
 wytłumaczenie	noun n	explanation	wytłumaczyć	-	-
 wytłumaczyć	verb pf	to explain, to account for; (się) to explain oneself, to make excuses	tłumaczyć	tłumaczyć	-
 wytoczyć	verb pf	to roll out; to bring (a case against: DAT); (się) to roll out, to stagger out	toczyć	wytaczać	:out
@@ -14534,7 +14265,6 @@ wytwórnia	noun f	factory; film studio, record label	wytworzyć	-	-
 wytyczać	verb ipf	to mark out, to set (a route, a goal)	wytyczyć	wytyczyć	wy-:out|tycz:pole|-ać
 wytyczna	noun f	guideline	-	-	!
 wytyczyć	verb pf	to mark out, to set (a route, a goal)	-	wytyczać	wy-:out|tycz:pole|-yć
-wytykać	verb ipf	to point out, to reproach (somebody with: DAT ACC); (wytykać palcami) to point at	wytknąć	wytknąć	wy-:out|tyk:poke|-ać
 wytypować	verb pf	to pick, to select	typować	typować	-
 wywalać	verb ipf	to chuck out; to sack; (się) to fall over	wywalić	wywalić	wy-|walać:dump, topple
 wywalczyć	verb pf	to win, to gain (by fighting)	walczyć	-	:out
@@ -14615,13 +14345,10 @@ wzniecić	verb pf	to start (a fire), to stir up	-	wzniecać	wz-:up|niec:kindle|-
 wzniesienie	noun n	hill, rise	wznieść	-	-
 wzniosły	adj	lofty, sublime	wznieść	-	-
 wznowić	verb pf	to resume, to renew	nowy	wznawiać	:up
-wzorcowy	adj	model, benchmark	wzorzec	-	-
-wzorować	verb ipf	to model, to pattern (on: na); (się) to model oneself (on: na)	wzór	-	-
-wzorowy	adj	exemplary, model	wzór	-	-
-wzorzec	noun m3	model, pattern, standard	wzór	-	wzorz|-ec:(noun)
-wzór	noun m3	pattern, design; model; formula	-	-	-
+wzorcowy	adj	model, benchmark	wzorzec	-	w-:up|zorc:look|-owy:of …~ADJ:owy
+wzorować	verb ipf	to model, to pattern (on: na); (się) to model oneself (on: na)	wzór	-	w-:up|zor:look|-ować:(verb)~VRB:ować
+wzorzec	noun m3	model, pattern, standard	wzór	-	w-:up|zorz:look|-ec:(noun)~-
 wzrastać	verb ipf	to grow, to increase, to rise	wzrosnąć	wzrosnąć	-
-wzrok	noun m3	eyesight, sight; gaze	-	-	-
 wzrokowy	adj	visual, optic	wzrok	-	-
 wzrosnąć	verb pf	to grow, to increase, to rise	rosnąć	wzrastać	:up
 wzrost	noun m3	height (of a person); growth, increase	wzrosnąć	-	-
@@ -14731,9 +14458,6 @@ zacofany	adj	backward, behind the times	cofać	-	za-:behind|cof:move back|-any:�
 zacytować	verb pf	to quote, to cite	cytować	cytować	-
 zaczaić	verb pf	(się) to lie in wait; to get it, to understand (informal)	czaić	czaić	:done
 zaczarować	verb pf	to put under a spell, to bewitch	czarować	-	:(faded)
-zaczepiać	verb ipf	to hook, catch (on); to accost	-	zaczepić	:to a place
-zaczepić	verb pf	to hook, catch (on); to accost	-	zaczepiać	:to a place
-zaczepka	noun f	taunt, provocation	zaczepić	-	-
 zaczerpnąć	verb pf	to draw, to scoop; to take (a breath)	czerpać	zaczerpywać	-
 zaczerpywać	verb ipf	to scoop, to draw (water, breath)	zaczerpnąć	zaczerpnąć	-
 zaczerwienić	verb pf	to redden; (się) to blush	czerwienić	czerwienić	:done
@@ -14817,7 +14541,7 @@ zagroda	noun f	farmstead; pen (for animals)	zagrodzić	-	za-:shut|grod:fence|-a
 zagrodzić	verb pf	to bar (the way), to fence off	grodzić	zagradzać	:shut
 zagrozić	verb pf	to threaten, to endanger	grozić	zagrażać	-
 zagrożenie	noun n	threat, danger	zagrozić	-	-
-zagrywka	noun f	serve (in volleyball); ploy	zagrać	-	-
+zagrywka	noun f	serve (in volleyball); ploy	zagrać	-	za-:starting|gry:play|-wka:(noun)~NOM:ek
 zagrzać	verb pf	to warm up; (się) to get warm	grzać	zagrzewać	:done
 Zagrzeb	noun m3	Zagreb	-	-	-
 zagrzewać	verb ipf	to warm up; to spur on (to: do); (się) to get warm	zagrzać	zagrzać	:done
@@ -14877,8 +14601,6 @@ zakonnica	noun f	nun	zakonnik	-	-
 zakonnik	noun m1	monk	zakon	-	-
 zakonny	adj	monastic, of a religious order	zakon	-	-
 zakonserwować	verb pf	to preserve	konserwować	konserwować	-
-zakończenie	noun n	ending, conclusion	zakończyć	-	-
-zakończyć	verb pf	to finish, to end, to complete	kończyć	kończyć	:done
 zakopać	verb pf	to bury	kopać	zakopywać	:over
 Zakopane	noun n	Zakopane (a town in the Tatras)	-	-	-
 zakopywać	verb ipf	to bury	-	zakopać	:over
@@ -14889,7 +14611,6 @@ zakpić	verb pf	to mock	kpić	kpić	-
 zakradać	verb ipf	(się) to sneak in, to steal up	zakraść	zakraść	:to a place
 zakraść	verb pf	(się) to sneak in, to steal up	kraść	zakradać	:to a place
 zakrawać	verb ipf	to verge (on: na)	-	-	-
-zakres	noun m3	range, scope, extent	-	-	-
 zakrętka	noun f	screw cap	zakręcić	-	-
 zakrwawić	verb pf	to stain with blood	krwawić	-	:all over
 zakrystia	noun f	sacristy	-	-	-
@@ -14950,21 +14671,18 @@ zamarzać	verb ipf	to freeze (over)	-	zamarznąć	:over
 zamarzły	adj	frozen	zamarznąć	-	za-:over|marz:freeze|-ły:that has …~PART:ly
 zamarznąć	verb pf	to freeze (over)	marznąć	zamarzać	:over
 zamaskować	verb pf	to mask, to hide; (się) to put on a mask	maskować	maskować	:done
-zamek	noun m3	castle (zamku); lock; zip (zamka)	zamknąć	-	-
 zameldować	verb pf	to report; to register (an address); (się) to check in (at a hotel); to report (to somebody)	meldować	meldować	-
 zameldowanie	noun n	registration of residence	zameldować	-	-
 zamęczać	verb ipf	to torment, to pester	zamęczyć	zamęczyć	-
 zamęczyć	verb pf	to torment to death; to wear out	męczyć	zamęczać	:to death
 zamęt	noun m3	confusion, turmoil	-	-	-
 zamężny	adj	married (of a woman)	-	-	za-:behind|męż:husband|-ny
-zamiar	noun m3	intention, plan	zamierzać	-	-
 zamiatać	verb ipf	to sweep	zamieść	zamieść	-
 zamiauczeć	verb pf	to miaow, give a miaow	miauczeć	miauczeć	-
 zamieć	noun f	snowstorm	-	-	-
 zamiennie	adv	interchangeably	zamienny	-	-
 zamienny	adj	replacement; (część zamienna) spare part	zamienić	-	-
 zamierać	verb ipf	to stop dead; to die away	zamrzeć	zamrzeć	!
-zamierzać	verb ipf	to intend, to be going to	-	zamierzyć	-
 zamierzenie	noun n	intention, plan	zamierzać	-	-
 zamierzony	adj	intended, deliberate	zamierzyć	-	za-:(faded)|mierz:measure|-ony:…-ed~PART:ny
 zamierzyć	verb pf	to intend, to plan (mostly as zamierzony); (się) to raise one’s hand (at: na ACC)	mierzyć	zamierzać	za-:(faded)|mierz:measure|-yć
@@ -14978,7 +14696,6 @@ zamieścić	verb pf	to publish, to post, to place	mieścić	zamieszczać	:to a p
 zamieść	verb pf	to sweep up	mieść	zamiatać	:all over
 zamilknąć	verb pf	to fall silent	-	-	:done
 zamiłowanie	noun n	passion, fondness	-	-	-
-zamknięcie	noun n	closing, closure	zamknąć	-	-
 zamkowy	adj	castle	zamek	-	-
 zamocować	verb pf	to fix, to mount	mocować	mocować	:done
 zamontować	verb pf	to install, to fit, to mount	montować	montować	-
@@ -15003,9 +14720,6 @@ zaniedbanie	noun n	neglect	zaniedbać	-	-
 zaniedbywać	verb ipf	to neglect	zaniedbać	zaniedbać	-
 zaniemówić	verb pf	to be lost for words	mówić	-	za-:starting|nie-:not|mów:speak|-ić~-
 zaniepokoić	verb pf	to worry, to alarm; (się) to get worried	niepokoić	niepokoić	za-|nie-|poko:peace|-ić
-zanik	noun m3	disappearance, loss (zanik pamięci: loss of memory)	zanikać	-	za-:(faded)|nik:fade~NOM:zero
-zanikać	verb ipf	to fade away, disappear	-	zaniknąć	!
-zaniknąć	verb pf	to fade away, disappear	-	zanikać	!
 zaniżać	verb ipf	to understate, to set too low	zaniżyć	zaniżyć	za-:too much|niż:low|-ać
 zaniżyć	verb pf	to understate, to set too low	niski	zaniżać	za-:too much|niż:low|-yć
 zanotować	verb pf	to note down; to record	notować	notować	-
@@ -15040,6 +14754,7 @@ zapalny	adj	inflammatory; (punkt zapalny) flashpoint	zapalić	-	-
 zapał	noun m3	enthusiasm, zeal	zapalić	-	-
 zapałka	noun f	match (to light a fire)	zapalić	-	za-:starting|pał:burn|-ka
 zapanować	verb pf	to set in, to begin to reign; to get under control	panować	-	:start
+zaparcie	noun n	constipation	zaprzeć	-	za-:shut|par:push|-cie~NOM:vn
 zaparkować	verb pf	to park	parkować	parkować	-
 zaparzyć	verb pf	to brew (tea, coffee)	parzyć	parzyć	:done
 zapas	noun m3	supply, stock, reserve; (zapasy) wrestling	-	-	-
@@ -15061,7 +14776,6 @@ zapiać	verb pf	to crow	piać	piać	:starting
 zapiec	verb pf	to bake (a casserole); to brown in the oven	piec	-	:over
 zapiekać	verb ipf	to bake (a casserole); to brown in the oven	zapiec	zapiec	-
 zapiekanka	noun f	casserole; toasted baguette with mushrooms and cheese	zapiekać	-	za-:over|piek:bake|-anka
-zapierać	verb ipf	to take (one’s breath) away; to brace	-	zaprzeć	!
 zapierdalać	verb ipf	to work like mad (vulgar); to tear along (vulgar)	pierdolić	-	:(faded)
 zapisek	noun m3	note, jotting	zapisać	-	-
 zapiszczeć	verb pf	to squeak, to squeal	piszczeć	piszczeć	:starting
@@ -15087,7 +14801,6 @@ zapodziać	verb pf	to mislay; (się) to go missing	podziać	-	:(faded)
 zapominalski	adj	forgetful	zapominać	-	za-:behind|pomin:remember|-al|-ski:given to …~-
 zapomnienie	noun n	oblivion	zapomnieć	-	-
 zapomoga	noun f	benefit, financial aid	pomóc	-	za-:(faded)|pomog:help|-a:(noun)~-
-zapora	noun f	dam; barrier	-	-	za-:shut|por:push|-a~NOM:zero
 zapotrzebowanie	noun n	demand, need	potrzebować	-	:in advance
 zapożyczać	verb ipf	to borrow (a word, an idea); (się) to run into debt	zapożyczyć	zapożyczyć	za-:(faded)|pożycz:borrow|-ać:keep …ing~ASP:ipf
 zapożyczyć	verb pf	to borrow (a word, an idea); (się) to run into debt	pożyczyć	zapożyczać	za-:(faded)|pożyczyć:borrow
@@ -15107,7 +14820,6 @@ zaproszenie	noun n	invitation	zaprosić	-	-
 zaprotestować	verb pf	to protest	protestować	protestować	-
 zaprzeczać	verb ipf	to deny; to contradict	zaprzeczyć	zaprzeczyć	-
 zaprzeczyć	verb pf	to deny; to contradict	przeczyć	zaprzeczać	-
-zaprzeć	verb pf	to brace; (się) to deny; to dig one’s heels in	-	zapierać	!
 zaprzestać	verb pf	to stop, to cease	przestać	zaprzestawać	:done
 zaprzestawać	verb ipf	to stop, to cease	zaprzestać	zaprzestać	-
 zaprzyjaźniać	verb ipf	(się) to make friends	zaprzyjaźnić	zaprzyjaźnić	-
@@ -15124,11 +14836,7 @@ zaradzić	verb pf	to remedy, to do something about (+ dative)	radzić	-	:(faded)
 zaranie	noun n	(od zarania) from the very beginning (bookish)	-	-	!
 zaraportować	verb pf	to report	raportować	raportować	:done
 zarastać	verb ipf	to become overgrown	zarosnąć	zarosnąć	za-:over|rast:grow|-ać
-zaraza	noun f	plague, pestilence, epidemic	zarazić	-	-
 zarazem	part	at the same time, also	razem	-	-
-zarazić	verb pf	to infect; (się) to catch (an illness)	-	zarażać	-
-zaraźliwy	adj	contagious	-	-	-
-zarażać	verb ipf	to infect; (się) to catch (an illness)	zarazić	zarazić	-
 zardzewieć	verb pf	to go rusty	rdzewieć	rdzewieć	:over
 zareagować	verb pf	to react, to respond	reagować	reagować	-
 zarejestrować	verb pf	to register, to record; (się) to register, to sign up	rejestrować	rejestrować	-
@@ -15188,9 +14896,6 @@ zaskarżyć	verb pf	to challenge (a ruling), to appeal against	skarżyć	zaskar�
 zaskoczenie	noun n	surprise	zaskoczyć	-	-
 zaskoczyć	verb pf	to surprise, to take by surprise	skoczyć	zaskakiwać	:behind
 zaskrzypieć	verb pf	to creak, squeak	skrzypieć	skrzypieć	:starting
-zasłaniać	verb ipf	to cover, to block (a view)	zasłonić	zasłonić	-
-zasłona	noun f	curtain, screen, cover	zasłonić	-	-
-zasłonić	verb pf	to cover, to block (a view)	-	zasłaniać	-
 zasługa	noun f	merit, credit, service	zasłużyć	-	-
 zasługiwać	verb ipf	to deserve (something: na)	zasłużyć	zasłużyć	-
 zasłużyć	verb pf	to deserve, to earn (something: na)	służyć	zasługiwać	:for keeps
@@ -15203,8 +14908,6 @@ zasób	noun m3	resource, stock, supply	-	-	-
 zaspokajać	verb ipf	to satisfy, to meet (a need)	zaspokoić	zaspokoić	-
 zaspokoić	verb pf	to satisfy, to meet (a need)	spokój	zaspokajać	:make
 zasrany	adj	bloody, lousy (vulgar)	srać	-	za-:all over|sr:shit|-any:…-ed~PART:ny
-zastanawiać	verb ipf	to puzzle; (się) to wonder, to think over	zastanowić	zastanowić	-
-zastanowić	verb pf	to make (someone) think; (się) to think over	-	zastanawiać	-
 zastanowienie	noun n	reflection, thought	zastanowić	-	-
 zastawa	noun f	tableware, dinner service	zastawić	-	za-:full|staw:make stand|-a:(noun)~NOM:zero
 zastawka	noun f	valve (of the heart)	zastawić	-	za-:shut|staw:put|-ka
@@ -15215,10 +14918,7 @@ zastosowanie	noun n	application, use	zastosować	-	-
 zastrajkować	verb pf	to go on strike	strajkować	strajkować	:starting
 zastraszać	verb ipf	to intimidate	-	zastraszyć	:for keeps
 zastraszyć	verb pf	to intimidate	straszyć	zastraszać	:for keeps
-zastrzec	verb pf	to reserve, to stipulate; to block (a card)	strzec	zastrzegać	:in advance
-zastrzegać	verb ipf	to reserve, to stipulate; to block (a card)	zastrzec	zastrzec	-
 zastrzelić	verb pf	to shoot dead	strzelić	-	:to death
-zastrzeżenie	noun n	reservation, objection	zastrzec	-	-
 zastrzyk	noun m3	injection	strzykać	-	za-:in|strzyk
 zastygać	verb ipf	to set (of jelly); to freeze (not move)	zastygnąć	zastygnąć	:done
 zastygnąć	verb pf	to set (of jelly); to freeze (not move)	stygnąć	zastygać	:done
@@ -15248,7 +14948,6 @@ zaślepiony	adj	blinded, infatuated	zaślepić	-	-
 zaśnieżony	adj	snow-covered	zaśnieżyć	-	za-:over|śnież:snow|-ony:…-ed~PART:ny
 zaśnieżyć	verb pf	to cover with snow	śnieg	-	:all over
 zaświadczać	verb ipf	to testify, certify	zaświadczyć	zaświadczyć	-
-zaświadczenie	noun n	certificate	zaświadczyć	-	-
 zaświadczyć	verb pf	to testify, certify	świadczyć	zaświadczać	:done
 zaświaty	noun m3 plural only	the beyond, the hereafter	świat	-	za-:behind|świat:world|-y
 zaświecać	verb ipf	to switch on (a light); (się) to light up, to come on	zaświecić	zaświecić	-
@@ -15348,9 +15047,7 @@ zawyżyć	verb pf	to overstate, to set too high	-	zawyżać	za-:too much|wyż:hi
 zawziąć	verb pf	(się) to dig one’s heels in, to be determined; to have it in (for: na)	wziąć	-	:(faded)
 zawzięcie	adv	doggedly, fiercely	zawzięty	-	-
 zawzięty	adj	fierce, dogged	-	-	-
-zazdrosny	adj	jealous, envious	zazdrość	-	-
 zazdrościć	verb ipf	to envy, to be jealous of	zazdrość	pozazdrościć	-
-zazdrość	noun f	envy, jealousy	-	-	-
 zaziębiać	verb ipf	(się) to catch a cold	-	zaziębić	za-:starting|zięb:cold|-iać
 zaziębić	verb pf	(się) to catch a cold	-	zaziębiać	za-:starting|zięb:cold|-ić
 zaziębienie	noun n	a cold	zaziębić	-	-
@@ -15428,9 +15125,6 @@ zbytnio	adv	too much, excessively	zbytni	-	-
 zbywać	verb ipf	to brush off; to sell off	zbyć	zbyć	z-:off|bywać:be
 zdalnie	adv	remotely	zdalny	-	-
 zdalny	adj	remote (as in remote work)	dal	-	z-:from|dal:far|-ny
-zdarzać	verb ipf	(się) to happen, to occur	zdarzyć	zdarzyć	-
-zdarzenie	noun n	incident, occurrence	zdarzyć	-	-
-zdarzyć	verb pf	(się) to happen, to occur	-	zdarzać	-
 zdążać	verb ipf	to head (for); to make it in time	zdążyć	zdążyć	-
 zdążyć	verb pf	to make it in time, to have time (to do)	dążyć	zdążać	:done
 zdechły	adj	dead (of an animal)	zdechnąć	-	z-:done|dech:breath|-ły:that has …~PART:ly
@@ -15537,7 +15231,6 @@ zeszczupleć	verb pf	to slim down, to grow slimmer	szczupleć	szczupleć	:done
 zeszłoroczny	adj	last year’s	rok	-	zeszł:past|-o-|rocz:year|-ny
 zeszyt	noun m3	exercise book, notebook	-	-	-
 ześwirować	verb pf	to go crazy, to freak out (informal)	świrować	świrować	:done
-zetknąć	verb pf	to bring together; (się) to come into contact	-	stykać	:together
 zetrzeć	verb pf	to wipe off, to rub out; to grate; (się) to rub off, to wear off; to clash (with: z)	trzeć	ścierać	:off
 Zeus	noun m1 singular only	Zeus	-	-	-
 zewnątrz	prep	outside (in: na zewnątrz, z zewnątrz)	-	-	-
@@ -15683,10 +15376,8 @@ zmęczyć	verb pf	to tire; (się) to get tired	męczyć	męczyć	-
 zmiażdżyć	verb pf	to crush	miażdżyć	miażdżyć	:done
 zmielić	verb pf	to grind, to mince	mielić	mielić	-
 zmienność	noun f	variability	zmienny	-	-
-zmierzać	verb ipf	to head (for: do), to aim	-	-	-
 zmierzch	noun m3	dusk, twilight	zmierzchać	-	z-:done|mierzch:dark
 zmierzchać	verb ipf	(się) to get dark, at dusk	-	-	-
-zmierzyć	verb pf	to measure; (się) to face, to take on	mierzyć	mierzyć	-
 zmieszać	verb pf	to mix; (się) to be taken aback	mieszać	mieszać	:together
 zmieścić	verb pf	to fit in, to find room for; (się) to fit	mieścić	mieścić	-
 zmięknąć	verb pf	to soften, to go soft	mięknąć	mięknąć	-
@@ -15748,9 +15439,6 @@ zniewalać	verb ipf	to enslave, to subdue; to captivate	zniewolić	zniewolić	z-
 znieważać	verb ipf	to insult	znieważyć	znieważyć	z-:make|nie-:not|waż:weigh|-ać
 znieważyć	verb pf	to insult	-	znieważać	z-:make|nie-:not|waż:weigh|-yć
 zniewolić	verb pf	to enslave, to subdue	-	zniewalać	z-:make|nie-:not|wol:free|-ić
-znikać	verb ipf	to disappear, to vanish	zniknąć	zniknąć	-
-zniknąć	verb pf	to disappear, to vanish	niknąć	znikać	-
-znikomy	adj	negligible, very small (of a chance, an amount)	znikać	-	-
 zniszczenie	noun n	destruction, damage	zniszczyć	-	-
 zniszczyć	verb pf	to destroy, to ruin; (się) to get damaged, to wear out	niszczyć	niszczyć	-
 zniżać	verb ipf	to lower; (się) to come lower; to stoop (to: do)	zniżyć	zniżyć	z-:down|niżać:low

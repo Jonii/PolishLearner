@@ -92,7 +92,7 @@ const VERBS = [
   ['przepisywałabym', 'przepisywać', 'cond.1sg.f', 'prze|pis|ywa|ł|a|by|m'], ['przepisuję', 'przepisywać', 'pres.1sg', 'prze|pis|uj|ę'],
   // -yw- that is not a suffix
   ['pływam', 'pływać', 'pres.1sg', 'pływa|m'],
-  ['zamknijcie', 'zamknąć', 'imp.2pl', 'zamknij|cie'], ['chodź', 'chodzić', 'imp.2sg', 'chodź|∅'], ['czytający', 'czytać', 'pa', 'czytaj|ąc|y'],
+  ['zamknijcie', 'zamknąć', 'imp.2pl', 'za|mknij|cie'], ['chodź', 'chodzić', 'imp.2sg', 'chodź|∅'], ['czytający', 'czytać', 'pa', 'czytaj|ąc|y'],
 ];
 const ADJ = [['nowego', 'nowy', 'm.GEN', 'now|ego'], ['dobrzy', 'dobry', 'v.NOM', 'dobrz|y'], ['polskiej', 'polski', 'f.GEN', 'pol|ski|ej'], ['mojego', 'mój', 'm.GEN', 'moj|ego']];
 

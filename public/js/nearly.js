@@ -32,8 +32,8 @@
   const formsLike = t => { PL.meet(t); return (PL.FORM_INDEX[t] || []).filter(f => !PL.LEX[f.lemma].hidden || PL.LEX[f.lemma].supOf || PL.LEX[f.lemma].compOf); };      // not the bound bierać
   const exists = t => !!(formsLike(t).length || PL.LITTLE[t] || PL.MEMBER[t] || PL.PREP[t]);
   const likely = t => !!(PL.LITTLE[t] || PL.MEMBER[t] || PL.PREP[t] || (formsLike(t).length && PL.sayable(t)));      // to be meant
-  // The commonest first. The words of the site itself are common ones.
-  const rank = w => { const L = PL.LEX[w]; return L && L.row ? L.row.rank + 500 : PL.LITTLE[w] || PL.PREP[w] ? 0 : 200; };
+  // The commonest first. The words of the site itself are common ones, most of them.
+  const rank = w => { const L = PL.LEX[w]; return L && L.row ? L.row.rank + 500 : PL.LITTLE[w] || PL.PREP[w] ? 0 : 200 + (L ? PL.placeOf(L) / 4 : 0); };
   const rankOf = t => (PL.LITTLE[t] || PL.PREP[t] ? 0 : Math.min(...(PL.FORM_INDEX[t] || [{ lemma: t }]).map(f => rank(f.lemma))));
 
   /* ── By ear ── */

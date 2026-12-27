@@ -50,14 +50,13 @@
     return index;
   }
 
-  const rank = L => (L.row ? L.row.rank : L.rank || 0);
   const entry = w => PL.LEX[w] || PL.openWord(w) || PL.LEX[`${w} się`];
 
   // The verbs that differ from this one by their prefix, the commonest first. Without one of its own: those built on it.
   function siblings(name) {
     const w = bare(name), p = prefixOf(w), all = families(), own = p ? rest(w, p) : w;
     const list = (all[own] || []).filter(v => v !== w).map(v => [v, entry(v)]).filter(([, L]) => L && L.pos === 'verb' && !L.made && !L.hidden && !CRUDE.test(PL.bySie(L.m).own || L.m));
-    return list.sort((a, b) => rank(a[1]) - rank(b[1])).map(([v]) => v);
+    return list.sort((a, b) => PL.placeOf(a[1]) - PL.placeOf(b[1])).map(([v]) => v);
   }
 
   /* ── Where a prefix takes you ── */
@@ -160,7 +159,7 @@
     };
     const beside = siblings(w).filter(v => !p || entry(v).asp === L.asp).map(made).filter(Boolean);
     // powiedzieć has none beside it, but opowiedzieć and odpowiedzieć are built on it
-    const list = beside.length || !p ? beside : (families()[w] || []).filter(v => { const E = entry(v); return E && !E.made && !E.hidden && E.asp === L.asp; }).sort((a, b) => rank(entry(a)) - rank(entry(b))).map(made).filter(Boolean);
+    const list = beside.length || !p ? beside : (families()[w] || []).filter(v => { const E = entry(v); return E && !E.made && !E.hidden && E.asp === L.asp; }).sort((a, b) => PL.placeOf(entry(a)) - PL.placeOf(entry(b))).map(made).filter(Boolean);
     const alone = beside.length && p ? PL.LEX[rest(w, p)] : null, plain = alone && !alone.hidden ? made(rest(w, p)) : null;
     return list.length ? [...list, ...(plain ? [{ ...plain, bare: true }] : [])] : [];
   }

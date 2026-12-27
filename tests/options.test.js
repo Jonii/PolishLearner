@@ -26,18 +26,40 @@ test('no wrong choice would have been accepted', () => {
   });
 });
 
-// Zgadnij and odgadnij are both "guess": neither can be the wrong one beside the other.
+// Zgadnij and odgadnij are both "guess": neither can be the wrong one beside the other. Poparcie and wsparcie are both
+// "support" first of all. Mierzyć and zmierzyć may meet: one is made from the other, and the card asks which.
 test('two words of a family that mean the same never stand against each other', () => {
   let looked = 0;
+  const first = x => PL.norm(PL.brief(x.m));
   all.filter(d => d.it.nest != null && d.it.type === 'cloze').forEach(({ it, opts }) => {
     const { members } = PL.NEST[it.nest], me = members[it.member];
-    members.filter(x => x !== me && x.m === me.m).forEach(x => {
+    members.filter(x => x !== me && (x.m === me.m || (first(x) === first(me) && x.w !== me.from && me.w !== x.from))).forEach(x => {
       const L = PL.openWord(x.w), forms = ((L && L.forms) || {})[PL.cellOf(it)] || [];
       looked++;
       assert.deepEqual([...opts.filter(o => forms.some(f => PL.norm(f) === PL.norm(o)))], [], text(it));
     });
   });
-  assert.ok(looked > 10, `${looked} pairs`);
+  assert.ok(looked > 60, `${looked} pairs`);
+});
+
+// Zapiera dech, on the card of zaprzeć: the choices are its partner's neighbours, in the same form.
+test('a sentence with the imperfective partner has imperfective choices', () => {
+  const card = a => all.find(d => d.it.type === 'cloze' && d.it.a === a);
+  const { it, opts } = card('zapiera');
+  assert.equal(PL.NEST[it.nest].members[it.member].w, 'zaprzeć');
+  assert.equal(PL.partnerIn(it), 'zapierać');
+  assert.equal(PL.cellOf(it), 'pres.3sg');
+  opts.forEach(o => assert.match(o, /(iera|prze)$/, opts.join(' / ')));
+  const own = card('oprzeć').it;
+  assert.equal(PL.partnerIn(own), null);
+});
+
+// "to divide; (się) to share" and "to divide; to share": nobody can say which of them podzielić is.
+test('a meaning is not set against itself with other brackets', () => {
+  const bare = m => m.replace(/\(się\) /g, '');
+  all.filter(d => d.it.type === 'decode').forEach(({ it, opts }) => {
+    assert.deepEqual([...opts.filter(o => o !== it.a && bare(o) === bare(it.a))], [], text(it));
+  });
 });
 
 test('a second prefix that is right is told from a wrong one', () => {

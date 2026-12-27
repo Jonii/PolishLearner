@@ -124,10 +124,12 @@
   // przedmieściach → przedszkolach. Names only among names.
   const proper = w => /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(w);
   function siblingForms(it, me, nest) {
-    const L = PL.openWord(me.w), key = PL.cellOf(it);
+    // zapiera, on the card of zaprzeć: next to it opiera and wspiera, not oprze and wesprze
+    const partner = PL.partnerIn(it), word = x => (partner ? x.ipf || x.w : x.w);
+    const L = PL.openWord(word(me)), key = PL.cellOf(it);
     if (!L || !key) return [];
     return nest.members.filter(x => x.i !== it.member && proper(x.w) === proper(me.w)).flatMap(x => {
-      const X = PL.openWord(x.w);
+      const X = PL.openWord(word(x));
       return X && X.pos === L.pos && X.forms ? (X.forms[key] || []).slice(0, 1) : [];
     });
   }
@@ -199,10 +201,12 @@
     const two = ofTwo(it, answers);
     if (two.length === n) return two;
     const L = PL.LEX[it.lemma] || (it.nest == null ? PL.lexOf(it.lemma) : null);
-    // Zgadnij, odgadnij: two words of a family that mean the same are not right and wrong.
+    // Zgadnij, odgadnij: two words of a family that mean the same are not right and wrong. Nor are poparcie and wsparcie,
+    // both “support” first of all. A word and the one it is made from may stand together: mierzyć, zmierzyć.
     if (it.nest != null) {
-      const { members } = PL.NEST[it.nest], me = members[it.member];
-      members.filter(x => x !== me && x.m === me.m).forEach(x => answers.push(...formAt(x.w, PL.cellOf(it))));
+      const { members } = PL.NEST[it.nest], me = members[it.member], first = x => PL.norm(PL.brief(x.m));
+      members.filter(x => x !== me && (x.m === me.m || (first(x) === first(me) && x.w !== me.from && me.w !== x.from)))
+        .forEach(x => answers.push(...formAt(x.w, PL.cellOf(it)), x.w.replace(/ się$/, '')));
     }
     // Derived (prefixed) verb in a nest: offer the same form with sibling prefixes.
     if (it.nest != null && L && L.base) {
@@ -282,10 +286,12 @@
   // "approach; attitude"), or a word against its own base when only a bracketed note or the
   // aspect differs ("to write" / "to write (and finish)", "Pole (man)" / "Pole (woman)").
   function fairSibling(me, x) {
+    if (/\((only in prefixed|hardly used)/.test(x.m)) return false;      // a remark about grammar is no meaning to choose
     if (!overlaps(me.m, x.m)) return true;
     if (me.pos !== x.pos && (me.pos === 'v' || x.pos === 'v')) return true;
-    if ((x.w !== me.from && me.w !== x.from) || /\((rare|less common|bookish|old-fashioned)/.test(x.m)) return false;
-    return glosses(me.m).join('|') === glosses(x.m).join('|') || [me, x].some(y => /^ASP:/.test(y.rules[0] || ''));
+    const plain = m => m.replace(/\(się\) /g, '');
+    if ((x.w !== me.from && me.w !== x.from) || /\((rare|less common|bookish|old-fashioned)/.test(x.m) || plain(me.m) === plain(x.m)) return false;
+    return glosses(me.m).join('|') === glosses(x.m).join('|') || ([me, x].some(y => /^ASP:/.test(y.rules[0] || '')) && /\((im)?pf\.\)/.test(me.m + x.m));
   }
 
   function decodeDistractors(it, n) {

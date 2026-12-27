@@ -347,7 +347,10 @@
       // has to belong to the cue.
       if (ans !== it.a) return;
       const lem = (it.lemma || '').replace(/ się$/, '');
-      const related = o => o === it.cue || derivesFrom(o, it.cue) || PL.norm(o) === PL.norm(lem) || (PL.LEX[o] && PL.LEX[o].compOf === it.cue);
+      const related = o => {
+        const L = PL.LEX[o] || {};
+        return o === it.cue || derivesFrom(o, it.cue) || PL.norm(o) === PL.norm(lem) || L.compOf === it.cue || (!!lem && bare(L.ipfOf || '') === lem);
+      };
       if (cueL && !owners.some(related)) {
         PL.warn(`${it.rule}: "${ans}" is a form of ${owners.join('/')}, not of cue "${it.cue}"`);
       }
@@ -439,7 +442,16 @@
 
   // The dictionary form of the word a card is about.
   const memberOf = it => (it.nest != null && !it.ipf ? NEST[it.nest].members[it.member] : null);
-  const lemmaOf = it => { const mem = memberOf(it), w = mem ? mem.w : it.ipf ? it.a : it.lemma || ''; return PL.LEX[w] ? w : bare(w); };      // bać się has no table without it
+  const lemmaOf = it => {
+    const mem = memberOf(it), w = mem ? partnerIn(it) || mem.w : it.ipf ? it.a : it.lemma || '';
+    return PL.LEX[w] ? w : bare(w);      // bać się has no table without it
+  };
+
+  // Its imperfective partner, if the sentence has that one: zapiera dech, on the card of zaprzeć. Otherwise null.
+  function partnerIn(it) {
+    const mem = memberOf(it), w = mem && mem.ipf ? wordOf(it) : null;
+    return w && !keysOf(bare(mem.w), w).length && keysOf(bare(mem.ipf), w).length ? mem.ipf : null;
+  }
 
   // Which cell of its table the word sits in. One form often fills several (kawy: of coffee, or
   // coffees); the case the card is about decides, and `num` in the data where that is not enough.
@@ -867,6 +879,6 @@
   Object.assign(PL, {
     compile, ITEMS, ITEM, BY_RULE, FORM_INDEX, NEST, MEMBER, indexForms,
     patternFor, formsOf, keysOf, lemmasOf, ownerOf, verbIn, derivesFrom, parseBlank, nontrivial, meaningOf,
-    caseOf, cellOf, wordOf, tells, cardParts, movedIn, jointIn, brief, addOwn, dropOwn, clearOwn,
+    caseOf, cellOf, wordOf, partnerIn, tells, cardParts, movedIn, jointIn, brief, addOwn, dropOwn, clearOwn,
   });
 })();

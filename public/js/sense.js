@@ -194,12 +194,12 @@
       const verb = verbIn(clause), said = skip(after);
       if (c.opens && c.i && earlier.length && verb && /^(jeśli|jeżeli|gdy|gdyby.*|kiedy|skoro|jak)$/.test(t(earlier[0]))) return 'then';
       if (c.opens && is(c.next, /^(ja|ty|on|ona|my|wy|oni|one|dzięki|przez|dlatego)$/) && !(is(c.next, /^przez$/) && verb)) return 'it is';
-      if (verb || !after.length) return '';
+      if (verb || !after.length || before.some(y => /^imp\./.test(best(y).key || ''))) return '';      // Zrób to sam!
       const told = part(said) || (said && said.digits) || (said && /^(dobrze|źle|prawda|nieprawda|dzięki)$/.test(t(said)));
       if (!told) return '';
       const quantity = said.digits || before.some(y => counts(best(y)) || is(y, /^(około|ponad|prawie|dużo|wiele|niewiele|większość|połowa)$/));
       const S = [...before].reverse().find(y => (part(y) && !(y.with && before.includes(y.with))) || (/^\p{Lu}/u.test(y.t) && best(y).kind === 'guess'));
-      if (quantity) return 'is';
+      if (quantity || before.some(isInf)) return 'is';      // Kochać i być kochanym to największe szczęście
       if (S) return /^pl|^[vp]\./.test(best(S).slot || best(S).key || '') || before.some((y, k) => t(y) === 'i' && k && part(before[k - 1])) ? 'are' : 'is';
       // Słowo, które widzę, to …; Być szczęśliwym, to jest to
       if (c.opens && earlier.some(y => is(y, /^(któr|jaki|jaka|jakie|co$|kto$)/)) && part(earlier.find(y => part(y) || finite(best(y)))) && !verbIn(earlier.slice(0, earlier.findIndex(y => y.breaks)))) return 'is';
@@ -263,7 +263,8 @@
       return near || /^p\./.test(c.r.slot || c.r.key || '') || (caseOf(c.r) === 'NOM' && /^[12]pl/.test(person(verbIn(c.clause) || c.x))) ? 'all' : '';
     },
     sam(c) {
-      if (is(c.prev, /^(ten|ta|to|te|ci|tego|tej|temu|tym|tą|tę|tych|tymi|taki|taka|takie|tacy|takim|takich|tak|tyle)$/)) return 'same';
+      const SAME = { sam: /^(ten|taki)$/, sama: /^(ta|taka)$/, samo: /^(to|takie|tak|tyle)$/, sami: /^(ci|tacy)$/, same: /^(te|takie)$/ };      // but Dokonał tego sam
+      if (is(c.prev, SAME[t(c.x)] || /^(t|tak)(iego|ego|iej|ej|iemu|emu|im|ym|ą|ę|ich|ych|imi|ymi)$/)) return 'same';
       const V = verbIn(c.clause), N = c.next && best(c.next).pos === 'noun' && caseOf(best(c.next)) === caseOf(c.r);
       if (c.x.had.gov && c.x.had.gov.cases.includes(caseOf(c.r))) return N ? 'very' : '';      // na samym końcu
       if (t(c.x) === 'sami' && /^S/.test(c.x.t) && V && /3sg/.test(best(V).key || '')) return 'a man’s name';
@@ -286,6 +287,25 @@
     badanie: c => (/^pl/.test(c.r.key || '') && !has(c.clause, /^(krwi|lekarz.*|szpital.*|pacjent.*)$/) ? 'research, studies' : ''),
   });
   WORDS.dawać = WORDS.dać;
+  // The first meaning of these is the one their family begins with; in most sentences they mean the other.
+  const LOCK = /^(klucz|wytrych|drzwi|drzwiczki|kłódka|brama|sejf|szuflada|walizka|plecak|kurtka|spodnie|sukienka|spódnica|torebka|bluza|namiot|błyskawiczny|włamywacz|złodziej|ślusarz|zepsu(ć|ty)|(wy|za|z)?mieni(ć|ać)|(za|z)?cią(ć|gnąć)|zacina(ć|jący)|naprawi(ć|ać)|(ot|z)wierać|(roz|za)pi(ąć|nać)|zamontować|włamać)$/;
+  const WRITTEN = /^(słow(o|ko)|wyraz|zdanie|liter(a|ka)|czasownik|rzeczownik|przymiotnik|przysłówek|podmiot|orzeczenie|końcówka|błąd|tekst|fragment|akapit|tytuł|nazwisko|linia|kreska|ołówek|długopis|flamaster|czerwony|czerwono|kolor|odpowiedź)$/;
+  const MADE = /^(wybór|odkrycie|zakup|zmiana|postęp|pomiar|wpłata|rezerwacja|płatność|wynalazek|obliczenie|korekta|poprawka|wpis|podział|ocena|analiza|przelew|zgłoszenie)$/, CRIME = /^(zbrodnia|morderstwo|zabójstwo|kradzież|napad|zamach|przestępstwo|włamanie|oszustwo|gwałt)$/;
+  const LEANS = /^(łok(ieć|ciach)|ręka|dłoń|noga|ramię|bark|kolano|bok|plecy|laska|kula|poduszka|krzesło|stół|biurko|balustrada|poręcz|kierownica|parapet|ściana)$/;
+  const somebody = y => PL.isPerson(y) || /^(ja|ty|on|ona|my|wy|oni|one|kto|ktoś|nikt|siebie)$/.test(lemma(y));
+  const among = (c, set) => c.clause.some(y => y !== c.x && set.test(lemma(y)));
+  Object.assign(WORDS, {
+    zamek: c => (t(c.x) === 'zamka' || among(c, LOCK) ? '' : 'castle'),
+    podkreślić: c => (among(c, WRITTEN) ? '' : 'emphasise'),
+    dokonać: c => (among(c, CRIME) ? 'commit' : among(c, MADE) ? 'make' : c.clause.some(y => y !== c.x && !y.had.gov && best(y).pos === 'noun' && inCase(y, 'GEN') && !/^(cud|rzecz|dzieło|czyn|wyczyn|życie|żywot|to|co)$/.test(lemma(y))) ? 'carry out' : ''),
+    zaczepić: c => (!c.x.sie && c.clause.some(y => y !== c.x && !y.had.gov && (inCase(y, 'ACC') || (inCase(y, 'GEN') && is(c.prev, /^nie$/))) && somebody(y)) ? 'accost' : ''),
+    // Teoria opiera się na badaniach: is based on them; oparł się na łokciach
+    oprzeć: c => (c.after.some(y => is(y, /^na$/) && best(y).noun && best(y).case === 'LOC' && !LEANS.test(lemma(best(y).noun))) ? 'base' : c.x.sie && (c.clause.some(y => y !== c.x && !y.had.gov && inCase(y, 'DAT')) || (isInf(c.x) && !has(c.clause, /^(o|na|w|we|za|wygodnie|plecami)$/))) ? 'resist' : ''),
+    // Jesteś kochany: you’re a dear. But: chcę być kochany, byłam kochana
+    kochany: c => (!c.x.with && c.clause.some(y => lemma(y) === 'być' && !/^pres\.[12]sg$/.test(best(y).key || '')) ? 'loved' : ''),
+    podejrzany: c => (!c.x.with && !c.clause.some(y => /^(być|wydawać|coś|nic|niczego|czegoś|wyglądać|zdawać)$/.test(lemma(y)) || is(y, /^(niczego|czegoś|nic|coś)$/)) ? 'suspect' : ''),
+  });
+  Object.assign(WORDS, { podkreślać: WORDS.podkreślić, dokonywać: WORDS.dokonać, zaczepiać: WORDS.zaczepić, opierać: WORDS.oprzeć });
 
   /* ── Prepositions, where only the case has spoken so far ── */
 

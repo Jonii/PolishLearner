@@ -16,6 +16,7 @@ Polish (SGJP, BSD licence).
 wordfreq orders the words (common ones first) and picks between variants.
 Run it again after changing words.tsv, a word family or a verb table.
 """
+import bisect
 import collections
 import json
 import os
@@ -433,7 +434,7 @@ def main():
 
     rows = [l.rstrip('\n').split('\t') for l in open(SRC, encoding='utf-8') if l.strip() and not l.startswith('#')]
     words, families, fills, little, about, preps = [], [], [], {}, {}, {}
-    counted = []                        # the same words, then those of the site, with their forms: for commonness()
+    counted, relatives = [], []         # the same words, those of the families, then those of the site, with their forms: for commonness()
 
     for word, kind, gloss, base, pair, _ in rows:
         pos = kind.split()[0]
@@ -471,14 +472,17 @@ def main():
             continue
         kinds = {'n': ['noun', 'adj'], 'adj': ['adj', 'noun'], 'v': ['verb']}[pos]
         if sex:
-            p = noun(word, entries(word, f'noun {sex[0]}'), sex[0])
+            es = entries(word, f'noun {sex[0]}')
+            p = noun(word, es, sex[0])
             if p:
                 families.append((word, number(p)))
+                relatives.append((f'noun {sex[0]}', [(f, t) for f, t, _ in es]))
                 continue
         # Warszawiak, like Londyńczyk
-        p = next(filter(None, (TABLE[k](w, entries(w, k)) for w in dict.fromkeys([word, word.lower()]) for k in kinds)), None)
+        es, k, p = next((found for w in dict.fromkeys([word, word.lower()]) for k in kinds for es in [entries(w, k)] for found in [(es, k, TABLE[k](w, es))] if found[2]), (None,) * 3)
         if p:
             families.append((word, number(p)))
+            relatives.append((k, [(f, t) for f, t, _ in es] or participle(word)))
         else:
             warnings.append(f'{word}: family word without a table')
 
@@ -503,12 +507,19 @@ def main():
     # Often used patterns get the short numbers.
     order = sorted(patterns, key=lambda k: -patterns[k][1])
     renum = {patterns[k][0]: i for i, k in enumerate(order)}
-    for word, kind in site['own']:
-        if kind.split()[0] in TABLE:
-            counted.append((kind, [(f, t) for f, t, _ in entries(word, kind)] or [(word, 'word')]))
+    own = [(word, kind) for word, kind in site['own'] if kind.split()[0] in TABLE]
+    for word, kind in own:
+        counted.append((kind, [(f, t) for f, t, _ in entries(word, kind)] or [(word, 'word')]))
     counted += [('line', [(w, 'line')]) for w in {*site['lines'], *little} if ' ' not in w]
-    place = {word: n for (_, word, *_), n in zip(words, commonness(counted))}
-    words.sort(key=lambda x: -place[x[1]])
+    counted[len(words):len(words)] = relatives
+    common = commonness(counted)
+    words = [x for _, x in sorted(zip(common, words), key=lambda x: -x[0])]
+    # How rare a word is, is its place in the order of all words, whether they stand here or in a family. Those the site has
+    # written out by hand are common ones; for the few that are not, the place is given too.
+    order_of = sorted(-n for n in common[:len(words) + len(families)])
+    places = [round(bisect.bisect_left(order_of, -n) / 100) for n in common]       # in hundreds, that is close enough
+    families = [(w, n, k) for (w, n), k in zip(families, places[len(words):])]
+    rare = sorted((k, w) for (w, _), k in zip(own, places[len(words) + len(families):]) if k > 10 and w.islower())
 
     def block(lines):
         text = '\n'.join(lines)
@@ -534,7 +545,9 @@ def main():
    words      word in pieces, pattern number, meaning, <built from
               =aspect partner ~rule of the site #what each piece means
               here (empty: as elsewhere); the commonest first
-   families   word, pattern number; the meaning is in the family
+   families   word, pattern number, place in the order of all words, in
+              hundreds; the meaning is in the family
+   rare       the site's own words that are not common, and their place
    verbs      participles for the site's own verbs
    alone      verbs without a passive participle: nothing is done to anything
    little     words that never change, written the same way
@@ -543,7 +556,8 @@ def main():
 PL.dictionary({{
 patterns: {block(order)},
 words: {block(line(w, f'{renum[n]} {gloss}', base, pair) for _, w, n, (gloss, base, pair) in words)},
-families: {block(f"{w} {renum[n]}" for w, n in families)},
+families: {block(f"{w} {renum[n]} {k}" for w, n, k in families)},
+rare: {block(f"{w} {k}" for k, w in rare)},
 verbs: {block(fills)},
 alone: {block([alone])},
 little: {block(line(w, g, about.get(w, (g, None))[1], None) for w, g in sorted(little.items()))},

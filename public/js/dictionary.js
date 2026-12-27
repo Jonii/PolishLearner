@@ -20,7 +20,7 @@
 
    Depends on: PL (core.js, morph.js, compile.js)
    Adds to PL: dictionary(), siteTables(), meet(), sayable(), openWord(), wordRow(), glossOf(), builtFrom(), find(), wordCount(), takesObject(),
-     adjectiveOf(), and for derive.js rows(), rowOf(), endingsOf(), newRow(), tableOf()
+     adjectiveOf(), and for derive.js rows(), rowOf(), placeOf(), endingsOf(), newRow(), tableOf()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -112,10 +112,15 @@
     const meaning = {}, more = {}, both = PL.bothWays();
     PL.NESTS.forEach(n => n.m.forEach(([w, , m, , , x]) => { meaning[bare(w)] = meaning[bare(w)] || m; more[bare(w)] = { ...x, ...more[bare(w)] }; }));
     lines(data.families).forEach(line => {
-      const [w, n] = line.split(' '), { pair = null, pf } = more[w] || {};
+      const [w, n, place] = line.split(' '), { pair = null, pf } = more[w] || {};
       if (!meaning[w]) return;
       const L = enter({ w, p: PATTERNS[+n], m: both(w) || meaning[w] }, { pair });
+      L.rank = L.rank || place * 100;
       if (pf && L.pos === 'verb') L.ipfOf = pf;
+    });
+    lines(data.rare).forEach(line => {
+      const [w, place] = line.split(' '), L = PL.lexOf(w);
+      if (L && !L.rank) L.rank = place * 100;
     });
     lines(data.verbs).forEach(line => {
       const [w, ...cells] = line.split(' ');
@@ -145,8 +150,13 @@
   function read() {
     if (!unread) return;
     unread = false;
-    lines(data.words).forEach((line, rank) => {
-      const row = Object.assign(rowOf(line, true), { rank });
+    // The place of a word among all words: those that stand in a family are counted in, so that it does not matter to the
+    // others where a word has its line.
+    const taken = lines(data.families).map(line => line.split(' ')[2] * 100).sort((a, b) => a - b);
+    let rank = 0, met = 0;
+    lines(data.words).forEach(line => {
+      while (taken[met] <= rank) { met++; rank++; }
+      const row = Object.assign(rowOf(line, true), { rank: rank++ });
       WORDS.push(row);
       ROW[row.w] = row;
       const stem = lower(stemOf(row));
@@ -156,6 +166,10 @@
     // Comparatives with a stem of their own (=lepszy) cannot be found from the adjective's.
     WORDS.filter(r => r.p.kind === 'a' && / =/.test(r.p.cells[0])).forEach(open);
   }
+
+  // Its place in the order of all words, the commonest being 0. What the site has written out by hand is common, too,
+  // unless the data says otherwise.
+  const placeOf = L => (L.row ? L.row.rank : L.rank || 0);
 
   // Every ending a pattern can put on a stem, for recognising forms.
   function endings(p) {
@@ -203,7 +217,7 @@
     meet(form);
     return (PL.FORM_INDEX[PL.norm(form)] || []).some(({ lemma, key }) => {
       const L = PL.LEX[lemma];
-      return !/^vn\.pl/.test(key) && !(key === 'sg.VOC' && L.g !== 'm1' && L.row && L.row.rank > 3000 && !/(ko|ku|[scn]iu)$/.test(form));
+      return !/^vn\.pl/.test(key) && !(key === 'sg.VOC' && L.g !== 'm1' && placeOf(L) > 3000 && !/(ko|ku|[scn]iu)$/.test(form));
     });
   }
 
@@ -429,5 +443,5 @@
   const newRow = row => { read(); ROW[row.w] = { ...row, made: true }; };
   const tableOf = row => enter(row, { extra: true });
 
-  Object.assign(PL, { dictionary, siteTables, meet, sayable, openWord, wordRow, glossOf, builtFrom, find, wordCount, takesObject, rows, adjectiveOf, rowOf: rowNamed, endingsOf: endings, newRow, tableOf });
+  Object.assign(PL, { dictionary, siteTables, meet, sayable, placeOf, openWord, wordRow, glossOf, builtFrom, find, wordCount, takesObject, rows, adjectiveOf, rowOf: rowNamed, endingsOf: endings, newRow, tableOf });
 })();

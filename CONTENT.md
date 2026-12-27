@@ -22,7 +22,7 @@ share. A new file has to be added to `public/index.html`, among the others.
 |---|---|
 | `cases.js`, `verbs.js`, `prefixes.js`, `building.js`, `sentences.js`, `smallwords.js` | the six sections: rules, sentences, phrases |
 | `partners.js`, `numbers.js`, `reflexive.js`, `questions.js`, `building-more.js`, `international.js`, `stories.js`, `signs.js`, `roads.js`, `pairs.js`, `twists.js` | more rules for them, each with a theme of its own |
-| `families.js`, `families-more.js`, `families-hands.js`, `families-senses.js` | verb families: one root, every prefix |
+| `families.js`, `families-more.js`, `families-hands.js`, `families-senses.js`, `families-hidden.js` | verb families: one root, every prefix |
 | `lex-nouns.js`, `lex-adjectives.js`, `lex-verbs.js` | words with all their forms, written by hand |
 | `dictionary.js` | generated from `tools/dictionary/words.tsv`; never edit it |
 | `little.js`, `governs.js`, `idioms.js` | for the reader: small words, what verbs bring along, set expressions |

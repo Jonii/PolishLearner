@@ -283,3 +283,14 @@ test('forms that stand in no table follow from the verb’s own stems', () => {
   // Verbs built on another have their own imperative: poznaj, uznajcie
   ['poznać poznaj', 'przyznać przyznaj', 'uznać uznaj', 'polubić polub'].forEach(s => { const [v, f] = s.split(' '); assert.ok(PL.LEX[v].forms['imp.2sg'].includes(f)); });
 });
+
+test('every word has its place in one order, the commonest first, whichever file it stands in', () => {
+  const place = w => PL.placeOf(PL.LEX[w] || PL.openWord(w));
+  // a word of a family, a word of the dictionary and one written by hand
+  assert.ok(place('być') < 1000 && place('dom') < 1000 && place('mówić') < 1000);
+  [['obraz', 'obraza'], ['kończyć', 'konać'], ['podstawa', 'podstawić'], ['pokój', 'pokojówka'], ['przekonać', 'wyimaginowany']].forEach(([a, b]) => assert.ok(place(a) < place(b), `${a} is commoner than ${b}`));
+  const rows = PL.rows();
+  rows.forEach((r, i) => { if (i) assert.ok(r.rank > rows[i - 1].rank, `${r.w} stands behind ${rows[i - 1].w}`); });
+  // the family words have places of their own between them
+  assert.ok(rows[rows.length - 1].rank > rows.length, 'rows and families are counted together');
+});

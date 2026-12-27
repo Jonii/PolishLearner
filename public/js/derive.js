@@ -376,7 +376,7 @@
     };
     Object.values(PL.LEX).forEach(L => { if (!L.hidden && !L.row && !L.compOf && !L.num && /^(noun|verb|adj)$/.test(L.pos)) known(bare(L.lemma), 0); });
     Object.keys(PL.MEMBER).forEach(w => known(bare(w), 0));
-    PL.rows().forEach(r => known(r.w, 0.02 + (r.rank || 0) / 1e5));
+    PL.rows().forEach(r => known(r.w, 0.02 + (r.rank || 0) / 1.1e5));
   }
 
   // Every dictionary form this could be a form of, whatever it means.
