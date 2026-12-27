@@ -10,19 +10,19 @@
 PL.pattern('adj', {
   t: 'Adjective endings', kind: 'adj',
   models: ['nowy', 'polski', 'dobry'],
-  note: 'Hard stems (nowy): *-y, -ego, -emu, -ym · -a, -ej, -ą · -e · -ych, -ym, -ymi*. After k/g, *y* becomes *i* and *e* becomes *ie* (polski, polskie, polskiego, polskich). The masculine accusative is *nowy* for things but *nowego* for people and animals. The virile plural (men or mixed groups) has its own ending with consonant changes: nowi, dobrzy, polscy, drodzy, duzi.',
+  note: 'Hard stems (*nowy*): *-y, -ego, -emu, -ym · -a, -ej, -ą · -e · -ych, -ym, -ymi*. After *k* and *g*, *y* becomes *i* and *e* becomes *ie* (*polski, polskie, polskiego, polskich*). The masculine accusative is *nowy* for things but *nowego* for people and animals. The virile plural (men or mixed groups) has its own ending with consonant changes: *nowi, dobrzy, polscy, drodzy, duzi*.',
 });
 
 PL.pattern('det', {
   t: 'Determiners: ten, mój, nasz', kind: 'adj',
   models: ['nasz', 'mój', 'ten'],
-  note: '*ten* (this): feminine accusative is *tę* in careful Polish (*tę książkę*), instrumental *tą*. Virile plural: *ci* (ci panowie), *moi*, *nasi*.',
+  note: '*ten* (this): feminine accusative is *tę* in careful Polish (*tę książkę*), instrumental *tą*. Virile plural: *ci* (*ci panowie*), *moi*, *nasi*.',
 });
 
 PL.pattern('pron', {
   t: 'Personal pronouns', kind: 'pron',
   models: ['ja', 'ty', 'on', 'ona', 'my', 'wy', 'oni'],
-  note: 'Short forms (*mi, ci, mu, go, cię*) are the normal unstressed ones; long forms (*tobie, jemu, jego, ciebie*) are for emphasis, the start of a sentence, and **after prepositions** (*dla ciebie, z tobą*). *mnie* is both: the only genitive / accusative form, used everywhere. After a preposition, third-person pronouns take an **n-**: do niego, z nim, o niej, dla nich.',
+  note: 'Short forms (*mi, ci, mu, go, cię*) are the normal unstressed ones; long forms (*tobie, jemu, jego, ciebie*) are for emphasis, the start of a sentence, and **after prepositions** (*dla ciebie, z tobą*). *mnie* is both: the only genitive / accusative form, used everywhere. After a preposition, third-person pronouns take an *n-*: *do niego, z nim, o niej, dla nich*.',
 });
 
 /* ── Regular adjectives ── */
@@ -86,7 +86,7 @@ PL.adj('ten', { m: 'this, that', forms: {
   'n.NOM': 'to', 'n.GEN': 'tego', 'n.DAT': 'temu', 'n.ACC': 'to', 'n.INS': 'tym', 'n.LOC': 'tym',
   'v.NOM': 'ci', 'v.GEN': 'tych', 'v.DAT': 'tym', 'v.ACC': 'tych', 'v.INS': 'tymi', 'v.LOC': 'tych',
   'p.NOM': 'te', 'p.GEN': 'tych', 'p.DAT': 'tym', 'p.ACC': 'te', 'p.INS': 'tymi', 'p.LOC': 'tych',
-}, note: 'Feminine accusative *tę* (tę książkę) vs instrumental *tą* (z tą książką). In speech many people say *tą* for both, but *tę* is the standard.' });
+}, note: 'Feminine accusative *tę* (*tę książkę*) vs instrumental *tą* (*z tą książką*). In speech many people say *tą* for both, but *tę* is the standard.' });
 
 PL.adj('mój', { m: 'my, mine', short: true, forms: {
   'm.NOM': 'mój', 'm.GEN': 'mojego', 'm.DAT': 'mojemu', 'm.ACC': 'mój/mojego', 'm.INS': 'moim', 'm.LOC': 'moim',
@@ -94,7 +94,7 @@ PL.adj('mój', { m: 'my, mine', short: true, forms: {
   'n.NOM': 'moje', 'n.GEN': 'mojego', 'n.DAT': 'mojemu', 'n.ACC': 'moje', 'n.INS': 'moim', 'n.LOC': 'moim',
   'v.NOM': 'moi', 'v.GEN': 'moich', 'v.DAT': 'moim', 'v.ACC': 'moich', 'v.INS': 'moimi', 'v.LOC': 'moich',
   'p.NOM': 'moje', 'p.GEN': 'moich', 'p.DAT': 'moim', 'p.ACC': 'moje', 'p.INS': 'moimi', 'p.LOC': 'moich',
-}, note: 'ó → o before endings: moja, mojego. *twój* and *swój* go exactly the same way.' });
+}, note: '*ó → o* before endings: *moja, mojego*. *twój* and *swój* go exactly the same way.' });
 
 PL.adj('twój', { m: 'your, yours (one person)', short: true, forms: {
   'm.NOM': 'twój', 'm.GEN': 'twojego', 'm.DAT': 'twojemu', 'm.ACC': 'twój/twojego', 'm.INS': 'twoim', 'm.LOC': 'twoim',
@@ -122,7 +122,7 @@ PL.adj('nasz', { m: 'our, ours', forms: {
   'n.NOM': 'nasze', 'n.GEN': 'naszego', 'n.DAT': 'naszemu', 'n.ACC': 'nasze', 'n.INS': 'naszym', 'n.LOC': 'naszym',
   'v.NOM': 'nasi', 'v.GEN': 'naszych', 'v.DAT': 'naszym', 'v.ACC': 'naszych', 'v.INS': 'naszymi', 'v.LOC': 'naszych',
   'p.NOM': 'nasze', 'p.GEN': 'naszych', 'p.DAT': 'naszym', 'p.ACC': 'nasze', 'p.INS': 'naszymi', 'p.LOC': 'naszych',
-}, note: 'Virile plural *nasi* (sz → s): *nasi przyjaciele*. *wasz* (your, plural) goes the same way: wasi.' });
+}, note: 'Virile plural *nasi* (*sz → s*): *nasi przyjaciele*. *wasz* (your, plural) goes the same way: *wasi*.' });
 
 PL.adj('wasz', { m: 'your, yours (several people)', forms: {
   'm.NOM': 'wasz', 'm.GEN': 'waszego', 'm.DAT': 'waszemu', 'm.ACC': 'wasz/waszego', 'm.INS': 'waszym', 'm.LOC': 'waszym',

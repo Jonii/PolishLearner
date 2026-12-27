@@ -129,7 +129,7 @@ PL.rules('cases', 'PRON', {
   'PRON:short': { o: 9.5, f: 3, t: 'Pronoun objects: mnie, cię, go, jej…',
     x: 'Personal pronouns have their own case forms. The everyday unstressed ones: *mi / mnie, ci / cię, mu / go, jej / ją, nam / nas, wam / was, im / ich*. *Kocham cię. Daj mi. Znam go. Pomóż jej.*' },
   'PRON:n-forms': { o: 18.5, f: 2, t: 'After a preposition: do niego, z nią',
-    x: 'After a preposition, *on, ona, ono, oni, one* gain an **n-**: *do niego, z nim, o niej, dla nich, u niej*. (*jego → niego, ją → nią, ich → nich*)' },
+    x: 'After a preposition, *on, ona, ono, oni, one* gain an *n-*: *do niego, z nim, o niej, dla nich, u niej*. (*jego → niego, ją → nią, ich → nich*)' },
   'PRON:sie': { o: 25, f: 2, t: '*siebie, sobie, sobą*: myself, yourself…',
     x: 'One reflexive pronoun serves every person; it points back to the subject: *kupiłem sobie, mówi o sobie, jestem z siebie dumna, weź to ze sobą*. The case decides the form: *siebie* (GEN/ACC), *sobie* (DAT/LOC), *sobą* (INS).' },
 });

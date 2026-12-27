@@ -102,7 +102,7 @@ PL.rules('cases', 'NUM', {
   'NUM:build': { o: 20.5, f: 3, t: 'How they are built: *trzy-na-ście*',
     x: 'The teens are “three **on ten**”: *-naście* is a worn-down *na dziesięcie*. The tens are “three **tens**”: *-dzieścia, -dzieści* and *-dziesiąt* are all old forms of *dziesięć*. The hundreds do the same with *sto*: *-ście, -sta, -set*. So *trzynaście* is 13, *trzydzieści* 30 and *trzysta* 300.' },
   'NUM:ord': { o: 21, f: 2, t: 'First, second, third: *pięć → piąty*',
-    x: 'From five on, the ordinal is the number with the ending of an adjective, and like one it agrees with its noun: *piąty raz, piąta klasa*. The middle often shifts: ę → ą, and a vowel drops out. In compound numbers the tens and the units both change, the hundreds do not: *sto dwudziesty piąty*.' },
+    x: 'From five on, the ordinal is the number with the ending of an adjective, and like one it agrees with its noun: *piąty raz, piąta klasa*. The middle often shifts: *ę → ą*, and a vowel drops out. In compound numbers the tens and the units both change, the hundreds do not: *sto dwudziesty piąty*.' },
   'NUM:form': { o: 21.5, f: 3, pattern: 'num-form', t: 'Two, three, four and then five: *dwa koty, pięć kotów*',
     x: 'With 2, 3 and 4, and with numbers that end in them, the thing counted stands in the ordinary plural: *dwa koty, 23 koty*. (Men and children are counted in a way of their own, which is the next rule.) From 5 up it goes into the genitive plural, “five **of** cats”: *pięć kotów, sto kotów*. 12, 13 and 14 belong with the big ones. The word for year has a plural of its own: *rok, lata, lat*.' },
   'NUM:two': { o: 22, f: 3, pattern: 'num-two', t: 'Two is four words: *dwa, dwie, dwóch, dwoje*',

@@ -233,7 +233,7 @@ PL.pattern('sound', {
     ['*y* in *yoga*', '**j**: *joga* (yoga)'],
     ['*c* or *ck* as in *clock*', '**k**: *klub* (club)'],
     ['*qu*', '**kw**: *kwartet* (quartet)'],
-    ['*x*', '**ks**: *faks* (fax); but *ex-* before a vowel is **egz-**: *egzotyka* (the exotic)'],
+    ['*x*', '**ks**: *faks* (fax); but *ex-* before a vowel is *egz-*: *egzotyka* (the exotic)'],
     ['*ph* and *th*', '**f** and **t**: *telefon, temat* (theme)'],
     ['*-ty*', '**-tet**: *uniwersytet* (university), or native **-ność**: *popularność*'],
   ],

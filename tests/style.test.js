@@ -31,3 +31,9 @@ test('every colour and font that is used has a value', () => {
   const used = new Set([...css.matchAll(/var\((--[\w-]+)/g)].map(m => m[1]));
   assert.deepEqual([...used].filter(v => !given.has(v)), []);
 });
+
+test('in an explanation a prefix has the look it has in a word, and Finnish is not taken for Polish', () => {
+  const { PL } = require('../tools/load').content({ dictionary: false });
+  assert.equal(PL.md('**przy-** here'), '<strong class="pl pfx" lang="pl">przy-</strong> here');
+  assert.equal(PL.md('**two**: *dwa*, _kaksi_'), '<strong>two</strong>: <em class="pl">dwa</em>, <b class="suomi" lang="fi">kaksi</b>');
+});

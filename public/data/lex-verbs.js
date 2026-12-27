@@ -18,43 +18,43 @@ PL.pattern('v-am', {
   t: 'Present tense: -am, -asz, -ają', kind: 'verb', tense: 'pres',
   rows: ['-am', '-asz', '-a', '-amy', '-acie', '-ają'],
   models: ['czytać', 'mieszkać', 'pytać', 'mieć'],
-  note: 'Most verbs in *-ać* keep the *a*: czyt-am, czyt-asz … czyt-ają. *mieć* (to have) also goes this way: mam, masz, mają.',
+  note: 'Most verbs in *-ać* keep the *a*: *czyt-am, czyt-asz … czyt-ają*. *mieć* (to have) also goes this way: *mam, masz, mają*.',
 });
 PL.pattern('v-em', {
   t: 'Present tense: -em, -esz', kind: 'verb', tense: 'pres',
   rows: ['-em', '-esz', '-e', '-emy', '-ecie', '-eją / -dzą'],
   models: ['umieć', 'rozumieć', 'jeść', 'wiedzieć'],
-  note: '*umieć, rozumieć*: -eją in “they”. The two old irregulars *jeść* and *wiedzieć* (and *powiedzieć*) also have -em but end in *-dzą*: jedzą, wiedzą.',
+  note: '*umieć, rozumieć*: *-eją* in “they”. The two old irregulars *jeść* and *wiedzieć* (and *powiedzieć*) also have *-em* but end in *-dzą*: *jedzą, wiedzą*.',
 });
 PL.pattern('v-uje', {
   t: 'Present tense: -ować → -uję', kind: 'verb', tense: 'pres',
   rows: ['-uję', '-ujesz', '-uje', '-ujemy', '-ujecie', '-ują'],
   models: ['pracować', 'kupować', 'dziękować', 'pokazywać'],
-  note: 'Practically every verb in *-ować* swaps *-owa-* for *-uj-*: prac-ować → prac-uję (exception: *chować → chowam*). Many in *-ywać / -iwać* do the same (*pokazywać → pokazuję*), but not all: *odpoczywać → odpoczywam, nazywać się → nazywam się*. Thousands of verbs, including new loans: *mailować → mailuję*.',
+  note: 'Practically every verb in *-ować* swaps *-owa-* for *-uj-*: *prac-ować → prac-uję* (exception: *chować → chowam*). Many in *-ywać / -iwać* do the same (*pokazywać → pokazuję*), but not all: *odpoczywać → odpoczywam, nazywać się → nazywam się*. Thousands of verbs, including new loans: *mailować → mailuję*.',
 });
 PL.pattern('v-aje', {
   t: 'Present tense: -awać → -aję', kind: 'verb', tense: 'pres',
   rows: ['-aję', '-ajesz', '-aje', '-ajemy', '-ajecie', '-ają'],
   models: ['dawać', 'wstawać', 'sprzedawać'],
-  note: 'Verbs in *-awać* drop *-wa-* in the present: da-wa-ć → da-ję, wsta-wa-ć → wsta-ję (the imperative keeps it: dawaj!, wstawaj!).',
+  note: 'Verbs in *-awać* drop *-wa-* in the present: *da-wa-ć → da-ję, wsta-wa-ć → wsta-ję* (the imperative keeps it: *dawaj!, wstawaj!*).',
 });
 PL.pattern('v-isz', {
   t: 'Present tense: -ę, -isz', kind: 'verb', tense: 'pres',
   rows: ['-ę', '-isz', '-i', '-imy', '-icie', '-ą'],
   models: ['mówić', 'robić', 'chodzić', 'widzieć'],
-  note: 'Verbs in *-ić* and many in *-eć*. In “I” and “they”, s/z/c/dz/ś/ź/ć/dź before the ending turn hard: prosić → proszę, chodzić → chodzę, płacić → płacę, jeździć → jeżdżę.',
+  note: 'Verbs in *-ić* and many in *-eć*. In “I” and “they”, *s, z, c, dz, ś, ź, ć, dź* before the ending turn hard: *prosić → proszę, chodzić → chodzę, płacić → płacę, jeździć → jeżdżę*.',
 });
 PL.pattern('v-ysz', {
   t: 'Present tense: -ę, -ysz', kind: 'verb', tense: 'pres',
   rows: ['-ę', '-ysz', '-y', '-ymy', '-ycie', '-ą'],
   models: ['uczyć', 'słyszeć', 'leżeć', 'tańczyć'],
-  note: 'The same as -isz, written with *y* after cz, sz, ż, rz: uczysz, słyszysz, leżysz.',
+  note: 'The same as *-isz*, written with *y* after *cz, sz, ż, rz*: *uczysz, słyszysz, leżysz*.',
 });
 PL.pattern('v-esz', {
   t: 'Present tense: -ę, -esz, -ą', kind: 'verb', tense: 'pres',
   rows: ['-ę', '-esz', '-e', '-emy', '-ecie', '-ą'],
   models: ['pisać', 'pić', 'jechać', 'brać'],
-  note: 'The stem often changes: it is one shape in “I / they” and another in the other persons: pisać → piszę / piszesz (s → sz everywhere), jechać → jadę / jedziesz, brać → biorę / bierzesz, móc → mogę / możesz, iść → idę / idziesz.',
+  note: 'The stem often changes: it is one shape in “I / they” and another in the other persons: *pisać → piszę / piszesz* (*s → sz* everywhere), *jechać → jadę / jedziesz, brać → biorę / bierzesz, móc → mogę / możesz, iść → idę / idziesz*.',
 });
 PL.pattern('v-byc', {
   t: '*być* and *mieć*', kind: 'verb', tense: 'pres',
@@ -69,18 +69,18 @@ PL.pattern('v-jest', {
 PL.pattern('v-past', {
   t: 'Past tense: -ł + person ending', kind: 'verb', tense: 'past',
   models: ['czytać', 'mieć', 'pisać'],
-  note: 'Take the infinitive, replace *-ć* with *-ł*, then add the endings. Most verbs in *-eć* show *a* everywhere except the virile plural: *miał, miała* but *mieli*. A few have their own stem: iść → szedł/szła/szli, móc → mógł/mogła, jeść → jadł/jedli, nieść → niósł/niosła/nieśli, wziąć → wziął/wzięła.',
+  note: 'Take the infinitive, replace *-ć* with *-ł*, then add the endings. Most verbs in *-eć* show *a* everywhere except the virile plural: *miał, miała* but *mieli*. A few have their own stem: *iść → szedł/szła/szli, móc → mógł/mogła, jeść → jadł/jedli, nieść → niósł/niosła/nieśli, wziąć → wziął/wzięła*.',
 });
 PL.pattern('v-cond', {
   t: 'Conditional: -ł + by + person ending', kind: 'verb', tense: 'cond',
   models: ['chcieć', 'czytać', 'mieć'],
-  note: 'Take the past-tense “he/she/they” form and add *by* + the person ending: chciał → chciałbym, chciała → chciałabym, chcieli → chcielibyśmy. *Chciałbym / chciałabym* = I would like.',
+  note: 'Take the past-tense “he/she/they” form and add *by* + the person ending: *chciał → chciałbym, chciała → chciałabym, chcieli → chcielibyśmy*. *Chciałbym / chciałabym* = I would like.',
 });
 PL.pattern('v-imp', {
   t: 'Imperative', kind: 'verb', tense: 'imp',
   rows: ['he / she form − last vowel', '+ -my (let’s)', '+ -cie (you all)'],
   models: ['czytać', 'pisać', 'chodzić', 'robić'],
-  note: 'Start from the “he / she” form and drop the last vowel; a soft consonant stays soft: pisze → pisz!, mówi → mów!, robi → rób! (o → ó), chodzi → chodź!, idzie → idź!, bierze → bierz!, pomoże → pomóż! After *-a* add *-j*: czyta → czytaj! If what remains is hard to pronounce, add *-ij / -yj*: zamknie → zamknij!, śpi → śpij! Learn separately: bądź, miej, jedz, weź, powiedz, and -awać → -awaj (dawaj!, wstawaj!).',
+  note: 'Start from the “he / she” form and drop the last vowel; a soft consonant stays soft: *pisze → pisz!*, *mówi → mów!*, *robi → rób!* (*o → ó*), *chodzi → chodź!*, *idzie → idź!*, *bierze → bierz!*, *pomoże → pomóż!* After *-a* add *-j*: *czyta → czytaj!* If what remains is hard to pronounce, add *-ij / -yj*: *zamknie → zamknij!*, *śpi → śpij!* Learn separately: *bądź, miej, jedz, weź, powiedz*, and *-awać → -awaj* (*dawaj!, wstawaj!*).',
 });
 PL.pattern('v-fut', {
   t: 'Future of być + compound future', kind: 'verb', tense: 'fut',
@@ -115,7 +115,7 @@ PL.verb('znać', { m: 'to know (someone / something)', asp: 'impf', cls: 'v-am',
   pres: 'znam znasz zna znamy znacie znają', past: 'znał znała znało znali znały', imp: 'znaj znajmy znajcie', pa: 'znający' });
 PL.verb('mieć', { m: 'to have', asp: 'impf', cls: 'v-am',
   pres: 'mam masz ma mamy macie mają', past: 'miał miała miało mieli miały', imp: 'miej miejmy miejcie',
-  note: 'Infinitive in *-eć*, but conjugated like *-am* verbs. Past: e → a except *mieli*.' });
+  note: 'Infinitive in *-eć*, but conjugated like *-am* verbs. Past: *e → a* except *mieli*.' });
 PL.verb('grać', { m: 'to play', asp: 'impf', pair: 'zagrać', cls: 'v-am',
   pres: 'gram grasz gra gramy gracie grają', past: 'grał grała grało grali grały', imp: 'graj grajmy grajcie', vn: 'granie' });
 PL.verb('kochać', { m: 'to love', asp: 'impf', pair: 'pokochać', cls: 'v-am',
@@ -168,7 +168,7 @@ PL.verb('wiedzieć', { m: 'to know (a fact)', asp: 'impf', cls: 'v-em',
 PL.verb('powiedzieć', { m: 'to say, tell (pf.)', asp: 'pf', pair: 'mówić', cls: 'v-em',
   pres: 'powiem powiesz powie powiemy powiecie powiedzą', past: 'powiedział powiedziała powiedziało powiedzieli powiedziały',
   imp: 'powiedz powiedzmy powiedzcie',
-  note: 'Built on *wiedzieć* (to know): to say = “to make known”. It conjugates like wiedzieć: powiem … powiedzą.' });
+  note: 'Built on *wiedzieć* (to know): to say = “to make known”. It conjugates like *wiedzieć*: *powiem … powiedzą*.' });
 
 /* ── -ować → -uję ── */
 
@@ -207,7 +207,7 @@ PL.verb('rysować', { m: 'to draw', asp: 'impf', cls: 'v-uje',
 PL.verb('pokazywać', { m: 'to show (impf.)', asp: 'impf', pair: 'pokazać', cls: 'v-uje',
   pres: 'pokazuję pokazujesz pokazuje pokazujemy pokazujecie pokazują', past: 'pokazywał pokazywała pokazywało pokazywali pokazywały',
   imp: 'pokazuj pokazujmy pokazujcie',
-  note: '-ywać → -uję, like the -ować verbs: pokaz-ywać → pokaz-uję.' });
+  note: '*-ywać → -uję*, like the *-ować* verbs: *pokaz-ywać → pokaz-uję*.' });
 
 /* ── -awać → -aję ── */
 
@@ -251,10 +251,10 @@ PL.verb('leżeć', { m: 'to lie (be lying)', asp: 'impf', cls: 'v-ysz',
 PL.verb('chodzić', { m: 'to go on foot (regularly, back and forth); to walk', asp: 'impf', cls: 'v-isz',
   pres: 'chodzę chodzisz chodzi chodzimy chodzicie chodzą', past: 'chodził chodziła chodziło chodzili chodziły',
   imp: 'chodź chodźmy chodźcie', pa: 'chodzący',
-  note: 'Soft *dzi* hardens to *dz* in “I” and “they”: chodzę, chodzą (but chodzisz, chodzi). Imperative *chodź!* = come (here)!' });
+  note: 'Soft *dzi* hardens to *dz* in “I” and “they”: *chodzę, chodzą* (but *chodzisz, chodzi*). Imperative *chodź!* = come (here)!' });
 PL.verb('jeździć', { m: 'to go by vehicle (regularly); to ride, drive', asp: 'impf', cls: 'v-isz',
   pres: 'jeżdżę jeździsz jeździ jeździmy jeździcie jeżdżą', past: 'jeździł jeździła jeździło jeździli jeździły',
-  imp: 'jeźdź/jeździj jeźdźmy/jeździjmy jeźdźcie/jeździjcie', note: 'źdź → żdż in “I” and “they”: *jeżdżę, jeżdżą*.' });
+  imp: 'jeźdź/jeździj jeźdźmy/jeździjmy jeźdźcie/jeździjcie', note: '*źdź → żdż* in “I” and “they”: *jeżdżę, jeżdżą*.' });
 PL.verb('płacić', { m: 'to pay', asp: 'impf', pair: 'zapłacić', cls: 'v-isz',
   pres: 'płacę płacisz płaci płacimy płacicie płacą', past: 'płacił płaciła płaciło płacili płaciły', imp: 'płać płaćmy płaćcie' });
 PL.verb('prosić', { m: 'to ask (for), request', asp: 'impf', pair: 'poprosić', cls: 'v-isz',
@@ -279,7 +279,7 @@ PL.verb('bać się', { m: 'to be afraid', asp: 'impf', cls: 'v-isz',
   note: 'Always with *się*: *boję się* (I am afraid), *nie bój się!* (don’t be afraid!). Takes the genitive: *boję się psa*.' });
 PL.verb('spać', { m: 'to sleep', asp: 'impf', cls: 'v-isz',
   pres: 'śpię śpisz śpi śpimy śpicie śpią', past: 'spał spała spało spali spały', imp: 'śpij śpijmy śpijcie',
-  note: 's → ś in the present: *śpię, śpisz*.' });
+  note: '*s → ś* in the present: *śpię, śpisz*.' });
 PL.verb('dzwonić', { m: 'to ring, call (phone)', asp: 'impf', pair: 'zadzwonić', cls: 'v-isz',
   pres: 'dzwonię dzwonisz dzwoni dzwonimy dzwonicie dzwonią', past: 'dzwonił dzwoniła dzwoniło dzwonili dzwoniły', imp: 'dzwoń dzwońmy dzwońcie' });
 PL.verb('lecieć', { m: 'to fly (one trip, one direction); to rush, be off (informal)', asp: 'impf', cls: 'v-isz',
@@ -307,33 +307,33 @@ PL.verb('położyć', { m: 'to put, lay (pf.)', asp: 'pf', pair: 'kłaść', cls
 PL.verb('pisać', { m: 'to write', asp: 'impf', pair: 'napisać', cls: 'v-esz',
   pres: 'piszę piszesz pisze piszemy piszecie piszą', past: 'pisał pisała pisało pisali pisały',
   imp: 'pisz piszmy piszcie', vn: 'pisanie', pa: 'piszący', pp: 'pisany', ap: 'pisząc',
-  note: 's → sz through the whole present: piszę, piszesz.' });
+  note: '*s → sz* through the whole present: *piszę, piszesz*.' });
 PL.verb('brać', { m: 'to take (impf.)', asp: 'impf', pair: 'wziąć', cls: 'v-esz',
   pres: 'biorę bierzesz bierze bierzemy bierzecie biorą', past: 'brał brała brało brali brały', imp: 'bierz bierzmy bierzcie',
-  note: 'Present stem *bior- / bierz-*: biorę, bierzesz … biorą.' });
+  note: 'Present stem *bior- / bierz-*: *biorę, bierzesz … biorą*.' });
 PL.verb('wziąć', { m: 'to take (pf.)', asp: 'pf', pair: 'brać', cls: 'v-esz',
   pres: 'wezmę weźmiesz weźmie weźmiemy weźmiecie wezmą', past: 'wziął wzięła wzięło wzięli wzięły', imp: 'weź weźmy weźcie',
   note: 'A different root from *brać*. Future *wezmę, weźmiesz*; past *wziął* (he) but *wzięła* (she).' });
 PL.verb('iść', { m: 'to go on foot (one trip, one direction); to walk', asp: 'impf', cls: 'v-esz',
   pres: 'idę idziesz idzie idziemy idziecie idą', past: 'szedł szła szło szli szły', imp: 'idź idźmy idźcie',
   pa: 'idący', ap: 'idąc',
-  note: 'Irregular past from another root: *szedł, szła, szli*. Every prefixed verb keeps it: wyjść → wyszedł, przyjść → przyszła.' });
+  note: 'Irregular past from another root: *szedł, szła, szli*. Every prefixed verb keeps it: *wyjść → wyszedł, przyjść → przyszła*.' });
 PL.verb('jechać', { m: 'to go by vehicle (one trip, one direction); to ride, drive', asp: 'impf', cls: 'v-esz',
   pres: 'jadę jedziesz jedzie jedziemy jedziecie jadą', past: 'jechał jechała jechało jechali jechały', imp: 'jedź jedźmy jedźcie',
   pa: 'jadący', ap: 'jadąc',
-  note: 'Present stem *jad- / jedzi-*: jadę, jedziesz … jadą.' });
+  note: 'Present stem *jad- / jedzi-*: *jadę, jedziesz … jadą*.' });
 PL.verb('pić', { m: 'to drink', asp: 'impf', pair: 'wypić', cls: 'v-esz',
   pres: 'piję pijesz pije pijemy pijecie piją', past: 'pił piła piło pili piły', imp: 'pij pijmy pijcie',
   vn: 'picie', pa: 'pijący', ap: 'pijąc' });
 PL.verb('móc', { m: 'can, to be able to', asp: 'impf', cls: 'v-esz',
   pres: 'mogę możesz może możemy możecie mogą', past: 'mógł mogła mogło mogli mogły', past1: 'mogł',
-  note: 'g / ż alternation: mogę but możesz; past *mógł* but *mogłem, mogła*.' });
+  note: '*g / ż* alternation: *mogę* but *możesz*; past *mógł* but *mogłem, mogła*.' });
 PL.verb('chcieć', { m: 'to want', asp: 'impf', cls: 'v-esz',
   pres: 'chcę chcesz chce chcemy chcecie chcą', past: 'chciał chciała chciało chcieli chciały', imp: 'chciej chciejmy chciejcie',
-  note: 'Past: e → a (*chciał, chciała*) except *chcieli*. Conditional *chciałbym / chciałabym* = I would like.' });
+  note: 'Past: *e → a* (*chciał, chciała*) except *chcieli*. Conditional *chciałbym / chciałabym* = I would like.' });
 PL.verb('nieść', { m: 'to carry (one trip, one direction)', asp: 'impf', cls: 'v-esz',
   pres: 'niosę niesiesz niesie niesiemy niesiecie niosą', past: 'niósł niosła niosło nieśli niosły', past1: 'niosł',
-  imp: 'nieś nieśmy nieście', note: 'o / e and ó alternations: niosę, niesiesz; niósł, niosła, nieśli.' });
+  imp: 'nieś nieśmy nieście', note: '*o / e* and *ó* alternations: *niosę, niesiesz; niósł, niosła, nieśli*.' });
 PL.verb('wieźć', { m: 'to transport, drive someone (one trip, one direction)', asp: 'impf', cls: 'v-esz',
   pres: 'wiozę wieziesz wiezie wieziemy wieziecie wiozą', past: 'wiózł wiozła wiozło wieźli wiozły', past1: 'wiozł',
   imp: 'wieź wieźmy wieźcie' });
@@ -358,7 +358,7 @@ PL.verb('słać', { m: 'to send', asp: 'impf', cls: 'v-esz',
   note: 'Rare on its own today, but the base of *wysłać* (to send), *przysłać*, *przesłać*… (*słać łóżko*, “to make the bed”, is a different verb: *ścielę, ścielesz*.)' });
 PL.verb('zacząć', { m: 'to begin (pf.)', asp: 'pf', pair: 'zaczynać', cls: 'v-esz',
   pres: 'zacznę zaczniesz zacznie zaczniemy zaczniecie zaczną', past: 'zaczął zaczęła zaczęło zaczęli zaczęły',
-  imp: 'zacznij zacznijmy zacznijcie', note: 'Past: *zaczął* (he) but *zaczęła* (she): ą / ę.' });
+  imp: 'zacznij zacznijmy zacznijcie', note: 'Past: *zaczął* (he) but *zaczęła* (she): *ą / ę*.' });
 PL.verb('zamknąć', { m: 'to close (pf.)', asp: 'pf', pair: 'zamykać', cls: 'v-esz',
   pres: 'zamknę zamkniesz zamknie zamkniemy zamkniecie zamkną', past: 'zamknął zamknęła zamknęło zamknęli zamknęły',
   imp: 'zamknij zamknijmy zamknijcie', pp: 'zamknięty' });
@@ -411,7 +411,7 @@ PL.verb('umyć', { from: ['u', 'myć'], m: 'to wash (pf.)', asp: 'pf', pair: 'my
 PL.verb('pojechać', { from: ['po', 'jechać'], m: 'to go, set off (by vehicle)', asp: 'pf' });
 PL.verb('pójść', { m: 'to go, set off (on foot)', asp: 'pf', cls: 'v-esz',
   pres: 'pójdę pójdziesz pójdzie pójdziemy pójdziecie pójdą', past: 'poszedł poszła poszło poszli poszły', imp: 'pójdź pójdźmy pójdźcie',
-  note: 'po + iść, with the *ó* of the old form: *pójdę* (I’ll go), *poszedł* (he went). The imperative *pójdź!* is bookish; in speech people say *idź!* or *chodź!*.' });
+  note: '*po + iść*, with the *ó* of the old form: *pójdę* (I’ll go), *poszedł* (he went). The imperative *pójdź!* is bookish; in speech people say *idź!* or *chodź!*.' });
 PL.verb('poprosić', { from: ['po', 'prosić'], m: 'to ask for (pf.)', asp: 'pf', pair: 'prosić' });
 PL.verb('pokazać', { m: 'to show (pf.)', asp: 'pf', pair: 'pokazywać', cls: 'v-esz',
   pres: 'pokażę pokażesz pokaże pokażemy pokażecie pokażą', past: 'pokazał pokazała pokazało pokazali pokazały', imp: 'pokaż pokażmy pokażcie' });

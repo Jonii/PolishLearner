@@ -15,7 +15,7 @@ PL.pattern('n-m-hard', {
   sg: ['–', '-u / -a', '-owi', '= NOM', '-em', '-e* / -u', '-e* / -u'],
   pl: ['-y / -i', '-ów', '-om', '= NOM', '-ami', '-ach', '= NOM'],
   models: ['dom', 'stół', 'samochód', 'sklep'],
-  note: 'GEN sg is *-u* for most things (domu, stołu) but *-a* for many everyday words (chleba, sera, Krakowa). LOC/VOC *-e* softens the stem: t→cie (świecie), d→dzie (ogrodzie), ł→le (stole), r→rze (serze), s→sie (lesie); after k, g, ch it is *-u* (w parku). *ó* in the dictionary form often becomes *o* once an ending is added: stół → stołu.',
+  note: 'GEN sg is *-u* for most things (*domu, stołu*) but *-a* for many everyday words (*chleba, sera, Krakowa*). LOC/VOC *-e* softens the stem: *t→cie* (*świecie*), *d→dzie* (*ogrodzie*), *ł→le* (*stole*), *r→rze* (*serze*), *s→sie* (*lesie*); after *k, g, ch* it is *-u* (*w parku*). *ó* in the dictionary form often becomes *o* once an ending is added: *stół → stołu*.',
 });
 
 PL.pattern('n-m-soft', {
@@ -23,7 +23,7 @@ PL.pattern('n-m-soft', {
   sg: ['–', '-a / -u', '-owi', '= NOM', '-em', '-u', '-u'],
   pl: ['-e', '-y / -i / -ów', '-om', '= NOM', '-ami', '-ach', '= NOM'],
   models: ['klucz', 'pokój', 'kraj'],
-  note: 'Stems ending in a soft or “historically soft” consonant (cz, sz, rz, ż, c, dz, j, l, ń, ś, ć…) take *-u* in LOC and *-e* in the plural.',
+  note: 'Stems ending in a soft or “historically soft” consonant (*cz, sz, rz, ż, c, dz, j, l, ń, ś, ć* …) take *-u* in LOC and *-e* in the plural.',
 });
 
 PL.pattern('n-m-anim', {
@@ -31,7 +31,7 @@ PL.pattern('n-m-anim', {
   sg: ['–', '-a', '-owi / -u', '= GEN', '-em', '-e* / -u', '-e* / -u'],
   pl: ['-y / -i', '-ów / -i', '-om', '= NOM', '-ami', '-ach', '= NOM'],
   models: ['kot', 'pies', 'ptak'],
-  note: 'Animate masculine nouns use the **genitive form for the accusative** in the singular: widzę kota, mam psa. In the plural only people do that; animals go back to ACC = NOM (widzę koty).',
+  note: 'Animate masculine nouns use the **genitive form for the accusative** in the singular: *widzę kota, mam psa*. In the plural only people do that; animals go back to ACC = NOM (*widzę koty*).',
 });
 
 PL.pattern('n-m-pers', {
@@ -39,7 +39,7 @@ PL.pattern('n-m-pers', {
   sg: ['–', '-a', '-owi / -u', '= GEN', '-em', '-e* / -u', '-e* / -u'],
   pl: ['-i / -y / -owie / -e', '-ów / -i / -y', '-om', '= GEN', '-ami', '-ach', '= NOM'],
   models: ['student', 'Polak', 'lekarz', 'pan'],
-  note: 'Men: ACC = GEN in **both** numbers (znam tych studentów). The plural nominative has its own “virile” endings with consonant changes: student → studenci (t→ci), Polak → Polacy (k→c), sąsiad → sąsiedzi (d→dzi); some take *-owie* (panowie, synowie) or *-e* (lekarze).',
+  note: 'Men: ACC = GEN in **both** numbers (*znam tych studentów*). The plural nominative has its own “virile” endings with consonant changes: *student → studenci* (*t→ci*), *Polak → Polacy* (*k→c*), *sąsiad → sąsiedzi* (*d→dzi*); some take *-owie* (*panowie, synowie*) or *-e* (*lekarze*).',
 });
 
 PL.pattern('n-m-a', {
@@ -55,7 +55,7 @@ PL.pattern('n-f-a', {
   sg: ['-a', '-y / -i', '-e*', '-ę', '-ą', '-e*', '-o'],
   pl: ['-y / -i', '– (zero)', '-om', '= NOM', '-ami', '-ach', '= NOM'],
   models: ['kobieta', 'szkoła', 'mama', 'książka'],
-  note: '*-e* in DAT and LOC softens the consonant before it: t→cie (kobiecie), d→dzie (wodzie), ł→le (szkole), r→rze (siostrze), k→ce (książce), g→dze (nodze). Genitive plural has **no ending**, often with a vowel inserted: książka → książek, matka → matek, or ó: noga → nóg.',
+  note: '*-e* in DAT and LOC softens the consonant before it: *t→cie* (*kobiecie*), *d→dzie* (*wodzie*), *ł→le* (*szkole*), *r→rze* (*siostrze*), *k→ce* (*książce*), *g→dze* (*nodze*). Genitive plural has **no ending**, often with a vowel inserted: *książka → książek, matka → matek*, or *ó*: *noga → nóg*.',
 });
 
 PL.pattern('n-f-soft', {
@@ -63,7 +63,7 @@ PL.pattern('n-f-soft', {
   sg: ['-a', '-y / -i', '-y / -i', '-ę', '-ą', '-y / -i', '-o / -u'],
   pl: ['-e', '– / -i / -y', '-om', '= NOM', '-ami', '-ach', '= NOM'],
   models: ['ulica', 'praca', 'lekcja', 'kuchnia'],
-  note: 'After soft consonants (ś, ć, ń, l, j…) and the hardened c, cz, sz, rz, ż, dz: GEN = DAT = LOC (ulicy, lekcji, plaży). In the vocative, pet names and family words take *-u* (Kasiu, Aniu, babciu); full names in *-ia* keep *-o* (Mario, Julio).',
+  note: 'After soft consonants (*ś, ć, ń, l, j* …) and the hardened *c, cz, sz, rz, ż, dz*: GEN = DAT = LOC (*ulicy, lekcji, plaży*). In the vocative, pet names and family words take *-u* (*Kasiu, Aniu, babciu*); full names in *-ia* keep *-o* (*Mario, Julio*).',
 });
 
 PL.pattern('n-f-cons', {
@@ -71,7 +71,7 @@ PL.pattern('n-f-cons', {
   sg: ['–', '-y / -i', '-y / -i', '= NOM', '-ą', '-y / -i', '-y / -i'],
   pl: ['-e / -y / -i', '-y / -i', '-om', '= NOM', '-ami', '-ach', '= NOM'],
   models: ['noc', 'rzecz', 'miłość'],
-  note: 'All abstract nouns in *-ość* belong here (miłość, radość, młodość): GEN/DAT/LOC *-ości*, INS *-ością*.',
+  note: 'All abstract nouns in *-ość* belong here (*miłość, radość, młodość*): GEN/DAT/LOC *-ości*, INS *-ością*.',
 });
 
 PL.pattern('n-n-o', {
@@ -79,7 +79,7 @@ PL.pattern('n-n-o', {
   sg: ['-o', '-a', '-u', '= NOM', '-em', '-e* / -u', '= NOM'],
   pl: ['-a', '– (zero)', '-om', '= NOM', '-ami', '-ach', '= NOM'],
   models: ['okno', 'miasto', 'piwo', 'kino'],
-  note: 'LOC *-e* softens like masculine nouns (w mieście, w kinie, w biurze); after k, g, ch it is *-u* (w łóżku). GEN plural has no ending: okien, miast, piw.',
+  note: 'LOC *-e* softens like masculine nouns (*w mieście, w kinie, w biurze*); after *k, g, ch* it is *-u* (*w łóżku*). GEN plural has no ending: *okien, miast, piw*.',
 });
 
 PL.pattern('n-n-e', {
@@ -87,7 +87,7 @@ PL.pattern('n-n-e', {
   sg: ['-e', '-a', '-u', '= NOM', '-em', '-u', '= NOM'],
   pl: ['-a', '– / -i', '-om', '= NOM', '-ami', '-ach', '= NOM'],
   models: ['mieszkanie', 'morze', 'zdjęcie'],
-  note: 'All verbal nouns in *-nie / -cie* (pytanie, mieszkanie, życie) belong here. GEN plural: mieszkań, pytań, zdjęć, mórz.',
+  note: 'All verbal nouns in *-nie / -cie* (*pytanie, mieszkanie, życie*) belong here. GEN plural: *mieszkań, pytań, zdjęć, mórz*.',
 });
 
 PL.pattern('n-pt', {
@@ -106,11 +106,11 @@ PL.noun('dom', { g: 'm3', m: 'house, home', cls: 'n-m-hard',
 PL.noun('samochód', { g: 'm3', m: 'car', cls: 'n-m-hard',
   sg: 'samochód samochodu samochodowi samochód samochodem samochodzie samochodzie',
   pl: 'samochody samochodów samochodom samochody samochodami samochodach samochody',
-  note: '*ó* becomes *o* as soon as an ending follows: samochodu, samochodem.' });
+  note: '*ó* becomes *o* as soon as an ending follows: *samochodu, samochodem*.' });
 PL.noun('stół', { g: 'm3', m: 'table', cls: 'n-m-hard',
   sg: 'stół stołu stołowi stół stołem stole stole',
   pl: 'stoły stołów stołom stoły stołami stołach stoły',
-  note: 'ó → o before endings (stołu), and ł → l in the locative: *na stole*.' });
+  note: '*ó → o* before endings (*stołu*), and *ł → l* in the locative: *na stole*.' });
 PL.noun('sklep', { g: 'm3', m: 'shop', cls: 'n-m-hard',
   sg: 'sklep sklepu sklepowi sklep sklepem sklepie sklepie',
   pl: 'sklepy sklepów sklepom sklepy sklepami sklepach sklepy' });
@@ -132,7 +132,7 @@ PL.noun('ogród', { g: 'm3', m: 'garden', cls: 'n-m-hard',
 PL.noun('kościół', { g: 'm3', m: 'church', cls: 'n-m-hard',
   sg: 'kościół kościoła kościołowi kościół kościołem kościele kościele',
   pl: 'kościoły kościołów kościołom kościoły kościołami kościołach kościoły',
-  note: 'ó → o (kościoła); in the locative also o → e and ł → l: *w kościele*.' });
+  note: '*ó → o* (*kościoła*); in the locative also *o → e* and *ł → l*: *w kościele*.' });
 PL.noun('telefon', { g: 'm3', m: 'phone', cls: 'n-m-hard',
   sg: 'telefon telefonu telefonowi telefon telefonem telefonie telefonie',
   pl: 'telefony telefonów telefonom telefony telefonami telefonach telefony' });
@@ -148,35 +148,35 @@ PL.noun('autobus', { g: 'm3', m: 'bus', cls: 'n-m-hard',
 PL.noun('obiad', { g: 'm3', m: 'lunch, dinner (main meal)', cls: 'n-m-hard',
   sg: 'obiad obiadu obiadowi obiad obiadem obiedzie obiedzie',
   pl: 'obiady obiadów obiadom obiady obiadami obiadach obiady',
-  note: 'a → e in the locative: *po obiedzie* (after lunch).' });
+  note: '*a → e* in the locative: *po obiedzie* (after lunch).' });
 PL.noun('las', { g: 'm3', m: 'forest', cls: 'n-m-hard',
   sg: 'las lasu lasowi las lasem lesie lesie',
   pl: 'lasy lasów lasom lasy lasami lasach lasy',
-  note: 'a → e in the locative: *w lesie*.' });
+  note: '*a → e* in the locative: *w lesie*.' });
 PL.noun('świat', { g: 'm3', m: 'world', cls: 'n-m-hard',
   sg: 'świat świata światu świat światem świecie świecie',
   pl: 'światy światów światom światy światami światach światy',
-  note: 'Irregular dative *światu*; locative *na świecie* (a → e, t → ci).' });
+  note: 'Irregular dative *światu*; locative *na świecie* (*a → e, t → ci*).' });
 PL.noun('sen', { g: 'm3', m: 'sleep; dream', cls: 'n-m-hard',
   sg: 'sen snu snowi sen snem śnie śnie',
   pl: 'sny snów snom sny snami snach sny',
-  note: 'The *e* of *sen* disappears in every other form (snu, sny): a “fleeting e”. Locative: *we śnie* (in a dream).' });
+  note: 'The *e* of *sen* disappears in every other form (*snu, sny*): a “fleeting e”. Locative: *we śnie* (in a dream).' });
 PL.noun('dzień', { g: 'm3', m: 'day', cls: 'n-m-soft',
   sg: 'dzień dnia dniowi dzień dniem dniu dniu',
   pl: 'dni/dnie dni dniom dni/dnie dniami dniach dni/dnie',
-  note: 'Fleeting *e* and a changed stem: dnia, dniu; plural dni. *Dzień dobry* = good day.' });
+  note: 'Fleeting *e* and a changed stem: *dnia, dniu*; plural *dni*. *Dzień dobry* = good day.' });
 PL.noun('tydzień', { g: 'm3', m: 'week', cls: 'n-m-soft',
   sg: 'tydzień tygodnia tygodniowi tydzień tygodniem tygodniu tygodniu',
   pl: 'tygodnie tygodni tygodniom tygodnie tygodniami tygodniach tygodnie',
-  note: 'The stem changes completely outside the nominative: tygodnia, tygodniu.' });
+  note: 'The stem changes completely outside the nominative: *tygodnia, tygodniu*.' });
 PL.noun('rok', { g: 'm3', m: 'year', cls: 'n-m-hard',
   sg: 'rok roku rokowi rok rokiem roku roku',
   pl: 'lata lat latom lata latami/laty latach lata',
-  note: 'The plural is a different word: *lata* (literally “summers”): dwa lata, pięć lat. The old *laty* lives on in *przed laty* (years ago).' });
+  note: 'The plural is a different word: *lata* (literally “summers”): *dwa lata, pięć lat*. The old *laty* lives on in *przed laty* (years ago).' });
 PL.noun('pokój', { g: 'm3', m: 'room; peace', cls: 'n-m-soft',
   sg: 'pokój pokoju pokojowi pokój pokojem pokoju pokoju',
   pl: 'pokoje pokoi/pokojów pokojom pokoje pokojami pokojach pokoje',
-  note: 'ó → o before endings: pokoju, w pokoju.' });
+  note: '*ó → o* before endings: *pokoju, w pokoju*.' });
 PL.noun('klucz', { g: 'm3', m: 'key', cls: 'n-m-soft',
   sg: 'klucz klucza kluczowi klucz kluczem kluczu kluczu',
   pl: 'klucze kluczy kluczom klucze kluczami kluczach klucze' });
@@ -185,7 +185,7 @@ PL.noun('kraj', { g: 'm3', m: 'country', cls: 'n-m-soft',
   pl: 'kraje krajów krajom kraje krajami krajach kraje' });
 PL.noun('Kraków', { g: 'm3', m: 'Kraków (city)', cls: 'n-m-hard',
   sg: 'Kraków Krakowa Krakowowi Kraków Krakowem Krakowie Krakowie',
-  note: 'Many city names take *-a* in the genitive: do Krakowa, do Gdańska.' });
+  note: 'Many city names take *-a* in the genitive: *do Krakowa, do Gdańska*.' });
 PL.noun('Gdańsk', { g: 'm3', m: 'Gdańsk (city)', cls: 'n-m-hard',
   sg: 'Gdańsk Gdańska Gdańskowi Gdańsk Gdańskiem Gdańsku Gdańsku' });
 
@@ -197,18 +197,18 @@ PL.noun('piec²', { g: 'm3', m: 'stove, furnace; oven',
 PL.noun('pies', { g: 'm2', m: 'dog', cls: 'n-m-anim',
   sg: 'pies psa psu psa psem psie psie',
   pl: 'psy psów psom psy psami psach psy',
-  note: 'The *ie* of *pies* disappears in every other form (psa, psu, psem): a “fleeting e”.' });
+  note: 'The *ie* of *pies* disappears in every other form (*psa, psu, psem*): a “fleeting e”.' });
 PL.noun('kot', { g: 'm2', m: 'cat', cls: 'n-m-anim',
   sg: 'kot kota kotu kota kotem kocie kocie',
   pl: 'koty kotów kotom koty kotami kotach koty',
-  note: 'Dative *kotu* (not kotowi); locative *o kocie* (t → ci).' });
+  note: 'Dative *kotu* (not *kotowi*); locative *o kocie* (*t → ci*).' });
 PL.noun('ptak', { g: 'm2', m: 'bird', cls: 'n-m-anim',
   sg: 'ptak ptaka ptakowi ptaka ptakiem ptaku ptaku',
   pl: 'ptaki ptaków ptakom ptaki ptakami ptakach ptaki' });
 PL.noun('koń', { g: 'm2', m: 'horse', cls: 'n-m-anim',
   sg: 'koń konia koniowi konia koniem koniu koniu',
   pl: 'konie koni koniom konie końmi koniach konie',
-  note: '*ń* is written *ni* before a vowel ending (konia, koniem); instrumental plural *końmi*.' });
+  note: '*ń* is written *ni* before a vowel ending (*konia, koniem*); instrumental plural *końmi*.' });
 
 /* ── Masculine personal ── */
 
@@ -229,7 +229,7 @@ PL.noun('lekarz', { g: 'm1', m: 'doctor', cls: 'n-m-pers',
 PL.noun('Polak', { g: 'm1', m: 'Pole (a Polish man)', cls: 'n-m-pers',
   sg: 'Polak Polaka Polakowi Polaka Polakiem Polaku Polaku',
   pl: 'Polacy Polaków Polakom Polaków Polakami Polakach Polacy',
-  note: 'Virile plural: k → c, *Polacy*.' });
+  note: 'Virile plural: *k → c*, *Polacy*.' });
 PL.noun('przyjaciel', { g: 'm1', m: 'friend (close)', cls: 'n-m-pers',
   sg: 'przyjaciel przyjaciela przyjacielowi przyjaciela przyjacielem przyjacielu przyjacielu',
   pl: 'przyjaciele przyjaciół przyjaciołom przyjaciół przyjaciółmi przyjaciołach przyjaciele',
@@ -245,18 +245,18 @@ PL.noun('syn', { g: 'm1', m: 'son', cls: 'n-m-pers',
 PL.noun('ojciec', { g: 'm1', m: 'father', cls: 'n-m-pers',
   sg: 'ojciec ojca ojcu ojca ojcem ojcu ojcze',
   pl: 'ojcowie ojców ojcom ojców ojcami ojcach ojcowie',
-  note: 'Fleeting *ie*: ojca, ojcu; vocative *ojcze*.' });
+  note: 'Fleeting *ie*: *ojca, ojcu*; vocative *ojcze*.' });
 PL.noun('chłopiec', { g: 'm1', m: 'boy', cls: 'n-m-pers',
   sg: 'chłopiec chłopca chłopcu chłopca chłopcem chłopcu chłopcze',
   pl: 'chłopcy chłopców chłopcom chłopców chłopcami chłopcach chłopcy',
-  note: 'Fleeting *ie*: chłopca; vocative *chłopcze*.' });
+  note: 'Fleeting *ie*: *chłopca*; vocative *chłopcze*.' });
 PL.noun('nauczyciel', { g: 'm1', m: 'teacher (male)', cls: 'n-m-pers',
   sg: 'nauczyciel nauczyciela nauczycielowi nauczyciela nauczycielem nauczycielu nauczycielu',
   pl: 'nauczyciele nauczycieli nauczycielom nauczycieli nauczycielami nauczycielach nauczyciele' });
 PL.noun('sąsiad', { g: 'm1', m: 'neighbour (male)', cls: 'n-m-pers',
   sg: 'sąsiad sąsiada sąsiadowi sąsiada sąsiadem sąsiedzie sąsiedzie',
   pl: 'sąsiedzi sąsiadów sąsiadom sąsiadów sąsiadami sąsiadach sąsiedzi',
-  note: 'a → e before the soft ending: *o sąsiedzie*, plural *sąsiedzi*.' });
+  note: '*a → e* before the soft ending: *o sąsiedzie*, plural *sąsiedzi*.' });
 PL.noun('mężczyzna', { g: 'm1', m: 'man', cls: 'n-m-a',
   sg: 'mężczyzna mężczyzny mężczyźnie mężczyznę mężczyzną mężczyźnie mężczyzno',
   pl: 'mężczyźni mężczyzn mężczyznom mężczyzn mężczyznami mężczyznach mężczyźni' });
@@ -266,7 +266,7 @@ PL.noun('kierowca', { g: 'm1', m: 'driver', cls: 'n-m-a',
 PL.noun('kolega', { g: 'm1', m: 'friend, colleague (male)', cls: 'n-m-a',
   sg: 'kolega kolegi koledze kolegę kolegą koledze kolego',
   pl: 'koledzy kolegów kolegom kolegów kolegami kolegach koledzy',
-  note: 'g → dz before *-e*: *koledze*, plural *koledzy*.' });
+  note: '*g → dz* before *-e*: *koledze*, plural *koledzy*.' });
 PL.noun('SMS', { g: 'm2', m: 'text message', cls: 'n-m-hard',
   sg: 'SMS SMS-a SMS-owi SMS-a/SMS SMS-em SMS-ie SMS-ie',
   pl: 'SMS-y SMS-ów SMS-om SMS-y SMS-ami SMS-ach SMS-y',
@@ -276,7 +276,7 @@ PL.noun('wi-fi', { g: 'n', m: 'wi-fi', cls: null,
   note: 'Never changes its form.' });
 PL.noun('Marek', { g: 'm1', m: 'Marek (name)', cls: 'n-m-pers',
   sg: 'Marek Marka Markowi Marka Markiem Marku Marku',
-  note: 'Fleeting *e*: Marka, Markowi.' });
+  note: 'Fleeting *e*: *Marka, Markowi*.' });
 PL.noun('Piotr', { g: 'm1', m: 'Piotr (name)', cls: 'n-m-pers',
   sg: 'Piotr Piotra Piotrowi Piotra Piotrem Piotrze Piotrze' });
 PL.noun('Jan', { g: 'm1', m: 'Jan (name)', cls: 'n-m-pers',
@@ -292,18 +292,18 @@ PL.noun('kobieta', { g: 'f', m: 'woman', cls: 'n-f-a',
 PL.noun('książka', { g: 'f', m: 'book', cls: 'n-f-a',
   sg: 'książka książki książce książkę książką książce książko',
   pl: 'książki książek książkom książki książkami książkach książki',
-  note: 'k → c before *-e*: *w książce*; genitive plural *książek* (an *e* slips in).' });
+  note: '*k → c* before *-e*: *w książce*; genitive plural *książek* (an *e* slips in).' });
 PL.noun('mama', { g: 'f', m: 'mum', cls: 'n-f-a',
   sg: 'mama mamy mamie mamę mamą mamie mamo',
   pl: 'mamy mam mamom mamy mamami mamach mamy' });
 PL.noun('szkoła', { g: 'f', m: 'school', cls: 'n-f-a',
   sg: 'szkoła szkoły szkole szkołę szkołą szkole szkoło',
   pl: 'szkoły szkół szkołom szkoły szkołami szkołach szkoły',
-  note: 'ł → l before *-e*: *w szkole*; genitive plural *szkół* (o → ó).' });
+  note: '*ł → l* before *-e*: *w szkole*; genitive plural *szkół* (*o → ó*).' });
 PL.noun('siostra', { g: 'f', m: 'sister', cls: 'n-f-a',
   sg: 'siostra siostry siostrze siostrę siostrą siostrze siostro',
   pl: 'siostry sióstr siostrom siostry siostrami siostrach siostry',
-  note: 'r → rz before *-e*: *siostrze*; genitive plural *sióstr*.' });
+  note: '*r → rz* before *-e*: *siostrze*; genitive plural *sióstr*.' });
 PL.noun('woda', { g: 'f', m: 'water', cls: 'n-f-a',
   sg: 'woda wody wodzie wodę wodą wodzie wodo',
   pl: 'wody wód wodom wody wodami wodach wody' });
@@ -316,15 +316,15 @@ PL.noun('herbata', { g: 'f', m: 'tea', cls: 'n-f-a',
 PL.noun('ręka', { g: 'f', m: 'hand, arm', cls: 'n-f-a',
   sg: 'ręka ręki ręce rękę ręką ręce/ręku ręko',
   pl: 'ręce rąk rękom ręce rękami/rękoma rękach ręce',
-  note: 'Irregular plural *ręce, rąk*; ę alternates with ą (rąk). *rękoma* and *w ręku* are left over from the time when Polish had separate forms for two of a thing.' });
+  note: 'Irregular plural *ręce, rąk*; *ę* alternates with *ą* (*rąk*). *rękoma* and *w ręku* are left over from the time when Polish had separate forms for two of a thing.' });
 PL.noun('noga', { g: 'f', m: 'leg, foot', cls: 'n-f-a',
   sg: 'noga nogi nodze nogę nogą nodze nogo',
   pl: 'nogi nóg nogom nogi nogami nogach nogi',
-  note: 'g → dz before *-e*: *w nodze*; genitive plural *nóg*.' });
+  note: '*g → dz* before *-e*: *w nodze*; genitive plural *nóg*.' });
 PL.noun('droga', { g: 'f', m: 'road, way', cls: 'n-f-a',
   sg: 'droga drogi drodze drogę drogą drodze drogo',
   pl: 'drogi dróg drogom drogi drogami drogach drogi',
-  note: 'g → dz before *-e*: *w drodze* (on the way).' });
+  note: '*g → dz* before *-e*: *w drodze* (on the way).' });
 PL.noun('matka', { g: 'f', m: 'mother', cls: 'n-f-a',
   sg: 'matka matki matce matkę matką matce matko',
   pl: 'matki matek matkom matki matkami matkach matki' });
@@ -396,7 +396,7 @@ PL.noun('okno', { g: 'n', m: 'window', cls: 'n-n-o',
 PL.noun('miasto', { g: 'n', m: 'town, city', cls: 'n-n-o',
   sg: 'miasto miasta miastu miasto miastem mieście miasto',
   pl: 'miasta miast miastom miasta miastami miastach miasta',
-  note: 'Locative *w mieście*: a → e and st → ści.' });
+  note: 'Locative *w mieście*: *a → e* and *st → ści*.' });
 PL.noun('piwo', { g: 'n', m: 'beer', cls: 'n-n-o',
   sg: 'piwo piwa piwu piwo piwem piwie piwo',
   pl: 'piwa piw piwom piwa piwami piwach piwa' });
@@ -434,7 +434,7 @@ PL.noun('radio', { g: 'n', m: 'radio', cls: 'n-n-o',
 PL.noun('muzeum', { g: 'n', m: 'museum', cls: 'n-n-o',
   sg: 'muzeum muzeum muzeum muzeum muzeum muzeum muzeum',
   pl: 'muzea muzeów muzeom muzea muzeami muzeach muzea',
-  note: 'Latin loans in *-um* never change in the singular: *w muzeum*. Plural: muzea, muzeów.' });
+  note: 'Latin loans in *-um* never change in the singular: *w muzeum*. Plural: *muzea, muzeów*.' });
 PL.noun('mieszkanie', { g: 'n', m: 'flat, apartment', cls: 'n-n-e',
   sg: 'mieszkanie mieszkania mieszkaniu mieszkanie mieszkaniem mieszkaniu mieszkanie',
   pl: 'mieszkania mieszkań mieszkaniom mieszkania mieszkaniami mieszkaniach mieszkania',
@@ -459,7 +459,7 @@ PL.noun('życie', { g: 'n', m: 'life', cls: 'n-n-e',
 PL.noun('imię', { g: 'n', m: 'first name', cls: 'n-n-e',
   sg: 'imię imienia imieniu imię imieniem imieniu imię',
   pl: 'imiona imion imionom imiona imionami imionach imiona',
-  note: 'Neuters in *-mię* add *-eni-* in the singular (imienia, imieniem) and *-on-* in the plural (imiona, imion). Other neuters in *-ę* take *-ęci- / -ęt-*: zwierzę → zwierzęcia, zwierzęta.' });
+  note: 'Neuters in *-mię* add *-eni-* in the singular (*imienia, imieniem*) and *-on-* in the plural (*imiona, imion*). Other neuters in *-ę* take *-ęci- / -ęt-*: *zwierzę → zwierzęcia, zwierzęta*.' });
 
 /* ── Plural only ── */
 
@@ -467,7 +467,7 @@ PL.noun('drzwi', { g: 'pt', m: 'door', cls: 'n-pt',
   pl: 'drzwi drzwi drzwiom drzwi drzwiami drzwiach drzwi' });
 PL.noun('pieniądze', { g: 'pt', m: 'money', cls: 'n-pt',
   pl: 'pieniądze pieniędzy pieniądzom pieniądze pieniędzmi pieniądzach pieniądze',
-  note: 'ą → ę in some forms: *pieniędzy*.' });
+  note: '*ą → ę* in some forms: *pieniędzy*.' });
 PL.noun('urodziny', { g: 'pt', m: 'birthday', cls: 'n-pt',
   pl: 'urodziny urodzin urodzinom urodziny urodzinami urodzinach urodziny' });
 PL.noun('wakacje', { g: 'pt', m: 'holidays (summer)', cls: 'n-pt',
@@ -502,7 +502,7 @@ PL.noun('godzina', { g: 'f', m: 'hour', cls: 'n-f-a',
 PL.noun('miesiąc', { g: 'm3', m: 'month', cls: 'n-m-soft',
   sg: 'miesiąc miesiąca miesiącowi miesiąc miesiącem miesiącu miesiącu',
   pl: 'miesiące miesięcy miesiącom miesiące miesiącami miesiącach miesiące',
-  note: 'Genitive plural *miesięcy* (ą → ę).' });
+  note: 'Genitive plural *miesięcy* (*ą → ę*).' });
 PL.noun('rachunek', { g: 'm3', m: 'bill, invoice; account', cls: 'n-m-hard',
   sg: 'rachunek rachunku rachunkowi rachunek rachunkiem rachunku rachunku',
   pl: 'rachunki rachunków rachunkom rachunki rachunkami rachunkach rachunki' });
@@ -580,7 +580,7 @@ PL.noun('spacer', { g: 'm3', m: 'walk, stroll', cls: 'n-m-hard',
 PL.noun('dworzec', { g: 'm3', m: 'station (train / bus)', cls: 'n-m-soft',
   sg: 'dworzec dworca dworcowi dworzec dworcem dworcu dworcu',
   pl: 'dworce dworców dworcom dworce dworcami dworcach dworce',
-  note: 'Fleeting *e* with rz → r: *dworca, na dworcu*.' });
+  note: 'Fleeting *e* with *rz → r*: *dworca, na dworcu*.' });
 PL.noun('wycieczka', { g: 'f', m: 'trip, excursion', cls: 'n-f-a',
   sg: 'wycieczka wycieczki wycieczce wycieczkę wycieczką wycieczce wycieczko',
   pl: 'wycieczki wycieczek wycieczkom wycieczki wycieczkami wycieczkach wycieczki' });
@@ -614,7 +614,7 @@ PL.noun('inżynier', { g: 'm1', m: 'engineer', cls: 'n-m-pers',
 PL.noun('mąż', { g: 'm1', m: 'husband', cls: 'n-m-pers',
   sg: 'mąż męża mężowi męża mężem mężu mężu',
   pl: 'mężowie mężów mężom mężów mężami mężach mężowie',
-  note: 'ą → ę before endings: *męża, z mężem*.' });
+  note: '*ą → ę* before endings: *męża, z mężem*.' });
 PL.noun('żona', { g: 'f', m: 'wife', cls: 'n-f-a',
   sg: 'żona żony żonie żonę żoną żonie żono',
   pl: 'żony żon żonom żony żonami żonach żony' });

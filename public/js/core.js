@@ -118,12 +118,13 @@ const PL = (() => {
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  // Tiny markup for explanations: *polski*, _suomi_, **bold**, line breaks kept.
+  // Tiny markup for explanations: *polski*, _suomi_, **bold**, **przy-** a prefix, line breaks kept.
   // Everything else is escaped.
   function md(s) {
     if (!s) return '';
     return esc(s)
       .replace(/(^|[^\p{L}])-(?=\p{L})/gu, '$1-\u2060')     // never break a line inside "-ach"
+      .replace(/\*\*(\p{L}+-)\*\*/gu, '<strong class="pl pfx" lang="pl">$1</strong>')
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*(.+?)\*/g, '<em class="pl">$1</em>')
       .replace(/_(.+?)_/g, '<b class="suomi" lang="fi">$1</b>')

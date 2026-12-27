@@ -150,7 +150,7 @@ PL.rules('prefixes', 'ASP', {
   'ASP:choice': { o: 4.5, f: 3, t: 'Which aspect? Ongoing vs done',
     x: '**Imperfective** for actions in progress, repeated or habitual, or talked about in general: *Codziennie czytam. Czytałem, kiedy zadzwoniłeś.* **Perfective** for one complete action with a result, and for single future events: *Przeczytałem całą książkę. Jutro to zrobię.*' },
   'ASP:ipf': { o: 7.5, f: 2, t: 'Back to imperfective: -ywać, -iwać, -ać',
-    x: 'Once a prefix has made a new perfective verb, a suffix gives it an imperfective partner with the same meaning: *podpisać → podpisywać, zapisać → zapisywać, oddać → oddawać, wstać → wstawać, zamówić → zamawiać* (ó → a). Verbs of motion usually switch to their “regular” twin instead: *wyjść → wychodzić* (chodzić), *przynieść → przynosić* (nosić); but *wyjechać → wyjeżdżać*.' },
+    x: 'Once a prefix has made a new perfective verb, a suffix gives it an imperfective partner with the same meaning: *podpisać → podpisywać, zapisać → zapisywać, oddać → oddawać, wstać → wstawać, zamówić → zamawiać* (*ó → a*). Verbs of motion usually switch to their “regular” twin instead: *wyjść → wychodzić* (*chodzić*), *przynieść → przynosić* (*nosić*); but *wyjechać → wyjeżdżać*.' },
   'ASP:pairs': { o: 9.5, f: 2, t: 'Pairs from different roots: brać / wziąć',
     x: 'A few everyday aspect pairs are two unrelated words: *brać / wziąć* (take), *mówić / powiedzieć* (say), *widzieć / zobaczyć* (see), *oglądać / obejrzeć* (watch), *kłaść / położyć* (put).' },
   'ASP:sie': { o: 14.5, f: 1, t: 'Prefix + *się*: najeść się, wyspać się',

@@ -216,7 +216,7 @@ PL.nest({
     ['lisi', 'lis|-i', 'fox’s', 'ADJ:animal', 'lis', { pos: 'adj', fm: 'fox' }],
     ['koński', 'koń|-ski', 'horse’s', 'ADJ:animal', 'koń', { pos: 'adj', n: 'This one takes *-ski*, like people and places.', ex: [['Związała włosy w {koński} ogon.', 'She tied her hair in a ponytail.']] }],
     ['żółwi', 'żółw|-i', 'tortoise’s', 'ADJ:animal', 'żółw', { pos: 'adj', fm: 'tortoise, turtle', ex: [['Kolejka posuwa się w {żółwim} tempie.', 'The queue is moving at a snail’s pace. (a tortoise’s)']] }],
-    ['boży', 'boż|-y', 'God’s', 'ADJ:animal', 'Bóg', { fm: 'God', pos: 'adj', n: 'Not an animal, but made the same way, g → ż: *Boże Narodzenie* “God’s birth” is Christmas.', ex: [['Na mojej ręce usiadła {boża} krówka.', 'A ladybird has landed on my hand. (God’s little cow)']] }],
+    ['boży', 'boż|-y', 'God’s', 'ADJ:animal', 'Bóg', { fm: 'God', pos: 'adj', n: 'Not an animal, but made the same way, *g → ż*: *Boże Narodzenie* “God’s birth” is Christmas.', ex: [['Na mojej ręce usiadła {boża} krówka.', 'A ladybird has landed on my hand. (God’s little cow)']] }],
   ],
 });
 
@@ -247,7 +247,7 @@ PL.nest({
     ['ciszej', 'cisz|-ej', 'more quietly', 'ADV:comp', 'cicho', { pos: 'adv', fm: 'quietly', n: 'ch → sz.', ex: [['Możecie rozmawiać {ciszej}? Dziecko śpi.', 'Could you all talk more quietly? The baby is asleep.']] }],
     ['głośniej', 'głośn|-iej', 'louder', 'ADV:comp', 'głośno', { pos: 'adv', fm: 'loudly', ex: [['Proszę mówić {głośniej}, nic nie słyszę.', 'Please speak up, I can’t hear a thing.']] }],
     ['wolniej', 'woln|-iej', 'more slowly', 'ADV:comp', 'wolno', { pos: 'adv', fm: 'slowly; one may', ex: [['Czy może pan mówić {wolniej}?', 'Could you speak more slowly? (to a man)']] }],
-    ['cieplej', 'ciepl|-ej', 'warmer', 'ADV:comp', 'ciepło', { pos: 'adv', fm: 'warmly; (it is) warm', n: 'ł → l.', ex: [['Ubierz się {cieplej}, jest mróz.', 'Put on something warmer, it’s freezing.']] }],
+    ['cieplej', 'ciepl|-ej', 'warmer', 'ADV:comp', 'ciepło', { pos: 'adv', fm: 'warmly; (it is) warm', n: '*ł → l*.', ex: [['Ubierz się {cieplej}, jest mróz.', 'Put on something warmer, it’s freezing.']] }],
     ['zimniej', 'zimn|-iej', 'colder', 'ADV:comp', 'zimno', { pos: 'adv', fm: '(it is) cold', ex: [['Jutro ma być jeszcze {zimniej}.', 'It’s supposed to be even colder tomorrow.']] }],
     ['częściej', 'częśc|-iej', 'more often', 'ADV:comp', 'często', { pos: 'adv', fm: 'often', ex: [['Powinniśmy spotykać się {częściej}.', 'We should meet more often.']] }],
     ['rzadziej', 'rzadz|-iej', 'less often, more rarely', 'ADV:comp', 'rzadko', { pos: 'adv', fm: 'rarely', ex: [['Teraz widzimy się {rzadziej}.', 'We see each other less often now.']] }],

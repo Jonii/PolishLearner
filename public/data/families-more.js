@@ -148,7 +148,7 @@ PL.nest({
       n: 'The imperfective is *sadzić* for plants, but *sadzać* for people.' }],
     ['wsadzić', 'w-|sadz|-ić', 'to put in, stick in', 'PFX:w', 'sadzić', { p: 'in', ipf: 'wsadzać',
       ex: [['{Wsadź|Włóż} ręce do kieszeni.', 'Put your hands in your pockets.']],
-      n: 'A shade more casual than *włożyć*. *Wsadzić kogoś* (do więzienia) = to put someone inside.' }],
+      n: 'A shade more casual than *włożyć*. *Wsadzić kogoś (do więzienia)* = to put someone inside.' }],
     ['wysadzić', 'wy-|sadz|-ić', 'to drop off (a passenger); to blow up', 'PFX:wy', 'sadzić', { p: 'out', s: 'drop off; blow up', ipf: 'wysadzać',
       ex: [['{Wysadź} mnie przy poczcie.', 'Drop me off by the post office.']],
       n: 'Out of the car, or into the air: *wysadzić most* = to blow up a bridge.' }],
