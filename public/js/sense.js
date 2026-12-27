@@ -300,7 +300,7 @@
     dokonać: c => (among(c, CRIME) ? 'commit' : among(c, MADE) ? 'make' : c.clause.some(y => y !== c.x && !y.had.gov && best(y).pos === 'noun' && inCase(y, 'GEN') && !/^(cud|rzecz|dzieło|czyn|wyczyn|życie|żywot|to|co)$/.test(lemma(y))) ? 'carry out' : ''),
     zaczepić: c => (!c.x.sie && c.clause.some(y => y !== c.x && !y.had.gov && (inCase(y, 'ACC') || (inCase(y, 'GEN') && is(c.prev, /^nie$/))) && somebody(y)) ? 'accost' : ''),
     // Teoria opiera się na badaniach: is based on them; oparł się na łokciach
-    oprzeć: c => (c.after.some(y => is(y, /^na$/) && best(y).noun && best(y).case === 'LOC' && !LEANS.test(lemma(best(y).noun))) ? 'base' : c.x.sie && (c.clause.some(y => y !== c.x && !y.had.gov && inCase(y, 'DAT')) || (isInf(c.x) && !has(c.clause, /^(o|na|w|we|za|wygodnie|plecami)$/))) ? 'resist' : ''),
+    oprzeć: c => (c.after.some(y => is(y, /^na$/) && best(y).noun && best(y).case === 'LOC' && !LEANS.test(lemma(best(y).noun))) ? (c.x.sie ? 'be based' : 'base') : c.x.sie && (c.clause.some(y => y !== c.x && !y.had.gov && inCase(y, 'DAT')) || (isInf(c.x) && !has(c.clause, /^(o|na|w|we|za|wygodnie|plecami)$/))) ? 'resist' : ''),
     // Jesteś kochany: you’re a dear. But: chcę być kochany, byłam kochana
     kochany: c => (!c.x.with && c.clause.some(y => lemma(y) === 'być' && !/^pres\.[12]sg$/.test(best(y).key || '')) ? 'loved' : ''),
     podejrzany: c => (!c.x.with && !c.clause.some(y => /^(być|wydawać|coś|nic|niczego|czegoś|wyglądać|zdawać)$/.test(lemma(y)) || is(y, /^(niczego|czegoś|nic|coś)$/)) ? 'suspect' : ''),
@@ -324,7 +324,14 @@
     przewinąć: c => (among(c, TAPES) || has(c.clause, /^(przodu|tyłu|dół|górę|wstecz)$/) ? 'rewind, scroll' : ''),
     wylecieć: c => (c.clause.some((y, i) => is(y, /^ze?$/) && c.clause[i + 1] && c.clause.slice(i + 1, i + 3).some(N => JOBS.test(lemma(N)))) ? 'get fired, get thrown out (informal)' : ''),
   });
-  Object.assign(WORDS, { zrywać: WORDS.zerwać, przewijać: WORDS.przewinąć, wylatywać: WORDS.wylecieć });
+  Object.assign(WORDS, {
+    // Nie ruszaj moich rzeczy! But: pociąg ruszył; ruszyli w kierunku stawu
+    ruszyć: c => (!c.x.sie && c.clause.some(y => y.had.verb === c.x && !y.had.gov && y.asked !== 'of' && /noun|pron/.test(best(y).pos) && /ACC|GEN/.test(caseOf(best(y))) && !isTime(best(y))) ? 'touch, move' : ''),
+    // Zatkało mnie: I was speechless. But: coś zatkało zlew
+    zatkać: c => (/^past\.3sg\.n$/.test(best(c.x).key || '') && c.clause.some(y => y !== c.x && !y.had.gov && somebody(y) && inCase(y, 'ACC')) && !c.clause.some(y => y !== c.x && best(y).key && inCase(y, 'NOM')) ? 'leave speechless (informal)' : ''),
+    zawinąć: c => (c.clause.some((y, i) => is(y, /^do$/) && c.clause.slice(i + 1, i + 4).some(N => /^(port|przystań|zatoka|brzeg|nabrzeże)$/.test(lemma(N)))) ? 'put in, call (at a port)' : ''),
+  });
+  Object.assign(WORDS, { zrywać: WORDS.zerwać, przewijać: WORDS.przewinąć, wylatywać: WORDS.wylecieć, ruszać: WORDS.ruszyć, zatykać: WORDS.zatkać, zawijać: WORDS.zawinąć });
 
   /* ── Prepositions, where only the case has spoken so far ── */
 

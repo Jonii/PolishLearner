@@ -455,6 +455,8 @@
   const onlyPlural = r => r.pos === 'noun' && !!PL.LEX[r.word] && PL.LEX[r.word].pos === 'noun' && !PL.LEX[r.word].forms['sg.NOM'];
   const HALF = /^(pół|półtora|ćwierć|jednego|około|o)$/, WHOM = /^(ja|ty|on|ona|ono|my|wy|oni|one|pan|pani|państwo)$/;
   // Places that seldom belong to the noun after them: w telewizji reklamy, na stole ciastka. But: w domu babci, w centrum miasta
+  // Two words that do the work of one preposition: w ciągu dwóch tygodni, w kierunku drzwi. The genitive follows.
+  const AS_ONE = /^(w (ciągu|czasie|trakcie|kierunku|stronę|celu|wyniku|imieniu|imię|sprawie|obliczu|przypadku|razie|obronie|obecności|miejsce|zakresie)|na (temat|rzecz|skutek|podstawie|widok|mocy|czele|skraju)|u (stóp|podstaw|boku|progu)|z (powodu|okazji)|ze strony|za pomocą|przy pomocy|pod (wpływem|koniec|względem))$/;
   const KEEPS = /^(telewizja|internet|radio|szafa|szafka|lodówka|praca|szkoła|kuchnia|łazienka|stół|torba|torebka|plecak|kieszeń|piwnica|targ|sklep|lotnisko|dworzec|ogród|las|samochód|pociąg|tramwaj|autobus|taksówka|szuflada|koszyk|pudełko|walizka|garaż|strych|piekarnik|talerz|miska|dywan|tydzień|weekend|głowa)$|^\p{Lu}/u;
   const AND = /^(i|oraz|lub|albo|ani|czy)$/, HIM = /^(on|ona|ono|oni|one)$/;
 
@@ -511,6 +513,7 @@
       const past = whose ? N : N && prev.readings[0].pos === 'adj' && prev.readings[0].word !== 'ten' && !isDoing(prev.readings[0]) && prev.readings.some(a => a.pos === 'adj' && (a.slot || a.key) === `${slotFor(N.readings[0])}.${caseIn(N.readings[0])}`)
         && !(genderOf(N.readings[0]) === 'm3' && caseIn(N.readings[0]) === 'ACC' && /ego$/.test(PL.norm(prev.t))) ? N : prev;      // w życiu kulturalnym społeczeństwa
       const ofNoun = past && past.noun && !denied && caseIn(past.readings[0]) !== 'DAT';
+      const asOne = !!prev && !!words[i - 2] && AS_ONE.test(`${PL.norm(words[i - 2].t)} ${PL.norm(prev.t)}`);
       // czytam książkę znanego pisarza, numer mojego starszego brata: the verb has its object, so this is whose
       let owned = false;
       if (!gov && object === 'ACC' && x.readings.some(y => /ACC$/.test(y.slot || y.key || '') && x.readings.some(z => z.word === y.word && (z.slot || z.key) === (y.slot || y.key).replace('ACC', 'GEN')))) {
@@ -556,6 +559,7 @@
             else if (c === 'NOM' && !subject) s += 0.85;
             else if (c === 'GEN' && !prev) s -= 0.8;
             if (r.pos === 'adj' && cell === 'm.ACC' && /ego$/.test(k)) s -= 0.6;     // only before a living noun
+            if (asOne && c === 'GEN' && !HIM.test(r.word || '')) s += 4;
             if (ofNoun && c === 'GEN' && (past === prev || r.pos === 'noun') && !/^(ja|ty|my|wy)$/.test(r.word || '')) s += 1.6;      // ta myśl mnie przeraziła
             if (ofNoun && object && c === 'ACC' && r.pos === 'noun' && !howLong(r, nextUp) && caseIn(prev.readings[0]) === 'ACC' && x.readings.some(y => y.word === r.word && caseIn(y) === 'GEN')) s -= 1;      // zrozumieli humor autora
             if (owned && c === 'ACC') s -= 1.5;

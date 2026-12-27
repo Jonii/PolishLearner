@@ -571,10 +571,11 @@ const PL = (() => {
     // registries (read by compile.js and the UI)
     MODULES: modules, MODULE: moduleById, GROUPS: groups, GROUP: groupById,
     RULES: rules, RULE_LIST: ruleList, LEX: lex, PATTERNS: patterns,
-    RAW_ITEMS: rawItems, NESTS: nests, SIDE_NESTS: sideNests, PHRASES: phrases, SCENES: [], AFFIX: affix, WARNINGS: warnings,
+    RAW_ITEMS: rawItems, NESTS: nests, SIDE_NESTS: sideNests, SHELVES: [], PHRASES: phrases, SCENES: [], AFFIX: affix, WARNINGS: warnings,
     warn, pendingDerived, resolveDerived,
     // registration API (used by data/*.js)
     module, groups: groupList, rules: ruleSet, reasons, finnish, noun, pronoun, adj, verb, pattern, items, nest,
+    shelves: list => { PL.SHELVES.push(...list.map(([t, ids]) => ({ t, ids: ids.split(' ') }))); },
     phrases: phraseList, scenes: list => { PL.SCENES.push(...list); }, affixes,
     // helpers
     norm, unnumbered, lexOf, menOf, asThings, stripDiacritics, hash, esc, md, formLabel, goesWith, formSense, adjForms, virile, follows, formsAt, verbForms, impersonal, graded,

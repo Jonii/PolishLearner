@@ -355,17 +355,22 @@ abbr { text-decoration: none; }
 .up-link { margin-bottom: 18px; color: var(--soft); }
 .up-link a::before { content: '←'; margin-right: 7px; }
 /* Wider than the page: sixteen columns need the room. */
-.matrix, .dock { --w: min(100vw - 40px, 1720px); width: var(--w); margin-left: calc(50% - var(--w) / 2); }
+.matrix, .dock, .shelves { --w: min(100vw - 40px, 1720px); width: var(--w); margin-left: calc(50% - var(--w) / 2); }
 .matrix { margin-top: 26px; }
 .matrix table { width: 100%; table-layout: fixed; }
-.matrix thead th { position: sticky; top: 0; z-index: 2; padding: 10px 6px 8px; background: var(--glaze); border-bottom: 2px solid var(--cobalt); vertical-align: bottom; }
-.matrix thead td { width: 128px; border-bottom: 2px solid var(--cobalt); }
+/* The line under the head is a shadow: a border would stay behind when the head sticks. */
+.matrix thead th, .matrix thead td { position: sticky; top: 0; z-index: 2; background: var(--glaze); box-shadow: inset 0 -2px var(--cobalt); }
+.matrix thead th { padding: 10px 6px 10px; vertical-align: bottom; }
+.matrix thead td { width: 128px; }
 .matrix thead a { display: block; color: var(--cobalt); text-decoration: none; }
 .matrix thead .stamp { width: 32px; height: 32px; margin-bottom: 4px; }
 .matrix thead b { display: block; font: 600 19px/1.2 var(--polish); }
 .matrix thead span { display: block; color: var(--soft); font-size: 12.5px; line-height: 1.2; }
 .matrix tbody tr { border-bottom: 1px solid var(--line); }
 .matrix tbody th { padding: 7px 10px 7px 0; vertical-align: top; }
+.matrix .shelf { scroll-margin-top: 118px; border-bottom-color: var(--ink); }
+.matrix .shelf th { padding: 34px 0 8px; font: 600 21px/1.3 var(--polish); }
+.shelves { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 30px; margin-bottom: 0; }
 .matrix tbody th a { text-decoration: none; }
 .matrix tbody th b { display: block; font: 600 18px/1.2 var(--polish); }
 .matrix tbody th span { display: block; color: var(--soft); font-size: 13px; line-height: 1.2; }

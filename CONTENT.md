@@ -143,12 +143,14 @@ ex n gl` are described at the top of `families.js`. Besides those:
 | `like` | a clue under the gap where there is no Polish word to start from |
 | `alt` | more right answers to “build it” |
 | `fi` | the Finnish word it shares |
-| `pos`, `g` | `n v adj adv` where the rule does not say; the gender of a noun (`m1` for a person) |
+| `pos`, `g` | `n v adj adv` where the rule does not say (without `ADJ:` or `PART:` an adjective would count as a noun); the gender of a noun (`m1` for a person) |
 | `nobuild`, `nodecode`, `noroot` | leave this kind of card out |
 
 Good to know:
 
 - **A word without a rule gets no cards.** It stands in the table and has a page, that is all.
+- A family with a `cue` is a row of the table. Put its id on one of the shelves at the top of `families.js`
+  (`PL.shelves`): they are the groups of rows.
 - Words that mean nearly the same need the **very same gloss**; otherwise one is offered as a
   wrong answer for the other.
 - The clue for a gap is the plainest word the member is built from. Look at the cards
@@ -233,7 +235,8 @@ homonyms or variants is meant. Each has a comment.
   before and after (CLAUDE.md).
 - **`idioms.js`**: expressions that mean more than their words. An entry with a literal meaning,
   `['in no time at all', 'in the blinking of an eye']`, also becomes a card.
-- **`little.js`**: small words, frozen expressions, abbreviations.
+- **`little.js`**: small words, frozen expressions, abbreviations, and the few adjectives that stand only after
+  the verb (`PL.afterVerb`: *gotów, zdrów, pewien*).
 
 ## Before new content goes in
 

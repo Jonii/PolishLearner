@@ -22,6 +22,17 @@
      gl   what each piece means, when the family’s glosses don’t fit
    ═══════════════════════════════════════════════════════════════ */
 
+// The rows of the table, by what their verbs are about. Every family with a `cue`, in whatever file, stands in one of these.
+PL.shelves([
+  ['Getting about', 'isc jechac biec leciec plyn skoczyc stapic pedzic gonic ruszyc mknac pasc wrocic siasc stac'],
+  ['Carrying, putting, giving', 'niesc wiezc wod slac dac brac jac trzymac klad stawic sadzic rzucic kup darzyc'],
+  ['Pulling, pouring, turning', 'ciag sunac przec lac sypac krecic winac chylic klonic slonic'],
+  ['Working with the hands', 'rob bic razic ciac kroic lamac rwac trzec myc kleic piac wiazac laczyc dzielic czepic tknac kryc chowac'],
+  ['Speaking, writing, playing', 'mowic gadac kazac pisac czyt kreslic swiadczyc grozic dzwon smiech grac'],
+  ['Seeing, feeling, knowing', 'glad jrzec baczyc strzec sluch czuc mysl sad wierzyc znac znaczyc pomniec ucz liczyc mierzyc wazyc'],
+  ['Living and becoming', 'zyc spac jesc pic rodzic czekac wyknac czyn tworzyc stanowic mienic prawic czac konac niknac'],
+]);
+
 PL.nest({
   id: 'isc', root: 'iść · chodzić', gloss: 'go on foot', cue: 'iść',
   roots: { 'sam': 'self', 'iść': 'go', 'jść': 'go', 'jś': 'go', 'chodz': 'go', 'chód': 'a going', 'chod': 'go' },

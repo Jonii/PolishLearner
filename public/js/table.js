@@ -30,15 +30,15 @@ const Table = (() => {
     return r ? r[1] : PL.stampOf(first, m.rules[0]);
   }
 
-  // One row per verb family, in the order of the data: { nest, base, cells: { prze: [members] } }
+  // One row per verb family, shelf by shelf: { nest, shelf, cells: { prze: [members] } }
   let rows = null;
   function grid() {
     if (rows) return rows;
-    rows = PL.NESTS.filter(n => n.cue).map(nest => {
-      const cells = {};
+    rows = PL.SHELVES.flatMap(shelf => shelf.ids.map(id => {
+      const nest = PL.NEST[id], cells = {};
       nest.members.forEach(m => { const k = columnOf(m); if (k && Stamps.has(k)) (cells[k] = cells[k] || []).push(m); });
-      return { nest, cells };
-    });
+      return { nest, shelf, cells };
+    }));
     return rows;
   }
 
@@ -61,22 +61,28 @@ const Table = (() => {
       <div class="phone-only">
         <h2>By prefix</h2>
         <ul class="stamp-list">${Stamps.ORDER.map(k => `<li><a href="#table/${k}">${Stamps.svg(k)}<b class="pfx pl" lang="pl">${PL.PREFIX_FAMILY[k][0]}-</b><span>${Stamps.SENSE[k]}</span></a></li>`).join('')}</ul>
-        <h2>By verb</h2>${chips(all.map(r => r.nest))}
+        <h2>By verb</h2>${PL.SHELVES.map(s => `<h3>${esc(s.t)}</h3>${chips(s.ids.map(id => PL.NEST[id]))}`).join('')}
       </div>
+      <p class="wide-only shelves">${PL.SHELVES.map((s, i) => `<a href="#table" data-shelf="${i}">${esc(s.t)}</a>`).join(' ')}</p>
       <div class="matrix"><table>
         <thead><tr><td></td>${Stamps.ORDER.map(k => `<th scope="col"><a href="#table/${k}">${Stamps.svg(k)}<b class="pfx" lang="pl">${PL.PREFIX_FAMILY[k][0]}-</b><span>${Stamps.SENSE[k]}</span></a></th>`).join('')}</tr></thead>
-        <tbody>${all.map(({ nest, cells }) => `<tr><th scope="row"><a href="#table/${nest.id}"><b lang="pl">${esc(UI.cite(nest.cue))}</b><span>${esc(nest.gloss)}</span></a></th>
-          ${Stamps.ORDER.map(k => `<td>${(cells[k] || []).map(m => `<button type="button" tabindex="-1" data-m="${nest.id}|${m.i}">${UI.drifted(short(m), m)}</button>`).join('')}</td>`).join('')}</tr>`).join('')}</tbody>
+        ${PL.SHELVES.map(s => `<tbody><tr class="shelf"><th scope="rowgroup" colspan="${Stamps.ORDER.length + 1}">${esc(s.t)}</th></tr>
+          ${all.filter(r => r.shelf === s).map(({ nest, cells }) => `<tr><th scope="row"><a href="#table/${nest.id}"><b lang="pl">${esc(UI.cite(nest.cue))}</b><span>${esc(nest.gloss)}</span></a></th>
+          ${Stamps.ORDER.map(k => `<td>${(cells[k] || []).map(m => `<button type="button" tabindex="-1" data-m="${nest.id}|${m.i}">${UI.drifted(short(m), m)}</button>`).join('')}</td>`).join('')}</tr>`).join('')}</tbody>`).join('')}
       </table></div>
       <div class="dock" id="dock" aria-live="polite"><p class="soft">Point at a square to see its word.</p></div>
       <h2>Families that start from a noun or an adjective</h2>${chips(roots)}
       <h2>Words made the same way</h2>${chips(kinds)}`;
+    el.querySelectorAll('[data-shelf]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      el.querySelectorAll('.matrix .shelf')[+a.dataset.shelf].scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }));
     wireMatrix(el.querySelector('.matrix'));
   }
 
   // Pointing, tabbing and arrow keys all pick a square; the word appears below the table.
   function wireMatrix(box) {
-    const all = [...box.querySelectorAll('button')];
+    const all = [...box.querySelectorAll('button')], lines = [...box.querySelectorAll('tbody tr:not(.shelf)')];
     let here = null;
     const pick = b => {
       if (!b || b === here) return;
@@ -97,7 +103,7 @@ const Table = (() => {
       e.preventDefault();
       let td = here.closest('td'), next = null;
       while (td && !next) {
-        const tr = step[1] ? td.parentElement[step[1] > 0 ? 'nextElementSibling' : 'previousElementSibling'] : td.parentElement;
+        const tr = lines[lines.indexOf(td.parentElement) + step[1]];
         td = step[1] ? tr && tr.cells[td.cellIndex] : td[step[0] > 0 ? 'nextElementSibling' : 'previousElementSibling'];
         next = td && td.querySelector('button');
       }

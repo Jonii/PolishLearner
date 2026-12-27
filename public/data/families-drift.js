@@ -354,7 +354,7 @@ PL.nest({
     ['rozwój', 'roz-|wój', 'development, growth', 'NOM:zero', 'rozwijać', { lit: 'an unwrapping',
       ex: [['Sen jest ważny dla {rozwoju} dziecka.', 'Sleep is important for a child’s development.']],
       n: 'Made in the 19th century after French *développement*.' }],
-    ['zawinąć', 'za-|wi|-nąć', 'to wrap up; to roll up (one’s sleeves)', 'PFX:za', 'winąć', { p: 'over', s: 'wrap up', ipf: 'zawijać',
+    ['zawinąć', 'za-|wi|-nąć', 'to wrap up; to roll up (one’s sleeves); to put in (at a port)', 'PFX:za', 'winąć', { p: 'over', s: 'wrap up', ipf: 'zawijać',
       ex: [['Czy może mi to pani {zawinąć|owinąć}?', 'Could you wrap this up for me? (to a shop assistant, a woman)']] }],
     ['zawiły', 'za-|wi|-ły', 'intricate, convoluted', 'PART:ly', 'zawić', { p: '(faded)', fm: 'to twist up (out of use)', lit: 'twisted up',
       ex: [['To dość {zawiła} historia.', 'It’s a rather convoluted story.']] }],

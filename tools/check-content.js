@@ -28,6 +28,13 @@ const warn = msg => warnings.push(msg);
 
 /* ── Extra checks ── */
 
+// Every verb family has its row in the table.
+{
+  const placed = PL.SHELVES.flatMap(s => [...s.ids]), rows = PL.NESTS.filter(n => n.cue).map(n => n.id);
+  rows.filter(id => placed.filter(x => x === id).length !== 1).forEach(id => warn(`nest ${id}: has to stand on one shelf of the table, once (PL.shelves in data/families.js)`));
+  placed.filter(id => !rows.includes(id)).forEach(id => warn(`shelves: there is no family "${id}" with a cue`));
+}
+
 // A family word whose table is that of an adjective must not count as a noun: it would be offered as a wrong answer for one.
 PL.NESTS.forEach(nest => nest.members.forEach(m => {
   const L = m.pos === 'n' && PL.lexOf(m.w);

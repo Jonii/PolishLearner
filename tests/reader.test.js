@@ -358,6 +358,11 @@ test('a night on which something happens stands in the genitive', () => same([
   ['Tej nocy nie zmrużyłam oka.', 'nocy=noc GEN'], ['Zeszłej niedzieli lało od rana.', 'niedzieli=niedziela GEN'], ['Zapobiegli tej tragedii.', 'tragedii=tragedia DAT'],
 ]));
 
+test('w ciągu, w kierunku, z powodu do the work of one preposition, and the genitive follows', () => same([
+  ['Skończymy w ciągu trzech dni.', 'trzech=trzy GEN'], ['Pobiegła w kierunku drzwi.', 'drzwi=drzwi GEN'], ['To mój wujek ze strony mamy.', 'mamy=mama GEN'],
+  ['Spóźniłem się z powodu jego brata.', 'jego=jego little', 'brata=brat GEN'], ['Mieszka tu w pobliżu jakiś lekarz?', 'lekarz=lekarz NOM'],
+]));
+
 test('okazały is grand, okazała się turned out', () => same([
   ['Ta droga okazała się krótsza.', 'okazała=okazać past.3sg.f'], ['Ratusz to okazały budynek.', 'okazały=okazały NOM'], ['To nasz stały klient.', 'stały=stały NOM'], ['Tom to stały klient.', 'stały=stały NOM', 'klient=klient NOM'],
 ]));
