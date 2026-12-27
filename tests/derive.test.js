@@ -64,6 +64,36 @@ test('-alny goes with the verb: what one can do, or cannot', () => {
   assert.equal(m('nieściągalne'), 'that one cannot pull off');
 });
 
+// These are known words. PL.derive() does not notice that, so they can be asked for as if they were not.
+const base = w => { const x = PL.derive(w)[0]; return x ? x.from : ''; };
+
+test('the end of a stem may change, but only the way Polish changes it', () => {
+  Object.entries({
+    słoniowy: 'słoń', kostny: 'kość', dworcowy: 'dworzec', wiosenny: 'wiosna', kucharka: 'kucharz', maseczka: 'maska', paniczny: 'panika', radośnie: 'radosny', głośnie: 'głośny',
+  }).forEach(([w, from]) => assert.equal(base(w), from, w));
+  // What only sounds a little like it is no base: komin, grant, kura, lato, Słowianin …
+  Object.entries({
+    komiczny: /^komin/, granitowy: /^gran[ti]/, kuracja: /^kura/, latarnia: /^latar/, słowik: /^Słow/, terma: /^termin/, kosztny: /^kost/,
+  }).forEach(([w, not]) => assert.doesNotMatch(base(w).replace(/^(granit|komik|kurować)$/, ''), not, w));
+});
+
+test('a suffix goes with the words it goes with, and better no guess than a far-fetched one', () => {
+  ['bliski', 'afgański', 'desperacki'].forEach(w => assert.ok(!PL.derive(w).some(x => /^(ek|ka)$/.test(x.suffix)), `${w} is no *${w.slice(0, -2)}ek`));
+  assert.ok(!PL.derive('autokar').some(x => x.front === 'auto'));
+  assert.ok(!PL.derive('geologiczny').some(x => x.front === 'geo'));
+  assert.ok(!PL.derive('popieprzony').some(x => x.front === 'po'), 'it comes from popieprzyć');
+  ['pajęczyna', 'domator', 'godny', 'nadmierny'].forEach(w => PL.derive(w).forEach(x => assert.ok(x.cost < 0.4, `${w} ← ${x.from}`)));
+});
+
+test('what it says is English', () => {
+  const m = w => PL.madeOf(w)[0].m;
+  assert.equal(m('albumowy'), 'of an album');
+  assert.equal(m('uniformowy'), 'of a uniform');
+  assert.equal(m('godzinowy'), 'of an hour');
+  assert.equal(m('rozrywalnie'), 'in a way that one can tear apart');
+  assert.equal(m('zegarkowo'), 'in the way of a watch');
+});
+
 test('it stays a guess, however often it is met, and does not depend on what was read before', () => {
   const twice = [1, 2].map(() => first('Rozmawialiśmy z frytkarzem.', 'frytkarzem'));
   twice.forEach(r => { assert.equal(r.sure, false); assert.equal(r.word, 'frytkarz'); assert.equal(r.key, 'sg.INS'); });

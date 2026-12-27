@@ -339,6 +339,13 @@
   const add = (map, k, v) => (map[k] = map[k] || []).push(v);
   const first = s => PL.stripDiacritics(s.slice(0, 3).toLowerCase());
 
+  // How much of a word is gone from its stem, besides the last vowel: 0 in książk(a), 1 in książ(ka).
+  const lost = (w, kind, s) => {
+    const whole = kind === 'noun' ? w.replace(/[aoeęyi]$/, '').replace(/i$/, '') : kind === 'adj' ? w.replace(/[yi]$/, '') : s;
+    return Math.max(0, whole.length - s.length);
+  };
+  const NO_SUFFIX = /^\p{Ll}.*[^a]in$/u;      // komin, termin: the -in is not that of Litwin
+
   function learn() {
     if (ENDS) return;
     ENDS = {}; MODEL = {}; FROM = {}; HEADS = {};
@@ -365,7 +372,7 @@
       if (w.length < 3 || / /.test(w) || seen.has(w)) return;
       seen.add(w);
       const kind = C.kindOf(w);
-      C.stems(w).forEach(s => { if (s.length > 1) add(HEADS, first(s), { s: s.toLowerCase(), w, kind, at }); });
+      C.stems(w).forEach(s => { if (s.length > 1 && !(kind === 'noun' && NO_SUFFIX.test(w) && w === s + w.slice(-2))) add(HEADS, first(s), { s: s.toLowerCase(), w, kind, at, short: lost(w, kind, s) }); });
     };
     Object.values(PL.LEX).forEach(L => { if (!L.hidden && !L.row && !L.compOf && !L.num && /^(noun|verb|adj)$/.test(L.pos)) known(bare(L.lemma), 0); });
     Object.keys(PL.MEMBER).forEach(w => known(bare(w), 0));
@@ -392,7 +399,11 @@
   // The known words whose stem sounds like this root. Only its end may sound different: the last vowel and what follows it.
   const near = new Map();
   const LIMIT = n => (n < 3 ? 0 : n === 3 ? 0.1 : n === 4 ? 0.35 : 0.5);
-  const body = s => /^(.*?)[aeiouyąęó]*[^aeiouyąęó]*$/.exec(s)[1];
+  // Sen, but snu: only an e can come and go like that, in verbs an o as well (zbierać → zbiór). So granit is no kind of grant.
+  // (The i at the end of słoni|owy is only a sign, and mechan|izm goes with mechanik|a.)
+  const vowels = s => sounds(s.replace(/i$/, '')).filter(x => /^[aeiouyąęó]$/.test(x)).join('');
+  const comesAndGoes = (x, y, kind) => [y, y.replace(/[iy]k$/, '')].some(z => { const [a, b] = [vowels(x), vowels(z)].sort((p, q) => p.length - q.length); return a.length === b.length || (kind === 'verb' ? /[eoóęąi]/ : /e/).test(b.slice(-2)); });
+  const body = s => /^(.*?)[aeiouyąęó]*[^aeiouyąęó]*$/.exec(s.replace(/([^aeiouyąęó])i$/, '$1'))[1];      // słoni(owy) is słoń
   function bases(root) {
     if (near.has(root)) return near.get(root);
     const out = [], most = LIMIT(root.length), heard = sounds(root), head = body(root);
@@ -401,43 +412,92 @@
     [...firsts].flatMap(f => HEADS[f] || []).forEach(h => {
       if (Math.abs(h.s.length - root.length) > 2) return;
       const c = h.s === root ? 0 : !h.s.startsWith(head) ? Infinity : apart(heard, h.x || (h.x = sounds(h.s)), most);
-      if (c <= most) out.push({ w: h.w, kind: h.kind, at: h.at, c });
+      if (c <= most && (!c || comesAndGoes(root, h.s, h.kind))) out.push({ w: h.w, kind: h.kind, at: h.at, c, s: h.s, short: h.short });
     });
     near.set(root, out);
     return out;
   }
 
+  /* Which words a suffix really goes with. Without this, half of what sounds alike would do: granit|owy from granica,
+     słow|ik from Słowianin, kur|acja from kura. */
+
+  // The old suffixes stand behind a whole stem: książk|owy, never *książ|owy. (Kapital|izm and polit|yka may lose their own.)
+  const WHOLE = new Set(`owy ny ować owiec ówka ownik owisko nik nica arz iarz ka ko ek ik yk uszek uszka uszko aszek ak iak acz isko
+    any aty asty isty ysty liwy niczy ski cki ański eński iński yński stwo ctwo ostwo ina yna elny`.split(/\s+/));
+  // Słowianin → słowiański, zwycięzca → zwycięstwo, staruszek → staruszka, ambicja → ambitny, maska → maseczka
+  const LOSES = [[/anin$/, /ski$/], [/ca$/, /two$/], [/ek$/, /^ka$/], [/cja$/, /^(ny|cki)$/], [/(ka|ko|ek)$/, /^ecz(ka|ko|ek)$/]];
+  const cutShort = (s, b) => b.short && (b.kind === 'noun' ? (WHOLE.has(s) || /[^iy]ka$|ek$|ko$/.test(b.w)) && !LOSES.some(([w, x]) => w.test(b.w) && x.test(s)) : b.kind === 'adj' && (/^(i?ec|ski|cki)$/.test(s) || /ki$/.test(b.w) && /^(ka|ko|ek)$/.test(s)));
+
+  // How the last consonant of the base may look before them. Posada never gives *posadz|ka, nor burza *bur|ka.
+  const TURNS = {};
+  [
+    ['owy ować owiec ówka ownik owisko ak acz', ''],
+    ['ka ko ek eczka eczko eczek uszka uszko uszek aszek', 'k:cz c:cz g:ż dz:ż h:ż ch:sz ń:n ć:t ś:s ź:z dź:d', 'c:t dz:d rz:r s:sz z:ż'],
+    ['ik yk', 'ł:l t:c d:dz r:rz k:cz ń:n ć:c ś:s ź:z dź:dz'],
+    ['ny nik nica', 'k:cz g:ż ch:sz h:ż c:cz dz:ż ł:l ń:n ć:t ć:s ś:s ź:z dź:d s:ś z:ź rz:r c:t', 'c:t dz:d'],
+  ].forEach(([list, noun, verb]) => list.split(' ').forEach(s => { TURNS[s] = { any: noun.split(' '), verb: `${noun.replace('dz:ż', '')} ${verb || ''}`.split(' ') }; }));
+  const WRITTEN = { ci: 'ć', si: 'ś', zi: 'ź', ni: 'ń', dzi: 'dź' };      // koni(owaty): that n is a ń
+  const lastOf = s => { const soft = /(dzi|[cszn]i)$/.exec(s); return soft ? WRITTEN[soft[1]] : sounds(s.replace(/i$/, '')).pop(); };
+  const bones = s => sounds(s).filter(x => !/^[aeiouyąęó]$/.test(x));
+  function turns(s, root, b) {
+    const T = TURNS[s], to = lastOf(root), from = lastOf(b.s), way = `${from}:${to}`;
+    // Only the last consonant changes, and those that lean on it (kość → kostny); koszt keeps its sz.
+    // (In dworzec → dworcowy the vowel between them has gone.)
+    if (to === from) { const x = bones(root), y = bones(b.s); return x.length !== y.length ? !T : x.slice(0, -1).every((c, i) => c === y[i] || /^(rrz|rzr|nń|ńn)$/.test(c + y[i])); }
+    return !T || T[b.kind === 'verb' ? 'verb' : 'any'].includes(way) && (way !== 'c:t' || b.kind === 'verb' || /cja$/.test(b.w)) || way === 'rz:r' && /[ae]rz$/.test(b.w);      // kucharz → kucharka
+  }
+
   // Little ones keep their gender: baran → baranek, broda → bródka, pióro → piórko.
   const genderOf = w => { const L = PL.LEX[w], r = L ? null : PL.rowOf(w), m = member(w); return L ? L.g : r ? r.sort : (m && m.g) || ''; };
-  // Which words a suffix really goes with: a test of the word { w, kind, sort } and its base { w, kind, c }; and what to add to the cost.
+  // And a test for some: of the word { w, kind, sort } and its base { w, kind, c }. It says what to add to the cost.
   const NEVER = () => 9;
   const men = g => g === 'm1', he = g => /^m/.test(g);
+  const owac = b => b.kind === 'verb' && /ować$/.test(b.w), named = b => /^\p{Lu}/u.test(b.w);
+  const only = (test, more) => (x, b) => (test(b, x) ? more || 0 : 9);
   // Only the smallest changes: g → ż, ó → o.
-  const close = (kind, more) => (x, b) => (b.kind === kind && b.c < 0.15 ? more || 0 : 9);
+  const close = (kind, more) => only(b => b.kind === kind && b.c < 0.15, more);
   const COUNTED = /(naście|dziesty|nasty|dziesiąt|dzieści|dziesty)$/;      // trzydziestka, never trzydziestek
-  const small = (x, b) => (COUNTED.test(b.w) ? 9 : b.kind !== 'noun' ? (b.c < 0.15 ? 0.2 : 9) : he(genderOf(b.w)) && (x.sort === genderOf(b.w) || (x.sort === 'm3' && !men(genderOf(b.w)))) && !harder(x, b) ? 0 : 9);
+  const small = (x, b) => (COUNTED.test(b.w) ? 9 : b.kind === 'adj' && /ny$/.test(b.w) && /nik$/.test(x.w) ? -0.3 : b.kind !== 'noun' ? (b.c < 0.15 ? 0.2 : 9) : he(genderOf(b.w)) && (x.sort === genderOf(b.w) || (x.sort === 'm3' && !men(genderOf(b.w)))) && !harder(x, b) ? 0 : 9);
   // górka, never gorzka: before these k turns into cz, but r stays r
   const harder = (x, b) => /rz.{1,5}$/.test(x.w) && !/rz/.test(b.w);
   // Warszawa → warszawianin, but not every word before -anin is a place.
-  const abroad = (x, b) => (/^\p{Lu}/u.test(b.w) || b.kind === 'noun' && /^(miasto|wieś|wyspa|góra|parafia|dom)$/.test(b.w) ? 0 : 9);
+  const abroad = only(b => named(b) || b.kind === 'noun' && /^(miasto|wieś|wyspa|góra|parafia|dom)$/.test(b.w));
   // zakopać → zakopywać, przeczytać → przeczytywać: from verbs in -ać, wherever they got their prefix
   const again = (x, b) => (b.kind === 'verb' && /[^aąeęoóuy]ać$/.test(b.w) && b.c < 0.45 && /[kgh].wać$/.test(x.w) === /iwać$/.test(x.w) ? -0.25 : 9);
   const perfective = w => ((PL.LEX[w] || PL.LEX[`${w} się`] || {}).asp || (PL.rowOf(w) || {}).sort) === 'pf';
+  // dyrekcja → dyrektor, regulować → regulator
+  const latin = (x, b) => (b.kind === 'verb' ? (owac(b) ? 0 : 9) : /[csz]ja$|kta$/.test(b.w) ? -0.1 : 9);
+  // politka → polityczny rather than kom(in) → komiczny
+  const greek = (x, b) => (b.kind !== 'noun' ? 0 : /(ia|[iy]ka|[iy]zm|[me]a)$/.test(b.w) ? -0.1 : /(k|ka|ko|ec)$/.test(b.w) ? 9 : b.w.length < 5 ? 0.2 : 0.1);
+  const ofWhom = (x, b) => (b.kind === 'verb' ? 9 : named(b) || men(genderOf(b.w)) || b.kind === 'adj' ? 0 : 0.25);
   const CHECK = {
     n: {
-      ek: small, ik: small, yk: small, eczek: small, uszek: small, aszek: small,
+      ek: small, ik: small, yk: small, uszek: small, aszek: small,
       ka: (x, b) => (b.kind === 'noun' ? ((genderOf(b.w) === 'f' || men(genderOf(b.w))) && !harder(x, b) ? 0 : 9) : b.c < 0.15 ? (b.kind === 'verb' ? 0.2 : 0.25) : 9),
-      eczka: (x, b) => (genderOf(b.w) === 'f' ? 0 : 9), uszka: (x, b) => (genderOf(b.w) === 'f' ? 0 : 9), uszko: (x, b) => (genderOf(b.w) === 'n' ? 0 : 9), ko: (x, b) => (genderOf(b.w) === 'n' ? 0 : 9), eczko: (x, b) => (genderOf(b.w) === 'n' ? 0 : 9),
-      acja: (x, b) => (b.kind === 'verb' ? 0 : 0.4), cja: (x, b) => (b.kind === 'verb' ? 0 : 0.4),
+      ko: only(b => genderOf(b.w) === 'n'), uszka: only(b => genderOf(b.w) === 'f'), uszko: only(b => genderOf(b.w) === 'n'),
+      // maska → maseczka, kwiatek → kwiateczek: one little suffix behind another
+      eczka: only(b => /ka$/.test(b.w) && genderOf(b.w) === 'f'), eczko: only(b => /ko$/.test(b.w) && genderOf(b.w) === 'n'), eczek: only(b => /ek$/.test(b.w) && he(genderOf(b.w))),
+      acja: only(owac), cja: only(owac), ancja: only(owac), encja: only(owac), aż: only(owac), unek: only(b => b.kind === 'verb' && b.c === 0), or: latin, tor: latin, ator: latin,
       // znaw|ca, but jeźdź|ca is usually a form of jeździec
-      ca: (x, b) => (b.kind === 'verb' ? (/wca$/.test(x.w) ? 0 : 0.35) : 9), acz: (x, b) => (b.kind === 'verb' ? (b.c < 0.15 ? 0 : 9) : 0.4), er: (x, b) => (b.kind === 'verb' ? (/ować$/.test(b.w) ? 0 : 9) : 0.3), or: (x, b) => (b.kind === 'verb' ? 0 : 0.3), ant: (x, b) => (b.kind === 'verb' ? 0 : 0.3),
-      ota: close('adj'), anin: abroad, ianin: abroad, ura: (x, b) => (b.c < 0.15 ? 0 : 9), erz: (x, b) => (b.c < 0.15 ? 0.1 : 9),
-      ina: (x, b) => b.c * 2, yna: (x, b) => b.c * 2, iec: (x, b) => (x.sort === 'm3' || (b.kind === 'noun' && !/^\p{Lu}/u.test(b.w)) ? 9 : 0), ec: (x, b) => (x.sort === 'm3' ? 9 : 0), yka: (x, b) => (b.kind === 'adj' ? 0 : 9), ika: (x, b) => (b.kind === 'adj' ? 0 : 9), ta: NEVER,
-      ...Object.fromEntries('nie enie ienie cie nia owa la ia ja ywo iwo ż ba twa awa a i y o e iny yny iak ość:'.split(' ').map(s => [s, NEVER])),
+      ca: (x, b) => (b.kind === 'verb' ? (/wca$/.test(x.w) ? 0 : 0.35) : 9), acz: (x, b) => (b.kind === 'verb' ? (/[aiy]ć$/.test(b.w) && b.c < 0.15 ? 0 : 9) : 0.4),
+      ownik: (x, b) => (b.kind === 'noun' ? 0.2 : 0), izna: only(b => b.kind === 'adj'), yzna: only(b => b.kind === 'adj'),
+      er: (x, b) => (owac(b) ? 0 : b.kind === 'noun' && b.w === x.root && b.w.length > 3 ? 0.3 : 9),
+      ant: (x, b) => (owac(b) ? 0 : b.kind === 'noun' && (/[csz]ja$/.test(b.w) || b.w.length > 4) ? 0.2 : 9), ent: (x, b) => (owac(b) ? 0 : b.kind === 'noun' && /[csz]ja$/.test(b.w) ? 0.2 : 9),
+      ica: (x, b) => (b.kind !== 'verb' && b.c < 0.15 ? 0 : 9), tek: only(b => b.c === 0), ostwo: only(b => b.kind !== 'verb'),
+      ota: close('adj'), anin: abroad, ianin: abroad, ura: only(b => men(genderOf(b.w)) && b.c < 0.15),
+      nina: only(b => b.kind === 'verb' && b.c === 0),
+      // hrabina, wieprzowina, głębina
+      ina: (x, b) => (b.kind === 'adj' || /^m[12]$/.test(genderOf(b.w)) ? b.c * 2 : 9), yna: (x, b) => (b.kind === 'adj' || /^m[12]$/.test(genderOf(b.w)) ? b.c * 2 : 9),
+      iec: only((b, x) => x.sort !== 'm3' && (b.kind === 'noun' ? named(b) : b.kind === 'adj' || owac(b))), ec: only((b, x) => x.sort !== 'm3' && (b.kind === 'noun' ? named(b) : b.kind === 'adj' || owac(b))),
+      ak: (x, b) => (b.kind === 'adj' ? 0 : b.kind === 'verb' ? (/ać$/.test(b.w) && b.c < 0.05 ? 0 : 9) : b.s.length > 4 ? 0 : 9),
+      yka: only(b => b.kind === 'adj'), ika: only(b => b.kind === 'adj'),
+      ...Object.fromEntries('nie enie ienie cie nia owa la ia ja ywo iwo ż ba twa ta awa a i y o e iny yny iak erz ynka ość:'.split(' ').map(s => [s, NEVER])),
     },
     a: {
-      czy: (x, b) => (b.kind === 'noun' && /(k|ca?)$/.test(b.w) ? 0 : 9), aty: (x, b) => (b.kind === 'noun' && x.clear ? 0 : 9), ły: (x, b) => (b.kind === 'verb' && b.c < 0.15 && perfective(b.w) && x.w.length > 5 ? 0.1 : 9), ny: (x, b) => (b.kind === 'verb' ? 0.2 : 0),
-      any: (x, b) => (b.kind === 'noun' && /(i|l)any$/.test(x.w) ? 0 : 9), alny: (x, b) => (b.kind === 'noun' ? 0.15 : 0), awy: (x, b) => (b.kind === 'adj' ? 0 : 0.3),
+      owy: only(b => b.kind !== 'adj'), ny: (x, b) => (b.kind === 'noun' ? 0 : b.kind === 'verb' && b.c < 0.15 ? 0.2 : 9), iczny: greek, yczny: greek, ski: ofWhom, cki: ofWhom, ański: ofWhom, eński: ofWhom, iński: ofWhom, yński: ofWhom,
+      czy: only(b => b.kind === 'noun' && /(k|ca?)$/.test(b.w)), aty: only((b, x) => b.kind === 'noun' && x.clear), ły: only((b, x) => b.kind === 'verb' && b.c === 0 && /([^iy]ć|być|c)$/.test(b.w) && perfective(b.w) && x.w.length > 5, 0.1),
+      any: only((b, x) => b.kind === 'noun' && /(i|l)any$/.test(x.w)), alny: (x, b) => (b.kind === 'noun' ? (/ia$/.test(b.w) && !/i$/.test(x.root) ? 9 : 0.15) : owac(b) && !/(ow|jon)$/.test(x.root) ? 9 : 0), awy: (x, b) => (b.kind === 'adj' ? 0 : 0.3),
+      iwy: only(b => b.kind === 'verb'), ywny: only(b => b.kind !== 'noun' || /ja$/.test(b.w) || b.w.length > 4),
       ...Object.fromEntries('ki ni omy ony ty ęty y szy ejszy ący ający ujący'.split(' ').map(s => [s, NEVER])),      // a known verb’s participles are known
     },
     v: {
@@ -446,8 +506,10 @@
     },
   };
   const VERBS = ['ować', 'izować', 'yzować', 'ywać', 'iwać'];
-  const names = b => (/^\p{Lu}/u.test(b.w) ? 0.3 : 0);
+  // hitlerowiec, darwinizm; most other suffixes do not go with names
+  const names = (b, s) => (!named(b) ? 0 : /^(owy|owiec|izm|yzm|ista|ysta)$/.test(s) ? 0.3 : 9);
   const OF_PLACES = /^(ski|cki|ański|eński|yński|iński|anin|ianin|czyk|ijczyk|ejczyk|ańczyk|ak|ka|anka|owski)$/;
+  const CAPITAL = /^(ka|ak|czyk|ijczyk|ejczyk|ańczyk|i?ec)$/;      // Polka and Austriak have a capital letter, warszawianin has not
 
   // Written ci, si, zi, ni: which sound it is, and which consonants turn into it.
   const SOFT = { c: ['ć', /[tć]i?[aeouyąęó]?$/], s: ['ś', /[sś]i?[aeouyąęó]?$/], z: ['ź', /[zźd]i?[aeouyąęó]?$/], n: ['ń', /[nń]i?[aeouyąęó]?$/] };
@@ -465,17 +527,18 @@
         const roots = [root].concat(/^(cki|ctwo)$/.test(s) ? ['t', 'k', 'c'].map(c => root + c) : /^(ski|stwo)$/.test(s) ? ['z', 'ż', 'g', 'ch', 's', 'sz', 't'].map(c => root + c) : []);
         // -y, -a, -e could end anything: then the root has to be exactly right
         const clear = /(ego|emu|ych|ymi|ich|imi)$/.test(k), weak = k.length <= w.length && s.length < 3;
-        const x = { w, kind, sort, clear }, check = (CHECK[kind] || {})[s] || (() => 0);
+        const x = { w, kind, sort, clear, root }, check = (CHECK[kind] || {})[s] || (() => 0);
         // serek is rather a serek than some of many serki; przewidywalnie rather an adverb than a przewidywalnia
         const odd = (kind === 'n' && !/^m/.test(sort) && !/[aeiouyąęó]$/.test(k) ? 0.25 : 0) + (/^(al|ow)nia$/.test(s) && /nie?$/.test(k) ? (/e$/.test(k) ? 0.3 : 0.1) : 0);
         // koc|iarz: that c is a ć, so it comes from kot and not from koc
         const soft = /^i[aeouąęó]/.test(s) && SOFT[root.slice(-1)];
         roots.forEach((r, i) => bases(soft ? r.slice(0, -1) + soft[0] : r).forEach(b => {
           if (b.w.toLowerCase() === w || !kinds[b.kind]) return;
-          if (weak && b.c > 0.11) return;
+          if (weak && b.c > (s === 'ny' ? 0.31 : 0.11)) return;
+          if (cutShort(s, b) || !i && !turns(s, root, b)) return;
           // alkoholowy ← alkohol, not alkoholizm; kociarz ← kot, not kocię
           const far = Math.max(0, b.w.length - r.length - 1) * 0.03 + (b.kind === 'noun' && /ę$/.test(b.w) ? 0.15 : 0) + (soft && !soft[1].test(b.w) ? 0.1 : 0);
-          const cost = b.c + b.at + far + (i ? 0.1 : 0) + 0.3 * (1 - kinds[b.kind] / total) + (OF_PLACES.test(s) ? 0 : names(b)) + odd + check(x, b) - s.length * 0.02 - Math.min(0.2, Math.log(model.get(fit)) * 0.04);
+          const cost = b.c + b.at + far + (i ? 0.1 : 0) + 0.3 * (1 - kinds[b.kind] / total) + (OF_PLACES.test(s) ? 0 : names(b, s)) + odd + check(x, b) - s.length * 0.02 - Math.min(0.2, Math.log(model.get(fit)) * 0.04);
           if (cost < 0.6) found.push({ w, kind, sort, p: fit, suffix: s, from: b.w, cost });
         }));
       });
@@ -485,8 +548,8 @@
 
   // smutno ← smutny, wesoło ← wesoły, mądrze ← mądry: the adjectives an adverb could come from
   const adjectives = k => [
-    [/([kg])o$/, '$1i'], [/o$/, 'y'], [/rze$/, 'ry'], [/dzie$/, 'dy'], [/cie$/, 'ty'], [/le$/, 'ły'], [/ście$/, 'sty'], [/([nwbpmfsz])ie$/, '$1y'],
-  ].filter(([re]) => re.test(k) && !/(ow|aw|[aeiouyąęó]n)ie$/.test(k)).map(([re, y]) => k.replace(re, y));
+    [/([kg])o$/, '$1i'], [/o$/, 'y'], [/rze$/, 'ry'], [/dzie$/, 'dy'], [/cie$/, 'ty'], [/śle$/, 'sły'], [/le$/, 'ły'], [/ście$/, 'sty'], [/śnie$/, 'sny'], [/źnie$/, 'zny'], [/([nwbpmfsz])ie$/, '$1y'],
+  ].filter(([re]) => re.test(k) && !/(ow|aw|[aeiouyąęó]n)ie$/.test(k)).map(([re, y]) => k.replace(re, y)).filter(a => !/śły$/.test(a));      // radośnie ← radosny, głośnie ← głośny
   const COMPARED = [[/rzej$/, 'ry'], [/dziej$/, 'dy'], [/ciej$/, 'ty'], [/lej$/, 'ły'], [/([nwbpmfsz])iej$/, '$1y']];
   function byAdjective(k) {
     const more = COMPARED.filter(([re]) => re.test(k)).flatMap(([re, y]) => {
@@ -495,12 +558,13 @@
       return (PL.FORM_INDEX[a] || []).filter(({ lemma, key }) => key === 'm.NOM' && !PL.LEX[lemma].hidden).map(({ lemma }) => ({ w: k, kind: 'adv', from: lemma, more: true, most: /^naj/.test(k), cost: 0.05 }));
     });
     if (more.length) return more;
-    return adjectives(k).flatMap(a => {
+    const known = adjectives(k).flatMap(a => {
       PL.meet(a);
-      const known = (PL.FORM_INDEX[a] || []).filter(({ lemma, key }) => /^(m\.NOM|pa|pp)$/.test(key) && !PL.LEX[lemma].hidden);
-      if (known.length) return [{ w: k, kind: 'adv', from: known[0].key === 'm.NOM' ? known[0].lemma : a, cost: 0.02 }];
-      return bySuffix(a).filter(x => x.w === a && x.kind === 'a').map(x => ({ w: k, kind: 'adv', from: a, via: x, cost: x.cost + 0.05 }));
+      const f = (PL.FORM_INDEX[a] || []).find(({ lemma, key }) => /^(m\.NOM|pa|pp)$/.test(key) && !PL.LEX[lemma].hidden);
+      return f ? [{ w: k, kind: 'adv', from: f.key === 'm.NOM' ? f.lemma : a, cost: 0.02 }] : [];
     });
+    if (known.length || /(iwo|isko)$/.test(k)) return known;      // paliwo, lotnisko: things
+    return adjectives(k).flatMap(a => bySuffix(a).filter(x => x.w === a && x.kind === 'a').map(x => ({ w: k, kind: 'adv', from: a, via: x, cost: x.cost + 0.05 })));
   }
 
   const halves = rest => (rest.length < 3 ? [] : lemmas(rest).filter(x => (HALF[x.kind] || {})[x.w]).map(x => ({ ...x, p: x.ps.find(p => MODEL.used.get(p) > 5) || x.ps[0], cost: 0 })));
@@ -526,16 +590,21 @@
   }
 
   // nie|uczciwego, dwu|pokojowe, za|importować: something in front of a known word, or of one that can be derived
+  const FAR = new Set('anty super ultra hiper wice eks ekstra mini mikro makro mega auto tele foto wideo radio elektro euro eko bio geo neo post pseudo kontr inter multi para trans cyber psycho'.split(' '));
+  const AS_WELL = /^(nie|współ|samo|przeciw)$/;      // these stand before participles too. Popieprzony is no po + pieprzony: it comes from popieprzyć
   function byFront(k) {
     const found = [];
     FRONT.forEach(([f, g, kinds, rule]) => {
       if (!k.startsWith(f) || k.length < f.length + 3) return;
+      // geo|logiczny goes with geologia; autokary are no *auto|kary
+      if (FAR.has(f) && (/^(log[ie]|graf|metr|nom[ie]|skop|fon|gram|krat|gen[ie])/.test(k.slice(f.length)) || k.length < f.length + (/^(auto|para|inter|trans|kontr)$/.test(f) ? 5 : 3))) return;
       const rest = k.slice(f.length), extra = f === 'prze' || f === 'po' ? 0.3 : f.length < 4 && f !== 'nie' && f !== 'bez' && f !== 'dwu' ? 0.15 : 0;
       PL.meet(rest);
       const seen = new Set();
       (PL.FORM_INDEX[rest] || []).forEach(({ lemma, key }) => {
         const L = PL.LEX[lemma], part = (/^(pp|pa|vn)(?=\.|$)/.exec(key) || [null])[0], pos = part ? (part === 'vn' ? 'noun' : 'adj') : L.pos, base = part ? (L.forms[part] || [])[0] : lemma;
         if (!base || L.hidden || L.num || seen.has(base) || !kinds.includes(pos) || (pos === 'noun' && L.lemma !== rest && f.length < 4 && f !== 'nie') || PL.LEX[lemma].pattern === 'det' || /^\p{Lu}/u.test(base)) return;
+        if (part && !AS_WELL.test(f) || f === 'eks' && !men(genderOf(base)) && !/^(żona|dziewczyna|narzeczona)$/.test(base)) return;
         seen.add(base);
         found.push({ w: f + base, kind: 'front', front: f, says: g, rule, from: base, of: lemma, part, cost: extra - (f === 'współ' ? 0.1 : 0) + (f === 'nie' && pos === 'noun' && !part && !/ość$/.test(base) ? 0.2 : 0) });
       });
@@ -545,8 +614,8 @@
       if (seen.size) return;
       const adverb = byAdjective(rest).filter(x => !x.via && (PL.LITTLE[rest] || f === 'nie'))[0];
       if (adverb && kinds.includes('adv')) { found.push({ ...adverb, w: k, front: f, says: g, rule, cost: 0.03 }); return; }
-      if (f === 'prze' || f === 'po') return;
-      bySuffix(rest).filter(x => kinds.includes(POS[x.kind]) && !(f === 'nie' && x.kind === 'n' && !/(ość|stwo|ctwo)$/.test(x.suffix))).forEach(x => found.push({ ...x, w: f + x.w, front: f, says: g, rule: rule, via: x, cost: x.cost + extra + 0.1 }));
+      if (/^(prze|po|eks|pra)$/.test(f)) return;
+      bySuffix(rest).filter(x => kinds.includes(POS[x.kind]) && !(x.kind === 'n' && (f === 'nie' ? !/(ość|stwo|ctwo)$/.test(x.suffix) : rule === 'CMP:number' && /[ćc]$/.test(x.from)))).forEach(x => found.push({ ...x, w: f + x.w, front: f, says: g, rule: rule, via: x, cost: x.cost + extra + 0.1 }));
       if (kinds.includes('adv')) byAdjective(rest).filter(x => x.via).forEach(x => found.push({ ...x, w: k, front: f, says: g, rule, cost: x.cost + 0.1 }));
     });
     PL.PREFIX_SHAPES.filter(p => PL.stampOf(p) && k.startsWith(p) && k.length > p.length + 5).forEach(p => {
@@ -557,11 +626,12 @@
   }
 
   const cache = new Map();
+  const TOO_FAR = 0.4;      // from here on more guesses are wrong than right (measured on the words whose base is known: tools/guesses.js)
   function derive(form) {
     learn();
-    const k = PL.norm(form);
+    const k = PL.norm(form), small = /^\p{Ll}/u.test(form);
     if (!cache.has(k)) {
-      const all = [...byFront(k), ...byHalves(k), ...byAdjective(k), ...bySuffix(k)].sort((a, b) => a.cost - b.cost), seen = new Map();
+      const all = [...byFront(k), ...byHalves(k), ...byAdjective(k), ...bySuffix(k)].filter(x => x.cost < TOO_FAR).sort((a, b) => a.cost - b.cost), seen = new Map();
       cache.set(k, all.filter(x => {
         const id = `${x.w} ${x.kind}`, twin = seen.get(id);
         if (twin) { if (/m1|m3/.test(x.sort) && x.sort !== twin.sort && /^m/.test(twin.sort)) twin.both = true; return false; }      // ulicznik: a man or a thing
@@ -569,7 +639,7 @@
         return true;
       }));
     }
-    return cache.get(k);
+    return cache.get(k).filter(x => !(small && x.kind === 'n' && CAPITAL.test(x.suffix || '') && /^\p{Lu}/u.test(x.from)));
   }
 
   /* ── 3. What it must mean, and its table ── */
@@ -581,7 +651,9 @@
     const f = (PL.FORM_INDEX[PL.norm(w)] || []).find(x => /^p[ap]$/.test(x.key)), g = f && PL.gloss1(PL.glossOf(f.lemma));
     return g ? (f.key === 'pa' ? ing : done)(g) : '';
   };
-  const an = g => (/^[aeiou]/i.test(g) ? `an ${g}` : `a ${g}`);
+  // an album, a uniform, an hour, the Bible
+  const an = g => (/^(an?|the|one’s|some) /.test(g) ? g : /^([aio]|e(?!u)|u(?!ni|s[aeu]|ti|r[aeio])|hour|heir|honest)/i.test(g) ? `an ${g}` : `a ${g}`);
+  const noArticle = g => g.replace(/^(an?|the) /, '');
   const head = (g, change) => g.replace(/^\S+/, change);
   // look after → looking after, sit → sitting; looks after, carries
   const ing = g => head(g, w => (w === 'be' ? 'being' : /ie$/.test(w) ? w.replace(/ie$/, 'ying') : /[^eoy]e$/.test(w) ? w.replace(/e$/, 'ing') : /^[^aeiou]*[aeiou][bdgklmnprt]$/.test(w) ? `${w}${w.slice(-1)}ing` : `${w}ing`));
@@ -600,10 +672,12 @@
   const able = g => (/ /.test(g) ? `that one can ${g}` : `${/^[^aeiou]*[aeiou][bdgklmnprt]$/.test(g) ? g + g.slice(-1) : /[^aeiou]y$/.test(g) ? g.replace(/y$/, 'i') : g.replace(/([^cge])e$/, '$1')}able`);
   // of a teacher, of a street, but of wood, of trousers, of happiness. (In compounds there is no such trouble: chip person, tea place.)
   const MASS = /^(water|air|fire|earth|sand|clay|mud|dust|smoke|gas|steam|ice|snow|rain|fog|wind|weather|wood|timber|stone|rock|metal|iron|steel|gold|silver|copper|bronze|tin|lead|glass|paper|cardboard|plastic|rubber|leather|wool|cotton|linen|silk|cloth|fur|straw|hay|grass|moss|food|bread|meat|beef|pork|fish|cheese|butter|cream|milk|yoghurt|honey|jam|sugar|salt|pepper|spice|flour|rice|pasta|fruit|corn|wheat|rye|barley|garlic|cabbage|tea|coffee|cocoa|chocolate|juice|wine|beer|vodka|alcohol|oil|petrol|fuel|coal|soap|blood|skin|hair|sweat|money|cash|gingerbread|ham|bacon|poultry|dough|vinegar|mustard|time|work|music|art|literature|history|science|knowledge|information|news|advice|education|law|trade|business|industry|agriculture|transport|traffic|sport|football|tennis|chess|luck|health|help|love|hate|anger|fear|joy|grief|hope|faith|peace|war|death|life|sleep|youth|age|old age|power|electricity|light|darkness|heat|cold|space|nature|society|spring|summer|autumn|winter|noon|midnight|dinner|lunch|breakfast|supper|Christmas|Easter)$/;
-  const one = w => { const g = say(w); return MASS.test(g) || /^\p{Lu}/u.test(g) || /([^s]s|ness|ity|ism|ing|ship|hood|dom|ence|ance|ure|tion|sion)$/.test(g) && !/(station|nation|picture|creature|king|ring|thing|string|building|evening|morning|wedding|bus|circus)$/.test(g) ? g : an(g); };
+  const one = w => { const g = say(w).replace(/^a (?=pity$)/, ''); return MASS.test(g) || /^\p{Lu}/u.test(g) || /([^s]s|ness|ity|ism|ing|ship|hood|dom|ence|ance|ure|tion|sion)$/.test(g) && !/(station|nation|picture|creature|king|ring|thing|string|building|evening|morning|wedding|bus|circus)$/.test(g) ? g : an(g); };
 
+  // eleventh, twelfth, thirtieth: eleven, twelve, thirty
+  const counted = g => g.replace(/^twelfth$/, 'twelve').replace(/ieth$/, 'y').replace(/th$/, '');
   function nounSense({ suffix: s, sort, from, both }) {
-    const g = say(from), kind = mine().kindOf(from), man = sort === 'm1', is = list => list.split(' ').includes(s);
+    const g = noArticle(say(from)), kind = mine().kindOf(from), man = sort === 'm1', is = list => list.split(' ').includes(s);
     if (/(arnia|alnia|ownia|lnia)$/.test(s)) return kind === 'verb' ? `place for ${ing(g)}` : `${g} place`;
     if (kind === 'verb') {
       if (is('ek tek unek ka ik yk')) return `what comes of ${ing(g)}`;
@@ -611,7 +685,7 @@
       if (is('acja cja ja sja zja encja ancja ycja ura aż nina')) return ing(g);
       return `${both || is('arka iarka ica nica ownica') ? 'one who or thing that' : man ? 'one who' : 'thing that'} ${does(g)}`;
     }
-    if (COUNTED.test(from)) return `number ${g}, a group of ${g}`;
+    if (COUNTED.test(from)) return `number ${counted(g)}, a group of ${counted(g)}`;
     if (kind === 'adj') return is('ość ota stwo ctwo ostwo izna yzna') ? `being ${g}` : man ? `one who is ${g}` : `something ${g}`;
     if (/^\p{Lu}/u.test(from) && (man || sort === 'f')) return `one from ${from === 'Polska' ? 'Poland' : g}${man ? '' : ' (female)'}`;
     if (sort === 'f' && genderOf(from) === 'm1') return `${g} (female)`;
@@ -625,7 +699,7 @@
 
   function adjSense({ suffix: s, from }) {
     const g = say(from), kind = mine().kindOf(from), is = list => list.split(' ').includes(s);
-    if (kind === 'verb') return s === 'ły' ? `that has ${done(g)}` : is('liwy iwy ywy ywny awczy czy niczy') ? `given to ${ing(g)}` : able(g);
+    if (kind === 'verb') return s === 'ły' ? `that has ${done(g)}` : is('ny enny owny') ? `to do with ${ing(g)}` : is('liwy iwy ywy ywny awczy czy niczy') ? `given to ${ing(g)}` : able(g);
     if (kind === 'adj') return s === 'awy' ? `${g}-ish` : `rather ${g}`;
     return `${is('aty isty ysty asty ity owity') ? 'full of' : s === 'liwy' ? 'given to' : s === 'awy' ? 'rather like' : s === 'any' ? 'made of' : 'of'} ${s === 'any' ? g : one(from)}`;
   }
@@ -647,7 +721,8 @@
     if (t) return /N/.test(t) ? (n ? t.replace(/N/g, f === 'bez' || f === 'między' ? say(n) : one(n)) : `${t.replace(/ N.*/, '')}: ${g}`) : t.replace('A', g);
     return `${c.says.replace(/-$/, '')}-${n ? say(n) : g}`;
   }
-  const adverbSense = adj => { const g = say(adj); return `in ${/^(more|most|the) /.test(g) ? `a ${g}` : an(g)} way`; };
+  // without delay; in the way of a custom; in a way that one can tear apart; in a strict way
+  const adverbSense = adj => { const g = say(adj); return /^(with|without|before|after|between|under|above|beyond|outside|against|in|at) /.test(g) ? g : /^of /.test(g) ? `in the way ${g}` : /^(that|given to|full of|made of|to do with|like|rather like) /.test(g) ? `in a way ${g}` : `in ${/^(more|most) /.test(g) ? `a ${g}` : an(g)} way`; };
 
   // The table of a word with something in front is that of the word itself.
   function borrowed({ w, of, part, from }, m) {

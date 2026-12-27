@@ -28,6 +28,7 @@ node tools/check-content.js               what does not add up in the content. G
 node tools/cards.js GEN:negation          every card of a rule, a group (GEN) or a family (pisac), with wrong choices
 node tools/read.js "Nie mam czas."        how a text is read, word by word, and what the proofreader says; -v all readings
 node tools/measure.js                     how well the proofreader does; see the top of the file for --diff, --alarms, --gaps
+node tools/guesses.js                     how good the guesses about unknown words are; with words: what it says about them
 node tools/dictionary/cut.js --list       how the dictionary words are cut, the doubtful ones last
 node tools/grow.js                        rules by number of sentences; grows them with Claude (costs money; --print is free)
 node tools/trial.js --print DIR           the questions the site asks Claude, for trying them out
@@ -47,6 +48,7 @@ Commit only when the tests and the content check are green.
 | `words.tsv`, a family, a verb table, a word written by hand | run `build.py` again. It also gives the families' words their forms |
 | a word that is in `words.tsv` into a family word | delete its row, then build |
 | `analyze.js`, `sense.js`, `joints.js`, `governs.js`, `little.js`, `idioms.js` | compare with the version before on some thousand real sentences: `measure.js --diff`. A rule that cures one sentence usually moves ten others |
+| `derive.js` below the cutter | `tools/guesses.js` before and after. The cutter itself also cuts the dictionary: build it again and look at what moved |
 | `proof.js`, `typical.js`, `wording.js` | `measure.js` (no false alarm in `good.txt`) and `--alarms` before and after |
 | a rule's title or text | they stand above its first card: they must not contain the answer of any of its cards |
 | cards | read them with `cards.js`, and look at one in the browser |
