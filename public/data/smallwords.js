@@ -201,7 +201,7 @@ PL.phrases('SW:link', [
   ['poza tym', 'besides, apart from that', { lit: 'beyond that' }],
   ['w sumie', 'all in all; actually', { lit: 'in sum' }],
   ['w ogóle', 'at all; in general', { lit: 'in general', use: '*W ogóle nie wiem* = I have no idea at all.' }],
-  ['na przykład', 'for example', { lit: 'on (the) example' }],
+  ['na przykład', 'for example', { lit: 'for an example' }],
   ['tak naprawdę', 'actually, in fact; to tell the truth', { lit: 'so truly' }],
   ['mimo to', 'nevertheless', { lit: 'despite that' }],
 ]);

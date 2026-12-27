@@ -31,9 +31,9 @@ PL.nest({
     ['nieprzerwany', 'nie-|prze-|rw|-any', 'uninterrupted, continuous', 'ADJ:neg', 'przerwać', { gl: ['not', 'through', 'tear', '…-ed'] }],
     ['zerwać', 'ze-|rw|-ać', 'to tear off, pick; to break up (with: z); (się) to snap, come off; to jump up; to spring up (of a wind)', 'PFX:z', 'rwać', { p: 'off', s: 'break up', lit: 'tear off', ipf: 'zrywać',
       ex: [['{Zerwał} ze mną przez telefon!', 'He broke up with me over the phone!']] }],
-    ['zryw', 'z-|ryw', 'burst, spurt; uprising', 'NOM:zero', 'zrywać', {
+    ['zryw', 'z-|ryw', 'burst, spurt; uprising', 'NOM:zero', 'zrywać', { p: '(faded)',
       ex: [['On zawsze pracuje {zrywami}.', 'He always works in fits and starts.']] }],
-    ['oderwać', 'ode-|rw|-ać', 'to tear off, tear away; (się) to come off; to tear oneself away (from: od)', 'PFX:od', 'rwać', { p: 'off', s: 'tear away', ipf: 'odrywać',
+    ['oderwać', 'ode-|rw|-ać', 'to tear off, tear away; (się) to come off, break away (from: od); to tear oneself away (from work: od)', 'PFX:od', 'rwać', { p: 'off', s: 'tear away', ipf: 'odrywać',
       ex: [['Dzieci nie mogły się {oderwać} od telewizora.', 'The children couldn’t tear themselves away from the TV.']] }],
     ['urwać', 'u-|rw|-ać', 'to tear off; to cut short; (się) to come off, break off', 'PFX:u', 'rwać', { p: 'away', s: 'break off', ipf: 'urywać',
       ex: [['Zahaczyłem o mur i {urwałem|oderwałem|wyrwałem|oberwałem} lusterko.', 'I (m.) clipped the wall and tore off a wing mirror.']] }],
@@ -124,7 +124,7 @@ PL.nest({
       ex: [['Skopiuj ten link do {schowka}.', 'Copy this link to the clipboard. (to a friend)']] }],
     ['zachować', 'za-|chow|-ać', 'to keep, preserve; (się) to behave', 'PFX:za', 'chować', { p: 'for keeps', s: 'keep; behave', ipf: 'zachowywać',
       ex: [['Proszę {zachować} spokój!', 'Please stay calm!'], ['Ostatnio dziwnie się {zachowuje|zachowywał}.', 'He’s been behaving strangely lately.']] }],
-    ['zachowanie', 'za-|chow|-anie', 'behaviour', 'NOM:vn', 'zachować', {
+    ['zachowanie', 'za-|chow|-anie', 'behaviour', 'NOM:vn', 'zachować', { p: '(faded)',
       ex: [['Przeprosiła za swoje {zachowanie}.', 'She apologised for her behaviour.']] }],
     ['wychować', 'wy-|chow|-ać', 'to bring up, raise; (się) to grow up', 'PFX:wy', 'chować', { p: 'to the end', s: 'bring up', lit: 'look after to the end', ipf: 'wychowywać',
       ex: [['{Wychowałam|Wychowywałam|Chowałam} się na wsi.', 'I (f.) grew up in the country.']] }],

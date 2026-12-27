@@ -522,18 +522,32 @@
     return hit ? `after ${hit}` : '';
   }
 
+  // Which of its meanings the word of a card has in its sentence: by the translation or, where that puts it in words of
+  // its own (Zeszli się, they got back together), as the reader takes it. '' where nothing tells.
+  function meantBy(it) {
+    if (!(it.type === 'cloze' || it.ctx)) return '';
+    const mem = memberOf(it), L = mem ? null : PL.lexOf(lemmaOf(it));
+    const said = PL.meantIn(mem ? mem.m : (L || {}).m, it.tr);
+    if (said || !(mem || PL.memberOf(lemmaOf(it)) || {}).other) return said;
+    const x = tokenOf(it), r = x && x.readings.find(y => y.word === lemmaOf(it).replace(/ się$/, ''));
+    return (r && r.m) || '';
+  }
+
+  // The family word of a card, with what its prefix says in this sentence.
+  const memberIn = it => (it.nest != null ? PL.inSense(NEST[it.nest].members[it.member], meantBy(it)) : null);
+
   // The word taken apart, every part with its meaning in this sentence.
   function cardParts(it) {
     const form = wordOf(it);
     if (!form || /^(say|meaning|respond|read)$/.test(it.type)) return null;
-    const own = memberOf(it) && { nest: it.nest, member: it.member, lemma: lemmaOf(it), key: cellOf(it) };
+    const own = memberOf(it) && { nest: it.nest, member: it.member, lemma: lemmaOf(it), key: cellOf(it), said: meantBy(it) };
     if (own && it.type !== 'cloze') return PL.parts(form, own);
     const [, before = '', w, after = ''] = /^((?:się|sobie) (?:nie )?|byle )?(.+?)( (?:się|sobie))?$/.exec(form);
     const rule = PL.RULES[it.rule];
     const aside = t => (t ? [{ t, r: 'aside', g: t === 'byle ' ? PL.AFFIX.byle : rule.about && /się/.test(t) ? it.sie || rule.eg : '' }] : []);
     if (own) return aside(before).concat(PL.parts(w, own), aside(after));
     const here = /^SEN:(ktory|swoj|to-ze)$/.test(it.rule) && tokenOf(it), root = here && here.root;      // whose, his own, that
-    const parts = PL.parts(w, { lemma: lemmaOf(it), key: it.ipf ? null : cellOf(it), eg: rule.about ? '' : endingSense(it), moved: movedIn(it) });
+    const parts = PL.parts(w, { lemma: lemmaOf(it), key: it.ipf ? null : cellOf(it), said: meantBy(it), eg: rule.about ? '' : endingSense(it), moved: movedIn(it) });
     return aside(before).concat(root ? parts.map(p => (p.r === 'root' ? { ...p, g: root } : p)) : parts, aside(after));
   }
 
@@ -778,6 +792,10 @@
       return m.ps;
     };
     all.forEach(sense);
+    // In another meaning it may say something else (data/families-labels.js); PL.inSense() asks for it.
+    Object.entries(PL.LABELS).forEach(([w, means]) => [w, `${w} się`].flatMap(x => MEMBER[x] || []).forEach(m => {
+      m.other = Object.entries(means).map(([sense, p]) => ({ sense, p, ps: { ...m.ps, [PL.prefixAt(m)]: p }, way: [] }));
+    }));
   }
 
   // Prefix rules ask for the prefix alone: __pisać 'to sign'. Not when the rule is about an
@@ -930,6 +948,6 @@
   Object.assign(PL, {
     compile, ITEMS, ITEM, BY_RULE, FORM_INDEX, NEST, MEMBER, KIN, indexForms,
     patternFor, formsOf, keysOf, lemmasOf, ownerOf, verbIn, derivesFrom, parseBlank, nontrivial, meaningOf,
-    caseOf, cellOf, wordOf, partnerIn, tells, cardParts, movedIn, jointIn, tokenOf, brief, addOwn, dropOwn, clearOwn,
+    caseOf, cellOf, wordOf, partnerIn, tells, memberIn, meantBy, cardParts, movedIn, jointIn, tokenOf, brief, addOwn, dropOwn, clearOwn,
   });
 })();

@@ -155,8 +155,9 @@
       const m = sie ? withSie || (always ? own : '') : always ? '' : own;
       if (!t || !m || CRUDE.test(m) || (where && !wayOf(v, where.sort))) return null;
       if (GOES.test(w) && !sie && (!SOMEWHERE.test(stamp(v)) || (stamp(v) === 'po' && B.asp === 'impf'))) return null;      // pochodzić is to come from
-      const does = PL.parts(t, { lemma: B.lemma, key: r.key }).filter(q => q.r === 'pfx').map(q => q.g).filter(Boolean)[0] || '';
-      return { word: v, name: sie ? `${v} się` : v, t, key: r.key, m: goes(w) && prefixOf(v) ? `to ${firstOf(m, moving(v, r.key, where))}` : m, does, prefix: prefixOf(v), from: p, asp: B.asp };
+      const says = goes(w) && prefixOf(v) ? `to ${firstOf(m, moving(v, r.key, where))}` : m;
+      const does = PL.parts(t, { lemma: B.lemma, key: r.key, said: PL.eachSense(m).find(s => s.includes(says)) || says }).filter(q => q.r === 'pfx').map(q => q.g).filter(Boolean)[0] || '';
+      return { word: v, name: sie ? `${v} się` : v, t, key: r.key, m: says, does, prefix: prefixOf(v), from: p, asp: B.asp };
     };
     const beside = siblings(w).filter(v => !p || entry(v).asp === L.asp).map(made).filter(Boolean);
     // powiedzieć has none beside it, but opowiedzieć and odpowiedzieć are built on it

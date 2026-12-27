@@ -409,7 +409,7 @@ const Apart = (() => {
       const said = (res.odd || []).some(f => f.x === x);      // the note above has the reason already
       return `<p>There is no ${pl(x.t)}, so it is read as ${pl(r.near.t)}${said ? '' : `. ${md(PL.nearlyWhy(x.t, r.near))}`}.</p>${joint(res, x)}<p>${because(res, x)}<span class="soft">${label(r)}.</span></p>${rules(res, x)}${everything(r.word)}`;
     }
-    const mem = r.member || (PL.MEMBER[r.word] || PL.MEMBER[`${r.word} się`] || [])[0];
+    const mem = PL.inSense(r.member || (PL.MEMBER[r.word] || PL.MEMBER[`${r.word} się`] || [])[0], r.m);
     const typed = r.typed ? `<p>Typed without its marks. In full: <span class="pl" lang="pl">${esc(r.typed)}</span>.</p>` : '';
     return `${joint(res, x)}<p>${because(res, x)}<span class="soft">${label(r)}.</span></p>${typed}${mem && mem.way.length ? `<p>${UI.cap(UI.way(mem))}.</p>` : ''}${UI.inFinnish(r.word, !!x.sie)}
       ${rules(res, x)}
@@ -448,7 +448,8 @@ const Apart = (() => {
     const parts = PL.parts(PL.unnumbered(name), mem ? { nest: mem.nest, member: mem.i, lemma: mem.w } : { lemma: L.lemma });
     // The lexicon's meaning where it says more. "(impf. of …)" is a note for a verb listed without its family.
     const reflexive = / się$/.test(name), { own, sie } = PL.bySie(L && L.m && !/^\(impf/.test(L.m) ? L.m : ''), [its, others] = reflexive && !PL.LEX[name] ? [sie, own] : [own || sie, own && sie];
-    const m = (its && (!mem || its.length >= mem.m.length) && its) || (mem && mem.m) || (twin && `${twin.m} (ongoing, or again and again)`) || its;
+    const mine = mem ? (others && !reflexive && PL.bySie(mem.m).own) || mem.m : '';      // what it means with się is told apart
+    const m = (its && its.length >= mine.length && its) || mine || (twin && `${twin.m} (ongoing, or again and again)`) || its;
     const near = nest ? nest.members.filter(x => x !== mem) : [];
     const inSentence = it => (it.type === 'cloze' || (it.type === 'decode' && it.ctx)) && (it.lemma === name || (L && it.lemma === L.lemma) || (mem && it.nest === mem.nest && it.member === mem.i));
     const sentences = [...new Map(PL.ITEMS.filter(inSentence).map(it => [it.pre + PL.wordOf(it) + it.post, it])).values()].slice(0, 6);
@@ -459,7 +460,7 @@ const Apart = (() => {
       ${L && L.made ? `<p>This word is not in my dictionary, but ${madeFrom(L.made)}. So the meaning is a guess, and the table shows how such words go.</p>` : ''}
       ${others ? `<p>${reflexive ? 'Without' : 'With'} <span class="pl" lang="pl">się</span>: ${esc(others)}</p>` : ''}
       <p class="soft">${facts(L, mem, twin).join('. ')}${Speech.available ? ` <button class="quiet" type="button" id="hear">Listen</button>` : ''}</p>
-      ${way(family, mem, L)}${family && family.n ? `<p class="text">${md(family.n)}</p>` : ''}${L && L.note ? `<p class="text">${md(L.note)}</p>` : ''}
+      ${way(family, mem, L)}${labels(family, others && !reflexive ? `${m}; (się) ${others}` : m)}${family && family.n ? `<p class="text">${md(family.n)}</p>` : ''}${L && L.note ? `<p class="text">${md(L.note)}</p>` : ''}
       ${cousin(name)}
       ${company(name)}
       ${L ? `<section class="sense"><h2>All its forms</h2>${UI.paradigm(L)}</section>` : ''}
@@ -472,6 +473,14 @@ const Apart = (() => {
       ${L && L.made ? offerPage() : ''}`;
     if ($('hear')) $('hear').addEventListener('click', () => Speech.say(name));
     if (L && L.made) pageByClaude(el, name);
+  }
+
+  // The prefix of zajść is “behind” when the sun does it, and “to a place” when somebody drops in. Where a word's prefix
+  // says one thing in one of its meanings and another in the next, each with its own.
+  function labels(family, m) {
+    if (!family || !family.other) return '';
+    const piece = family.seg.split('|')[PL.prefixAt(family)], rows = PL.bySense(family, m);
+    return rows.length > 1 ? `<section class="sense"><h2>What <span class="pfx" lang="pl">${esc(piece)}</span> says in each meaning</h2><dl class="uses labels">${rows.map(x => `<dt class="pfx">${esc(x.p)}</dt><dd>${esc(x.m)}</dd>`).join('')}</dl></section>` : '';
   }
 
   // A verb without a family of its own: zakopać, and what odkopać and wykopać are.

@@ -496,6 +496,28 @@ const PL = (() => {
     Object.assign(aspectWhy, aspects);
   }
 
+  // What a word's prefix says in its other meanings (data/families-labels.js; read by compile.js and morph.js).
+  // PL.otherwise({ zajść: { 'drop in': 'to a place', … }, … })
+  const labels = {};
+  function otherwise(map) {
+    Object.entries(map).forEach(([w, means]) => {
+      if (labels[w]) warn(`"${w}" has its other meanings twice`);
+      labels[w] = means;
+    });
+  }
+
+  // PL.kinds({ clothes: 'but kurtka …' }), PL.beside({ zajść: { set: 'słońce księżyc', … } }): what goes with a meaning,
+  // see data/beside.js. PL.KINDS, PL.BESIDE
+  const kinds = {}, beside = {};
+  const wordsOf = list => list.split(/\s+/).filter(Boolean);
+  const kindsOf = map => Object.entries(map).forEach(([k, list]) => { kinds[k] = wordsOf(list); });
+  function besideOf(map) {
+    Object.entries(map).forEach(([w, says]) => {
+      if (beside[w]) warnings.push(`beside: ${w} is there twice`);
+      beside[w] = Object.fromEntries(Object.entries(says).map(([m, list]) => [m, wordsOf(list)]));
+    });
+  }
+
   // Glosses shown under word-anatomy chips.
   // PL.affixes({ 'pod-': 'under', '-arnia': 'shop / place', 'pis': 'write' })
   function affixes(map) {
@@ -583,12 +605,12 @@ const PL = (() => {
     // registries (read by compile.js and the UI)
     MODULES: modules, MODULE: moduleById, GROUPS: groups, GROUP: groupById,
     RULES: rules, RULE_LIST: ruleList, LEX: lex, PATTERNS: patterns,
-    RAW_ITEMS: rawItems, NESTS: nests, SIDE_NESTS: sideNests, SHELVES: [], PHRASES: phrases, SCENES: [], TALES: tales, ASPECT_WHY: aspectWhy, AFFIX: affix, WARNINGS: warnings,
+    RAW_ITEMS: rawItems, NESTS: nests, SIDE_NESTS: sideNests, SHELVES: [], PHRASES: phrases, SCENES: [], TALES: tales, ASPECT_WHY: aspectWhy, LABELS: labels, KINDS: kinds, BESIDE: beside, AFFIX: affix, WARNINGS: warnings,
     warn, pendingDerived, resolveDerived,
     // registration API (used by data/*.js)
     module, groups: groupList, rules: ruleSet, reasons, finnish, noun, pronoun, adj, verb, pattern, items, nest,
     shelves: list => { PL.SHELVES.push(...list.map(([t, ids]) => ({ t, ids: ids.split(' ') }))); },
-    phrases: phraseList, scenes: list => { PL.SCENES.push(...list); }, tales: taleList, affixes,
+    phrases: phraseList, scenes: list => { PL.SCENES.push(...list); }, tales: taleList, otherwise, kinds: kindsOf, beside: besideOf, affixes,
     // helpers
     norm, unnumbered, lexOf, menOf, asThings, stripDiacritics, hash, esc, md, formLabel, goesWith, formSense, adjForms, virile, follows, formsAt, verbForms, impersonal, graded,
   };

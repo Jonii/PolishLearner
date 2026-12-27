@@ -128,8 +128,9 @@ const Table = (() => {
     const rule = PL.RULES[`PFX:${key}`], shapes = PL.PREFIX_FAMILY[key];
     const list = grid().flatMap(r => r.cells[key] || []);
     // Grouped by what the prefix does in each word, the commonest sense first.
+    // A word whose prefix does different things in its different meanings stands under each of them, its note only once.
     const senses = {};
-    list.forEach(m => { const s = senseIn(m); (senses[s] = senses[s] || []).push(m); });
+    list.flatMap(m => (m.other ? PL.bySense(m).map(x => (x.p === m.p ? x : { ...x, again: true })) : [m])).forEach(m => { const s = senseIn(m); (senses[s] = senses[s] || []).push(m); });
     const groups = Object.entries(senses).sort((a, b) => b[1].length - a[1].length);
     el.innerHTML = `
       <p class="up-link"><a href="#table">The table</a></p>
@@ -183,9 +184,9 @@ const Table = (() => {
   function entries(list) {
     return `<ul class="entries">${list.map(m => {
       const sum = PL.wordParts(m).filter(p => p.g && p.r !== 'end').map(p => `<span class="${p.r}">${esc(p.g)}</span>`);
-      const from = [sum.length > 1 ? sum.join(' + ') : '', UI.way(m)].filter(Boolean).join(', '), fi = m.fi ? '' : UI.inFinnish(m.w, / się$/.test(m.w));
+      const from = [sum.length > 1 ? sum.join(' + ') : '', UI.way(m)].filter(Boolean).join(', '), fi = m.fi || m.again ? '' : UI.inFinnish(m.w, / się$/.test(m.w));
       return `<li><p class="head">${UI.link(m.w, UI.member(m))}${m.ipf || m.pf ? `<span class="soft pl" lang="pl">, ${esc(m.ipf || m.pf)}</span>` : ''}</p>
-        <div><p>${m.fi ? `${md(UI.inOneWord(m))}: ` : ''}${UI.drifted(m.m, m)}</p>${from ? `<p class="sum">${from}</p>` : ''}${fi}${m.n ? `<p class="how">${md(m.n)}</p>` : ''}</div></li>`;
+        <div><p>${m.fi ? `${md(UI.inOneWord(m))}: ` : ''}${UI.drifted(m.m, m)}</p>${from ? `<p class="sum">${from}</p>` : ''}${fi}${m.n && !m.again ? `<p class="how">${md(m.n)}</p>` : ''}</div></li>`;
     }).join('')}</ul>`;
   }
 

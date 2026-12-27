@@ -183,6 +183,7 @@ PL.fixed({
   'na siedząco': 'on | sitting | sitting down | siedząco',
   'na leżąco': 'on | lying | lying down | leżąco',
   'za kulisami': 'behind | the wings | behind the scenes | kulisa',
+  'na pół': 'in | half | in half; half- (na pół żywy)',
   'na nowo': '(how) | new | anew, again | nowy',
   'z wolna': '(how) | slow | slowly, little by little | wolny',
   'z rzadka': '(how) | rare | now and then | rzadki',

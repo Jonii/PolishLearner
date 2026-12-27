@@ -206,3 +206,54 @@ test('of a word that has drifted, the meaning that fits what stands around it', 
   ['Tak się złożyło, że byłam blisko.', 'złożyło', 'turn out'], ['Szafa złożyła się jak domek z kart.', 'złożyła', 'fold up'], ['Złożyliśmy się na prezent.', 'Złożyliśmy', 'chip in'],
   ['Wzruszył ramionami i wyszedł.', 'Wzruszył', 'shrug'], ['Ten film mnie wzruszył.', 'wzruszył', 'move'],
 ]));
+
+test('what the brackets of a gloss say goes with a meaning, decides it', () => same([
+  // the English word itself, or one of its kind
+  ['Ceny spadły.', 'spadły', 'drop'], ['Jabłko spadło z drzewa.', 'spadło', 'fall'],
+  ['Zdjęła kurtkę i usiadła.', 'Zdjęła', 'take off'], ['Zdjął obraz ze ściany.', 'Zdjął', 'take down'],
+  ['Zdałem egzamin.', 'Zdałem', 'pass'], ['Zdał klucze w recepcji.', 'Zdał', 'hand over'],
+  ['Kura zniosła jajko.', 'zniosła', 'lay'], ['Nie znoszę hałasu.', 'znoszę', 'bear'], ['Odniósł kontuzję.', 'Odniósł', 'suffer'],
+  // a preposition, a person
+  ['Liczę na ciebie.', 'Liczę', 'rely'], ['Liczę pieniądze.', 'Liczę', 'count'],
+  ['Wpadła na pomysł.', 'Wpadła', 'hit upon'], ['Wpadłem na starego znajomego.', 'Wpadłem', 'run into'], ['Wpadła do wody.', 'Wpadła', 'fall in'],
+  ['Rozebrała dziecko.', 'Rozebrała', 'undress'], ['Rozebrali stary budynek.', 'Rozebrali', 'take apart'],
+  // who does it is not what it is done to
+  ['Kot chowa pazury.', 'chowa', 'hide'],
+]));
+
+test('what the gloss does not say stands in beside.js', () => {
+  same([
+    ['Słońce zachodzi o ósmej.', 'zachodzi', 'set'], ['Zaszła pomyłka.', 'Zaszła', 'occur'], ['Zaszedł do sąsiadki.', 'Zaszedł', 'drop in'],
+    ['Zakładam, że przyjdziesz.', 'Zakładam', 'assume'], ['Założyłem sweter.', 'Założyłem', 'put on'], ['Założył firmę.', 'Założył', 'set up'],
+    ['Farba odchodzi od ściany.', 'odchodzi', 'come off'], ['Pociąg odchodzi o piątej.', 'odchodzi', 'walk away'],
+    ['Przeszedł na drugą stronę ulicy.', 'Przeszedł', 'cross'], ['Przeszła grypę.', 'Przeszła', 'go through'],
+  ]);
+  // The other meanings stay, behind the one that fits.
+  const r = read('Zaszła pomyłka.')[0].readings[0];
+  assert.deepEqual([...PL.eachSense(r.m)].map(s => s.replace(/ \(.*/, '')), ['to occur', 'to drop in', 'to set', 'to go']);
+});
+
+test('one verb, four things: to consist, to chip in, to turn out, to fold up', () => same([
+  ['Kurs składa się z dziesięciu lekcji.', 'składa', 'consist'], ['Z czego składa się aspiryna?', 'składa', 'consist'], ['Składamy się na prezent dla Ani.', 'Składamy', 'chip in'],
+  ['Tak się składa, że mam wolne.', 'składa', 'turn out'], ['Jak się składa ten namiot?', 'składa', 'fold up'], ['Na wynik składa się kilka ocen.', 'składa', 'contribute'],
+  ['Składamy się na prezent dla Ani.', 'na', 'for'], ['Na wynik składa się kilka ocen.', 'Na', 'to'],
+]));
+
+test('na: onto, into, for or to, as the verb has it; and one meaning also before his, her and their', () => same([
+  ['Położył talerz na stół.', 'na', 'onto'], ['Pokroiła chleb na kawałki.', 'na', 'into'], ['Założyła sukienkę na imprezę.', 'na', 'for'], ['Zrobiłem to na jego prośbę.', 'na', 'for'],
+  ['Ptaki lecą na północ.', 'na', 'to'], ['Czekam na jej list.', 'na', 'for'], ['Usiadł na jego krześle.', 'na', 'on'],
+  ['Nie przyszedł z powodu deszczu.', 'z', 'because of'], ['Zrobił to z tego powodu.', 'z', 'for'],
+  ['Malowanie domu przez syna trwało tydzień.', 'przez', 'by'], ['Przeszli przez most.', 'przez', 'across'],
+]));
+
+test('nobody does it: it rains, also after a verb that says how', () => same([
+  ['Zaczęło padać.', 'padać', 'rain'], ['Ma padać cały dzień.', 'padać', 'rain'], ['Ze zmęczenia zaczął padać na łóżko.', 'padać', 'fall'],
+  ['Zaczęło lać.', 'lać', 'pour with rain'], ['Zaczyna lać beton.', 'lać', 'pour'],
+  ['Udali się na spoczynek.', 'Udali', 'go'], ['Udaje mi się na egzaminie.', 'Udaje', 'succeed'], ['Ptaki lecą na południe.', 'na', 'to'], ['Spotkanie zaplanowano na południe.', 'na', 'for'],
+]));
+
+test('a wish is a genitive: what is wished is not said', () => {
+  const cases = ['Powodzenia!', 'Cierpliwości!', 'Dużo zdrowia i szczęścia!', 'Pomocy!'].map(text => read(text).filter(x => x.readings[0].pos === 'noun').map(x => `${x.readings[0].word} ${x.readings[0].key} ${PL.whyOf(x).form}`).join(', '));
+  assert.deepEqual(cases, ['powodzenie sg.GEN SW:wish', 'cierpliwość sg.GEN SW:wish', 'zdrowie sg.GEN SW:wish, szczęście sg.GEN SW:wish', 'pomoc sg.GEN GEN:verbs']);
+  assert.equal(read('Szczęścia nie da się kupić.')[0].readings[0].key, 'sg.GEN');
+});

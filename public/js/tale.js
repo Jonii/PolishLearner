@@ -109,7 +109,7 @@
 
   // What the word means in its line, and what it can mean elsewhere: ['to celebrate', 'to walk around; to concern'].
   function sensesOf(gap) {
-    const { own, sie } = PL.bySie(gap.x.readings[0].m), all = (own || sie).split(/;\s*(?![^(]*\))/), said = gap.sense || PL.senseIn(own || sie, gap.line.en);
+    const { own, sie } = PL.bySie(gap.x.readings[0].m), all = PL.eachSense(own || sie), said = gap.sense || PL.senseIn(own || sie, gap.line.en);
     const here = said && all.find(s => s.replace(/\([^)]*\)/g, ' ').split(',').some(t => PL.gloss1(t) === said));
     return here ? [here, all.filter(s => s !== here).join('; ')] : [all.join('; '), ''];
   }

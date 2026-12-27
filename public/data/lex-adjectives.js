@@ -73,8 +73,8 @@ PL.adj('bogaty', { m: 'rich', vir: 'bogaci', comp: 'bogatszy', adv: 'bogato', ad
 PL.adj('biedny', { m: 'poor', vir: 'biedni', comp: 'biedniejszy', adv: 'biednie', advM: 'poorly' });
 PL.adj('ostatni', { m: 'last', vir: 'ostatni' });
 PL.adj('pierwszy', { m: 'first', vir: 'pierwsi' });
-PL.adj('ważny', { m: 'important', vir: 'ważni', comp: 'ważniejszy' });
-PL.adj('zajęty', { m: 'busy; occupied', vir: 'zajęci' });
+PL.adj('ważny', { m: 'important; valid', vir: 'ważni', comp: 'ważniejszy' });
+PL.adj('zajęty', { m: 'busy; taken, engaged', vir: 'zajęci' });
 PL.adj('jaki', { m: 'what kind of; what', vir: 'jacy' });
 PL.adj('który', { m: 'which; who / that (relative)', vir: 'którzy' });
 

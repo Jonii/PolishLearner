@@ -131,7 +131,7 @@ PL.verb('pływać', { m: 'to swim (generally, regularly)', asp: 'impf', cls: 'v-
 PL.verb('śpiewać', { m: 'to sing', asp: 'impf', pair: 'zaśpiewać', cls: 'v-am',
   pres: 'śpiewam śpiewasz śpiewa śpiewamy śpiewacie śpiewają', past: 'śpiewał śpiewała śpiewało śpiewali śpiewały',
   imp: 'śpiewaj śpiewajmy śpiewajcie', pa: 'śpiewający', ap: 'śpiewając' });
-PL.verb('oglądać', { m: 'to watch', asp: 'impf', pair: 'obejrzeć', cls: 'v-am',
+PL.verb('oglądać', { m: 'to watch (TV, a film); to look at, look over', asp: 'impf', pair: 'obejrzeć', cls: 'v-am',
   pres: 'oglądam oglądasz ogląda oglądamy oglądacie oglądają', past: 'oglądał oglądała oglądało oglądali oglądały',
   imp: 'oglądaj oglądajmy oglądajcie', ap: 'oglądając' });
 PL.verb('odpoczywać', { m: 'to rest', asp: 'impf', pair: 'odpocząć', cls: 'v-am',
@@ -184,7 +184,7 @@ PL.verb('studiować', { m: 'to study (at university)', asp: 'impf', cls: 'v-uje'
 PL.verb('dziękować', { m: 'to thank', asp: 'impf', pair: 'podziękować', cls: 'v-uje',
   pres: 'dziękuję dziękujesz dziękuje dziękujemy dziękujecie dziękują', past: 'dziękował dziękowała dziękowało dziękowali dziękowały',
   imp: 'dziękuj dziękujmy dziękujcie' });
-PL.verb('gotować', { m: 'to cook', asp: 'impf', pair: 'ugotować', cls: 'v-uje',
+PL.verb('gotować', { m: 'to cook; to boil', asp: 'impf', pair: 'ugotować', cls: 'v-uje',
   pres: 'gotuję gotujesz gotuje gotujemy gotujecie gotują', past: 'gotował gotowała gotowało gotowali gotowały',
   imp: 'gotuj gotujmy gotujcie', vn: 'gotowanie', pp: 'gotowany',
   note: 'From *gotowy* (ready): to cook = “to make ready”.' });
@@ -215,6 +215,8 @@ PL.verb('dawać', { m: 'to give (impf.)', asp: 'impf', pair: 'dać', cls: 'v-aje
   pres: 'daję dajesz daje dajemy dajecie dają', past: 'dawał dawała dawało dawali dawały', imp: 'dawaj dawajmy dawajcie' });
 // Its perfective zdać is to pass: here the two do not mean the same
 PL.verb('zdawać', { from: ['z', 'dawać'], m: 'to take (an exam); to hand over; (się) to seem', asp: 'impf', cls: 'v-aje' });
+// Dochodzi ósma, it is getting on for eight: only this one of the pair says so
+PL.verb('dochodzić', { from: ['do', 'chodzić'], m: 'to get to, reach (on foot); to be getting on for (a time); to come (of a sound, a smell)', asp: 'impf', cls: 'v-isz' });
 PL.verb('wstawać', { m: 'to get up (impf.)', asp: 'impf', pair: 'wstać', cls: 'v-aje',
   pres: 'wstaję wstajesz wstaje wstajemy wstajecie wstają', past: 'wstawał wstawała wstawało wstawali wstawały', imp: 'wstawaj wstawajmy wstawajcie' });
 PL.verb('sprzedawać', { m: 'to sell (impf.)', asp: 'impf', pair: 'sprzedać', cls: 'v-aje',
@@ -280,7 +282,7 @@ PL.verb('spać', { m: 'to sleep', asp: 'impf', cls: 'v-isz',
   note: 's → ś in the present: *śpię, śpisz*.' });
 PL.verb('dzwonić', { m: 'to ring, call (phone)', asp: 'impf', pair: 'zadzwonić', cls: 'v-isz',
   pres: 'dzwonię dzwonisz dzwoni dzwonimy dzwonicie dzwonią', past: 'dzwonił dzwoniła dzwoniło dzwonili dzwoniły', imp: 'dzwoń dzwońmy dzwońcie' });
-PL.verb('lecieć', { m: 'to fly (one trip, one direction)', asp: 'impf', cls: 'v-isz',
+PL.verb('lecieć', { m: 'to fly (one trip, one direction); to rush, be off (informal)', asp: 'impf', cls: 'v-isz',
   pres: 'lecę lecisz leci lecimy lecicie lecą', past: 'leciał leciała leciało lecieli leciały', imp: 'leć lećmy lećcie' });
 PL.verb('musieć', { m: 'to have to, must', asp: 'impf', cls: 'v-isz',
   pres: 'muszę musisz musi musimy musicie muszą', past: 'musiał musiała musiało musieli musiały' });
@@ -423,7 +425,7 @@ PL.verb('wodzić', { m: 'to lead around', asp: 'impf', cls: 'v-isz',
   pres: 'wodzę wodzisz wodzi wodzimy wodzicie wodzą', past: 'wodził wodziła wodziło wodzili wodziły', imp: 'wódź/wodź wódźmy/wodźmy wódźcie/wodźcie', vn: 'wodzenie', pa: 'wodzący', ap: 'wodząc' });
 PL.verb('dowodzić', { from: ['do', 'wodzić'], m: 'to command; to argue, prove', asp: 'impf' });
 PL.verb('przewodzić', { from: ['prze', 'wodzić'], m: 'to conduct (electricity); to lead (a group)', asp: 'impf', imp: 'przewodź/przewódź przewodźmy/przewódźmy przewodźcie/przewódźcie' });
-PL.verb('stanąć', { m: 'to stop, come to a standstill; to stand up', asp: 'pf', cls: 'v-esz',
+PL.verb('stanąć', { m: 'to stop, come to a halt; to (go and) stand somewhere', asp: 'pf', cls: 'v-esz',
   pres: 'stanę staniesz stanie staniemy staniecie staną', past: 'stanął stanęła stanęło stanęli stanęły', imp: 'stań stańmy stańcie' });
 PL.verb('piec', { m: 'to bake', asp: 'impf', pair: 'upiec', cls: 'v-esz',
   pres: 'piekę pieczesz piecze pieczemy pieczecie pieką', past: 'piekł piekła piekło piekli piekły', imp: 'piecz pieczmy pieczcie', vn: 'pieczenie', pa: 'piekący', pp: 'pieczony', ap: 'piekąc' });

@@ -55,9 +55,9 @@
   const MADE_OF = /^(drewno|papier|szkło|metal|złoto|srebro|plastik|wełna|skóra|kamień|cegła|stal|żelazo|bawełna|beton|glina|len|jedwab|brąz|marmur|guma|karton|tektura|futro|mąka|mleko|czekolada)$/;
   const AT = /^(praca|szkoła)$/;
   const ON_IS_AT = /^(egzamin|lekcja|uniwersytet|politechnika|uczelnia|zajęcia|impreza|spotkanie|koncert|wesele|ślub|pogrzeb|lotnisko|dworzec|poczta|stacja|przystanek|parking|targ|zebranie|konferencja|kurs|wykład|trening|mecz|festiwal|przyjęcie|obiad|kolacja|śniadanie|basen|siłownia|policja|wystawa|kongres|olimpiada|obóz|kolonie|cmentarz|stadion|działka|rozprawa|rozmowa|wizyta|sesja|bal|premiera|pokaz|jarmark|kemping)$/;
-  const ON_IS_IN = /^(zdjęcie|obraz|obrazek|fotografia|świat|wieś|ulica|rynek|plac|niebo|północ|południe|wschód|zachód|węgry|ukraina|litwa|słowacja|łotwa|białoruś|śląsk|mazury|kuba|malta|cypr|hawaje|korytarz|deszcz|słońce|mróz|studia|emigracja|miejsce|oddział|kampus|krzesło|fotel|wojna|wolność|sala|język|przedmieście|podwórko|pustynia|dwór|zewnątrz|łono|pole|łąka)$/;
+  const ON_IS_IN = /^(zdjęcie|obraz|obrazek|fotografia|świat|wieś|ulica|rynek|plac|niebo|północ|południe|wschód|zachód|węgry|ukraina|litwa|słowacja|łotwa|białoruś|śląsk|mazury|kuba|malta|cypr|hawaje|korytarz|deszcz|słońce|mróz|studia|emigracja|miejsce|oddział|kampus|fotel|wojna|wolność|sala|język|przedmieście|podwórko|pustynia|dwór|zewnątrz|łono|pole|łąka)$/;
   // What one goes for (na grzyby, na kawę), goes on (na urlop) and simply goes to (na plażę).
-  const GO_FOR = /^(ryba|grzyb|jagoda|spacer|zakupy|kawa|herbata|piwo|wino|lody|lód|pizza|obiad|kolacja|śniadanie|narty|narta|sanki|łyżwy|polowanie|przejażdżka)$/;
+  const GO_FOR = /^(ryba|grzyb|jagoda|spacer|spoczynek|zakupy|kawa|herbata|piwo|wino|lody|lód|pizza|obiad|kolacja|śniadanie|narty|narta|sanki|łyżwy|polowanie|przejażdżka)$/;
   const GO_ON = /^(wakacje|urlop|wycieczka|randka|rejs|pielgrzymka|delegacja|emerytura|dieta)$/;
   const GO_TO = /^(plaża|boisko|wyspa|strych|peron|rynek|podwórko|korytarz|góra)$/;
   // chodzić po ulicy: along; po dachu, po węglach: over
@@ -313,16 +313,20 @@
   const TAPES = /^(film|taśma|kaseta|płyta|nagranie|utwór|piosenka|strona|ekran|odcinek|reklama)$/;
   // the doer is a thing: a noun in the nominative that is no person
   const thing = c => c.clause.some(y => y !== c.x && !y.had.gov && best(y).pos === 'noun' && inCase(y, 'NOM') && !PL.isPerson(y));
+  // Tak się złożyło; złożyliśmy się na prezent; na sukces złożyło się wiele czynników; szafa się złożyła
+  function folds(c) {
+    if (!c.x.sie) return '';
+    const far = y => Math.abs(c.words.indexOf(y) - c.i), who = c.clause.filter(y => y !== c.x && !y.had.gov && !isAdj(y) && inCase(y, 'NOM')).sort((a, b) => far(a) - far(b))[0], one = who && somebody(who);
+    if (c.clause.some(y => is(y, /^(tak|dobrze|źle|fatalnie|idealnie|świetnie|akurat)$/)) || (is(c.clause[0], /^jak$/) && !(who && best(who).pos === 'noun'))) return 'turn out, to happen';
+    if (c.clause.some(y => is(y, /^w?pół$/))) return one ? 'double up' : 'fold up, to collapse';
+    if (one || /\.[12](sg|pl)|\.3pl\.v/.test(best(c.x).key || '')) return 'chip in (for: na), to club together';
+    return c.clause.some(y => is(y, /^na$/) && best(y).case === 'ACC') ? 'contribute (to: na), to make up' : who && best(who).pos === 'noun' ? 'fold up, to collapse' : '';
+  }
   Object.assign(WORDS, {
     // Uczyniłeś mnie szczęśliwą; co ze mnie uczyniło tego, kim jestem. But: uczynił to z uprzejmości
     uczynić: c => (c.clause.some((y, i) => y !== c.x && ((!y.had.gov && inCase(y, 'INS')) || (isAdj(y) && (!y.with || i > c.clause.indexOf(y.with)) && inCase(y, 'ACC') && !/^(ten|tamten|taki)$/.test(lemma(y))) || (is(y, /^ze?$/) && c.clause[i + 1] && somebody(c.clause[i + 1])))) ? 'make' : 'do'),
-    // Tak się złożyło; złożyliśmy się na prezent; na sukces złożyło się wiele czynników; szafa się złożyła
-    złożyć: c => {
-      if (!c.x.sie || is(c.clause[0], /^jak$/) || c.clause.some(y => is(y, /^(tak|dobrze|źle|fatalnie|idealnie|świetnie|akurat)$/))) return '';
-      const far = y => Math.abs(c.words.indexOf(y) - c.i), who = c.clause.filter(y => y !== c.x && !y.had.gov && !isAdj(y) && inCase(y, 'NOM')).sort((a, b) => far(a) - far(b))[0];
-      return c.clause.some(y => is(y, /^w?pół$/)) ? 'double up' : /\.[12](sg|pl)|\.3pl\.v/.test(best(c.x).key || '') || (who && somebody(who)) ? 'chip in (for: na), to club together'
-        : c.clause.some(y => is(y, /^na$/) && best(y).case === 'ACC') ? 'contribute (to: na), to make up' : who && best(who).pos === 'noun' ? 'fold up, to collapse' : '';
-    },
+    złożyć: folds,
+    składać: c => (c.clause.some((y, i) => is(y, /^ze?$/) && c.clause[i + 1] && inCase(c.clause[i + 1], 'GEN')) ? '' : folds(c)),      // składa się z trzech części
     // Zerwał mi się guzik; zerwał się wiatr; zerwała się z łóżka; zerwał z nią; zerwali umowę; zerwać kwiatek
     zerwać: c => (c.x.sie ? (among(c, WINDS) ? 'spring up' : among(c, LESSONS) ? 'skive off (informal)' : thing(c) ? '' : 'jump up')
       : among(c, TIES) ? 'break off' : !c.after.some(y => !y.had.gov && best(y).pos === 'noun' && inCase(y, 'ACC')) && c.clause.some((y, i) => is(y, /^ze?$/) && (!y.had.verb || y.had.verb === c.x) && c.clause[i + 1] && inCase(c.clause[i + 1], 'INS')) ? (c.clause.some(y => y !== c.x && somebody(y) && inCase(y, 'INS')) ? 'break up' : 'break (with)') : among(c, GROWS) ? 'pick' : ''),
@@ -346,12 +350,37 @@
     wzruszyć: c => (among(c, /^ramię$/) ? 'shrug' : ''),
     zatrzeć: c => (among(c, /^(ręka|dłoń)$/) ? 'rub' : ''),
   });
-  Object.assign(WORDS, { wzruszać: WORDS.wzruszyć, zacierać: WORDS.zatrzeć, zrywać: WORDS.zerwać, przewijać: WORDS.przewinąć, wylatywać: WORDS.wylecieć, ruszać: WORDS.ruszyć, zatykać: WORDS.zatkać, zawijać: WORDS.zawinąć });
+  const WET = /^(deszcz|deszczyk|śnieg|śnieżek|grad|mżawka|ulewa)$/;
+  // the doer that is named
+  const doer = c => c.clause.find(y => y !== c.x && !y.had.gov && !isAdj(y) && nominal(best(y)) && caseOf(best(y)) === 'NOM' && !isTime(best(y)));
+  // Pada. Zaczęło padać, może padać: nobody does it. But: zaczął padać ze zmęczenia, zaczyna lać beton
+  const NOBODY = /^(pres|fut)\.3sg$|^(past|cond)\.3sg\.n$/;
+  const wet = says => c => {
+    const N = doer(c), by = isInf(c.x) ? c.clause.filter(y => y !== c.x && finite(best(y))) : [c.x];
+    if (N) return WET.test(lemma(N)) ? says : '';
+    if (c.x.sie || !by.length || !by.every(y => NOBODY.test(best(y).key || ''))) return '';
+    return isInf(c.x) && c.clause.some(y => !y.had.gov && nominal(best(y)) && !isAdj(y) && inCase(y, 'ACC') && !isTime(best(y))) ? '' : says;
+  };
+  Object.assign(WORDS, {
+    // Pada; padało cały dzień; pada deszcz. But: Tom pada na ziemię
+    padać: wet('rain, to snow'), lać: wet('pour with rain'),
+    // Udał się do lekarza. But: udało mu się, operacja się udała
+    // Udali się do Paryża. But: udało się do czasu, udaje mi się, uda się na egzaminie
+    udać: c => (c.x.sie && c.clause.some(y => is(y, /^(do|ku)$/) || (is(y, /^(na|w|we|za)$/) && best(y).case === 'ACC')) && !/3sg\.n$/.test(best(c.x).key || '') && !thing(c) && !c.after.some(isInf) && !c.clause.some(y => !y.had.gov && somebody(y) && inCase(y, 'DAT')) ? 'go (formal)' : ''),
+    // Policja zatrzymała sprawcę; zatrzymano dwie osoby
+    zatrzymać: c => (!c.x.sie && (best(c.x).key === 'imps' || c.clause.some(y => /^(policja|policjant|straż|strażnik|celnik|żandarm)$/.test(lemma(y)))) && c.clause.some(y => !y.had.gov && PL.isPerson(y) && !/^(policja|policjant|straż|strażnik|celnik|żandarm)$/.test(lemma(y))) ? 'detain' : ''),
+    // Zamknij się! But: zamknij się w pokoju
+    zamknąć: c => (c.x.sie && /^imp\.2/.test(best(c.x).key || '') && !c.clause.some(y => y !== c.x && (y.had.gov || best(y).kind === 'prep')) ? 'shut up (rude)' : ''),
+    odczepić: c => (c.x.sie && /^imp/.test(best(c.x).key || '') ? 'leave alone (informal)' : ''),
+  });
+  Object.assign(WORDS, { udawać: WORDS.udać, wzruszać: WORDS.wzruszyć, zatrzymywać: WORDS.zatrzymać, odczepiać: WORDS.odczepić, zacierać: WORDS.zatrzeć, zrywać: WORDS.zerwać, przewijać: WORDS.przewinąć, wylatywać: WORDS.wylecieć, ruszać: WORDS.ruszyć, zatykać: WORDS.zatkać, zawijać: WORDS.zawinąć });
 
   /* ── Prepositions, where only the case has spoken so far ── */
 
   const FEELS = /^(radość|strach|wstyd|zazdrość|złość|ciekawość|miłość|rozpacz|głód|zimno|ból|zmęczenie|szczęście|żal|wściekłość|zachwyt|wdzięczność|przyzwyczajenie|litość|lęk|nuda|śmiech)$/;
-  const CHANGES = /^(z|za|wy|prze|roz|po|u)?(mienić|mieniać|dzielić|kroić|ciąć|robić|łamać|siekać|tłumaczyć|kładać|piłować|rąbać|rżnąć|drzeć|bić|sypać|cinać|łożyć)$|^rozpa(ść|dać)$/;
+  // What becomes something else, or falls into parts: pokroić na kawałki, przerobić na sukienkę. Of what is laid, only where the parts are named: rozłożyć na raty, but koc na trawę
+  const CHANGES = /^(z|prze|od)?mieni(a)?ć$|^(po|prze|roz)?(dzielić|dzielać|kroić|ciąć|cinać|łamać|siekać|piłować|rąbać|rżnąć|drzeć)$|^(prze)?tłumaczyć$|^roz(bić|bijać|sypać|sypywać|paść|padać)$|^(prze|roz)r(obić|abiać)$/;
+  const LAYS = /^(prze|roz|z|s|u)(łożyć|kładać)$/, PARTS = /^(część|kawałek|kawałeczek|połowa|plaster|plasterek|kostka|rata|grupa|czynnik|etap|sylaba|litera|głos|polski|angielski|język|\p{L}+ski)$/u;
   const DISTANCE = /^(metr|kilometr|centymetr|milimetr|mila|stopa|cal)$/;
   // wstać o 5, o 17.30 z Krakowa, o 7 wieczorem: at. But o 5 minut, o 2 punkty: by
   const CLOCK = /^\s*([01]?\d|2[0-4])([:.][0-5]\d)?\s*($|[.,;!?…)”"–-])/;
@@ -369,6 +398,7 @@
       if (k !== 'GEN') return '';
       if (FEELS.test(lemma(n))) return 'out of';                                       // podskoczył z radości
       const p = c.prev, whole = p && (OF.test(lemma(p)) || OF.test(t(p)) || counts(best(p)) || most(p) || (best(p).pos === 'noun' && c.words[c.i - 2] && most(c.words[c.i - 2])));
+      if (/^(powód|przyczyna)$/.test(lemma(n))) return c.next && is(c.next, /^(powodu|mojego|twojego|jego|jej|ich|naszego|waszego)$/) ? 'because of' : 'for';      // z tego powodu
       if (/^(charakter|wygląd|usposobienie)$/.test(lemma(n))) return 'in';                                                   // z charakteru przypomina ojca
       if (/^(zawód|nazwisko|imię|natura|pochodzenie|wykształcenie|widzenie|powołanie)$/.test(lemma(n))) return 'by';         // z zawodu nauczyciel
       return whole || MADE_OF.test(lemma(n)) ? 'of' : '';
@@ -388,10 +418,13 @@
       if (k === 'LOC') return ON_IS_AT.test(w) ? 'at' : ON_IS_IN.test(w) ? 'in' : 'on';
       if (n.digits && digit(c.x)) return DISTANCE.test(w) ? 'by' : 'out of';                                                // 3 na 4 metry; 9 na 10 lekarzy
       if (n.digits && DISTANCE.test(w)) return 'over';                                                                       // bieg na 100 metrów
-      const goes = verbs.some(v => PL.isMotion(v)), p = c.prev;                                   // będziesz mógł przyjść
+      const goes = verbs.some(v => PL.isMotion(v)) || c.clause.some(y => y.sie && /^uda(wa)?ć$/.test(lemma(y)) && WORDS.udać(around(c.words, c.words.indexOf(y)))), p = c.prev;      // będziesz mógł przyjść; udać się na północ
       if (LASTS.test(w) && p && (/^razy?$/.test(t(p)) || (inCase(p, 'GEN') && !p.had.gov && best(p).pos === 'noun'))) return 'per';      // dwa razy na dzień
-      if (verbs.some(v => CHANGES.test(v))) return 'into';                                                                   // zmienić na, pokroić na
+      if (verbs.some(v => CHANGES.test(v) || (LAYS.test(v) && PARTS.test(w)))) return 'into';                                                                   // zmienić na, pokroić na
+      const share = c.clause.find(y => y.sie && /^(złożyć|składać|zrzucić|zrzucać)$/.test(lemma(y)));                          // złożyliśmy się na prezent
+      if (share) return /^zrzuc/.test(lemma(share)) || !/^contribute/.test(folds(around(c.words, c.words.indexOf(share)))) ? 'for' : 'to';
       if (verbs.some(v => FALLS.test(v))) return 'onto';
+      if (ON_IS_AT.test(w) && verbs.some(v => /(łożyć|kładać|kłaść)$/.test(v))) return 'for';                                 // założyć sukienkę na imprezę
       if (goes && GO_FOR.test(w)) return 'for';                                                                             // pójść na ryby
       if (goes && GO_ON.test(w)) return 'on';
       if (goes && GO_TO.test(w)) return 'to';
@@ -408,6 +441,8 @@
     przy: (c, n) => (lemma(n) === 'siebie' && c.clause.some(y => /^(mieć|nosić|zabrać|wziąć|trzymać|znaleźć)$/.test(lemma(y))) ? 'on' : /^(intencja|pomoc|wysiłek|chęć|odrobina|użycie|wsparcie|udział)$/.test(lemma(n)) ? 'with' : ''),        // przy najlepszych chęciach
     przez(c, n) {
       if (c.clause.some(participle) || c.clause.some(y => /^zosta(ć|wać)$/.test(lemma(y))) || c.earlier.concat(c.before).slice(-2).some(participle)) return 'by';
+      // malowanie domu przez syna, odkrycie Ameryki przez Kolumba
+      if (PL.isPerson(n) && (c.before.slice(-3).some(y => /^vn/.test(best(y).key || '')) || (c.prev && best(c.prev).pos === 'noun' && inCase(c.prev, 'GEN') && !c.prev.had.gov && !c.before.some(y => finite(best(y)))))) return 'by';
       const who = PL.LEX[lemma(n)] || {};
       return who.g === 'm1' || /^(ja|ty|on|ona|my|wy|oni|one|to|ten|kto|co)$/.test(lemma(n)) ? 'because of' : /^(telefon|internet|radio|przypadek|pomyłka|omyłka|głośnik)$/.test(lemma(n)) ? 'by, over' : '';
     },
@@ -470,6 +505,94 @@
     return !plain || /-( |$)/.test(plain) ? '' : bid ? not + plain : `(it’s) ${not}${plain}`;
   }
 
+  /* ── What a meaning says itself ── */
+
+  // “to drop (prices, temperature)”, “to rely (on: na)”, “to undress (somebody)”: a gloss names what stands beside a verb
+  // when it means this. What the glosses do not name stands in data/beside.js.
+  const ITS_CASE = { na: 'ACC', w: 'ACC', o: 'ACC LOC', za: 'ACC INS', pod: 'ACC INS', nad: 'INS', przed: 'INS', między: 'INS' };
+  const JOINS = /^(to|on|with|for|from|in|of|at|by|against|about|into|as|after|without|towards|among|in favour of|with somebody|somebody|something|someone)$/, ANYBODY = /^(somebody|someone|something|somewhere|others?|people|thing)$/;
+  const singular = w => w.replace(/ies$/, 'y').replace(/(s|x|ch|sh)es$/, '$1').replace(/([^s])s$/, '$1');
+  const PLACED = /^(a lot of|of|in|at|on|by|with|from|to|for|into|under|among):? /;
+  const name = s => singular(s.toLowerCase().replace(PLACED, '').replace(/^(an?|the|one’s|some) /, '').trim());
+  const names = m => (m || '').replace(/\([^)]*\)/g, ' ').split(/[;,]/).map(s => name(s.trim())).filter(Boolean);
+
+  const LABEL = /^(in)?formal$|^(less common|literary|bookish|old-fashioned|rare|offensive|contemptuous|slang|crude|vulgar|rude|pf\.)$/;
+
+  // A gloss → for each of its meanings { m, beside: words from the table, never: words that rule it out, words: English ones,
+  // kind: Polish ones of that kind (true: also behind a preposition), of: said of those, company: [{ p, cases, who, word,
+  // n }], person: its object is somebody }
+  const READ = new Map();
+  function besides(m, w) {
+    const key = `${w}|${m}`;
+    if (READ.has(key)) return READ.get(key);
+    const L = PL.LEX[w] || {}, table = PL.BESIDE[w] || PL.BESIDE[L.ipfOf] || PL.BESIDE[(L.pair || '').split(' ')[0]] || {};
+    const all = PL.eachSense(m).map(s => {
+      const one = { m: s, beside: new Set(), never: new Set(), words: new Map(), kind: new Map(), of: /\(of /.test(s), company: [], person: / \((somebody|someone)( somewhere)?\)$/.test(s) };
+      Object.entries(table).forEach(([k, list]) => {
+        if (PL.begins(s, k)) list.forEach(v => {
+          const [, p, what] = /^(\p{L}+):(.+)$/u.exec(v) || [];
+          if (p) one.company.push({ p, n: 3, ...(what === 'WHO' ? { who: true } : /^[A-Z]+$/.test(what) ? { cases: [what] } : { word: what }) });
+          else if (v[0] === '-') one.never.add(v.slice(1));
+          else one.beside.add(v);
+        });
+      });
+      const noun = (item, held) => {
+        const n = name(item);
+        if (ANYBODY.test(n) || LABEL.test(item)) return;
+        one.words.set(n, held);
+        (KIND[n] || []).forEach(v => one.kind.set(v, held));
+      };
+      (s.match(/\([^)]*\)/g) || []).forEach(b => b.slice(1, -1).split(/[,;] /).forEach(item => {
+        const [, en, p, C] = /^(?:([a-z’ ]+): )?([a-ząćęłńóśźż]+)?(?: ?(GEN|DAT|ACC|INS|LOC))?$/u.exec(item) || [];
+        const goes = p && PL.PREP[p] ? { p, n: 2, cases: C ? [C] : p === 'z' ? [/with/.test(en) ? 'INS' : 'GEN'] : (ITS_CASE[p] || 'GEN').split(' ') } : C && !p ? { n: 2, cases: [C] } : null;
+        if (goes && /\b(somebody|someone)$/.test(en)) one.company.push({ ...goes, who: true });
+        else if (goes && en && !JOINS.test(en)) noun(en, true);                                      // an idea: na
+        else if (goes && (en || C || p !== 'to')) one.company.push(goes);
+        else if (!/:/.test(item)) noun(item, PLACED.test(item) && !/^(of|a lot of) /.test(item));
+      }));
+      return one;
+    });
+    READ.set(key, all);
+    return all;
+  }
+  const KIND = {}, AS_PEOPLE = /^(nie)?znajomy$|^(krewny|chory|dorosły|bezdomny|ranny|zmarły|ukochany|niewidomy|służący|przełożony|podwładny|poszkodowany)$/;
+
+  function byItsGloss(c, w) {
+    if (!KIND.clothe) Object.entries(PL.KINDS).forEach(([k, list]) => { KIND[name(k)] = list; });
+    const all = besides(c.r.m, w);
+    if (all.length < 2) return '';
+    const { x, words } = c, at = y => words.indexOf(y), free = y => !y.had.gov;
+    // Zerwałem papier i z westchnieniem włożyłem: that belongs to the other verb
+    const apart = y => finite(best(x)) && words.slice(Math.min(at(y), c.i) + 1, Math.max(at(y), c.i)).some(v => finite(best(v)));
+    const near = c.clause.filter(y => y !== x && !apart(y));
+    // in the garden, at five: where and when it was says nothing about the verb
+    const aside = y => !free(y) && y.had.gov.cases.includes(caseOf(best(y))) && caseOf(best(y)) === 'LOC';
+    const its = y => { const p = words[at(y) - 1]; return !(at(y) < c.i && p && !y.breaks && best(p).pos === 'noun'); };      // niechęć do głosowania
+    const person = y => !!y && (somebody(y) || (isAdj(y) && !y.with && AS_PEOPLE.test(lemma(y))) || (!y.starts && /^\p{Lu}/u.test(y.t) && best(y).kind === 'guess'));
+    const goes = ({ p, cases, who, word }) => near.some(y => {
+      if (!p) return free(y) && inCase(y, cases[0]) && y.had.verb === x;
+      if (best(y).kind !== 'prep' || best(y).word.replace(/^([wz])e$/, '$1') !== p || !its(y) || (cases && !cases.includes(best(y).case))) return false;
+      const N = words.slice(at(y) + 1, at(y) + 4).find(v => (!isAdj(v) && !/^(jej|jego|ich)$/.test(t(v))) || AS_PEOPLE.test(lemma(v)));
+      return who ? person(N) : word ? !!N && (lemma(N) === word || t(N) === word) : true;
+    });
+    const inf = c.after.some(isInf), that = c.later.length && is(c.later[0], /^że$/), acts = !x.sie && PL.takesObject(lemma(x));
+    // podniosła pudło ręką: a means, where the object is something else
+    const tool = y => free(y) && inCase(y, 'INS') && near.some(z => z !== y && free(z) && nominal(best(z)) && !isAdj(z) && inCase(z, 'ACC'));
+    // rzucać zaklęcia w szkole: what is thrown decides, not where
+    const object = near.some(z => free(z) && nominal(best(z)) && !isAdj(z) && z.had.verb === x && (inCase(z, 'ACC') || (z.had.negated && inCase(z, 'GEN'))) && !isTime(best(z)));
+    const points = all.map(one => (near.some(y => one.never.has(lemma(y)) || one.never.has(t(y))) ? 0 : near.reduce((n, y) => {
+      const r = best(y);
+      if (t(y) !== 'że' && (one.beside.has(lemma(y)) || one.beside.has(t(y)))) return n + (tool(y) ? 0 : aside(y) && r.pos === 'noun' ? (object ? 0 : 1) : 3);
+      if (isVerb(r) || isAdj(y) || (acts && !one.of && free(y) && inCase(y, 'NOM'))) return n;      // Kot chowa pazury
+      const held = one.kind.has(lemma(y)) ? one.kind.get(lemma(y)) : names(r.m).map(s => one.words.get(s)).find(v => v != null);
+      return held == null || (!held && aside(y)) ? n : n + 2;
+    }, 0)
+      + (that && one.beside.has('że') ? 3 : 0) + (inf ? 0 : Math.max(0, ...one.company.filter(goes).map(a => a.n)))
+      + (one.person && near.some(y => free(y) && y.had.verb === x && somebody(y) && (inCase(y, 'ACC') || inCase(y, 'GEN'))) ? 1 : 0)));
+    const top = Math.max(...points), k = points.indexOf(top);
+    return top && k ? all[k].m : '';
+  }
+
   function senses(words) {
     words.forEach((x, i) => {
       const r = best(x);
@@ -488,7 +611,9 @@
       if (link) { r.link = SMALL[link[1]](c); return; }
       if (/^(na)$/.test(t(c.prev)) && /^(dzisiaj|dziś|jutro|pojutrze|wczoraj|teraz|potem|później|zawsze|kiedy)$/.test(w) && best(c.prev).kind === 'prep') best(c.prev).m = 'for';      // na jutro
       const here = r.kind === 'little' || r.kind === 'family' ? SMALL[w] : null, m = here ? here(c) : WORDS[lemma(x)] ? WORDS[lemma(x)](c) : '';
+      const own = !m && isVerb(r) && byItsGloss(c, lemma(x));
       if (m) r.m = m;
+      else if (own) r.m = [own, ...PL.eachSense(r.m).filter(s => s !== own)].join('; ');
       else if (r.kind === 'little' || r.kind === 'family') r.m = itIs(c, w) || r.m;
       if (nominal(r) && caseOf(r) === 'GEN' && isTime(r) && !x.had.gov && !x.asked && !x.eg && !x.denied) sometime(words, i);
       notPast(words, i);
@@ -563,6 +688,7 @@
   });
 
   // The words that were chosen: rzucić/rzucać palenie/pracę → rzucać pracę. A genitive goes back to what it comes from (nie mam racji: mieć rację).
+  const sameWord = (a, b) => (PL.FORM_INDEX[a] || []).some(h => (PL.FORM_INDEX[b] || []).some(k => k.lemma === h.lemma));
   function chosen(e, verb, picks) {
     const list = picks.slice();
     let first = true;
@@ -571,8 +697,8 @@
       if (w[0] === '(') return w.replace(/\/[^\s)]+/g, '');
       if (first) { first = false; return forms.includes(verb) ? verb : forms[0]; }
       if (ANYTHING.test(forms[0])) return forms[0];
-      const f = list.shift().join('_'), bare = !(PL.FORM_INDEX[f] || []).some(h => /ACC$/.test(h.key)) && forms.find(a => a !== f && !a.includes('_') && genitiveOf(a).includes(f));      // kilka pytań: zadać pytania
-      return (bare || forms.find(a => a === f) || forms.find(a => !a.includes('_') && genitiveOf(a).includes(f)) || forms[0]).replace(/_/g, ' ');
+      const f = list.shift().join('_'), pick = forms.find(a => a === f) || forms.find(a => !a.includes('_') && genitiveOf(a).includes(f)) || forms[0];
+      return (sameWord(pick, forms[0]) ? forms[0] : pick).replace(/_/g, ' ');                                      // kilka pytań: zadać pytanie
     }).join(' ').replace(/^/, e.denied ? 'nie ' : '');
   }
   const sayings = map => Object.entries(map).forEach(([key, what]) => {

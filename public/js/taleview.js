@@ -42,7 +42,7 @@ const Tales = (() => {
     const shelves = [...new Set(PL.TALES.map(t => t.shelf))];
     el.innerHTML = `
       <h1>Stories</h1>
-      <p class="lead">Short texts, each of them built on one word. The prefixes have been taken out. Put them back, and see how far one word can go.</p>
+      <p class="lead">Short texts, most of them built on one word. Its prefixes have been taken out. Put them back, and see how far one word can go. The last four ask for the aspect instead.</p>
       ${shelves.map(s => `<section class="sense"><h2>${esc(s)}</h2><ul class="tales">${PL.TALES.filter(t => t.shelf === s).map(entry).join('')}</ul></section>`).join('')}`;
   }
 
@@ -73,7 +73,7 @@ const Tales = (() => {
     el.innerHTML = `
       <p class="up-link"><a href="#stories">All stories</a></p>
       <header class="tale-head"><h1 lang="pl">${esc(T.t)}</h1>
-        <p class="lead">${esc(T.en)}. ${T.aspect ? 'Every gap is a choice between a verb and its partner: done, or going on?' : `Every gap is a prefix, and what follows it is always the same root: ${about(T)}.`}</p></header>
+        <p class="lead">${esc(T.en)}. ${T.aspect ? 'Every gap is a choice between a verb and its partner: done, or going on?' : `Every gap is a prefix, and the word behind it always has the same root: ${about(T)}.`}</p></header>
       <p class="border${T.aspect ? ' two' : ''}" id="tale-border" aria-hidden="true"></p>
       <div class="desk telling"><article class="tale" id="tale-text" lang="pl"></article><aside class="margin bench" id="tale-bench" aria-label="The gap"></aside></div>`;
     $('text').addEventListener('click', tapped);
@@ -225,8 +225,10 @@ const Tales = (() => {
   /* ── Help ── */
 
   const helps = m => !!m && !!m.p;
+  // The word of a gap as it is in this line: zajść do piekarni, where za- is not “behind”.
+  const wordOf = g => PL.inSense(g.member, PL.sensesOf(g)[0]);
   function steps() {
-    const { g } = cur, m = g.member;
+    const { g } = cur, m = wordOf(g);
     if (g.other) return [['look', 'What to look for', 'the question behind it'], ['answer', 'Answer', 'counts as a miss']];
     return [
       helps(m) && ['prefix', 'Prefix', 'what it adds here'],
@@ -237,7 +239,7 @@ const Tales = (() => {
   }
 
   function drawHints() {
-    const { g, used } = cur, m = g.member, left = steps().filter(([id]) => !used[id]);
+    const { g, used } = cur, m = wordOf(g), left = steps().filter(([id]) => !used[id]);
     $('hints').innerHTML = `${used.look ? `<p>${md(PL.ASPECT_WHY[g.why][0])}</p>` : ''}
       ${used.prefix ? `<p>The prefix adds: <span class="pfx">${esc(m.p)}</span>.</p>` : ''}
       ${used.road ? `<p>${UI.cap(UI.way(m))}.</p>` : ''}
@@ -300,8 +302,8 @@ const Tales = (() => {
   function told({ x, res, line, member, sense, stamp, other }) {
     if (T.names && T.names[x.t]) return `<p>${pl(x.t)}: ${md(T.names[x.t])}</p>`;
     const r = x.readings[0], L = PL.lexOf(r.word) || {};
-    const [here, more] = r.m ? PL.sensesOf({ x, line, sense }) : ['', ''], way = stamp && member && UI.way(member);
-    return `<div class="big-word">${UI.apart(PL.readingParts(x))}</div>
+    const [here, more] = r.m ? PL.sensesOf({ x, line, sense }) : ['', ''], way = stamp && member && UI.way(PL.inSense(member, here));
+    return `<div class="big-word">${UI.apart(PL.readingParts(x, { ...r, m: here }))}</div>
       <p>${r.word ? `${nameOf(x)}, ` : ''}${esc(UI.toDo(r, here))}${L.asp && !stamp && !other ? ` <span class="soft">(${aspect(L)})</span>` : ''}${more ? `<br><span class="soft">Also: ${esc(more)}</span>` : ''}</p>
       ${way ? `<p class="soft">${UI.cap(way)}.</p>` : ''}${UI.inPhrases(res, x).map(p => `<p>${UI.expression(p)}</p>`).join('')}${UI.inFinnish(r.word, !!x.sie)}`;
   }

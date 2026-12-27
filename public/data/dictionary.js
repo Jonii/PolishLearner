@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   data/dictionary.js — 14468 more common words, and tables for
-   the 1665 family words that had none
+   data/dictionary.js — 14467 more common words, and tables for
+   the 1666 family words that had none
 
    Written by tools/dictionary/build.py. Do not change it by hand:
    change tools/dictionary/words.tsv and build again.
@@ -2572,7 +2572,6 @@ grzech 89 sin
 Stanisław 68 a first name
 laska 1 walking stick, cane; babe (slang)
 elektron|-iczny 0 electronic <elektronika ~INTL:yczny
-dokładny 8 exact, precise; thorough
 koncepcja 2 concept, idea, plan
 ton 3 tone, note
 chrześcijań|-ski 6 Christian <chrześcijanin ~ADJ:ski
@@ -3326,7 +3325,7 @@ deska 1 board, plank
 izrael|-ski 6 Israeli <Izrael ~ADJ:ski
 stara|-nie 4 effort <starać ~NOM:vn
 smok 54 dragon
-z-|nies|-ienie 4 abolition (nie do zniesienia: unbearable) <znieść ~NOM:vn
+z-|nies|-ienie 4 abolition (nie do zniesienia: unbearable) <znieść ~NOM:vn #off|carry
 od-|dych|-ać 22 to breathe <dychać =odetchnąć #(faded)
 ambasada 33 embassy
 Ryszard 235 a man’s name
@@ -5914,7 +5913,7 @@ Mołdawia 39 Moldova
 traw|-nik 18 lawn <trawa ~SFX:nik
 trzynaście 218 thirteen
 spryt|-ny 8 clever, cunning <spryt ~ADJ:ny
-od-|znacz|-enie 4 decoration, medal <odznaczyć ~NOM:vn
+od-|znacz|-enie 4 decoration, medal <odznaczyć ~NOM:vn #apart|mark
 nad-|garst|-ek 19 wrist <garść #above|cupped hand|thing
 chirurg|-iczny 0 surgical <chirurg ~INTL:yczny
 wz-|bogac|-ić 75 to enrich; (się) to get rich <bogacić =wzbogacać #up
@@ -6166,7 +6165,7 @@ pełn|-o-|moc|-nik 16 plenipotentiary, representative <moc ~CMP:compound #full||
 nie-|cierp|-liw|-ość 7 impatience <niecierpliwy ~SFX:osc
 klapa 5 flap, hatch; flop, failure
 pamiąt|-k|-owy 0 commemorative, souvenir <pamiątka ~ADJ:owy
-o-|gląd|-aln|-ość 7 viewing figures <oglądać ~SFX:osc #around|look|-able
+o-|gląd|-aln|-ość 7 viewing figures <oglądać ~SFX:osc #all over|look|-able
 s-|kasować 10 to validate (a ticket); to delete <kasować =kasować ~ASP:pf
 belgij|-ski 6 Belgian <Belgia ~ADJ:ski
 z-|wrot|-ny 8 return; returnable (butelka zwrotna); turning (punkt zwrotny: turning point); reflexive <zwrot ~ADJ:ny
@@ -6220,7 +6219,7 @@ monarchia 2 monarchy
 Syberia 39 Siberia
 róż|-aniec 190 rosary <róża #rose|thing
 patelnia 37 frying pan
-za-|kład|-nik 16 hostage <zakład ~SFX:nik #beforehand|lay
+za-|kład|-nik 16 hostage <zakład ~SFX:nik #as a pledge|lay
 wy-|do-|sta|-ć 629 to get out; (się) to get out <dostać =wydostawać #out
 przy-|zwol|-enie 4 consent, permission (bookish; often silent) ~NOM:vn #to|allow|…-ing
 farmer 25 farmer
@@ -6704,7 +6703,7 @@ procesja 2 procession
 Jolanta 20 a woman’s name
 rzęsa 5 eyelash
 poczet 571 (na poczet) towards (a payment); (poczet sztandarowy) colour party
-na-|daj|-nik 18 transmitter <nadać ~SFX:nik #(faded)|give
+na-|daj|-nik 18 transmitter <nadać ~SFX:nik #onto|give
 pakt 9 pact
 z-|rzesz|-ać 22 to unite, to bring together (in an association) <zrzeszyć =zrzeszyć ~ASP:ipf #together|crowd|(verb)
 natężenie 4 intensity
@@ -7408,7 +7407,7 @@ za-|meldować 10 to report; to register (an address); (się) to check in (at a h
 za-|orać 1195 to plough; to crush (in an argument) (informal) <orać =orać #all over
 dyskoteka 23 disco
 przed-|dzień 1007 the day before, eve <dzień #before|day
-dokładn|-ość 7 accuracy, precision <dokładny ~SFX:osc
+do-|kład|-n|-ość 7 accuracy, precision <dokładny ~SFX:osc
 boj|-ówka 1 gang of thugs (political, or football fans); (bojówki) cargo trousers <bój
 geometria 2 geometry
 Azjat|-a 96 Asian (a man) <Azja
@@ -11096,7 +11095,7 @@ migrac|-yjny 0 migration <migracja ~INTL:yjny
 relig|-ijn|-ość 7 religiousness <religijny ~SFX:osc
 roleta 20 roller blind
 skok|-owy 0 sudden, by leaps; (staw skokowy) ankle joint <skok ~ADJ:owy
-od-|lew 3 cast (of metal, plaster) <odlać ~NOM:zero
+od-|lew 3 cast (of metal, plaster) <odlać #after a model|pour
 star|-sz|-yzna 113 the elders <starszy
 imprez|-ować 99 to party <impreza ~VRB:ować
 z-|degradować 10 to demote; to degrade <degradować =degradować #done
@@ -13582,7 +13581,7 @@ pod-|po-|rządkow|-ywać 198 to subordinate; (się) to submit, to comply <podpor
 pęk 13 bundle, bunch
 chrzcić 692 to baptise <chrzest =ochrzcić
 harować 266 to slave away (informal)
-nie-|dokładny 0 inaccurate, imprecise <dokładny ~ADJ:neg
+nie-|do-|kład|-ny 0 inaccurate, imprecise <dokładny ~ADJ:neg
 Galia 39 Gaul
 z-|budzić 60 to wake (somebody); (się) to wake up <budzić =budzić #done
 dziewięćset 401 nine hundred
@@ -16063,6 +16062,7 @@ wkład 35 23
 przykład 35 1
 wykładowca 44 34
 zakładka 1 69
+dokładny 8 17
 okładka 1 17
 odpowiedź 243 2
 opowiadanie 4 16
@@ -18901,6 +18901,7 @@ rysować vn=rysowanie pp=rysowany pa=rysujący ap=rysując
 pokazywać vn=pokazywanie pp=pokazywany pa=pokazujący ap=pokazując
 dawać vn=dawanie pp=dawany pa=dający ap=dając
 zdawać vn=zdawanie pp=zdawany pa=zdający ap=zdając
+dochodzić vn=dochodzenie pp=dochodzony ap=dochodząc
 wstawać vn=wstawanie pa=wstający ap=wstając
 sprzedawać vn=sprzedawanie pp=sprzedawany pa=sprzedający ap=sprzedając
 dostawać vn=dostawanie pa=dostający ap=dostając
@@ -19030,7 +19031,6 @@ wychodzić vn=wychodzenie ap=wychodząc imps=wychodzono
 wchodzić vn=wchodzenie ap=wchodząc imps=wchodzono
 przychodzić vn=przychodzenie ap=przychodząc
 odchodzić vn=odchodzenie ap=odchodząc
-dochodzić vn=dochodzenie pp=dochodzony ap=dochodząc
 przechodzić vn=przechodzenie ap=przechodząc imps=przechodzono
 schodzić vn=schodzenie ap=schodząc
 podchodzić vn=podchodzenie ap=podchodząc imps=podchodzono
@@ -19961,7 +19961,7 @@ do-|głęb|-n|-ie thoroughly, in depth <dogłębny ~ADV:o #as far as|deep|of …
 dogłębniej =com dogłębnie
 do-|jrza|-l|-e maturely <dojrzały ~ADV:o
 dokoła all around
-dokładn|-ie exactly, precisely; thoroughly <dokładny ~ADV:o
+do-|kład|-n|-ie exactly, precisely; thoroughly <dokładny ~ADV:o
 dokładniej =com dokładnie
 do-|myśl|-n|-ie by default <domyślny ~ADV:o
 doprawdy really, truly (literary)
@@ -20392,7 +20392,7 @@ nie-|dawn|-o recently, not long ago <dawno
 nie-|dba|-l|-e carelessly, sloppily <niedbały ~ADV:o
 nie-|dobrz|-e badly, not well; (to feel) sick <dobrze ~ADJ:neg
 nie-|do-|jrza|-l|-e immaturely <niedojrzały ~ADV:o
-nie-|dokładn|-ie inaccurately <niedokładny ~ADV:o
+nie-|do-|kład|-n|-ie inaccurately <niedokładny ~ADV:o
 nie-|do-|sta|-tecz|-n|-ie insufficiently, not enough <niedostateczny ~ADV:o
 nie-|duż|-o not much, not many <dużo
 nie-|fajn|-ie not nice, not cool (informal) <niefajny ~ADV:o

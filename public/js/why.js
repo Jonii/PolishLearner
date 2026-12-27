@@ -38,7 +38,7 @@
     return byPrep[`${prep} ${c}`] || OTHER[c] || null;
   }
 
-  const ASKED = { many: 'GEN:quantity', of: 'GEN:of', be: 'INS:byc', none: 'GEN:nie-ma', not: 'GEN:negation' };
+  const ASKED = { many: 'GEN:quantity', of: 'GEN:of', be: 'INS:byc', none: 'GEN:nie-ma', not: 'GEN:negation', wish: 'SW:wish', call: 'GEN:verbs' };
   const PARTNER = { ACC: 'GOV:acc', GEN: 'GOV:gen', INS: 'GOV:ins', LOC: 'GOV:loc' };
 
   // czekać na, zależeć od: the preposition belongs to the verb. Not wracać do, wyjmować z, where it means what it always does;
@@ -184,6 +184,7 @@
       return gov && gov.own.includes(c) ? `*${gov.name} ${x.after}* wants the ${name}` : `After *${x.after}* comes the ${name}`;
     }
     if (x.asked === 'verb') { const v = words.find(y => y.t === x.after); return `*${v ? dictionaryForm(v) : x.after}* wants the ${name}`; }
+    if (x.asked === 'wish' || x.asked === 'call') return `An unspoken *${x.asked === 'wish' ? 'życzę* (I wish you' : 'potrzebuję* (I need'}) wants the ${name}`;
     if (x.moved) return `*${x.after}* says when and who, and wants the form in *-ł*`;
     if (r.pos === 'verb') return r.key === 'inf' ? '' : PL.formSense(L, r.key) || '';
     if (r.pos === 'adj' && !x.stands && !(x.joint && x.joint.rule === 'SEN:to-ze')) {

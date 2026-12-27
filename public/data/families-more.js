@@ -15,11 +15,11 @@ PL.verb('siadać', { m: 'to sit down (impf.)', asp: 'impf', cls: 'v-am',
   pres: 'siadam siadasz siada siadamy siadacie siadają', past: 'siadał siadała siadało siadali siadały', imp: 'siadaj siadajmy siadajcie', vn: 'siadanie', ap: 'siadając' });
 PL.verb('stawić', { m: 'to make stand (only in prefixed verbs: postawić…)', asp: 'pf', hidden: 'bound', cls: 'v-isz',
   pres: 'stawię stawisz stawi stawimy stawicie stawią', past: 'stawił stawiła stawiło stawili stawiły', imp: 'staw stawmy stawcie', vn: 'stawienie', pp: 'stawiony' });
-PL.verb('stawiać', { m: 'to put (upright), stand; to bet', asp: 'impf', cls: 'v-am',
+PL.verb('stawiać', { m: 'to put (upright), stand; to bet; to buy (a drink)', asp: 'impf', cls: 'v-am',
   pres: 'stawiam stawiasz stawia stawiamy stawiacie stawiają', past: 'stawiał stawiała stawiało stawiali stawiały', imp: 'stawiaj stawiajmy stawiajcie', vn: 'stawianie', pa: 'stawiający', pp: 'stawiany', ap: 'stawiając' });
 PL.verb('rzucić', { m: 'to throw; to give up, quit', asp: 'pf', cls: 'v-isz',
   pres: 'rzucę rzucisz rzuci rzucimy rzucicie rzucą', past: 'rzucił rzuciła rzuciło rzucili rzuciły', imp: 'rzuć rzućmy rzućcie', vn: 'rzucenie', pp: 'rzucony' });
-PL.verb('rzucać', { m: 'to throw (impf.)', asp: 'impf', cls: 'v-am',
+PL.verb('rzucać', { m: 'to throw (impf.); to give up, quit', asp: 'impf', cls: 'v-am',
   pres: 'rzucam rzucasz rzuca rzucamy rzucacie rzucają', past: 'rzucał rzucała rzucało rzucali rzucały', imp: 'rzucaj rzucajmy rzucajcie', vn: 'rzucanie', pa: 'rzucający', pp: 'rzucany', ap: 'rzucając' });
 PL.verb('paść', { m: 'to fall (once), drop', asp: 'pf', cls: 'v-esz',
   pres: 'padnę padniesz padnie padniemy padniecie padną', past: 'padł padła padło padli padły', imp: 'padnij padnijmy padnijcie', vn: 'padnięcie' });
@@ -82,7 +82,7 @@ PL.verb('cząć', { m: 'to begin (only in prefixed verbs: zacząć…)', asp: 'p
 
 // Two prefixes at once, or a letter lost: nothing could work these out.
 PL.verb('zostawić', { from: ['zo', 'stawić'], m: 'to leave (behind)', asp: 'pf' });
-PL.verb('zauważyć', { from: ['zau', 'ważyć'], m: 'to notice', asp: 'pf' });
+PL.verb('zauważyć', { from: ['zau', 'ważyć'], m: 'to notice; to remark, point out', asp: 'pf' });
 PL.verb('zobowiązać', { from: ['zobo', 'wiązać'], m: 'to oblige', asp: 'pf' });
 PL.verb('lekceważyć', { from: ['lekce', 'ważyć'], m: 'to make light of, disregard', asp: 'impf' });
 PL.verb('obrócić', { m: 'to turn, rotate', asp: 'pf', cls: 'v-isz',
@@ -182,8 +182,8 @@ PL.nest({
   roots: { 'staw': 'make stand' },
   intro: '*Stawiać* is to make something *stać* (stand). Its nouns are what has been stood somewhere: a basis (*podstawa*), an exhibition (*wystawa*), a law (*ustawa*).',
   m: [
-    ['stawiać', 'staw|-iać', 'to put (upright), stand; to bet', null, null],
-    ['postawić', 'po-|staw|-ić', 'to put (upright), stand; to put up (a building)', 'ASP:pf', 'stawiać', { p: 'done', s: 'put, stand',
+    ['stawiać', 'staw|-iać', 'to put (upright), stand; to bet; to buy (a drink)', null, null],
+    ['postawić', 'po-|staw|-ić', 'to put (upright), stand; to put up (a building); to buy (a drink)', 'ASP:pf', 'stawiać', { p: 'done', s: 'put, stand',
       ex: [['{Postaw|Ustaw} wazon na stole.', 'Put the vase on the table.']],
       n: 'What stands is *stawiać*, what lies is *kłaść*: you stand a cup on the table and lay a book on it. *Ja stawiam!* = It’s on me!' }],
     ['wystawić', 'wy-|staw|-ić', 'to put out; to exhibit; to make out (an invoice); to stage (a play)', 'PFX:wy', 'stawić', { p: 'out', s: 'put out; exhibit', ipf: 'wystawiać',
@@ -259,7 +259,7 @@ PL.nest({
       ex: [['Ciąg dalszy {nastąpi}.', 'To be continued.']] }],
     ['wstąpić', 'w-|stąp|-ić', 'to join (an organisation); to drop in', 'PFX:w', 'stąpić', { p: 'in', s: 'join; drop in', lit: 'step in', ipf: 'wstępować',
       ex: [['Polska {wstąpiła|przystąpiła} do Unii Europejskiej w 2004 roku.', 'Poland joined the European Union in 2004.']] }],
-    ['przystąpić', 'przy-|stąp|-ić', 'to set about; to join; to sit (an exam)', 'PFX:przy', 'stąpić', { p: 'close', s: 'set about; join', lit: 'step up to', ipf: 'przystępować',
+    ['przystąpić', 'przy-|stąp|-ić', 'to set about; to join; to sit (an exam: do)', 'PFX:przy', 'stąpić', { p: 'close', s: 'set about; join', lit: 'step up to', ipf: 'przystępować',
       ex: [['{Przystąpiła|Podeszła} do egzaminu w czerwcu.', 'She sat the exam in June.']] }],
     ['zastąpić', 'za-|stąp|-ić', 'to replace, stand in for', 'PFX:za', 'stąpić', { p: 'in place of', lit: 'step in for', ipf: 'zastępować',
       ex: [['Kto cię {zastąpi|zastępuje} w poniedziałek?', 'Who’s standing in for you on Monday?']],
@@ -442,9 +442,9 @@ PL.nest({
     ['wypaść', 'wy-|paść', 'to fall out; to turn out; to fall (on a date)', 'PFX:wy', 'paść', { p: 'out', s: 'fall out', ipf: 'wypadać',
       ex: [['Telefon {wypadł} mi z ręki.', 'The phone slipped out of my hand.']],
       n: '*Egzamin wypadł dobrze* = the exam went well. The imperfective also judges: *Nie wypada* (It isn’t done).' }],
-    ['wpaść', 'w-|paść', 'to fall in; to drop by', 'PFX:w', 'paść', { p: 'in', ipf: 'wpadać',
+    ['wpaść', 'w-|paść', 'to fall in; to drop by; to hit upon (an idea: na); to run into, bump into (somebody: na)', 'PFX:w', 'paść', { p: 'in', ipf: 'wpadać',
       ex: [['{Wpadnij|Wpadaj} do mnie wieczorem.', 'Drop by my place this evening.']],
-      n: '*Wpaść na pomysł* (“fall onto an idea”) = to come up with an idea.' }],
+      n: '*Wpaść na pomysł*, “to fall onto an idea”, is to hit upon it.' }],
     ['przypaść', 'przy-|paść', 'to fall to (someone); to fall on (a date)', 'PFX:przy', 'paść', { p: 'to', s: 'fall to', ipf: 'przypadać',
       n: '*Przypaść komuś do gustu* = to be to someone’s taste.' }],
     ['napaść', 'na-|paść', 'to attack, assault', 'PFX:na', 'paść', { p: 'onto', s: 'attack', lit: 'fall on', ipf: 'napadać',
@@ -455,7 +455,7 @@ PL.nest({
     ['zapaść', 'za-|paść', 'to fall (night, silence); (się) to cave in, sink', 'PFX:za', 'paść', { p: 'over', s: 'fall (night)', ipf: 'zapadać',
       ex: [['{Zapadła|Nastała} cisza.', 'Silence fell.']],
       n: 'Decisions fall as well: *Zapadła decyzja* (a decision has been made).' }],
-    ['przepaść', 'prze-|paść', 'to be lost, go to waste; to fail (an election)', 'PFX:prze', 'paść', { p: 'through', s: 'be lost', lit: 'fall through', ipf: 'przepadać',
+    ['przepaść', 'prze-|paść', 'to be lost, go to waste; not to get elected', 'PFX:prze', 'paść', { p: 'through', s: 'be lost', lit: 'fall through', ipf: 'przepadać',
       ex: [['Bilety {przepadły}.', 'The tickets went to waste.']],
       n: 'As a noun, *przepaść* is an abyss. And *przepadać za czymś*, “to be lost behind something”, is to adore it: *Nie przepadam za kawą* (I’m not mad about coffee).' }],
     ['rozpaść się', 'roz-|paść', 'to fall apart', 'PFX:roz', 'paść', { p: 'apart', ipf: 'rozpadać się',
@@ -550,7 +550,7 @@ PL.nest({
   intro: 'Pouring: perfective *-lać* (*naleję, nalał*), imperfective *-lewać*, nouns in *-lew*. Money is poured from account to account (*przelew*), and rain comes in one long pour (*ulewa*).',
   m: [
     ['lać', 'la|-ć', 'to pour; to pour with rain', null, null, { n: '*Leje jak z cebra* = it’s pouring down (“as from a bucket”).' }],
-    ['nalać', 'na-|la|-ć', 'to pour (a drink)', 'PFX:na', 'lać', { p: 'full', ipf: 'nalewać',
+    ['nalać', 'na-|la|-ć', 'to pour (into something)', 'PFX:na', 'lać', { p: 'full', ipf: 'nalewać',
       ex: [['{Nalej} mi wody, proszę.', 'Pour me some water, please.']] }],
     ['wylać', 'wy-|la|-ć', 'to pour out, spill; to overflow', 'PFX:wy', 'lać', { p: 'out', ipf: 'wylewać',
       ex: [['{Wylałam|Rozlałam} kawę na klawiaturę.', 'I (f.) spilled coffee on the keyboard.']] }],
@@ -562,7 +562,7 @@ PL.nest({
       ex: [['{Przelałem} ci sto złotych.', 'I (m.) have transferred you a hundred zlotys.']] }],
     ['rozlać', 'roz-|la|-ć', 'to spill; to pour out (into glasses)', 'PFX:roz', 'lać', { p: 'apart', s: 'spill', ipf: 'rozlewać',
       ex: [['Kto {rozlał|wylał} mleko?', 'Who spilled the milk?']] }],
-    ['dolać', 'do-|la|-ć', 'to top up, pour some more', 'PFX:do', 'lać', { p: 'extra', s: 'top up', ipf: 'dolewać',
+    ['dolać', 'do-|la|-ć', 'to add (a liquid), top up', 'PFX:do', 'lać', { p: 'extra', s: 'top up', ipf: 'dolewać',
       ex: [['{Dolać} ci herbaty?', 'Shall I top up your tea?']] }],
     ['oblać', 'ob-|la|-ć', 'to pour over, drench; (informal) to fail (an exam); to drink to', 'PFX:o', 'lać', { p: 'all over', s: 'drench; fail', ipf: 'oblewać',
       ex: [['{Oblał} egzamin z fizyki.', 'He failed his physics exam.']],
@@ -598,7 +598,7 @@ PL.nest({
   intro: 'Holding. Latin *tenere* (hold) hides in the translations: *utrzymać* is to “main-tain”, *otrzymać* to “ob-tain”, *zatrzymać* to “de-tain”, *podtrzymać* to “sus-tain”. The imperfectives end in *-trzymywać*.',
   m: [
     ['trzymać', 'trzym|-ać', 'to hold, keep', null, null, { n: '*Trzymaj się!* = Take care! (“hold on”). *Trzymam kciuki* (“I’m holding my thumbs”) = I’ll keep my fingers crossed.' }],
-    ['zatrzymać', 'za-|trzym|-ać', 'to stop; to keep; to detain', 'PFX:za', 'trzymać', { p: 'for keeps', s: 'stop; keep', ipf: 'zatrzymywać',
+    ['zatrzymać', 'za-|trzym|-ać', 'to stop; to keep; to detain', 'PFX:za', 'trzymać', { p: 'in place', s: 'stop; keep', ipf: 'zatrzymywać',
       ex: [['Policja {zatrzymała} dwie osoby.', 'The police detained two people.'], ['Reszty nie trzeba, proszę {zatrzymać}.', 'Please keep the change.']] }],
     ['otrzymać', 'o-|trzym|-ać', 'to receive, obtain', 'PFX:o', 'trzymać', { p: '(faded)', ipf: 'otrzymywać',
       ex: [['{Otrzymaliśmy} pana list.', 'We have received your letter. (to a man)']],
@@ -615,14 +615,14 @@ PL.nest({
       ex: [['{Przytrzymaj|Trzymaj} drzwi, proszę.', 'Hold the door, please.']] }],
     ['podtrzymać', 'pod-|trzym|-ać', 'to support, keep going', 'PFX:pod', 'trzymać', { p: 'under', s: 'support', lit: 'hold from under', ipf: 'podtrzymywać',
       n: 'Latin *sus-tinere*, “hold from under”, became *sustain*.' }],
-    ['wstrzymać', 'ws-|trzym|-ać', 'to suspend, hold up; (się) to abstain', 'PFX:wz', 'trzymać', { p: 'up', s: 'hold up', ipf: 'wstrzymywać',
+    ['wstrzymać', 'ws-|trzym|-ać', 'to hold (one’s breath), hold back; to suspend, hold up; (się) to abstain', 'PFX:wz', 'trzymać', { p: 'up', s: 'hold up', ipf: 'wstrzymywać',
       ex: [['{Wstrzymaj|Zatrzymaj} oddech.', 'Hold your breath.']],
       n: 'English *holds up* the traffic as well.' }],
     ['powstrzymać', 'po-|ws-|trzym|-ać', 'to hold back, stop (someone from)', 'PFX:po', 'wstrzymać', { p: 'done', s: 'hold back', gl: ['done', 'up', 'hold', ''], ipf: 'powstrzymywać',
       ex: [['Nie mogłem się {powstrzymać|wstrzymać}.', 'I (m.) couldn’t help myself.']] }],
     ['przetrzymać', 'prze-|trzym|-ać', 'to get through, sit out; to keep too long', 'PFX:prze', 'trzymać', { p: 'through', s: 'get through', ipf: 'przetrzymywać',
       ex: [['Jakoś {przetrzymamy|wytrzymamy} tę zimę.', 'We’ll get through this winter somehow.']] }],
-    ['potrzymać', 'po-|trzym|-ać', 'to hold (for a moment)', 'PFX:po', 'trzymać', { p: 'a while', s: 'hold a moment',
+    ['potrzymać', 'po-|trzym|-ać', 'to hold, keep (for a while)', 'PFX:po', 'trzymać', { p: 'a while', s: 'hold a moment',
       ex: [['{Potrzymasz|Przytrzymasz} mi torbę?', 'Will you hold my bag for a moment?']] }],
     ['utrzymanie', 'u-|trzym|-anie', 'upkeep, cost of living', 'NOM:vn', 'utrzymać', {
       ex: [['Koszty {utrzymania} ciągle rosną.', 'The cost of living keeps going up.']] }],
@@ -667,7 +667,7 @@ PL.nest({
     ['wynająć', 'wy-|na-|ją|-ć', 'to rent; to hire', 'PFX:wy', 'nająć', { p: 'out', s: 'rent', gl: ['out', 'onto', 'take', ''], ipf: 'wynajmować',
       ex: [['Chcemy {wynająć|wynajmować|nająć} mieszkanie w centrum.', 'We want to rent a flat in the centre.']],
       n: 'It goes both ways: *od kogoś* is to rent from someone, *komuś* is to rent out to them.' }],
-    ['zajęty', 'za-|ję|-ty', 'busy; taken, engaged', null, 'zająć', { pos: 'adj', gl: ['for keeps', 'take', '…-ed'], lit: 'taken up' }],
+    ['zajęty', 'za-|ję|-ty', 'busy; taken, engaged', null, 'zająć', { pos: 'adj', gl: ['(faded)', 'take', '…-ed'], lit: 'taken up' }],
     ['zajęcie', 'za-|ję|-cie', 'occupation, activity; (pl.) classes', 'NOM:vn', 'zająć', {
       ex: [['O której kończysz {zajęcia}?', 'What time do your classes finish?']] }],
     ['przyjęcie', 'przy-|ję|-cie', 'party, reception; acceptance', 'NOM:vn', 'przyjąć', { lit: 'a taking-in (of guests)',
@@ -714,7 +714,7 @@ PL.nest({
       n: 'English *for-bid* and German *ver-bieten* turn a “bid” into its opposite in the same way.' }],
     ['nakazać', 'na-|kaz|-ać', 'to order, instruct', 'PFX:na', 'kazać', { p: 'onto', s: 'order', lit: 'put an order on (someone)', ipf: 'nakazywać',
       ex: [['Sąd {nakazał} zwrot pieniędzy.', 'The court ordered the money to be returned.']] }],
-    ['rozkazać', 'roz-|kaz|-ać', 'to command', 'PFX:roz', 'kazać', { p: '(faded)', lit: 'tell in full', ipf: 'rozkazywać',
+    ['rozkazać', 'roz-|kaz|-ać', 'to command', 'PFX:roz', 'kazać', { p: '(faded)', ipf: 'rozkazywać',
       n: 'In Russian the same verb, *rasskazat’*, is still “to tell a story”.' }],
     ['skazać', 's-|kaz|-ać', 'to sentence, condemn', 'PFX:z', 'kazać', { p: 'done', s: 'sentence', ipf: 'skazywać',
       ex: [['Sąd {skazał} go na pięć lat więzienia.', 'The court sentenced him to five years in prison.']] }],
@@ -1109,7 +1109,7 @@ PL.nest({
       ex: [['To było {przeznaczenie}!', 'It was destiny!']] }],
     ['znaczek', 'znacz|-ek', '(postage) stamp; badge', 'DIM:m', 'znak', { lit: 'a little sign',
       ex: [['Poproszę {znaczek} na list do Finlandii.', 'A stamp for a letter to Finland, please.']] }],
-    ['odznaka', 'od-|znak|-a', 'badge, distinction', 'NOM:zero', 'odznaczyć'],
+    ['odznaka', 'od-|znak|-a', 'badge, distinction', 'NOM:zero', 'odznaczyć', { p: 'apart' }],
     ['oznaka', 'o-|znak|-a', 'sign, symptom', 'NOM:zero', 'oznaczyć', {
       ex: [['To {oznaka|objaw|znak} zmęczenia.', 'It’s a sign of tiredness.']] }],
     ['znacznie', 'znacz|-n|-ie', 'considerably, much', 'ADV:o', 'znaczny', { pos: 'adv', fm: 'considerable', lit: 'markedly',

@@ -214,6 +214,7 @@ PL.idioms({
   'stać/utknąć w_korku/w_korkach': 'to be stuck in traffic',
   'iść/pójść na_kompromis': 'to compromise',
   'iść/pójść jak_z_płatka': 'to go without a hitch',
+  'iść/pójść po myśli (komuś)': 'to go (somebody’s) way',
   'wyświadczyć/wyświadczać przysługę (komuś)': 'to do (somebody) a favour',
   'siedzieć cicho': 'to keep quiet',
   'jeść/zjeść na_mieście': 'to eat out',
@@ -290,10 +291,14 @@ PL.idioms({
 
   // to go, come, fall
   'iść/pójść/chodzić spać': 'to go to bed',
+  'jeździć/pojeździć na_nartach': 'to ski',
+  'jeździć/pojeździć na_łyżwach': 'to skate',
+  'jeździć/pojechać na_narty': 'to go skiing',
   'iść/pójść do_łóżka': 'to go to bed',
   'iść/pójść na_całość': 'to go all out, to hold nothing back',
   'przyjść/przychodzić na świat': 'to be born',
   'przyjść/przychodzić do głowy (komuś)': 'to occur to (somebody)',
+  'wpaść/wpadać do głowy (komuś)': 'to come to (somebody’s) mind',
   'przyjść/przychodzić na myśl (komuś)': 'to come to mind',
   'wpaść/wpadać na pomysł': 'to have an idea',
   'wpaść/wpadać w oko (komuś)': 'to catch (somebody’s) eye',

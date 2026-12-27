@@ -539,7 +539,7 @@
         // na jego film: "him" would be niego there
         if (r.kind === 'little' && POSSESSIVE.test(k)) s += prev && prev.readings[0].kind === 'prep' ? 7 : nextUp && nextUp.readings.some(nominal) ? 3 : -3;
         if (nominal(r) && isCase(c)) {
-          s += PRIOR[c] - (/^vn\.pl/.test(r.key || '') ? 1.5 : cell.startsWith('pl') ? 0.15 : 0);
+          s += PRIOR[c] - (/^vn\.pl/.test(r.key || '') ? 1.5 : cell.startsWith('pl') ? (WISHED.test(r.word || '') ? 2 : 0.15) : 0);      // Szczęścia nie da się kupić: there is only one of it
           if (gov) {
             s += gov.cases.includes(c) || (c === 'GEN' && gov.word === 'za' && ERA.test(r.word || '')) ? 4 : -3;
             if (gov.own.length) s += gov.own.includes(c) ? 3 : 0;                                                          // Czekaj na mnie.
@@ -907,7 +907,7 @@
 
   /* ── Why is it in that case? ──
      x.asked says who asked for it, x.after which word that was, x.eg what the ending stands for:
-     szukam pracy → verb, szukam, "after szukam"; nie mam czasu → not, "not any"; jest lekarzem → be, "as". */
+     szukam pracy → verb, szukam, "after szukam"; nie mam czasu → not, "after nie"; jest lekarzem → be, "as". */
 
   function askers(words) {
     words.forEach((x, i) => {
@@ -922,14 +922,14 @@
       if (prev && x.with === prev) { if (prev.asked) Object.assign(x, { asked: prev.asked, after: prev.after, eg: prev.eg }); return; }      // językami obcymi
       if (x.asker) set('verb', x.asker, c === 'DAT' ? '' : `with ${x.asker.t}`);      // Czego się boisz?
       else if (c === 'GEN' && h.many) set('many', h.many);
-      else if (c === 'GEN' && x.denied) set(x.denied.how, x.denied.by, x.denied.how === 'none' ? 'none' : 'not any');
-      else if (c === 'GEN' && h.negated && h.asks.includes('ACC') && !gives(h.name) && !h.ofNoun) set('not', h.verb, 'not any');      // Nie chcę kawy.
+      else if (c === 'GEN' && x.denied) set(x.denied.how, x.denied.by, x.denied.how === 'none' ? 'none' : 'after nie');
+      else if (c === 'GEN' && h.negated && h.asks.includes('ACC') && !gives(h.name) && !h.ofNoun) set('not', h.verb, 'after nie');      // Nie chcę kawy.
       else if (c === 'GEN' && h.ofNoun && FRAME[h.name] !== 'kogoś czegoś') set('of');                              // but: uczyć siostrę matematyki
       else if (c !== 'ACC' && h.asks.includes(c)) set('verb', h.verb, c === 'DAT' ? '' : `after ${h.verb.t}`);
       else if (prev && prev.readings[0].pos === 'adj' && c !== 'ACC' && (ASKS[listedAs(words, i - 1, prev.readings[0])] || []).includes(c)) set('verb', prev, `after ${prev.t}`);      // pełen ludzi
       else if (h.be && c === 'INS') set('be', h.verb, 'as');
       else if (h.none && c === 'GEN') set('none', h.verb, 'none');
-      else if (h.negated && c === 'GEN') set('not', h.verb, 'not any');
+      else if (h.negated && c === 'GEN') set('not', h.verb, 'after nie');
     });
   }
 
@@ -990,6 +990,7 @@
     for (let j = i + 1; senses && j < words.length && j < i + 5 && !words[j].breaks; j++) {
       const n = words[j].readings[0], c = caseIn(n);
       if (noun && c !== 'GEN') break;      // do końca miesiąca, but do Krakowa raz w miesiącu
+      if (r.word === 'na' && /^(północ|południe)$/.test(n.word || '') && !words.some(y => /^(umówić|umawiać|przełożyć|zaplanować|planować|wyznaczyć)$/.test(y.readings[0].word || ''))) return null;      // Ptaki lecą na południe: to the south, not for noon
       if ((isTime(n) && n.word !== 'czas') || WHEN.test(n.word || '')) {
         const got = senses[r.case] || (((words[j].digits && !r.case) || n.kind === 'little') && Object.values(senses)[0]);      // od jutra
         if (got === 'on' && LASTS.test(n.word)) return 'in, within';                       // w piątek, but zrobić coś w godzinę
@@ -1060,6 +1061,7 @@
       const byIt = y => Object.assign(y, { asked: 'prep', after: PL.norm(x.t), eg: `after ${PL.norm(x.t)}` });
       for (let j = i + 1; j < words.length && j < i + 6 && !words[j].breaks; j++) {
         const n = words[j].readings[0], up = words[j + 1];
+        if (n.kind === 'little' && POSSESSIVE.test(PL.norm(words[j].t)) && up && !up.breaks && up.readings.some(nominal)) continue;      // w jego domu
         // na 5 osób, za 10 minut: the preposition asks the number, and the number the noun
         const c = isCounted(words[j]) && (!r.cases.GEN || r.word === 'za') ? 'ACC' : caseIn(n);
         if (r.word === 'około' && c !== 'GEN' && (counts(n) || ORDINAL.test(n.word || ''))) break;      // około jedną trzecią powierzchni
@@ -1152,6 +1154,7 @@
     });
     markClauses(words);
     exclaims(words);
+    wishes(words);
     const frozen = markFixed(words);
     score(words);
     PL.relate(words);
@@ -1182,6 +1185,21 @@
       else if (called.length) N.readings = called;
       else return;
       x.readings = [{ kind: 'little', word: 'o', m: 'oh', sure: true }];
+    });
+  }
+
+  // Powodzenia! Zdrowia i szczęścia! Cierpliwości! Pomocy! A genitive that hangs on what is not said: życzę, potrzebuję.
+  const WISHED = /^(powodzenie|szczęście|zdrowie|pomyślność|odwaga|cierpliwość|wytrwałość|spokój)$/, CALLED = /^(pomoc|ratunek)$/;
+  function wishes(words) {
+    words.forEach((x, i) => {
+      if (!(x.starts || !i)) return;
+      const end = words.findIndex((y, k) => k > i && y.starts), said = words.slice(i, end < 0 ? undefined : end);
+      if (said.some(y => y.readings.length && y.readings.every(r => /^(pres|past|fut|cond|imp|inf)/.test(r.key || '')))) return;
+      for (const y of said) {
+        const of = y.readings.filter(r => r.key === 'sg.GEN' && (WISHED.test(r.word) || CALLED.test(r.word)));
+        if (of.length) Object.assign(y, { readings: of, asked: WISHED.test(of[0].word) ? 'wish' : 'call', after: null, eg: '' });
+        else if (!/^(i|oraz|dużo|wiele)$/.test(PL.norm(y.t))) return;
+      }
     });
   }
 
@@ -1385,7 +1403,7 @@
       return [{ t: x.t.slice(0, r.prefix.length), r: 'pfx', g: PL.AFFIX[`${r.prefix}-`] || '' }, ...rest];
     }
     const root = ps => (x.root ? ps.map(p => (p.r === 'root' ? { ...p, g: x.root } : p)) : ps);      // whose, his own: see joints.js
-    return root(PL.parts(x.t, { lemma: r.word, key: r.key, eg: x.eg || '', moved: x.moved, held: !!(x.had && x.had.gov), ...(r.member ? { nest: r.member.nest, member: r.member.i } : {}) }));
+    return root(PL.parts(x.t, { lemma: r.word, key: r.key, said: r.m, eg: x.eg || '', moved: x.moved, held: !!(x.had && x.had.gov), ...(r.member ? { nest: r.member.nest, member: r.member.i } : {}) }));
   }
 
   Object.assign(PL, {

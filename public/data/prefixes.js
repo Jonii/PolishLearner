@@ -30,7 +30,7 @@ PL.verb('myślić', { m: 'to think (only in prefixed verbs: wymyślić…)', asp
   pres: 'myślę myślisz myśli myślimy myślicie myślą', past: 'myślił myśliła myśliło myślili myśliły', imp: 'myśl myślmy myślcie' });
 
 // Real base verbs that the families need.
-PL.verb('prowadzić', { m: 'to lead; to drive (a car); to run (a business)', asp: 'impf', cls: 'v-isz',
+PL.verb('prowadzić', { m: 'to lead; to drive (a car); to run (a business); to conduct, carry on (talks, research)', asp: 'impf', cls: 'v-isz',
   pres: 'prowadzę prowadzisz prowadzi prowadzimy prowadzicie prowadzą', past: 'prowadził prowadziła prowadziło prowadzili prowadziły',
   imp: 'prowadź prowadźmy prowadźcie' });
 PL.verb('patrzeć', { m: 'to look', asp: 'impf', cls: 'v-ysz',
@@ -50,21 +50,21 @@ PL.verb('chorować', { m: 'to be ill', asp: 'impf', cls: 'v-uje',
 PL.verb('wyjść', { m: 'to go out, leave; to come out (a book, a film)', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'wyjdę wyjdziesz wyjdzie wyjdziemy wyjdziecie wyjdą', past: 'wyszedł wyszła wyszło wyszli wyszły', imp: 'wyjdź wyjdźmy wyjdźcie' });
 PL.verb('wejść', { m: 'to go in, enter', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'wejdę wejdziesz wejdzie wejdziemy wejdziecie wejdą', past: 'wszedł weszła weszło weszli weszły', imp: 'wejdź wejdźmy wejdźcie' });
 PL.verb('przyjść', { m: 'to come, arrive', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'przyjdę przyjdziesz przyjdzie przyjdziemy przyjdziecie przyjdą', past: 'przyszedł przyszła przyszło przyszli przyszły', imp: 'przyjdź przyjdźmy przyjdźcie' });
-PL.verb('odejść', { m: 'to walk away, leave', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'odejdę odejdziesz odejdzie odejdziemy odejdziecie odejdą', past: 'odszedł odeszła odeszło odeszli odeszły', imp: 'odejdź odejdźmy odejdźcie' });
-PL.verb('dojść', { m: 'to get to, reach', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'dojdę dojdziesz dojdzie dojdziemy dojdziecie dojdą', past: 'doszedł doszła doszło doszli doszły', imp: 'dojdź dojdźmy dojdźcie' });
-PL.verb('przejść', { m: 'to cross, go through', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'przejdę przejdziesz przejdzie przejdziemy przejdziecie przejdą', past: 'przeszedł przeszła przeszło przeszli przeszły', imp: 'przejdź przejdźmy przejdźcie' });
+PL.verb('odejść', { m: 'to walk away, leave (for good); to come off (paint, a sole)', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'odejdę odejdziesz odejdzie odejdziemy odejdziecie odejdą', past: 'odszedł odeszła odeszło odeszli odeszły', imp: 'odejdź odejdźmy odejdźcie' });
+PL.verb('dojść', { m: 'to get to, reach (on foot)', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'dojdę dojdziesz dojdzie dojdziemy dojdziecie dojdą', past: 'doszedł doszła doszło doszli doszły', imp: 'dojdź dojdźmy dojdźcie' });
+PL.verb('przejść', { m: 'to cross; to go through; to pass', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'przejdę przejdziesz przejdzie przejdziemy przejdziecie przejdą', past: 'przeszedł przeszła przeszło przeszli przeszły', imp: 'przejdź przejdźmy przejdźcie' });
 PL.verb('zejść', { m: 'to go down', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'zejdę zejdziesz zejdzie zejdziemy zejdziecie zejdą', past: 'zszedł zeszła zeszło zeszli zeszły', imp: 'zejdź zejdźmy zejdźcie' });
 PL.verb('podejść', { m: 'to walk up to, approach', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'podejdę podejdziesz podejdzie podejdziemy podejdziecie podejdą', past: 'podszedł podeszła podeszło podeszli podeszły', imp: 'podejdź podejdźmy podejdźcie' });
 PL.verb('nadejść', { m: 'to come, arrive (of time, news)', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'nadejdę nadejdziesz nadejdzie nadejdziemy nadejdziecie nadejdą', past: 'nadszedł nadeszła nadeszło nadeszli nadeszły' });
-PL.verb('obejść', { m: 'to walk around', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'obejdę obejdziesz obejdzie obejdziemy obejdziecie obejdą', past: 'obszedł obeszła obeszło obeszli obeszły', imp: 'obejdź obejdźmy obejdźcie' });
+PL.verb('obejść', { m: 'to walk around; to get around (a rule)', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'obejdę obejdziesz obejdzie obejdziemy obejdziecie obejdą', past: 'obszedł obeszła obeszło obeszli obeszły', imp: 'obejdź obejdźmy obejdźcie' });
 PL.verb('najść', { m: 'to come over (a mood, an urge)', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'najdę najdziesz najdzie najdziemy najdziecie najdą', past: 'naszedł naszła naszło naszli naszły', imp: 'najdź najdźmy najdźcie' });
 PL.verb('wzejść', { m: 'to rise (sun, moon); to come up (plants)', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'wzejdę wzejdziesz wzejdzie wzejdziemy wzejdziecie wzejdą', past: 'wzeszedł wzeszła wzeszło wzeszli wzeszły' });
 PL.verb('rozejść', { m: '(się) to disperse; to split up', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'rozejdę rozejdziesz rozejdzie rozejdziemy rozejdziecie rozejdą', past: 'rozszedł rozeszła rozeszło rozeszli rozeszły', imp: 'rozejdź rozejdźmy rozejdźcie' });
 PL.verb('ujść', { m: 'to escape; to get away with', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'ujdę ujdziesz ujdzie ujdziemy ujdziecie ujdą', past: 'uszedł uszła uszło uszli uszły', imp: 'ujdź ujdźmy ujdźcie' });
-PL.verb('zajść', { m: 'to drop in; to set (sun)', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'zajdę zajdziesz zajdzie zajdziemy zajdziecie zajdą', past: 'zaszedł zaszła zaszło zaszli zaszły', imp: 'zajdź zajdźmy zajdźcie' });
+PL.verb('zajść', { m: 'to drop in; to set (of the sun); to go (too) far; to occur (a change, a mistake)', asp: 'pf', base: 'iść', cls: 'v-esz', pres: 'zajdę zajdziesz zajdzie zajdziemy zajdziecie zajdą', past: 'zaszedł zaszła zaszło zaszli zaszły', imp: 'zajdź zajdźmy zajdźcie' });
 
 // Verbs in -stać: the past of *stać*, the future of *stanąć* (przestał, przestanę).
-[['przestać', 'to stop (doing)', 1], ['powstać', 'to arise; to rise up', 1], ['zastać', 'to find (someone in)'], ['przystać', 'to agree to', 1],
+[['przestać', 'to stop (doing)', 1], ['powstać', 'to arise, come into being; to rise up', 1], ['zastać', 'to find (someone in)'], ['przystać', 'to agree to', 1],
  ['rozstać', '(się) to part, split up', 1], ['ustać', 'to cease, die down'], ['nastać', 'to set in'],
 ].forEach(([w, m, imp]) => {
   const p = w.slice(0, -4), all = (stem, ends) => ends.split(' ').map(e => p + stem + e).join(' ');
@@ -74,7 +74,7 @@ PL.verb('zajść', { m: 'to drop in; to set (sun)', asp: 'pf', base: 'iść', cl
 // Every other prefixed verb gets its forms and its partner from its row in families.js
 // (js/conjugate.js does it). Here are only the ones with a meaning of their own as well.
 [['ob', 'chodzić', 'to walk around; to celebrate; to concern', 'impf'], ['u', 'chodzić', 'to escape; to be considered (za)', 'impf'],
- ['u', 'dawać', 'to pretend; (się) to succeed', 'impf'], ['wy', 'kładać', 'to lay out; to lecture', 'impf'],
+ ['u', 'dawać', 'to pretend; (się) to succeed, work out; to go (formal)', 'impf'], ['wy', 'kładać', 'to lay out; to lecture', 'impf'],
  ['roz', 'jechać', 'to run over; (się) to drive off in all directions', 'pf'], ['wy', 'prowadzić', 'to lead out; (się) to move out', 'pf'],
  ['prze', 'prowadzić', 'to carry out; (się) to move house', 'pf'],
 ].forEach(([p, base, m, asp]) => PL.verb(p + base, { from: [p, base], m, asp }));
@@ -125,7 +125,7 @@ PL.rules('prefixes', 'PFX', {
   'PFX:z': { o: 7, f: 3, t: '*z- / s- / ze-*: down; together; done',
     x: '**Down** or **off**: *zejść* (go down), *zjechać* (drive down), *zmyć* (wash off). **Together**: *zebrać* (gather), *złożyć* (put together), *zmówić się* (plot). And very often it only says **done**: *zrobić, zjeść*. The spelling follows the sound: *s-* before most voiceless consonants (*spisać, schodzić*) but *z-* before *s* and *sz* (*zszedł*), *ś-* before *ć* (*ściągnąć*), and *ze-* before a difficult cluster (*zebrać, zejść*).' },
   'PFX:za': { o: 8, f: 3, t: '*za-*: behind; for keeps; starting',
-    x: '**Behind** or **over**: *zajść* (set, of the sun), *zaglądać* (peek in), *zakryć* (cover up). **For keeps**, so that it is yours or stays put: *zapisać* (write down), *zamówić* (order), *zarobić* (earn), *założyć* (put on, found). **To a place**: *zanieść* (take there), *zaprowadzić* (lead there). **Shut**: *zawiązać* (do up), *zastawić* (block), *zakazać* (forbid). **In place of**: *zastąpić* (replace), *zamienić* (swap). **On someone**: *zadać* (set, inflict), *zarzucić* (accuse of). **Away**: *zabrać* (take away), *zapomnieć* (forget). **Starting**: *zapłakać* (burst out crying), *zachorować* (fall ill). **Lost in it**: *zaczytać się* (get absorbed in reading), *zakochać się* (fall in love). And often just **done**: *załączyć* (attach), *zauważyć* (notice).' },
+    x: '**Behind** or **over**: *zajść* (set, of the sun), *zakryć* (cover up). **To a place**: *zanieść* (take there), *zaprowadzić* (lead there), *zaglądać* (look in). **For keeps**, so that it is yours: *zapisać* (write down), *zarobić* (earn). **In place**, so that it holds: *założyć* (put on, found), *zatrzymać* (stop). **In advance**: *zamówić* (order), *zapowiedzieć* (announce). **Shut**: *zawiązać* (do up), *zastawić* (block), *zakazać* (forbid). **In place of**: *zastąpić* (replace), *zamienić* (swap). **On someone**: *zadać* (set, inflict), *zarzucić* (accuse of). **Away**: *zabrać* (take away), *zapomnieć* (forget). **Starting**: *zapłakać* (burst out crying), *zachorować* (fall ill). **Lost in it**: *zaczytać się* (get absorbed in reading), *zakochać się* (fall in love). And often just **done**: *załączyć* (attach), *zauważyć* (notice).' },
   'PFX:po': { o: 9, f: 3, t: '*po-*: a while; off; done',
     x: '**A while**: *poczytać* (read for a bit), *popatrzeć* (have a look). **Off** you go: *pójść, pojechać* (set off), *posłać* (send off). Often just **done**: *poprowadzić* (lead, run). **To pieces**: *pociąć* (cut up), *połamać* (break up). It also starts a feeling, *polubić* (come to like), covers a thing **all over**, *pokryć*, and in *podać* (hand over, pass) it is simply **over**.' },
   'PFX:roz': { o: 10, f: 2, t: '*roz- / roze-*: apart; to many; un-',

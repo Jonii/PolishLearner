@@ -113,3 +113,29 @@ test('person endings are the same for every verb', () => {
     assert.ok(ends.includes(last.t), `${f}: ending "${last.t}"`);
   })));
 });
+
+test('a prefix says something else in each meaning of its word', () => {
+  const mem = PL.MEMBER['zajść'][0], first = m => PL.wordParts(m)[0].g;
+  assert.equal(first(mem), 'behind');
+  assert.equal(first(PL.inSense(mem, 'to drop in')), 'to a place');
+  assert.equal(first(PL.inSense(mem, 'to occur (a change, a mistake)')), '(faded)');
+  assert.deepEqual([...PL.inSense(mem, 'to drop in').way], [], 'the literal way belongs to the first meaning');
+  // … and once for each thing it says: what the page of a word and the page of a prefix show
+  const rows = PL.bySense(mem);
+  assert.deepEqual([...rows].map(r => r.p), ['behind', 'to a place', '(faded)']);
+  assert.match(rows[1].m, /drop in; .*far/);
+  // In a text, the meaning that fits brings its label with it.
+  const said = (text, w) => { const res = PL.analyze(text), x = res.tokens.find(y => y.t === w); return PL.readingParts(x)[0].g; };
+  assert.equal(said('Słońce zaszło.', 'zaszło'), 'behind');
+  assert.equal(said('Zaszła do sąsiadki.', 'Zaszła'), 'to a place');
+  // An imperfective follows its perfective.
+  assert.equal(said('Po drodze zachodzimy do piekarni.', 'zachodzimy'), 'to a place');
+});
+
+test('a card about a word shows the prefix as its sentence means it', () => {
+  const cards = PL.ITEMS.filter(it => it.nest != null && it.type === 'cloze' && PL.NESTS.some(n => n.id === it.nest) && PL.memberIn(it) && PL.memberIn(it).other);
+  assert.ok(cards.length > 30, String(cards.length));
+  const other = cards.filter(it => PL.memberIn(it).p !== PL.NEST[it.nest].members[it.member].p);
+  assert.ok(other.length > 5, String(other.length));
+  other.forEach(it => assert.ok(PL.LABELS[it.lemma] || Object.keys(PL.LABELS).some(w => (PL.MEMBER[w] || PL.MEMBER[`${w} się`] || []).includes(PL.NEST[it.nest].members[it.member])), it.id));
+});

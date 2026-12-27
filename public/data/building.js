@@ -755,7 +755,7 @@ PL.nest({
     ['zamknięty', 'zamknię|-ty', 'closed, shut', 'PART:ny', 'zamknąć', { pos: 'adj', ex: [['Sklep jest dziś {zamknięty}.', 'The shop is closed today.']] }],
     ['otwarty', 'otwar|-ty', 'open', 'PART:ny', 'otworzyć', { pos: 'adj', n: 'An irregular participle: *otworzyć → otwarty*.' }],
     ['zmęczony', 'zmęcz|-ony', 'tired', 'PART:ny', 'zmęczyć', { pos: 'adj', fm: 'to tire out', lit: 'tired out' }],
-    ['zajęty', 'zaję|-ty', 'busy; taken (seat)', 'PART:ny', 'zająć', { pos: 'adj', fm: 'to occupy, take up',
+    ['zajęty', 'zaję|-ty', 'busy; taken, engaged', 'PART:ny', 'zająć', { pos: 'adj', fm: 'to occupy, take up',
       ex: [['Przepraszam, czy to miejsce jest {zajęte}?', 'Excuse me, is this seat taken?']] }],
     ['smażony', 'smaż|-ony', 'fried', 'PART:ny', 'smażyć', { pos: 'adj', fm: 'to fry' }],
     ['znany', 'zn|-any', 'well-known, famous', 'PART:ny', 'znać', { pos: 'adj', lit: 'known' }],

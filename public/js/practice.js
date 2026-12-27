@@ -420,11 +420,11 @@ const Practice = (() => {
 
   // Knowing that the prefix means "over again" here narrows it down without giving the word away.
   // Not when the cue shows the prefix already (przepisać → przepis).
-  const prefixHelps = it => { const m = memberOf(it); return !!m && !!m.p && !it.ipf && it.type !== 'lemma' && (it.type !== 'build' || /^(PFX|ASP):/.test(it.rule)); };
+  const prefixHelps = it => { const m = PL.memberIn(it); return !!m && !!m.p && !it.ipf && it.type !== 'lemma' && (it.type !== 'build' || /^(PFX|ASP):/.test(it.rule)); };
 
   // “The sultan’s council, the room where it met …”: the road a word has come, up to the last step. For a phrase, what it
   // says word for word. Not where that is the answer.
-  const roadOf = it => (isPhrase(it) ? (it.lit ? [it.lit] : []) : it.type === 'decode' && memberOf(it) ? memberOf(it).way : []);
+  const roadOf = it => (isPhrase(it) ? (it.lit ? [it.lit] : []) : it.type === 'decode' && memberOf(it) ? PL.memberIn(it).way : []);
   const roadHelps = it => {
     const a = norm(isPhrase(it) ? PL.gloss1(it.phrase ? it.phrase.en : it.a) : PL.brief(it.a)).replace(/^(to|a|an|the) /, ''), way = roadOf(it);
     return way.length > 0 && !way.some(w => norm(w).includes(a));
@@ -468,7 +468,7 @@ const Practice = (() => {
     const pinnable = used.table && tableKind(it) === 'pattern';
     $('help').innerHTML = `
       ${used.words && cur.whole ? `<section><h2>The words</h2>${Whole.words(it)}<label class="pin"><input type="checkbox" id="pinWords"${SRS.state.prefs.words ? ' checked' : ''}> Always show the words</label></section>` : ''}
-      ${used.prefix ? `<section><h2>What the prefix adds here</h2><p><b class="pfx">${esc(memberOf(it).p)}</b></p></section>` : ''}
+      ${used.prefix ? `<section><h2>What the prefix adds here</h2><p><b class="pfx">${esc(PL.memberIn(it).p)}</b></p></section>` : ''}
       ${used.road ? `<section><h2>Literally</h2><p>${roadOf(it).map(w => `‘${esc(w)}’`).join(', then ')}</p></section>` : ''}
       ${used.pieces ? `<section><h2>The pieces</h2><p class="opened">${UI.apart(PL.cardParts(it))}</p></section>` : ''}
       ${used.stands ? `<section><h2>Stands for</h2><p>${standsFor(it).map(x => pl(x.t)).join(' and ')}</p></section>` : ''}
@@ -585,7 +585,7 @@ const Practice = (() => {
     const lines = [alsoRight()];
     if (m) {
       const from = it.ipf ? m.w : m.from;
-      const bits = [UI.way(m), from && `from ${UI.link(from)}${from !== it.cue && !it.ipf ? `, ${esc(PL.brief(m.fm || PL.meaningOf(from, PL.NEST[m.nest])))}` : ''}`].filter(Boolean);
+      const bits = [UI.way(PL.memberIn(it)), from && `from ${UI.link(from)}${from !== it.cue && !it.ipf ? `, ${esc(PL.brief(m.fm || PL.meaningOf(from, PL.NEST[m.nest])))}` : ''}`].filter(Boolean);
       // In a sentence the translation shows one meaning; the word has others.
       const whole = it.type === 'cloze' || (it.type === 'decode' && it.ctx) ? `${UI.link(m.w)}: ${esc(m.m)}.` : '';
       lines.push(`<p>${whole} <span class="soft">${UI.cap(bits.join(', '))}${bits.length ? '.' : ''}</span></p>`);

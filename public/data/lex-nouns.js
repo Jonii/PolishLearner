@@ -443,7 +443,7 @@ PL.noun('morze', { g: 'n', m: 'sea', cls: 'n-n-e',
   sg: 'morze morza morzu morze morzem morzu morze',
   pl: 'morza mórz morzom morza morzami morzach morza',
   note: '*nad morzem* = at the seaside; genitive plural *mórz*.' });
-PL.noun('zdjęcie', { g: 'n', m: 'photo', cls: 'n-n-e',
+PL.noun('zdjęcie', { g: 'n', m: 'photo; taking off', cls: 'n-n-e',
   sg: 'zdjęcie zdjęcia zdjęciu zdjęcie zdjęciem zdjęciu zdjęcie',
   pl: 'zdjęcia zdjęć zdjęciom zdjęcia zdjęciami zdjęciach zdjęcia',
   note: 'The verbal noun of *zdjąć* (to take off / take down): a photo is “taken” off the scene.' });

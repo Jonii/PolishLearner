@@ -25,6 +25,7 @@ const LIST_RULES = args.includes('--rules');
 
 const warnings = PL.WARNINGS.slice();
 const warn = msg => warnings.push(msg);
+const lexCount = Object.values(PL.LEX).filter(l => !l.hidden).length;      // before the checks below open more of the dictionary
 
 /* ── Extra checks ── */
 
@@ -165,6 +166,27 @@ PL.ITEMS.filter(it => it.gov && /^GOV:/.test(it.rule)).forEach(it => {
   });
 }
 
+// What a prefix says in the other meanings of its word (data/families-labels.js), and what stands beside a verb in each of
+// its meanings (data/beside.js). Both name a meaning by how it begins in the gloss: there has to be one, and only one.
+{
+  const halves = w => [PL.openWord(w), ...(PL.MEMBER[w] || []), ...(PL.MEMBER[`${w} się`] || []), ...Object.values(PL.LEX).filter(L => L.ipfOf === w)]
+    .filter(Boolean).flatMap(x => Object.values(PL.bySie(x.m))).filter(Boolean).map(PL.eachSense);
+  const check = (file, map) => Object.entries(map).forEach(([w, says]) => {
+    const all = halves(w);
+    if (!all.length) { warn(`${file}: the site does not know ${w}`); return; }
+    Object.keys(says).forEach(k => {
+      const n = Math.max(...all.map(list => list.filter(s => PL.begins(s, k)).length));
+      if (n !== 1) warn(`${file}: ${n ? 'more than one meaning' : 'no meaning'} of ${w} begins with “${k}”`);
+    });
+  });
+  check('families-labels.js', PL.LABELS);
+  check('beside.js', PL.BESIDE);
+  Object.keys(PL.LABELS).filter(w => !PL.MEMBER[w] && !PL.MEMBER[`${w} się`]).forEach(w => warn(`families-labels.js: ${w} is in no family`));
+  const known = v => /^[A-Z]+$|^że$/.test(v) || PL.analyze(v).tokens[0].readings[0].kind !== 'guess';
+  [...Object.entries(PL.KINDS), ...Object.entries(PL.BESIDE).flatMap(([w, says]) => Object.values(says).map(list => [w, list]))].forEach(([w, list]) =>
+    list.map(v => v.replace(/^-|^\p{L}+:/u, '')).filter(v => !known(v)).forEach(v => warn(`beside.js, ${w}: the site does not know “${v}”`)));
+}
+
 // Rules with very few exercises.
 PL.RULE_LIST.forEach(r => {
   const list = PL.BY_RULE[r.id] || [];
@@ -175,7 +197,6 @@ PL.RULE_LIST.forEach(r => {
 
 const byType = {};
 PL.ITEMS.forEach(it => { byType[it.type] = (byType[it.type] || 0) + 1; });
-const lexCount = Object.values(PL.LEX).filter(l => !l.hidden).length;
 console.log(`Polski content: ${PL.RULE_LIST.length} rules, ${PL.ITEMS.length} exercises, ${lexCount} words with full tables, ${PL.NESTS.length} word families, ${PL.PHRASES.length} phrases`);
 console.log(`  stories: ${PL.TALES.length}, with ${PL.TALES.reduce((n, t) => n + PL.tale(t.id).gaps.length, 0)} gaps`);
 console.log('  exercises by type: ' + Object.entries(byType).map(([k, v]) => `${k} ${v}`).join(', '));

@@ -23,7 +23,7 @@ PL.sie({
     'doczekać': 'to live to see',
   },
   with: {
-    'przespać': 'to have a sleep; to sleep (with: z; informal)',
+    'przespać': 'to have a sleep; to sleep (with somebody: z; informal)',
     'śnić': 'to appear in a dream',
     'ośmieszyć': 'to make a fool of oneself',
     'wyśmiewać': 'to make fun (of: z)',

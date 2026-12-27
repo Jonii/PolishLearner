@@ -998,7 +998,7 @@ PL.reasons({
   'ACC:prep': ['after *przez, za, po, o*: through, for, to fetch', ['przez', 'za', 'po', 'o'], ['INS:place', 'LOC:po-przy', 'LOC:o', 'NOM:subject']],
   'ACC:time': ['it says when, or for how long', 'when', ['LOC:w-na', 'GEN:quantity', 'NOM:subject', 'INS:means']],
   'GEN:nie-ma': ['*nie ma*: it isn’t there', 'none', ['NOM:subject', 'ACC:object', 'DAT:to-whom', 'INS:z']],
-  'GEN:negation': ['the verb is negated', 'not any', ['NOM:subject', 'DAT:to-whom', 'INS:means', 'GEN:quantity']],
+  'GEN:negation': ['the verb is negated', 'after nie', ['NOM:subject', 'DAT:to-whom', 'INS:means', 'GEN:quantity']],
   'GEN:of': ['it is the owner, or the whole that something belongs to', 'of', ['NOM:subject', 'DAT:to-whom', 'INS:z', 'ACC:object']],
   'GEN:quantity': ['it is an amount of something', 'of', ['NOM:subject', 'INS:means', 'DAT:to-whom', 'GEN:negation']],
   'GEN:do-z-od': ['after *do, z, od*: to, from', ['do', 'ze', 'z', 'od'], ['INS:z', 'LOC:w-na', 'ACC:motion', 'NOM:subject']],

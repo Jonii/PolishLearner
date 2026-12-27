@@ -186,7 +186,7 @@ test('o is “about”, or just “oh”', () => {
 
 test('a verb means one thing with its się and another without it', () => {
   const cases = [
-    ['Chciałbym przedstawić mój plan.', 'przedstawić', 'to introduce'], ['Chciałbym się przedstawić.', 'przedstawić', 'to introduce oneself'],
+    ['Chciałbym przedstawić mój plan.', 'przedstawić', 'to present'], ['Chciałbym się przedstawić.', 'przedstawić', 'to introduce oneself'],
     ['Rozebrał zegarek.', 'rozebrać', 'to take apart'], ['Rozebrał się.', 'rozebrać', 'to undress'],
     ['Udał, że mnie nie widzi.', 'udać', 'to pretend'], ['To mu się udało.', 'udać', 'to succeed'],
     ['Okazał nam serce.', 'okazać', 'to show (feelings'], ['Okazało się, że to prawda.', 'okazać', 'to turn out'],

@@ -15,7 +15,7 @@
 
    Depends on: PL (core.js); uses PL.keysOf / NEST / MEMBER at run
    time, i.e. after PL.compile().
-   Adds to PL: parts(), wordParts(), segParts(), gloss1(), senseIn(), glossIn(), stampOf(), prefixAt(), PREFIX_FAMILY
+   Adds to PL: parts(), wordParts(), segParts(), gloss1(), senseIn(), glossIn(), eachSense(), meantIn(), begins(), inSense(), bySense(), stampOf(), prefixAt(), PREFIX_FAMILY
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -266,6 +266,37 @@
   }
   const glossIn = (m, said) => senseIn(m, said) || gloss1(m);
 
+  // Meanings are set apart by semicolons. The one a translation has settled on, with all that stands beside it:
+  // 'to set up, found'. '' if none fits.
+  const eachSense = m => (m || '').split(/;\s*(?![^(]*\))/);
+  function meantIn(m, said) {
+    const s = senseIn(m, said);
+    return (s && eachSense(m).find(x => x.replace(/\([^)]*\)/g, ' ').split(',').some(t => gloss1(t) === s))) || '';
+  }
+
+  // Does a meaning begin like this, without its “to”, or one of the words between its commas? 'to set up, found': found.
+  const begins = (sense, how) => `, ${sense.replace(/^(\([^)]*\) )+/, '').replace(/(^|, )to /g, '$1')}`.includes(`, ${how}`);
+
+  // A family word in one of its meanings. The za- of zajść is “behind” when the sun goes there, and “to a place” when
+  // somebody drops in: { …, p, ps, way } as they are then. `said` is the meaning as it stands in the gloss, first of all.
+  function inSense(mem, said) {
+    if (!mem || !mem.other || !said) return mem;
+    const own = mem.other.find(o => begins(eachSense(said)[0], o.sense));
+    return own ? { ...mem, ...own } : mem;
+  }
+
+  // The same word once for each thing its prefix says: zajść “to set (of the sun)” with “behind”, zajść “to drop in; to go
+  // (too) far” with “to a place”. m: only these of its meanings.
+  function bySense(mem, m = mem.m) {
+    const { own, sie } = PL.bySie(m), rows = [];
+    [[own, ''], [sie, '(się) ']].forEach(([half, mark]) => half && eachSense(half).forEach(s => {
+      const x = inSense(mem, s), row = rows.find(y => y.x.p === x.p);
+      if (row) row.list.push([s, mark]); else rows.push({ x, list: [[s, mark]] });
+    }));
+    // The mark stands once, before the first meaning that has it.
+    return rows.map(({ x, list }) => ({ ...x, m: list.map(([s, mark], i) => (mark && (!i || !list[i - 1][1]) ? mark : '') + s).join('; ') }));
+  }
+
   const CASE_GLOSS = { NOM: '', GEN: 'of', DAT: 'to', ACC: 'object', INS: 'with', LOC: 'place', VOC: 'hey!' };
   const SLOT_GLOSS = { m: 'masc.', f: 'fem.', n: 'neut.', v: 'men', p: 'plural' };
 
@@ -352,7 +383,8 @@
 
   /* ── The main entry ── */
 
-  // ctx: { lemma, key, nest, member, eg (what the case ending means in this sentence), held (a preposition stands before it),
+  // ctx: { lemma, key, nest, member, said (which of its meanings the word has here), eg (what the case ending means in this
+  // sentence), held (a preposition stands before it),
   // moved (the person of będę or żebyś, where the time and the person are said by another word) }
   function parts(form, ctx = {}) {
     if (/ się$/i.test(form)) return parts(form.slice(0, -4), ctx).concat({ t: form.slice(-4), r: 'root', g: 'self' });
@@ -369,6 +401,7 @@
     let mem = nest && ctx.member != null ? nest.members[ctx.member] : null;
     if (mem && mem.home) mem = mem.home;      // it only visits that nest
     if (!mem && ctx.lemma) mem = memberOf(ctx.lemma);
+    mem = inSense(mem, ctx.said);
     const home = (mem && PL.NEST[mem.nest]) || nest || null;
     let out = null;
 
@@ -576,5 +609,5 @@
     return segParts(m.seg, PL.NEST[m.nest], m);
   }
 
-  Object.assign(PL, { parts, wordParts, segParts, pronounGloss, gloss1, senseIn, glossIn, stampOf, prefixAt, wordDistance: distance, PREFIX_FAMILY, PREFIX_SHAPES: PREFIXES });
+  Object.assign(PL, { parts, wordParts, segParts, pronounGloss, gloss1, senseIn, glossIn, eachSense, meantIn, begins, inSense, bySense, memberOf, stampOf, prefixAt, wordDistance: distance, PREFIX_FAMILY, PREFIX_SHAPES: PREFIXES });
 })();
