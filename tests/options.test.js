@@ -127,3 +127,13 @@ test('no verb that lives only behind prefixes is offered as a word', () => {
     assert.deepEqual([...opts.filter(o => PL.norm(o) !== PL.norm(it.a) && bound.has(PL.norm(o)))], [], text(it));
   });
 });
+
+test('a word to build stands among words of its own family, so that the root does not give it away', () => {
+  const off = [], mixed = ['names', 'npfx', 'named-after'];      // collections, with names of people and places among the words
+  for (const { it, opts } of all.filter(d => d.it.type === 'build' && !d.it.ipf && !PL.NEST[d.it.nest].build && !mixed.includes(d.it.nest))) {
+    const nest = PL.NEST[it.nest], me = nest.members[it.member], own = new Set(nest.members.map(m => m.w.toLowerCase()));
+    const from = opts.filter(o => own.has(o.toLowerCase())).length;
+    if (nest.members.length > 12 && from < 3) off.push(`${it.a}: ${opts.join(', ')} (${nest.id}, ${me.pos})`);
+  }
+  assert.deepEqual(off, []);
+});

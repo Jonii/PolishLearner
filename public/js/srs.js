@@ -254,13 +254,17 @@ const SRS = (() => {
   function pickFresh(rules) {
     const first = rules.filter(brought);
     if (first.length) return weighted(first, r => r.f);
-    // Balance sections: favour the one where the smallest share of rules has been met.
+    // Balance sections: favour the one that is behind. Each rule that a section is ahead makes it three times less
+    // likely, so that nobody goes sixty cards without seeing one of them at all. A section with four times as many
+    // rules moves twice as fast.
     const byMod = {};
     rules.forEach(r => { (byMod[r.module] = byMod[r.module] || []).push(r); });
-    const mod = weighted(Object.keys(byMod), m => {
-      const all = PL.RULE_LIST.filter(r => r.module === m && shown(r));
-      return 1.15 - all.filter(r => met(r.id)).length / all.length;
+    const mods = Object.keys(byMod).map(m => {
+      const all = PL.RULE_LIST.filter(r => r.module === m && shown(r)), pace = Math.sqrt(all.length);
+      return { m, pace, way: all.filter(r => met(r.id)).length / pace };
     });
+    const least = Math.min(...mods.map(x => x.way));
+    const mod = weighted(mods, x => 3 ** -((x.way - least) * x.pace)).m;
     // Roughly in teaching order, but not strictly: any of the next few.
     return weighted(byMod[mod].slice().sort((a, b) => a.ord - b.ord).slice(0, 3), r => r.f);
   }

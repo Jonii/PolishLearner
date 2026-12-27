@@ -102,8 +102,9 @@ makes about 15,000 exercises out of some 6,000 sentences and 2,700 family words:
 | `read` | signs | what you may or must do |
 
 Wrong choices are made fresh each time (`options.js`): the same word in another form, a
-word of the same family, a meaning from the same family. Two meanings that overlap are
-never offered together.
+word of the same family, a meaning from the same family. For a word to be built they are its own
+relatives, whatever the part of speech (*ręczny* beside *ręcznie, ręcznik, rączka*): next to
+strangers the root alone would give it away. Two meanings that overlap are never offered together.
 
 ## Stories
 
@@ -138,7 +139,8 @@ mastered.
 A rule comes back by cards (after a growing number of others) or by days (after a growing
 number of days), whichever is first, so both a long session and a summer without Polish
 are noticed. A missed card returns after six others until it is answered cleanly. New rules
-come from the section you have seen least of, roughly in teaching order.
+come from the section that is furthest behind, roughly in teaching order, so that all six
+sections turn up within the first few dozen cards.
 
 Wrong answers are kept. When the same two things are taken for each other twice, they
 show up on the Rules page as a pair that can be practised by itself, one side after the

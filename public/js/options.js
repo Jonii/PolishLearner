@@ -72,28 +72,35 @@
     } else if (it.type === 'cloze') {
       wrong = clozeDistractors(it, n);
     } else if (it.type === 'build' && it.ipf) {
-      // other imperfectives, preferably with the same prefix, so the prefix gives nothing away
+      // other imperfectives, preferably with the same prefix, so the prefix gives nothing away, and those that look
+      // most like the answer: wywodzić and wychylać next to wychodzić
       const pfx = (it.seg || '').split('|')[0];
       const all = [];
       PL.NESTS.forEach(ns => ns.members.forEach(x => { if (x.ipf && x.ipf !== it.a) all.push(x); }));
       const same = all.filter(x => x.seg.split('|')[0] === pfx).map(x => x.ipf);
-      wrong = pickDistinct(same, 2, answers.concat([it.cue]));
+      wrong = pickDistinct(nearest(same, it.a, 6), 2, answers.concat([it.cue]));
       wrong = wrong.concat(pickDistinct([it.cue], 1, answers.concat(wrong)));
-      if (wrong.length < n) wrong = wrong.concat(pickDistinct(all.map(x => x.ipf), n - wrong.length, answers.concat(wrong)));
+      if (wrong.length < n) wrong = wrong.concat(pickDistinct(nearest(all.map(x => x.ipf), it.a, 6), n - wrong.length, answers.concat(wrong)));
     } else if (it.type === 'build') {
       const nest = PL.NEST[it.nest];
       const me = nest.members[it.member];
       const alike = x => x.pos === me.pos && x.w !== it.cue && cap(x.w) === cap(me.w) && !bound(x);
       wrong = nest.build ? pickDistinct(lookalikes(nest, me, n, 'w'), n, answers)
         : pickDistinct(nest.members.filter(x => x.i !== it.member && alike(x)).map(x => x.w), n, answers.concat([it.cue]));
+      // Then the family again, whatever the part of speech: the root gives nothing away, only the ending tells.
+      // ręczny: ręcznie, ręcznik, rączka
+      if (wrong.length < n && !nest.build) {
+        const kin = nest.members.filter(x => x.i !== it.member && x.w !== it.cue && cap(x.w) === cap(me.w) && !bound(x) && x.pos !== me.pos && fairSibling(me, x));
+        wrong = wrong.concat(pickDistinct(kin.map(x => x.w), n - wrong.length, answers.concat(wrong, [it.cue])));
+      }
       if (wrong.length < n) {
-        // words built by the same rule in other families, then any word of the same kind
+        // words built by the same rule in other families, then any word of the same kind that ends in much the same way
         const same = [], any = [];
         PL.NESTS.forEach(ns => ns.members.forEach(x => {
           if (ns !== nest && alike(x)) (x.rules[0] === it.rule ? same : any).push(x.w);
         }));
         wrong = wrong.concat(pickDistinct(same, n - wrong.length, answers.concat(wrong, [it.cue])));
-        if (wrong.length < n) wrong = wrong.concat(pickDistinct(any, n - wrong.length, answers.concat(wrong, [it.cue])));
+        if (wrong.length < n) wrong = wrong.concat(pickDistinct(nearest(any, it.a, 8), n - wrong.length, answers.concat(wrong, [it.cue])));
       }
     } else if (it.type === 'lemma' && it.root) {
       const pool = [];
@@ -119,6 +126,12 @@
       wrong = wrong.map(w => w.charAt(0).toUpperCase() + w.slice(1));
     }
     return shuffle([it.a].concat(wrong.slice(0, n)));
+  }
+
+  // The words of a list that look most like this one, endings first.
+  function nearest(words, w, n) {
+    const end = x => { let k = 0; while (k < 4 && x[x.length - 1 - k] === w[w.length - 1 - k]) k++; return k; };
+    return [...new Set(words)].map(x => [PL.wordDistance(x, w) - end(x), x]).sort((a, b) => a[0] - b[0]).slice(0, n).map(([, x]) => x);
   }
 
   // jrzeć, the root of spojrzeć, is no word of its own, and so no wrong answer either.

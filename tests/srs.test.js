@@ -225,3 +225,17 @@ test('a card just added comes up soon, for a known rule and for a new one', () =
     assert.ok(total / 12 < 40, `it took ${Math.round(total / 12)} cards on average (${known ? 'known' : 'new'} rule)`);
   }
 });
+
+test('nobody goes sixty cards without seeing every section', () => {
+  const { PL, SRS } = learner(), sections = new Set(PL.MODULES.map(m => m.id));
+  for (let i = 0; i < 25; i++) {
+    SRS.reset();
+    const met = new Set();
+    for (let k = 0; k < 60; k++) {
+      const { item, rule } = SRS.next();
+      met.add(rule.module);
+      SRS.record(item, k % 4 ? 'clean' : 'wrong');
+    }
+    assert.deepEqual([...sections].filter(m => !met.has(m)), []);
+  }
+});
