@@ -2,8 +2,8 @@
    app.js — Start-up, routes and the header
 
    Every view has an address, so Back always works:
-     #practice   #table[/prefix or family]   #apart[/word]
-     #talk   #rules[/rule or section]   #settings
+     #practice   #stories[/story]   #table[/prefix or family]
+     #apart[/word]   #talk   #rules[/rule or section]   #settings
    The practice card stays on its page while others are open.
 
    Depends on: everything else
@@ -13,7 +13,7 @@
   'use strict';
 
   const $ = id => document.getElementById(id);
-  const VIEWS = { practice: null, table: Table, apart: Apart, talk: Talk, rules: Rules, settings: Settings };
+  const VIEWS = { practice: null, stories: Tales, table: Table, apart: Apart, talk: Talk, rules: Rules, settings: Settings };
   let now = '';
 
   function route() {
@@ -55,11 +55,11 @@
     SRS.load();
     drawFrieze();
     Practice.init();
-    Practice.onAnswer = fillFrieze;
+    Practice.onAnswer = Tales.onAnswer = fillFrieze;
     Rules.onPractise = Table.onPractise = practise;
     Settings.onChange = Practice.refresh;
     addEventListener('hashchange', route);
-    addEventListener('keydown', e => { if (!$('view-practice').hidden) Practice.onKey(e); });
+    addEventListener('keydown', e => { if (!$('view-practice').hidden) Practice.onKey(e); else if (!$('view-stories').hidden) Tales.onKey(e); });
     route();
   }
 

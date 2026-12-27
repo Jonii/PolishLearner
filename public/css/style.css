@@ -13,7 +13,8 @@
    Brygada 1918 is for Polish and headings, Signika for the rest.
 
    1 Tokens   2 Page   3 Words   4 Controls   5 Tables
-   6 Practice   7 Table view   8 Take apart   9 Rules and settings
+   6 Practice   7 Stories   8 Table view   9 Take apart
+   10 Rules and settings
    ═══════════════════════════════════════════════════════════════ */
 
 /* ── 1 Tokens ── */
@@ -145,14 +146,15 @@ button { cursor: pointer; }
 }
 .btn:hover { background: color-mix(in srgb, var(--ink) 86%, var(--cobalt)); }
 .btn:active { transform: translateY(1px); }
+a.btn { text-decoration: none; }
 .btn.plain { background: none; color: var(--ink); }
 .quiet { padding: 6px 2px; border: 0; background: none; color: var(--soft); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .2em; }
 .quiet:hover { color: var(--ink); text-decoration-color: currentColor; }
 input[type=checkbox], input[type=radio] { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); flex: none; }
-input[type=search], input[type=text]:not(#answer), input[type=password], input[type=number], textarea {
+input[type=search], input[type=text]:not(#answer, #tale-which), input[type=password], input[type=number], textarea {
   width: 100%; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 6px; background: var(--white);
 }
-input[type=search]:focus, input[type=text]:not(#answer):focus, input[type=password]:focus, input[type=number]:focus, textarea:focus { outline: none; border-color: var(--ink); }
+input[type=search]:focus, input[type=text]:not(#answer, #tale-which):focus, input[type=password]:focus, input[type=number]:focus, textarea:focus { outline: none; border-color: var(--ink); }
 kbd { font: 500 14px/1 var(--plain); color: var(--soft); }
 
 /* ── 5 Tables ── */
@@ -301,7 +303,8 @@ abbr { text-decoration: none; }
 
 .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; scroll-margin-bottom: 24px; }
 #next { scroll-margin-bottom: 24px; }
-#next:focus-visible { outline-width: 2px; outline-offset: 2px; }
+h2[tabindex]:focus { outline: none; }
+#next:focus-visible, #tale-on:focus-visible { outline-width: 2px; outline-offset: 2px; }
 .dia-bar { display: flex; gap: 2px; }
 .dia-key { min-width: 36px; padding: 6px 4px; border: 0; border-radius: 5px; background: none; font: 500 21px/1.2 var(--polish); }
 .dia-key:hover { background: var(--here); }
@@ -352,7 +355,59 @@ abbr { text-decoration: none; }
 .wrong .dot { background: none; }
 .trail .soft { font-size: 16px; }
 
-/* ── 7 Table view ── */
+/* ── 7 Stories ── */
+
+.tales li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px 28px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.tales li:last-child { border-bottom: 0; }
+.tales a { text-decoration: none; }
+.tales b { margin-right: 8px; font: 600 23px/1.3 var(--polish); }
+.tales a:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.tales a span { color: var(--soft); }
+.tales p { margin: 0; }
+.tales p .pl { color: var(--ink); font-size: 19px; }
+
+/* One place for every gap: a stamp once it is found. */
+.border { display: flex; margin: 0; color: var(--cobalt); }
+.border.two { color: var(--ink); }
+.border i { display: grid; place-items: center; flex: 0 1 38px; min-width: 0; aspect-ratio: 1; }
+.border i:empty::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--line); }
+.border i.now:empty::before { width: 11px; height: 11px; background: none; border: 2.5px solid currentColor; }
+.border .stamp { width: 90%; height: 90%; }
+.tales .border { grid-column: 1 / -1; margin: 6px 0 2px; }
+.tales .border i { flex-basis: 28px; }
+.tale-head .lead { margin-bottom: 20px; }
+.telling { margin-top: 30px; }
+
+.tale { font: 400 25px/1.62 var(--polish); }
+.tale p { max-width: 34em; margin-bottom: .7em; }
+.tale .speaks:has(+ .speaks) { margin-bottom: .2em; }
+.tale .rw { cursor: pointer; }
+.tale .rw:hover, .put:hover { text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.put { cursor: pointer; border-radius: 3px; }
+.put .pfx { font-weight: 600; }
+.hole { cursor: pointer; white-space: nowrap; border-radius: 4px; }
+.hole i { display: inline-block; width: 1.5em; margin-right: 1px; border-bottom: 2px solid var(--soft); }
+.hole.two i { width: 4.4em; }
+.hole:hover i { border-color: var(--cobalt); }
+.hole.now { scroll-margin-block: 90px; cursor: auto; padding: 2px 5px; background: var(--here); }
+.hole.now i { border-color: var(--ink); border-bottom-width: 3px; }
+.hole input {
+  width: 62px; padding: 0; border: 0; border-bottom: 3px solid var(--cobalt); border-radius: 0; background: none;
+  color: var(--cobalt); font: inherit; font-weight: 600; line-height: 1.2; text-align: right;
+}
+.hole input:focus { outline: none; }
+
+.bench { position: sticky; top: 24px; }
+.bench .means { min-height: 2.8em; margin-bottom: 14px; font-size: 19px; line-height: 1.4; }
+.bench .picks { margin: 0 0 14px; }
+.bench .picks.two { grid-template-columns: 1fr; }
+.bench .picks.stamps { grid-template-columns: repeat(4, 1fr); gap: 2px; margin-left: -8px; }
+.bench .big-word { margin-bottom: 14px; }
+.bench .verdict { min-height: 0; margin-bottom: 10px; }
+.bench .verdict:empty { display: none; }
+.bench .btn, .bench .btn span { overflow-wrap: anywhere; }
+
+/* ── 8 Table view ── */
 
 .up-link { margin-bottom: 18px; color: var(--soft); }
 .up-link a::before { content: '←'; margin-right: 7px; }
@@ -418,7 +473,7 @@ abbr { text-decoration: none; }
 .frieze-nav a[aria-current] span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 .frieze-nav .stamp { width: 34px; height: 34px; }
 
-/* ── 8 Take apart ── */
+/* ── 9 Take apart ── */
 
 textarea { display: block; margin: 22px 0 8px; font: 500 21px/1.45 var(--polish); resize: vertical; }
 .samples { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; margin-bottom: 34px; color: var(--soft); }
@@ -509,7 +564,7 @@ h1.big-word { font-size: 50px; }
 .asked { margin-bottom: 4px; font-weight: 500; }
 .limit input { width: 5em; margin: 0 6px 0 2px; padding: 7px 10px; }
 
-/* ── 9 Rules and settings ── */
+/* ── 10 Rules and settings ── */
 
 .jump { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 18px 0 0; }
 .module { margin-top: 64px; }
@@ -559,12 +614,23 @@ summary { cursor: pointer; }
   .wide-only { display: none; }
   .matrix, .dock { display: none; }
   .scope { margin-bottom: 26px; }
+  .telling { margin-top: 22px; }
   .desk, #view-practice .desk { display: block; min-height: 0; }
   .margin { padding: 22px 0 0; margin-top: 30px; border: 0; border-top: 1px solid var(--line); }
   #intro { margin: 0 0 26px; padding: 0 0 18px; border: 0; border-bottom: 1px solid var(--line); }
   .stage { font-size: 30px; }
   .picks.stamps { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
-  .entries li { grid-template-columns: 1fr; }
+  .entries li, .tales li { grid-template-columns: 1fr; }
+  /* The bench stays at the foot of the screen, under the thumb. */
+  .bench { position: sticky; top: auto; bottom: 0; z-index: 3; margin: 0 -20px; padding: 14px 20px; background: var(--glaze); border-top: 2px solid var(--ink); }
+  .bench .means { min-height: 0; margin-bottom: 8px; font-size: 17px; }
+  .bench .picks { margin-bottom: 8px; }
+  .bench .picks.stamps { grid-template-columns: repeat(8, 1fr); gap: 0; margin-inline: -6px; }
+  .bench .picks.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr)); }
+  .bench .stamp-key { gap: 1px; padding: 5px 0 4px; font-size: 16px; }
+  .bench .stamp-key .stamp { width: 27px; height: 27px; }
+  .bench .say { margin-bottom: 8px; }
+  .hole.now { scroll-margin-bottom: 300px; }
 }
 @media (max-width: 560px) {
   body { font-size: 16.5px; }
@@ -589,6 +655,9 @@ summary { cursor: pointer; }
   .mixups summary { flex-wrap: wrap; gap: 0 16px; }
   .mixups .face { flex-basis: 100%; }
   h1.big-word { font-size: 38px; }
+  .tale { font-size: 21.5px; }
+  .hole input { width: 50px; }
+  .bench .big-word { margin-bottom: 8px; font-size: 27px; }
   .uses { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .uses dd { margin-bottom: 10px; }
   .forms th, .forms td { padding-right: 9px; }

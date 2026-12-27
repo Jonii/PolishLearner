@@ -129,6 +129,7 @@
   const MOVING = 'go come walk drive ride run fly sail swim lead carry take bring move leave arrive reach enter cross pull drop set in out up down off away around across back through along far as for towards while';
   // One crosses a street and goes through a house. Water flows down, people drift.
   const moving = (v, key, where) => (where && stamp(v) === 'prze' && where.sort !== 'line' && /go through/.test(entry(v).m) ? 'go through' : /(płynąć|pływać)$/.test(v) && /\.[12]/.test(key) ? 'drift sail swim off down away in out up' : MOVING);
+  const firstOf = (m, words) => m.replace(/\([^)]*\)/g, ' ').split(/[;,]/).map(s => PL.senseIn(s, words)).find(Boolean) || PL.gloss1(m);
   const nameOf = x => { const w = bare(x.readings[0].word); return x.sie || / się$/.test(x.readings[0].word) ? `${w} się` : w; };
 
   // mogę przyjść, kazał czekać: another verb hangs on this one, and few take one
@@ -155,7 +156,7 @@
       if (!t || !m || CRUDE.test(m) || (where && !wayOf(v, where.sort))) return null;
       if (GOES.test(w) && !sie && (!SOMEWHERE.test(stamp(v)) || (stamp(v) === 'po' && B.asp === 'impf'))) return null;      // pochodzić is to come from
       const does = PL.parts(t, { lemma: B.lemma, key: r.key }).filter(q => q.r === 'pfx').map(q => q.g).filter(Boolean)[0] || '';
-      return { word: v, name: sie ? `${v} się` : v, t, key: r.key, m: goes(w) && prefixOf(v) ? `to ${PL.glossIn(m, moving(v, r.key, where))}` : m, does, prefix: prefixOf(v), from: p, asp: B.asp };
+      return { word: v, name: sie ? `${v} się` : v, t, key: r.key, m: goes(w) && prefixOf(v) ? `to ${firstOf(m, moving(v, r.key, where))}` : m, does, prefix: prefixOf(v), from: p, asp: B.asp };
     };
     const beside = siblings(w).filter(v => !p || entry(v).asp === L.asp).map(made).filter(Boolean);
     // powiedzieć has none beside it, but opowiedzieć and odpowiedzieć are built on it

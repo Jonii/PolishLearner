@@ -8,7 +8,8 @@
    ring (a place) and a band (a line, a wall, a surface).
 
    Drawn on a 48 × 48 field in currentColor. The keys are those of
-   PL.PREFIX_FAMILY and of the PFX rules.
+   PL.PREFIX_FAMILY and of the PFX rules; two more (ipf, pf) are for the
+   aspects.
 
    Exports: Stamps (IIFE module)
    ═══════════════════════════════════════════════════════════════ */
@@ -61,6 +62,9 @@ const Stamps = (() => {
     wz: band(8, 41.4, 40, 41.4) + petal(24, 3, -90) + dot(24, 24.8, 3.3) + dot(24, 33, 2.3),
     o: dot(24, 24, 4.6) + whirl(24, 24, 17, 0.84),
     u: dot(12.6, 35.4, 8.2) + dot(26.8, 22.4, 5.2) + dot(36, 13.4, 3.3) + dot(42.4, 7, 2),
+    // No prefixes, but the two aspects, in the stories: a line that goes on, and one point.
+    ipf: band(7, 24, 41, 24),
+    pf: dot(24, 24, 8.6),
   };
 
   // The order they are printed in: in and out, to and from, through; then together and apart,
@@ -77,5 +81,5 @@ const Stamps = (() => {
   const svg = (key, cls = '') => (DRAWN[key]
     ? `<svg class="stamp ${cls}" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true" focusable="false">${DRAWN[key]}</svg>` : '');
 
-  return { svg, ORDER, SENSE, has: key => !!DRAWN[key] };
+  return { svg, ORDER, SENSE, has: key => ORDER.includes(key) };
 })();

@@ -65,6 +65,8 @@ const PL = (() => {
   const nests = [];
   const sideNests = [];      // nests that are only cards, with `only`: their words belong to no family
   const phrases = [];
+  const tales = [];          // stories with their prefixes missing
+  const aspectWhy = {};      // why a story takes this aspect and not the other
   const affix = {};          // 'pod-' → 'under; up to',  '-arnia' → 'place where … is sold'
   const warnings = [];
 
@@ -484,6 +486,16 @@ const PL = (() => {
     });
   }
 
+  // Stories with their prefixes missing (data/tales.js; read by js/tale.js), shelf by shelf.
+  // PL.tales({ 'On the way': [ { id, t, en, root, nest, lines: [ [pl, en], … ] }, … ] }, { habit: [what to look for, why], … })
+  function taleList(shelves, aspects) {
+    Object.entries(shelves).forEach(([shelf, list]) => list.forEach(t => {
+      if (tales.some(x => x.id === t.id)) { warn(`story "${t.id}" registered twice`); return; }
+      tales.push(Object.assign({ shelf }, t));
+    }));
+    Object.assign(aspectWhy, aspects);
+  }
+
   // Glosses shown under word-anatomy chips.
   // PL.affixes({ 'pod-': 'under', '-arnia': 'shop / place', 'pis': 'write' })
   function affixes(map) {
@@ -571,12 +583,12 @@ const PL = (() => {
     // registries (read by compile.js and the UI)
     MODULES: modules, MODULE: moduleById, GROUPS: groups, GROUP: groupById,
     RULES: rules, RULE_LIST: ruleList, LEX: lex, PATTERNS: patterns,
-    RAW_ITEMS: rawItems, NESTS: nests, SIDE_NESTS: sideNests, SHELVES: [], PHRASES: phrases, SCENES: [], AFFIX: affix, WARNINGS: warnings,
+    RAW_ITEMS: rawItems, NESTS: nests, SIDE_NESTS: sideNests, SHELVES: [], PHRASES: phrases, SCENES: [], TALES: tales, ASPECT_WHY: aspectWhy, AFFIX: affix, WARNINGS: warnings,
     warn, pendingDerived, resolveDerived,
     // registration API (used by data/*.js)
     module, groups: groupList, rules: ruleSet, reasons, finnish, noun, pronoun, adj, verb, pattern, items, nest,
     shelves: list => { PL.SHELVES.push(...list.map(([t, ids]) => ({ t, ids: ids.split(' ') }))); },
-    phrases: phraseList, scenes: list => { PL.SCENES.push(...list); }, affixes,
+    phrases: phraseList, scenes: list => { PL.SCENES.push(...list); }, tales: taleList, affixes,
     // helpers
     norm, unnumbered, lexOf, menOf, asThings, stripDiacritics, hash, esc, md, formLabel, goesWith, formSense, adjForms, virile, follows, formsAt, verbForms, impersonal, graded,
   };

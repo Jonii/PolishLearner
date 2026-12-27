@@ -203,5 +203,6 @@ test('of a word that has drifted, the meaning that fits what stands around it', 
   ['Jacht zawinął do małego portu.', 'zawinął', 'put in'], ['Zawiń to w papier.', 'Zawiń', 'wrap up'],
   ['W tym tkwi cały problem.', 'tkwi', 'lie'], ['Tkwiliśmy w korku dwie godziny.', 'Tkwiliśmy', 'be stuck'],
   ['Mój brat gra w zespole rockowym.', 'zespole', 'band'], ['Ma zespół Downa.', 'zespół', 'syndrome'], ['Nasz zespół wygrał mecz.', 'zespół', 'team'],
+  ['Tak się złożyło, że byłam blisko.', 'złożyło', 'turn out'], ['Szafa złożyła się jak domek z kart.', 'złożyła', 'fold up'], ['Złożyliśmy się na prezent.', 'Złożyliśmy', 'chip in'],
   ['Wzruszył ramionami i wyszedł.', 'Wzruszył', 'shrug'], ['Ten film mnie wzruszył.', 'wzruszył', 'move'],
 ]));

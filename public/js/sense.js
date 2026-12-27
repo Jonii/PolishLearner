@@ -316,6 +316,13 @@
   Object.assign(WORDS, {
     // Uczyniłeś mnie szczęśliwą; co ze mnie uczyniło tego, kim jestem. But: uczynił to z uprzejmości
     uczynić: c => (c.clause.some((y, i) => y !== c.x && ((!y.had.gov && inCase(y, 'INS')) || (isAdj(y) && (!y.with || i > c.clause.indexOf(y.with)) && inCase(y, 'ACC') && !/^(ten|tamten|taki)$/.test(lemma(y))) || (is(y, /^ze?$/) && c.clause[i + 1] && somebody(c.clause[i + 1])))) ? 'make' : 'do'),
+    // Tak się złożyło; złożyliśmy się na prezent; na sukces złożyło się wiele czynników; szafa się złożyła
+    złożyć: c => {
+      if (!c.x.sie || is(c.clause[0], /^jak$/) || c.clause.some(y => is(y, /^(tak|dobrze|źle|fatalnie|idealnie|świetnie|akurat)$/))) return '';
+      const far = y => Math.abs(c.words.indexOf(y) - c.i), who = c.clause.filter(y => y !== c.x && !y.had.gov && !isAdj(y) && inCase(y, 'NOM')).sort((a, b) => far(a) - far(b))[0];
+      return c.clause.some(y => is(y, /^w?pół$/)) ? 'double up' : /\.[12](sg|pl)|\.3pl\.v/.test(best(c.x).key || '') || (who && somebody(who)) ? 'chip in (for: na), to club together'
+        : c.clause.some(y => is(y, /^na$/) && best(y).case === 'ACC') ? 'contribute (to: na), to make up' : who && best(who).pos === 'noun' ? 'fold up, to collapse' : '';
+    },
     // Zerwał mi się guzik; zerwał się wiatr; zerwała się z łóżka; zerwał z nią; zerwali umowę; zerwać kwiatek
     zerwać: c => (c.x.sie ? (among(c, WINDS) ? 'spring up' : among(c, LESSONS) ? 'skive off (informal)' : thing(c) ? '' : 'jump up')
       : among(c, TIES) ? 'break off' : !c.after.some(y => !y.had.gov && best(y).pos === 'noun' && inCase(y, 'ACC')) && c.clause.some((y, i) => is(y, /^ze?$/) && (!y.had.verb || y.had.verb === c.x) && c.clause[i + 1] && inCase(c.clause[i + 1], 'INS')) ? (c.clause.some(y => y !== c.x && somebody(y) && inCase(y, 'INS')) ? 'break up' : 'break (with)') : among(c, GROWS) ? 'pick' : ''),
@@ -564,8 +571,8 @@
       if (w[0] === '(') return w.replace(/\/[^\s)]+/g, '');
       if (first) { first = false; return forms.includes(verb) ? verb : forms[0]; }
       if (ANYTHING.test(forms[0])) return forms[0];
-      const f = list.shift().join('_');
-      return (forms.find(a => a === f) || forms.find(a => !a.includes('_') && genitiveOf(a).includes(f)) || forms[0]).replace(/_/g, ' ');
+      const f = list.shift().join('_'), bare = !(PL.FORM_INDEX[f] || []).some(h => /ACC$/.test(h.key)) && forms.find(a => a !== f && !a.includes('_') && genitiveOf(a).includes(f));      // kilka pytań: zadać pytania
+      return (bare || forms.find(a => a === f) || forms.find(a => !a.includes('_') && genitiveOf(a).includes(f)) || forms[0]).replace(/_/g, ' ');
     }).join(' ').replace(/^/, e.denied ? 'nie ' : '');
   }
   const sayings = map => Object.entries(map).forEach(([key, what]) => {

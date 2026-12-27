@@ -58,10 +58,10 @@ const Talk = (() => {
       <form class="asking" id="where" hidden><input type="text" maxlength="200" aria-label="Where are we, and who am I?" placeholder="Where are we, and who am I?" autocomplete="off"><button class="btn plain" type="submit">Begin</button></form>
       <div class="talk" id="lines" aria-live="polite"></div>
       <div id="answering"></div>
-      <form id="mine"><textarea id="say" lang="pl" rows="2" maxlength="${Tutor.LONGEST_LINE}" spellcheck="false" autocapitalize="sentences" aria-label="Your line, in Polish"></textarea>
+      <form id="mine"><textarea id="myLine" lang="pl" rows="2" maxlength="${Tutor.LONGEST_LINE}" spellcheck="false" autocapitalize="sentences" aria-label="Your line, in Polish"></textarea>
         <div id="before"></div><div class="ctl"><button class="btn" type="submit" id="send">Say it</button></div></form>
       <p class="signed" id="sofar"></p>`;
-    const say = $('say');
+    const say = $('myLine');
     Input.attach(say);
     $('mine').lastElementChild.append(Input.bar(say));
     $('scene').value = scene;
@@ -149,7 +149,7 @@ const Talk = (() => {
   }
 
   async function send() {
-    const say = $('say'), text = say.value.trim();
+    const say = $('myLine'), text = say.value.trim();
     if (!text || busy) return;
     if (text !== seen) {
       const odd = PL.proof(PL.analyze(text));

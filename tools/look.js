@@ -2,15 +2,15 @@
 /* ═══════════════════════════════════════════════════════════════
    tools/look.js — Goes through the site in a real browser
 
-     node tools/look.js              cards and pages, on a wide screen and a narrow one
-     node tools/look.js cards        only the cards; pages: only the pages
+     node tools/look.js              cards, pages and stories, on a wide screen and a narrow one
+     node tools/look.js cards        only the cards; pages, stories: only those
      node tools/look.js cards PFX    only the rules that begin with PFX
 
    The tests know what is on a card. They do not know what it looks like:
    for a day the field of every “Build the word” card was four pixels
    wide, and all of them were green. So this draws cards of every rule
    and kind (the first one, and the longest), opens every hint, answers,
-   and opens every page. It complains about
+   opens every page, and plays every story. It complains about
 
      errors on the page, and a card that cannot be answered
      a field too narrow to write in, a button too small to hit
@@ -118,7 +118,7 @@ async function lookAtCards(list) {
 function pickPages() {
   const some = (list, n) => list.filter((x, i) => i % Math.ceil(list.length / n) === 0);
   const words = some(Object.keys(PL.LEX).filter(w => !PL.LEX[w].hidden), 60).concat(some(Object.keys(PL.MEMBER), 60), some(Object.keys(PL.LITTLE), 15), Object.keys(PL.KIN).filter((w, i) => i % 40 === 0));
-  return ['#practice', '#table', '#apart', '#talk', '#rules', '#settings']
+  return ['#practice', '#stories', '#table', '#apart', '#talk', '#rules', '#settings']
     .concat(Object.keys(PL.PREFIX_FAMILY).map(k => `#table/${k}`), PL.NESTS.concat(PL.SIDE_NESTS).map(n => `#table/${n.id}`),
       PL.RULE_LIST.map(r => `#rules/${encodeURIComponent(r.id)}`), [...new Set(words)].map(w => `#apart/${encodeURIComponent(w)}`));
 }
@@ -136,33 +136,65 @@ async function lookAtPages(list) {
   return out;
 }
 
+// Each story from its first gap to its end: a wrong answer first, then every hint, then the right one.
+async function lookAtStories(ids) {
+  const out = [], $ = id => document.getElementById(id);
+  for (const id of ids) {
+    location.hash = `#stories/${id}`;
+    for (let i = 0; i < 50 && !(($('view-stories').querySelector('h1') || {}).textContent === PL.TALES.find(t => t.id === id).t); i++) await new Promise(r => setTimeout(r, 20));
+    const T = PL.tale(id), say = (g, when, list) => list.forEach(c => out.push(`story ${id}, ${g ? `“${g.word}”` : 'the end'}, ${when}: ${c}`));
+    try {
+      for (const g of T.gaps) {
+        const root = $('view-stories'), keys = () => [...document.querySelectorAll('#tale-picks button')], text = b => b.querySelector('.pl').textContent;
+        say(g, 'at first', window.complaints(root));
+        const right = b => (g.other ? text(b) === g.word : b.dataset.k === g.stamp), fits = b => !g.other && !!(PL.withStamp(g, b.dataset.k) || {}).also;
+        if (g.i % 2) keys().find(b => !right(b) && !fits(b)).click();
+        document.querySelectorAll('.ladder button').forEach(b => { if (b.dataset.step !== 'answer') { const x = document.querySelector(`.ladder [data-step="${b.dataset.step}"]`); if (x) x.click(); } });
+        say(g, 'with every hint', window.complaints(root));
+        keys().find(right).click();
+        if (!$('tale-on')) say(g, 'answered', ['the right answer is not taken']);
+        say(g, 'answered', window.complaints(root));
+        $('tale-on').click();
+      }
+      say(null, 'then', window.complaints($('view-stories')));
+      if (!$('tale-again')) say(null, 'then', ['the story does not end']);
+    } catch (e) { say(null, 'error', [e.message]); }
+  }
+  return out;
+}
+
 /* ── From outside ── */
 
 (async () => {
-  const b = await browser().launch(), found = [], seen = { cards: 0, pages: 0 };
-  await Promise.all(WIDTHS.flatMap(w => Array.from({ length: PARTS }, async (x, part) => {
+  const b = await browser().launch(), found = [], seen = { cards: 0, pages: 0, stories: 0 }, part = kind => what === 'all' || what === kind;
+  await Promise.all(WIDTHS.flatMap(w => Array.from({ length: PARTS }, async (x, nth) => {
     const page = await (await b.newContext({ viewport: { width: w, height: 800 } })).newPage();
     const note = text => found.push(`${w} px  ${text}`);
     page.on('pageerror', e => note(`error on the page: ${e.message} ${((e.stack || '').split('\n')[1] || '').trim()}`));
     page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') note(`console: ${m.text()}`); });
     await page.goto(HOME);
     await page.evaluate(tools);
-    const mine = list => list.filter((y, i) => i % PARTS === part);
-    if (what !== 'pages') {
+    const mine = list => list.filter((y, i) => i % PARTS === nth);
+    if (part('cards')) {
       const list = mine(await page.evaluate(pickCards, only));
       if (w === WIDTHS[0]) seen.cards += list.length;
       for (let i = 0; i < list.length; i += 60) (await page.evaluate(lookAtCards, list.slice(i, i + 60))).forEach(note);
     }
-    if (what !== 'cards') {
+    if (part('pages')) {
       const list = mine(await page.evaluate(pickPages));
       if (w === WIDTHS[0]) seen.pages += list.length;
       (await page.evaluate(lookAtPages, list)).forEach(note);
+    }
+    if (part('stories')) {
+      const list = mine(await page.evaluate(() => PL.TALES.map(t => t.id)));
+      if (w === WIDTHS[0]) seen.stories += list.length;
+      (await page.evaluate(lookAtStories, list)).forEach(note);
     }
   })));
   await b.close();
   const all = [...new Set(found)];
   all.slice(0, 60).forEach(x => console.log(x));
   if (all.length > 60) console.log(`… and ${all.length - 60} more`);
-  console.log(`${all.length ? '\n' : ''}${[seen.cards && `${seen.cards} cards`, seen.pages && `${seen.pages} pages`].filter(Boolean).join(' and ')}, at ${WIDTHS.join(' and ')} px. ${all.length ? `${all.length} complaints.` : 'No complaints.'}`);
+  console.log(`${all.length ? '\n' : ''}${['cards', 'pages', 'stories'].filter(k => seen[k]).map(k => `${seen[k]} ${k}`).join(', ')}, at ${WIDTHS.join(' and ')} px. ${all.length ? `${all.length} complaints.` : 'No complaints.'}`);
   process.exitCode = all.length ? 1 : 0;
 })();

@@ -76,6 +76,17 @@ const UI = (() => {
     return PL.glossIn(r.m, said) || (r.m ? r.m.replace(/[()]/g, '') : '');
   }
 
+  const expression = ({ phrase: p }) => `<span class="pl" lang="pl">${esc(p.pl.toLocaleLowerCase('pl').replace(/[.!?…]+$/, ''))}</span> ${esc(p.en)}${p.lit ? ` <span class="lit">literally ‘${esc(p.lit)}’</span>` : ''}`;
+
+  // What sense.js chose for a verb comes without its “to”.
+  const toDo = (r, m) => (/^(inf|(pres|past|fut|cond|imp)\b)/.test(r.key || '') && m && !/^(to |\()/.test(m) ? `to ${m}` : m);
+
+  // The expressions a word is part of, whether their words stand together or apart.
+  function inPhrases(res, x) {
+    const at = y => res.tokens.indexOf(y);
+    return res.phrases.filter(p => (p.words ? p.words.includes(x) : at(p.from) <= at(x) && at(x) <= at(p.to)));
+  }
+
   // The word in its colours, what it means, and what its endings say. lead, tail: the punctuation around it (PL.flow).
   function read(x, said, lead = '', tail = '') {
     const parts = PL.readingParts(x), made = { pp: '-ed', pa: '-ing', vn: '-ing', ap: 'while …-ing' }[(x.readings[0].key || '').split('.')[0]];
@@ -348,7 +359,7 @@ const UI = (() => {
   }
 
   return {
-    cap, nl, word, apart, comeApart, member, lemmaWord, cite, link, wordHref, sentence, read, level, LEVELS,
+    cap, nl, word, apart, comeApart, member, lemmaWord, cite, link, wordHref, sentence, read, toDo, expression, inPhrases, level, LEVELS,
     paradigm, compact, around, pattern, finnish, cousins, inFinnish, inOneWord, way, drift, drifted, words, phrases, prefixes, affixes, examples, stampOfRule, ruleSense, toast,
   };
 })();

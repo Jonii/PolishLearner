@@ -15,7 +15,7 @@
 
    Depends on: PL (core.js); uses PL.keysOf / NEST / MEMBER at run
    time, i.e. after PL.compile().
-   Adds to PL: parts(), wordParts(), segParts(), gloss1(), glossIn(), stampOf(), prefixAt(), PREFIX_FAMILY
+   Adds to PL: parts(), wordParts(), segParts(), gloss1(), senseIn(), glossIn(), stampOf(), prefixAt(), PREFIX_FAMILY
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -242,16 +242,29 @@
   }
 
   // The meaning a translation has settled on: założyć, 'to put on; to set up, found; to assume', is
-  // 'found' in “My grandad founded this company”. Without a match it is the first one.
+  // 'found' in “My grandad founded this company”. If several fit, the one that says most: “looks out of
+  // the window” is 'look out', not 'look'. senseIn: '' if none does; glossIn then takes the first.
   const SMALL = /^(a|an|the|of|sth|sb|be|to)$/;
+  const PAST = Object.fromEntries(`ate eat, beaten beat, became become, began begin, begun begin, bent bend, bit bite, bitten bite, blew blow, blown blow,
+    bore bear, born bear, bought buy, bound bind, broke break, broken break, brought bring, built build, burnt burn, came come, caught catch, chose choose, chosen choose,
+    crept creep, did do, does do, done do, drank drink, drawn draw, dreamt dream, drew draw, driven drive, drove drive, drunk drink, dug dig, eaten eat, fallen fall,
+    fed feed, fell fall, felt feel, fled flee, flew fly, flown fly, forgot forget, forgotten forget, fought fight, found find, froze freeze, frozen freeze, gave give,
+    given give, goes go, gone go, got get, grew grow, grown grow, had have, has have, heard hear, held hold, hid hide, hidden hide, hung hang, kept keep, knew know,
+    known know, laid lay, lain lie, led lead, left leave, lent lend, lit light, lost lose, made make, meant mean, met meet, paid pay, ran run, rang ring, ridden ride,
+    risen rise, rode ride, rose rise, rung ring, said say, sang sing, sank sink, sat sit, saw see, seen see, sent send, shaken shake, shone shine, shook shake,
+    shot shoot, shown show, shrank shrink, slept sleep, slid slide, smelt smell, sold sell, spent spend, spilt spill, spoke speak, spoken speak, sprang spring,
+    stole steal, stolen steal, stood stand, struck strike, stuck stick, sung sing, swam swim, swept sweep, swore swear, sworn swear, swum swim, taken take,
+    taught teach, thought think, threw throw, thrown throw, told tell, took take, tore tear, torn tear, understood understand, went go, wept weep, woke wake,
+    woken wake, won win, wore wear, worn wear, written write, wrote write`.split(',').map(s => s.trim().split(' ')));
   const stemOf = w => w.replace(/(’s|'s|ies|ied|es|ed|ing|s)$/, '').replace(/[ey]$/, '').replace(/(.)\1$/, '$1');
   const wordsIn = s => (s.toLowerCase().match(/[a-z’']+/g) || []);
-  function glossIn(m, said) {
-    const there = new Set(wordsIn(said || '').map(stemOf));
+  function senseIn(m, said) {
+    const there = new Set(wordsIn(said || '').flatMap(w => (PAST[w] ? [stemOf(w), stemOf(PAST[w])] : [stemOf(w)])));
     const senses = (m || '').replace(/\([^)]*\)/g, ' ').split(/[;,]/).map(s => s.replace(/\s+/g, ' ').trim().replace(/^to /, '')).filter(Boolean);
-    const hit = senses.find(s => { const ws = wordsIn(s).filter(w => !SMALL.test(w)); return ws.length && ws.every(w => there.has(stemOf(w))); });
-    return hit || gloss1(m);
+    const weight = s => { const ws = wordsIn(s).filter(w => !SMALL.test(w)); return ws.length && ws.every(w => there.has(stemOf(w))) ? ws.length : 0; };
+    return senses.reduce((best, s) => (weight(s) > (best ? weight(best) : 0) ? s : best), '');
   }
+  const glossIn = (m, said) => senseIn(m, said) || gloss1(m);
 
   const CASE_GLOSS = { NOM: '', GEN: 'of', DAT: 'to', ACC: 'object', INS: 'with', LOC: 'place', VOC: 'hey!' };
   const SLOT_GLOSS = { m: 'masc.', f: 'fem.', n: 'neut.', v: 'men', p: 'plural' };
@@ -563,5 +576,5 @@
     return segParts(m.seg, PL.NEST[m.nest], m);
   }
 
-  Object.assign(PL, { parts, wordParts, segParts, pronounGloss, gloss1, glossIn, stampOf, prefixAt, wordDistance: distance, PREFIX_FAMILY, PREFIX_SHAPES: PREFIXES });
+  Object.assign(PL, { parts, wordParts, segParts, pronounGloss, gloss1, senseIn, glossIn, stampOf, prefixAt, wordDistance: distance, PREFIX_FAMILY, PREFIX_SHAPES: PREFIXES });
 })();

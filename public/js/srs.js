@@ -68,6 +68,7 @@ const SRS = (() => {
       slips: [],             // the last wrong answers: { i: exercise id, g: what was given, d: day }
       mix: {},               // what was taken for what: { key: { n: how often, calm: clean answers since, d: last day } }
       own: [],               // cards the learner added: { rule, cue, s, t, from, day }, see PL.addOwn
+      tales: {},             // stories: { id: { got: [per gap: c clean, h with help, w missed; c:przy with that prefix instead], n: times finished } }
       off: {},               // sections left out of mixed practice: { module id: true }
       scope: null,           // what is being practised: null (everything) or { kind, id }; kind: module, group, rule, mix
       prefs: { pace: 'steady', finnish: true, table: false, whole: false, words: false },
@@ -106,7 +107,7 @@ const SRS = (() => {
     st = Object.assign(base, data, {
       prefs: Object.assign(base.prefs, data.prefs), stats: Object.assign(base.stats, data.stats),
       off: Object.assign({}, data.off), flags: Object.assign({}, data.flags), own: Array.isArray(data.own) ? data.own : [],
-      slips: Array.isArray(data.slips) ? data.slips : [], mix: Object.assign({}, data.mix),
+      slips: Array.isArray(data.slips) ? data.slips : [], mix: Object.assign({}, data.mix), tales: Object.assign({}, data.tales),
     });
     delete st.exported;
     bringOwn();
@@ -435,6 +436,15 @@ const SRS = (() => {
     save();
   }
 
+  /* ── Stories ── */
+
+  // How far a story has got: { got, n }.
+  const told = id => ({ got: [], n: 0, ...st.tales[id] });
+  function tell(id, got, finished) {
+    st.tales[id] = { got, n: told(id).n + (finished ? 1 : 0) };
+    save();
+  }
+
   // "Something is off with this card": kept with the progress, for whoever maintains the content.
   function flag(id) {
     if (st.flags[id]) delete st.flags[id]; else st.flags[id] = dayKey(clock());
@@ -496,7 +506,7 @@ const SRS = (() => {
     set clock(fn) { clock = fn; },          // for tests
     PACE, load, save, skill, met, level, isDue, activeRules, rulesIn, setScope, setModule,
     addOwn, removeOwn, ownCards, lately,
-    next, pickItem, record, slip, mixups, lastSlips, flag, nudge, counts, today, exportJSON, importJSON, reset,
+    next, pickItem, record, slip, mixups, lastSlips, flag, nudge, told, tell, counts, today, exportJSON, importJSON, reset,
     wanted, shown,
     setPref(k, v) { st.prefs[k] = v; if (st.scope && !rulesIn(st.scope).length) st.scope = null; save(); },
   };

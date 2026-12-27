@@ -133,13 +133,7 @@ const Apart = (() => {
   }
 
   // zwrócić uwagę (na coś): to pay attention to, notice
-  const expression = ({ phrase: p }) => `<span class="pl" lang="pl">${esc(p.pl.toLocaleLowerCase('pl').replace(/[.!?…]+$/, ''))}</span> ${esc(p.en)}${p.lit ? ` <span class="lit">literally ‘${esc(p.lit)}’</span>` : ''}`;
-
-  // The expressions a word is part of, whether their words stand together or apart.
-  function inPhrases(res, x) {
-    const at = y => res.tokens.indexOf(y);
-    return res.phrases.filter(p => (p.words ? p.words.includes(x) : at(p.from) <= at(x) && at(x) <= at(p.to)));
-  }
+  const { expression, inPhrases } = UI;
 
   const translated = x => { const t = (result.translations || []).find(y => y.after === x); return t ? `<p class="whole" lang="en">${esc(t.en)}</p>` : ''; };
 
@@ -398,7 +392,7 @@ const Apart = (() => {
     if (r.kind === 'little') return `<span class="pl" lang="pl">${esc(r.word)}</span>, ${esc(r.m)}`;
     if (r.kind === 'claude') return `${r.form ? `${UI.cap(esc(r.form))} of ` : ''}${UI.link(r.word)}, ${esc(r.m)}`;
     const L = PL.lexOf(r.word);
-    if (L) return `${UI.cap(PL.formLabel(L, r.key))} of ${UI.link(L.lemma)}, ${esc(PL.brief(sieFirst(r.m || L.m)))}`;
+    if (L) return `${UI.cap(PL.formLabel(L, r.key))} of ${UI.link(L.lemma)}, ${esc(PL.brief(UI.toDo(r, sieFirst(r.m || L.m))))}`;
     return r.kind === 'family' ? `${UI.link(r.word)}, ${esc(PL.brief(r.m))}` : '';
   }
 

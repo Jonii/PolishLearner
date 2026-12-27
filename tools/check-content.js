@@ -130,6 +130,41 @@ PL.ITEMS.filter(it => it.gov && /^GOV:/.test(it.rule)).forEach(it => {
   if (it.trap && !asks.some(x => x.startsWith(`${it.trap} `))) warn(`${it.rule}: ${it.gov} is not known to go with ${it.trap} — ${txt}`);
 });
 
+// Stories: every gap has to be a word the site knows, every other prefix that is accepted has to make one too, and the
+// words asked for must not stand in the text.
+{
+  const ids = {}, sure = x => !!x && x.readings[0].sure !== false && !!x.readings[0].word;
+  const bare = w => PL.norm(w).replace(/[^\p{L}-]/gu, ''), aspect = w => (PL.lexOf(w) || {}).asp;
+  PL.TALES.forEach(src => {
+    const say = msg => warn(`story ${src.id}: ${msg}`);
+    if (ids[src.id]) say('two stories with this id');
+    ids[src.id] = true;
+    if (src.nest && !PL.NEST[src.nest]) say(`there is no family "${src.nest}"`);
+    if ([src.t, src.en, ...src.lines.flat()].some(s => !s || /["']/.test(s))) say('something is empty, or has straight quotes');
+    const T = PL.tale(src.id), words = PL.norm(`${T.t} ${T.lines.map(l => l.parts.map(p => (p.word ? ' ' : p)).join('')).join(' ')}`).split(/\s+/).map(bare);
+    T.gaps.forEach(g => {
+      const where = `{${g.word}} in “${g.line.text}”`;
+      if (!sure(g.x)) return say(`the reader does not know ${where}`);
+      if (g.other) {
+        const other = PL.analyze(g.line.text.replace(g.word, g.other)).tokens.filter(x => x.readings).find(x => PL.norm(x.t) === PL.norm(g.other.split(' ').pop()));
+        if (!PL.ASPECT_WHY[g.why]) say(`there is no reason "${g.why}": ${where}`);
+        if (!sure(other)) say(`the reader does not know ${g.other}: ${where}`);
+        else if (aspect(g.lemma) === aspect(other.readings[0].word)) say(`${g.lemma} and ${other.readings[0].word} have the same aspect: ${where}`);
+        return;
+      }
+      if (!g.stamp) say(`there is no stamp for the prefix of ${where}`);
+      if (words.includes(bare(g.word))) say(`the text gives away ${where}`);
+      if (g.sense && !PL.sensesOf(g)[0].includes(g.sense)) say(`${g.lemma} has no meaning “${g.sense}”: ${where}`);
+      if (!PL.withStamp(g, g.stamp).right) say(`its own stamp is wrong for ${where}`);
+      g.also.forEach(p => { if (!sure(PL.wordWith(g, p).x) || !(PL.withStamp(g, PL.stampOf(`${p}-`)) || {}).also) say(`${p}- makes no word the reader knows: ${where}`); });
+    });
+    T.lines.forEach(l => {
+      l.res.tokens.filter(x => x.readings && !(T.names || {})[x.t] && (!x.readings.length || x.readings[0].kind === 'guess')).forEach(x => say(`the reader does not know ${x.t} in “${l.text}”`));
+      PL.proof(l.res).forEach(f => say(`the proofreader finds ${f.x.t} (${f.kind}) in “${l.text}”`));
+    });
+  });
+}
+
 // Rules with very few exercises.
 PL.RULE_LIST.forEach(r => {
   const list = PL.BY_RULE[r.id] || [];
@@ -142,6 +177,7 @@ const byType = {};
 PL.ITEMS.forEach(it => { byType[it.type] = (byType[it.type] || 0) + 1; });
 const lexCount = Object.values(PL.LEX).filter(l => !l.hidden).length;
 console.log(`Polski content: ${PL.RULE_LIST.length} rules, ${PL.ITEMS.length} exercises, ${lexCount} words with full tables, ${PL.NESTS.length} word families, ${PL.PHRASES.length} phrases`);
+console.log(`  stories: ${PL.TALES.length}, with ${PL.TALES.reduce((n, t) => n + PL.tale(t.id).gaps.length, 0)} gaps`);
 console.log('  exercises by type: ' + Object.entries(byType).map(([k, v]) => `${k} ${v}`).join(', '));
 PL.MODULES.forEach(m => {
   const rs = PL.RULE_LIST.filter(r => r.module === m.id);

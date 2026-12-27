@@ -57,10 +57,13 @@ const Practice = (() => {
     return m.replace(/\s*\([^)]*\)/g, '') || m;
   };
 
+  // Where there are stamps to press, a phone must not cover them with its keyboard.
+  const quietKeys = size => (size === 'pfx' && !matchMedia('(pointer: fine)').matches ? ' inputmode="none"' : '');
+
   const blank = (it, size = '') => {
     const cue = it.like ? `<span class="under">${md(it.like)}</span>`
       : it.cue && it.type !== 'say' && it.type !== 'stamp' ? `<span class="under">${pl(UI.cite(it.cue))} ${esc(cueMeaning(it))}</span>` : '';
-    return `<span class="slot ${size}"><input id="answer" type="text" lang="pl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Your answer">${cue}</span>`;
+    return `<span class="slot ${size}"><input id="answer" type="text"${quietKeys(size)} lang="pl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Your answer">${cue}</span>`;
   };
 
   const GAP = '<span class="gap" aria-label="missing"></span>';      // where nothing is typed
