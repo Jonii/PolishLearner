@@ -382,3 +382,12 @@ test('what has cracked or set can be said of a thing, though nobody can do it to
   ['pęknięty', 'pęknięta', 'zastygnięte', 'zamarznięte', 'spuchnięta'].forEach(w => assert.ok(read(w)[0].readings[0].sure !== false && !read(w)[0].name, w));
   ['urwisy', 'niedowiarki'].forEach(w => assert.equal(said(read(w)[0]).split(' ')[1], 'NOM', w));
 });
+
+test('a preposition that has had its word lets the next one go', () => same([
+  ['Jesteś w tym bardzo dobry.', 'dobry=dobry NOM'], ['To jest hotel, w którym mój wujek pracuje.', 'mój=mój NOM', 'wujek=wujek NOM'], ['Nikt nie jest w tym lepszy.', 'lepszy=lepszy NOM'],
+  ['Mieszkam w tym dużym domu.', 'dużym=duży LOC', 'domu=dom LOC'], ['W którym domu mieszkasz?', 'domu=dom LOC'], ['O tym nikomu nie mów.', 'mów=mówić imp.2sg'],
+]));
+
+test('do not: an order, where nothing else is the verb', () => same([
+  ['Nie płacz.', 'płacz=płakać imp.2sg'], ['Nie myśl o tym.', 'myśl=myśleć imp.2sg'], ['Płacz nic nie da.', 'Płacz=płacz NOM'], ['Nie śmiech, a płacz.', 'płacz=płacz NOM'], ['To nie ból, to strach.', 'ból=ból NOM'],
+]));

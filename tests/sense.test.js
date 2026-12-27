@@ -257,3 +257,30 @@ test('a wish is a genitive: what is wished is not said', () => {
   assert.deepEqual(cases, ['powodzenie sg.GEN SW:wish', 'cierpliwość sg.GEN SW:wish', 'zdrowie sg.GEN SW:wish, szczęście sg.GEN SW:wish', 'pomoc sg.GEN GEN:verbs']);
   assert.equal(read('Szczęścia nie da się kupić.')[0].readings[0].key, 'sg.GEN');
 });
+
+test('po: after, on, around, up and down, by, each', () => same([
+  ['Po obiedzie poszliśmy spać.', 'Po', 'after'], ['Sklep jest po drugiej stronie ulicy.', 'po', 'on'], ['Całe lato jeździli po kraju.', 'po', 'around'],
+  ['Weszła po schodach na strych.', 'po', 'up'], ['Zbiegł po schodach na dwór.', 'po', 'down'], ['Statek płynie po jeziorze.', 'po', 'across'],
+  ['Poznałam go po głosie.', 'po', 'by'], ['Mama pogłaskała go po głowie.', 'po', 'on'], ['Kupili ten dom po dobrej cenie.', 'po', 'at'],
+]));
+
+test('w: at, in, into, on', () => same([
+  ['W tej chwili nie ma nikogo.', 'W', 'at'], ['W nocy padał śnieg.', 'W', 'at'], ['Zdał maturę w wieku dwudziestu lat.', 'w', 'at'], ['Grzyby rosną w lesie.', 'w', 'in'],
+  ['Zrób to w taki sposób.', 'w', 'in'], ['Kot spojrzał mi w oczy.', 'w', 'into'], ['Osa ukłuła go w palec.', 'w', 'on'], ['Wskoczył w kałużę.', 'w', 'into'],
+]));
+
+test('przez: for as long, throughout, because of, by doing', () => same([
+  ['Przez chwilę nikt nic nie mówił.', 'Przez', 'for'], ['Przez całe życie mieszkał na wsi.', 'Przez', 'throughout'], ['Przez korek spóźniliśmy się na koncert.', 'Przez', 'because of'],
+  ['Uczymy się przez powtarzanie.', 'przez', 'by'], ['Mój brat mówi przez sen.', 'przez', 'in'], ['Szli przez las.', 'przez', 'through'],
+]));
+
+test('do: a tool is for something, a key is put into the lock; od: since, or from', () => same([
+  ['Gdzie jest pasta do zębów?', 'do', 'for'], ['To jest woda do picia.', 'do', 'for'], ['Wsunął klucz do zamka.', 'do', 'to'], ['Wlej wodę do garnka.', 'do', 'to'],
+  ['Znamy się od dziecka.', 'od', 'since'], ['To list od babci.', 'od', 'from'],
+]));
+
+test('o, z, za, pod: with what one is made or marked, against what one knocks, where one goes', () => same([
+  ['Szukam dziewczyny o rudych włosach.', 'o', 'with'], ['Pies o imieniu Burek pilnuje domu.', 'o', 'by'], ['Uderzył głową o półkę.', 'o', 'against'], ['Opowiedz mi o swojej pracy.', 'o', 'about'],
+  ['Zupę zrobiła z dyni.', 'z', 'of'], ['Zrobił to z własnej woli.', 'z', 'from'], ['Obejrzała się za siebie.', 'za', 'behind'], ['Płacę za obiad.', 'za', 'for'],
+  ['Pod koniec lata robi się chłodno.', 'Pod', 'towards'], ['Taksówka podjechała pod hotel.', 'pod', 'up to'],
+]));

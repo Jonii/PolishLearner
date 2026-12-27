@@ -533,6 +533,12 @@ PL.sayings({
   'w nocy': 'at night',
   'w dzień': { GEN: 'on the day of', ADJ: 'on a … day', else: 'in the daytime' },
   'w południe': 'at noon',
+  'po południu': 'in the afternoon',
+  'przed południem': 'in the morning, before noon',
+  'przez cały czas': 'all the time',
+  'przez długi czas': 'for a long time',
+  'przez jakiś czas': 'for a while',
+  'przez pewien czas': 'for some time',
   'o północy': 'at midnight',
   'wpół do': 'half an hour before (wpół do ósmej is 7:30)',
   'na dłuższą metę': 'in the long run',
@@ -561,6 +567,7 @@ PL.sayings({
   'na środku': 'in the middle',
   'w pobliżu': 'nearby, near',
   'po drodze': 'on the way',
+  'po drugiej stronie': 'on the other side',
   'po lewej': 'on the left',
   'po prawej': 'on the right',
   'z powrotem': 'back',
@@ -571,6 +578,12 @@ PL.sayings({
   'w kółko': 'round and round, over and over',
 
   // how
+  'w ten sposób': 'like this, in this way',
+  'w ten sam sposób': 'in the same way',
+  'w taki sposób': 'in such a way',
+  'w jaki sposób': 'how, in what way',
+  'za wszelką cenę': 'at any price',
+  'po imieniu': { 'with rzecz|nazywać|nazwać': 'by their proper name (to call a spade a spade)', else: 'by one’s first name' },
   'na głos': 'aloud',
   'na palcach': { 'with liczyć|policzyć|zliczyć': 'on one’s fingers', else: 'on tiptoe' },
   'na pamięć': { 'with wpływ|wpływać|lek|działać': 'on, for the memory', else: 'by heart' },
@@ -613,6 +626,9 @@ PL.sayings({
   'proszę pani': 'madam, miss (to any woman you call pani, a teacher as well as a stranger)',
   'proszę państwa': { 'next o': 'I ask you for', else: 'ladies and gentlemen' },
 });
+
+PL.sayings(Object.fromEntries([['mojej', 'my'], ['twojej', 'your'], ['swojej', 'one’s own'], ['jego', 'his'], ['jej', 'her'], ['naszej', 'our'], ['waszej', 'your'], ['ich', 'their']]
+  .map(([pl, en]) => [`z ${pl} strony`, `on ${en} part`])));
 
 /* ── A noun with its companion ── */
 

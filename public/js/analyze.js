@@ -484,6 +484,24 @@
     return N && ((words[i].had && words[i].had.be) || goes(N)) ? asks : null;
   }
 
+  // dom, w którym mój brat mieszka; jesteś w tym bardzo dobry: the preposition has had its word, and what follows is another.
+  // But w tym duży domu is a mistake, and the proofreader has to see it.
+  function hadItsWord(words, i, gov) {
+    const x = words[i];
+    const no = y => PL.norm(y.t) === 'nie';
+    if (x.breaks || no(x) || !x.readings.some(nominal)) return false;
+    let j = i - 1;
+    while (j > 0 && !words[j + 1].breaks && (no(words[j]) || !words[j].readings.some(nominal))) j--;
+    const H = words[j], h = H && H.readings[0], P = words[j - 1];
+    if (!h || !/^(który|ten)$/.test(h.word || '') || !P || H.breaks || P.readings[0].kind !== 'prep' || P.readings[0].word !== gov.word) return false;
+    const cases = H.readings.filter(r => r.word === h.word).map(caseIn).filter(c => gov.cases.includes(c));
+    if (!cases.length || x.readings.some(r => nominal(r) && cases.includes(caseIn(r)))) return false;
+    if (h.word === 'który') return !P.starts;      // a question: w którym domu?
+    if (words.slice(j + 1, i).some(no)) return true;
+    const M = next(words, i);
+    return !x.readings.some(r => r.pos === 'noun') && !(M && M.readings.some(r => r.pos === 'noun' && cases.includes(caseIn(r))));
+  }
+
   // Tom był chory cały ubiegły tydzień: with something said of him already, this is how long. But: to był cały tydzień.
   function allThat(words, i, verb) {
     let j = i;
@@ -499,6 +517,7 @@
     words.forEach((x, i) => {
       const k = PL.norm(x.t), prev = x.breaks ? null : words[i - 1], nextUp = next(words, i);
       if (x.breaks) { gov = verb = who = null; name = ''; asks = []; be = none = negated = subject = alone = object = whom = given = false; }
+      if (gov && hadItsWord(words, i, gov)) gov = null;
       if (gov && byItself(prev, x) && verb && !object && PL.takesObject(verb.readings[0].word || '') && x.readings.some(r => r.pos === 'noun' && caseIn(r) === (negated ? 'GEN' : 'ACC'))) gov = null;
       const counted = y => MANY.test(PL.norm(y.t)) || isNumber(y.readings[0]) || /^(mln|mld|tys)$/.test(PL.norm(y.t));
       const many = prev && counted(prev) ? prev : prev && !prev.breaks && BETWEEN.test(PL.norm(prev.t)) && words[i - 2] && MANY.test(PL.norm(words[i - 2].t)) && !x.readings.some(counts) ? words[i - 2] : null;      // Dużo tu słoni.
@@ -627,6 +646,9 @@
         }
         if (/^past\.3/.test(r.key || '') && verb && verb.readings[0].word === 'być' && verb.readings[0].key.startsWith('fut') && verb.readings[0].key.endsWith(r.key.slice(6, 8))) s += 6;      // będzie żył: no veins
         if (k === 'mieć' && /^imp/.test(r.key || '')) s -= 6;      // to have, no order to sweep
+        // Nie płacz! Nie myśl o tym: an order, where nothing else in the clause is a verb. But: nie śmiech, a płacz
+        if (r.key === 'imp.2sg' && prev && !x.breaks && PL.norm(prev.t) === 'nie' && !(words[i - 2] && !prev.breaks && PL.norm(words[i - 2].t) === 'to') && !verb && x.readings.some(n => n.pos === 'noun' && caseIn(n) === 'NOM')
+          && !clauseAt(words, i).some(y => y !== x && y.readings.some(q => finite(q) || q.key === 'inf')) && !(nextUp && /^(a|ale|lecz|tylko)$/.test(PL.norm(nextUp.t)))) s += 2;
         if (k === 'trzecie' && isVerb(r)) s -= 3;      // the third, hardly ever “you rub”
         if (r.word === 'zwyknąć' && !infinitiveAfter(words, i)) s -= 8;      // zwykły dzień; but: zwykł mawiać
         if (r.key === 'inf' && verb && MODAL.test(verb.readings[0].word || '')) s += 2;      // nie mogę odkryć

@@ -393,6 +393,31 @@
   const BY_HOW_MUCH = /^((wz|u|ob|prze)?ros(nąć)|wzrastać|(s|o)pa(ść|dać)|z?maleć|z(mniejsz|więksk?sz)(yć|ać)|(pod|ob)nie?(ść|osić)|(ob)niż(yć|ać)|podwyższ(yć|ać)|skr(ócić|acać)|(wy|prze)dłuż(yć|ać)|przesu(nąć|wać)|(s|o)późni(ć|ać)|wyprzedz(ić|ać)|przekr(oczyć|aczać)|(po)?mylić|(z|po)?drożeć|(po|s)?tanieć|powiększ(yć|ać)|przewyższ(yć|ać)|popraw(ić|iać)|(pod)?sk(oczyć|akiwać))$/;
   const FALLS = /^(s|u|o)?pa(ść|dać)$/, TASTES = /^(smakować|pachnieć|brzmieć|wyglądać)$/;
 
+  const verb = (c, set) => c.clause.some(y => isVerb(best(y)) && set.test(lemma(y))), title = y => /^\p{Lu}/u.test(y.t);
+  // po: with a place where one moves about, a sign by which one knows, a price, what one gets each, what is stroked
+  const ROAMS = /^(miasto|las|góra|park|ogród|kraj|świat|pokój|mieszkanie|sklep|dom|jezioro|morze|ocean|rzeka|woda|niebo|pole|podwórko|scena|pustynia|wieś|wioska|okolica|muzeum|rynek|dzielnica|wyspa|plac|kuchnia|kawiarnia|bar|internet|zamek|budynek|sala|klasa)$/;
+  const SIGNS = /^(imię|nazwisko|głos|wygląd|zapach|oko|mina|twarz|ubranie|kolor|ślad|akcent|osobowość|zachowanie|okładka|owoc|niebo|chód|styl)$/, KNOWN_BY = /^((roz)?pozna(ć|wać)|oceni(ć|ać)|os[ąa]dz(ić|ać)|sądzić|widać|mówić|zwracać|nazywać|wołać|wnioskować)$/;
+  const STROKES = /^(po|wy)?(klepać|głaskać|drapać|całować|bić|smyrać|gładzić)$/, UP = /^(w(ejść|chodzić|biec|biegać|jechać|jeżdżać|spiąć|spinać|nieść|nosić|drapać|drapywać|czołgać))$/, DOWN = /^(z(ejść|biec|biegać|jechać|jeżdżać|sunąć|suwać|nieść|nosić)|schodzić|s(paść|padać|łynąć|pływać|toczyć))$/;
+  // przez: what is in the way of something, or lasts
+  const CAUSES = /^(hałas|korek|pogoda|deszcz|śnieg|mróz|ruch|zaniedbanie|nieuwaga|lenistwo|głupota|choroba|błąd|brak|strajk|awaria|zazdrość|nieporozumienie|burza|upał|ból|stres|katar|kłótnia|pośpiech|gapiostwo|roztargnienie|wypadek|remont|wojna|pandemia|alkohol|palenie|picie|gadanie)$/;
+  const LASTING = /^(życie|czas|okres|reszta|debata|film|sezon|podróż|droga|część|większość|połowa|dzieciństwo|młodość|pobyt|rozmowa|impreza|spotkanie|lekcja|koncert|wykład|kolacja|obiad|mecz)$/;
+  const BEHIND = /^(siebie|miasto|dom|drzewo|szafa|drzwi|morze|burta|brama|płot|mur|las|góra|rzeka|horyzont|chmura|zasłona|kurtyna|lada|ogrodzenie|kanapa|fotel|łóżko|most|krzak|budynek|kierownica)$/, PUTS = /^(s?chować|ukryć|wyrzuc(ić|ać)|rzuc(ić|ać)|(po)?patrz(eć|yć)|spo(jrzeć|glądać)|ob(ejrzeć|glądać)|oglądać|wychyl(ić|ać)|wpaść|wypaść)$/;
+  // o ścianę: against; o niebieskich oczach: with
+  const HITS = /^(op(rzeć|ierać)|(roz|ob|od)bi(ć|jać)|uderz(yć|ać)|pot(knąć|ykać)|zahacz(yć|ać)|zaczep(ić|iać)|(o|po)c?ier(ać)|(o|po|wy)trzeć|wycierać|zranić|skaleczyć|zadrapać|(s|roz)tłuc|walnąć|trzasnąć|zawadz(ić|ać)|(za)?stukać)$/;
+  const FEATURES = /^(oko|włosy|włos|kształt|kolor|barwa|smak|zapach|wysokość|długość|szerokość|głębokość|powierzchnia|pojemność|wartość|znaczenie|charakter|wzrost|cera|nos|twarz|głos|skóra|serce|noga|ręka|waga|masa|prędkość|moc|siła|średnica|liść|temperatura|budowa|sylwetka|treść|zawartość|gust|pogląd|ustrój|populacja|zasięg)$/;
+  const SPEAKS_OF = /^(rozmowa|książka|film|artykuł|informacja|wiadomość|opowieść|historia|piosenka|wiersz|mowa|myśl|marzenie|dyskusja|wykład|program|plotka|pamięć|wiedza|opinia|zdanie|prawda|sen|legenda|bajka|baśń|teoria|nauka|ustawa|decyzja|bzdura|coś|nic|to|wszystko)$/;
+  // w kinie: in or at; w lesie: in. W nocy, w tej chwili, w wieku pięciu lat, w cenie dziesięciu złotych: at
+  const IN_OR_AT = /^(dom|biuro|kino|teatr|opera|filharmonia|restauracja|kawiarnia|bar|pub|klub|bank|sklep|supermarket|hotel|kościół|szpital|urząd|muzeum|zoo|piekarnia|firma|fabryka|przedszkole|liceum|gimnazjum|instytut|biblioteka|sąd|ambasada|apteka|księgarnia|hostel|stołówka|cyrk|laboratorium|ośrodek|centrum|zakład|siedziba|punkt|warsztat|redakcja|kancelaria|akademia|uniwersytet|konkurs|wyścig|zawody|konferencja|spotkanie|miejsce|telewizja|radio)$/;
+  const LOOKS_AT = /^((po|s)?patrz(eć|yć)|spo(jrzeć|glądać)|gapić|wpatr(zyć|ywać)|zapatrz(yć|ony)|wpatrzony)$/, AIMS = /^((wy)?celować|(wy)?mierzyć|(rzuc|(wy)?strzel)(ić|ać)|cis(nąć|kać))$/;
+  const STRIKES = /^((u|pod)?gryźć|uderz(yć|ać)|(wal|palm|kop|klep|dźg|stuk|szturch|szczyp|pal|trzas)nąć|(po)?całować|z?ranić|(po|o)parzyć|postrzelić|trafi(ć|ać)|drapać|łaskotać|(za)?pukać|bić|kopać|ukłuć|użądlić|skaleczyć|dostać|oberwać|chwycić)$/;
+  // woda do picia, but: nalał wody do wanny. Klucz do domu, but: włożył klucz do zamka
+  const HOLDERS = /^(woda|papier|pole|ręcznik|olej|stół|sala|worek|torba|taśma|kubek|garnek|wózek|kosz|pudełko|miejsce|dom|pokój|mieszkanie|książka|tekst|lista|praca)$/;
+  const INTO = /^((w|do|za|przy|prze|na|pod|od|u|wy|s)?(łożyć|kładać|sadz(ić|ać)|su(nąć|wać)|l(ać|ewać)|n(ieść|osić)|rzuc(ić|ać)|pch(nąć|ać)|tyk(ać)|tknąć|puścić|puszczać|brać|staw(ić|iać)|wieźć|wozić|pakować|dać|dawać|mieścić|chować|sypać|mierzyć)|dać|dawać|dodać|dodawać|oddać|kołować|obrócić|obracać|schować)$/;
+  // wino robi się z winogron, zrobił ze mnie wariata. But: zadanie z angielskiego, zrobił to z własnej woli
+  const NOT_MADE = /^(okazja|wola|siła|nienawiść|miłość|lista|strona|pobudka|powód|matematyka|fizyka|chemia|biologia|historia|geografia|literatura|\p{L}+(ski|cki)|praca|zagranica|dzień|rok|rana|pewność|szkoła|dom|góra|początek|ciekawość|nuda|nudy|przyjemność|konieczność|zasada|reguła|supermarket|sklep|miasto)$/u;
+  const TOOLS = /^(maszyn(k)?a|urządzenie|but|płyn|krem|deska|narzędzie|przyrząd|balsam|gumka|aparat|proszek|pasta|szczot(ecz)?ka|nożyczki|nóż|strój|worek|torba|sala|program|aplikacja|lampa|okulary|szmatka|szmata|ścierka|mydło|olejek|preparat|środek|piła|klej|zestaw|rękawic(zk)?a|spodnie|kask|szampon|lakier|tusz|igła|gąbka|żel|maść|syrop|odżywka|klucz)$/;
+  const doing = y => /^vn/.test(best(y).key || '') || /^(picie|jedzenie|mycie|pranie|czytanie|pisanie|gotowanie|spanie|granie)$/.test(lemma(y)), aName = y => /\bname\b/.test(best(y).m || '');
+
   const PREPS = {
     z(c, n, k) {
       if (k !== 'GEN') return '';
@@ -401,14 +426,30 @@
       if (/^(powód|przyczyna)$/.test(lemma(n))) return c.next && is(c.next, /^(powodu|mojego|twojego|jego|jej|ich|naszego|waszego)$/) ? 'because of' : 'for';      // z tego powodu
       if (/^(charakter|wygląd|usposobienie)$/.test(lemma(n))) return 'in';                                                   // z charakteru przypomina ojca
       if (/^(zawód|nazwisko|imię|natura|pochodzenie|wykształcenie|widzenie|powołanie)$/.test(lemma(n))) return 'by';         // z zawodu nauczyciel
-      return whole || MADE_OF.test(lemma(n)) ? 'of' : '';
+      if (whole || MADE_OF.test(lemma(n))) return 'of';
+      return !NOT_MADE.test(lemma(n)) && c.clause.some(y => /^((z|prze|wy)?robić|zbudować|wykonać|ulepić|lepić|uszyć)$/.test(lemma(y)) || is(y, /^(zrobion|wykonan|zbudowan|ulepion|uszyt|utkan|złożon)/)) ? 'of, from' : 'from, out of';
+    },
+    // do wieczora has been settled by the word of time. Pasta do zębów, maszyna do pisania: for. Coś do zrobienia: to
+    do(c, n) {
+      const p = c.prev ? lemma(c.prev) : '';
+      return (doing(n) && HOLDERS.test(p)) || (TOOLS.test(p) && (doing(n) || (!title(n) && !PL.isPerson(n) && !verb(c, INTO)))) ? 'for' : 'to, into';
     },
     // od czasu wojny: since; od początku, od momentu narodzin: from
-    od: (c, n) => ([c.prev, ...c.before.slice(-3)].some(more) ? 'than' : lemma(n) === 'czas' && !has(c.after, /^do$/) ? 'since' : /^(początek|narodziny|urodzenie)$/.test(lemma(n)) ? 'from' : ''),
+    od: (c, n) => ([c.prev, ...c.before.slice(-3)].some(more) ? 'than' : lemma(n) === 'czas' && !has(c.after, /^do$/) ? 'since' : /^(początek|narodziny|urodzenie)$/.test(lemma(n)) ? 'from' : /^(wieków|stuleci|dekad|dzieciństwa|młodości|dziecka|małego|urodzenia|zawsze|niedawna|dawna)$/.test(t(n)) ? 'since' : 'from'),
     // o rok starszy, wzrosnąć o połowę, spóźnić się o 10 minut: by how much
-    o: (c, n, k) => (k === 'ACC' && !clock(c) && (c.before.slice(-2).some(more) || c.after.slice(1, 4).some(more) || grows(c) || LASTS.test(lemma(n)) || n.digits) ? 'by' : ''),
+    o(c, n, k) {
+      const w = lemma(n);
+      if (k === 'LOC') return clock(c) || isTime(best(n)) ? '' : c.prev && best(c.prev).pos === 'noun' && !SPEAKS_OF.test(lemma(c.prev)) ? (/^(imię|nazwa|nazwisko)$/.test(w) ? 'by' : FEATURES.test(w) ? 'with' : 'about') : 'about';
+      if (k !== 'ACC' || clock(c)) return '';
+      if (c.before.slice(-2).some(more) || c.after.slice(1, 4).some(more) || grows(c) || LASTS.test(w) || w === 'włos' || n.digits) return 'by';
+      return c.clause.some(y => HITS.test(lemma(y)) || is(y, /^opart/)) ? 'against, on' : c.prev && /^(hałas|kłótnia|spór|sprzeczka|zakład)$/.test(lemma(c.prev)) ? 'about, over' : '';
+    },
     // po dwa złote: at; dostali po 5 jabłek: each. But: iść po dwa piwa
     po(c, n, k) {
+      const w = lemma(n).toLowerCase();
+      if (k === 'LOC') return /^(strona|lewy|prawy)$/.test(w) ? 'on' : w === 'cena' ? 'at' : (MONEY.test(w) && !/^(sto|tysiąc)$/.test(w)) || (w === 'jeden' && !c.clause.some(y => is(y, /^drugi/))) ? '… each' : SIGNS.test(w) && c.clause.some(y => KNOWN_BY.test(lemma(y)) || is(y, /^sądząc$/)) ? 'by'
+        : /^(schody|drabina|lina)$/.test(w) ? (verb(c, UP) ? 'up' : verb(c, DOWN) ? 'down' : 'on') : verb(c, STROKES) ? 'on' : /^(twarz|policzek|szyba|ściana|plecy)$/.test(w) && verb(c, /^(s|po)?(płynąć|pływać|ciec|ciekać|lecieć)$/) ? 'down'
+        : w === 'niebo' || WATER.test(w) ? 'across' : ROAMS.test(w) || (title(n) && !c.x.starts && !c.x.breaks && !PL.isPerson(n) && !aName(n) && !/^(boże|wielkanoc|sylwester)/i.test(n.t) && !c.clause.some(y => /^(drugi|trzeci|pierwszy|największy|najdłuższy)$/.test(lemma(y)))) ? 'around' : 'after';
       if (k !== 'ACC') return '';
       if (c.after.slice(0, 3).some(y => MONEY.test(lemma(y)) || MONEY.test(t(y)))) return 'at … each';
       return (n.digits || (c.next && counts(best(c.next)))) && !c.clause.some(y => PL.isMotion(lemma(y))) ? '… each' : '';
@@ -430,12 +471,22 @@
       if (goes && GO_TO.test(w)) return 'to';
       return ON_IS_AT.test(w) || ON_IS_IN.test(w) ? (goes || /^(węgry|ukraina|litwa|słowacja|łotwa|białoruś|śląsk|mazury|kuba|malta|cypr|hawaje|północ|południe|wschód|zachód)$/.test(w) ? 'to' : 'for') : goes ? 'onto' : 'for';
     },
-    w: (c, n, k) => (k === 'LOC' && AT.test(lemma(n)) ? 'at' : ''),
-    pod(c, n, k) {
-      if (k !== 'INS') return '';
-      return /^\p{Lu}/u.test(n.t) ? 'near' : BUILDING.test(lemma(n)) ? 'outside' : '';
+    w(c, n, k) {
+      const w = lemma(n).toLowerCase(), beyond = c.words[c.words.indexOf(n) + 1];
+      if (k === 'LOC') return AT.test(w) || (/^(chwila|moment)$/.test(w) && !/^pl/.test(best(n).key || '')) || /^(temperatura|cena|odległość|odstęp|prędkość|tempo)$/.test(w) || (w === 'noc' && c.next === n)
+        || (w === 'wiek' && ((c.next === n && beyond && !beyond.breaks && (beyond.digits || counts(best(beyond)))) || is(c.next, /^(mo|two|swo|na|wa|jego|jej|ich)/))) ? 'at' : IN_OR_AT.test(w) ? '' : 'in';
+      if (k !== 'ACC') return '';
+      const does = c.clause.find(y => isVerb(best(y)) && [LOOKS_AT, AIMS, STRIKES].some(set => set.test(lemma(y))));
+      if (does && LOOKS_AT.test(lemma(does))) return 'into, at';
+      if (does && !(does.sie && /^(rzuc|dosta)/.test(lemma(does))) && !/^(kosmos|powietrze|niebo|kłopot)$/.test(w)) return AIMS.test(lemma(does)) ? 'at' : 'on, in';
+      return /^(sposób|imię|nieskończoność|pojedynka|to|co|ten|jaki)$/.test(w) ? 'in' : 'into';
     },
-    nad: (c, n, k) => (WATER.test(lemma(n).toLowerCase()) ? (k === 'INS' ? 'by' : 'to') : ''),
+    pod(c, n, k) {
+      if (k === 'ACC') return /^(wieczór|koniec|ranek)$/.test(lemma(n)) ? 'towards' : verb(c, /^po(d|de)(ejść|jść|chodzić|jechać|jeżdżać|biec|biegać|płynąć|pływać|prowadzić)$/) || title(n) || BUILDING.test(lemma(n)) ? 'up to' : '(to) under';
+      if (k !== 'INS') return '';
+      return title(n) ? 'near' : BUILDING.test(lemma(n)) ? 'outside' : 'under';
+    },
+    nad: (c, n, k) => (WATER.test(lemma(n).toLowerCase()) ? (k === 'INS' ? 'by' : 'to') : 'over'),
     // przed rokiem: a year ago; dwa dni przed świętami: before
     przed: (c, n, k) => (k !== 'INS' ? '' : LASTS.test(lemma(n)) && !(c.after.some(y => /^(ósm|szóst|siódm|piąt)/.test(t(y)))) ? 'ago' : BUILDING.test(lemma(n)) || FRONT.test(lemma(n)) ? 'in front of' : ''),
     przy: (c, n) => (lemma(n) === 'siebie' && c.clause.some(y => /^(mieć|nosić|zabrać|wziąć|trzymać|znaleźć)$/.test(lemma(y))) ? 'on' : /^(intencja|pomoc|wysiłek|chęć|odrobina|użycie|wsparcie|udział)$/.test(lemma(n)) ? 'with' : ''),        // przy najlepszych chęciach
@@ -443,8 +494,12 @@
       if (c.clause.some(participle) || c.clause.some(y => /^zosta(ć|wać)$/.test(lemma(y))) || c.earlier.concat(c.before).slice(-2).some(participle)) return 'by';
       // malowanie domu przez syna, odkrycie Ameryki przez Kolumba
       if (PL.isPerson(n) && (c.before.slice(-3).some(y => /^vn/.test(best(y).key || '')) || (c.prev && best(c.prev).pos === 'noun' && inCase(c.prev, 'GEN') && !c.prev.had.gov && !c.before.some(y => finite(best(y)))))) return 'by';
-      const who = PL.LEX[lemma(n)] || {};
-      return who.g === 'm1' || /^(ja|ty|on|ona|my|wy|oni|one|to|ten|kto|co)$/.test(lemma(n)) ? 'because of' : /^(telefon|internet|radio|przypadek|pomyłka|omyłka|głośnik)$/.test(lemma(n)) ? 'by, over' : '';
+      const who = PL.LEX[lemma(n)] || {}, w = lemma(n);
+      if (who.g === 'm1' || /^(ja|ty|on|ona|my|wy|oni|one|to|ten|kto|co|palić|pić)$/.test(w) || CAUSES.test(w)) return 'because of';
+      if (/^(telefon|internet|radio|przypadek|pomyłka|omyłka|głośnik)$/.test(w)) return 'by, over';
+      if (doing(n) || (verb(c, /^(po)?(dziel|mnoż)(ić|yć)$/) && (n.digits || counts(best(n))))) return 'by';
+      if (LASTING.test(w) || c.clause.some(y => /^cał/.test(t(y)) && y.with === n && ON_IS_AT.test(w))) return /^(czas|okres|reszta|część|większość|połowa)$/.test(w) ? 'for' : 'throughout';
+      return w === 'sen' ? 'in' : 'through, across';
     },
   };
   Object.assign(PREPS, { ze: PREPS.z, we: PREPS.w });
@@ -458,6 +513,7 @@
       if (k === 'INS') return /^(okazan|potwierdzen|pokwitowan|zgod|zezwolen|pozwolen|wynagrodzen)/.test(t(n)) ? 'on, with' : '';      // wstęp za okazaniem biletu, za zgodą lekarza
       if (k !== 'ACC') return '';
       if (isTime(best(n)) && c.before.some(y => MONEY.test(lemma(y)) || MONEY.test(t(y)))) return 'per';
+      if (BEHIND.test(lemma(n)) && c.clause.some(y => isVerb(best(y)) && (PL.isMotion(lemma(y)) || PUTS.test(lemma(y))))) return '(to) behind';
       return c.clause.some(y => /^(brać|wziąć)$/.test(lemma(y))) && !BODY.test(lemma(n)) && !isTime(best(n)) ? 'for' : '';
     },
   };
