@@ -101,14 +101,16 @@
 
   /* ── How the word is built ── */
 
-  // '-ość' → the rule most words with that piece belong to.
+  // '-ość' → the rule most words that end in that piece belong to. A piece further in has no say: the
+  // rule of niesłych|-an|-ie is about its -ie.
   let byAffix = null;
   function affixRule(piece) {
     if (!byAffix) {
       const votes = {};
       PL.NESTS.forEach(n => n.members.forEach(m => {
         if (!m.rules[0]) return;
-        m.seg.split('|').filter(p => /^-.{2,}/.test(p) && !p.endsWith('-')).forEach(p => { const v = votes[p] = votes[p] || {}; v[m.rules[0]] = (v[m.rules[0]] || 0) + 1; });
+        const p = m.seg.split('|').filter(x => /^-/.test(x) && !x.endsWith('-')).pop();
+        if (/^-.{2,}/.test(p || '')) { const v = votes[p] = votes[p] || {}; v[m.rules[0]] = (v[m.rules[0]] || 0) + 1; }
       }));
       byAffix = {};
       Object.entries(votes).forEach(([p, v]) => { byAffix[p] = Object.keys(v).sort((a, b) => v[b] - v[a])[0]; });

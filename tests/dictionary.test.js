@@ -55,6 +55,33 @@ test('every word of the dictionary that changes has a table', () => {
   assert.equal(PL.WARNINGS.slice(before).join(', '), '');
 });
 
+test('the persons of a verb belong to one present tense, and where one can be told to, all of you can', () => {
+  let n = 0;
+  PL.rows().filter(r => r.p.kind === 'v').forEach(r => {
+    const L = PL.openWord(r.w) && PL.lexOf(r.w), first = k => L.forms[k] && [].concat(L.forms[k])[0];
+    if (!L) return;
+    if (first('pres.2sg')) {        // chichoczę, chichoczesz, chichocze: not chichocesz with chichoczę
+      n++;
+      const stems = [first('pres.2sg').slice(0, -2), first('pres.3sg'), first('pres.1pl').slice(0, -2), first('pres.2pl').slice(0, -3)];
+      assert.equal(new Set(stems).size, 1, `${r.w}: ${stems.join(', ')}`);
+    }
+    if (first('imp.2sg')) assert.ok(first('imp.1pl') && first('imp.2pl'), `${r.w} lacks an order for several`);
+  });
+  assert.ok(n > 4000, `only ${n} verbs looked at`);
+  const form = (w, k) => (PL.openWord(w), [].concat(PL.lexOf(w).forms[k])[0]);
+  assert.equal(form('mamrotać', 'pres.2sg'), 'mamroczesz');
+  assert.equal(form('uciec', 'imp.2pl'), 'ucieknijcie');
+  assert.equal(form('odstać', 'pres.1sg'), 'odstoję');
+});
+
+test('the plural of men is the one people use', () => {
+  const plural = w => (PL.openWord(w), [].concat(PL.LEX[w].forms['pl.NOM'])[0]);
+  assert.equal(plural('bandzior'), 'bandziory');
+  assert.equal(plural('leśniczy'), 'leśniczowie');
+  assert.equal(plural('chłopczyk'), 'chłopczyki');
+  assert.equal(plural('robotnik'), 'robotnicy');
+});
+
 test('every word in the site’s own sentences can be read', () => {
   const unread = new Set();
   PL.ITEMS.filter(it => it.type === 'cloze').forEach(it => read(it.pre + it.a + it.post).forEach(x => { if (!x.readings[0].sure) unread.add(x.t); }));

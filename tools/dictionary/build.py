@@ -41,22 +41,26 @@ MARKED = ('po_liczebniku', 'char', 'rzad', 'daw', 'przest', 'arch', 'niepopr', '
 MEN = ['m1', 'm2', 'm3']
 VERB = ('inf', 'fin', 'praet', 'impt', 'imps', 'ger', 'pact', 'ppas', 'pcon', 'pant', 'bedzie')
 # One word on the site, two in SGJP that decline differently: zamku of the castle, zamka of the lock.
-BOTH = {'zamek', 'klon', 'czoło', 'pionek'}
+BOTH = {'zamek', 'klon', 'czoło', 'pionek', 'tłok', 'bejsbol'}
 # Places of which there are two: obie Ameryki, obie Koree.
 TWO_OF = {'Ameryka', 'Korea', 'T-shirt'}
 # And where only one of them is meant, its genitive (nominative plural for names): the lion, not the Bulgarian lew.
 LIKE = {'lew': 'lwa', 'bal': 'balu', 'marsz': 'marszu', 'Małopolska': 'Małopolski', 'Gabriel': 'Gabrielowie', 'Grzegorz': 'Grzegorzowie',
-        'Karol': 'Karolowie', 'Maciej': 'Maciejowie'}
+        'Karol': 'Karolowie', 'Maciej': 'Maciejowie', 'kapuśniak': 'kapuśniaku', 'rzep': 'rzepu', 'bak': 'baku', 'odstać': 'odstoję'}
 # SGJP's headword, where people use another form as the dictionary form.
 UNDER = {p + 'przysiąc': p + 'przysięgnąć' for p in ('', 'za', 'po')}
 TAGS = {'noun': 'subst', 'verb': VERB, 'adj': 'adj', 'adv': 'adv', 'num': 'num', 'prep': 'prep'}
 # but these come second: moreli, pomarańczy; and nobody says these
 SECOND = {'morel', 'pomarańcz'}
-NEVER = {'susz', 'col', 'kol'}
+NEVER = {'susz', 'col', 'kol', 'czapel', 'niedol', 'niedól'}
+# Forms SGJP allows that nobody uses, or that belong elsewhere: chmiela is the wedding song, not the hops.
+WITHOUT = {('iloraz', 'pl:gen', 'ilorazy'), ('chmiel', 'sg:gen', 'chmiela'), ('małolat', 'pl:nom', 'małolatowie'), ('małolat', 'pl:voc', 'małolatowie')}
 # Men with a second plural, the one things have, that people use as much or more: chłopaki next to chłopacy, anioły next to
 # aniołowie. SGJP calls it "depreciative". With THINGS it is the accusative as well: urodziła bliźniaki.
 AS_THINGS = {'chłopak', 'anioł', 'diabeł', 'ziom', 'ziomek', 'głupek', 'dupek', 'typek', 'gigant', 'mięczak', 'błazen', 'cham', 'dziad', 'chłop', 'nierób',
-             'obibok', 'snob', 'świr', 'skurwysyn', 'nastolatek'}
+             'obibok', 'snob', 'świr', 'skurwysyn', 'nastolatek', 'bandzior', 'zbir', 'komuch', 'prawak', 'czarnuch', 'gnojek', 'sukinsyn', 'dzikus',
+             'palant', 'prostak', 'oszołom', 'chojrak', 'cwaniaczek', 'kujon', 'smutas', 'prawiczek', 'żarłok', 'żółtodziób', 'klaun', 'sobowtór',
+             'krasnolud', 'kopciuszek', 'wodnik', 'niejadek', 'maluszek', 'chłopczyk', 'małolat', 'pięciolatek', 'trzylatek', 'człek', 'chwalipięta'}
 THINGS = {'android', 'klasyk', 'osobnik', 'bliźniak', 'wnuk', 'wampir'}
 warnings = []
 
@@ -73,7 +77,7 @@ def entries(word, kind):
     for form, lemma, tag, names, labels in morf.generate(word):
         if not tag.startswith(TAGS[pos]) or tag.startswith(('adja', 'adjp', 'numcomp')):
             continue
-        if lemma.split(':')[0] != word or tag.endswith(':neg'):
+        if lemma.split(':')[0] != word or tag.endswith(':neg') or (word, tag[6:12], form) in WITHOUT:
             continue
         by.setdefault(lemma, []).append((form, tag, labels))
     if pos == 'noun' and rest:
@@ -88,8 +92,10 @@ def entries(word, kind):
     if not by:
         return []
     if word in LIKE:
-        cell = 'subst:pl:nom' if LIKE[word].endswith('owie') else 'subst:sg:gen'
-        by = {k: v for k, v in by.items() if pick([e for e in v if e[1].startswith(cell)], 1) == [LIKE[word]]} or warnings.append(f'{word}: no {LIKE[word]}') or by
+        cell = 'fin:sg:pri' if pos == 'verb' else 'subst:pl:nom' if LIKE[word].endswith('owie') else 'subst:sg:gen'
+        has = {k: [e for e in v if e[1].startswith(cell)] for k, v in by.items()}
+        by = {k: v for k, v in by.items() if pick(has[k], 1) == [LIKE[word]]} or {k: v for k, v in by.items() if LIKE[word] in [e[0] for e in has[k]]} \
+            or warnings.append(f'{word}: no {LIKE[word]}') or by
     if word in BOTH:
         return [e for v in by.values() for e in v]
     return max(by.values(), key=lambda v: sum(fr(f) for f in {x[0] for x in v}))
@@ -155,7 +161,11 @@ def noun(word, es, want=None):
         other = [f for f, _, t, _, _ in morf.generate(word) if t.startswith('depr:pl:nom')]
         for i, c in enumerate(CASES):
             if c == CASES[0] or c.startswith('voc') or (c.startswith('acc') and word in THINGS):
-                rows[1][i] = sorted(dict.fromkeys(rows[1][i] + other), key=lambda f: -fr(f) * (3 if f in other else 1))[:2]      # but not the diabli of the expressions
+                rows[1][i] = sorted(dict.fromkeys(rows[1][i] + other), key=lambda f: (-fr(f) * (3 if f in other else 1), f not in other))[:2]      # but not the diabli of the expressions
+    if want == 'm1' and rows[1][0][:1] == [word]:      # two foresters are leśniczowie, though leśniczy is allowed as well
+        owie = [f for f, t, labels in es if t.startswith('subst:pl:nom') and f.endswith('owie') and not labels]
+        for i in (0, 6) if owie else ():
+            rows[1][i] = owie[:1] + [word]
     cells = rows[0] + rows[1]
     if not any(cells):
         return None
@@ -188,9 +198,35 @@ def verb_cells(es):
         if one and not fr(one[0]):
             every = [e for e in es if e[1].startswith('impt:sg:sec')]
             one = sorted(dict.fromkeys(e[0] for e in every if not e[2]) or one, key=lambda f: ('ą' in f[-3:], len(f)))[:2]
-        return [one] + [[f for f in pick([e for e in es if e[1].startswith(tag)], 9, share=-1) if f[:-len(end)] in one] for tag, end in (('impt:pl:pri', 'my'), ('impt:pl:sec', 'cie'))]
+        if now[0] and now[0][0].endswith('uję'):        # ofiarowuję, so ofiarowuj and not ofiarowywaj
+            one = [f for f in dict.fromkeys(e[0] for e in es if e[1].startswith('impt:sg:sec')) if f.endswith('uj')] or one
+        return [one] + [list(dict.fromkeys(one_ + end for one_ in one if any(e[0] == one_ + end and e[1].startswith(tag) for e in es)))
+                        for tag, end in (('impt:pl:pri', 'my'), ('impt:pl:sec', 'cie'))]
 
-    persons = [(n, p) for n in ('sg', 'pl') for p in ('pri', 'sec', 'ter')]
+    def present():
+        """SGJP has chichoczę, chichoczesz … and chichocę, chichocesz … in one entry. Whichever is taken, all six must belong together."""
+        persons = [(n, p) for n in ('sg', 'pl') for p in ('pri', 'sec', 'ter')]
+        every = [[e for e in es if e[1].startswith((f'fin:{n}:{p}', f'bedzie:{n}:{p}'))] for n, p in persons]
+        cells = [pick(some) for some in every]
+        theme = {1: lambda f: f[:-2], 2: lambda f: f, 3: lambda f: f[:-2], 4: lambda f: f[:-3]}      # chichocze-sz, -, -my, -cie
+        count = collections.Counter()
+        for i in theme:
+            for f, _, labels in every[i]:
+                poor = min([1] + [w for mark, w in (('rzad', 0.05), ('niezal', 0.01)) if any(mark in x for x in labels)])     # oram, żebram
+                shared = len({le.split(':')[0] for _, _, (_, le, *_r) in morf.analyse(f)}) > 1      # żebra: ribs
+                count[theme[i](f)] += fr(f) * poor * (0.1 if shared else 1) + (1e-10 if poor == 1 else 0) + (1e-11 if 'cze' in f else 0)
+        if not all(cells) or len(count) == 1:
+            return cells
+        main = count.most_common(1)[0][0]
+        own = {0: (main[:-1] + 'ę', main + 'm'), 5: (main[:-1] + 'ą', main + 'ją')}
+        for i, some in enumerate(every):
+            mine = [f for f, _, _ in some if (f in own[i] if i in own else theme[i](f) == main)]
+            also = [f for f in cells[i] if fr(f)] if len(cells[i]) > 1 or i == 5 else []       # wrzą, wrą
+            cells[i] = list(dict.fromkeys(mine[:1] + also))[:2] or cells[i]
+        return cells
+
+    now = present()
+
     def used(form, tag):
         """SGJP has a passive participle for nearly every verb (czekany); keep those people write."""
         return form if any(fr(e[0]) for e in es if e[1].startswith(tag)) else []
@@ -198,7 +234,7 @@ def verb_cells(es):
     past, past1 = praet('sg', 'm1'), praet('sg', 'm1', True)
     pp = used(g('ppas:sg:nom:m1'), 'ppas')
     return {
-        'pres': [g(f'fin:{n}:{p}', f'bedzie:{n}:{p}') for n, p in persons],
+        'pres': now,
         'imp': orders(),
         'past': [past, praet('sg', 'f'), praet('sg', 'n'), praet('pl', 'm1'), praet('pl', 'f')],
         'vn': used(g('ger:sg:nom'), 'ger'), 'pp': pp,
@@ -223,7 +259,11 @@ def verb(word, es):
 # SGJP compares nearly every adjective. Nobody says "more Sunday", and hardly anybody niechętniejszy for bardziej niechętny.
 NO_MORE = set('''calszy czynniejszy dostateczniejszy górniejszy karniejszy obronniejszy plastyczniejszy przeciwniejszy
     przedniejszy ranniejszy rasowszy różniejszy stalszy starożytniejszy szaleńszy szanowniejszy tajniejszy wewnętrzniejszy
-    winniejszy względniejszy zbędniejszy'''.split())
+    winniejszy względniejszy zbędniejszy
+    optymalniejszy przedziwniejszy przepyszniejszy przeróżniejszy odwieczniejszy elementarniejszy perfekcyjniejszy ostateczniejszy konieczniejszy
+    cholerniejszy piekielniejszy kapitalniejszy opłakańszy kochańszy możliwszy rzeczywistszy dowolniejszy sporniejszy umyślniejszy prawowitszy
+    rdzenniejszy walniejszy zasadniejszy pośpieszniejszy pochopniejszy lotniejszy brunatniejszy solidarniejszy słowniejszy prywatniejszy
+    współcześniejszy osobistszy'''.split())
 
 
 def adj(word, es):
@@ -398,11 +438,13 @@ def main():
             warnings.append(f'{word}: the site has this word already')
             continue
         if pos in TABLE:
-            es = entries(word, kind)
+            # Londyńczyk: a capital since the spelling reform of 2026; SGJP may still have the old spelling.
+            as_listed = next((w for w in (word, word.lower()) if entries(w, kind)), word)
+            es = entries(as_listed, kind)
             # There is one Gaza, and gauze is not counted. Their plurals would only be in the way: gaz is gas.
             if 'singular only' in kind or (re.match('noun (m3|f|n)$', kind) and word[0].isupper() and not re.search('woman|name', gloss) and word not in TWO_OF):
                 es = [e for e in es if not e[1].startswith('subst:pl')]
-            p = TABLE[pos](word, es, *(kind.split()[1:2] if pos == 'noun' else []))
+            p = TABLE[pos](as_listed, es, *(kind.split()[1:2] if pos == 'noun' else []))
             if not p:
                 warnings.append(f'{word}: no forms found for "{kind}"')
                 continue
@@ -429,7 +471,7 @@ def main():
             if p:
                 families.append((word, number(p)))
                 continue
-        # Warszawiak: a capital since the spelling reform of 2026; SGJP may still have the old spelling.
+        # Warszawiak, like Londyńczyk
         p = next(filter(None, (TABLE[k](w, entries(w, k)) for w in dict.fromkeys([word, word.lower()]) for k in kinds)), None)
         if p:
             families.append((word, number(p)))

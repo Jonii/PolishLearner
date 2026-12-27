@@ -38,7 +38,7 @@ PL.affixes({
   '-ość': '-ness', '-owość': '-ness', '-ność': '-ness', '-ież': 'folk', '-ywo': 'stuff', '-yzna': 'all that is …', '-landia': 'land',
   '-awy': '-ish', '-kawy': '-ish', '-utki': 'very, fondly', '-iutki': 'very, fondly', '-szy': '-er', '-ejszy': '-er', '-iejszy': '-er', '-szyć': '-er',
   '-ący': '…-ing', '-ający': '…-ing', '-ujący': '…-ing', '-ąc': 'while …-ing', '-ając': 'while …-ing',
-  '-ista': '-ist', '-ysta': '-ist', '-izm': '-ism', '-yzm': '-ism', '-acja': '-tion', '-cja': '-tion',
+  '-ista': '-ist', '-ysta': '-ist', '-izm': '-ism', '-yzm': '-ism', '-acja': '-tion', '-cja': '-tion', '-izacja': '-isation', '-yzacja': '-isation',
   '-ować': '(verb)', '-izować': '(verb)', '-yzować': '(verb)', '-ywać': 'keep …ing', '-iwać': 'keep …ing',
   '-ś': 'some…', '-oś': 'some…', '-kolwiek': '…ever', '-że': '(emphasis)', '-ż': '(emphasis)', '-aw': 'thing for', '-awka': 'thing for', '-mo': 'thing', '-ot': '(noun)', '-ota': '(noun)', '-ska': 'of …', '-owaty': '-like',
   '-owanie': '(noun)', '-ian': '(noun)', '-t': '(noun)', '-dz': '(noun)', '-ost': '-ness', '-ysk': 'ground', '-onka': 'thing', '-nicz': 'the … one', '-owany': '…-ed',
