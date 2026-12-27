@@ -53,7 +53,7 @@ test('words with several lives: pan, zostać, mieć', () => same([
 
 test('się that makes another verb belongs to the verb', () => same([
   ['Chce mi się spać.', 'się', 'goes with chce'], ['Nie uda im się.', 'się', 'goes with uda'], ['Zaczyna mi się to podobać.', 'się', 'goes with podobać'], ['Jak to się ma do sprawy?', 'się', 'goes with ma'],
-  ['Chce się napić.', 'się', 'goes with napić'], ['Zrobiło się zimno.', 'się', 'by itself'],
+  ['Chce się napić.', 'się', 'goes with napić'], ['Zrobiło się zimno.', 'się', 'goes with zrobiło'],
 ]));
 
 test('the first word is a command where an object comes after it', () => same([

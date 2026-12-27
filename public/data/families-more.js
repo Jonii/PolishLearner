@@ -832,7 +832,7 @@ PL.nest({
   roots: { 'wiąz': 'tie', 'więz': 'bind', 'więź': 'a bond' },
   intro: 'Tying things up: a parcel, a relationship (*związek*), a problem that has to come undone (*rozwiązać*). What ties you down is a duty (*obowiązek*), and whoever is tied up is a prisoner (*więzień*).',
   m: [
-    ['wiązać', 'wiąz|-ać', 'to tie, bind; (się) to be connected (with)', null, null],
+    ['wiązać', 'wiąz|-ać', 'to tie, bind; (się) to be connected, to have to do (with: z); to get involved (with: z)', null, null],
     ['związać', 'z-|wiąz|-ać', 'to tie up, tie together', 'PFX:z', 'wiązać', { p: 'together', ipf: 'związywać',
       ex: [['{Związała|Zawiązała|Zebrała|Spięła} włosy w kucyk.', 'She tied her hair back in a ponytail.']] }],
     ['zawiązać', 'za-|wiąz|-ać', 'to tie, do up (laces)', 'PFX:za', 'wiązać', { p: 'shut', s: 'do up', ipf: 'zawiązywać',
@@ -1133,7 +1133,7 @@ PL.nest({
       n: 'The imperfective also says that someone is like someone else: *Przypominasz mi brata* (you remind me of my brother).' }],
     ['wspomnieć', 'ws-|pomn|-ieć', 'to mention; to recall', 'PFX:wz', 'pomnieć', { p: 'up', s: 'mention', lit: 'bring up in the mind', ipf: 'wspominać',
       ex: [['{Wspomniała|Wspominała|Napomknęła}, że szuka pracy.', 'She mentioned that she was looking for a job.']] }],
-    ['upomnieć', 'u-|pomn|-ieć', 'to admonish, tell off; (się o coś) to claim what one is owed', 'PFX:u', 'pomnieć', { p: '(faded)', s: 'tell off', lit: 'make (someone) remember', ipf: 'upominać',
+    ['upomnieć', 'u-|pomn|-ieć', 'to admonish, tell off; (się) to claim, to ask for (what one is owed: o)', 'PFX:u', 'pomnieć', { p: '(faded)', s: 'tell off', lit: 'make (someone) remember', ipf: 'upominać',
       ex: [['Nauczyciel {upomniał|upominał} go dwa razy.', 'The teacher told him off twice.']] }],
     ['wypomnieć', 'wy-|pomn|-ieć', 'to bring up (a past fault) as a reproach', 'PFX:wy', 'pomnieć', { p: 'out', s: 'bring up, reproach', lit: 'bring the memory out', ipf: 'wypominać' }],
     ['wspomnienie', 'ws-|pomn|-ienie', 'memory, recollection', 'NOM:vn', 'wspomnieć', {

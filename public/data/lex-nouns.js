@@ -640,6 +640,7 @@ PL.noun('logo', { g: 'n', m: 'logo', extra: true, rank: 5000, sg: 'logo logo/log
 PL.noun('fitness', { g: 'm3', m: 'fitness classes', extra: true, rank: 5000, sg: 'fitness fitness/fitnessu fitness/fitnessowi fitness fitness/fitnessem fitness/fitnessie fitness/fitnessie' });
 PL.noun('trio', { g: 'n', m: 'trio', extra: true, rank: 8000, sg: 'trio tria/trio triu/trio trio triem/trio triu/trio trio', pl: 'tria triów triom tria triami triach tria' });
 PL.noun('napaść²', { g: 'f', m: 'assault, attack', extra: true, rank: 6000, sg: 'napaść napaści napaści napaść napaścią napaści napaści', pl: 'napaści napaści napaściom napaści napaściami napaściach napaści' });
+PL.noun('gorąco', { g: 'n', m: 'heat', extra: true, rank: 2500, sg: 'gorąco gorąca gorącu gorąco gorącem gorącu gorąco' });      // the noun; as an adverb it is in words.tsv
 PL.noun('bis', { g: 'm3', m: 'encore', extra: true, rank: 6000, sg: 'bis bisu bisowi bis bisem bisie bisie', pl: 'bisy bisów bisom bisy bisami bisach bisy' });
 PL.noun('grill', { g: 'm3', m: 'barbecue, grill', extra: true,
   sg: 'grill grilla grillowi grill/grilla grillem grillu grillu', pl: 'grille grillów/grilli grillom grille grillami grillach grille',

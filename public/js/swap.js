@@ -56,7 +56,7 @@
   // The verbs that differ from this one by their prefix, the commonest first. Without one of its own: those built on it.
   function siblings(name) {
     const w = bare(name), p = prefixOf(w), all = families(), own = p ? rest(w, p) : w;
-    const list = (all[own] || []).filter(v => v !== w).map(v => [v, entry(v)]).filter(([, L]) => L && L.pos === 'verb' && !L.made && !L.hidden && !/\((slang|vulgar|crude|offensive|rude)\)/.test(L.m));
+    const list = (all[own] || []).filter(v => v !== w).map(v => [v, entry(v)]).filter(([, L]) => L && L.pos === 'verb' && !L.made && !L.hidden && !CRUDE.test(PL.bySie(L.m).own || L.m));
     return list.sort((a, b) => rank(a[1]) - rank(b[1])).map(([v]) => v);
   }
 
@@ -94,7 +94,7 @@
   const SAYS_LOADS = { ...SAYS, od: '*od-*, back to where it belongs, goes with', prze: '*prze-*, from one place to another, goes with', za: '*za-*, over to a place, goes with' };
 
   // Without its goal dojść is no way of walking, and nobody orders a coffee with zechcieć.
-  const RARE = /^zechcieć$/, ASKS_WHERE_TO = /^(do|pod)/;
+  const RARE = /^zechcieć$/, CRUDE = /\((slang|vulgar|crude|offensive|rude)\)/, ASKS_WHERE_TO = /^(do|pod)/;
   const goes = w => (GOES.test(w) || CARRIES.test(w)) && w !== 'pochodzić';      // to come from: nobody moves
   function wayOf(w, sort) {
     const p = stamp(w);
@@ -153,7 +153,7 @@
       if (RARE.test(v) || (GOES.test(w) && !where && ASKS_WHERE_TO.test(stamp(v)) && /^imp/.test(r.key)) || (time && /^(o|prze)$/.test(stamp(v)))) return null;
       const B = entry(v), t = PL.formsAt(B, r.key)[0], { own, sie: withSie } = PL.bySie(B.m), always = / się$/.test(B.lemma);
       const m = sie ? withSie || (always ? own : '') : always ? '' : own;
-      if (!t || !m || (where && !wayOf(v, where.sort))) return null;
+      if (!t || !m || CRUDE.test(m) || (where && !wayOf(v, where.sort))) return null;
       if (GOES.test(w) && !sie && (!SOMEWHERE.test(stamp(v)) || (stamp(v) === 'po' && B.asp === 'impf'))) return null;      // pochodzić is to come from
       const does = PL.parts(t, { lemma: B.lemma, key: r.key }).filter(q => q.r === 'pfx').map(q => q.g).filter(Boolean)[0] || '';
       return { word: v, name: sie ? `${v} się` : v, t, key: r.key, m: goes(w) && prefixOf(v) ? `to ${PL.glossIn(m, moving(v, r.key, where))}` : m, does, prefix: prefixOf(v), from: p, asp: B.asp };

@@ -204,6 +204,10 @@ wodospad    noun m3   waterfall            woda         -            wod:water|-
   *super*).
 - **meaning**: the commonest first. `;` between senses, `(informal)`, `(formal)`, `(literary)`,
   `(vulgar)` … after them. For verbs with *się*: `to teach; (się) to learn`.
+  The meanings with *się* of the other verbs stand together in `reflexive.js`, under `PL.sie({ with, without, people })`:
+  `with` says what a verb means with *się*, `without` what one that is given with *się* means without it. A partner in the
+  other aspect takes them over unless it has a line of its own. `people` lists the verbs whose *się* meaning only
+  people can have: *Jak się obsługuje ten komputer?* is about anybody who uses it, since no computer serves itself.
 - **built from**: the nearest word. For an imperfective: its perfective partner.
 - **pieces**: `-` leaves it to the automatic cut, which is right most of the time. `!` never cuts.
   `:out` only says what the prefix does. Otherwise all of it by hand, `pod-:under|szy:sew|-wać:keep …ing`,

@@ -171,11 +171,58 @@ test('się belongs to the participle or the noun of action it stands after, and 
     'Znam wszystkie rzeki znajdujące się w Polsce.': 'znajdujące: to be located',
     'Uczenie się języków sprawia mi radość.': 'Uczenie: to learn',
     'Pranie się suszy.': 'suszy: to dry',
+    'Zebranie się przedłużyło.': 'przedłużyło: to be extended',
+    'Uczenie się może być przyjemne.': 'Uczenie: to learn',
   };
   const got = Object.keys(cases).map(s => `${s} ${whose(s).split(' | ')[0].replace(/[,;(].*/, '').trim()}`);
   assert.equal(got.join('\n'), Object.entries(cases).map(([s, w]) => `${s} ${w.replace(/[,;(].*/, '').trim()}`).join('\n'));
   assert.equal(PL.analyze('Mijanie się z prawdą weszło mu w krew.').tokens.find(x => x.t === 'weszło').sie, undefined);
 });
+
+// The verb of the first się and what it means there, and what się does (a rule, or nothing if it simply belongs to the verb)
+const withSie = s => {
+  const words = read(s), x = words.find(y => PL.norm(y.t) === 'się'), r = x.readings[0], V = words.find(y => PL.norm(y.t) === PL.norm(r.beside || ''));
+  return `${V ? `${V.t}: ${V.readings[0].m.replace(/ ?[,;(].*/, '')}` : 'nobody'}${r.does && r.does !== 'SIE:always' ? ` ${r.does}` : ''}`;
+};
+const meant = cases => assert.equal(Object.keys(cases).map(s => `${s} ${withSie(s)}`).join('\n'), Object.entries(cases).map(([s, w]) => `${s} ${w}`).join('\n'));
+
+test('with się many a verb is another verb', () => meant({
+  'Wydaje mi się, że pada.': 'Wydaje: to seem',
+  'Mary zdaje się spać.': 'zdaje: to seem',
+  'On się myli.': 'myli: to be wrong',
+  'Zachowuj się!': 'Zachowuj: to behave',
+  'Zapisałem się na kurs.': 'Zapisałem: to sign up',
+  'Nie mogę się skupić.': 'skupić: to concentrate',
+}));
+
+test('some verbs change with się only in certain company', () => meant({
+  'Znam się na samochodach.': 'Znam: to know all about', 'Znamy się od lat.': 'Znamy: to know SIE:each',
+  'To się da zrobić.': 'da: to be possible', 'Nie daj się oszukać.': 'daj: to let oneself be',
+  'Robi się gorąco.': 'Robi: to get', 'Zrobił się korek.': 'Zrobił: to form', 'Jak się robi ten sos?': 'robi: to do SIE:one', 'Zadanie samo się nie zrobi.': 'zrobi: to do SIE:itself',
+  'Widzę się w lustrze.': 'Widzę: to see SIE:self', 'Widzimy się jutro.': 'Widzimy: to see each other SIE:each',
+  'Kocha się w sąsiadce.': 'Kocha: to be in love', 'Nie waż się ruszyć!': 'waż: to dare', 'Nie chce mi się wstawać.': 'chce: to feel like it',
+}));
+
+test('się goes to the verb that needs it, not to the nearest', () => meant({
+  'Udało mi się dostać bilety.': 'Udało: to succeed', 'Zaczyna się ściemniać.': 'ściemniać: to get dark SIE:itself', 'Co się może stać?': 'stać: to happen',
+  'Musisz się przygotować.': 'przygotować: to get ready SIE:self', 'Przestań się tak głośno śmiać.': 'śmiać: to laugh', 'Będziesz się pocić.': 'pocić: to sweat',
+}));
+
+test('one się can serve two verbs', () => {
+  const second = (s, w) => read(s).find(x => x.t === w).readings[0].m;
+  assert.match(second('Udało nam się spotkać.', 'spotkać'), /^to meet up/);
+  assert.match(second('Boję się odezwać.', 'odezwać'), /^to speak up/);
+  assert.match(second('Czy da się nauczyć polskiego?', 'nauczyć'), /^to learn/);
+  assert.match(second('Udało mi się nauczyć psa siadać.', 'nauczyć'), /^to teach/);
+  assert.match(second('Udało mi się dostać bilety.', 'dostać'), /^to get, receive/);
+});
+
+test('where nobody is named, się is “one”, and the verb keeps the meaning it has without it', () => meant({
+  'Jak się obsługuje ten komputer?': 'obsługuje: to serve SIE:one', 'W tym samolocie podaje się posiłki.': 'podaje: to pass SIE:one',
+  'Nie rzuca się pereł przed wieprze.': 'rzuca: to throw SIE:one', 'Tutaj wydaje się dużo pieniędzy.': 'wydaje: to spend SIE:one',
+  'Jak się pisze to nazwisko?': 'pisze: to write SIE:one', 'Nie powinno się tak mówić.': 'mówić: to speak SIE:one', 'Nie mówi się z pełną buzią.': 'mówi: to speak SIE:one',
+  'Tom i Mary się nie znoszą.': 'znoszą: to bear SIE:each', 'Okłamują się nawzajem.': 'Okłamują: to lie to somebody SIE:each',
+}));
 
 test('a novel is a novel, and powiodło się is a success', () => same([
   ['Czytam nową powieść.', 'powieść=powieść ACC'],
@@ -184,6 +231,9 @@ test('a novel is a novel, and powiodło się is a success', () => same([
 
 test('za is “too” before a size, and what is too much stands in the genitive', () => {
   same([
+    ['Za późno ci to mówię.', 'ci=ty DAT'], ['Byłem bardziej zajęty niż ci dwaj chłopcy.', 'ci=ten NOM'],
+    ['Nie znoszę gorąca.', 'gorąca=gorąco GEN'],
+    ['Dziś jest za gorąco na spacer.', 'gorąco=gorąco little'],
     ['Pijesz za dużo kawy.', 'kawy=kawa GEN'],
     ['W tej zupie jest za mało soli.', 'soli=sól GEN'],
     ['Nie bierz za wiele słodkich ciastek.', 'słodkich=słodki GEN', 'ciastek=ciastko GEN'],

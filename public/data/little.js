@@ -80,7 +80,7 @@ PL.little({
   nawet: 'even', właśnie: 'just, exactly', chyba: 'probably, I think', może: 'maybe', przecież: 'but, after all', prawie: 'almost', dopiero: 'only, not until',
   aż: 'as much as, until', niech: 'let, may', oby: 'if only, I hope', ależ: 'but, oh', nuż: '(a nuż) what if, perhaps', ano: '(informal) well then, so it is', zasię: '(old-fashioned) but, whereas', akurat: 'just then; as it happens', raczej: 'rather',
   naprawdę: 'really', oczywiście: 'of course', niestety: 'unfortunately', podobno: 'apparently, they say', zresztą: 'besides, anyway', wreszcie: 'at last',
-  około: 'about', prosto: 'straight', trzeba: 'one has to', można: 'one can', warto: 'it’s worth', wolno: 'one is allowed; slowly', szkoda: 'pity',
+  około: 'about', prosto: 'straight', trzeba: 'one has to', można: 'one can', warto: 'it’s worth', wolno: 'one is allowed; slowly', szkoda: 'pity', gorąco: 'hot (gorąco mi: I’m hot); warmly, heartily',
   // question words
   gdzie: 'where', dokąd: 'where to', skąd: 'where from', dlaczego: 'why', którędy: 'which way', czemu: 'why',
   dokądś: 'to somewhere', donikąd: 'to nowhere', nijak: 'in no way', skądkolwiek: 'from anywhere', dokądkolwiek: 'to anywhere', zewsząd: 'from everywhere',

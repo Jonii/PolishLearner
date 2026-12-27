@@ -282,6 +282,8 @@
   const sieBy = (words, i) => [i - 1, i + 1, i - 2, i + 2].some(j => words[j] && PL.norm(words[j].t) === 'się' && !words.slice(Math.min(i, j) + 1, Math.max(i, j) + 1).some(y => y.breaks)
     && !(j < i && j > 0 && isVerb(words[j - 1].readings[0]) && (withSie(words[j - 1].readings[0]) || !words[i].readings.some(r => r.key === 'inf')))
     && !(j > i + 1 && isDoing(words[j - 1].readings[0])));
+  // Co się ze mną stanie? A się further off, and no other verb that could have it.
+  const onlySie = (words, i) => { const list = clauseAt(words, i); return list.some(y => PL.norm(y.t) === 'się') && !list.some(y => y !== words[i] && y.readings.some(r => isVerb(r) && r.word !== 'być')); };
   const infinitiveAfter = (words, i) => { for (let j = i + 1; j < words.length && !words[j].breaks; j++) if (words[j].readings.some(r => r.key === 'inf')) return true; return false; };
   const plain = prep => prep.replace(/^(w|z|od|nad|przed|pod)e$/, '$1');      // we wtorek, ze mną
   const ownCases = (asks, prep) => asks.filter(a => a.startsWith(`${plain(prep)} `)).map(a => a.split(' ')[1]);
@@ -357,7 +359,7 @@
 
   // Forms of the past that can be an adjective as well: siostra przyszła, moja przyszła żona; goście przyszli, przyszli goście
   const LOOKS = /^past\.3(sg\.f|pl\.v)$/, STRETCH = /^(i|oraz|lub|albo|a|ale|lecz|więc|bo)$/;
-  const MOSTLY = /^(tam|zaraz|ani|mile)$/;
+  const MOSTLY = /^(tam|zaraz|ani|mile|gorąco)$/;
   const OWNER = /^(ten|ta|ci|mój|moja|moi|twój|twoja|twoi|swój|nasz|nasza|nasi|wasz|wasza|wasi|jego|jej|ich|pewien|pewna|każdy|każda|jakiś|jakaś)$/;
 
   // A noun is no subject of "I" or "you", nor is coś or nic, and the number has to agree. Returns how much to hold against it.
@@ -470,10 +472,10 @@
     markSoleVerbs(words);
     // What has been said so far in this clause: the last preposition with its cases (and the one the verb
     // before it wants there), the verb and what it wants.
-    let gov = null, verb = null, name = '', asks = [], be = false, none = false, negated = false, subject = false, alone = false, object = false, whom = false, given = false;
+    let gov = null, verb = null, name = '', asks = [], be = false, none = false, negated = false, subject = false, alone = false, object = false, whom = false, given = false, who = null;
     words.forEach((x, i) => {
       const k = PL.norm(x.t), prev = x.breaks ? null : words[i - 1], nextUp = next(words, i);
-      if (x.breaks) { gov = verb = null; name = ''; asks = []; be = none = negated = subject = alone = object = whom = given = false; }
+      if (x.breaks) { gov = verb = who = null; name = ''; asks = []; be = none = negated = subject = alone = object = whom = given = false; }
       if (gov && byItself(prev, x) && verb && !object && PL.takesObject(verb.readings[0].word || '') && x.readings.some(r => r.pos === 'noun' && caseIn(r) === (negated ? 'GEN' : 'ACC'))) gov = null;
       const counted = y => MANY.test(PL.norm(y.t)) || isNumber(y.readings[0]);
       const many = prev && counted(prev) ? prev : prev && !prev.breaks && BETWEEN.test(PL.norm(prev.t)) && words[i - 2] && MANY.test(PL.norm(words[i - 2].t)) && !x.readings.some(counts) ? words[i - 2] : null;      // Dużo tu słoni.
@@ -555,6 +557,8 @@
           if (k === 'państwo' && c === 'NOM' && verb && /\.3pl(\.v)?$/.test(verb.readings[0].key || '') && !subject) s += 3;       // Przeczytaliby państwo …?
           // zapraszam państwa: you; jednoczy państwa Europy: the states
           if (k === 'państwa' && cell === 'sg.ACC') s += verb && (/\.1/.test(verb.readings[0].key || '') || /^((za|prze)?pr(osić|aszać)|(po)?witać|(po)?żegnać|(po)?informować|(za|o)?prowadzić|obsłu(żyć|giwać)|zachęca[ćj]|(za|s)?pytać)$/.test(verb.readings[0].word || '')) && !(nextUp && nextUp.readings.some(y => /^p\.ACC$/.test(y.slot || y.key || ''))) ? 1 : -1;
+          // Za późno ci to mówię: to you. These people come first, or before their noun: ci ludzie
+          if (k === 'ci' && r.word === 'ten' && prev && !AND.test(PL.norm(prev.t)) && !(nextUp && (/^(dwaj|trzej|czterej|obaj|sami)$/.test(PL.norm(nextUp.t)) || nextUp.readings.some(y => /^(v|pl)\.NOM$/.test(y.slot || y.key || ''))))) s -= 5;
           if (k === 'mamy' && !gov && !none && !ofNoun) s -= prev && PL.norm(prev.t) === 'nie' ? 6 : nextUp && PL.norm(nextUp.t) === 'nie' ? 0 : 1.5;      // we have, more often than “of Mum”; but: Mamy nie ma
           if (gov && HIM.test(r.word || '') && k[0] !== 'n') s -= 8;                                           // na jego film: “him” would be niego there
           // psów i ludzi; o miłości i nienawiści: the preposition is meant for both
@@ -585,12 +589,17 @@
         // powieść: a novel, unless there is a się somewhere to make it a success
         if (/ się$/.test(r.word) && x.readings.some(y => !isVerb(y)) && !clauseAt(words, i).some(y => PL.norm(y.t) === 'się')) s -= 6;
         // "of dams", "plagues" and "to Annie" have to be asked for; otherwise these are there, at once and nor
-        if (r.pos === 'noun' && !gov && (MOSTLY.test(k) || (k === 'potem' && !prev)) && !(prev && !x.breaks && (counts(prev.readings[0]) || (prev.readings[0].pos === 'adj' && caseIn(prev.readings[0]) === caseIn(r))))) s -= 3;
+        if (r.pos === 'noun' && (!gov || (k === 'gorąco' && gov.word === 'za')) && (MOSTLY.test(k) || (k === 'potem' && !prev)) && !(prev && !x.breaks && (counts(prev.readings[0]) || (prev.readings[0].pos === 'adj' && caseIn(prev.readings[0]) === caseIn(r))))) s -= gov ? 6 : 3;
         // Nie mogę go wydobyć: to get out, hardly “of extractions”
         if (cell === 'pl.GEN' && /ć$/.test(k) && !gov && !many && !few && !ofNoun && x.readings.some(y => y.key === 'inf')) s -= 1.5;
         if (/^pp/.test(r.key || '') && c === 'NOM' && verb && /^zosta(ć|wać)$/.test(verb.readings[0].word || '')) s += 0.6;      // został oskarżony: was accused, no defendant yet
         // stało się: happened; stało: stood
-        if (/ się$/.test(r.word) && x.readings.some(y => y.key === r.key && isVerb(y) && !/ się$/.test(y.word))) s += sieBy(words, i) ? 2.5 : -6;
+        if (/ się$/.test(r.word) && x.readings.some(y => y.key === r.key && isVerb(y) && !/ się$/.test(y.word))) s += sieBy(words, i) || onlySie(words, i) ? 2.5 : -6;
+        // On się myli: he is wrong. The other reading, they washed, is not about him, and myć has no meaning of its own with się
+        if (finite(r) && !verb && x.readings.some(y => finite(y) && y.word !== r.word)) {
+          if (who) s -= mismatch(r, who);
+          if (sieBy(words, i) && !PL.bySie(r.m).sie && x.readings.some(y => finite(y) && y.word !== r.word && PL.bySie(y.m).sie)) s -= 0.5;
+        }
         if (finite(r) && verb && verb.readings[0].key !== 'inf' && !words.slice(words.indexOf(verb) + 1, i).some(y => JOINS.test(PL.norm(y.t)))) s -= 2;      // Przypraw zupę solą
         // Łódź and łódź: a small letter is no city, a capital inside the sentence hardly a boat
         if (r.word && /^\p{Lu}/u.test(r.word)) s += /^\p{Lu}/u.test(x.t) ? (prev ? 2 : 0.4) : x.readings.some(o => o.sure && o.word && !/^\p{Lu}/u.test(o.word)) ? -6 : -3;      // idę is hardly Ida
@@ -635,7 +644,7 @@
         if (!gov && /ACC|GEN/.test(caseIn(best)) && best.pos !== 'adj' && (verb || !many)) object = object || caseIn(best);
         if (!gov && caseIn(best) === 'ACC' && WHOM.test(best.word || '') && !x.readings.some(r => caseIn(r) === 'NOM')) whom = true;
         if (!passes(best)) { gov = null; x.noun = !counts(best) && !SELF.test(best.word || ''); }
-        if (caseIn(best) === 'NOM') subject = best.word === 'ile' ? 'ile' : true;
+        if (caseIn(best) === 'NOM') { subject = best.word === 'ile' ? 'ile' : true; who = (best.pos === 'noun' && !joined) || /^(on|ona|ono|kto|ktoś|nikt)$/.test(best.word || '') ? best : null; }
         if (!gov && caseIn(best) === 'DAT' && best.pos !== 'adj') given = true;
       } else if (best.fixed) { gov = null; x.noun = /^(brak)$/.test(best.fixed.of || ''); }                                                           // od razu przyjść, przy tym broń: the preposition has had its word
       else if (OPENS.test(k)) whom = false;                                                       // zapytaj ich czy coś zjedzą
@@ -942,7 +951,7 @@
         const much = MANY.test(PL.norm(next.t));      // za dużo kawy
         for (let j = i + 1; words[j] && !words[j].breaks && (j === i + 1 || (words[j].had.gov && words[j].had.gov.word === 'za')); j++) {      // Nie za krótka ta spódniczka?
           words[j].had.gov = null;
-          words[j].readings.forEach(y => { if (caseIn(y) === (much ? 'GEN' : 'NOM')) y.score += 8; });
+          words[j].readings.forEach(y => { if (caseIn(y) === (much ? 'GEN' : 'NOM') && !(y.pos === 'noun' && y.word === 'gorąco')) y.score += 8; });
           rank(words[j]);
         }
         return;
@@ -1082,7 +1091,13 @@
     const from = i - words.slice(0, i + 1).reverse().findIndex(y => y.breaks), to = words.findIndex((y, k) => k > i && y.breaks);
     return words.slice(from > i ? 0 : from, to < 0 ? undefined : to);
   };
-  const neverWithout = r => (/ się$/.test(r.word || '') && !PL.LEX[bare(r.word)]) || /^\(się\)/.test(r.m || '');
+  const neverWithout = r => (/ się$/.test(r.word || '') && !!(PL.LEX[r.word] || !PL.LEX[bare(r.word)])) || /^\(się\)/.test(r.m || '');
+
+  // Verbs that lend themselves to another one and never have a się of their own then: Co się może stać?
+  const LENDS = /^(być|móc|musieć|powinien|umieć|potrafić|woleć|zacząć|zaczynać|przestać|przestawać|zdążyć|zamierzać|próbować|spróbować|lubić|kazać|pozwolić|skończyć|kończyć)$/;
+  // … and verbs that hardly ever stand without an object, so that a się further off must be theirs as well: Udało nam się spotkać
+  const ALSO = new RegExp(`^(${'spot(kać|ykać) przyzna(wa)?ć zatrzym(yw)?ać odwr(ócić|acać) rusz[ya]ć poprawi(a)?ć zbliż[ya]ć zachow(yw)?ać martwić bawić przeprowadz(i|a)ć streszczać s?kontaktować zgubić oddal[ia]ć witać zwr(ócić|acać) ożenić pobrać tłumaczyć ubrać umyć dostać przygotować położyć schować ukryć pokazać przedstawić uwolnić przenieść zapisać umówić rozebrać przebrać wykąpać opanować wydostać'.split(' ').join('|')})$`);
+  const isSie = y => PL.norm(y.t) === 'się', inClause = (y, c) => !y.had.gov && nominal(y.readings[0]) && caseIn(y.readings[0]) === c;
 
   function reflexives(words) {
     // śmiał się comes from śmiać, nie śmiał from śmieć: a verb that is never without its się needs one in its clause,
@@ -1090,60 +1105,119 @@
     words.forEach((x, i) => {
       const [r] = x.readings, two = isVerb(r) && x.readings.find(y => isVerb(y) && neverWithout(y) !== neverWithout(r) && r.score - y.score < 3);
       if (!two) return;
-      const clause = clauseAt(words, i), at = clause.findIndex(y => PL.norm(y.t) === 'się'), far = Math.abs(clause.indexOf(x) - at);
-      const its = at >= 0 && !clause.some((y, j) => y !== x && isVerb(y.readings[0]) && y.readings[0].word !== 'być' && (Math.abs(j - at) < far || (y.readings[0].key === 'inf' && neverWithout(y.readings[0]))));
+      const clause = clauseAt(words, i), me = clause.indexOf(x), far = Math.min(...clause.map((y, j) => (isSie(y) ? Math.abs(j - me) : 99))), at = clause.findIndex((y, j) => isSie(y) && Math.abs(j - me) === far);
+      const its = at >= 0 && !(clause[at - 1] && clause[at - 1] !== x && /^(pa|vn)(\.|$)/.test(clause[at - 1].readings[0].key || '') && withSie(clause[at - 1].readings[0]))      // śmiejąca się dziewczyna
+        && !clause.some((y, j) => y !== x && isVerb(y.readings[0]) && !(LENDS.test(y.readings[0].word) && r.key === 'inf') && y.readings[0].word !== 'być' && (Math.abs(j - at) < far || (y.readings[0].key === 'inf' && neverWithout(y.readings[0]))));
       if (neverWithout(r) ? !its : its && !withSie(r)) x.readings = [two, ...x.readings.filter(y => y !== two)];
     });
     words.forEach((x, i) => {
-      if (PL.norm(x.t) !== 'się') return;
+      if (!isSie(x)) return;
       const inside = j => words.slice(Math.min(i, j) + 1, Math.max(i, j) + 1).every(y => !y.breaks);
       const some = [i - 1, i + 1, i - 2, i + 2, i + 3].filter(j => words[j] && isVerb(words[j].readings[0])), here = some.filter(inside);
       const verbs = (here.some(j => !/^(być|mieć)$/.test(words[j].readings[0].word)) ? here : some).map(j => words[j]);      // Nie było się czym chwalić
+      const tell = (V, m, does) => { V.sie = true; x.readings.unshift({ kind: 'little', word: 'się', m, does: does || null, beside: V.t, sure: true, score: 50 }); };
       // bez przykładania się, po zalogowaniu się: a noun of action keeps its się, and so does a participle: kończący się dzień. But: Pranie się suszy
-      const P = words[i - 1], N = words[i + 1], part = P && /^(pa|vn)(\.|$)/.exec(P.readings[0].key || ''), then = N && !N.breaks ? N.readings[0] : {};
-      const itsOwn = part && !x.breaks && !isVerb(then) && (part[1] === 'pa' || (P.had.gov ? !here.some(j => withSie(words[j].readings[0]) && !withSie(P.readings[0]))
+      const P = words[i - 1], N = words[i + 1], act = P && !x.breaks && P.readings.find(y => /^vn(\.|$)/.test(y.key || '') && withSie(y) && caseIn(y) === caseIn(P.readings[0]));
+      // skłonność do wahania się: not the noun “hesitation”. But: Przedstawienie się skończyło
+      if (act && !(N && !N.breaks && isVerb(N.readings[0]) && withSie(N.readings[0]) && !(P.had.gov && neverWithout(act)))) P.readings = [act, ...P.readings.filter(y => y !== act)];
+      const part = P && /^(pa|vn)(\.|$)/.exec(P.readings[0].key || ''), then = N && !N.breaks ? N.readings[0] : {};
+      const sure = part && isVerb(then) && (neverWithout(P.readings[0]) || (withSie(P.readings[0]) && LENDS.test(then.word)));      // Uczenie się jest trudne
+      const itsOwn = part && !x.breaks && (!isVerb(then) || sure) && (sure || part[1] === 'pa' || (P.had.gov ? !here.some(j => withSie(words[j].readings[0]) && !withSie(P.readings[0]))
         : (then.kind === 'prep' || /^(GEN|INS|DAT)$/.test(caseIn(then) || '')) && (withSie(P.readings[0]) || !clauseAt(words, i).some(y => isVerb(y.readings[0]) && withSie(y.readings[0])))));
       if (itsOwn) {
-        P.sie = true;
-        x.readings.unshift({ kind: 'little', word: 'się', m: `goes with ${PL.norm(P.t)}`, does: null, beside: P.t, sure: true, score: 50 });
-        const its = PL.bySie(P.readings[0].m).sie; if (its) P.readings[0].m = its;
-        return;
+        P.readings[0].m = PL.bySie(P.readings[0].m).sie || P.readings[0].m;
+        return tell(P, `goes with ${PL.norm(P.t)}`);
       }
-      const ends = words.findIndex((y, k) => k > i && y.breaks), later = words.slice(i + 1, ends < 0 ? undefined : ends).find(y => isVerb(y.readings[0]) && withSie(y.readings[0]));
+      const ends = words.findIndex((y, k) => k > i && (y.breaks || isSie(y))), later = words.slice(i + 1, ends < 0 ? undefined : ends).find(y => isVerb(y.readings[0]) && withSie(y.readings[0]));
+      const list = clauseAt(words, i), always = y => neverWithout(y.readings[0]);
+      const line = (table, y) => (table[y.readings[0].word] || []).find(([when]) => when(y.readings[0], beside(list, y), y));
       // zaczyna mi się podobać: to the one that never goes without
-      const always = y => neverWithout(y.readings[0]), clause = clauseAt(words, i).map(y => y.readings[0]);
-      const turned = verbs.find(y => TURNS[y.readings[0].word] && TURNS[y.readings[0].word][0](y.readings[0], clause));
-      const near = turned || verbs.find(always) || (later && always(later) && later) || verbs.find(y => withSie(y.readings[0])) || later || verbs[0];
+      const lends = y => LENDS.test(y.readings[0].word) && (y.readings[0].word === 'być' ? list.some(z => z !== y && isVerb(z.readings[0]) && z.readings[0].word !== 'być') : !!verbFor(list, y));      // Zaczyna się ściemniać: nothing “begins by itself”
+      const near = verbs.find(y => (y.readings[0].key !== 'inf' || TAKES[y.readings[0].word] === LET) && line(TAKES, y)) || verbs.find(always) || (later && always(later) && later)
+        || verbs.find(y => !lends(y) && (withSie(y.readings[0]) || line(TURNS, y))) || later || verbs.find(y => !lends(y)) || verbs[0];
       if (!near) return;
-      near.sie = true;
-      if (turned) {
-        near.readings[0].m = TURNS[near.readings[0].word][1];
-        x.readings.unshift({ kind: 'little', word: 'się', m: `goes with ${PL.norm(near.t)}`, does: null, beside: near.t, sure: true, score: 50 });
-        return;
+      const r = near.readings[0], { own, sie } = PL.bySie(r.m), only = line(TAKES, near) || line(TURNS, near);
+      if (only) {
+        const [, m, does] = only;
+        r.m = m || (does ? own : sie);
+        tell(near, does ? PL.RULES[does].eg : `goes with ${PL.norm(near.t)}`, does);
+      } else {
+        const full = r.word && (PL.LEX[`${r.word} się`] || (PL.MEMBER[`${r.word} się`] || [])[0]), rule = sieDoes(near, words);
+        r.m = rule === 'SIE:one' && own ? own : full ? full.m : sie || r.m;
+        tell(near, rule === 'SIE:always' || (!rule && (full || sie)) ? `goes with ${PL.norm(near.t)}` : (rule && !(rule === 'SIE:itself' && someone(near, list)) && PL.RULES[rule].eg) || 'oneself', rule || (full || sie ? null : 'PRON:sie'));
       }
-      const r = near.readings[0], full = r.word && (PL.LEX[`${r.word} się`] || (PL.MEMBER[`${r.word} się`] || [])[0]);
-      const rule = sieDoes(near, words);
-      const { own, sie } = PL.bySie(r.m);
-      r.m = rule === 'SIE:one' && own ? own : full ? full.m : sie || r.m;
-      x.readings.unshift({ kind: 'little', word: 'się', m: rule === 'SIE:always' || (!rule && (full || sie)) ? `goes with ${PL.norm(near.t)}` : (rule && !(rule === 'SIE:itself' && someone(near, words)) && PL.RULES[rule].eg) || 'oneself', does: rule || (full || sie ? null : 'PRON:sie'), beside: near.t, sure: true, score: 50 });
+      // Boję się odezwać, Udało mi się dostać do środka: one się for two verbs, since Polish does not say it twice
+      if (r.key !== 'inf') list.slice(list.indexOf(near) + 1).forEach(y => {
+        const v = y.readings[0], its = PL.bySie(v.m).sie, free = !list.some(z => ['ACC', 'GEN'].some(c => inClause(z, c) && !isSie(z) && !howLong(z.readings[0])));
+        const taught = /^(na|wy)?uczyć$/.test(v.word) && !list.some(z => ['ACC', 'GEN'].some(c => inClause(z, c)) && !isSie(z) && (/^m[12]$/.test((PL.LEX[z.readings[0].word] || {}).g || '') || PL.isPerson(z)));      // nauczyć się pływać; but: nauczyć psa siadać
+        if (y.sie || v.key !== 'inf' || !(neverWithout(v) || taught || (its && free && !/^(dać|dawać)$/.test(r.word) && ALSO.test(v.word)))) return;
+        y.sie = true;
+        v.m = its || v.m;
+        if (/^goes with /.test(x.readings[0].m)) x.readings[0].m += `, and with ${PL.norm(y.t)} too`;
+      });
     });
     // Without a się it is the other meaning: przedstawić plan is to present it.
     words.filter(x => !x.sie).forEach(x => x.readings.forEach(r => { if (/\(się\)/.test(r.m || '') && !/ się$/.test(r.word || '')) r.m = PL.bySie(r.m).own || r.m; }));
   }
 
-  // Chce mi się spać, Jak się masz: się makes another verb of these two, but only here. Mam się uczyć: that się goes with the learning.
+  // Nadchodzi lato | i robi się gorąco: the words of a clause that are this verb’s, where an “i” joins two of them
+  function beside(list, V) {
+    const v = list.indexOf(V), cut = k => AND.test(PL.norm(list[k].t)), done = part => part.some(y => finite(y.readings[0]));
+    let a = v, b = v;
+    while (a > 0 && !(cut(a - 1) && done(list.slice(0, a - 1)))) a--;
+    while (b < list.length - 1 && !(cut(b + 1) && done(list.slice(b + 2)))) b++;
+    return list.slice(a, b + 1);
+  }
+
+  // Two tables of verbs that się makes into others, but only in such company. Each line: when (its reading, the words of
+  // the clause, the verb), what it means then (left out: what it always means with się; or, if the third says what się
+  // does there, what it means without).
+  const it3 = r => /\.3sg(\.n)?$/.test(r.key || ''), some = (list, c) => list.some(y => inClause(y, c) && !isSie(y));
+  const after = (list, prep, c) => list.some(y => y.had.gov && plain(y.had.gov.word) === prep && caseIn(y.readings[0]) === c);
+  const verbFor = (list, V) => list.find(y => y !== V && y.readings[0].key === 'inf');
+  const things = list => list.some(y => inClause(y, 'ACC') && !isSie(y) && !howLong(y.readings[0]));
+  // zimno, późno, gorąco; not tak, inaczej, często
+  const stateOf = y => y.readings.some(r => (/^(little|family)$/.test(r.kind) || r.key === 'adv' || r.pos === 'adv') && !(r.word || '').includes(' ')) && /([oe]|ej)$/.test(PL.norm(y.t)) && !/^(nie|to|bo|ale|że|no|jako|inaczej|może|jeszcze|ponoć|właśnie|zawsze|zwykle|często|znowu|teraz|tylko|bardzo|dlaczego)$/.test(PL.norm(y.t));
+  const MUCH = /^(wiele|dużo|mało|sporo|niewiele|tyle|ile)$/;
+  const doer = list => list.some(y => inClause(y, 'NOM') && !stateOf(y) && !MUCH.test(PL.norm(y.t)));
+
+  // Chce mi się spać, To się da zrobić, Udało mi się wstać: here the się is this verb’s, whatever the other one could do with it.
+  const LET = [
+    [(r, list, V) => { const W = verbFor(list, V); return W && !neverWithout(W.readings[0]) && (r.key === 'inf' || someone(V, list) || (/^past\.3sg\.[mf]/.test(r.key) && !doer(list))) && !some(list, 'DAT'); }, 'to let oneself be (dał się namówić: he let himself be talked into it)'],
+    [(r, list, V) => { const W = verbFor(list, V); return W ? !neverWithout(W.readings[0]) && (it3(r) || doer(list)) : it3(r) && !doer(list) && !things(list); }, 'to be possible (to się da zrobić: it can be done)'],
+  ];
+  const MANAGE = [[(r, list, V) => it3(r) && (!!verbFor(list, V) || some(list, 'DAT'))]];
+  const TAKES = {
+    chcieć: [[(r, list) => /\.3sg/.test(r.key || '') && some(list, 'DAT'), 'to feel like it (chce mi się: I feel like it)']],
+    mieć: [[(r, list, V) => !verbFor(list, V), 'to be (well, badly); to be related (to: do)']],      // Mam się uczyć: there it goes with the learning
+    dać: LET, dawać: LET, udać: MANAGE, udawać: MANAGE,
+    ważyć: [[(r, list, V) => !!verbFor(list, V), 'to dare (nie waż się!)']],
+  };
+  // Robi się zimno, Zna się na tym, Widzę się w lustrze
+  const BECOME = [
+    [(r, list) => it3(r) && !doer(list) && !things(list.filter(y => !stateOf(y))) && list.some(stateOf), 'to get, to become (cold, late)'],
+    [(r, list) => !things(list) && list.some((y, k) => y.readings[0].pos === 'adj' && caseIn(y.readings[0]) === 'NOM' && !/^(ten|sam)$/.test(y.readings[0].word) && !(list[k + 1] && list[k + 1].readings[0].pos === 'noun')), 'to get, to become (red, fat)'],
+    // Zrobił się korek. But: Jak się robi ten sos?
+    [(r, list, V) => !things(list) && !after(list, 'z', 'GEN') && !list.some(y => /^(jak|kto|co|gdzie|kiedy|to)$/.test(PL.norm(y.t))) && list.slice(list.indexOf(V) + 1).some(y => inClause(y, 'NOM') && y.readings[0].pos === 'noun' && !PL.isPerson(y)), 'to form, to come about'],
+  ];
+  const SEE = [[(r, list) => !/pl(\.|$)/.test(r.key || '') && !after(list, 'z', 'INS') && !verbFor(list), '', 'SIE:self']];
   const TURNS = {
-    chcieć: [(r, all) => /\.3sg/.test(r.key || '') && all.some(y => caseIn(y) === 'DAT'), 'to feel like it (chce mi się: I feel like it)'],
-    mieć: [(r, all) => !all.some(y => y.key === 'inf'), 'to be (well, badly); to be related (to: do)'],
+    robić: BECOME, zrobić: BECOME,
+    znać: [[(r, list) => after(list, 'na', 'LOC'), 'to know all about, to be good (at: na)']],
+    kochać: [[(r, list) => after(list, 'w', 'LOC'), 'to be in love (with: w)']],
+    widzieć: SEE, zobaczyć: SEE,
+    wydawać: [[(r, list) => it3(r) && !some(list, 'DAT') && list.some(y => y.had.many && caseIn(y.readings[0]) === 'GEN') && !list.some(y => y.readings[0].pos === 'adj' && caseIn(y.readings[0]) === 'NOM'), '', 'SIE:one']],      // Wydaje się dużo pieniędzy
   };
 
   // zatrzymaliśmy się, chłopiec się przewrócił: people do that, no door does it “by itself”
-  const someone = (V, words) => /\.[12]|3pl\.v/.test(V.readings[0].key || '') || words.some(y => !y.had.gov && caseIn(y.readings[0]) === 'NOM' && ((PL.LEX[y.readings[0].word] || {}).g === 'm1' || /^(kto|on|ona)$/.test(y.readings[0].word || '')));
+  const someone = (V, list) => /\.[12]|3pl\.v/.test(V.readings[0].key || '') || list.some(y => inClause(y, 'NOM') && ((PL.LEX[y.readings[0].word] || {}).g === 'm1' || /^(kto|on|ona)$/.test(y.readings[0].word || '')));
 
   // What się does beside this verb, as one of the rules about it; null where the sentence leaves it open.
   let sieVerbs = null;      // myć → [SIE:self], from the sentences and pairs of those rules
   function sieDoes(V, words) {
-    const r = V.readings[0], w = bare(r.word || ''), L = PL.LEX[w], [t, who, g] = (r.key || '').split('.');
+    const r = V.readings[0], w = bare(r.word || ''), L = PL.LEX[w], list = clauseAt(words, words.indexOf(V));
+    // powinno się mówić: the helping verb shows who
+    const [t, who, g] = (((r.key === 'inf' && list.map(y => y.readings[0]).find(y => LENDS.test(y.word) && (y.word !== 'być' || /^fut/.test(y.key)) && finite(y))) || r).key || '').split('.');
     if (!sieVerbs) {
       sieVerbs = {};
       PL.RULE_LIST.filter(rule => rule.about === 'się').forEach(rule => (PL.BY_RULE[rule.id] || []).filter(it => it.type === 'cloze' || it.nest === 'się').forEach(it => {
@@ -1153,13 +1227,27 @@
     }
     if (/ się$/.test(r.word) || (L && /^\(się\)/.test(L.m))) return 'SIE:always';
     const does = sieVerbs[w] || (L && (sieVerbs[bare(L.pair || '')] || sieVerbs[L.base])) || [], own = does.find(id => id !== 'SIE:one');
-    // mówi się, pisało się: he or it, and nobody there who could be meant
-    const clause = clauseAt(words, words.indexOf(V));
-    const named = y => nominal(y.readings[0]) && caseIn(y.readings[0]) === 'NOM' && !(does.includes('SIE:one') && /^(to|co)$/.test(PL.norm(y.t)));      // Jak to się pisze?
+    const means = PL.bySie((L || {}).m).sie || !!PL.LEX[`${w} się`];
+    // mówi się, pisało się: he or it, and nobody there who could be meant. Listy pisało się piórem: they did not write it
+    const it = who === '3sg' && (!g || g === 'n') && t !== 'imp', many = y => /^(pl|p|v)\./.test(y.readings[0].slot || y.readings[0].key || '');
+    const named = y => inClause(y, 'NOM') && !(it && many(y)) && !(y.readings[0].pos === 'adj' && (list[list.indexOf(y) + 1] || y).readings[0].pos === 'noun') && !(does.includes('SIE:one') && /^(to|co)$/.test(PL.norm(y.t))) && !MUCH.test(PL.norm(y.t));      // Jak to się pisze? Wiele się buduje
+    const called = y => y.name || (/^\p{Lu}/u.test(y.readings[0].word || '') && /\bname\b/.test((PL.LEX[y.readings[0].word] || {}).m || ''));      // Mary, Tom
+    const thing = y => y.readings[0].pos === 'noun' && !!PL.LEX[y.readings[0].word] && !called(y) && !PL.isPerson(y) && !howLong(y.readings[0]);
+    const together = list.some((y, k) => y.had.gov && plain(y.had.gov.word) === 'z' && caseIn(y.readings[0]) === 'INS' && !thing(y) && !(y.readings[0].pos === 'adj' && list[k + 1] && list[k + 1].had.gov));      // z nim; not: z pełną buzią
+    if ((/pl$/.test(who || '') || r.key === 'inf') && list.some(y => /^(wzajemnie|nawzajem)$/.test(PL.norm(y.t)))) return 'SIE:each';
+    if (it && means && !/GEN/.test(typeof means === 'string' ? means : '') && !(ASKS[`${w} się`] || []).some(c => isCase(c)) && !list.some(y => named(y) && !(PL.onlyPeople(w) && thing(y)))) {
+      // Kupuje się wodę, Nie rzuca się pereł przed wieprze: here is what it is done to. Jak się obsługuje komputer? No computer serves itself
+      const nie = list.slice(0, list.indexOf(V)).some(y => PL.norm(y.t) === 'nie');
+      if (list.some(y => (inClause(y, 'ACC') && !isSie(y) && !howLong(y.readings[0]) && !(y.had.many && PL.isPerson(y))) || (nie && inClause(y, 'GEN') && !y.had.ofNoun && thing(y)) || (PL.onlyPeople(w) && !y.had.gov && thing(y) && /^(NOM|GEN)$/.test(caseIn(y.readings[0]))))) return 'SIE:one';
+    }
     // uda się, chce mi się: the verb means something of its own with się, and nothing happens by itself
-    if (!own && !does.includes('SIE:one') && (PL.bySie((L || {}).m).sie || PL.LEX[`${w} się`])) return null;
-    if (who === '3sg' && (!g || g === 'n') && t !== 'imp' && !clause.some(named) && (!own || does.includes('SIE:one'))) return L && L.asp === 'pf' ? 'SIE:itself' : 'SIE:one';      // zrobiło się zimno
-    if (own === 'SIE:each' && !/pl$/.test(who || '') && !clause.some(y => y.had.gov && /^ze?$/.test(y.had.gov.word) && caseIn(y.readings[0]) === 'INS')) return null;      // zna się na tym
+    if (!own && !does.includes('SIE:one') && means) return null;
+    if (it && !list.some(named) && (!own || own === 'SIE:each' || does.includes('SIE:one')) && !together) return L && L.asp === 'pf' && r.key !== 'inf' ? 'SIE:itself' : 'SIE:one';      // zrobiło się zimno
+    if (own === 'SIE:each' && !/pl$/.test(who || '') && !together) return null;
+    // Zupa się robi, Szklanka się stłukła: a thing does nothing to itself
+    if (!own && /^3/.test(who || '') && list.some(y => named(y) && thing(y) && !/^m2/.test((PL.LEX[y.readings[0].word] || {}).g || ''))) return it && L && (L.asp === 'impf' || r.key === 'inf') ? 'SIE:one' : 'SIE:itself';
+    // Tom i Mary się nie znoszą
+    if (!own && who === '3pl' && list.some((y, k) => PL.norm(y.t) === 'i' && [k - 1, k + 1].every(j => list[j] && called(list[j])))) return 'SIE:each';
     return own || null;
   }
 

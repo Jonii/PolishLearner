@@ -12,7 +12,7 @@
    irregular is simply written out in data/.
 
    Depends on: PL (core.js)
-   Adds to PL: regular(), familyVerbs(), sie(), bySie()
+   Adds to PL: regular(), familyVerbs(), sie(), bySie(), onlyPeople()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -71,13 +71,20 @@
   }
 
   // What verbs mean without their się where the families have them only with it, and the other way round.
-  const WITHOUT = {}, WITH = {};
-  const sie = map => { Object.assign(WITHOUT, map.without); Object.assign(WITH, map.with); };
+  const WITHOUT = {}, WITH = {}, PEOPLE = {};
+  const sie = map => { Object.assign(WITHOUT, map.without); Object.assign(WITH, map.with); (map.people || '').split(/\s+/).filter(Boolean).forEach(w => { PEOPLE[w] = true; }); };
+  const partners = w => { const L = PL.LEX[w] || {}; return [w, L.ipfOf, L.pair].filter(Boolean); };
+  const onlyPeople = w => partners(w).some(v => PEOPLE[v]);
 
   // The lexicon lists a verb once, without się, and tells its two meanings apart: "to take apart; (się) to undress".
   function meanings() {
     const own = {}, sie = { ...WITH };
-    PL.NESTS.forEach(n => n.m.forEach(([word, , gloss]) => { if (/^to /.test(gloss)) { const w = bare(word), m = w === word ? own : sie; m[w] = m[w] || gloss; } }));
+    PL.NESTS.forEach(n => n.m.forEach(([word, , gloss]) => {
+      if (!/^to /.test(gloss)) return;
+      const w = bare(word), m = w === word ? own : sie, half = bySie(gloss).sie;
+      m[w] = m[w] || gloss;
+      if (half) sie[w] = sie[w] || half;
+    }));
     return (w, m = own[w] || WITHOUT[w]) => (!sie[w] || /\(się\)/.test(m || '') ? m : m ? `${m}; (się) ${sie[w]}` : `(się) ${sie[w]}`);
   }
 
@@ -114,6 +121,11 @@
       const of = /^\(impf\. of (.+)\)$/.exec(L.m || '');
       if (of && PL.LEX[of[1]]) { L.ipfOf = of[1]; L.m = PL.LEX[of[1]].m; }
     });
+    // What PL.sie() says of a verb goes for its imperfective partner too, unless that has a meaning of its own.
+    Object.entries(PL.LEX).forEach(([w, L]) => {
+      const m = L.pos === 'verb' && (WITH[w] || (L.asp === 'impf' && !bySie(L.m).sie && (WITH[L.ipfOf] || WITH[L.pair])));
+      if (m) L.m = [bySie(L.m).own, `(się) ${m}`].filter(Boolean).join('; ');
+    });
   }
 
   // An imperfective partner: its table if it has none, and the meaning of the pair.
@@ -124,5 +136,5 @@
     if (!I.m || /^\(impf/.test(I.m)) I.m = m;
   }
 
-  Object.assign(PL, { regular, familyVerbs, sie, bySie });
+  Object.assign(PL, { regular, familyVerbs, sie, bySie, onlyPeople });
 })();
