@@ -50,7 +50,7 @@ PL.adj('szybki', { m: 'fast', vir: 'szybcy', comp: 'szybszy', adv: 'szybko' });
 PL.adj('wolny', { m: 'slow; free', vir: 'wolni', comp: 'wolniejszy', adv: 'wolno' });
 PL.adj('cichy', { m: 'quiet', vir: 'cisi', comp: 'cichszy', adv: 'cicho' });
 PL.adj('głośny', { m: 'loud', vir: 'głośni', comp: 'głośniejszy', adv: 'głośno' });
-PL.adj('ciepły', { m: 'warm', vir: 'ciepli', comp: 'cieplejszy', adv: 'ciepło', advM: 'warmly, warm' });
+PL.adj('ciepły', { m: 'warm', vir: 'ciepli', comp: 'cieplejszy', adv: 'ciepło', advM: 'warmly; (it’s) warm' });
 PL.adj('zimny', { m: 'cold', vir: 'zimni', comp: 'zimniejszy', adv: 'zimno' });
 PL.adj('łatwy', { m: 'easy', vir: 'łatwi', comp: 'łatwiejszy', adv: 'łatwo' });
 PL.adj('trudny', { m: 'difficult', vir: 'trudni', comp: 'trudniejszy', adv: 'trudno' });

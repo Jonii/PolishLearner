@@ -6,7 +6,7 @@
 
    1. What the site's own words lacked: full tables for the family words
       and participles for the verbs. These join PL.LEX at the start.
-   2. Some thirteen thousand more words, for reading. Written out,
+   2. Some fifteen thousand more words, for reading. Written out,
       they would be a quarter of a million forms, so a word joins PL.LEX
       only when it is needed, marked `extra`: the exercises leave it alone.
 
@@ -20,7 +20,7 @@
 
    Depends on: PL (core.js, morph.js, compile.js)
    Adds to PL: dictionary(), siteTables(), meet(), sayable(), openWord(), wordRow(), glossOf(), builtFrom(), find(), wordCount(), takesObject(),
-     and for derive.js rows(), rowOf(), endingsOf(), newRow(), tableOf()
+     adjectiveOf(), and for derive.js rows(), rowOf(), endingsOf(), newRow(), tableOf()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -42,7 +42,8 @@
   const LINE = /^(\S+) (?:(\d+) )?(.*?)(?: <(\S+))?(?: =(\S+))?(?: ~(\S+))?(?: #(.*))?$/;
   function rowOf(line, numbered) {
     const [, seg, n, m, from, pair, rule, says] = LINE.exec(numbered ? line : line.replace(' ', ' 0 '));
-    return { w: seg.replace(/[|-]/g, ''), seg: /\|/.test(seg) ? seg : null, p: numbered ? PATTERNS[+n] : null, m, from, pair, rule, says };
+    const cut = /\|/.test(seg);      // the hyphen of an uncut word is its own: e-mail
+    return { w: cut ? seg.replace(/[|-]/g, '') : seg, seg: cut ? seg : null, p: numbered ? PATTERNS[+n] : null, m, from, pair, rule, says };
   }
 
   function dictionary(d) {
@@ -131,7 +132,7 @@
       little[row.w] = row.m;
       if (row.seg) ROW[row.w] = row;
     });
-    grades.forEach(([, w, how, from]) => { if (!little[w]) little[w] = PL.graded(PL.gloss1(PL.LITTLE[from] || meaning[from] || little[from]), how === 'sup', true); });
+    grades.forEach(([, w, how, from]) => { GRADE[w] = from; if (!little[w]) little[w] = PL.graded(PL.gloss1(PL.LITTLE[from] || meaning[from] || little[from]), how === 'sup', true); });
     Object.keys(meaning).forEach(w => { delete little[w]; });       // a family says it better
     Object.keys(little).forEach(w => { if (!PL.LITTLE[w]) PL.LITTLE[w] = little[w]; });
     Object.entries(data.prepositions).forEach(([w, cases]) => { if (!PL.PREP[w]) PL.prepositions({ [w]: cases }); });
@@ -322,7 +323,7 @@
   // The same shape as a word of a family, so that everything drawn from families works here too.
   function wordRow(word) {
     read();
-    const row = ROW[bare(word)] || adverb(bare(word));
+    const row = ROW[bare(word)] || adverb(bare(word)) || graded(bare(word));
     if (!row || !row.seg) return null;
     if (row.member) return row.member;
     const raw = row.seg.split('|');
@@ -336,12 +337,32 @@
   }
 
   // szybko ← szybki, for the site's own adjectives
-  function adverb(w) {
+  const adverbs = () => {
     if (!ADVERB) { ADVERB = {}; Object.values(PL.LEX).forEach(L => { if (L.adv && !L.hidden) ADVERB[L.adv] = L.lemma; }); }
-    const from = ADVERB[w], cut = from && /^(.{2,}?)(ie|o|e)$/.exec(w);
+    return ADVERB;
+  };
+  // cicho → cichy
+  const adjectiveOf = w => {
+    const row = ROW[w], mem = (PL.MEMBER[w] || []).find(y => y.rules[0] === 'ADV:o');
+    return adverbs()[w] || (mem ? mem.from : row && !row.p && /-(o|e|ie)$/.test(row.seg || '') && /[yi]$/.test(row.from || '') ? row.from : '');
+  };
+  function adverb(w) {
+    const from = adverbs()[w], cut = from && /^(.{2,}?)(ie|o|e)$/.exec(w);
     return cut ? (ROW[w] = { w, seg: `${cut[1]}|-${cut[2]}`, m: PL.LITTLE[w] || '', from, rule: 'ADV:o' }) : null;
   }
   let ADVERB = null;
+
+  // spokojniej, najspokojniej ← spokojnie: cut where the adverb is, as long as its stem has kept its length
+  const GRADE = {};
+  function graded(w) {
+    const from = GRADE[w], cut = from && /^(naj)?(.+?)(i?ej)$/.exec(w);
+    if (!cut) return null;
+    const base = wordRow(from), pieces = base ? base.seg.split('|').slice(0, -1) : [];
+    if (cut[3] === 'iej' && pieces.length) pieces.push(pieces.pop().replace(/i$/, ''));      // odpowiedni|o, odpowiedn|iej
+    let at = 0;
+    const seg = pieces.map(p => p.replace(/[^-]+/, t => cut[2].slice(at, at += t.length))).join('|');
+    return (ROW[w] = { w, seg: `${cut[1] ? 'naj-|' : ''}${at === cut[2].length ? seg : cut[2]}|-${cut[3]}`, m: PL.LITTLE[w] || '', from, rule: 'ADV:comp' });
+  }
 
   /* ── Looking a word up ── */
 
@@ -404,5 +425,5 @@
   const newRow = row => { read(); ROW[row.w] = { ...row, made: true }; };
   const tableOf = row => enter(row, { extra: true });
 
-  Object.assign(PL, { dictionary, siteTables, meet, sayable, openWord, wordRow, glossOf, builtFrom, find, wordCount, takesObject, rows, rowOf: rowNamed, endingsOf: endings, newRow, tableOf });
+  Object.assign(PL, { dictionary, siteTables, meet, sayable, openWord, wordRow, glossOf, builtFrom, find, wordCount, takesObject, rows, adjectiveOf, rowOf: rowNamed, endingsOf: endings, newRow, tableOf });
 })();

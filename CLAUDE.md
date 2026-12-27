@@ -48,6 +48,7 @@ Commit only when the tests and the content check are green.
 | `words.tsv`, a family, a verb table, a word written by hand | run `build.py` again. It also gives the families' words their forms |
 | a word that is in `words.tsv` into a family word | delete its row, then build |
 | `analyze.js`, `sense.js`, `joints.js`, `governs.js`, `little.js`, `idioms.js` | compare with the version before on some thousand real sentences: `measure.js --diff`. A rule that cures one sentence usually moves ten others |
+| a name of a place that is new in `words.tsv` | does it go with *w* or *na*? `LANDS` (na) and `EITHER` in `wording.js`; the rest are taken for towns and countries |
 | `derive.js` below the cutter | `tools/guesses.js` before and after. The cutter itself also cuts the dictionary: build it again and look at what moved |
 | `proof.js`, `typical.js`, `wording.js` | `measure.js` (no false alarm in `good.txt`) and `--alarms` before and after |
 | a rule's title or text | they stand above its first card: they must not contain the answer of any of its cards |

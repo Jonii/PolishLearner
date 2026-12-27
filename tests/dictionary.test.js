@@ -213,6 +213,17 @@ test('two words with one spelling each have their own entry', () => {
   Object.values(PL.LEX).forEach(L => assert.ok(!Object.values(L.forms || {}).flat().some(f => /²/.test(f)), L.lemma));
 });
 
+test('more and most of an adverb come in the pieces of the adverb', () => {
+  assert.equal(cutOf('najspokojniej'), 'naj|spokoj|n|iej');
+  assert.equal(cutOf('ciężej'), 'cięż|ej');
+  assert.equal(cutOf('gęściej'), 'gęśc|iej');
+  assert.equal(sensesOf('ciężej'), 'heavy + more, -er');
+});
+
+test('the hyphen of e-mail belongs to the word', () => {
+  assert.deepEqual(['e-maila', 'hot-doga', 'T-shirty'].map(w => PL.analyze(w).tokens[0].readings[0].word), ['e-mail', 'hot-dog', 'T-shirt']);
+});
+
 test('a verb nobody listed is declined like the others: its participle is an adjective, its noun of action a noun', () => {
   const read = (s, w) => { const x = PL.analyze(s).tokens.find(y => PL.norm(y.t) === w); return [x.readings[0].kind, x.readings[0].pos, x.readings[0].slot].join(' '); };
   assert.equal(PL.openWord('rozgotować'), null);

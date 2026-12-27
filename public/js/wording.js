@@ -61,8 +61,9 @@
   const AS_FAR = /^(lotnisko|dworzec|przystanek|plaża|stadion|rynek|parking|targ|cmentarz)$/;                          // biec do dworca: as far as the station
   const STAND = /^(poczta|lotnisko|dworzec|przystanek|koncert|mecz|impreza|wesele|spacer|wycieczka|plaża|stadion|wykład|parking|urlop|działka|cmentarz)$/;
   const INTO = /^(sklep|szkoła|kino|teatr|restauracja|bank|kościół|biblioteka|apteka|szpital|muzeum|park|hotel|przedszkole|księgarnia|piekarnia|supermarket|kawiarnia|dom|biuro)$/;
-  const LANDS = /^(Węgry|Kuba|Malta|Cypr|Śląsk|Mazury|Mazowsze|Podlasie|Pomorze|Hawaje|Kreta|Sycylia|Madagaskar)$/;    // na Węgry, na Węgrzech
-  const EITHER = /^(Ukraina|Białoruś|Litwa|Łotwa|Słowacja|Islandia|Hel|Krym|Floryda|Zelandia|Ruś|Wisła|Pacyfik|Bałtyk|Tatry|Himalaje|Mars|Wielkanoc|Korea|Alaska|Syberia)$/;
+  const LANDS = /^(Węgry|Kuba|Malta|Cypr|Śląsk|Mazury|Mazowsze|Podlasie|Pomorze|Kaszuby|Bałkany|Kaukaz|Hawaje|Kreta|Sycylia|Majorka|Korsyka|Madagaskar|Jamajka|Filipiny|Karaiby|Grenlandia|Antarktyda|Sahara)$/;    // na Węgry, na Węgrzech
+  // Heard with both, or no place one is in as one is in a town: rivers and seas, peaks and planets, a university, a website, a feast
+  const EITHER = new RegExp(`^(${'Ukraina Białoruś Litwa Łotwa Słowacja Islandia Hel Krym Floryda Zelandia Ruś Korea Alaska Syberia Tajwan Haiti Portoryko Tatry Himalaje Everest Giewont Etna Wisła Bug Dunaj Ren Sekwana Tamiza Nil Amazonka Niagara Pacyfik Atlantyk Bałtyk Mars Wenus Kreml Harvard Cambridge Oksford Facebook Wikipedia Koran Polonia Eurowizja Halloween Wielkanoc'.split(' ').join('|')})$`);
   const place = r => named(r) && r.pos === 'noun' && !EITHER.test(r.word) && !/name|pet form|member of|Virgin/.test((lex(r.word) || {}).m || 'name') && !/^m[12]$/.test((lex(r.word) || {}).g);
   const GOES = /^(iść|pójść|chodzić|jechać|pojechać|jeździć|lecieć|polecieć|latać|wybierać się|wybrać się|wyjechać|wyjeżdżać|biec|pobiec|przyjechać|przyjeżdżać|przyjść|przychodzić|wrócić|wracać)$/;
   const LIVES = /^(być|mieszkać|zamieszkać|pracować|studiować|siedzieć|czekać|poczekać|zaczekać|spotkać się|spotykać się|uczyć się|żyć)$/;

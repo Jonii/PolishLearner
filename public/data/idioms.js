@@ -20,7 +20,7 @@
    What it means can hang on its surroundings:
      'na koniec': { GEN: 'at the end of', else: 'finally' }
    A genitive follows (GEN), a noun (NOUN), a name (NAME), an adverb or
-   an adjective (ADV); there is an infinitive (INF) or a dative (DAT) in
+   an adjective (ADV), a noun in the nominative (NOM); there is an infinitive (INF) or a dative (DAT) in
    the clause; its noun has an adjective (ADJ); it opens a question (?);
    its verb is about I, you or we (I); its subject is something that
    happens (EVENT); there is a participle or an adjective in the
@@ -331,6 +331,8 @@ PL.idioms({
 
 PL.sayings({
   // so to speak
+  'co za': { NOM: 'what a …!, what sort of …?', else: '' },
+  ...Object.fromEntries(['', ' jest', ' są', ' był', ' była', ' było', ' były', ' będzie'].map(v => [`co to${v} za`, { NOM: `what sort of …?${/ł/.test(v) ? ', what a … that was!' : ''}`, else: '' }])),
   'w ogóle': 'at all; in general',
   'w zupełności': 'entirely, completely',
   'w mgnieniu oka': ['in no time at all', 'in the blinking of an eye'],

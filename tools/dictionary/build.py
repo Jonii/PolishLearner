@@ -43,15 +43,16 @@ VERB = ('inf', 'fin', 'praet', 'impt', 'imps', 'ger', 'pact', 'ppas', 'pcon', 'p
 # One word on the site, two in SGJP that decline differently: zamku of the castle, zamka of the lock.
 BOTH = {'zamek', 'klon', 'czoło', 'pionek'}
 # Places of which there are two: obie Ameryki, obie Koree.
-TWO_OF = {'Ameryka', 'Korea'}
+TWO_OF = {'Ameryka', 'Korea', 'T-shirt'}
 # And where only one of them is meant, its genitive (nominative plural for names): the lion, not the Bulgarian lew.
 LIKE = {'lew': 'lwa', 'bal': 'balu', 'marsz': 'marszu', 'Małopolska': 'Małopolski', 'Gabriel': 'Gabrielowie', 'Grzegorz': 'Grzegorzowie',
         'Karol': 'Karolowie', 'Maciej': 'Maciejowie'}
 # SGJP's headword, where people use another form as the dictionary form.
-UNDER = {'przysiąc': 'przysięgnąć'}
+UNDER = {p + 'przysiąc': p + 'przysięgnąć' for p in ('', 'za', 'po')}
 TAGS = {'noun': 'subst', 'verb': VERB, 'adj': 'adj', 'adv': 'adv', 'num': 'num', 'prep': 'prep'}
-# but these come second: moreli, pomarańczy
-SECOND = {'morel', 'pomarańcz', 'susz', 'col', 'kol'}
+# but these come second: moreli, pomarańczy; and nobody says these
+SECOND = {'morel', 'pomarańcz'}
+NEVER = {'susz', 'col', 'kol'}
 # Men with a second plural, the one things have, that people use as much or more: chłopaki next to chłopacy, anioły next to
 # aniołowie. SGJP calls it "depreciative". With THINGS it is the accusative as well: urodziła bliźniaki.
 AS_THINGS = {'chłopak', 'anioł', 'diabeł', 'ziom', 'ziomek', 'głupek', 'dupek', 'typek', 'gigant', 'mięczak', 'błazen', 'cham', 'dziad', 'chłop', 'nierób',
@@ -94,18 +95,21 @@ def entries(word, kind):
     return max(by.values(), key=lambda v: sum(fr(f) for f in {x[0] for x in v}))
 
 
-def pick(forms, limit=2, word='', share=0.08):
-    """The usual form first, then a real alternative if there is one."""
+def pick(forms, limit=2, word='', share=0.08, stem=''):
+    """The usual form first, then a real alternative if there is one. Of forms nobody counted, one with this stem."""
     plain = [f for f, t, labels in forms if not any(m in l for l in labels for m in MARKED[t.startswith('subst:pl:gen'):])]
     # fal, not fali: "char." is the genitive plural that looks like no other form, and with feminine nouns the usual one
-    own = [f for f, t, labels in forms if t.startswith('subst:pl:gen:f') and any('char' in l for l in labels) and f not in SECOND]
+    own = [f for f, t, labels in forms if t.startswith('subst:pl:gen:f') and any('char' in l for l in labels) and f not in SECOND | NEVER]
+    late = [f for f, _, _ in forms if f in SECOND]
+    if late and plain:
+        return list(dict.fromkeys(plain[:1] + late))
     if own and plain and re.search('^[^A-Z].*la$', word):
         return list(dict.fromkeys(own + plain))[:limit]
     # niań before niani: both are marked, but only one of them as rare
     cand = list(dict.fromkeys(plain or [f for f, _, labels in forms if not any('rzad' in l for l in labels)] or [f for f, _, _ in forms]))
     if not cand:
         return []
-    cand.sort(key=lambda f: -fr(f))
+    cand.sort(key=lambda f: (-fr(f), not f.startswith(stem)))
     top = fr(cand[0])
     # kopalni or kopalń, sukni or sukien: the second is heard less only because the first is half the singular as well
     if own and re.search('^[^A-Z].*nia$', word) and fr(own[0]) > 0.02 * top:
@@ -135,12 +139,16 @@ def noun(word, es, want=None):
     if not es:    # listed only as the -nie noun of its verb: naśladowanie
         verb = next((le for _, _, (o, le, t, *_r) in morf.analyse(word) if t.startswith('ger:sg:nom')), None)
         es = [(f, t.replace('ger:', 'subst:'), l) for f, le, t, n, l in morf.generate(verb.split(':')[0]) if le == verb and re.match('ger:.*:aff', t)] if verb else []
+    # żółtodzioba is what people write, so it is żółtodziobem as well, not żółtodzióbem, though SGJP allows both
+    met = max((e[0] for e in es if e[0] != word), key=fr, default='')
+    stem = re.sub('(owi|owie|ami|ach|em|om|ów|ie|[aeiouyąęó])$', '', met) if fr(met) else ''
+
     def forms(num, case):
         here = [e for e in es if e[1].startswith(f'subst:{num}:{case}')]
         # ogórek: the usual ogórka first, then ogórek, which people also say. By frequency alone the
         # second would win, because it is the dictionary form too.
-        mine = pick([e for e in here if want in e[1].split(':')]) if want in ('m2', 'm3') else []
-        return list(dict.fromkeys(mine + pick(here)))[:2] if mine else pick(here, word=word)
+        mine = pick([e for e in here if want in e[1].split(':')], stem=stem) if want in ('m2', 'm3') else []
+        return list(dict.fromkeys(mine + pick(here, stem=stem)))[:2] if mine else pick(here, word=word, stem=stem)
 
     rows = [[forms(num, c) for c in CASES] for num in ('sg', 'pl')]
     if word in AS_THINGS | THINGS:
@@ -172,7 +180,15 @@ def verb_cells(es):
 
     def praet(num, gender, agl=False):
         here = [e for e in es if e[1].startswith(f'praet:{num}:{gender}') and e[1].endswith(':agl') == agl]
-        return pick([(f, t, [l for l in labels if 'rzad' not in l]) for f, t, labels in here] if rare > 0.05 * usual else here, share=0.01)
+        return pick([(f, t, [l for l in labels if 'rzad' not in l]) for f, t, labels in here] if rare > 0.05 * usual else here, share=0.005)
+
+    def orders():
+        """Nie przezięb się! Many orders are in no list of frequent words. Where SGJP has several and none is counted, two: przezięb and przeziębij."""
+        one = g('impt:sg:sec')
+        if one and not fr(one[0]):
+            every = [e for e in es if e[1].startswith('impt:sg:sec')]
+            one = sorted(dict.fromkeys(e[0] for e in every if not e[2]) or one, key=lambda f: ('ą' in f[-3:], len(f)))[:2]
+        return [one] + [[f for f in pick([e for e in es if e[1].startswith(tag)], 9, share=-1) if f[:-len(end)] in one] for tag, end in (('impt:pl:pri', 'my'), ('impt:pl:sec', 'cie'))]
 
     persons = [(n, p) for n in ('sg', 'pl') for p in ('pri', 'sec', 'ter')]
     def used(form, tag):
@@ -183,7 +199,7 @@ def verb_cells(es):
     pp = used(g('ppas:sg:nom:m1'), 'ppas')
     return {
         'pres': [g(f'fin:{n}:{p}', f'bedzie:{n}:{p}') for n, p in persons],
-        'imp': [g('impt:sg:sec'), g('impt:pl:pri'), g('impt:pl:sec')],
+        'imp': orders(),
         'past': [past, praet('sg', 'f'), praet('sg', 'n'), praet('pl', 'm1'), praet('pl', 'f')],
         'vn': used(g('ger:sg:nom'), 'ger'), 'pp': pp,
         'pa': used(g('pact:sg:nom:m1'), 'pact'), 'ap': used(g('pcon'), 'pcon'),
@@ -327,12 +343,16 @@ def commonness(words):
     sure = [sum(fr(f) for f in p if len(owners[f]) == 1) + 1e-12 for p in chance]
     common = [n + sum(fr(f) / len(owners[f]) for f in p if len(owners[f]) > 1) for n, p in zip(sure, chance)]
     shared = [(fr(f), [(i, chance[i][f]) for i in own]) for f, own in owners.items() if len(own) > 1 and fr(f)]
+    # What a word has to itself says best how common it is: nobody writes śmiecił, so śmieci is rubbish, not “he litters”.
+    alone = [sum(x for f, x in p.items() if len(owners[f]) == 1) for p in chance]
+    known = [n / a if a > 0.3 else None for n, a in zip(sure, alone)]
     for _ in range(40):
         new = sure[:]
+        weight = [k or c for k, c in zip(known, common)]
         for n, own in shared:
-            of = sum(common[i] * x for i, x in own)
+            of = sum(weight[i] * x for i, x in own)
             for i, x in own:
-                new[i] += n * common[i] * x / of
+                new[i] += n * weight[i] * x / of
         common = new
     return common
 
@@ -346,12 +366,12 @@ def participle(word):
 
 def compare(adverb, little):
     """szybko → szybciej, najszybciej. The site finds the English (PL.graded)."""
-    if 'adv' not in {t.split(':')[0] for _, le, t, _, _ in morf.generate(adverb)}:
+    if 'adv' not in {t.split(':')[0] for _, le, t, _, _ in morf.generate(adverb)} or adverb == 'podle':      # podlej: water the flowers
         return
     common = False
     for grade in ('com', 'sup'):
         f = pick([(f, t, l) for f, le, t, n, l in morf.generate(adverb) if t == f'adv:{grade}'], 1)
-        common = bool(f) and (common or fr(f[0]) > 8e-7)      # not niedalej, najzwyklej; but najzimniej, since zimniej is common
+        common = bool(f) and (common or fr(f[0]) > 5e-8)      # not niedalej; but najzimniej, since zimniej is common
         if common:
             little.setdefault(f[0], f'={grade} {adverb}')
 

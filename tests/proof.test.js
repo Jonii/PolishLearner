@@ -134,6 +134,7 @@ test('good Polish that looks odd is left alone', () => {
     'Klucz, którego szukam, jest mały.', 'Ku temu są dobre powody.', 'W niemieckim słowa są długie.', 'Pięć plus trzy to osiem.', 'Nade wszystko lubię ciszę.',
     'Staram się skończyć pracę.', 'Mam ochotę na lody.', 'Mimo to jadę.', 'Leży na wschód od miasta.', 'To jest w sam raz.', 'Zostałem sam w domu.',
     'Za komunizmu sklepy były puste.', 'Za dawnych czasów było inaczej.', 'Za młodości dużo pływałem.',
+    'Ona jest zniesmaczona ludźmi.', 'Został wierny, nawet w tym mieście, ojcu i synowi.', 'Nie ten jest mistrzem, kto dużo mówi.',
   ].forEach(s => assert.equal(found(s).join(', '), '', s));
 });
 

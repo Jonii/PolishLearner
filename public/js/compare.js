@@ -51,7 +51,7 @@
 
   /* ── Pairing the words ── */
 
-  const LONGER = { w: 'we', z: 'ze', od: 'ode', pod: 'pode', nad: 'nade', przed: 'przede', bez: 'beze' };
+  const LONGER = { w: 'we', z: 'ze', od: 'ode', pod: 'pode', nad: 'nade', przed: 'przede', bez: 'beze', przez: 'przeze' };
   const twins = (a, b) => LONGER[a] === b || LONGER[b] === a;
 
   // The learner's word read as a form of our word.

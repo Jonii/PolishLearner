@@ -25,6 +25,11 @@ test('where to, and where', () => {
   fine(['Autobus jedzie do dworca.', 'Idziemy na pocztę, a potem do banku.', 'Film leci w kinie od piątku.', 'Jak ci idzie w szkole?', 'Pielgrzymi szli do Częstochowy pieszo.', 'Przejechaliśmy przez most.', 'Wracam z pracy na piechotę.', 'Mieszkam na wsi.', 'Byliśmy na Mazurach.', 'Klucz do domu mam w kieszeni.']);
 });
 
+test('an island, a website and a university are no towns', () => {
+  pairs({ 'Mieszkam na Berlinie.': 'Mieszkam w Berlinie.', 'Byliśmy w Majorce.': 'Byliśmy na Majorce.' });
+  fine(['Ona jest teraz na Majorce.', 'Jesteś na Facebooku?', 'Był na drugim roku na Harvardzie.', 'Chodziła do Harvardu.', 'Byliśmy na Jamajce i na Haiti.', 'Kąpali się w Bugu.', 'Jaki jest twój adres e-mail?', 'Stąd nazwa stawonogi.']);
+});
+
 test('the right partner for a verb', () => {
   pairs({
     'Czekam dla ciebie od rana.': 'Czekam na ciebie od rana.',

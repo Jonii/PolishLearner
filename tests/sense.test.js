@@ -28,6 +28,11 @@ test('small words mean what their neighbours let them mean', () => same([
   ['Zupa pachnie dobrze.', 'dobrze', 'good'], ['Dobrze, że jesteś.', 'Dobrze', 'good'], ['Dobrze, zróbmy tak.', 'Dobrze', 'all right'], ['Źle cię zrozumiałem.', 'Źle', 'wrongly'],
 ]));
 
+test('more and most of an adverb can have a meaning of their own', () => same([
+  ['Dawniej mieszkali na wsi.', 'Dawniej', 'in the old days'], ['Najwyraźniej się pomyliłam.', 'Najwyraźniej', 'apparently'], ['Zapłacisz najwyżej sto złotych.', 'najwyżej', 'at most'],
+  ['Mów uważniej.', 'uważniej', 'more carefully'], ['Ten list brzmi smutniej.', 'smutniej', 'sadder'],
+]));
+
 test('to is “this”, “is”, “then” or nothing but a link', () => same([
   ['Motyl to owad.', 'to', 'is'], ['Jeśli pada, to zostaję w domu.', 'to', 'then'], ['To ja.', 'To', 'it is'], ['Kto to kupił?', 'to', 'this'],
 ]));
@@ -39,7 +44,8 @@ test('prepositions mean what the word after them makes of them', () => same([
   ['Czekam przed kinem.', 'przed', 'in front of'], ['Z zawodu jest lekarzem.', 'Z', 'by'], ['Od czasu wypadku nie prowadzi.', 'Od', 'since'], ['Szliśmy po torach.', 'po', 'along'], ['Kot chodzi po dachu.', 'po', 'over'],
   ['Poszli na grzyby.', 'na', 'for'], ['Pojechaliśmy na urlop.', 'na', 'on'], ['Idziemy na plażę.', 'na', 'to'], ['Czy możesz przyjść na koncert?', 'na', 'to'], ['Pokrój ser na kawałki.', 'na', 'into'],
   ['Wziąłem ją za Amerykankę.', 'za', 'for'], ['Wzięła go za rękę.', 'za', 'by'], ['Płacą pięć euro za godzinę.', 'za', 'per'], ['Wrócę za godzinkę.', 'za', 'in'], ['Jesteś za blisko.', 'za', 'too'],
-  ['Nie martw się o jutro.', 'o', 'about'], ['Chodzę do dentysty co drugi dzień.', 'do', 'to'], ['Patrzył na Mary.', 'na', 'at'], ['Mam przy sobie paszport.', 'przy', 'on'],
+  ['Co za pech!', 'za', 'sort of'], ['Co to był za hałas?', 'za', 'sort of'], ['Co za drzwiami stoi?', 'za', 'behind'], ['Co za to chcesz?', 'za', 'for'],
+  ['Nie martw się o jutro.', 'o', 'about'], ['Chodzę do dentysty co drugi dzień.', 'do', 'to'], ['Jeżdżę do Krakowa raz w miesiącu.', 'do', 'to'], ['Czekam do końca miesiąca.', 'do', 'until'], ['Patrzył na Mary.', 'na', 'at'], ['Mam przy sobie paszport.', 'przy', 'on'],
 ]));
 
 test('words with several lives: pan, zostać, mieć', () => same([
@@ -128,6 +134,19 @@ test('only what happens takes place, and only without company is one oneself', (
     'Co ci jest?': 'what is the matter with you', 'Zrobi, co mu jest przeznaczone.': '',
   };
   assert.equal(Object.keys(cases).map(s => `${s} ${told(s).join()}`).join('\n'), Object.entries(cases).map(e => e.join(' ')).join('\n'));
+});
+
+test('an adverb after “it is” says how things are, not how somebody does something', () => {
+  const how = (text, w) => PL.analyze(text).tokens.find(x => x.readings && PL.norm(x.t) === w).readings[0].m;
+  const cases = [
+    ['Jest cicho.', 'cicho', '(it’s) quiet'], ['Mówił cicho.', 'cicho', 'quietly'], ['Bądź cicho!', 'cicho', 'quiet'],
+    ['Niegrzecznie jest pokazywać ludzi palcami.', 'niegrzecznie', '(it’s) rude'], ['Łatwo powiedzieć.', 'łatwo', '(it’s) easy'],
+    ['Nieładnie tak mówić.', 'nieładnie', '(it’s) not nice'], ['Jest tam ciasno i niewygodnie.', 'niewygodnie', '(it’s) uncomfortable'],
+    ['Można było spokojnie spać.', 'spokojnie', 'calmly, peacefully; take it easy'], ['Obecnie jest w szpitalu.', 'obecnie', 'currently, at present'],
+    ['Jest strasznie zimno.', 'strasznie', 'terribly, awfully'], ['To nie będzie brzmieć zbyt poważnie.', 'poważnie', 'seriously'],
+    ['Rób to samodzielnie.', 'samodzielnie', 'independently, on one’s own'], ['Uczyć się w hałasie nie jest łatwo.', 'łatwo', '(it’s) easy'],
+  ];
+  assert.deepEqual(cases.map(([text, w]) => `${text} ${how(text, w)}`), cases.map(([text, , m]) => `${text} ${m}`));
 });
 
 test('an abbreviation that stands for two things, and a unit after its number', () => same([

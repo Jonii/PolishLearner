@@ -34,12 +34,12 @@ test('an unknown word is worked out from a known one: its dictionary form, its f
 });
 
 test('its pieces say what they say in the word it comes from, and the suffix what it says here', () => {
-  read('piernikarz listonoszka nieporównywalna smutniej pracowniczka');
+  read('piernikarz listonoszka nieporównywalna widoczniej pracowniczka');
   assert.equal(pieces('piernikarz'), 'pier|-nik|-arz');
   assert.equal(glosses('piernikarz'), 'pepper + thing + one who');
   assert.match(glosses('listonoszka'), /female$/);
   assert.equal(pieces('nieporównywalny'), 'nie-|po-|równyw|-alny');
-  assert.equal(pieces('smutniej'), 'smutn|-iej');
+  assert.equal(pieces('widoczniej'), 'widoczn|-iej');
   assert.equal(glosses('pracowniczka'), 'work + the … one + female');
 });
 
@@ -47,7 +47,7 @@ test('adverbs too', () => {
   const m = t => first(`Mówiła ${t}.`, t).m;
   assert.equal(m('interesująco'), 'in an interesting way');
   assert.equal(m('budująco'), 'in a building way');      // from a participle that is no word of its own here
-  assert.equal(m('smutniej'), 'in a sadder way');
+  assert.equal(m('widoczniej'), 'in a more visible way');
   assert.equal(m('niebogato'), 'not richly');
   assert.equal(first('Zadzwoniła czterokrotnie.', 'czterokrotnie').m, 'four times');
 });

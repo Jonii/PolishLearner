@@ -78,11 +78,11 @@
     return t && (PL.meet(t), PL.FORM_INDEX[t] || []).some(g => could(x).some(r => r.pos === 'noun' && r.key === (c === 'INS' ? 'pl.DAT' : 'sg.INS')) && PL.LEX[g.lemma].pos === 'noun' && g.key === (c === 'INS' ? 'sg.INS' : 'pl.DAT')) ? t : null;
   }
 
-  // Is this adjective made from a verb? Those bring words of their own along: ludzie piszący listy.
+  // Is this adjective made from a verb, or like one that is? Those bring words of their own along: ludzie piszący listy, zniesmaczona ludźmi.
   function fromVerb(r) {
     if (/^(pp|pa)/.test(r.key || '')) return true;
     const m = PL.wordRow(r.word) || (PL.MEMBER[r.word] || [])[0];
-    return /(ący|[aeoę][nt]y|ły)$/.test(r.word) && !!m && /ć$|c$|ć się$/.test(m.from || '');
+    return /(ący|[aeoę][nt]y|ły)$/.test(r.word) && !!m && (/ć$|c$|ć się$/.test(m.from || '') || (m.rule || (m.rules || [])[0]) === 'PART:ny');
   }
 
   const next = (words, i) => words[i + 1] && !words[i + 1].breaks;
@@ -361,6 +361,7 @@
     let k = a - 2;
     while (words[k] && onlyNoun(words[k]) && words[k].gap === ',' && words[k - 1] && onlyNoun(words[k - 1])) k--;
     const A = words[k];
+    if (A && A !== words[a - 2] && [...cases(words[a - 2])].some(c => /DAT|INS|LOC/.test(c) && cases(x).has(c))) return null;      // w tym sezonie, aksamitowi i welurowi: those two are a pair
     if (!A || !onlyNoun(A) || caseOf(A.readings[0]) === 'NOM' && !cases(A).has('ACC') && !(afterVerb(A, k, words) || afterPreposition(A, k, words))) return null;
     const { gov, verb } = A.had;
     let b = k;

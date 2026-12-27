@@ -378,6 +378,31 @@
     if (near.length && !(words[i - near.length - 1] && !words[i - near.length].breaks && (words[i - near.length - 1].had.gov || words[i - near.length - 1].noun))) [x, ...near].forEach(y => { if (!y.eg) y.eg = 'when'; });
   }
 
+  /* ── Adverbs that say how things are ── */
+
+  // Jest cicho, zrobiło się głośno, łatwo powiedzieć, bądź cicho: nobody is said to do anything quietly. Polish has the adverb
+  // there, English the adjective. Not so with adverbs that belong to the rest of the sentence: prawdopodobnie jest w domu.
+  const SIMPLY_IS = /^(być|bywać|robić|zrobić|wydawać|zdawać)$/, MAY = /^(można|trzeba|warto|należy|wolno|proszę|powinno|sposób|okazja)$/;
+  const LEADS = /^(nie|bardzo|tak|jak|jakże|za|zbyt|trochę|dość|dosyć|całkiem|naprawdę|i|a|ale|to|że|bo|czy|więc|też|już|zawsze|wcale|niezbyt|tu|tutaj|tam|dziś|dzisiaj|mi|ci|mu|jej|nam|wam|im)$/;
+  const ABOUT_THE_REST = new RegExp(`^(${'usual current recent late probab possib real actual practical virtual especial particular exceptional unusual extreme absolute complete total entire full part considerab additional exact precise necessar thorough previous final eventual immediate direct public joint regular free quick slow strong fresh relative general main constant temporar apparent obvious certain supposed equal definite unfortunate fortunate sincere personal official formal theoretical simp frequent proper correct common original similar gradual sudden short brief poor independent'.split(' ').join('|')})(l?ly|ily|y)$`);
+  const howOrMuch = y => !!y && (!!PL.adjectiveOf(t(y)) || more(y) || is(y, /^(gorąco|niedobrze|dużo|mało|sporo|pełno|ciemno|duszno)$/));
+  function itIs(c, w) {
+    const said = c.r.m || PL.LITTLE[w] || '', made = PL.adjectiveOf(w);
+    const own = (/\((?:it’s|it is)\) [^;]+/.exec(said) || [''])[0].replace('it is', 'it’s'), first = said.split(/[,;(]/)[0].trim();
+    if (!made || !(own || /ly$|^in an? .* way$/.test(first)) || ABOUT_THE_REST.test(first) || c.clause.some(y => MAY.test(t(y)))) return '';
+    const V = c.clause.find(y => finite(best(y)) || /^imp/.test(best(y).key || '')), key = V ? best(V).key : '', bid = /^imp/.test(key);
+    if (V ? !(bid ? /^być$/ : SIMPLY_IS).test(lemma(V)) || !(bid || /^(pres|fut)\.3sg$|^(past|cond)\.3sg\.n$/.test(key)) : !c.before.every(y => LEADS.test(t(y))) || !(c.after.some(isInf) || c.clause.some(y => best(y).pos === 'pron' && inCase(y, 'DAT') && !y.had.gov))) return '';
+    if (c.next && (isAdj(c.next) || participle(c.next) || is(c.next, /^(po|do|w)$/))) return '';
+    // Strasznie mi przykro: terribly. But: ciasno i niewygodnie; łatwo brzmieć naturalnie. And to nie będzie brzmieć poważnie
+    const other = c.after.findIndex(howOrMuch);
+    if (other >= 0 && !c.after.slice(0, other).some(y => isInf(y) || is(y, /^(i|oraz|a|ale|lub)$/))) return '';
+    if (c.before.slice(c.before.indexOf(V) + 1).some(y => isVerb(best(y)) && !SIMPLY_IS.test(lemma(y)))) return '';      // but Krytykować jest łatwo
+    if (c.clause.some(y => inCase(y, 'NOM') && !is(y, /^(to|wszystko|co)$/) && !(y === c.next && isTime(best(y))))) return '';
+    const not = /^nie/.test(w) && !own && !/^nie/.test(made) ? 'not ' : '';
+    const plain = own ? own.replace('(it’s) ', '') : (PL.glossOf(made) || '').split(not ? /[,;]/ : ';')[0];
+    return !plain || /-( |$)/.test(plain) ? '' : bid ? not + plain : `(it’s) ${not}${plain}`;
+  }
+
   function senses(words) {
     words.forEach((x, i) => {
       const r = best(x);
@@ -397,6 +422,7 @@
       if (/^(na)$/.test(t(c.prev)) && /^(dzisiaj|dziś|jutro|pojutrze|wczoraj|teraz|potem|później|zawsze|kiedy)$/.test(w) && best(c.prev).kind === 'prep') best(c.prev).m = 'for';      // na jutro
       const here = r.kind === 'little' || r.kind === 'family' ? SMALL[w] : null, m = here ? here(c) : WORDS[lemma(x)] ? WORDS[lemma(x)](c) : '';
       if (m) r.m = m;
+      else if (r.kind === 'little' || r.kind === 'family') r.m = itIs(c, w) || r.m;
       if (nominal(r) && caseOf(r) === 'GEN' && isTime(r) && !x.had.gov && !x.asked && !x.eg && !x.denied) sometime(words, i);
       notPast(words, i);
     });
@@ -437,6 +463,7 @@
       DAT: () => c.clause.some(y => !list.includes(y) && !y.had.gov && inCase(y, 'DAT')),
       ADJ: () => [words[from - 1], ...list, up].some((y, k, all) => y && isAdj(y) && all.some(n => n && best(n).pos === 'noun' && list.includes(n) && caseOf(best(n)) === caseOf(best(y)))),
       NOUN: () => best(up).pos === 'noun',
+      NOM: () => { const n = after.find(y => !isAdj(y)); return best(n).pos === 'noun' && inCase(n, 'NOM'); },
       EVENT: () => c.clause.some(y => !list.includes(y) && (!y.had.gov || y.had.many) && (happens(y) || (lemma(y) === 'który' && happens(((y.joint || {}).to || [])[0])))),
       PART: () => c.clause.some(y => !list.includes(y) && (isAdj(y) || /^pp/.test(best(y).key || '')) && inCase(y, 'NOM')),
       I: () => list.some(y => /^(pres|past|fut|cond)\.[12]/.test(best(y).key || '')),

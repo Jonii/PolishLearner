@@ -255,6 +255,7 @@
     if (capital(x) && (/^(ulica|imię|nazwisko|nazwa|tytuł|centrum|zdjęcie|bohater|autor(ka)?)$/.test(word(P)) || x.name)) return null;                      // ulica Polna, imię Anna
     if (PL.isPerson(P) && P.had.verb && /^komuś/.test(PL.frameOf(PL.dictionaryForm(P.had.verb)) || '')) return null;           // Dał nauczycielkę kwiaty: two things given, see twoObjects() in wording.js
     if (words.slice(j + 1, i).some(y => !y.readings[0].sure)) return null;                                                 // Koniec wieńczy dzieło: if wieńczy were unknown
+    if (norm(x.t) === 'e-mail' || (/^(nazwa|tytuł)$/.test(word(P)) && /^pl/.test(key(x)))) return null;                    // adres e-mail; stąd nazwa stawonogi
     if (P.had.gov && nominative(x) && has(before(words, j), /^(jest|są|był|była|było|byli|były|będzie|będą|ma)$/)) return null;                              // Czy jest w grupie osoba …
     if (words.slice(Math.max(0, j - 3), j).some(y => /^(to|jak|jako|niż)$/.test(norm(y.t)))  && nominative(x) && PL.isPerson(x)) return null;
     return { want: ['GEN'], by: P.t, why: `*${norm(P.t)}* of what? What it belongs to stands in the genitive`, rule: 'GEN:of' };
@@ -359,6 +360,7 @@
   function whoThat(x, i, words) {
     if (norm(x.t) !== 'kto' || !x.breaks || x.starts || !words[i - 1]) return null;
     const N = words[i - 1], n = N.readings[0], left = [N, ...before(words, i - 1)], V = left.find(y => is.verb(y.readings[0]));
+    if (left.slice(1).some(y => /^(ten|tamten)$/.test(word(y)) && !(words[words.indexOf(y) + 1].readings[0].pos === 'adj' || words[words.indexOf(y) + 1] === N))) return null;      // Nie ten jest mistrzem, kto …
     if (!onlyNoun(N) || loose(N) || !PL.isPerson(N) || (V && !/^(być|mieć|znać|poznać|spotkać|szukać|potrzebować|lubić|kochać)$/.test(word(V))) || !after(words, i).some(y => is.finite(y.readings[0]))) return null;
     return { now: [form('który', `${is.slotOf(n)}.NOM`)], by: N.t, why: `After a noun “who” is *który*: *${norm(N.t)}, ${form('który', `${is.slotOf(n)}.NOM`)} …*`, rule: 'SEN:ktory' };
   }

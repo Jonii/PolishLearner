@@ -57,7 +57,7 @@ Settings.
 ## What is inside
 
 212 rules with about 11,500 exercises, 132 word families, some 300 everyday phrases,
-and a dictionary of 13,300 words with all their forms, most of them cut into pieces.
+and a dictionary of 15,000 words with all their forms, most of them cut into pieces.
 Of the words in everyday sentences it knows about 98 in 100.
 
 All forms come from the Grammatical Dictionary of Polish (SGJP, through Morfeusz 2) or have

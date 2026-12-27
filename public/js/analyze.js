@@ -494,7 +494,11 @@
       // centrum miasta. But in: nie widzę w lodówce mleka, the milk is what I don't see
       const denied = negated && !object && prev && prev.had.gov && !prev.had.gov.own.length && !!verb.readings[0].word && (none || (PL.takesObject(verb.readings[0].word) && !wantsObject(asks)));
       const N = prev && !prev.breaks && !prev.noun && words[i - 2] && words[i - 2].noun && words[i - 2].readings[0].pos === 'noun' ? words[i - 2] : null;
-      const past = N && prev.readings[0].pos === 'adj' && prev.readings[0].word !== 'ten' && !isDoing(prev.readings[0]) && prev.readings.some(a => a.pos === 'adj' && (a.slot || a.key) === `${slotFor(N.readings[0])}.${caseIn(N.readings[0])}`)
+      // smak jego dłoni. But: po jego śmierci jego obrazy wystawiono, w większości przypadków jego odpowiedzi są dobre
+      const does = nextUp && nextUp.readings[0], anew = does && !subject && (does.key === 'imps' || (finite(does) && x.readings.some(r => r.pos === 'noun' && caseIn(r) === 'NOM' && !mismatch(does, r))))
+        && !words.slice(i + 2).some((y, j, rest) => y.readings.some(r => r.pos === 'noun' && caseIn(r) === 'NOM') && !rest.slice(0, j + 1).some(z => z.breaks || z.readings[0].kind === 'prep'));
+      const whose = N && !anew && prev.readings[0].kind === 'little' && POSSESSIVE.test(PL.norm(prev.t));
+      const past = whose ? N : N && prev.readings[0].pos === 'adj' && prev.readings[0].word !== 'ten' && !isDoing(prev.readings[0]) && prev.readings.some(a => a.pos === 'adj' && (a.slot || a.key) === `${slotFor(N.readings[0])}.${caseIn(N.readings[0])}`)
         && !(genderOf(N.readings[0]) === 'm3' && caseIn(N.readings[0]) === 'ACC' && /ego$/.test(PL.norm(prev.t))) ? N : prev;      // w życiu kulturalnym społeczeństwa
       const ofNoun = past && past.noun && !denied && caseIn(past.readings[0]) !== 'DAT';
       // czytam książkę znanego pisarza, numer mojego starszego brata: the verb has its object, so this is whose
@@ -512,7 +516,7 @@
         const c = caseIn(r), cell = r.slot || r.key || '';
         let s = { prep: 3.6, little: gov ? 1.6 : 3.6, form: 2, family: 1.6, prefixed: 1.4, guess: 0 }[r.kind] + (r.weight || 0) * 0.4 - (r.rank || 0) / 6000;
         // wzbroniony, zagrożony: an adjective at least as common as its verb is a word of its own
-        if (r.rank > 4000 && /^pp(\.|$)/.test(r.key || '') && x.readings.some(y => y.pos === 'adj' && y.word !== r.word && y.rank && y.rank < r.rank + 2500)) s -= 0.45;
+        if (r.rank > 4000 && /^pp(\.|$)/.test(r.key || '') && x.readings.some(y => y.pos === 'adj' && y.word !== r.word && y.rank && y.rank < r.rank + 3500)) s -= 0.45;
         if (r.fixed) s += heldBy(x, nextUp) ? -6 : gov && gov.own.length ? 9 : 6;
         // spotkanie: a meeting, before "the act of meeting"; krążenie, which has an entry of its own, all the more
         if (/^vn/.test(r.key || '')) s -= x.readings.some(y => y.kind === 'form' && y.pos === 'noun' && !/^vn/.test(y.key || '') && y.slot === r.slot) ? 1 : 0.6;
@@ -600,8 +604,15 @@
         if (r.word === 'zwyknąć' && !infinitiveAfter(words, i)) s -= 8;      // zwykły dzień; but: zwykł mawiać
         if (r.key === 'inf' && verb && MODAL.test(verb.readings[0].word || '')) s += 2;      // nie mogę odkryć
         if (k === 'proszę') s += (r.kind === 'little') === !(nextUp && (ASKED_FOR.test(PL.norm(nextUp.t)) || (/^(pana|panią|państwa)$/.test(PL.norm(nextUp.t)) && words[i + 2] && PL.norm(words[i + 2].t) === 'o'))) ? 3 : -3;      // please; but proszę o ciszę, proszę cię
-        // powieść: a novel, unless there is a się somewhere to make it a success
-        if (/ się$/.test(r.word) && x.readings.some(y => !isVerb(y)) && !clauseAt(words, i).some(y => PL.norm(y.t) === 'się')) s -= 6;
+        // powieść: a novel, unless there is a się somewhere to make it a success; powódź: a flood
+        if ((/ się$/.test(r.word) || /^\(się\)/.test(r.m || '')) && isVerb(r) && x.readings.some(y => !isVerb(y)) && !clauseAt(words, i).some(y => PL.norm(y.t) === 'się')) s -= 6;
+        // Jest ciepło, ubierz się ciepło: warm, warmly. The warmth has to do something, or something is done to it.
+        if (k === 'ciepło' && r.pos === 'noun' && (!gov || gov.word === 'za') && !(prev && !x.breaks && prev.readings.some(a => a.pos === 'adj' && caseIn(a) === c))) {
+          const near = clauseAt(words, i), after = near.slice(near.indexOf(x) + 1);
+          const does = !verb && after.find(y => y.readings.some(finite)), said = /^(być|robić|zrobić|wydawać)$/;
+          const taken = near.some(y => (after.includes(y) ? /^(się|mnie|cię|go|ją|nas|was|je)$/ : /^(się|mnie|cię|ciebie|go|jego|ją|nas|was|ich|je)$/).test(PL.norm(y.t)));
+          s += (verb ? PL.takesObject(verb.readings[0].word || '') && !said.test(verb.readings[0].word) && !taken : does ? !said.test(does.readings[0].word || '') : after.some(y => PL.norm(y.t) === 'to')) ? 0.4 : gov ? -8 : -1.5;
+        }
         // "of dams", "plagues" and "to Annie" have to be asked for; otherwise these are there, at once and nor
         if (r.pos === 'noun' && (!gov || (k === 'gorąco' && gov.word === 'za')) && (MOSTLY.test(k) || (k === 'potem' && !prev)) && !(prev && !x.breaks && (counts(prev.readings[0]) || (prev.readings[0].pos === 'adj' && caseIn(prev.readings[0]) === caseIn(r))))) s -= gov ? 6 : 3;
         // Nie odważył się wyjść, nie mam ochoty wyjść: to go out, hardly “of exits”. But: nie ma wyjść, liczba wyjść, szukam przejść
@@ -886,6 +897,17 @@
     return r.pos === 'adj' ? true : r.kind === 'little' && /[oe]$/.test(x.t) && !/^(to|tyle|ile|tego|jego|nie|także|tamto)$/.test(PL.norm(x.t));
   }
 
+  // Co za pech! Co to za hałas?: what a …, what sort of …. The noun is in the nominative, as if there were no za.
+  // But Co za to chcesz?, Co za nim stoi?, Co za rok będziemy robić?
+  function sortOf(words, i) {
+    let j = i;
+    while (j > 0 && !words[j].breaks && (j === i || /^(to|jest|są|był|była|było|były|byli|będzie|będą)$/.test(PL.norm(words[j].t)))) j--;
+    const x = words[i + 1], says = words.slice(i + 2).some(y => /^(pres|past|fut)/.test(y.readings[0].key || ''));
+    if (j === i || words[j + 1].breaks || PL.norm(words[j].t) !== 'co' || !x || x.breaks) return false;
+    if (x.readings[0].kind === 'guess') return !says;
+    return x.readings.some(r => caseIn(r) === 'NOM' && /^(noun|adj)$/.test(r.pos) && !/^(ten|tamten)$/.test(r.word)) && !(says && x.readings.some(isTime));
+  }
+
   // o ósmej, przed szóstą: an hour, unless a noun follows that the number describes (o drugiej żonie).
   const HOUR = { o: 'at', na: 'by, for', do: 'until', od: 'from', po: 'after', przed: 'before', około: 'around', koło: 'around', między: 'between', za: 'in' };
   const ORDINAL = /^(pierwszy|drugi|trzeci|czwarty|piąty|szósty|siódmy|ósmy|dziewiąty|dziesiąty|(jede|dwu|trzy|czter|pięt|szes|siedem|osiem|dziewięt)nasty|dwudziesty)$/;
@@ -912,14 +934,18 @@
   const LASTS = /^(sekunda|minuta|godzina|kwadrans|doba|tydzień|miesiąc|rok|chwila|moment|godzinka|minutka|chwilka|sekundka|momencik)$/;
   function timeAfter(words, i, r) {
     const senses = AT_TIME[r.word];
+    let noun = false;
+    if (r.word === 'do' && words[i + 1] && /^(zobaczenia|widzenia|usłyszenia)$/.test(PL.norm(words[i + 1].t))) return 'until';
     for (let j = i + 1; senses && j < words.length && j < i + 5 && !words[j].breaks; j++) {
       const n = words[j].readings[0], c = caseIn(n);
+      if (noun && c !== 'GEN') break;      // do końca miesiąca, but do Krakowa raz w miesiącu
       if ((isTime(n) && n.word !== 'czas') || WHEN.test(n.word || '')) {
         const got = senses[r.case] || (((words[j].digits && !r.case) || n.kind === 'little') && Object.values(senses)[0]);      // od jutra
         if (got === 'on' && LASTS.test(n.word)) return 'in, within';                       // w piątek, but zrobić coś w godzinę
         return got === 'since' && words.slice(j + 1, j + 3).some(y => PL.norm(y.t) === 'do') ? 'from' : got;      // od środy do piątku
       }
       if (!nominal(n) || n.word === 'co' || (n.pos === 'noun' && c !== 'GEN')) break;      // do dentysty co drugi dzień
+      noun = noun || n.pos === 'noun';
     }
     return null;
   }
@@ -966,12 +992,15 @@
         return;
       }
       if (HOUR[r.word] && hourAfter(words, i)) r.hour = HOUR[r.word];
-      if (r.word === 'za' && next && tooMuch(words, i + 1)) {
-        r.m = 'too';
-        const much = MANY.test(PL.norm(next.t));      // za dużo kawy
+      const sort = r.word === 'za' && sortOf(words, i);
+      if (sort || (r.word === 'za' && next && tooMuch(words, i + 1))) {
+        r.m = sort ? 'sort of' : 'too';
+        const much = !sort && MANY.test(PL.norm(next.t));      // za dużo kawy
         for (let j = i + 1; words[j] && !words[j].breaks && (j === i + 1 || (words[j].had.gov && words[j].had.gov.word === 'za')); j++) {      // Nie za krótka ta spódniczka?
           words[j].had.gov = null;
-          words[j].readings.forEach(y => { if (caseIn(y) === (much ? 'GEN' : 'NOM') && !(y.pos === 'noun' && y.word === 'gorąco')) y.score += 8; });
+          words[j].readings.forEach(y => { if (caseIn(y) === (much ? 'GEN' : 'NOM') && (sort || !(y.pos === 'noun' && /^(gorąco|ciepło)$/.test(y.word)))) y.score += sort ? 16 : 8; });
+          const N = words[j].with;      // Co za piękne kobiety!
+          if (N) words[j].readings.forEach(y => { if (y.pos === 'adj' && N.readings.some(n => n.pos === 'noun' && caseIn(n) === 'NOM' && (y.slot || y.key) === `${slotFor(n)}.NOM`)) y.score += 1; });
           rank(words[j]);
         }
         return;

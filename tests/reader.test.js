@@ -245,6 +245,14 @@ test('za is “too” before a size, and what is too much stands in the genitive
   assert.ok(['Zapłacił za jego obiad.', 'Dziękuję za nową kurtkę.', 'Stoję za dużym drzewem.'].every(s => !/^too/.test(za(s))));
 });
 
+test('co za: what a …, and its noun stands as if there were no za', () => same([
+  ['Co za wspaniały dzień!', 'wspaniały=wspaniały NOM', 'dzień=dzień NOM'],
+  ['Co za ludzie!', 'ludzie=człowiek NOM'],
+  ['Co to za kwiaty?', 'kwiaty=kwiat NOM'],
+  ['Co za rok będziemy robić?', 'rok=rok ACC'],
+  ['Co stoi za drzwiami?', 'drzwiami=drzwi INS'],
+]));
+
 test('o with a figure: at five, or by five minutes', () => {
   const o = s => read(s).find(x => PL.norm(x.t) === 'o').readings[0].m;
   ['Wstałem o 5.', 'Autobus odjeżdża o 17.30 z rynku.', 'Spotkajmy się o 7 wieczorem.', 'O 8 rano jeszcze śpię.'].forEach(s => assert.equal(o(s), 'at', s));
@@ -282,3 +290,15 @@ test('a rare word gives way to its everyday twin, also in a long dictionary', ()
   ['Chodźmy tam razem!', 'razem=razem little'], ['Tym razem ja płacę.', 'razem=raz INS'],
   ['Mamy przerąbane.', 'Mamy=mieć pres.1pl'], ['Produkcję stali szacuje się co roku.', 'stali=stal GEN'],
 ]));
+
+test('ciepło: warmth where it does something or something is done to it, else warm', () => {
+  const kind = text => PL.analyze(text).tokens.find(x => x.readings && PL.norm(x.t) === 'ciepło').readings[0].pos === 'noun';
+  ['Ciepło przyciąga komary.', 'Żelazo dobrze przewodzi ciepło.', 'Pamiętam ciepło jego dłoni.', 'Co za ciepło!'].forEach(s => assert.ok(kind(s), s));
+  ['Wczoraj było ciepło.', 'Ubierz się ciepło.', 'Przywitali nas ciepło.', 'Jest dla mnie za ciepło.', 'Ciepło tu i przytulnie.'].forEach(s => assert.ok(!kind(s), s));
+});
+
+test('whose: a possessive between two nouns does not part them', () => {
+  const cell = (text, w) => { const r = PL.analyze(text).tokens.find(x => x.readings && PL.norm(x.t) === w).readings[0]; return r.key || r.slot; };
+  assert.equal(cell('Pamiętam smak jego dłoni.', 'dłoni'), 'sg.GEN');
+  assert.equal(cell('Dał siostrze jej książkę.', 'książkę'), 'sg.ACC');
+});
