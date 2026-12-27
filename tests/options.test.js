@@ -137,3 +137,20 @@ test('a word to build stands among words of its own family, so that the root doe
   }
   assert.deepEqual(off, []);
 });
+
+test('what a word comes from, or is a form of, is asked among words that look like it, and none of them is right too', () => {
+  for (const { it, opts } of all.filter(d => d.it.type === 'lemma')) {
+    const wrong = opts.filter(o => ![it.a].concat(it.alt || []).includes(o));
+    assert.equal(wrong.length, 3, it.word);
+    if (it.root) {
+      // the way down from the word to its last base: podróżny, podróż, droga
+      const way = new Set();
+      const down = w => (PL.MEMBER[w] || []).forEach(m => { if (m.from && !way.has(m.from)) { way.add(m.from); down(m.from); } });
+      down(it.word);
+      wrong.forEach(w => assert.ok(!way.has(w), `${it.word}: ${w}`));
+    } else wrong.forEach(w => assert.ok(!(PL.FORM_INDEX[PL.norm(it.word)] || []).some(r => r.lemma === w), `${it.word}: ${w}`));
+  }
+  // bać się does not stand out by its się
+  const afraid = all.find(d => d.it.type === 'lemma' && d.it.a === 'bać się');
+  assert.ok(afraid.opts.every(o => / się$/.test(o)), afraid.opts.join(', '));
+});

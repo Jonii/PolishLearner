@@ -50,7 +50,7 @@ PL.governs({
     upijać się, upić się, tłumaczyć się, podpisywać się, podpisać się, różnić się, charakteryzować się, cechować się, wyróżniać się, wyróżnić się, odznaczać się, objawiać się, wykazywać się, wykazać się,
     kończyć się, skończyć się, zakończyć się, skutkować, stać się, stawać się, zostać, zostawać, okazać się, okazywać się, czuć się, poczuć się, pachnieć, śmierdzieć, oddychać, pluć, wybuchać, wybuchnąć,
     machnąć, kiwać, kiwnąć, potrząsać, potrząsnąć, wstrząsać, wstrząsnąć, kręcić, ruszać, ruszyć, poruszać, poruszyć, wzruszać, wzruszyć, rzucać, rzucić, trzaskać, trzasnąć, płacić, zapłacić,
-    zainteresowany, zmęczony, znudzony, zachwycony, rozczarowany, przerażony, zajęty`,
+    zainteresowany, zmęczony, znudzony, zachwycony, zdziwiony, rozczarowany, przerażony, zajęty`,
 
   /* ── Two at once ── */
 
@@ -69,7 +69,7 @@ PL.governs({
       przygotowywać się, przygotować się, spóźniać się, spóźnić się, spieszyć się, zdążyć, nadawać się, zamieniać, zamienić, wymieniać, wymienić,
       ochota, czas, bilet, miejsce, pieniądze, pomysł, przepis, sposób, lekarstwo, lek, szansa, nadzieja, gotowy, gotów, za późno`,
     at: `patrzeć, popatrzeć, spojrzeć, spoglądać, zerkać, zerknąć, gapić się, krzyczeć, krzyknąć, wskazywać, wskazać, gniewać się, złościć się, zezłościć się, wściekać się, wściec się, obrażać się, obrazić się,
-      denerwować się, zdenerwować się, zły, wściekły, obrażony`,
+      denerwować się, zdenerwować się, zły, wściekły, obrażony, oburzony`,
     to: `odpowiadać, odpowiedzieć, odpisywać, odpisać, reagować, zareagować, zgadzać się, zgodzić się, godzić się, zapraszać, zaprosić, narażać, narazić, skazywać, skazać,
       zwracać, zwrócić, cieszyć się, powoływać się, powołać się, odpowiedź, reakcja, zgoda, zaproszenie, odporny, wrażliwy, uczulony`,
     on: 'liczyć, decydować się, zdecydować się, wpływać, wpłynąć, działać, naciskać, nacisnąć, wydawać, wydać, wybierać się, wybrać się, wpadać, wpaść, wpływ, atak',
@@ -143,7 +143,7 @@ PL.governs({
       rozstawać się, rozstać się, zrywać, zerwać, rozwodzić się, rozwieść się, przyjaźnić się, zaprzyjaźnić się, mieszkać, pracować, współpracować, bawić się, dzielić się, podzielić się,
       łączyć, połączyć, wiązać się, kojarzyć, skojarzyć, kojarzyć się, mylić, pomylić, porównywać, porównać, walczyć, rywalizować, konkurować, zmagać się, zderzać się, zderzyć się, graniczyć,
       kontaktować się, skontaktować się, konsultować się, skonsultować się, zapoznawać się, zapoznać się, czekać, poczekać, zaczekać, zwlekać, spieszyć się, radzić sobie, poradzić sobie, iść, pójść, jechać, pojechać,
-      wracać, wrócić, przychodzić, przyjść, przyjeżdżać, przyjechać, wychodzić, wyjść, wyjeżdżać, wyjechać, grać, zagrać, tańczyć, kłopot, problem, rozmowa, spotkanie, wywiad, związek`,
+      wracać, wrócić, przychodzić, przyjść, przyjeżdżać, przyjechać, wychodzić, wyjść, wyjeżdżać, wyjechać, grać, zagrać, tańczyć, zaprzyjaźniony, kłopot, problem, rozmowa, spotkanie, wywiad, związek`,
   },
   'dla GEN': {
     to: 'miły, dobry, uprzejmy',
@@ -157,21 +157,21 @@ PL.governs({
     usual: `iść, pójść, chodzić, jechać, pojechać, jeździć, lecieć, polecieć, przychodzić, przyjść, przyjeżdżać, przyjechać, wyjeżdżać, wyjechać, należeć, dzwonić, zadzwonić, telefonować, zatelefonować, przyzwyczajać się, przyzwyczaić się, zachęcać, zachęcić, przyznawać się, przyznać się, zapisywać się, zapisać się, docierać, dotrzeć, dochodzić, dojść,
       wracać, wrócić, prowadzić, doprowadzić, zapraszać, zaprosić, mówić, pisać, napisać, zbliżać się, zbliżyć się, modlić się, zwracać się, zwrócić się, dodawać, dodać, dołączać, dołączyć, przekonywać, przekonać,
       przyczyniać się, przyczynić się, ograniczać się, ograniczyć się, dostosować się, stosować się, odnosić się, przeprowadzać się, przeprowadzić się, porównywać, porównać, zabierać się, zabrać się, przywiązać się,
-      podobny, przyzwyczajony, bilet, list, klucz, prawo, droga`,
+      podobny, zbliżony, przyzwyczajony, przywiązany, uprawniony, bilet, list, klucz, prawo, droga`,
   },
   'od GEN': {
-    on: 'zależeć, uzależniać się, uzależnić się, zależny',
+    on: 'zależeć, uzależniać się, uzależnić się, zależny, uzależniony',
     with: 'zaczynać, zacząć, zaczynać się, zacząć się',
     of: 'wymagać, wolny',
     from: 'oczekiwać, żądać, zażądać',
     usual: `odpoczywać, odpocząć, różnić się, pożyczać, pożyczyć, dostawać, dostać, otrzymywać, otrzymać, uciekać, uciec, odchodzić, odejść, odróżniać, odróżnić, oddzielać, oddzielić, powstrzymywać się, powstrzymać się,
-      uwalniać, uwolnić, odwracać się, odwrócić się, oddalać się, różny, inny, list, prezent`,
+      uwalniać, uwolnić, odwracać się, odwrócić się, oddalać się, oddalony, różny, inny, list, prezent`,
   },
   'w ACC': {
-    in: 'wierzyć, uwierzyć, angażować się, zaangażować się, inwestować, zainwestować, ubierać się, ubrać się, włączać się, włączyć się, ingerować, wiara, bogaty',
+    in: 'wierzyć, uwierzyć, angażować się, zaangażować się, inwestować, zainwestować, ubierać się, ubrać się, włączać się, włączyć się, ingerować, wiara, bogaty, ubrany',
     at: 'wygrywać, wygrać, przegrywać, przegrać, bawić się, pobawić się, wpatrywać się, strzelać, strzelić, dobry',
     on: 'uderzać, uderzyć, całować, pocałować, kopać, kopnąć, klikać, kliknąć',
-    with: 'wyposażać, wyposażyć, zaopatrywać, zaopatrzyć',
+    with: 'wyposażać, wyposażyć, zaopatrywać, zaopatrzyć, uzbrojony',
     usual: `zmieniać się, zmienić się, zamieniać się, zamienić się, zmieniać, zmienić, zamieniać, zamienić, przekształcać, przekształcić, przekształcać się, przekształcić się, rozwijać się, rozwinąć się, wprawiać, wprawić,
       skręcać, skręcić, wpadać, wpaść, popadać, popaść, zapadać, zapaść, wdawać się, wdać się, wcielać się, wcielić się, przebierać się, przebrać się, wbijać, wbić, wciągać, wciągnąć, wciskać, wcisnąć, patrzeć, popatrzeć, spojrzeć, pakować, spakować`,
     nothing: 'grać, zagrać, wątpić, zwątpić, trafiać, trafić',

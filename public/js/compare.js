@@ -247,6 +247,11 @@
   function compare(mine, ours, said = '') {
     const X = words(mine), Y = words(ours);
     if (!X.length) return Y.map(y => ({ kind: 'missing', x: null, y, wrong: true, hint: '', rule: null }));
+    // Przepraszam is “sorry” first of all. Next to przepraszamy it is a form of a verb.
+    Y.filter(y => read(y).kind === 'little' && !X.some(x => norm(x.t) === norm(y.t))).forEach(y => {
+      const at = y.readings.findIndex(r => is.verb(r) && X.some(x => x.readings.some(o => o.key && o.word === r.word)));
+      if (at > 0) y.readings.unshift(...y.readings.splice(at, 1));
+    });
     const { to, extra } = pairUp(X, Y);
     const diffs = Y.map(y => (to.has(y) ? pairDiff(to.get(y), y, ours, said) : missingDiff(y, to, ours))).concat(extra.map(x => extraDiff(x, mine)), orderDiff(X, Y, to)).filter(Boolean);
     // Where the words are the learner's own, only the proofreader can say something about their forms.

@@ -396,6 +396,26 @@
     return g && v.word !== 'być' && r.pos === 'noun' && !counts(r) && !(g[1] === 'n' && AMOUNT.test(r.word || '')) && slotFor(r) !== g[1] ? 1.5 : 0;
   }
 
+  // Na co jesteś zły? Czy jest pan na coś uczulony? What an adjective asks for may stand before it.
+  function askedBefore(words, i, name) {
+    const asks = ASKS[name] || [], its = caseIn(words[i].readings[0]), up = next(words, i);
+    if (its !== 'NOM' || (up && up.readings.some(r => r.pos === 'noun' && caseIn(r) === its))) return;      // w zespole dobrego negocjatora
+    for (let j = i - 1; asks.length && j >= 0 && !words[j + 1].breaks; j--) {
+      const x = words[j], g = x.had && x.had.gov, what = x.readings[0].word || '', own = g && !g.own.length && (/^(co|kto|który|coś|ktoś|nic|nikt|wszystko)$/.test(what) || (j === i - 1 && (what === 'ten' || x.readings.some(r => r.pos === 'pron') || (words[j - 1] && (j === 1 || words[j - 1].breaks) && what !== 'natura')))) ? ownCases(asks, g.word) : [];
+      if (!own.length || !x.readings.some(r => nominal(r) && own.includes(caseIn(r)))) continue;
+      x.readings.filter(nominal).forEach(r => { if (own.includes(caseIn(r))) r.score += 3; });
+      rank(x);
+      x.had = { ...x.had, gov: { ...g, own, by: words[i], name } };
+      return;
+    }
+  }
+
+  // Trzeba czasu. Reszty nie trzeba: without an infinitive, trzeba takes its thing in the genitive
+  function needed(words, i) {
+    const clause = clauseAt(words, i);
+    return clause.some(y => PL.norm(y.t) === 'trzeba') && !clause.some(y => y.readings.some(r => r.key === 'inf'));
+  }
+
   // The verb is known now: what stood before it may be its subject, or what it asks for (Kasi podoba się…, Mamy nie ma).
   function lookBack(words, i, name, none, negated) {
     let subject = false, before = false;
@@ -453,7 +473,7 @@
   }
 
   const onlyPlural = r => r.pos === 'noun' && !!PL.LEX[r.word] && PL.LEX[r.word].pos === 'noun' && !PL.LEX[r.word].forms['sg.NOM'];
-  const HALF = /^(pół|półtora|ćwierć|jednego|około|o)$/, WHOM = /^(ja|ty|on|ona|ono|my|wy|oni|one|pan|pani|państwo)$/;
+  const HALF = /^(pół|półtora|ćwierć|jednego|około|o)$/, WHO = /^(kto|co|nikt|nic|ktoś|coś|ktokolwiek|cokolwiek)$/, WHOM = /^(ja|ty|on|ona|ono|my|wy|oni|one|pan|pani|państwo)$/;
   // Places that seldom belong to the noun after them: w telewizji reklamy, na stole ciastka. But: w domu babci, w centrum miasta
   // Two words that do the work of one preposition: w ciągu dwóch tygodni, w kierunku drzwi. The genitive follows.
   const AS_ONE = /^(w (ciągu|czasie|trakcie|kierunku|stronę|celu|wyniku|imieniu|imię|sprawie|obliczu|przypadku|razie|obronie|obecności|miejsce|zakresie)|na (temat|rzecz|skutek|podstawie|widok|mocy|czele|skraju)|u (stóp|podstaw|boku|progu)|z (powodu|okazji)|ze strony|za pomocą|przy pomocy|pod (wpływem|koniec|względem))$/;
@@ -509,6 +529,51 @@
     return !!words[j] && words[j] !== verb && words.slice(j + 1, i + 3).some(y => y.readings.some(isTime)) && words.slice(words.indexOf(verb) + 1, j).some(y => y.readings[0].pos === 'adj' || !!y.had.gov);
   }
 
+  // The polite “your”: pani mąż, pana numer, państwa stolik. The word itself is a genitive, and the noun after it stands
+  // in a case of its own. But the lady may be the one who does it, or who gets it: Ma pani samochód? Jest pani lekarką?
+  // Powiem pani prawdę. And she may be called something: pani doktor.
+  const TITLES = /^(doktor|profesor|dyrektor|prezydent|prezes|minister|premier|magister|inżynier|redaktor|mecenas|sędzia|kierownik|komisarz|kapitan|generał|major|pułkownik|marszałek|poseł|posłanka|senator|ambasador|prokurator|ksiądz|jan|anna|maria|marek|ewa|adam|piotr)$/;
+  const MOVED_BY = /^((za)?interesować|czekać|(za)?boleć|swędzieć|(u)?cieszyć|(z)?martwić|(z)?dziwić|zaskoczyć|zaskakiwać|(z)?denerwować|obchodzić|(za)?niepokoić|(z)?nudzić|(z)?męczyć|dotyczyć)$/;
+  function yours(words, i, gov, object) {
+    const x = words[i], k = PL.norm(x.t), prev = i && !x.breaks ? words[i - 1] : null;
+    if (!/^(pan[ai]|państwa)$/.test(k) || (prev && PL.norm(prev.t) === 'proszę')) return false;
+    let j = i + 1;
+    while (words[j] && !words[j].breaks && words[j].readings.length && words[j].readings.every(r => r.pos === 'adj' || counts(r))) j++;
+    const N = words[j], nouns = N && !N.breaks ? N.readings.filter(r => r.pos === 'noun' && isCase(caseIn(r))) : [], can = c => nouns.some(r => caseIn(r) === c);
+    if (!nouns.length || N.readings.some(r => r.kind === 'little') || nouns.some(isTime) || /^\p{Lu}/u.test(N.t) || nouns.some(r => TITLES.test(r.word)) || /^(domu|prawa)$/.test(PL.norm(N.t))) return false;
+    if (/^zdaniem$/.test(PL.norm(N.t))) return true;
+    if (gov) return gov.cases.some(can);                                                                // do pani córki; but: dla pani kawa
+    const around = clauseAt(words, i), saying = y => (words.indexOf(y) < i ? finite(y.readings[0]) : y.readings.some(finite) && !y.readings.some(nominal));
+    if (N.readings.some(finite) && !around.some(y => y !== N && saying(y))) return false;             // Co pani myśli? Obywatele państwa płacą podatki.
+    if (k !== 'pani' && !object && around.some(y => !y.readings.some(nominal) && y.readings.some(r => MOVED_BY.test(r.word || '')))) return false;      // Czeka pana operacja. Interesują pana kwiaty?
+    if (k === 'państwa') return !can('GEN') || (j === i + 1 && !(prev && prev.noun));                   // and not the states: obywatele państwa
+    if (k === 'pana') return true;
+    if (prev && prev.readings.some(r => r.pos === 'adj' && /^f\.(NOM|GEN|DAT)$/.test(r.slot || r.key || ''))) return false;      // ta pani, starsza pani
+    if (prev && prev.noun && can('GEN')) return true;                                                 // temat pani wykładu
+    const V = around.find(saying), v = V && V.readings.find(finite), first = V && words.indexOf(V) < i, she = v && /^(pres|fut|cond|past)\.3sg(\.f)?$/.test(v.key || '');
+    if (!V) return true;
+    if (!first) return nouns.some(r => caseIn(r) === 'NOM' && !mismatch(v, r)) || (!she && !receiving(around));      // Pani dzieci lubią; but: Pani dzieci lubi?
+    if (she) return can('NOM') && !(can('ACC') && PL.takesObject(v.word || '')) && !(receiving(around) && !around.some(y => y !== x && caseIn(y.readings[0]) === 'DAT'));
+    return !receiving(around) || can('DAT');
+  }
+  const FOR_HER = /^(podobać|smakować|(prze|po)sł?(ać|yłać)|przepis(ać|ywać)|przekaz(ać|ywać)|zam(ówić|awiać)|nal(ać|ewać)|przygotować|podarować|sprzeda(ć|wać)|doręcz(yć|ać)|dostarcz(yć|ać)|wręcz(yć|ać)|zapakować|zrobić|zaparzyć|ugotować|upiec|gratulować)$/;
+  // Is there a verb in it that somebody gets something from? Proszę podać pani adres is said to the lady herself.
+  const receiving = around => !around.some(y => PL.norm(y.t) === 'proszę') && around.some(y => { const w = y.readings[0].word || ''; return isVerb(y.readings[0]) && (gives(w) || FOR_HER.test(w) || (PL.asksOf(w) || []).includes('DAT')); });
+
+  // Co pani poleca? Jaki film pani ogląda? Ile pani zarabia? It is the lady who is asked, and what stands before her is the
+  // object. But she may be the one it happens to: Co się pani podoba? Kto pani pomógł? Co pani jest? Coś pani podać?
+  function lady(words, i) {
+    const around = clauseAt(words, i), at = around.indexOf(words[i]), V = around.slice(at + 1).find(y => y.readings.some(finite));
+    if (!at) return '';
+    if (!V) return !around.some(y => finite(y.readings[0])) && around.slice(at + 1).some(y => y.readings.some(r => r.key === 'inf' && gives(r.word))) ? 'DAT' : '';
+    if (!asksFirst(around)) return '';
+    const v = V.readings.find(finite), w = v.word || '', before = around.slice(0, at).filter(y => y.readings.some(nominal) && !y.had.gov), can = c => before.some(y => y.readings.some(r => caseIn(r) === c));
+    const her = gives(w) || /^(podobać|smakować)$/.test(w) || (PL.asksOf(w) || []).includes('DAT') || (w === 'być' && PL.norm(around[0].t) === 'co');
+    if (!/\.3sg(\.f)?$/.test(v.key || '')) return her ? 'DAT' : '';
+    if (her && !gives(w) && (can('NOM') || around.slice(at + 1).some(y => y.readings.some(r => r.pos === 'noun' && caseIn(r) === 'NOM')))) return 'DAT';      // Jak pani smakuje zupa?
+    return before.every(y => !y.readings.some(r => caseIn(r) === 'NOM') || y.readings.some(r => caseIn(r) === 'ACC')) ? 'NOM' : her ? 'DAT' : '';
+  }
+
   function score(words) {
     markSoleVerbs(words);
     // What has been said so far in this clause: the last preposition with its cases (and the one the verb
@@ -519,7 +584,7 @@
       if (x.breaks) { gov = verb = who = null; name = ''; asks = []; be = none = negated = subject = alone = object = whom = given = false; }
       if (gov && hadItsWord(words, i, gov)) gov = null;
       if (gov && byItself(prev, x) && verb && !object && PL.takesObject(verb.readings[0].word || '') && x.readings.some(r => r.pos === 'noun' && caseIn(r) === (negated ? 'GEN' : 'ACC'))) gov = null;
-      const counted = y => MANY.test(PL.norm(y.t)) || isNumber(y.readings[0]) || /^(mln|mld|tys)$/.test(PL.norm(y.t));
+      const counted = y => MANY.test(PL.norm(y.t)) || isNumber(y.readings[0]) || /^(mln|mld|tys|tysi(ąc|ące|ęcy)|mili(on|ard)(y|ów)?)$/.test(PL.norm(y.t));
       const many = prev && counted(prev) ? prev : prev && !prev.breaks && BETWEEN.test(PL.norm(prev.t)) && words[i - 2] && MANY.test(PL.norm(words[i - 2].t)) && !x.readings.some(counts) ? words[i - 2] : null;      // Dużo tu słoni.
       const few = prev && isFew(prev.readings[0]) ? prev : null;
       // centrum miasta. But in: nie widzę w lodówce mleka, the milk is what I don't see
@@ -531,7 +596,7 @@
       const whose = N && !anew && prev.readings[0].kind === 'little' && POSSESSIVE.test(PL.norm(prev.t));
       const past = whose ? N : N && prev.readings[0].pos === 'adj' && prev.readings[0].word !== 'ten' && !isDoing(prev.readings[0]) && prev.readings.some(a => a.pos === 'adj' && (a.slot || a.key) === `${slotFor(N.readings[0])}.${caseIn(N.readings[0])}`)
         && !(genderOf(N.readings[0]) === 'm3' && caseIn(N.readings[0]) === 'ACC' && /ego$/.test(PL.norm(prev.t))) ? N : prev;      // w życiu kulturalnym społeczeństwa
-      const ofNoun = past && past.noun && !denied && caseIn(past.readings[0]) !== 'DAT';
+      const ofNoun = past && past.noun && !past.yours && !(/^(pan|pani)$/.test(past.readings[0].word || '') && !/^(domu|życia|śmierci)$/.test(k) && !x.readings.some(y => TITLES.test(y.word || ''))) && !denied && caseIn(past.readings[0]) !== 'DAT';
       const asOne = !!prev && !!words[i - 2] && AS_ONE.test(`${PL.norm(words[i - 2].t)} ${PL.norm(prev.t)}`);
       // czytam książkę znanego pisarza, numer mojego starszego brata: the verb has its object, so this is whose
       let owned = false;
@@ -544,6 +609,8 @@
       const byWhich = prev && !prev.breaks && takesCase(words, i - 1);
       const joined = prev && AND.test(PL.norm(prev.t)) && !(prev.breaks && (PL.norm(prev.t) === 'czy' || /\)/.test(prev.gap))) && words[i - 2] && nominal(words[i - 2].readings[0]) && words[i - 2].readings[0].pos !== 'adj' ? words[i - 2] : null;
       x.had = { gov, verb, name, asks, be, none, negated, many, ofNoun };
+      x.yours = yours(words, i, gov, object);
+      const her = k !== 'pani' || x.yours || gov ? '' : prev && PL.norm(prev.t) === 'proszę' ? 'GEN' : lady(words, i);
       x.readings.forEach(r => {
         const c = caseIn(r), cell = r.slot || r.key || '';
         let s = { prep: 3.6, little: gov ? 1.6 : 3.6, form: 2, family: 1.6, prefixed: 1.4, guess: 0 }[r.kind] + (r.weight || 0) * 0.4 - (r.rank || 0) / 6000;
@@ -558,6 +625,7 @@
         // na jego film: "him" would be niego there
         if (r.kind === 'little' && POSSESSIVE.test(k)) s += prev && prev.readings[0].kind === 'prep' ? 7 : nextUp && nextUp.readings.some(nominal) ? 3 : -3;
         if (nominal(r) && isCase(c)) {
+          if (x.yours && c === 'GEN') s += gov ? 20 : 6;
           s += PRIOR[c] - (/^vn\.pl/.test(r.key || '') ? 1.5 : cell.startsWith('pl') ? (WISHED.test(r.word || '') ? 2 : 0.15) : 0);      // Szczęścia nie da się kupić: there is only one of it
           if (gov) {
             s += gov.cases.includes(c) || (c === 'GEN' && gov.word === 'za' && ERA.test(r.word || '')) ? 4 : -3;
@@ -573,13 +641,16 @@
             if (second && /ACC|NOM/.test(c)) s += c === 'ACC' ? -1.5 : 1;
             else if (gives(name) ? c === 'DAT' && !given && receives(x, r, nextUp, prev) : asks.includes(c) && !(negated && c === 'ACC')) s += gives(name) ? 1.8 : 2.5;
             else if (none) s += { GEN: 2.2, NOM: -1, ACC: -2 }[c] || 0;
+            else if (!verb && !ofNoun && needed(words, i)) s += { GEN: 2.2, NOM: -1, ACC: -1 }[c] || 0;
             else if (be) s += ((allThat(words, i, verb) ? { NOM: -1, ACC: 1 } : { NOM: 1, ACC: -2.5, INS: 1 })[c] || 0) + (c === 'INS' && r.pos === 'noun' && twin(r, x) && (PL.LEX[r.word] || {}).g === 'm1' ? 0.3 : 0);
             else if (verb) s += c === 'NOM' ? (doer ? -0.6 : 0.2) : c === 'ACC' ? (negated ? -1 : wantsObject(asks) || (alone && !(doer && measured) && r.pos !== 'pron' && !howLong(r, nextUp)) ? -0.8 : 0.7) : c === 'GEN' ? (negated ? 1.3 : -0.9) : 0;
             else if (c === 'NOM' && !subject) s += 0.85;
             else if (c === 'GEN' && !prev) s -= 0.8;
             if (r.pos === 'adj' && cell === 'm.ACC' && /ego$/.test(k)) s -= 0.6;     // only before a living noun
             if (asOne && c === 'GEN' && !HIM.test(r.word || '')) s += 4;
-            if (ofNoun && c === 'GEN' && (past === prev || r.pos === 'noun') && !/^(ja|ty|my|wy)$/.test(r.word || '')) s += 1.6;      // ta myśl mnie przeraziła
+            // ta myśl mnie przeraziła. And nothing hangs on co and kto: Co pani poleca?
+            if (ofNoun && c === 'GEN' && (past === prev || r.pos === 'noun') && !/^(ja|ty|my|wy)$/.test(r.word || '') && !(r.pos === 'noun' && WHO.test(past.readings[0].word || ''))) s += 1.6;
+            if (her && r.word === 'pani' && c === her) s += 3.5;
             if (ofNoun && object && c === 'ACC' && r.pos === 'noun' && !howLong(r, nextUp) && caseIn(prev.readings[0]) === 'ACC' && x.readings.some(y => y.word === r.word && caseIn(y) === 'GEN')) s -= 1;      // zrozumieli humor autora
             if (owned && c === 'ACC') s -= 1.5;
             if (owned && c === 'GEN' && !ofNoun) s += 1.6;
@@ -652,6 +723,7 @@
         if (k === 'trzecie' && isVerb(r)) s -= 3;      // the third, hardly ever “you rub”
         if (r.word === 'zwyknąć' && !infinitiveAfter(words, i)) s -= 8;      // zwykły dzień; but: zwykł mawiać
         if (r.key === 'inf' && verb && MODAL.test(verb.readings[0].word || '')) s += 2;      // nie mogę odkryć
+        if (/^(przepraszam|dziękuję)$/.test(k)) s += (r.kind === 'little') === politeness(words, i) ? 2.5 : -2.5;
         if (k === 'proszę') s += (r.kind === 'little') === !(nextUp && (ASKED_FOR.test(PL.norm(nextUp.t)) || (/^(pana|panią|państwa)$/.test(PL.norm(nextUp.t)) && words[i + 2] && PL.norm(words[i + 2].t) === 'o'))) ? 3 : -3;      // please; but proszę o ciszę, proszę cię
         // powieść: a novel, unless there is a się somewhere to make it a success; powódź: a flood
         if ((/ się$/.test(r.word) || /^\(się\)/.test(r.m || '')) && isVerb(r) && x.readings.some(y => !isVerb(y)) && !clauseAt(words, i).some(y => PL.norm(y.t) === 'się')) s -= 6;
@@ -715,7 +787,7 @@
         gov = null;
         object = whom = false;
         subject = lookBack(words, i, name, none, negated);
-      } else if (nominal(best)) {
+      } else if (nominal(best) && !x.yours) {
         if (!gov && /ACC|GEN/.test(caseIn(best)) && best.pos !== 'adj' && (verb || !many)) object = object || caseIn(best);
         if (!gov && caseIn(best) === 'ACC' && WHOM.test(best.word || '') && !x.readings.some(r => caseIn(r) === 'NOM')) whom = true;
         // o dwa złote tańsze: the money, and the phrase is over. But: dwa złote pierścionki
@@ -723,13 +795,17 @@
         if (!passes(best) || coins) { gov = null; x.noun = !counts(best) && !SELF.test(best.word || ''); }
         if (caseIn(best) === 'NOM') { subject = best.word === 'ile' ? 'ile' : true; who = (best.pos === 'noun' && !joined) || /^(on|ona|ono|kto|ktoś|nikt)$/.test(best.word || '') ? best : null; }
         if (!gov && caseIn(best) === 'DAT' && best.pos !== 'adj') given = true;
-      } else if (best.fixed) { gov = null; x.noun = /^(brak)$/.test(best.fixed.of || ''); }                                                           // od razu przyjść, przy tym broń: the preposition has had its word
+        if (best.pos === 'adj' && !gov) askedBefore(words, i, best.word);
+      } else if (gov && prev && prev.readings[0].kind === 'prep' && /^(kiedy|wczoraj|przedwczoraj|dziś|dzisiaj|jutro|pojutrze|teraz|zawsze|dawna|niedawna|tam|tu|tutaj|gdzie|zewnątrz|wewnątrz|razie)$/.test(k) && !(nextUp && /^(wieczór|wieczora|rano|rana|południe|południa|popołudnie|popołudnia)$/.test(PL.norm(nextUp.t)))) gov = null;      // Od kiedy pana boli gardło?
+      else if (best.fixed) { gov = null; x.noun = /^(brak)$/.test(best.fixed.of || ''); }                                                           // od razu przyjść, przy tym broń: the preposition has had its word
       else if (OPENS.test(k)) whom = false;                                                       // zapytaj ich czy coś zjedzą
     });
     agree(words);
     subjects(words);
     objects(words);
     objectFirst(words);
+    withoutDoer(words);
+    thingsNotQualities(words);
     toHer(words);
     meantBefore(words);
     // dwie paczki: the number stands in the case of its noun
@@ -806,6 +882,34 @@
         rank(x);
         clause.filter(y => y.with === x).forEach(y => { const r = y.readings.find(z => z.word === y.readings[0].word && caseIn(z) === 'ACC' && (z.slot || z.key).split('.')[0] === slotFor(acc)); if (r) { r.score = y.readings[0].score + 1; rank(y); } });
       });
+    });
+  }
+
+  // Bilet można kupić w automacie. Klucz proszę zostawić w recepcji: nobody is named who does it, so what stands first is the object.
+  function withoutDoer(words) {
+    words.forEach((V, i) => {
+      if (V.readings[0].key !== 'inf' || !V.readings[0].word || !PL.takesObject(V.readings[0].word) || wantsObject(ASKS[V.readings[0].word] || []) || sieBy(words, i)) return;
+      const clause = clauseAt(words, i), at = clause.findIndex(y => /^(można|trzeba|warto|wolno|należy|proszę)$/.test(PL.norm(y.t)));
+      if (at < 1 || at > clause.indexOf(V) || clause.some((y, k) => finite(y.readings[0]) && k !== at && !(y.readings[0].word === 'być' && Math.abs(k - at) === 1))) return;      // można było, będzie można
+      if (clause.some(y => !y.had.gov && nominal(y.readings[0]) && caseIn(y.readings[0]) === 'ACC' && !howLong(y.readings[0]))) return;
+      const twinOf = y => y.readings.find(z => z.word === y.readings[0].word && caseIn(z) === 'ACC' && (z.slot || z.key).split('.')[0] === (y.readings[0].slot || y.readings[0].key).split('.')[0]);
+      const x = clause.slice(0, at).find(y => !y.had.gov && nominal(y.readings[0]) && (y.readings[0].pos === 'noun' || PL.norm(y.t) === 'to') && caseIn(y.readings[0]) === 'NOM' && !isTime(y.readings[0]) && twinOf(y));
+      if (!x) return;
+      const own = clause.filter(y => y.with === x);
+      [x, ...own].forEach(y => { const r = twinOf(y); if (r) { r.score = y.readings[0].score + 1; rank(y); } });
+    });
+  }
+
+  // Jego długi wynoszą tysiąc złotych: his debts, not “long”. An adjective alone cannot be what several do.
+  function thingsNotQualities(words) {
+    words.forEach((x, i) => {
+      const r = x.readings[0], up = next(words, i);
+      if (r.pos !== 'adj' || caseIn(r) !== 'NOM' || x.had.gov || x.with || !/^m\./.test(r.slot || r.key) || (up && up.readings.some(y => nominal(y) && caseIn(y) === 'NOM' && !/^(on|kto|co)$/.test(y.word || '')))) return;
+      if ([words[i - 1], words[i + 1], words[i + 2]].some(y => y && y.readings.some(z => z.pos === 'adj' && /^m\.NOM/.test(z.slot || z.key || '')))) return;      // francuski, włoski i hiszpański
+      const noun = x.readings.find(y => y.pos === 'noun' && y.kind === r.kind && y.key === 'pl.NOM'), clause = clauseAt(words, i);
+      if (!noun || clause.some(y => y !== x && y.readings[0].pos === 'adj' && /^m\.NOM/.test(y.readings[0].slot || y.readings[0].key || '')) || !clause.some(y => /^(pres|fut)\.3pl|^(past|cond)\.3pl\.p/.test(y.readings[0].key || '')) || clause.some(y => y !== x && !y.had.gov && nominal(y.readings[0]) && caseIn(y.readings[0]) === 'NOM' && /^(pl|p|v)/.test(y.readings[0].slot || y.readings[0].key || ''))) return;
+      noun.score = r.score + 1;
+      rank(x);
     });
   }
 
@@ -1083,7 +1187,7 @@
       const byIt = y => Object.assign(y, { asked: 'prep', after: PL.norm(x.t), eg: `after ${PL.norm(x.t)}` });
       for (let j = i + 1; j < words.length && j < i + 6 && !words[j].breaks; j++) {
         const n = words[j].readings[0], up = words[j + 1];
-        if (n.kind === 'little' && POSSESSIVE.test(PL.norm(words[j].t)) && up && !up.breaks && up.readings.some(nominal)) continue;      // w jego domu
+        if (((n.kind === 'little' && POSSESSIVE.test(PL.norm(words[j].t))) || words[j].yours) && up && !up.breaks && up.readings.some(nominal)) continue;      // w jego domu, za pana pomoc
         // na 5 osób, za 10 minut: the preposition asks the number, and the number the noun
         const c = isCounted(words[j]) && (!r.cases.GEN || r.word === 'za') ? 'ACC' : caseIn(n);
         if (r.word === 'około' && c !== 'GEN' && (counts(n) || ORDINAL.test(n.word || ''))) break;      // około jedną trzecią powierzchni
@@ -1196,6 +1300,16 @@
   }
 
   // O nie! O rany! O Boże!: oh. But: Chodzi o nie.
+  // Jaką kawę …? Z kim …?
+  const asksFirst = clause => clause.slice(0, clause[0].readings[0].kind === 'prep' ? 2 : 1).some(y => ASKING.test(y.readings[0].word || PL.norm(y.t)));
+
+  // Przepraszam, nie mam czasu: sorry. Bardzo dziękuję! But: Zawsze przepraszam. Dziękuję ci za pomoc.
+  const POLITELY = /^(bardzo|najmocniej|serdecznie|ślicznie|pięknie|uprzejmie|ogromnie|strasznie|ale|i|a|o|oj|no|również|też)$/;
+  function politeness(words, i) {
+    const around = clauseAt(words, i), at = around.indexOf(words[i]), next = around.slice(at + 1).filter(y => !POLITELY.test(PL.norm(y.t)))[0];
+    return around.slice(0, at).every(y => POLITELY.test(PL.norm(y.t))) && (!next || /^(czy|gdzie|kiedy|jak|która|którędy|ile|co|kto|nie|że)$/.test(PL.norm(next.t)));
+  }
+
   function exclaims(words) {
     words.forEach((x, i) => {
       const N = words[i + 1], after = words[i + 2];
@@ -1218,8 +1332,8 @@
       const end = words.findIndex((y, k) => k > i && y.starts), said = words.slice(i, end < 0 ? undefined : end);
       if (said.some(y => y.readings.length && y.readings.every(r => /^(pres|past|fut|cond|imp|inf)/.test(r.key || '')))) return;
       for (const y of said) {
-        const of = y.readings.filter(r => r.key === 'sg.GEN' && (WISHED.test(r.word) || CALLED.test(r.word)));
-        if (of.length) Object.assign(y, { readings: of, asked: WISHED.test(of[0].word) ? 'wish' : 'call', after: null, eg: '' });
+        const of = y.readings.filter(r => (r.key === 'sg.GEN' && (WISHED.test(r.word) || CALLED.test(r.word))) || (r.word === 'smaczny' && (r.slot || r.key) === 'n.GEN' && said.length === 1));
+        if (of.length) Object.assign(y, { readings: of, asked: CALLED.test(of[0].word) ? 'call' : 'wish', after: null, eg: '' });
         else if (!/^(i|oraz|dużo|wiele)$/.test(PL.norm(y.t))) return;
       }
     });
@@ -1429,7 +1543,7 @@
   }
 
   Object.assign(PL, {
-    analyze, readingParts: partsOf, LITTLE, PREP, isMotion: w => MOVES.test(w || ''),
+    analyze, readingParts: partsOf, LITTLE, PREP, TITLES, isMotion: w => MOVES.test(w || ''),
     // What kind of reading is it? For what else looks at texts (why.js, proof.js).
     is: { nominal, verb: isVerb, finite, passes, counts, number: isNumber, caseOf: caseIn, time: isTime, slotOf: slotFor },
     prepositions: map => Object.assign(PREP, map),

@@ -77,3 +77,9 @@ test('a translation chooses among the meanings of a word', () => {
   assert.equal(PL.glossIn('firm, company', 'Two companies went under.'), 'company');
   assert.equal(PL.glossIn('to put on; to assume', 'He did it.'), 'put on');
 });
+
+test('przepraszam is a small word, but the wrong person of it is still told', () => {
+  const d = compare('Przepraszamy, gdzie jest poczta?', 'Przepraszam, gdzie jest poczta?');
+  assert.equal(d.length, 1);
+  assert.equal(d[0].hint, 'Yours says ‘we’re doing it’. Here it is ‘I’m doing it’.');
+});

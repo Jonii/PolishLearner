@@ -113,7 +113,7 @@ PL.little({
   coraz: 'more and more', dobrze: 'well', źle: 'badly', lepiej: 'better', gorzej: 'worse', szybko: 'quickly', powoli: 'slowly', cicho: 'quietly',
   pewnie: 'probably, surely', chętnie: 'gladly', inaczej: 'differently', pół: 'half',
   // greetings and reactions
-  cześć: 'hi; bye', dzięki: 'thanks', proszę: 'please; here you are', przepraszam: 'sorry, excuse me', dobranoc: 'good night', hej: 'hey', ojej: 'oh dear',
+  cześć: 'hi; bye', dzięki: 'thanks', proszę: 'please; here you are', przepraszam: 'sorry, excuse me', dziękuję: 'thank you', dobranoc: 'good night', hej: 'hey', halo: 'hello? (on the phone); hey', ojej: 'oh dear',
   se: 'for oneself (very informal for sobie; many call it a mistake)', tyś: 'you (ty, with the ending of the verb: tyś był = ty byłeś)', myśmy: 'we (my, with the ending of the verb: myśmy byli = my byliśmy)', sir: 'sir (to an Englishman)',
   hehe: 'ha ha', haha: 'ha ha', cha: 'ha', oj: 'oh; ouch', ej: 'hey', oh: 'oh', ach: 'oh, ah',
   aj: 'ouch; oh no', au: 'ouch', ha: 'ha', hm: 'hm', ba: 'indeed, what is more', hurra: 'hooray', łał: 'wow', phi: 'pooh', tfu: 'ugh (the sound of spitting)',
@@ -239,6 +239,7 @@ PL.fixed({
   'w bród': 'in | plenty | in plenty',
   'z rana': 'from | morning | early in the morning | rano',
   'od rana': 'since | morning | since the morning | rano',
+  'od wczoraj rana': 'since | yesterday | morning | since yesterday morning | rano',
   'do rana': 'until | morning | until the morning | rano',
   'z samego rana': 'from | the very | morning | first thing in the morning | rano',
   'od samego rana': 'since | the very | morning | since early morning | rano',

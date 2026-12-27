@@ -103,20 +103,26 @@
         if (wrong.length < n) wrong = wrong.concat(pickDistinct(nearest(any, it.a, 8), n - wrong.length, answers.concat(wrong, [it.cue])));
       }
     } else if (it.type === 'lemma' && it.root) {
-      const pool = [];
-      PL.NESTS.forEach(ns => ns.members.forEach(x => { if (x.from && !/ /.test(x.from)) pool.push(x.from); }));
-      wrong = pickDistinct(pool.filter(w => w[0] === it.a[0]), n, answers.concat([it.word]));
-      if (wrong.length < n) wrong = wrong.concat(pickDistinct(pool, n - wrong.length, answers.concat(wrong, [it.word])));
+      // What miejski is built from: not miejsce, not miesiąc. The traps are the bases of other families that look most
+      // like the word. Not those of its own: podróż comes from droga, and podróżny from both.
+      const kin = new Set([it.word, ...answers]), pool = [];
+      const add = w => (PL.MEMBER[w] || []).forEach(m => {
+        const ns = PL.NEST[m.nest], more = ns.kind === 'pattern' ? [m.from] : ns.members.flatMap(x => [x.w, x.from]);
+        more.filter(x => x && !kin.has(x)).forEach(x => { kin.add(x); if (ns.kind === 'pattern') add(x); });
+      });
+      [it.word, it.a].forEach(add);
+      PL.NESTS.forEach(ns => ns.members.forEach(x => {
+        if (x.from && !kin.has(x.from) && !/ /.test(x.from) && !bound({ w: x.from }) && proper(x.from) === proper(it.a)) pool.push(x.from);
+      }));
+      wrong = pickDistinct(nearest(pool, it.word, 9), n, answers.concat([it.word]));
     } else if (it.type === 'lemma') {
-      const L = PL.LEX[it.a];
+      // the dictionary words that look most like the form: psem is neither poseł nor sen
+      const L = PL.LEX[it.a], also = new Set((PL.FORM_INDEX[PL.norm(it.word)] || []).map(r => r.lemma)), sie = / się$/.test(it.a);
       const pool = Object.values(PL.LEX)
-        .filter(x => x.pos === L.pos && !x.hidden && !x.extra && x.lemma !== L.lemma && x.lemma[0] === L.lemma[0])
-        .map(x => x.lemma);
-      wrong = pickDistinct(pool, n, answers.concat([it.word]));
-      if (wrong.length < n) {
-        const more = Object.values(PL.LEX).filter(x => x.pos === L.pos && !x.hidden && !x.extra).map(x => x.lemma);
-        wrong = wrong.concat(pickDistinct(more, n - wrong.length, answers.concat(wrong, [it.word])));
-      }
+        .filter(x => x.pos === L.pos && !x.hidden && !x.extra && x.lemma !== L.lemma && !also.has(x.lemma) && proper(x.lemma) === proper(L.lemma))
+        .filter(x => !sie || (!/ się$/.test(x.lemma) && PL.bySie(x.m).sie))
+        .map(x => PL.unnumbered(x.lemma) + (sie ? ' się' : ''));
+      wrong = pickDistinct(nearest(pool, it.word + (sie ? ' się' : ''), 9), n, answers.concat([it.word]));
     } else if (it.type === 'say') {
       wrong = pickDistinct(it.opts && it.opts.length ? it.opts : otherPhrases(it, it.tr).map(p => p.pl), n, answers);
     }

@@ -391,3 +391,35 @@ test('a preposition that has had its word lets the next one go', () => same([
 test('do not: an order, where nothing else is the verb', () => same([
   ['Nie płacz.', 'płacz=płakać imp.2sg'], ['Nie myśl o tym.', 'myśl=myśleć imp.2sg'], ['Płacz nic nie da.', 'Płacz=płacz NOM'], ['Nie śmiech, a płacz.', 'płacz=płacz NOM'], ['To nie ból, to strach.', 'ból=ból NOM'],
 ]));
+
+test('pani, pana, państwa: your before a noun, you beside a verb', () => {
+  const yours = text => read(text).filter(x => /^pa(ni|na|ństwa)$/i.test(x.t)).map(x => `${x.yours ? 'your' : 'you'} ${said(x).split(' ')[1]}`).join(', ');
+  [['Co pani mąż robi?', 'your GEN'], ['Pana samochód stoi za rogiem.', 'your GEN'], ['Gdzie są państwa bilety?', 'your GEN'], ['Czy to są pana klucze?', 'your GEN'],
+    ['Rozmawiałem z pani mężem.', 'your GEN'], ['Dziękuję za pana pomoc.', 'your GEN'], ['Potrzebuję pani podpisu.', 'your GEN'], ['Dzwoniłem do pani córki.', 'your GEN'],
+    ['Co pani poleca?', 'you NOM'], ['Jaki film pani ogląda?', 'you NOM'], ['Ile pani zarabia?', 'you NOM'], ['Czy ma pani samochód?', 'you NOM'],
+    ['Kto pani pomógł?', 'you DAT'], ['Coś pani podać?', 'you DAT'], ['Powiem pani prawdę.', 'you DAT'], ['Co pana niepokoi?', 'you ACC'], ['Zapraszam pana do środka.', 'you ACC'],
+    ['Od kiedy pana boli gardło?', 'you ACC'], ['Kupiłem dla pani kwiaty.', 'you GEN']].forEach(([text, want]) => assert.equal(yours(text), want, text));
+  same([['Rozmawiałem z pana żoną.', 'żoną=żona INS'], ['Czekam na państwa odpowiedź.', 'odpowiedź=odpowiedź ACC'], ['Kiedy pani mąż wraca?', 'mąż=mąż NOM']]);
+});
+
+test('trzeba without another verb takes its thing in the genitive', () => same([
+  ['Reszty nie trzeba.', 'Reszty=reszta GEN'], ['Trzeba nam pieniędzy.', 'pieniędzy=pieniądze GEN'], ['Trzeba posprzątać pokój.', 'pokój=pokój ACC'], ['Smacznego!', 'Smacznego=smaczny GEN'],
+]));
+
+test('zniszczony: ruined, a word of its own, unless something has just been done', () => same([
+  ['Jestem przeziębiona.', 'przeziębiona=przeziębiony NOM'], ['Mam zniszczone buty.', 'zniszczone=zniszczony ACC'], ['Dom został zniszczony przez pożar.', 'zniszczony=zniszczyć NOM'], ['Ona jest zainteresowana kupnem.', 'zainteresowana=zainteresowany NOM'],
+]));
+
+test('what an adjective asks for may stand before it', () => same([
+  ['Czy jest pan na coś uczulony?', 'coś=coś ACC'], ['Ona jest na mnie zła.', 'mnie=ja ACC'], ['Mamy w zespole dobrego negocjatora.', 'zespole=zespół LOC'],
+]));
+
+test('where nobody is named who does it, what stands first is the object', () => same([
+  ['Bilet można kupić w automacie.', 'Bilet=bilet ACC'], ['Klucz proszę zostawić w recepcji.', 'Klucz=klucz ACC'], ['Ten film warto obejrzeć.', 'Ten=ten ACC', 'film=film ACC'], ['Pokój można było wynająć.', 'Pokój=pokój ACC'],
+  ['Pies musi zostawić kość.', 'Pies=pies NOM'], ['To jest dobre zdanie i dlatego nie wolno go zmieniać.', 'To=ten NOM'],
+]));
+
+test('an adjective on its own cannot be what several do: debts, not “long”', () => same([
+  ['Jego długi wynoszą tysiąc złotych.', 'długi=dług NOM', 'złotych=złoty GEN'], ['Długi stół stoi w kuchni.', 'Długi=długi NOM'], ['Języki takie jak francuski, włoski i hiszpański pochodzą od łaciny.', 'włoski=włoski NOM'],
+  ['Mam tysiąc pytań.', 'pytań=pytanie GEN'],
+]));

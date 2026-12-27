@@ -199,7 +199,7 @@ have Claude look at a text that matters.
 `tools/dictionary/words.tsv` says which words there are, what they mean, what they are
 built from and, where the automatic cut fails, how they come apart. `build.py` fetches all
 their forms from Morfeusz 2 (SGJP), finds the patterns they share, and writes
-`public/data/dictionary.js`: one short line a word, 975 KB (365 KB on the wire) for some 350,000
+`public/data/dictionary.js`: one short line a word, 981 KB (367 KB on the wire) for some 350,000
 different forms, the families' words included. A word joins the lexicon only when a text or a
 link asks for it.
 

@@ -68,7 +68,7 @@
   const WATER = /^(morze|ocean|jezioro|rzeka|staw|woda|brzeg|bałtyk|wisła|odra|zalew|strumień)$/;
   const BUILDING = /^(dom|szkoła|kino|sklep|teatr|kościół|blok|hotel|dworzec|szpital|drzwi|brama|okno|budynek|sąd|urząd|muzeum|restauracja)$/;
   const LASTS = /^(sekunda|minuta|godzina|kwadrans|doba|dzień|tydzień|miesiąc|rok|chwila|moment|wiek|stulecie|dekada)$/;
-  const TITLE = /^(doktor|profesor|dyrektor|prezydent|prezes|minister|premier|magister|inżynier|redaktor|mecenas|sędzia|kierownik|komisarz|kapitan|generał|major|pułkownik|marszałek|poseł|posłanka|senator|ambasador|prokurator|ksiądz|jan|anna|maria|marek|ewa|adam|piotr)$/;
+  const TITLE = PL.TITLES;
   const YOU = { pan: 'you (to a man)', pani: 'you (to a woman)', państwo: 'you (to several people)' }, MR = { pan: 'Mr', pani: 'Mrs, Ms', państwo: 'Mr and Mrs' };
 
   // The passive: został wybrany, jest pisana
@@ -95,12 +95,14 @@
       c.r.whole = true;
       return 'one is allowed';
     },
+    trzeba: c => (!c.clause.some(isInf) && c.clause.some(y => y !== c.x && inCase(y, 'GEN') && !y.had.gov) ? 'one needs, is needed' : ''),      // Reszty nie trzeba
     tak: c => (c.next ? 'so' : c.prev && !is(c.prev, /^(że|chyba|pewnie|raczej|może|i|albo|czy)$/) ? 'like this' : 'yes'),
     nie: c => (!c.prev && !c.next ? 'no' : ''),
     czy(c) {
       if (c.first || (c.prev && c.words[c.i - 1].anew && is(c.prev, /^(a|i|ale|no|więc|ej|hej)$/))) return 'yes or no?';
       if (c.prev) return 'or';
       const V = [...c.earlier].reverse().find(y => isVerb(best(y)));      // Żartujesz, czy mówisz na serio? but: Wiesz, czy przyjdzie?
+      if (c.x.mark === '?' && c.earlier.length && c.earlier.every(y => /^(hej|ej|halo|no|cześć|przepraszam|proszę|słuchaj|słuchajcie)$/.test(t(y)))) return 'yes or no?';      // Hej, czy wszystko w porządku?
       if (c.x.mark === '?' && !V && verbIn(c.after)) return 'yes or no?';      // Mario, czy masz czas?
       return c.x.mark === '?' && !(V && (KNOWS.test(lemma(V)) || /^(powiedzieć|mówić|sprawdzić)$/.test(lemma(V)))) ? 'or' : has(c.earlier, /^czy$/) && !verbIn(c.after) ? 'or' : 'whether';
     },
@@ -209,28 +211,22 @@
     },
     temu: c => (best(c.x).word === 'ten' && c.prev && (isTime(best(c.prev)) || is(c.prev, /^(dawno|niedawno|lat|lata|czas|chwilę|wieki)$/)) ? 'ago' : ''),
     // co roku, co drugi dzień, co 5 minut: every
-    co: c => (has(c.before, /^(sam|sama|samo|same|sami|samą|samego|samej|samym|samych|tyle)$/) && !verbIn(c.after) ? 'as' : c.next && ((isTime(best(c.next)) && !is(c.next, /^czas/)) || ((c.next.digits || /^(drugi|druga|drugą|trzeci|kilka|parę|jakiś|dwa|dwie|trzy)$/.test(t(c.next))) && c.after.slice(0, 3).some(y => isTime(best(y))))) ? 'every' : ''),
+    // co piąty uczeń
+    co: c => (c.next && /^(drug[ia]|trzeci[a]?|(czwart|piąt|szóst|siódm|ósm|dziewiąt|dziesiąt|setn|tysięczn)[ya])$/.test(t(c.next)) && c.words[c.i + 2] && !c.words[c.i + 2].breaks && best(c.words[c.i + 2]).pos === 'noun' && /^sg/.test(best(c.words[c.i + 2]).key || '') ? 'every' : has(c.before, /^(sam|sama|samo|same|sami|samą|samego|samej|samym|samych|tyle)$/) && !verbIn(c.after) ? 'as' : c.next && ((isTime(best(c.next)) && !is(c.next, /^czas/)) || ((c.next.digits || counts(best(c.next)) || /^(drugi|druga|drugą|drugie|trzeci|trzecia|trzecią|czwarty|piąty|dziesiąty|kilka|kilkanaście|parę|jakiś|dwa|dwie|trzy|cztery)$/.test(t(c.next))) && c.after.slice(0, 3).some(y => isTime(best(y)) || /^(metr|kilometr|centymetr|krok|strona|linijka|stopień)$/.test(lemma(y))))) ? 'every' : ''),
   };
 
   /* ── Words with forms: the meaning of the word itself ── */
 
   function polite(c) {
     const w = c.r.word, next = c.next, num = (c.r.key || '').slice(0, 2), C = caseOf(c.r);
-    // państwa najnowszy katalog: polite, and not the states; oba państwa: the two states
-    if (w === 'państwo' && C !== 'GEN' && owns(c, w)) {
-      const gen = c.x.readings.find(r => r.word === w && caseOf(r) === 'GEN');
-      c.x.readings.splice(c.x.readings.indexOf(gen), 1);
-      c.x.readings.unshift(Object.assign(gen, { m: 'your' }));
-      return '';
-    }
+    if (c.x.yours && C === 'GEN') return 'your';
     if (num === 'pl') return '';
     // pan Kowalski, pani Nowak; not: Czy przeczyta pan Tomowi bajkę?
     const goes = y => best(y).kind === 'guess' || y.readings.some(r => nominal(r) && (caseOf(r) === C || (w === 'pani' && caseOf(r) === 'NOM')));
-    if (next && ((/^\p{Lu}/u.test(next.t) && !is(next, /^b[oó]g/) && goes(next)) || TITLE.test(lemma(next)))) return MR[w];
+    if (next && ((/^\p{Lu}/u.test(next.t) && !is(next, /^b[oó]g/) && goes(next)) || next.readings.some(r => TITLE.test(r.word || '')))) return MR[w];
     if (C === 'VOC') return w === 'pani' ? 'madam' : !c.x.starts && /^P/.test(c.x.t) && !c.prev ? 'Lord' : 'sir';           // Daj pokój, Panie.
     if (is(c.prev, /^(szanown|drog|mił|łaskaw)/)) return w === 'pan' ? 'sir' : w === 'pani' ? 'madam' : 'ladies and gentlemen';
     if (w === 'pan' && is(c.prev, /^swoj/)) return 'master';                                                               // Pies znał swojego pana.
-    if (owns(c, w)) return 'your';
     if (is(c.prev, /^proszę$/) && /GEN|ACC/.test(C) && !is(next, /^o$/)) return w === 'pan' ? 'sir' : w === 'pani' ? 'madam' : 'ladies and gentlemen';
     if (w === 'państwo' && t(c.x) === 'państwa' && C === 'ACC') return YOU[w];                                             // zapraszam państwa
     if (w === 'państwo') return C === 'NOM' && (c.clause.some(y => /3pl/.test(best(y).key || '')) || (c.first && c.x.mark === '?' && !verbIn(c.clause))) ? YOU[w] : '';      // Państwo do kogo?
@@ -239,13 +235,15 @@
     return next && is(next, /^(młody|domu|młoda)$/) ? '' : YOU[w];
   }
 
-  // pana żona, w państwa domu, państwa najnowszy katalog: whose. The noun after it stands in a case of its own.
-  function owns(c, w) {
-    if (t(c.x) !== { pan: 'pana', pani: 'pani', państwo: 'państwa' }[w] || is(c.prev, /^proszę$/)) return false;
-    const N = c.after.find(y => !isAdj(y)), V = verbIn(c.clause), k = c.after.indexOf(N);
-    if (!N || best(N).pos !== 'noun' || isTime(best(N)) || (N.had.gov && !c.x.had.gov) || /^\p{Lu}/u.test(N.t) || is(N, /^(domu|prawa)$/)) return false;
-    if (w === 'pani' && inCase(N, 'ACC') && !N.had.gov) return !(V && /3sg/.test(best(V).key || '')) && !c.clause.some(y => (y.had.asks || []).includes('DAT'));      // Co pani książkę czyta?
-    return w === 'państwo' ? !inCase(N, 'GEN') || (!k && !(c.prev && c.prev.noun)) : !k || !inCase(N, caseOf(c.r));
+  const SUMS = /^(czynsz|cena|koszt|kwota|suma|opłata|dług|kara|grzywna|zysk|strata|podatek|dochód|pensja|płaca|zarobek|wynagrodzenie|rachunek|temperatura|odległość|długość|szerokość|wysokość|głębokość|powierzchnia|waga|masa|prędkość|liczba|ilość|średnia|różnica|wiek|pojemność|napięcie|wartość|populacja|ludność|inflacja|procent|wynik|frekwencja|bezrobocie|zapas|zadłużenie|budżet|rata)$/;
+  const isSum = y => y.digits || counts(best(y)) || /^(tysiąc|milion|miliard|zero|połowa|tyle|ile|kilka|kilkaset|kilkanaście)$/.test(lemma(y)) || /^(tyle|ile)$/.test(t(y));
+  const amounts = c => (c.clause.some(isSum) && (c.clause.some(y => SUMS.test(lemma(y)) && inCase(y, 'NOM')) || c.after.some(y => (isSum(y) && c.clause.some(z => MONEY.test(lemma(z)) || /^(stopień|procent|metr|kilometr|centymetr|litr|kilogram|gram|tona|hektar)$/.test(lemma(z)))))) ? 'come to, amount to' : '');
+  const HOW_WELL = /^(dobrze|źle|świetnie|nieźle|fatalnie|pięknie|ładnie|słabo|kiepsko|doskonale|fajnie|super|okropnie|najlepiej|lepiej|gorzej|cudownie|wspaniale|zgrabnie|marnie|pysznie)$/;
+  const RESULTS = /^(zdjęcie|fotografia|ciasto|tort|obiad|zupa|sernik|chleb|danie|potrawa|rysunek|obraz|film|egzamin|impreza|przedstawienie|sos|ciastko|pierogi|pieróg|kolacja|tekst|wypracowanie|żart|plan|projekt|ten|wszystko|nic|coś|co)$/;
+  function turnsOut(c) {
+    const to = c.clause.some(y => y !== c.x && !y.had.gov && inCase(y, 'DAT') && !/^siebie$/.test(lemma(y))), well = c.clause.some((y, k) => HOW_WELL.test(t(y)) && !(c.clause[k + 1] && best(c.clause[k + 1]).pos === 'adj')), subject = c.clause.find(y => y !== c.x && !y.had.gov && inCase(y, 'NOM') && (best(y).pos !== 'adj' || is(y, /^(to|wszystko)$/)));
+    if (!/^(past|pres|fut|cond)\.3|^(inf)$/.test(best(c.x).key || '') || c.x.sie || c.clause.some(y => best(y).kind === 'prep' && !/^(w|na|po|przez)$/.test(t(y))) || has(c.clause, /^(naprzeciw|naprzeciwko|spotkanie|mąż)$/)) return '';
+    return subject && RESULTS.test(lemma(subject)) && (well || (to && !c.after.some(y => best(y).kind === 'prep'))) ? 'turn out (well, badly), work' : '';
   }
 
   const WORDS = {
@@ -256,7 +254,7 @@
       return near.some(y => inCase(y, 'INS') && y.asked === 'verb') ? 'become' : 'stay';
     },
     // mam przyjść o ósmej: I am to come
-    mieć: c => (c.after.some(isInf) && !/^cond/.test(c.r.key || '') && !c.clause.some(y => y !== c.x && (/^(co|gdzie|kiedy|jak|kogo|czego|komu|czym|kim)$/.test(t(y)) || (best(y).pos === 'noun' && /ACC|GEN/.test(caseOf(best(y))) && c.words.indexOf(y) < c.words.indexOf(c.after.find(isInf))))) ? 'be supposed to' : ''),
+    mieć: c => (c.after.some(isInf) && !/^cond/.test(c.r.key || '') && !c.clause.some(y => y !== c.x && ((/^(co|gdzie|kiedy|jak|kogo|czego|komu|czym|kim)$/.test(t(y)) && !(c.before.includes(y) && y === c.clause[0])) || (best(y).pos === 'noun' && /ACC|GEN/.test(caseOf(best(y))) && c.words.indexOf(y) < c.words.indexOf(c.after.find(isInf))))) ? 'be supposed to' : ''),
     // wszyscy wiemy, wszystkie jego późne obrazy: all; wszyscy wiedzą: everyone
     wszyscy(c) {
       const near = [c.prev, ...c.after.slice(0, 4)].some(y => y && /noun|pron|adj/.test(best(y).pos || '') && caseOf(best(y)) === caseOf(c.r) && (y === c.prev || y === c.next || !verbIn(c.after.slice(0, c.after.indexOf(y)))));
@@ -277,6 +275,17 @@
     winny: c => (c.clause.some(y => y !== c.x && !y.had.gov && (/^(co|ile|nic|coś|wiele|tyle|komu|nikomu|komuś|mi|ci|mu|jej|im|nam|wam)$/.test(t(y)) || inCase(y, 'DAT') || MONEY.test(lemma(y)) || MONEY.test(t(y)))) ? 'owing' : c.x.with ? 'guilty' : 'at fault'),
   };
   WORDS.zostawać = WORDS.zostać;
+  // Czy to miejsce jest wolne? Jestem wolny: free. But a slow step, a slow connection
+  const SLOW = /^(krok|tempo|ruch|taniec|proces|gra|jazda|muzyka|melodia|rytm|bieg|internet|komputer|serwer|łącze|połączenie|pociąg|autobus|samochód|żółw|ślimak|kierowca|piosenka|walc|utwór|film|czytelnik|uczeń|rozwój|wzrost|postęp|oddech|procesor|ogień|reakcja|piłka|mowa|pas|obrót|spadek|transport|poczta|obsługa|kelner|metoda|spacer|marsz)$/;
+  Object.assign(WORDS, {
+    wolny: c => (/^(comp|sup)/.test(best(c.x).key || '') || c.clause.some(y => y !== c.x && is(y, /^(bardzo|zbyt|za|dość|taki|taka|takie|strasznie|okropnie|coraz)$/) && y === c.prev) || (c.x.with ? SLOW.test(lemma(c.x.with)) : c.clause.some(y => SLOW.test(lemma(y)) && inCase(y, 'NOM'))) ? 'slow' : 'free'),
+    // dziesięć złotych, 5 złotych; but: dwa złote pierścionki
+    złoty: c => (c.prev && !c.x.with && (c.prev.digits || counts(best(c.prev))) ? 'zloty (the currency)' : ''),
+    // Ile kosztuje bilet? But: kosztował zupy
+    kosztować: c => (c.clause.some(y => y !== c.x && (is(y, /^(ile|tyle|dużo|mało|wiele|drogo|tanio|słono|więcej|mniej|coś|nic|niewiele|sporo|fortunę|majątek|mnie|cię|nas|go|ją|ich)$/) || y.digits || counts(best(y)) || MONEY.test(lemma(y)))) || !/^(pres|past|fut)\.([12]|3sg\.[mf]$|3pl\.v)|^imp/.test(best(c.x).key || '') || !c.clause.some(y => y.had.verb === c.x && !y.had.gov && /ACC|GEN/.test(caseOf(best(y)))) ? 'cost' : 'taste, to try'),
+    godzina: c => (has(c.before, /^któr(a|ej|ą)$/) ? 'time (of day), hour' : ''),
+    który: c => (c.prev && best(c.prev).kind === 'prep' && whatTime(c.x, around(c.words, c.i - 1)) ? 'what time, which hour' : ''),
+  });
   Object.assign(WORDS, {
     // Dał mu spać: let; daj mi książkę: give
     dać: c => (c.after.some(isInf) && c.clause.some(y => inCase(y, 'DAT')) && !c.clause.some(y => inCase(y, 'ACC') && !y.had.gov && c.words.indexOf(y) < c.words.indexOf(c.after.find(isInf))) && !has(c.after, /^znać$/) ? 'let' : ''),
@@ -295,6 +304,18 @@
   const somebody = y => PL.isPerson(y) || /^(ja|ty|on|ona|my|wy|oni|one|kto|ktoś|nikt|siebie)$/.test(lemma(y));
   const among = (c, set) => c.clause.some(y => y !== c.x && set.test(lemma(y)));
   Object.assign(WORDS, {
+    // Chodź tu! Chodźmy do kina. But: Nie chodź tam sama
+    chodzić(c) {
+      const key = best(c.x).key || '';
+      return c.x.sie || is(c.prev, /^nie$/) || has(c.clause, /^(codziennie|zawsze|często|częściej|nigdy|regularnie|do szkoły)$/) ? '' : /^imp\.2/.test(key) ? 'come (on), come (here)' : key === 'imp.1pl' ? 'let’s go' : '';
+    },
+    // Czynsz wynosi dwa tysiące złotych. But: wynosi dwa krzesła do ogrodu
+    wynosić: amounts, wynieść: amounts,
+    // Ciasto mi nie wyszło. Zdjęcia wyszły świetnie
+    wyjść: turnsOut, wychodzić: turnsOut,
+    // Pogoda nam dopisała. Szczęście mu nie dopisało
+    dopisać: c => (c.clause.some(y => inCase(y, 'NOM') && /^(pogoda|szczęście|zdrowie|humor|apetyt|frekwencja|publiczność|aura)$/.test(lemma(y))) ? 'be good, be on somebody’s side (weather, luck)' : ''),
+    dopisywać: c => (c.clause.some(y => inCase(y, 'NOM') && /^(pogoda|szczęście|zdrowie|humor|apetyt|frekwencja|publiczność|aura)$/.test(lemma(y))) ? 'be good, be on somebody’s side (weather, luck)' : ''),
     zamek: c => (t(c.x) === 'zamka' || among(c, LOCK) ? '' : 'castle'),
     podkreślić: c => (among(c, WRITTEN) ? '' : 'emphasise'),
     dokonać: c => (among(c, CRIME) ? 'commit' : among(c, MADE) ? 'make' : c.clause.some(y => y !== c.x && !y.had.gov && best(y).pos === 'noun' && inCase(y, 'GEN') && !/^(cud|rzecz|dzieło|czyn|wyczyn|życie|żywot|to|co)$/.test(lemma(y))) ? 'carry out' : ''),
@@ -411,7 +432,7 @@
   const LOOKS_AT = /^((po|s)?patrz(eć|yć)|spo(jrzeć|glądać)|gapić|wpatr(zyć|ywać)|zapatrz(yć|ony)|wpatrzony)$/, AIMS = /^((wy)?celować|(wy)?mierzyć|(rzuc|(wy)?strzel)(ić|ać)|cis(nąć|kać))$/;
   const STRIKES = /^((u|pod)?gryźć|uderz(yć|ać)|(wal|palm|kop|klep|dźg|stuk|szturch|szczyp|pal|trzas)nąć|(po)?całować|z?ranić|(po|o)parzyć|postrzelić|trafi(ć|ać)|drapać|łaskotać|(za)?pukać|bić|kopać|ukłuć|użądlić|skaleczyć|dostać|oberwać|chwycić)$/;
   // woda do picia, but: nalał wody do wanny. Klucz do domu, but: włożył klucz do zamka
-  const HOLDERS = /^(woda|papier|pole|ręcznik|olej|stół|sala|worek|torba|taśma|kubek|garnek|wózek|kosz|pudełko|miejsce|dom|pokój|mieszkanie|książka|tekst|lista|praca)$/;
+  const HOLDERS = /^(coś|nic|co|cokolwiek|woda|papier|pole|ręcznik|olej|stół|sala|worek|torba|taśma|kubek|garnek|wózek|kosz|pudełko|miejsce|dom|pokój|mieszkanie|książka|tekst|lista|praca)$/;
   const INTO = /^((w|do|za|przy|prze|na|pod|od|u|wy|s)?(łożyć|kładać|sadz(ić|ać)|su(nąć|wać)|l(ać|ewać)|n(ieść|osić)|rzuc(ić|ać)|pch(nąć|ać)|tyk(ać)|tknąć|puścić|puszczać|brać|staw(ić|iać)|wieźć|wozić|pakować|dać|dawać|mieścić|chować|sypać|mierzyć)|dać|dawać|dodać|dodawać|oddać|kołować|obrócić|obracać|schować)$/;
   // wino robi się z winogron, zrobił ze mnie wariata. But: zadanie z angielskiego, zrobił to z własnej woli
   const NOT_MADE = /^(okazja|wola|siła|nienawiść|miłość|lista|strona|pobudka|powód|matematyka|fizyka|chemia|biologia|historia|geografia|literatura|\p{L}+(ski|cki)|praca|zagranica|dzień|rok|rana|pewność|szkoła|dom|góra|początek|ciekawość|nuda|nudy|przyjemność|konieczność|zasada|reguła|supermarket|sklep|miasto)$/u;
@@ -439,6 +460,7 @@
     // o rok starszy, wzrosnąć o połowę, spóźnić się o 10 minut: by how much
     o(c, n, k) {
       const w = lemma(n);
+      if (whatTime(n, c)) return 'at';
       if (k === 'LOC') return clock(c) || isTime(best(n)) ? '' : c.prev && best(c.prev).pos === 'noun' && !SPEAKS_OF.test(lemma(c.prev)) ? (/^(imię|nazwa|nazwisko)$/.test(w) ? 'by' : FEATURES.test(w) ? 'with' : 'about') : 'about';
       if (k !== 'ACC' || clock(c)) return '';
       if (c.before.slice(-2).some(more) || c.after.slice(1, 4).some(more) || grows(c) || LASTS.test(w) || w === 'włos' || n.digits) return 'by';
@@ -459,6 +481,7 @@
       if (k === 'LOC') return ON_IS_AT.test(w) ? 'at' : ON_IS_IN.test(w) ? 'in' : 'on';
       if (n.digits && digit(c.x)) return DISTANCE.test(w) ? 'by' : 'out of';                                                // 3 na 4 metry; 9 na 10 lekarzy
       if (n.digits && DISTANCE.test(w)) return 'over';                                                                       // bieg na 100 metrów
+      if (c.clause.some(y => y.sie && /^dosta(wa)?ć$/.test(lemma(y)))) return 'to';
       const goes = verbs.some(v => PL.isMotion(v)) || c.clause.some(y => y.sie && /^uda(wa)?ć$/.test(lemma(y)) && WORDS.udać(around(c.words, c.words.indexOf(y)))), p = c.prev;      // będziesz mógł przyjść; udać się na północ
       if (LASTS.test(w) && p && (/^razy?$/.test(t(p)) || (inCase(p, 'GEN') && !p.had.gov && best(p).pos === 'noun'))) return 'per';      // dwa razy na dzień
       if (verbs.some(v => CHANGES.test(v) || (LAYS.test(v) && PARTS.test(w)))) return 'into';                                                                   // zmienić na, pokroić na
@@ -506,12 +529,29 @@
 
   // These look at the noun even where the verb or a word of time has spoken: iść po linii; dwa dolary za godzinę; wziąć
   // kogoś za Amerykankę, but za rękę.
+  // O której się spotkamy? Do której jest otwarte? What time, unless a noun goes with it: do której szkoły; dziewczyna, o której mówisz
+  function whatTime(n, c) {
+    if (t(n) !== 'której' || !c) return false;
+    const N = c.words[c.words.indexOf(n) + 1];
+    if (N && best(N).key === 'inf') return false;      // Mam dwie książki. Od której zacząć?
+    const P = c.x.breaks || !c.prev ? c.words[c.i - 1] : c.prev;
+    return !(N && !N.breaks && N.readings.some(r => nominal(r) && /^(sg|f)\.(GEN|DAT|LOC)$/.test(r.slot || r.key || '') && (PL.LEX[r.word] || {}).g === 'f'))
+      && (!!c.x.starts || !P || !P.readings.some(r => r.pos === 'noun' && /^sg/.test(r.key || r.slot || '') && (PL.LEX[r.word] || {}).g === 'f'));
+  }
+  // trzecia, dwunasta: an hour, if no noun goes with it
+  const HOURS = /^(pierwszy|drugi|trzeci|czwarty|piąty|szósty|siódmy|ósmy|dziewiąty|dziesiąty|jedenasty|dwunasty|trzynasty|czternasty|piętnasty|szesnasty|siedemnasty|osiemnasty|dziewiętnasty|dwudziesty|północ|południe)$/;
+  const hour = (y, cell) => !y.with && y.readings.some(r => HOURS.test(r.word || '') && ((r.slot || r.key || '') === cell || r.pos === 'noun'));
+
   const RATHER = {
     od: (c, n) => (/^(moment|chwila)$/.test(lemma(n)) && c.words[c.words.indexOf(n) + 1] && inCase(c.words[c.words.indexOf(n) + 1], 'GEN') ? 'from' : ''),      // od momentu narodzin
-    po: (c, n, k) => (k !== 'LOC' ? '' : ALONG.test(lemma(n)) ? 'along' : SURFACE.test(lemma(n)) ? 'over' : ''),
+    po: (c, n, k) => (k !== 'LOC' ? '' : ALONG.test(lemma(n)) ? 'along' : SURFACE.test(lemma(n)) ? 'over'
+      : hour(n, 'f.LOC') && c.prev && (c.prev.digits || is(c.prev, /^(kwadrans|minut[ay]?)$/) || PL.is.number(best(c.prev))) ? 'past' : ''),      // dziesięć po drugiej
     za(c, n, k) {
+      if (k === 'ACC' && c.clause.some(y => /^kciuk$/.test(lemma(y)))) return 'for';      // Trzymam za ciebie kciuki
       if (k === 'INS') return /^(okazan|potwierdzen|pokwitowan|zgod|zezwolen|pozwolen|wynagrodzen)/.test(t(n)) ? 'on, with' : '';      // wstęp za okazaniem biletu, za zgodą lekarza
       if (k !== 'ACC') return '';
+      if ((is(n, /^kwadrans$/) || n.digits || PL.is.number(best(n))) && [c.words[c.words.indexOf(n) + 1], c.words[c.words.indexOf(n) + 2]].some(y => y && !y.breaks && hour(y, 'f.NOM'))) return 'to (the hour)';      // za pięć dwunasta
+      if ((/^vn/.test(best(n).key || '') && !c.clause.some(y => /^(uważać|uznać|uznawać|wziąć|brać|uchodzić|mieć|poczytywać)$/.test(lemma(y)))) || (c.prev && /^(mandat|grzywna|kara|nagroda|rachunek|opłata)$/.test(lemma(c.prev)) && !isTime(best(n)))) return 'for';      // mandat za parkowanie
       if (isTime(best(n)) && c.before.some(y => MONEY.test(lemma(y)) || MONEY.test(t(y)))) return 'per';
       if (BEHIND.test(lemma(n)) && c.clause.some(y => isVerb(best(y)) && (PL.isMotion(lemma(y)) || PUTS.test(lemma(y))))) return '(to) behind';
       return c.clause.some(y => /^(brać|wziąć)$/.test(lemma(y))) && !BODY.test(lemma(n)) && !isTime(best(n)) ? 'for' : '';
@@ -544,7 +584,16 @@
   const LEADS = /^(nie|bardzo|tak|jak|jakże|za|zbyt|trochę|dość|dosyć|całkiem|naprawdę|i|a|ale|to|że|bo|czy|więc|też|już|zawsze|wcale|niezbyt|tu|tutaj|tam|dziś|dzisiaj|mi|ci|mu|jej|nam|wam|im)$/;
   const ABOUT_THE_REST = new RegExp(`^(${'usual current recent late probab possib real actual practical virtual especial particular exceptional unusual extreme absolute complete total entire full part considerab additional exact precise necessar thorough previous final eventual immediate direct public joint regular free quick slow strong fresh relative general main constant temporar apparent obvious certain supposed equal definite unfortunate fortunate sincere personal official formal theoretical simp frequent proper correct common original similar gradual sudden short brief poor independent'.split(' ').join('|')})(l?ly|ily|y)$`);
   const howOrMuch = y => !!y && (!!PL.adjectiveOf(t(y)) || more(y) || is(y, /^(gorąco|niedobrze|dużo|mało|sporo|pełno|ciemno|duszno)$/));
-  function itIs(c, w) {
+  // Jest zimno i pada deszcz: two statements, each with a verb of its own
+  function ownPart(c) {
+    let from = c.clause.indexOf(c.x), to = from + 1;
+    while (from > 0 && !is(c.clause[from - 1], /^(i|a|ale|lub|albo|oraz)$/)) from--;
+    while (to < c.clause.length && !is(c.clause[to], /^(i|a|ale|lub|albo|oraz)$/)) to++;
+    const part = c.clause.slice(from, to), k = part.indexOf(c.x);
+    return part.length < c.clause.length && verbIn(part) ? { ...c, clause: part, before: part.slice(0, k), after: part.slice(k + 1) } : c;
+  }
+  function itIs(all, w) {
+    const c = ownPart(all);
     const said = c.r.m || PL.LITTLE[w] || '', made = PL.adjectiveOf(w);
     const own = (/\((?:it’s|it is)\) [^;]+/.exec(said) || [''])[0].replace('it is', 'it’s'), first = said.split(/[,;(]/)[0].trim();
     if (!made || !(own || /ly$|^in an? .* way$/.test(first)) || ABOUT_THE_REST.test(first) || c.clause.some(y => MAY.test(t(y)))) return '';
@@ -666,6 +715,9 @@
       const link = /^(żeby|aby)(m|ś|śmy|ście)$/.exec(w);
       if (link) { r.link = SMALL[link[1]](c); return; }
       if (/^(na)$/.test(t(c.prev)) && /^(dzisiaj|dziś|jutro|pojutrze|wczoraj|teraz|potem|później|zawsze|kiedy)$/.test(w) && best(c.prev).kind === 'prep') best(c.prev).m = 'for';      // na jutro
+      // od kiedy, od wczoraj: since; do kiedy, do teraz: until
+      if (is(c.prev, /^(od|do)$/) && best(c.prev).kind === 'prep' && /^(kiedy|wczoraj|przedwczoraj|dzisiaj|dziś|jutr[oa]|pojutrze|teraz|zawsze|dawna|niedawna)$/.test(w)) best(c.prev).m = t(c.prev) === 'do' ? 'until' : /^(dzisiaj|dziś|jutr[oa]|pojutrze|teraz)$/.test(w) ? 'from' : 'since';
+      if (is(c.prev, /^za$/) && /^(wczoraj|dzisiaj|dziś|wszystko|to|tamto)$/.test(w) && best(c.prev).kind === 'prep' && c.clause.some(y => /^(przepr(osić|aszać)|(po)?dzięk(ować|uję)|przepraszam)$/.test(lemma(y)) || is(y, /^(dzięki|przepraszam|dziękuję|sorry)$/))) best(c.prev).m = 'for';
       const here = r.kind === 'little' || r.kind === 'family' ? SMALL[w] : null, m = here ? here(c) : WORDS[lemma(x)] ? WORDS[lemma(x)](c) : '';
       const own = !m && isVerb(r) && byItsGloss(c, lemma(x));
       if (m) r.m = m;

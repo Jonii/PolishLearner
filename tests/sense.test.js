@@ -284,3 +284,40 @@ test('o, z, za, pod: with what one is made or marked, against what one knocks, w
   ['Zupę zrobiła z dyni.', 'z', 'of'], ['Zrobił to z własnej woli.', 'z', 'from'], ['Obejrzała się za siebie.', 'za', 'behind'], ['Płacę za obiad.', 'za', 'for'],
   ['Pod koniec lata robi się chłodno.', 'Pod', 'towards'], ['Taksówka podjechała pod hotel.', 'pod', 'up to'],
 ]));
+
+test('polite words: your husband, and sorry, thank you before anything else', () => same([
+  ['Co pani mąż robi?', 'pani', 'your'], ['Co pani robi?', 'pani', 'you'], ['Na państwa pytanie odpowiem jutro.', 'państwa', 'your'],
+  ['Przepraszam, gdzie jest dworzec?', 'Przepraszam', 'sorry'], ['Przepraszam cię za wczoraj.', 'Przepraszam', 'apologise'], ['Dziękuję!', 'Dziękuję', 'thank you'],
+  ['Cześć, czy masz czas?', 'czy', 'yes or no?'], ['Kawa czy herbata?', 'czy', 'or'],
+]));
+
+test('the time of day', () => same([
+  ['O której wstajesz?', 'O', 'at'], ['O której wstajesz?', 'której', 'what time'], ['Do której szkoły chodzisz?', 'której', 'which'], ['To jest dziewczyna, o której ci mówiłem.', 'o', 'about'],
+  ['Jest za pięć dwunasta.', 'za', 'to'], ['Było dziesięć po drugiej.', 'po', 'past'], ['Po drugiej kawie poczuł się lepiej.', 'Po', 'after'], ['Która jest godzina?', 'godzina', 'time'], ['Czekałem godzinę.', 'godzinę', 'hour'],
+  ['Od kiedy tu mieszkasz?', 'Od', 'since'], ['Od jutra nie palę.', 'Od', 'from'], ['Do kiedy zostajesz?', 'Do', 'until'],
+]));
+
+test('co: every, before a number and a time', () => same([
+  ['Autobus przyjeżdża co dziesięć minut.', 'co', 'every'], ['Co drugi dzień pada.', 'Co', 'every'], ['Co piąty uczeń pali.', 'Co', 'every'], ['Co trzy osoby robią w kuchni?', 'Co', 'what'], ['Co robisz?', 'Co', 'what'],
+]));
+
+test('at the till and at the table: wolny, kosztować, złoty', () => same([
+  ['Czy ten stolik jest wolny?', 'wolny', 'free'], ['To był bardzo wolny taniec.', 'wolny', 'slow'], ['Ile kosztuje ten chleb?', 'kosztuje', 'cost'], ['Kosztowałem już zupy.', 'Kosztowałem', 'taste'],
+  ['To kosztuje pięć złotych.', 'złotych', 'zloty'], ['Dostała złoty pierścionek.', 'złoty', 'gold'], ['Reszty nie trzeba.', 'trzeba', 'one needs'], ['Trzeba już iść.', 'Trzeba', 'one has to'],
+]));
+
+test('chodź: come; pogoda dopisała; fingers crossed for somebody', () => same([
+  ['Chodź do mnie!', 'Chodź', 'come'], ['Chodźmy do kina.', 'Chodźmy', 'let’s go'], ['Nie chodź tam sama.', 'chodź', 'go on foot'], ['Pogoda nam dopisała.', 'dopisała', 'be good'], ['Dopisała jeszcze jedno zdanie.', 'Dopisała', 'add'],
+  ['Trzymam za ciebie kciuki.', 'za', 'for'], ['Trzymała go za rękę.', 'za', 'by'], ['Na co jesteś zły?', 'Na', 'at'], ['Jestem z ciebie dumna.', 'z', 'of'],
+]));
+
+test('it is cold and it is raining: each half has its own verb', () => same([
+  ['Jest zimno i pada deszcz.', 'zimno', 'cold'], ['Było ciepło i słonecznie.', 'ciepło', 'warm'], ['Spojrzał na nią zimno.', 'zimno', 'coldly'],
+]));
+
+test('it comes to so much; it did not turn out; what am I supposed to do', () => same([
+  ['Czynsz wynosi dwa tysiące złotych.', 'wynosi', 'come to'], ['Temperatura wynosi 20 stopni.', 'wynosi', 'come to'], ['Tata wynosi śmieci.', 'wynosi', 'carry out'], ['Wynosi dwa krzesła do ogrodu.', 'Wynosi', 'carry out'],
+  ['Ciasto mi nie wyszło.', 'wyszło', 'turn out'], ['Świetnie ci to wyszło.', 'wyszło', 'turn out'], ['On wyszedł dobrze ubrany.', 'wyszedł', 'go out'],
+  ['Nie wiem, co mam robić.', 'mam', 'be supposed to'], ['Gdzie mam usiąść?', 'mam', 'be supposed to'], ['Nie mam co robić.', 'mam', 'have'], ['Mam gdzie spać.', 'Mam', 'have'],
+  ['Masz coś do picia?', 'do', 'for'], ['Dostałem mandat za złe parkowanie.', 'za', 'for'], ['Jak dostać się na lotnisko?', 'na', 'to'],
+]));
