@@ -101,7 +101,7 @@ PL.nest({
     ['niedowierzanie', 'nie-|do-|wierz|-anie', 'disbelief', 'NOM:vn', 'dowierzać', { fm: 'to trust (mostly: nie dowierzać)', gl: ['not', 'to the end', 'believe', '…-ing'],
       ex: [['Pokręcił głową z {niedowierzaniem}.', 'He shook his head in disbelief.']] }],
     ['niedowiarek', 'nie-|do-|wiar|-ek', 'sceptic, doubting Thomas', 'SFX:agent', 'wiara', { gl: ['not', 'to', 'belief', 'one who'],
-      ex: [['Nawet {niedowiarki} muszą to przyznać.', 'Even the sceptics have to admit it.']],
+      ex: [['Nawet {niedowiarki|niedowiarkowie} muszą to przyznać.', 'Even the sceptics have to admit it.']],
       n: 'Made from *nie do wiary*, “unbelievable”: that is what such a person keeps saying.' }],
     ['wiarygodny', 'wiar|-y-|god|-ny', 'credible, reliable', 'CMP:compound', 'wiara', { pos: 'adj', gl: ['belief', '', 'worthy', ''], lit: 'worthy of belief',
       ex: [['To niezbyt {wiarygodne} źródło.', 'That’s not a very reliable source.']] }],
@@ -359,14 +359,14 @@ PL.nest({
     ['zawiły', 'za-|wi|-ły', 'intricate, convoluted', 'PART:ly', 'zawić', { p: '(faded)', fm: 'to twist up (out of use)', lit: 'twisted up',
       ex: [['To dość {zawiła} historia.', 'It’s a rather convoluted story.']] }],
     ['owinąć', 'o-|wi|-nąć', 'to wrap (round)', 'PFX:o', 'winąć', { p: 'all around', s: 'wrap round', ipf: 'owijać',
-      ex: [['{Owinęła} szyję ciepłym szalikiem.', 'She wrapped a warm scarf round her neck.']] }],
+      ex: [['{Owinęła|Obwinęła|Zawinęła} szyję ciepłym szalikiem.', 'She wrapped a warm scarf round her neck.']] }],
     ['zwinąć', 'z-|wi|-nąć', 'to roll up; to pinch, nick (informal); (się) to curl up; to pack up and go (informal)', 'PFX:z', 'winąć', { p: 'together', s: 'roll up', ipf: 'zwijać',
       ex: [['Kot {zwinął} się w kłębek.', 'The cat curled up into a ball.']] }],
     ['zwinny', 'z-|wi|-n|-ny', 'agile, nimble', 'ADJ:ny', 'zwinąć', { gl: ['together', 'wind', '', ''],
       ex: [['Mimo wieku jest {zwinny} jak kot.', 'For all his years he’s as nimble as a cat.']] }],
     ['zwój', 'z-|wój', 'scroll, coil', 'NOM:zero', 'zwinąć', { p: 'together', lit: 'a winding-together' }],
     ['nawinąć', 'na-|wi|-nąć', 'to wind on', 'PFX:na', 'winąć', { p: 'onto', s: 'wind on', ipf: 'nawijać',
-      ex: [['{Nawiń} makaron na widelec.', 'Wind the pasta round your fork. (to a friend)']] }],
+      ex: [['{Nawiń|Nawijaj|Zawiń} makaron na widelec.', 'Wind the pasta round your fork. (to a friend)']] }],
     ['podwinąć', 'pod-|wi|-nąć', 'to roll up, tuck up', 'PFX:pod', 'winąć', { p: 'up', s: 'tuck up', ipf: 'podwijać',
       ex: [['{Podwiń|Zawiń} rękawy, bo się pobrudzisz.', 'Roll up your sleeves or you’ll get dirty. (to a friend)']] }],
     ['przewinąć', 'prze-|wi|-nąć', 'to change (a baby); to rewind, scroll', 'PFX:prze', 'winąć', { p: 'over again', s: 'change; rewind', lit: 'wrap over again', ipf: 'przewijać',
@@ -393,8 +393,8 @@ PL.nest({
       n: '*Poczucie winy* is a feeling of guilt.' }],
     ['samopoczucie', 'sam|-o-|po-|czu|-cie', 'mood, how one feels', 'CMP:compound', 'poczucie', { gl: ['self', '', 'done', 'feel', ''], lit: 'self-feeling',
       ex: [['Jak {samopoczucie}?', 'How are you feeling?']] }],
-    ['uczucie', 'u-|czu|-cie', 'feeling, emotion', 'NOM:vn', 'uczuć', { fm: 'to feel (out of use)',
-      ex: [['Nie umie mówić o {uczuciach}.', 'He can’t talk about his feelings.']] }],
+    ['uczucie', 'u-|czu|-cie', 'feeling, emotion', 'NOM:vn', 'uczuć', { fm: 'to feel (out of use)', p: '(faded)',
+      ex: [['Nie umie mówić o {uczuciach|odczuciach}.', 'He can’t talk about his feelings.']] }],
     ['uczuciowy', 'u-|czu|-ci|-owy', 'emotional', 'ADJ:owy', 'uczucie', { gl: ['(faded)', 'feel', '', 'of …'],
       ex: [['Jej życie {uczuciowe} jest skomplikowane.', 'Her love life is complicated.']] }],
     ['odczuć', 'od-|czu|-ć', 'to feel, notice (an effect)', 'PFX:od', 'czuć', { p: '(faded)', s: 'feel', ipf: 'odczuwać',
@@ -404,7 +404,7 @@ PL.nest({
     ['wyczucie', 'wy-|czu|-cie', 'feel (for something), tact', 'NOM:vn', 'wyczuć', {
       ex: [['Do tego trzeba mieć {wyczucie}.', 'You need to have a feel for it.']] }],
     ['przeczuć', 'prze-|czu|-ć', 'to have a hunch, sense (what will come)', 'PFX:prze', 'czuć', { p: 'beforehand', s: 'have a hunch', ipf: 'przeczuwać',
-      ex: [['{Przeczuwałam|Przeczułam|Czułam|Wyczuwałam|Wyczułam}, że to się źle skończy.', 'I (f.) had a feeling it would end badly.']] }],
+      ex: [['{Przeczuwałam|Przeczułam|Czułam|Poczułam|Wyczuwałam|Wyczułam}, że to się źle skończy.', 'I (f.) had a feeling it would end badly.']] }],
     ['przeczucie', 'prze-|czu|-cie', 'premonition, hunch', 'NOM:vn', 'przeczuć', {
       ex: [['Mam złe {przeczucia|przeczucie}.', 'I have a bad feeling about this.']] }],
     ['współczuć', 'współ-|czu|-ć', 'to feel sorry for, sympathise with (DAT)', 'NPFX:degree', 'czuć', { asp: 'impf', gl: ['together', 'feel', ''], lit: 'feel together',
@@ -415,7 +415,7 @@ PL.nest({
     ['czuły', 'czu|-ły', 'tender; sensitive', 'PART:ly', 'czuć', {
       ex: [['Napisał do niej {czuły} list.', 'He wrote her a tender letter.']] }],
     ['czułość', 'czu|-ł|-ość', 'tenderness; sensitivity', 'SFX:osc', 'czuły', { gl: ['feel', '', 'quality'],
-      ex: [['Spojrzała na niego z {czułością}.', 'She looked at him tenderly.']] }],
+      ex: [['Spojrzała na niego z {czułością|uczuciem}.', 'She looked at him tenderly.']] }],
     ['nieczuły', 'nie-|czu|-ły', 'unfeeling, insensitive', 'ADJ:neg', 'czuły', {
       ex: [['Jest {nieczuły} na krytykę.', 'He’s impervious to criticism.']] }],
     ['znieczulić', 'z-|nie-|czul|-ić', 'to anaesthetise, numb', 'VRB:ić', 'nieczuły', { gl: ['make', 'not', 'feeling', ''], lit: 'make unfeeling', ipf: 'znieczulać',
@@ -430,7 +430,7 @@ PL.nest({
     ['czujny', 'czu|-j|-ny', 'alert, watchful', 'ADJ:ny', 'czuć', { gl: ['feel, be awake', '', ''],
       ex: [['Bądź {czujna|czujny}, tu kradną.', 'Keep your eyes open, there are thieves around here. (to a friend)']] }],
     ['czujnik', 'czu|-j|-nik', 'sensor, detector', 'SFX:nik', 'czujny', { gl: ['feel, be awake', '', 'thing for'],
-      ex: [['{Czujnik} dymu znowu piszczy.', 'The smoke alarm is beeping again.']] }],
+      ex: [['{Czujnik|Czujka} dymu znowu piszczy.', 'The smoke alarm is beeping again.']] }],
   ],
 });
 
@@ -446,7 +446,7 @@ PL.nest({
       ex: [['Ta maść {czyni} cuda.', 'This ointment works wonders.']] }],
     ['uczynić', 'u-|czyn|-ić', 'to do, make (formal)', 'ASP:pf', 'czynić', { p: 'done' }],
     ['uczynek', 'u-|czyn|-ek', 'deed', 'NOM:ek', 'uczynić', {
-      ex: [['Harcerz co dzień spełnia dobry {uczynek}.', 'A scout does a good deed every day.']] }],
+      ex: [['Harcerz co dzień spełnia dobry {uczynek|czyn}.', 'A scout does a good deed every day.']] }],
     ['uczynny', 'u-|czyn|-ny', 'obliging, helpful', 'ADJ:ny', 'uczynić', {
       ex: [['Mamy bardzo {uczynnych} sąsiadów.', 'We have very helpful neighbours.']] }],
     ['przyczynić się', 'przy-|czyn|-ić', 'to contribute (to: do GEN)', 'PFX:przy', 'czynić', { p: 'to', s: 'contribute', ipf: 'przyczyniać się',
@@ -454,7 +454,7 @@ PL.nest({
       n: 'Without *się* it was once to cause, and also to increase.' }],
     ['przyczyna', 'przy-|czyn|-a', 'cause, reason', 'NOM:zero', 'przyczynić', { fm: 'to cause (literary)',
       ex: [['Policja bada {przyczynę|przyczyny} wypadku.', 'The police are looking into the cause of the accident.']] }],
-    ['naczynie', 'na-|czyn|-ie', 'dish, vessel, container', null, 'czyn', { gl: ['(faded)', 'do', ''], n: '*Pozmywać naczynia* = to do the washing-up.' }],
+    ['naczynie', 'na-|czyn|-ie', 'dish, vessel, container', null, 'czynić', { gl: ['(faded)', 'do', ''], n: '*Pozmywać naczynia* = to do the washing-up.' }],
     ['czynnik', 'czyn|-nik', 'factor', 'SFX:nik', 'czynić', { lit: 'that which does',
       ex: [['Pogoda jest tu ważnym {czynnikiem}.', 'The weather is an important factor here.']],
       n: 'Made in 1782 after Latin *factor*, which is a doer too.' }],
@@ -470,7 +470,7 @@ PL.nest({
     ['dobroczynny', 'dobr|-o-|czyn|-ny', 'charitable; beneficial', 'CMP:compound', 'czynić', { pos: 'adj', gl: ['good', '', 'do', ''], lit: 'good-doing',
       ex: [['Zagrali koncert na cele {dobroczynne|charytatywne}.', 'They gave a concert for charity.']],
       n: '*Bene-ficent* and *bene-ficial* are the same in Latin.' }],
-    ['złoczyńca', 'zł|-o-|czyń|-ca', 'evildoer, criminal', 'CMP:compound', 'czynić', { gl: ['evil', '', 'do', 'one who'], lit: 'evil-doer' }],
+    ['złoczyńca', 'zł|-o-|czyń|-ca', 'evildoer, criminal (bookish)', 'CMP:compound', 'czynić', { gl: ['evil', '', 'do', 'one who'], lit: 'evil-doer' }],
   ],
 });
 
@@ -483,20 +483,20 @@ PL.nest({
   m: [
     ['wieźć', 'wieź|-ć', 'to carry, drive (by vehicle; now, one way)', null, null],
     ['wozić', 'woz|-ić', 'to carry, drive (by vehicle; regularly)', null, 'wieźć'],
-    ['wóz', 'wóz', 'cart, wagon; car', null, 'wozić'],
+    ['wóz', 'wóz', 'cart, wagon; car (informal)', null, 'wieźć'],
     ['wózek', 'wóz|-ek', 'pram; (shopping) trolley; wheelchair', 'DIM:m', 'wóz', {
       ex: [['Weź {wózek}, mamy dużo do kupienia.', 'Get a trolley, we’ve got a lot to buy. (to a friend)']] }],
     ['przywieźć', 'przy-|wieź|-ć', 'to bring (by car, train, plane)', 'PFX:przy', 'wieźć', { p: 'arriving', s: 'bring', ipf: 'przywozić',
       ex: [['Co ci {przywieźć} z Finlandii?', 'What shall I bring you from Finland? (to a friend)']] }],
     ['odwieźć', 'od-|wieź|-ć', 'to drop off (by car), drive (somebody) home', 'PFX:od', 'wieźć', { p: 'away', s: 'drive home', ipf: 'odwozić',
-      ex: [['{Odwieźć|Podwieźć|Zawieźć} cię na lotnisko?', 'Shall I drive you to the airport? (to a friend)']] }],
+      ex: [['{Odwieźć|Podwieźć|Zawieźć|Dowieźć} cię na lotnisko?', 'Shall I drive you to the airport? (to a friend)']] }],
     ['zawieźć', 'za-|wieź|-ć', 'to take, drive (to a place)', 'PFX:za', 'wieźć', { p: 'to a place', s: 'take (to a place)', ipf: 'zawozić',
-      ex: [['Kto {zawiezie|odwiezie|podwiezie|dowiezie|zawozi|odwozi} dzieci do babci?', 'Who’s going to drive the children to Grandma’s?']],
+      ex: [['Kto {zawiezie|odwiezie|podwiezie|dowiezie|zawozi|odwozi|wiezie} dzieci do babci?', 'Who’s going to drive the children to Grandma’s?']],
       n: 'It sounds exactly like *zawieść*, to let down. *Zawiozłem* and *zawiodłem* are easy to tell apart.' }],
     ['przewieźć', 'prze-|wieź|-ć', 'to transport', 'PFX:prze', 'wieźć', { p: 'across', s: 'transport', ipf: 'przewozić',
       ex: [['Jak my {przewieziemy} tę szafę?', 'How are we going to move this wardrobe?']] }],
     ['przewóz', 'prze-|wóz', 'transport, carriage', 'NOM:zero', 'przewozić', {
-      ex: [['{Przewóz} roweru kosztuje osiem złotych.', 'It costs eight zlotys to take a bicycle.']] }],
+      ex: [['{Przewóz|Przewiezienie|Przewożenie} roweru kosztuje osiem złotych.', 'It costs eight zlotys to take a bicycle.']] }],
     ['przewoźnik', 'prze-|woź|-nik', 'carrier, transport company', 'SFX:nik', 'przewozić', {
       ex: [['{Przewoźnik} odwołał wszystkie kursy.', 'The bus company has cancelled all its services.']] }],
     ['dowieźć', 'do-|wieź|-ć', 'to get (something) there, deliver', 'PFX:do', 'wieźć', { p: 'as far as', s: 'deliver', ipf: 'dowozić',
@@ -506,15 +506,15 @@ PL.nest({
     ['wywieźć', 'wy-|wieź|-ć', 'to take out, take away', 'PFX:wy', 'wieźć', { p: 'out', s: 'take away', ipf: 'wywozić',
       ex: [['Kiedy u was {wywożą} śmieci?', 'When is your rubbish collected?']] }],
     ['wywóz', 'wy-|wóz', 'removal, collection (of rubbish)', 'NOM:zero', 'wywozić', {
-      ex: [['Opłata za {wywóz} śmieci znowu wzrosła.', 'The charge for rubbish collection has gone up again.']] }],
+      ex: [['Opłata za {wywóz|wywożenie} śmieci znowu wzrosła.', 'The charge for rubbish collection has gone up again.']] }],
     ['podwieźć', 'pod-|wieź|-ć', 'to give (somebody) a lift', 'PFX:pod', 'wieźć', { p: 'up to', s: 'give a lift', ipf: 'podwozić',
       ex: [['Pada. Może cię {podwiozę|podwieźć|odwiozę|odwieźć|zawiozę|zawieźć}?', 'It’s raining. Shall I give you a lift? (to a friend)']] }],
     ['podwózka', 'pod-|wóz|-ka', 'lift (in a car; informal)', 'NOM:ek', 'podwozić', {
-      ex: [['Dzięki za {podwózkę}!', 'Thanks for the lift! (to a friend)']] }],
+      ex: [['Dzięki za {podwózkę|podwiezienie}!', 'Thanks for the lift! (to a friend)']] }],
     ['rozwieźć', 'roz-|wieź|-ć', 'to deliver (to many places)', 'PFX:roz', 'wieźć', { p: 'to many', s: 'deliver (all round)', ipf: 'rozwozić',
       ex: [['Wieczorami {rozwozi|wozi|dowozi} pizzę na skuterze.', 'In the evenings he delivers pizzas on a scooter.']] }],
     ['nawóz', 'na-|wóz', 'fertiliser, manure', 'NOM:zero', 'nawieźć', { fm: 'to cart in', p: 'onto', lit: 'something carted on',
-      ex: [['Pomidory potrzebują {nawozu}.', 'Tomatoes need fertiliser.']] }],
+      ex: [['Pomidory potrzebują {nawozu|nawozów}.', 'Tomatoes need fertiliser.']] }],
   ],
 });
 
@@ -523,18 +523,18 @@ PL.nest({
 PL.nest({
   id: 'gonic', root: 'gon- · goń-', gloss: 'chase', cue: 'gonić',
   roots: { 'gon': 'chase', 'goń': 'chase', 'gań': 'chase' },
-  intro: 'Whoever *goni* runs after something: a thief, a bus, a deadline. *Dogonić* is to catch up with it, *przegonić* to leave it behind. A *goniec* ran with messages once, and today he runs along the diagonals of the chessboard.',
+  intro: 'Whoever *goni* runs after something: a thief, a ball, a bus. *Dogonić* is to catch up with it, *przegonić* to leave it behind. A *goniec* ran with messages once, and today he runs along the diagonals of the chessboard.',
   m: [
     ['gonić', 'gon|-ić', 'to chase, run after', null, null],
     ['ganiać', 'gani|-ać', 'to run about; to chase', null, 'gonić', { gl: ['chase', '(again and again)'] }],
     ['dogonić', 'do-|gon|-ić', 'to catch up with', 'PFX:do', 'gonić', { p: 'as far as', s: 'catch up with', ipf: 'doganiać',
       ex: [['Idźcie, zaraz was {dogonię}!', 'Go on, I’ll catch you up in a minute! (to several people)']] }],
     ['przegonić', 'prze-|gon|-ić', 'to chase away; to overtake, outdo', 'PFX:prze', 'gonić', { p: 'away', s: 'chase away; outdo', ipf: 'przeganiać',
-      ex: [['{Przegoń|Wygoń|Pogoń|Odgoń} te gołębie z balkonu!', 'Chase those pigeons off the balcony! (to a friend)']] }],
-    ['wygonić', 'wy-|gon|-ić', 'to chase out, turn out', 'PFX:wy', 'gonić', { p: 'out', s: 'chase out',
-      ex: [['Mama {wygoniła} nas na dwór.', 'Mum chased us outside.']] }],
+      ex: [['{Przegoń|Wygoń|Pogoń|Odgoń|Goń} te gołębie z balkonu!', 'Chase those pigeons off the balcony! (to a friend)']] }],
+    ['wygonić', 'wy-|gon|-ić', 'to chase out, turn out', 'PFX:wy', 'gonić', { p: 'out', s: 'chase out', ipf: 'wyganiać',
+      ex: [['Mama {wygoniła|przegoniła|pogoniła} nas na dwór.', 'Mum chased us outside.']] }],
     ['zagonić', 'za-|gon|-ić', 'to drive (into a place); to get (somebody to do something)', 'PFX:za', 'gonić', { p: 'to a place', s: 'drive into', ipf: 'zaganiać',
-      ex: [['Trudno ich {zagonić|pogonić} do łóżek.', 'It’s hard to get them to go to bed.']] }],
+      ex: [['Trudno ich {zagonić|pogonić|wygonić} do łóżek.', 'It’s hard to get them to go to bed.']] }],
     ['pogonić', 'po-|gon|-ić', 'to hurry (somebody) along; to chase off', 'PFX:po', 'gonić', { p: 'along', s: 'hurry along', ipf: 'poganiać',
       ex: [['Nie {poganiaj} mnie!', 'Don’t rush me! (to a friend)']] }],
     ['pogoń', 'po-|goń', 'chase, pursuit', 'NOM:zero', 'pogonić', {
@@ -545,7 +545,7 @@ PL.nest({
       ex: [['W mediach trwa {nagonka} na ministra.', 'There’s a witch-hunt against the minister in the media.']] }],
     ['ogon', 'o-|gon', 'tail', null, null, { n: 'Nobody hears it any more, but this is an old *o-* with the root of *gonić*.' }],
     ['ogonek', 'o-|gon|-ek', 'little tail; queue (informal)', 'DIM:m', 'ogon', {
-      ex: [['Przed piekarnią ustawił się długi {ogonek}.', 'A long queue has formed outside the baker’s.']],
+      ex: [['Przed piekarnią ustawił się długi {ogonek|ogon}.', 'A long queue has formed outside the baker’s.']],
       n: 'The tail of *ą* and *ę* has this name in other languages, too, English among them.' }],
   ],
 });
@@ -555,7 +555,7 @@ PL.nest({
 PL.nest({
   id: 'trzec', root: 'trz- · cier- · tar-', gloss: 'rub', cue: 'trzeć',
   roots: { 'trz': 'rub', 'cier': 'rub', 'tar': 'rub' },
-  intro: 'One root, three looks: *trz-* in the infinitive, *tar-* in the past (*wytarł*) and in the nouns, *cier-* in the imperfective (*wycierać*). You rub something dry (*wytrzeć*), rub cheese to flakes (*zetrzeć*), rub traces out (*zatrzeć*). In Old Polish *trzeć* was also to saw, and *trzeć się* to push one’s way through.',
+  intro: 'One root, three looks: *trz-* in the infinitive, *tar-* in the past (*wytarł*) and in some nouns, *cier-* in the imperfective (*wycierać*) and in others. You rub something dry (*wytrzeć*), rub cheese to flakes (*zetrzeć*), rub traces out (*zatrzeć*). In Old Polish *trzeć* was also to saw, and *trzeć się* to push one’s way through.',
   m: [
     ['trzeć', 'trz|-eć', 'to rub; to grate', null, null],
     ['wytrzeć', 'wy-|trz|-eć', 'to wipe, dry', 'PFX:wy', 'trzeć', { p: 'off', s: 'wipe', ipf: 'wycierać',
@@ -565,7 +565,7 @@ PL.nest({
     ['zetrzeć', 'ze-|trz|-eć', 'to wipe off; to grate; (się) to rub off, wear off; to clash (with: z INS)', 'PFX:z', 'trzeć', { p: 'off', s: 'wipe off; grate', ipf: 'ścierać',
       ex: [['{Zetrzyj|Wytrzyj|Przetrzyj} tablicę, proszę.', 'Wipe the board, please. (to a child)']] }],
     ['ścierka', 'ś-|cier|-ka', 'dishcloth, tea towel', 'SFX:tool', 'ścierać', { gl: ['off', 'rub', 'thing for'],
-      ex: [['Podaj mi suchą {ścierkę}.', 'Pass me a dry tea towel. (to a friend)']] }],
+      ex: [['Podaj mi suchą {ścierkę|ściereczkę}.', 'Pass me a dry tea towel. (to a friend)']] }],
     ['starcie', 's-|tar|-cie', 'clash', 'NOM:vn', 'zetrzeć się', { fm: 'to clash', p: 'together', gl: ['together', 'rub', '…-ing'], lit: 'a rubbing-together',
       ex: [['Doszło do {starć} z policją.', 'There were clashes with the police.']] }],
     ['przetrzeć', 'prze-|trz|-eć', 'to wipe, give a wipe; to wear through; (się) to wear thin; to clear up (of the sky)', 'PFX:prze', 'trzeć', { p: 'over', s: 'give a wipe', ipf: 'przecierać',
@@ -575,7 +575,7 @@ PL.nest({
     ['natrzeć', 'na-|trz|-eć', 'to rub (with: INS); to attack (na ACC)', 'PFX:na', 'trzeć', { p: 'onto', s: 'rub in', ipf: 'nacierać',
       ex: [['{Natrzyj} mięso czosnkiem i solą.', 'Rub the meat with garlic and salt. (to a friend)']] }],
     ['utrzeć', 'u-|trz|-eć', 'to grate; to cream (butter)', 'PFX:u', 'trzeć', { p: 'done', s: 'grate, cream', ipf: 'ucierać',
-      ex: [['{Utrzyj} masło z cukrem.', 'Cream the butter with the sugar. (to a friend)']] }],
+      ex: [['{Utrzyj|Ucieraj} masło z cukrem.', 'Cream the butter with the sugar. (to a friend)']] }],
     ['zatrzeć', 'za-|trz|-eć', 'to blur, cover up (traces); (się) to blur, fade', 'PFX:za', 'trzeć', { p: 'over', s: 'cover up', ipf: 'zacierać',
       ex: [['Złodzieje {zatarli} za sobą ślady.', 'The thieves covered their tracks.']],
       n: '*Zacierać ręce* is to rub one’s hands, from cold or from glee.' }],
@@ -601,7 +601,7 @@ PL.nest({
     ['stworzyć', 's-|tworz|-yć', 'to create, make', 'PFX:z', 'tworzyć', { p: 'done', s: 'create', ipf: 'stwarzać',
       ex: [['Z niczego {stworzyła|utworzyła} piękny ogród.', 'She created a beautiful garden out of nothing.']] }],
     ['stworzenie', 's-|tworz|-enie', 'creature; creation', 'NOM:vn', 'stworzyć', {
-      ex: [['Koty to dziwne {stworzenia}.', 'Cats are strange creatures.']] }],
+      ex: [['Koty to dziwne {stworzenia|stwory}.', 'Cats are strange creatures.']] }],
     ['utworzyć', 'u-|tworz|-yć', 'to form, set up', 'PFX:u', 'tworzyć', { p: 'into shape', s: 'form',
       ex: [['Nowy rząd {utworzą|stworzą} trzy partie.', 'Three parties will form the new government.']] }],
     ['utwór', 'u-|twór', 'work, piece (of music, of writing)', 'NOM:zero', 'utworzyć', {
@@ -615,14 +615,14 @@ PL.nest({
     ['odtwarzacz', 'od-|twarz|-acz', 'player (for music, films)', 'SFX:tool', 'odtwarzać', { gl: ['back', 'create', 'thing for'],
       ex: [['Mój stary {odtwarzacz} jeszcze działa.', 'My old player still works.']] }],
     ['przetworzyć', 'prze-|tworz|-yć', 'to process, convert', 'PFX:prze', 'tworzyć', { p: 'over again', s: 'process', ipf: 'przetwarzać',
-      ex: [['Komputer musi {przetworzyć} mnóstwo danych.', 'The computer has to process masses of data.']] }],
+      ex: [['Komputer musi {przetworzyć|przetwarzać} mnóstwo danych.', 'The computer has to process masses of data.']] }],
     ['przetwory', 'prze-|twor|-y', 'preserves (jams, pickles)', 'NOM:zero', 'przetworzyć', {
       ex: [['Babcia robi {przetwory} na zimę.', 'Grandma makes jams and pickles for the winter.']] }],
     ['twórca', 'twór|-ca', 'creator, author, maker', 'SFX:agent', 'tworzyć', {
       ex: [['{Twórcy} filmu dostali trzy nagrody.', 'The makers of the film won three awards.']] }],
     ['twórczy', 'twór|-czy', 'creative', null, 'tworzyć', { pos: 'adj', gl: ['create', ''] }],
     ['twórczość', 'twór|-cz|-ość', 'work, output (of an artist)', 'SFX:osc', 'twórczy', { gl: ['create', '', ''],
-      ex: [['Interesuję się {twórczością} Chopina.', 'I’m interested in the works of Chopin.']] }],
+      ex: [['Interesuję się {twórczością|utworami} Chopina.', 'I’m interested in the works of Chopin.']] }],
     ['tworzywo', 'tworz|-ywo', 'material; (tworzywo sztuczne) plastic', null, 'tworzyć', { gl: ['create', 'stuff for'] }],
     ['potwór', 'po-|twór', 'monster', 'NOM:zero', 'potworzyć', { fm: 'to make (a lot of things)', gl: ['(faded)', 'creation'],
       ex: [['Synek boi się {potworów|potwora} pod łóżkiem.', 'Our little boy is afraid of monsters under the bed.']],
@@ -651,7 +651,7 @@ PL.nest({
     ['groźny', 'groź|-ny', 'dangerous, serious; threatening', 'ADJ:ny', 'groza', {
       ex: [['Nie martw się, to nic {groźnego}.', 'Don’t worry, it’s nothing serious. (to a friend)']] }],
     ['zagrozić', 'za-|groz|-ić', 'to threaten, endanger (DAT)', 'PFX:za', 'grozić', { p: '(faded)', s: 'endanger', ipf: 'zagrażać',
-      ex: [['Ta choroba nie {zagraża} życiu.', 'This illness isn’t life-threatening.']] }],
+      ex: [['Ta choroba nie {zagraża|grozi} życiu.', 'This illness isn’t life-threatening.']] }],
     ['zagrożenie', 'za-|groż|-enie', 'threat, danger', 'NOM:vn', 'zagrozić', {
       ex: [['W lasach jest duże {zagrożenie} pożarowe.', 'There’s a high risk of fire in the forests.']] }],
     ['odgrażać się', 'od-|graż|-ać', 'to make threats, vow (to do harm)', 'PFX:od', 'grozić', { asp: 'impf', p: 'back', s: 'make threats',

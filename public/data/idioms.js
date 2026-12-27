@@ -58,7 +58,7 @@ PL.idioms({
   'czuć/poczuć/wyczuć pismo nosem': ['to sense that something is up', 'to smell the writing with one’s nose', '_haistaa palaneen käryä_, to smell something burning.'],
   'wisieć/zawisnąć na_włosku': ['to be in danger of ending badly at any moment', 'to hang on a little hair', '_olla hiuskarvan varassa_, to be left to a hair.'],
   'zaprzeć/zapierać dech/tchu (w piersiach)': ['to take one’s breath away', 'to block the breath in one’s chest', '_henkeäsalpaava_, breath-blocking, is what such a view is called.'],
-  'wytknąć/wytykać (kogoś) palcami/palcem': ['to point the finger at', 'to poke at somebody with one’s fingers', '_osoittaa sormella_, to point with the finger.'],
+  'wytknąć/wytykać (kogoś) palcami/palcem': ['to point at in scorn', 'to poke at somebody with one’s fingers', '_osoittaa sormella_, to point with the finger.'],
   'zacierać/zatrzeć ręce': 'to rub one’s hands (with glee)',
   'zapędzić/zapędzać (kogoś) w_kozi_róg': ['to back into a corner, leave no way out', 'to drive into a goat’s horn', '_ajaa nurkkaan_, to drive into the corner.'],
   'mieć muchy w nosie': ['to be in a bad mood', 'to have flies in one’s nose'],

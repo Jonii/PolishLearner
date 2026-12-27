@@ -286,9 +286,21 @@
     return [].concat(...who.map(([p, v]) => (sie ? (denied ? [`${v} się ${p}`] : [`${p} się ${v}`, `${v} się ${p}`].concat(opens ? [] : [`się ${p} ${v}`])) : denied ? [`${v} ${p}`] : [`${p} ${v}`, `${v} ${p}`])));
   }
 
+  // zniknęły, znikły: two forms with one place in the table are one answer.
+  function sameCell(it) {
+    [it.a].concat(it.alt).forEach(answer => {
+      const [, before = '', w, after = ''] = /^((?:się|sobie|nie) )?(.+?)( (?:się|sobie))?$/.exec(answer);
+      (FORM_INDEX[PL.norm(w)] || []).filter(x => PL.LEX[x.lemma].pos === 'verb').forEach(x => (PL.LEX[x.lemma].forms[x.key] || []).forEach(f => {
+        const twin = f.replace(/ się$/, ''), all = before + (/^\p{Lu}/u.test(w) ? twin[0].toUpperCase() + twin.slice(1) : twin) + after;
+        if (!it.alt.concat(it.a).some(a => PL.norm(a) === PL.norm(all))) it.alt.push(all);
+      }));
+    });
+  }
+
   function otherReadings(it) {
     const L = PL.lexOf(it.lemma);
     if (!L || L.pos !== 'verb') return;
+    sameCell(it);
     const own = keysOf(L.lemma, it.a), rest = `${it.pre} ${it.post}`, open = own.some(k => /2sg/.test(k)) && !speaksToOne(rest);
     const strict = ABOUT_THE_FORM.test(it.rule), into = strict ? { ...it, alt: it.alt.slice() } : it;
     if (strict && !open) return;

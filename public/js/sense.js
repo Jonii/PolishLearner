@@ -331,7 +331,15 @@
     zatkać: c => (/^past\.3sg\.n$/.test(best(c.x).key || '') && c.clause.some(y => y !== c.x && !y.had.gov && somebody(y) && inCase(y, 'ACC')) && !c.clause.some(y => y !== c.x && best(y).key && inCase(y, 'NOM')) ? 'leave speechless (informal)' : ''),
     zawinąć: c => (c.clause.some((y, i) => is(y, /^do$/) && c.clause.slice(i + 1, i + 4).some(N => /^(port|przystań|zatoka|brzeg|nabrzeże)$/.test(lemma(N)))) ? 'put in, call (at a port)' : ''),
   });
-  Object.assign(WORDS, { zrywać: WORDS.zerwać, przewijać: WORDS.przewinąć, wylatywać: WORDS.wylecieć, ruszać: WORDS.ruszyć, zatykać: WORDS.zatkać, zawijać: WORDS.zawinąć });
+  const MUSIC = /^(muzy|muzyk|rock|jazz|metalow|ludow|taneczn|taniec$|płyta$|album$|piosenk|utwór$|wokal|perkus|gitar|basist|koncert|hit$|przebój$|nagra|śpiew|zaśpiew)/, SPORT = /^(mecz|piłk|lig|gol|bramk|trener|mistrz|obron|atak|sezon|punkt|boisk|przeciwn|rywal)/;
+  Object.assign(WORDS, {
+    // W tym tkwi problem: lies, is not stuck
+    tkwić: c => (c.clause.some(y => /^(problem|przyczyna|sedno|istota|sekret|tajemnica|siła|sęk|diabeł|źródło|błąd|haczyk|klucz|różnica|urok|niebezpieczeństwo|wina|rozwiązanie|odpowiedź)$/.test(lemma(y)) && inCase(y, 'NOM')) ? 'lie (in)' : ''),
+    zespół: c => (is(c.next, /^(downa|aspergera|tourette.*|napięcia|jelita|stresu)$/) ? 'syndrome' : among(c, MUSIC) || (among(c, /^(za)?grać$/) && !among(c, SPORT)) ? 'band' : ''),
+    wzruszyć: c => (among(c, /^ramię$/) ? 'shrug' : ''),
+    zatrzeć: c => (among(c, /^(ręka|dłoń)$/) ? 'rub' : ''),
+  });
+  Object.assign(WORDS, { wzruszać: WORDS.wzruszyć, zacierać: WORDS.zatrzeć, zrywać: WORDS.zerwać, przewijać: WORDS.przewinąć, wylatywać: WORDS.wylecieć, ruszać: WORDS.ruszyć, zatykać: WORDS.zatkać, zawijać: WORDS.zawinąć });
 
   /* ── Prepositions, where only the case has spoken so far ── */
 

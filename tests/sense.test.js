@@ -201,4 +201,7 @@ test('of a word that has drifted, the meaning that fits what stands around it', 
   ['Wyleciał z roboty za spóźnienia.', 'Wyleciał', 'get fired'], ['Ptak wyleciał z klatki.', 'wyleciał', 'fly out'],
   ['Nie ruszaj moich papierów!', 'ruszaj', 'touch'], ['Autobus właśnie ruszył.', 'ruszył', 'set off'], ['Ruszyła w stronę drzwi.', 'Ruszyła', 'set off'], ['Aż mnie zatkało.', 'zatkało', 'leave speechless'],
   ['Jacht zawinął do małego portu.', 'zawinął', 'put in'], ['Zawiń to w papier.', 'Zawiń', 'wrap up'],
+  ['W tym tkwi cały problem.', 'tkwi', 'lie'], ['Tkwiliśmy w korku dwie godziny.', 'Tkwiliśmy', 'be stuck'],
+  ['Mój brat gra w zespole rockowym.', 'zespole', 'band'], ['Ma zespół Downa.', 'zespół', 'syndrome'], ['Nasz zespół wygrał mecz.', 'zespół', 'team'],
+  ['Wzruszył ramionami i wyszedł.', 'Wzruszył', 'shrug'], ['Ten film mnie wzruszył.', 'wzruszył', 'move'],
 ]));

@@ -38,6 +38,12 @@ test('the short forms of mój, twój, swój are accepted, but stay out of the ch
   assert.equal(PL.parts('swej', { lemma: 'swój', key: 'f.GEN' }).map(p => p.t).join('|'), 'sw|ej');
 });
 
+test('a verb with two forms in one place of its table: either is right', () => {
+  assert.ok(accepts('Moje klucze znowu zniknęły!', 'znikły'));
+  // Two forms of a noun may be two meanings: zamku is of the castle, zamka of the lock.
+  assert.ok(!PL.ITEMS.some(it => it.type === 'cloze' && it.a === 'zamku' && it.alt.includes('zamka')));
+});
+
 test('a group that the sentence shows to be men stays men', () => {
   assert.ok(!accepts('Wszyscy przywitali się i usiedli.', 'przywitały się'));
   assert.ok(accepts('Dawno się nie widzieliśmy!', 'się nie widziałyśmy'));

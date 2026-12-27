@@ -100,7 +100,8 @@ different rules.
 
 **What English leaves open** is accepted without your doing: *pan/pani* and the plural for
 “you”, a mixed group for “we”. For rules about the form itself (`PRES`, `PAST`, `FUT`, `IMP`,
-`COND`, `PRON`, `VOC`) those answers are “right as well”.
+`COND`, `PRON`, `VOC`) those answers are “right as well”. So is the second form where a verb has
+two in one place of its table (*zniknęły, znikły*).
 
 Other kinds of card, as objects in the same list:
 
