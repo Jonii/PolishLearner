@@ -55,12 +55,15 @@
     Object.values(PL.LEX).forEach(indexForms);
   }
 
+  // Some 130,000 forms go through here each time the site opens.
   function indexForms(L) {
-    for (const key in L.forms || {}) {
-      for (const v of L.forms[key]) {
+    const { lemma, forms } = L;
+    for (const key in forms || {}) {
+      for (const v of forms[key]) {
         const k = v.endsWith(' się') ? PL.norm(v).slice(0, -4) : PL.norm(v);      // bać się: the się may stand elsewhere (nie ma się czego bać)
-        const list = FORM_INDEX[k] = FORM_INDEX[k] || [];
-        if (!list.some(x => x.lemma === L.lemma && x.key === key)) list.push({ lemma: L.lemma, key });
+        const list = FORM_INDEX[k];
+        if (!list) FORM_INDEX[k] = [{ lemma, key }];
+        else if (!list.some(x => x.lemma === lemma && x.key === key)) list.push({ lemma, key });
       }
     }
     // gotów, beside gotowy
@@ -259,6 +262,7 @@
   // zgaś, masz: only to one person. Kup, sól and pal are nouns as well, so they count where a clause begins.
   const speaksToOne = text => [...PL.norm(text).matchAll(/\p{L}+/gu)].some(({ 0: w, index }) => {
     if (TO_ONE.test(w)) return true;
+    if (/[aeiouyąęó]$/.test(w)) return false;      // masz, byłeś, zgaś, daj: none of these forms ends in a vowel
     PL.meet(w);
     const hits = FORM_INDEX[w] || [], opens = /(^|[^\p{L}\s]\s*)$/u.test(text.slice(0, index));
     return hits.length > 0 && (opens ? hits.some(x => /2sg/.test(x.key)) : hits.every(x => /2sg/.test(x.key)));
@@ -345,29 +349,21 @@
   // The answer must be a real form of the cue word (or of a prefixed verb built on it).
   function validateCloze(it, d) {
     if (d.free) return;
+    // Only the main answer: another that is accepted may come from any word (Włóż / Załóż kurtkę). tools/check-content.js looks those up.
     const cueL = PL.LEX[it.cue];
-    const answers = [it.a].concat(it.alt);
-    answers.forEach(ans => {
-      let owners = lemmasOf(ans);
-      // zaproszeni, do zrobienia: declined participles and verbal nouns are looked up as they are needed
-      if (ans === it.a && cueL && !owners.includes(cueL.lemma)) { PL.meet(verbIn(ans)); owners = lemmasOf(ans); }
-      if (!owners.length) {
-        // An alternative may be any Polish word; tools/check-content.js looks those up.
-        if (ans === it.a && (cueL || PL.LEX[it.lemma])) PL.warn(`${it.rule}: "${ans}" is not a known form (cue "${it.cue}") in "${it.pre}{…}${it.post}"`);
-        return;
-      }
-      // Alternatives may come from a sibling word (Włóż / Załóż kurtkę); only the main answer
-      // has to belong to the cue.
-      if (ans !== it.a) return;
+    let owners = lemmasOf(it.a);
+    // zaproszeni, do zrobienia: declined participles and verbal nouns are looked up as they are needed
+    if (cueL && !owners.includes(cueL.lemma)) { PL.meet(verbIn(it.a)); owners = lemmasOf(it.a); }
+    if (!owners.length) {
+      if (cueL || PL.LEX[it.lemma]) PL.warn(`${it.rule}: "${it.a}" is not a known form (cue "${it.cue}") in "${it.pre}{…}${it.post}"`);
+    } else if (cueL) {
       const lem = (it.lemma || '').replace(/ się$/, '');
       const related = o => {
         const L = PL.LEX[o] || {};
         return o === it.cue || derivesFrom(o, it.cue) || PL.norm(o) === PL.norm(lem) || L.compOf === it.cue || (!!lem && bare(L.ipfOf || '') === lem);
       };
-      if (cueL && !owners.some(related)) {
-        PL.warn(`${it.rule}: "${ans}" is a form of ${owners.join('/')}, not of cue "${it.cue}"`);
-      }
-    });
+      if (!owners.some(related)) PL.warn(`${it.rule}: "${it.a}" is a form of ${owners.join('/')}, not of cue "${it.cue}"`);
+    }
     // Remember which lexeme the answer belongs to, for hints and diagnostics.
     if (!PL.LEX[it.lemma] || !keysOf(it.lemma, it.a).length) {
       const owners = lemmasOf(it.a);
