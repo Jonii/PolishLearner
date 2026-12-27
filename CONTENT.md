@@ -199,7 +199,8 @@ uwierzyć    verb pf   to believe           wierzyć      -            -
 wodospad    noun m3   waterfall            woda         -            wod:water|-o-|spad:fall
 ```
 
-- **kind**: `noun` with `m1 m2 m3 f n`, or `noun f plural only` and the like; `verb ipf`, `verb pf`,
+- **kind**: `noun` with `m1 m2 m3 f n`, or `noun f plural only`, `noun f singular only` and the like (names of
+  places have no plural anyway); `verb ipf`, `verb pf`,
   `verb both`; `adj`; `num`; anything else never changes (`adv`, `conj`, `part`, `interj`, `adj0` for
   *super*).
 - **meaning**: the commonest first. `;` between senses, `(informal)`, `(formal)`, `(literary)`,

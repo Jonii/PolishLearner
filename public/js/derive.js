@@ -462,8 +462,8 @@
   const harder = (x, b) => /rz.{1,5}$/.test(x.w) && !/rz/.test(b.w);
   // Warszawa → warszawianin, but not every word before -anin is a place.
   const abroad = only(b => named(b) || b.kind === 'noun' && /^(miasto|wieś|wyspa|góra|parafia|dom)$/.test(b.w));
-  // zakopać → zakopywać, przeczytać → przeczytywać: from verbs in -ać, wherever they got their prefix
-  const again = (x, b) => (b.kind === 'verb' && /[^aąeęoóuy]ać$/.test(b.w) && b.c < 0.45 && /[kgh].wać$/.test(x.w) === /iwać$/.test(x.w) ? -0.25 : 9);
+  // zakopać → zakopywać, przeczytać → przeczytywać: from verbs in -ać, wherever they got their prefix. Przerysować keeps its -ow-
+  const again = (x, b) => (b.kind === 'verb' && /[^aąeęoóuy]ać$/.test(b.w) && /ować$/.test(b.w) === /owywać$/.test(x.w) && b.c < 0.45 && /[kgh].wać$/.test(x.w) === /iwać$/.test(x.w) ? -0.25 : 9);
   const perfective = w => ((PL.LEX[w] || PL.LEX[`${w} się`] || {}).asp || (PL.rowOf(w) || {}).sort) === 'pf';
   // dyrekcja → dyrektor, regulować → regulator
   const latin = (x, b) => (b.kind === 'verb' ? (owac(b) ? 0 : 9) : /[csz]ja$|kta$/.test(b.w) ? -0.1 : 9);
@@ -805,7 +805,7 @@
     let all = [['', 0]];      // up to three letters may be wrong. A mark is left out sooner than put in: pięc is pięć, and hardly piec
     const cost = (c, ch) => (c === ch ? 0 : c === PL.stripDiacritics(ch) ? 1.1 : 1);
     for (const ch of PL.norm(w)) all = all.flatMap(([t, n]) => [...(MARKED[ch] || ch)].filter(c => c === ch || n < 2.5).map(c => [t + c, n + cost(c, ch)]));
-    return all.sort((a, b) => a[1] - b[1]).map(([t]) => t).slice(1).filter(t => { PL.meet(t); return PL.FORM_INDEX[t] || PL.LITTLE[t] || PL.MEMBER[t]; }).slice(0, 2);
+    return all.sort((a, b) => a[1] - b[1]).map(([t]) => t).slice(1).filter(t => PL.sayable(t) || PL.LITTLE[t] || PL.MEMBER[t]).slice(0, 2);
   }
 
   // The best ways to take an unknown word, three at most (głupka: głupek, głupka), as entries with tables; `made` is how each came

@@ -151,7 +151,7 @@
 
   // What may stand between a preposition and its noun besides adjectives: w bardzo dużym domu.
   const DEGREE = /^(bardzo|tak|dość|dosyć|całkiem|zupełnie|prawie|zbyt|niezbyt|nie|coraz|ponad|około|jeszcze|też|tylko)$/;
-  const TIME = /^(sekunda|minuta|minutka|godzina|godzinka|dzień|noc|tydzień|miesiąc|rok|lata|chwila|chwilka|chwileczka|moment|momencik|raz|kwadrans|doba|wieczór|ranek|poranek|wiek|poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela|weekend|kilometr|metr|złoty|euro|kilo|kilogram|litr|procent|krok|styczeń|luty|marzec|kwiecień|maj|czerwiec|lipiec|sierpień|wrzesień|październik|listopad|grudzień|wiosna|lato|jesień|zima)$/;
+  const TIME = /^(sekunda|minuta|minutka|godzina|godzinka|dzień|noc|tydzień|miesiąc|rok|lata|chwila|chwilka|chwileczka|moment|momencik|raz|kwadrans|doba|wieczór|ranek|poranek|popołudnie|przedpołudnie|wiek|poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela|weekend|kilometr|metr|złoty|euro|kilo|kilogram|litr|procent|krok|styczeń|luty|marzec|kwiecień|maj|czerwiec|lipiec|sierpień|wrzesień|październik|listopad|grudzień|wiosna|lato|jesień|zima)$/;
   const measures = x => could(x).some(r => TIME.test(r.word));
   // They point and ask, join clauses, or stand by themselves: no telling what they belong to.
   const LOOSE = /^(ten|to|tamten|taki|jaki|który|czyj|sam|jeden|co|cóż|kto|cokolwiek|ktokolwiek|nic|wszystko|wszystek|wszyscy|państwo|pan|pani|oba|obydwa|plus|minus)$/;

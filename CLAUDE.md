@@ -85,9 +85,12 @@ does not know the proofreader.
 - The tests use some words **because** the dictionary lacks them. Leave out: piernikarz,
   trzyosobowy, czterodniowy, bezśnieżny, kociarnia, druciarz, jasnowłosy, owadożerny,
   nieopłacony, prababcia, listonoszka, nieporównywalny, pracowniczka, interesująco, budująco,
-  czterokrotnie, grubasek, składalny, ściągalny, frytkarz, podkopać, rozgotować.
+  czterokrotnie, grubasek, składalny, ściągalny, frytkarz, podkopać, rozgotować, albumowy,
+  uniformowy, godzinowy, rozrywalnie, zegarkowo.
 - Left out of the dictionary because they are how people type others without Polish letters:
-  wiec, robie, radze, rade, widze, glos, grac, zona, gore, pal, miedza, rożny.
+  wiec, robie, radze, rade, widze, glos, grac, zona, gore, pal, miedza, rożny. And because their
+  forms are those of common words, or nearly: oda (*od*), możny (*można*), szczać (*na szczycie*).
+  Before a rare word goes in, look at what it does to sentences: `measure.js --diff`.
 - Vulgar words are in the dictionary, with a label, because people meet them. They are never on
   cards.
 

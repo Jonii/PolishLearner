@@ -188,6 +188,12 @@ test('good Polish that looks like a slip', () => {
   // the guidebook and the guide, the rota and the graphic designer
   ['Kupiłam dwa przewodniki po Rzymie.', 'Szukam pilota do telewizora, a mamy dwa piloty.', 'Grafiki na maj są już gotowe.', 'Zbieg wpadł w ręce policji.', 'To niezwykły zbieg okoliczności.'].forEach(still);
   ['Kot znikł za płotem.', 'Zadzwoń, a nuż jest w domu.', 'Woda zmienia się w parę, to jest przejście w stan lotny.', 'Kto późno przychodzi, ten sam sobie szkodzi.', 'Opowiedz nam ten żart, a potem powiedz drugi żart.'].forEach(still);
+  // what the participle does something to; shaped like a pear; a bracket closes what it opened
+  ['Kupiłam preparat odstraszający kleszcze.', 'Z kształtu przypomina gruszkę.', 'Zawiera mleko (razem z laktozą) oraz pochodne soi.', 'W niedzielne popołudnia chodzimy nad rzekę.'].forEach(still);
+  // a pawn is a thing or a being. And nobody who writes Tarzan means the genitive of “wallowings”
+  ['Przesunęła pionek o dwa pola.', 'Przesunęła pionka o dwa pola.', 'Tarzan mieszkał w dżungli.'].forEach(still);
+  // there is no plural of gauze whose genitive could excuse this one
+  assert.deepEqual([...PL.proof(PL.analyze('Nie zakręciłam gaz.'))[0].now], ['gazu']);
 });
 
 test('the reason fits the sentence it stands under', () => {

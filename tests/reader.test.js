@@ -244,3 +244,41 @@ test('za is “too” before a size, and what is too much stands in the genitive
   assert.ok(['Pijesz za dużo kawy.', 'To za duża porcja dla dziecka.', 'Ten płaszcz jest za długi.'].every(s => /^too/.test(za(s))));
   assert.ok(['Zapłacił za jego obiad.', 'Dziękuję za nową kurtkę.', 'Stoję za dużym drzewem.'].every(s => !/^too/.test(za(s))));
 });
+
+test('o with a figure: at five, or by five minutes', () => {
+  const o = s => read(s).find(x => PL.norm(x.t) === 'o').readings[0].m;
+  ['Wstałem o 5.', 'Autobus odjeżdża o 17.30 z rynku.', 'Spotkajmy się o 7 wieczorem.', 'O 8 rano jeszcze śpię.'].forEach(s => assert.equal(o(s), 'at', s));
+  ['Pociąg spóźnił się o 5 minut.', 'Wygraliśmy o 2 punkty.', 'Ceny wzrosły o 5%.', 'Jestem starszy o 3 lata.'].forEach(s => assert.equal(o(s), 'by', s));
+});
+
+test('from five on, what a figure counts stands in the genitive, and the reader says so', () => {
+  same([
+    ['Ten statek waży 500 ton.', 'ton=tona GEN'], ['Czekamy jeszcze na 5 osób.', 'osób=osoba GEN'], ['W tym kraju mieszka 10 mln ludzi.', 'ludzi=człowiek GEN'],
+    ['Pokłócili się o 20 złotych.', 'złotych=złoty GEN'], ['Mam 15 nowych słówek.', 'nowych=nowy GEN', 'słówek=słówko GEN'],
+    // not after 2, 3, 4 and what ends in them, nor where a preposition asks the noun itself
+    ['Kupiłam 3 bułki i 22 jajka.', 'bułki=bułka ACC', 'jajka=jajko ACC'], ['Byłem w 10 krajach.', 'krajach=kraj LOC'], ['Mieszkam na 5 piętrze.', 'piętrze=piętro LOC'],
+    // the money ends the phrase: what costs less is the bread
+    ['Chleb jest tu o dwa złote tańszy.', 'tańszy=tańszy NOM'], ['Mam dwa złote zegarki.', 'zegarki=zegarek ACC'],
+  ]);
+  const ton = read('Ten statek waży 500 ton.').find(x => x.t === 'ton');
+  assert.deepEqual([ton.asked, ton.after], ['many', '500']);
+  const small = (s, w) => read(s).find(x => PL.norm(x.t) === w).readings[0].m;
+  Object.entries({
+    'Ceny spadły o 10 procent.': ['o', /^by$/], 'Wyszła o 10 minut za wcześnie.': ['o', /^by$/], 'Wrócę o 10.': ['o', /at/], 'Poprosił o 10 minut przerwy.': ['o', /^for$/],
+    'Dostaliśmy po 5 cukierków.': ['po', /each$/], 'Bilety są po 30 złotych.': ['po', /each$/], 'Poszła do sklepu po 5 bułek.': ['po', /fetch/],
+    'Czekamy jeszcze na 5 osób.': ['na', /^for$/], 'Za 10 minut wychodzę.': ['za', /^in$/], 'Pokój ma 3 na 4 metry.': ['na', /^by$/], 'Zdało 9 na 10 uczniów.': ['na', /^out of$/],
+  }).forEach(([s, [w, wants]]) => assert.match(small(s, w), wants, s));
+});
+
+test('wyjść is to go out, unless something asks for exits', () => same([
+  ['Nie odważyła się wejść do wody.', 'wejść=wejść inf'], ['Nie mam dziś ochoty wyjść z domu.', 'wyjść=wyjść inf'], ['Nie zgodzili się przejść na drugą stronę.', 'przejść=przejść inf'],
+  ['Nie ma tu innych wyjść.', 'wyjść=wyjście GEN'], ['Szukamy przejść dla pieszych.', 'przejść=przejście GEN'], ['Budynek ma pięć wyjść.', 'wyjść=wyjście GEN'],
+  ['Łatwiej kupić kwiaty, niż je podlewać.', 'je=one ACC'], ['Dziecko je banana.', 'je=jeść pres.3sg'],
+]));
+
+test('a rare word gives way to its everyday twin, also in a long dictionary', () => same([
+  ['Nie złość się na mnie.', 'złość=złościć imp.2sg'], ['Jego złość szybko minęła.', 'złość=złość NOM'],
+  ['Uczę się mówić po włosku.', 'włosku=włoski po'], ['Wszystko wisi na włosku.', 'włosku=włosek LOC'],
+  ['Chodźmy tam razem!', 'razem=razem little'], ['Tym razem ja płacę.', 'razem=raz INS'],
+  ['Mamy przerąbane.', 'Mamy=mieć pres.1pl'], ['Produkcję stali szacuje się co roku.', 'stali=stal GEN'],
+]));

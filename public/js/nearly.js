@@ -31,6 +31,7 @@
   const { norm } = PL;
   const formsLike = t => { PL.meet(t); return (PL.FORM_INDEX[t] || []).filter(f => !PL.LEX[f.lemma].hidden || PL.LEX[f.lemma].supOf || PL.LEX[f.lemma].compOf); };      // not the bound bierać
   const exists = t => !!(formsLike(t).length || PL.LITTLE[t] || PL.MEMBER[t] || PL.PREP[t]);
+  const likely = t => !!(PL.LITTLE[t] || PL.MEMBER[t] || PL.PREP[t] || (formsLike(t).length && PL.sayable(t)));      // to be meant
   // The commonest first. The words of the site itself are common ones.
   const rank = w => { const L = PL.LEX[w]; return L && L.row ? L.row.rank + 500 : PL.LITTLE[w] || PL.PREP[w] ? 0 : 200; };
   const rankOf = t => (PL.LITTLE[t] || PL.PREP[t] ? 0 : Math.min(...(PL.FORM_INDEX[t] || [{ lemma: t }]).map(f => rank(f.lemma))));
@@ -84,7 +85,7 @@
     const found = [];
     for (const [t, { cost, swaps }] of all) {
       if (found.length && cost > found[0].far + 0.5) break;
-      if (t !== w && exists(t)) found.push({ t, by: 'ear', swaps, far: cost, cost: cost + Math.min(rankOf(t), 9000) / 9000 });
+      if (t !== w && likely(t)) found.push({ t, by: 'ear', swaps, far: cost, cost: cost + Math.min(rankOf(t), 9000) / 9000 });
     }
     // rozumię, umię: hardly rozumie, for the -ę says I
     found.slice().forEach(f => {
@@ -272,7 +273,7 @@
   function mistyped(word) {
     const w = norm(word), out = new Map();
     if (w.length < 4 || w.length > 16 || !/^\p{L}+$/u.test(w)) return [];
-    const keep = (t, what, cost) => { if (t !== w && !(out.has(t) && out.get(t).cost <= cost) && exists(t)) out.set(t, { t, by: 'slip', what, cost: cost + Math.min(rankOf(t), 9000) / 9000 }); };
+    const keep = (t, what, cost) => { if (t !== w && !(out.has(t) && out.get(t).cost <= cost) && likely(t)) out.set(t, { t, by: 'slip', what, cost: cost + Math.min(rankOf(t), 9000) / 9000 }); };
     for (let i = 0; i <= w.length; i++) {
       const a = w.slice(0, i), b = w.slice(i);
       if (b.length > 1) keep(a + b[1] + b[0] + b.slice(2), 'Two letters have changed places', 2);

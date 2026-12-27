@@ -231,6 +231,7 @@
   function holder(words, i) {
     let j = i;
     while (j > 0 && !words[j].breaks && words[j - 1].readings[0].pos === 'adj' && !is.counts(words[j - 1].readings[0])) j--;
+    if (j < i && /^pa\b/.test(key(words[i - 1])) && PL.takesObject(word(words[i - 1]))) return null;      // środek odstraszający komary
     return j > 0 && !words[j].breaks ? words[j - 1] : null;
   }
   const plain = x => sure(x) && onlyNoun(x) && !loose(x) && !measures(x) && !x.digits && only(x, ['NOM', 'ACC', 'VOC']);
@@ -250,7 +251,7 @@
     const country = capital(x) && !x.starts && /^\p{Lu}/u.test(word(x)) && key(x) === 'sg.NOM' && x.readings.every(r => r.pos === 'adj' || /^sg\.(NOM|VOC)$/.test(r.key || ''));      // Polska is an adjective, too
     if (!sure(x) || !(onlyNoun(x) || country) || loose(x) || measures(x) || x.digits || /^(odrobinę|chwilę|trochę|raz)$/.test(norm(x.t)) || !(country || only(x, ['NOM', 'ACC', 'VOC', ...(norm(x.t) === 'matematyka' ? ['GEN'] : [])])) || next(words, i)) return null;
     const P = holder(words, i), j = words.indexOf(P);
-    if (!P || !sure(P) || !onlyNoun(P) || !HAS.test(word(P)) || caseOf(P.readings[0]) === 'DAT' || (P.had.gov && (/^(na|za|o|w|pod|przez)$/.test(P.had.gov.word) || (P.had.gov.word === 'do' && word(P) === 'koniec'))) || PL.isPerson(x) !== false && capital(x) && PL.isPerson(P)) return null;      // na koniec film; król Artur
+    if (!P || !sure(P) || !onlyNoun(P) || !HAS.test(word(P)) || caseOf(P.readings[0]) === 'DAT' || (P.had.gov && (/^(na|za|o|w|pod|przez)$/.test(P.had.gov.word) || (P.had.gov.word === 'do' && word(P) === 'koniec') || (P.had.gov.word === 'z' && /^(kolor|kształt|wygląd|charakter|twarz|zachowanie|nazwa)$/.test(word(P))))) || PL.isPerson(x) !== false && capital(x) && PL.isPerson(P)) return null;      // na koniec film; król Artur
     if (capital(x) && (/^(ulica|imię|nazwisko|nazwa|tytuł|centrum|zdjęcie|bohater|autor(ka)?)$/.test(word(P)) || x.name)) return null;                      // ulica Polna, imię Anna
     if (PL.isPerson(P) && P.had.verb && /^komuś/.test(PL.frameOf(PL.dictionaryForm(P.had.verb)) || '')) return null;           // Dał nauczycielkę kwiaty: two things given, see twoObjects() in wording.js
     if (words.slice(j + 1, i).some(y => !y.readings[0].sure)) return null;                                                 // Koniec wieńczy dzieło: if wieńczy were unknown

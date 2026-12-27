@@ -49,7 +49,7 @@ public/js/
   conjugate.js   full tables for verbs that have none of their own
   compile.js     PL.compile(): data → exercises
   options.js     wrong answers worth thinking about
-  dictionary.js  9,600 words that open when they are met
+  dictionary.js  13,300 words that open when they are met
   derive.js      cuts words into pieces; understands words that are in no list
   nearly.js      what was meant by a word that does not exist
   analyze.js     the reader: PL.analyze(text)
@@ -178,7 +178,7 @@ have Claude look at a text that matters.
 `tools/dictionary/words.tsv` says which words there are, what they mean, what they are
 built from and, where the automatic cut fails, how they come apart. `build.py` fetches all
 their forms from Morfeusz 2 (SGJP), finds the patterns they share, and writes
-`public/data/dictionary.js`: one short line a word, 600 KB for a quarter of a million forms. A
+`public/data/dictionary.js`: one short line a word, 840 KB (320 KB on the wire) for a quarter of a million forms. A
 word joins the lexicon only when a text or a link asks for it.
 
 **No form in it was made up by a language model.** The meanings were, and have been

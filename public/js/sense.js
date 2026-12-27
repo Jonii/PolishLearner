@@ -192,9 +192,9 @@
       if (c.opens && c.i && earlier.length && verb && /^(jeśli|jeżeli|gdy|gdyby.*|kiedy|skoro|jak)$/.test(t(earlier[0]))) return 'then';
       if (c.opens && is(c.next, /^(ja|ty|on|ona|my|wy|oni|one|dzięki|przez|dlatego)$/) && !(is(c.next, /^przez$/) && verb)) return 'it is';
       if (verb || !after.length) return '';
-      const told = part(said) || (said && /^(dobrze|źle|prawda|nieprawda|dzięki)$/.test(t(said)));
+      const told = part(said) || (said && said.digits) || (said && /^(dobrze|źle|prawda|nieprawda|dzięki)$/.test(t(said)));
       if (!told) return '';
-      const quantity = before.some(y => counts(best(y)) || is(y, /^(około|ponad|prawie|dużo|wiele|niewiele|większość|połowa)$/));
+      const quantity = said.digits || before.some(y => counts(best(y)) || is(y, /^(około|ponad|prawie|dużo|wiele|niewiele|większość|połowa)$/));
       const S = [...before].reverse().find(y => (part(y) && !(y.with && before.includes(y.with))) || (/^\p{Lu}/u.test(y.t) && best(y).kind === 'guess'));
       if (quantity) return 'is';
       if (S) return /^pl|^[vp]\./.test(best(S).slot || best(S).key || '') || before.some((y, k) => t(y) === 'i' && k && part(before[k - 1])) ? 'are' : 'is';
@@ -285,6 +285,16 @@
 
   const FEELS = /^(radość|strach|wstyd|zazdrość|złość|ciekawość|miłość|rozpacz|głód|zimno|ból|zmęczenie|szczęście|żal|wściekłość|zachwyt|wdzięczność|przyzwyczajenie|litość|lęk|nuda|śmiech)$/;
   const CHANGES = /^(z|za|wy|prze|roz|po|u)?(mienić|mieniać|dzielić|kroić|ciąć|robić|łamać|siekać|tłumaczyć|kładać|piłować|rąbać|rżnąć|drzeć|bić|sypać|cinać|łożyć)$|^rozpa(ść|dać)$/;
+  const DISTANCE = /^(metr|kilometr|centymetr|milimetr|mila|stopa|cal)$/;
+  // wstać o 5, o 17.30 z Krakowa, o 7 wieczorem: at. But o 5 minut, o 2 punkty: by
+  const CLOCK = /^\s*([01]?\d|2[0-4])([:.][0-5]\d)?\s*($|[.,;!?…)”"–-])/;
+  const grows = c => c.clause.some(y => BY_HOW_MUCH.test(lemma(y)));
+  function clock(c) {
+    if (!CLOCK.test(c.x.behind || '') || grows(c)) return false;
+    const r = c.next && best(c.next);
+    return !r || !PL.is.nominal(r) || r.word === 'ten' || !/^((sg|pl|[mfnpv])\.(NOM|ACC)|(pl|[pv])\.GEN)$/.test(r.slot || r.key || '');
+  }
+  const BY_HOW_MUCH = /^((wz|u|ob|prze)?ros(nąć)|wzrastać|(s|o)pa(ść|dać)|z?maleć|z(mniejsz|więksk?sz)(yć|ać)|(pod|ob)nie?(ść|osić)|(ob)niż(yć|ać)|podwyższ(yć|ać)|skr(ócić|acać)|(wy|prze)dłuż(yć|ać)|przesu(nąć|wać)|(s|o)późni(ć|ać)|wyprzedz(ić|ać)|przekr(oczyć|aczać)|(po)?mylić|(z|po)?drożeć|(po|s)?tanieć|powiększ(yć|ać)|przewyższ(yć|ać)|popraw(ić|iać)|(pod)?sk(oczyć|akiwać))$/;
   const FALLS = /^(s|u|o)?pa(ść|dać)$/, TASTES = /^(smakować|pachnieć|brzmieć|wyglądać)$/;
 
   const PREPS = {
@@ -298,11 +308,19 @@
     },
     // od czasu wojny: since; od początku, od momentu narodzin: from
     od: (c, n) => ([c.prev, ...c.before.slice(-3)].some(more) ? 'than' : lemma(n) === 'czas' && !has(c.after, /^do$/) ? 'since' : /^(początek|narodziny|urodzenie)$/.test(lemma(n)) ? 'from' : ''),
-    o: (c, n, k) => (k === 'ACC' && (c.before.slice(-2).some(more) || c.after.slice(1, 4).some(more)) ? 'by' : ''),
-    po: (c, n, k) => (k === 'ACC' && c.after.slice(0, 3).some(y => MONEY.test(lemma(y)) || MONEY.test(t(y))) ? 'at … each' : ''),
+    // o rok starszy, wzrosnąć o połowę, spóźnić się o 10 minut: by how much
+    o: (c, n, k) => (k === 'ACC' && !clock(c) && (c.before.slice(-2).some(more) || c.after.slice(1, 4).some(more) || grows(c) || LASTS.test(lemma(n)) || n.digits) ? 'by' : ''),
+    // po dwa złote: at; dostali po 5 jabłek: each. But: iść po dwa piwa
+    po(c, n, k) {
+      if (k !== 'ACC') return '';
+      if (c.after.slice(0, 3).some(y => MONEY.test(lemma(y)) || MONEY.test(t(y)))) return 'at … each';
+      return (n.digits || (c.next && counts(best(c.next)))) && !c.clause.some(y => PL.isMotion(lemma(y))) ? '… each' : '';
+    },
     na(c, n, k) {
       const w = lemma(n).toLowerCase(), verbs = c.before.concat(c.after).filter(y => isVerb(best(y))).map(lemma);
       if (k === 'LOC') return ON_IS_AT.test(w) ? 'at' : ON_IS_IN.test(w) ? 'in' : 'on';
+      if (n.digits && digit(c.x)) return DISTANCE.test(w) ? 'by' : 'out of';                                                // 3 na 4 metry; 9 na 10 lekarzy
+      if (n.digits && DISTANCE.test(w)) return 'over';                                                                       // bieg na 100 metrów
       const goes = verbs.some(v => PL.isMotion(v)), p = c.prev;                                   // będziesz mógł przyjść
       if (LASTS.test(w) && p && (/^razy?$/.test(t(p)) || (inCase(p, 'GEN') && !p.had.gov && best(p).pos === 'noun'))) return 'per';      // dwa razy na dzień
       if (verbs.some(v => CHANGES.test(v))) return 'into';                                                                   // zmienić na, pokroić na
@@ -366,7 +384,7 @@
       if (r.fixed || r.kind === 'guess' || r.kind === 'prefixed') return;
       const c = around(words, i), w = t(x);
       if (r.kind === 'prep') {
-        const m = (r.noun && r.m !== 'too' && ((RATHER[r.word] && RATHER[r.word](c, r.noun, r.case)) || (r.plain && PREPS[r.word] && PREPS[r.word](c, r.noun, r.case)))) || (r.word === 'o' && is(c.next, /^ile$/) ? 'by' : '');
+        const m = (r.noun && r.m !== 'too' && ((RATHER[r.word] && RATHER[r.word](c, r.noun, r.case)) || (r.plain && PREPS[r.word] && PREPS[r.word](c, r.noun, r.case)))) || (r.word !== 'o' ? '' : is(c.next, /^ile$/) || (/\d/.test(x.behind || '') && grows(c)) ? 'by' : clock(c) ? 'at' : '');
         if (m) r.m = m;
         return;
       }

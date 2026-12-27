@@ -41,7 +41,9 @@ MARKED = ('po_liczebniku', 'char', 'rzad', 'daw', 'przest', 'arch', 'niepopr', '
 MEN = ['m1', 'm2', 'm3']
 VERB = ('inf', 'fin', 'praet', 'impt', 'imps', 'ger', 'pact', 'ppas', 'pcon', 'pant', 'bedzie')
 # One word on the site, two in SGJP that decline differently: zamku of the castle, zamka of the lock.
-BOTH = {'zamek', 'klon', 'czoło'}
+BOTH = {'zamek', 'klon', 'czoło', 'pionek'}
+# Places of which there are two: obie Ameryki, obie Koree.
+TWO_OF = {'Ameryka', 'Korea'}
 # And where only one of them is meant, its genitive (nominative plural for names): the lion, not the Bulgarian lew.
 LIKE = {'lew': 'lwa', 'bal': 'balu', 'marsz': 'marszu', 'Małopolska': 'Małopolski', 'Gabriel': 'Gabrielowie', 'Grzegorz': 'Grzegorzowie',
         'Karol': 'Karolowie', 'Maciej': 'Maciejowie'}
@@ -377,6 +379,9 @@ def main():
             continue
         if pos in TABLE:
             es = entries(word, kind)
+            # There is one Gaza, and gauze is not counted. Their plurals would only be in the way: gaz is gas.
+            if 'singular only' in kind or (re.match('noun (m3|f|n)$', kind) and word[0].isupper() and not re.search('woman|name', gloss) and word not in TWO_OF):
+                es = [e for e in es if not e[1].startswith('subst:pl')]
             p = TABLE[pos](word, es, *(kind.split()[1:2] if pos == 'noun' else []))
             if not p:
                 warnings.append(f'{word}: no forms found for "{kind}"')

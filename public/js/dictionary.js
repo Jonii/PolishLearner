@@ -6,7 +6,7 @@
 
    1. What the site's own words lacked: full tables for the family words
       and participles for the verbs. These join PL.LEX at the start.
-   2. Some five thousand more common words, for reading. Written out,
+   2. Some thirteen thousand more words, for reading. Written out,
       they would be a quarter of a million forms, so a word joins PL.LEX
       only when it is needed, marked `extra`: the exercises leave it alone.
 
@@ -19,7 +19,7 @@
      PL.find('borrow')        looks a word up: English, or any Polish form
 
    Depends on: PL (core.js, morph.js, compile.js)
-   Adds to PL: dictionary(), siteTables(), meet(), openWord(), wordRow(), glossOf(), builtFrom(), find(), wordCount(), takesObject(),
+   Adds to PL: dictionary(), siteTables(), meet(), sayable(), openWord(), wordRow(), glossOf(), builtFrom(), find(), wordCount(), takesObject(),
      and for derive.js rows(), rowOf(), endingsOf(), newRow(), tableOf()
    ═══════════════════════════════════════════════════════════════ */
 
@@ -191,6 +191,16 @@
     followed(k);
     declined(k);
     twofold(k);
+  }
+
+  // Would anybody say it? tarzań, “of wallowings”, and dozo, “O dose!”, are in the tables, and no one who typed tarzan or
+  // dożo meant them.
+  function sayable(form) {
+    meet(form);
+    return (PL.FORM_INDEX[PL.norm(form)] || []).some(({ lemma, key }) => {
+      const L = PL.LEX[lemma];
+      return !/^vn\.pl/.test(key) && !(key === 'sg.VOC' && L.g !== 'm1' && L.row && L.row.rank > 3000 && !/(ko|ku|[scn]iu)$/.test(form));
+    });
   }
 
   // uwielbiając, siedziano, zrobiwszy: in no table, but the verb is known and its stems say the rest. From each such form
@@ -394,5 +404,5 @@
   const newRow = row => { read(); ROW[row.w] = { ...row, made: true }; };
   const tableOf = row => enter(row, { extra: true });
 
-  Object.assign(PL, { dictionary, siteTables, meet, openWord, wordRow, glossOf, builtFrom, find, wordCount, takesObject, rows, rowOf: rowNamed, endingsOf: endings, newRow, tableOf });
+  Object.assign(PL, { dictionary, siteTables, meet, sayable, openWord, wordRow, glossOf, builtFrom, find, wordCount, takesObject, rows, rowOf: rowNamed, endingsOf: endings, newRow, tableOf });
 })();

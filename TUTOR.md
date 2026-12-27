@@ -10,7 +10,7 @@ There are two kinds of knowledge on this site.
 
 **What is finite and does not change** is written ahead of time, checked, and
 shipped as plain files: the rules, the word families, the 11,500 exercises, a
-dictionary with every form of 9,600 words, the reader that takes any text apart,
+dictionary with every form of 13,300 words, the reader that takes any text apart,
 the proofreader for typical mistakes. It is free, instant, the same every day,
 and has been read by more than one pair of eyes. A language model adds nothing to
 a declension table except the chance that it is wrong today.
