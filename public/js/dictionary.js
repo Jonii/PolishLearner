@@ -57,15 +57,24 @@
   }
 
   // Can this verb be done to something? czytać can, spać cannot. A few that lack the participle still take an object
-  // (wolę kawę), and a few that have one in the books hardly ever do.
+  // (wolę kawę), and a few that have one in the books hardly ever do. Pęknięty, zamarznięty: that says what has become of the
+  // doer, there is no object (pękło lustro).
   const YET = /^(woleć|umieć|prze(jść|chodzić)|obejść|najść|(za)?ryzykować|odpowiedzieć)$/;
   const HARDLY = new Set(`kosztować czekać głosować zerknąć wyglądać zasłużyć zadbać pomyśleć gadać marzyć zatęsknić żartować wracać wrócić wyjeżdżać docierać dotrzeć dochodzić
-    zrezygnować zwlekać telefonować odpocząć zwątpić panować dominować decydować zadecydować`.split(/\s+/));
+    zrezygnować zwlekać telefonować odpocząć zwątpić panować dominować decydować zadecydować
+    pęknąć popękać zamarznąć przemarznąć przemarzać zmarznąć zmoknąć przemoknąć przesiąknąć schnąć uschnąć wyschnąć zaschnąć zwiędnąć ostygnąć wystygnąć zastygnąć zmięknąć
+    zakrzepnąć opuchnąć spuchnąć zakwitnąć rozkwitnąć dorosnąć odrosnąć urosnąć wyrosnąć przyrosnąć zrosnąć rozrosnąć zatonąć wyginąć skonać spełznąć wpełznąć nadciągnąć nadciągać
+    opadać odstawać wystawać wezbrać ruszyć wyruszyć wyruszać zmierzać wylatywać sunąć szybować zboczyć zsiąść nadepnąć wdepnąć przebrnąć machnąć kiwnąć ochrypnąć ochłonąć
+    odchrząknąć pisnąć piać zapiać krwawić łzawić śnieżyć lśnić obowiązywać uczęszczać asystować protestować zaprotestować zapłakać kłamać spanikować ześwirować zbankrutować
+    wypocząć wypoczywać zaspać stacjonować pudłować potańczyć ucierpieć zasmakować zapracować wymięknąć handlować władać żonglować dyskutować zawinić`.split(/\s+/));
   let alone = null;
-  function takesObject(w) {
+  function passive(w) {
     alone = alone || new Set(data && data.alone ? data.alone.trim().split(/\s+/) : []);
+    return !alone.has(bare(w));
+  }
+  function takesObject(w) {
     const v = bare(w);
-    return YET.test(v) || !(alone.has(v) || HARDLY.has(v) || /(lecieć|paść)$/.test(v));
+    return YET.test(v) || (passive(v) && !HARDLY.has(v) && !/(lecieć|paść)$/.test(v));
   }
 
   /* ── From pattern to table ── */
@@ -233,7 +242,7 @@
       const f = k.replace(end, back);
       if (f === k) return;
       meet(f);
-      (PL.FORM_INDEX[f] || []).forEach(({ lemma }) => { const L = PL.LEX[lemma]; if (L && L.pos === 'verb' && !L.now && !L.bound && !L.forms[key] && (key !== 'pp' || PL.takesObject(lemma)) && PL.follows(L, key).includes(k)) note(k, lemma, key); });
+      (PL.FORM_INDEX[f] || []).forEach(({ lemma }) => { const L = PL.LEX[lemma]; if (L && L.pos === 'verb' && !L.now && !L.bound && !L.forms[key] && (key !== 'pp' || passive(lemma)) && PL.follows(L, key).includes(k)) note(k, lemma, key); });
     });
   }
 

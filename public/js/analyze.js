@@ -269,6 +269,9 @@
   const twin = (r, x) => x.readings.some(y => y.word && y.word !== r.word && PL.unnumbered(y.word) === PL.unnumbered(r.word));
   // But time itself comes and goes: minęły dwa lata
   const COMES = /^(minąć|mijać|upłynąć|upływać|na(dejść|dchodzić|stać|stawać)|przy(jść|chodzić)|zbliż(ać|yć)|zacz(ąć|ynać)|(s|za)?kończyć|(po)?zosta(ć|wać))$/;
+  // Świeci słońce, bije serce, uderzył piorun, gra zespół: the verbs can have an object, but not that one
+  const NATURE = [[/świecić$/, /^(słońce|księżyc|gwiazda)$/], [/^(za|wy)?bić$/, /^(serce|dzwon|zegar|północ|południe)$/], [/^(uderzyć|strzelić|trzasnąć|walnąć)$/, /^piorun$/],
+    [/^(za)?(grać|śpiewać)$/, /^(zespół|chór|radio|skrzypce|organy|ptak|słowik)$/]];
   const howLong = (r, nextUp) => isTime(r) || (r.pos !== 'noun' && !!nextUp && nextUp.readings.some(isTime));
   // What a preposition or a verb asks for goes on past these to the noun: z dwoma nowymi kolegami; not past na pięć | minut.
   const passes = r => r.pos === 'adj' || r.pos === 'a' || (counts(r) && !(isNumber(r) && /NOM|ACC/.test(caseIn(r))));
@@ -336,8 +339,11 @@
       const sie = clause.some(x => PL.norm(x.t) === 'się'), here = r => finite(r) && (sie || !neverWithout(r));      // stara kobieta: nobody tries anything without się
       // mój były mąż, ta stała praca: between such a word and its noun nothing is a verb, as long as there is another one
       const framed = (x, i) => { const B = clause[i - 1], N = clause[i + 1], cells = x.readings.filter(r => r.pos === 'adj').map(r => r.slot || r.key); return !!B && !!N && OWNER.test(PL.norm(B.t)) && N.readings.some(n => n.pos === 'noun' && cells.includes(`${slotFor(n)}.${caseIn(n)}`)); };
-      // Motyl to dorosła postać gąsienicy: nor after the "to" that says what something is
-      const thatIs = x => { const i = clause.indexOf(x); return i > 1 && PL.norm(clause[i - 1].t) === 'to' && !!clause[i + 1] && clause[i + 1].readings.some(n => n.pos === 'noun') && x.readings.some(r => LOOKS.test(r.key || '') && r.word !== 'być'); };
+      // Motyl to dorosła postać gąsienicy, to stały klient: nor after the "to" that says what something is
+      const thatIs = x => {
+        const i = clause.indexOf(x), N = clause[i + 1], one = !!N && x.readings.some(a => a.pos === 'adj' && (a.slot || a.key) === 'm.NOM') && N.readings.some(n => n.pos === 'noun' && caseIn(n) === 'NOM' && slotFor(n) === 'm');
+        return i > 0 && PL.norm(clause[i - 1].t) === 'to' && !!N && N.readings.some(n => n.pos === 'noun') && x.readings.some(r => r.word !== 'być' && ((i > 1 && LOOKS.test(r.key || '')) || (one && r.key === 'past.3pl.p')));
+      };
       // osiedli nad rzeką: nor is anything that the preposition before it can have
       const held = x => { const i = clause.indexOf(x), p = i > 0 && clause[i - 1].readings.find(r => r.kind === 'prep'); return !!p && x.readings.some(r => nominal(r) && caseIn(r) in p.cases); };
       const verbs = clause.filter(x => x.readings.some(here) && !held(x)), free = verbs.filter(x => !framed(x, clause.indexOf(x)) && !thatIs(x));
@@ -558,6 +564,7 @@
             if (r.pos === 'noun' && prev && isDoing(prev.readings[0]) && !!prev.readings[0].word && PL.takesObject(prev.readings[0].word) && !wantsObject(ASKS[prev.readings[0].word] || []) && !x.readings.some(y => y.pos === 'noun' && prev.readings.some(a => a.pos === 'adj' && (a.slot || a.key) === `${slotFor(y)}.${caseIn(y)}`))) s += { ACC: 1.5, NOM: -1 }[c] || 0;
             if (r.pos !== 'adj' && byWhich && byWhich.includes(c)) s += 2.5;      // ręce pełne roboty
             if (c === 'DAT' && r.pos === 'noun' && prev && prev.noun && caseIn(prev.readings[0]) === 'DAT') s -= 1.5;      // poddany transfuzji krwi
+            if (cell === 'sg.DAT' && !asks.includes('DAT') && isTime(r)) s -= 1;      // Tej nocy nie spałem: that night, not to it
             if (cell === 'pl.DAT' && !asks.includes('DAT') && !gives(name)) s -= 0.8;      // Uderzył grom: a thunderbolt, not “to the games”
             if (c === 'DAT' && /m$/.test(k) && clauseAt(words, i).some(y => /^(wz|za)broni/.test(PL.norm(y.t)))) s += 4;      // Nieupoważnionym wstęp wzbroniony: whom it is forbidden to
             // Położyłem na stole ciastka: what the verb still lacks. But: w centrum miasta
@@ -720,8 +727,8 @@
       if (!finite(v) || !/\.3/.test(v.key) || !v.word) return;
       const opens = words.slice(0, i + 1).reverse().find(y => y.breaks || y === words[0]);
       const said = (PL.norm(opens.t) === 'jak' && TELLS.test(v.word)) || (v.word === 'mieć' && words.slice(i, i + 4).some(y => PL.norm(y.t) === 'imię'));
-      const comes = COMES.test(v.word), never = said || !PL.takesObject(v.word) || sieBy(words, i);
-      if ((!never && !comes) || (/^(u?dać|dawać)$/.test(v.word) && infinitiveAfter(words, i))) return;      // da się złapać dwie sroki
+      const comes = COMES.test(v.word), never = said || !PL.takesObject(v.word) || sieBy(words, i), own = (NATURE.find(([verb]) => verb.test(v.word)) || [])[1];
+      if ((!never && !comes && !own) || (/^(u?dać|dawać)$/.test(v.word) && infinitiveAfter(words, i))) return;      // da się złapać dwie sroki
       const cut = words.findIndex((y, k) => k > i && y.breaks), rest = words.slice(i + 1, cut < 0 ? undefined : cut);
       const from = i - words.slice(0, i + 1).reverse().findIndex(y => y.breaks), clause = words.slice(from > i ? 0 : from, i).concat(rest);
       if (clause.some(y => nominal(y.readings[0]) && caseIn(y.readings[0]) === 'NOM')) return;
@@ -729,8 +736,9 @@
       const nom = y => { const b = y.readings[0]; return y.readings.find(r => r.word === b.word && r.pos === b.pos && caseIn(r) === 'NOM' && !mismatch(v, r)); };
       // Mogli przegapić pociąg: the infinitive takes it. But: Na ten bilet mogą wejść dwie osoby; może ją pokryć kurz; zaczyna się wyłaniać zarys
       const taken = clause.some(y => !y.had.gov && nominal(y.readings[0]) && caseIn(y.readings[0]) === 'ACC' && ((y.readings[0].pos === 'pron' && !counts(y.readings[0])) || words.indexOf(y) < i) && !howLong(y.readings[0])) || (!neverWithout(v) && clause.some(y => PL.norm(y.t) === 'się'));
-      const itsOwn = y => { const W = y.had.verb; return !W || W === V || W.readings[0].key !== 'inf' || taken || !PL.takesObject(W.readings[0].word || ''); };
-      const N = rest.find((y, k) => { const b = y.readings[0]; return !y.had.gov && !y.with && itsOwn(y) && caseIn(b) === 'ACC' && (b.pos === 'noun' || (isNumber(b) && !/^past.*[mf]$/.test(v.key))) && (howLong(b, rest[k + 1]) ? comes : never) && nom(y); });
+      // Zasnął za kierownicą i miał wypadek: nor what the next verb takes
+      const itsOwn = y => { const W = y.had.verb; return !W || W === V || !PL.takesObject(W.readings[0].word || '') || (W.readings[0].key === 'inf' ? taken : !finite(W.readings[0])); };
+      const N = rest.find((y, k) => { const b = y.readings[0]; return !y.had.gov && !y.with && itsOwn(y) && caseIn(b) === 'ACC' && (b.pos === 'noun' || (isNumber(b) && !/^past.*[mf]$/.test(v.key))) && (howLong(b, rest[k + 1]) ? comes : never || (own && own.test(b.word))) && nom(y); });
       if (!N) return;
       raise(N, nom(N));
       rest.filter(y => y.with === N && nom(y)).forEach(y => raise(y, y.readings.find(r => r.word === y.readings[0].word && caseIn(r) === 'NOM' && (r.slot || r.key).split('.')[0] === slotFor(N.readings[0])) || nom(y)));
@@ -842,6 +850,7 @@
         const at = words.indexOf(A), asks = at < i ? takesCase(words, at) : null;
         if (asks && N.readings.some(n => isNoun(n) && asks.includes(caseIn(n)))) return;
         if (A.soleVerb && isVerb(A.readings[0]) && at && !A.breaks && words[at - 1].had.gov) return;      // Przed nami stała śmiejąca się dziewczyna.
+        if (words[at + 1] && !words[at + 1].breaks && PL.norm(words[at + 1].t) === 'się' && A.readings.some(r => finite(r) && r.word && withSie(r))) return;      // Metoda okazała się dobra: not the imposing one
         if (A.soleVerb && does(N, A, i, at)) return;
         if (A.soleVerb && A.readings.some(A.soleVerb) && (sieBy(words, words.indexOf(A)) || A.readings.filter(isAdj).every(r => DECLINED.test(r.key)))) return;
         let best = null;

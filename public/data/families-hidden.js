@@ -321,7 +321,7 @@ PL.nest({
       ex: [['Notariusz {poświadczył} mój podpis.', 'The notary certified my signature.']] }],
     ['wyświadczyć', 'wy-|świadcz|-yć', 'to do (somebody a favour)', 'PFX:wy', 'świadczyć', { p: 'done', s: 'do (a favour)', ipf: 'wyświadczać',
       ex: [['{Wyświadcz} mi przysługę i nic nie mów.', 'Do me a favour and don’t say anything. (to a friend)']] }],
-    ['świadomy', 'świadom|-y', 'aware, conscious; deliberate', null, null],
+    ['świadomy', 'świadom|-y', 'aware, conscious; deliberate', null, null, { pos: 'adj' }],
     ['nieświadomy', 'nie-|świadom|-y', 'unaware', 'ADJ:neg', 'świadomy', {
       ex: [['Był {nieświadomy|nieświadom} zagrożenia.', 'He was unaware of the danger.']] }],
     ['świadomość', 'świadom|-ość', 'awareness, consciousness', 'SFX:osc', 'świadomy', {
@@ -463,7 +463,7 @@ PL.nest({
       ex: [['Moje klucze znowu {zniknęły}!', 'My keys have disappeared again!']] }],
     ['zniknięcie', 'z-|nik|-nięcie', 'disappearance', 'NOM:vn', 'zniknąć', {
       ex: [['Policja bada {zniknięcie} obrazu.', 'The police are looking into the disappearance of the painting.']] }],
-    ['znikomy', 'z-|nik|-omy', 'negligible (of a chance, an amount)', null, 'znikać', { fm: 'to disappear' }],
+    ['znikomy', 'z-|nik|-omy', 'negligible (of a chance, an amount)', null, 'znikać', { pos: 'adj', fm: 'to disappear' }],
     ['uniknąć', 'u-|nik|-nąć', 'to avoid, escape', 'PFX:u', 'niknąć', { p: 'away', ipf: 'unikać',
       ex: [['Dlaczego mnie {unikasz}?', 'Why are you avoiding me? (to a friend)']],
       n: 'With the genitive: *unikać tłoku*, avoid the crowds.' }],
@@ -480,13 +480,13 @@ PL.nest({
     ['wniknąć', 'w-|nik|-nąć', 'to get into; to look closely into', 'PFX:w', 'niknąć', { p: 'in', gl: ['in', 'get', ''], s: 'get into', lit: 'get in', ipf: 'wnikać',
       ex: [['Nie chcę w to {wnikać}.', 'I’d rather not go into that.']] }],
     ['wnikliwy', 'w-|nik|-liwy', 'penetrating, thorough', 'ADJ:liwy', 'wnikać', { fm: 'to look closely into (impf.)', gl: ['in', 'get', 'given to …'],
-      ex: [['To bardzo {wnikliwa} analiza.', 'It’s a very penetrating analysis.']] }],
+      ex: [['To bardzo {wnikliwa|przenikliwa} analiza.', 'It’s a very penetrating analysis.']] }],
     ['zaniknąć', 'za-|nik|-nąć', 'to die out, fade away', 'PFX:za', 'niknąć', { p: 'done', s: 'die out', ipf: 'zanikać',
-      ex: [['Ten zwyczaj już {zanikł}.', 'This custom has died out.']] }],
+      ex: [['Ten zwyczaj już {zanikł|zniknął}.', 'This custom has died out.']] }],
     ['zanik', 'za-|nik', 'disappearance, loss', 'NOM:zero', 'zanikać', { fm: 'to die out (impf.)',
       ex: [['Cierpi na {zaniki} pamięci.', 'He suffers from memory lapses.']] }],
     ['nikły', 'nik|-ły', 'faint, very slight', 'PART:ly', 'niknąć', {
-      ex: [['Mamy {nikłe} szanse.', 'Our chances are slim.']] }],
+      ex: [['Mamy {nikłe|znikome} szanse.', 'Our chances are slim.']] }],
   ],
 });
 
@@ -500,7 +500,7 @@ PL.nest({
     ['chylić', 'chyl|-ić', 'to bend, bow (one’s head)', null, null],
     ['pochylić', 'po-|chyl|-ić', 'to bend, tilt; (się) to bend down, lean', 'PFX:po', 'chylić', { p: 'done', s: 'bend, tilt', ipf: 'pochylać',
       ex: [['{Pochyliła|Nachyliła} się nad łóżkiem dziecka.', 'She bent over the child’s bed.']] }],
-    ['pochyły', 'po-|chył|-y', 'sloping, slanting', null, 'pochylić'],
+    ['pochyły', 'po-|chył|-y', 'sloping, slanting', null, 'pochylić', { pos: 'adj' }],
     ['schylić', 's-|chyl|-ić', 'to bow (one’s head); (się) to bend down', 'PFX:z', 'chylić', { p: 'down', s: 'bow, bend down', ipf: 'schylać',
       ex: [['{Schyl} głowę, sufit jest niski!', 'Duck, the ceiling is low! (to a friend)']] }],
     ['nachylić', 'na-|chyl|-ić', 'to tilt towards; (się) to lean over', 'PFX:na', 'chylić', { p: 'over', s: 'lean over', ipf: 'nachylać',
@@ -583,7 +583,7 @@ PL.nest({
       ex: [['{Spostrzegła} błąd dopiero po godzinie.', 'She only spotted the mistake after an hour.']] }],
     ['spostrzeżenie', 's-|po-|strzeż|-enie', 'observation', 'NOM:vn', 'spostrzec', {
       ex: [['Podzieliła się z nami swoimi {spostrzeżeniami}.', 'She shared her observations with us.']] }],
-    ['spostrzegawczy', 's-|po-|strzeg|-awczy', 'observant', null, 'spostrzegać', { fm: 'to notice (impf.)' }],
+    ['spostrzegawczy', 's-|po-|strzeg|-awczy', 'observant', null, 'spostrzegać', { pos: 'adj', fm: 'to notice (impf.)' }],
     ['postrzegać', 'po-|strzeg|-ać', 'to perceive, see (as: jako)', 'PFX:po', 'strzec', { p: '(faded)', s: 'perceive', asp: 'impf',
       ex: [['Jak {postrzegasz} swoją pracę?', 'How do you see your work? (to a friend)']] }],
     ['przestrzegać', 'prze-|strzeg|-ać', 'to obey, observe (rules); to warn (against: przed)', 'PFX:prze', 'strzec', { p: '(faded)', s: 'obey (rules)', asp: 'impf',
@@ -700,7 +700,7 @@ PL.nest({
       ex: [['To {zastanawiające}, że nikt nic nie widział.', 'It’s curious that nobody saw anything.']] }],
     ['ustanowić', 'u-|stanow|-ić', 'to establish; to set (a record)', 'PFX:u', 'stanowić', { p: 'settled', s: 'establish', ipf: 'ustanawiać',
       ex: [['{Ustanowiła} nowy rekord świata.', 'She set a new world record.']] }],
-    ['stanowczy', 'stanow|-czy', 'firm, decisive', null, 'stanowić', { n: '*Stanowczo za dużo* = far too much.' }],
+    ['stanowczy', 'stanow|-czy', 'firm, decisive', null, 'stanowić', { pos: 'adj', n: '*Stanowczo za dużo* = far too much.' }],
   ],
 });
 

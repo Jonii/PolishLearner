@@ -44,8 +44,8 @@
   // Which regular type the ongoing partner of a perfective verb belongs to.
   function partnerClass(ipf, pf) {
     if (/(st|d|zn)awać$/.test(ipf)) return 'aje';
-    // ukry-wać, uży-wać: the -y- belongs to the root, and the verb goes like czytać.
-    const rootVowel = `${pf.slice(0, -1)}wać` === ipf || /pływać$/.test(ipf);
+    // ukry-wać, uży-wać, zryw-ać: the -y- belongs to the root, and the verb goes like czytać.
+    const rootVowel = `${pf.slice(0, -1)}wać` === ipf || /pływać$/.test(ipf) || /rwać$/.test(pf);
     return /[yio]wać$/.test(ipf) && !rootVowel ? 'uje' : 'am';
   }
 
@@ -88,6 +88,8 @@
     return (w, m = own[w] || WITHOUT[w]) => (!sie[w] || /\(się\)/.test(m || '') ? m : m ? `${m}; (się) ${sie[w]}` : `(się) ${sie[w]}`);
   }
 
+  const bothHalves = (own, sie) => [own, sie && `(się) ${sie}`].filter(Boolean).join('; ');
+
   // … and apart again: { own: 'to take apart', sie: 'to undress' }
   function bySie(m = '') {
     const at = m.indexOf('(się) ');
@@ -96,7 +98,7 @@
 
   // Give every verb of every family a table, and every pair a shared meaning.
   function familyVerbs() {
-    const both = meanings();
+    const both = meanings(), members = new Set(PL.NESTS.flatMap(n => n.m.map(([word]) => bare(word))));
     PL.NESTS.forEach(n => n.m.forEach(([word, seg, gloss, , , extra]) => {
       const { ipf, pf, asp } = extra || {}, w = bare(word);
       if (PL.LEX[w] && PL.LEX[w].pos === 'verb') PL.LEX[w].m = both(w, PL.LEX[w].m);
@@ -112,7 +114,8 @@
         return Object.assign({ m: '', asp: 'impf' }, from ? { from } : regular(bare(ipf), partnerClass(bare(ipf), w)));
       });
       if (pf) {
-        if (!PL.LEX[bare(pf)]) PL.verb(bare(pf), { from: onKnownBase(bare(pf)), m, asp: 'pf' });
+        // skakać names skoczyć: that is a member itself, and has its own table coming
+        if (!PL.LEX[bare(pf)] && !members.has(bare(pf))) PL.verb(bare(pf), { from: onKnownBase(bare(pf)), m, asp: 'pf' });
         if (PL.LEX[w]) PL.LEX[w].ipfOf = pf;      // the others get theirs with their tables, in dictionary.js
       }
     }));
@@ -124,7 +127,7 @@
     // What PL.sie() says of a verb goes for its imperfective partner too, unless that has a meaning of its own.
     Object.entries(PL.LEX).forEach(([w, L]) => {
       const m = L.pos === 'verb' && (WITH[w] || (L.asp === 'impf' && !bySie(L.m).sie && (WITH[L.ipfOf] || WITH[L.pair])));
-      if (m) L.m = [bySie(L.m).own, `(się) ${m}`].filter(Boolean).join('; ');
+      if (m) L.m = bothHalves(bySie(L.m).own, m);
     });
   }
 
@@ -133,7 +136,7 @@
     if (!PL.LEX[ipf]) PL.verb(ipf, make());
     const I = PL.LEX[ipf];
     I.ipfOf = I.ipfOf || word;
-    if (!I.m || /^\(impf/.test(I.m)) I.m = m;
+    if (!I.m || /^\(impf/.test(I.m)) I.m = WITHOUT[ipf] ? bothHalves(WITHOUT[ipf], bySie(m).sie) : m;
   }
 
   Object.assign(PL, { regular, familyVerbs, sie, bySie, bothWays: meanings, onlyPeople });

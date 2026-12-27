@@ -301,7 +301,7 @@ PL.nest({
     ['dodatek', 'do-|da|-tek', 'supplement, extra; additive', 'NOM:ek', 'dodać', { n: '*Na dodatek* = on top of that.' }],
     ['wydatek', 'wy-|da|-tek', 'expense', 'NOM:ek', 'wydać'],
     ['sprzedaż', 's-|prze-|da|-ż', 'sale', 'NOM:zero', 'sprzedać', { gl: ['done', 'across', 'give', '(noun)'] }],
-    ['dane', 'da|-ne', 'data', 'PART:ny', 'dać', { lit: 'the given (things)',
+    ['dane', 'da|-ne', 'data', 'PART:ny', 'dać', { pos: 'n', lit: 'the given (things)',
       n: 'The passive participle of *dać* (*dany* = given), exactly like Latin *data*, “given things”. *Dane osobowe* = personal data.' }],
     ['sprzedawca', 's-|prze-|daw|-ca', 'shop assistant, seller', 'SFX:agent', 'sprzedawać'],
     ['nadawca', 'na-|daw|-ca', 'sender', 'SFX:agent', 'nadawać'],

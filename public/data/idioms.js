@@ -59,6 +59,8 @@ PL.idioms({
   'wisieć/zawisnąć na_włosku': ['to be in danger of ending badly at any moment', 'to hang on a little hair', '_olla hiuskarvan varassa_, to be left to a hair.'],
   'zaprzeć/zapierać dech/tchu (w piersiach)': ['to take one’s breath away', 'to block the breath in one’s chest', '_henkeäsalpaava_, breath-blocking, is what such a view is called.'],
   'wytknąć/wytykać (kogoś) palcami/palcem': ['to point the finger at', 'to poke at somebody with one’s fingers', '_osoittaa sormella_, to point with the finger.'],
+  'zacierać/zatrzeć ręce': 'to rub one’s hands (with glee)',
+  'zapędzić/zapędzać (kogoś) w_kozi_róg': ['to back into a corner, leave no way out', 'to drive into a goat’s horn', '_ajaa nurkkaan_, to drive into the corner.'],
   'mieć muchy w nosie': ['to be in a bad mood', 'to have flies in one’s nose'],
   'mieć po_dziurki w_nosie (czegoś)': ['to be fed up with', 'to have something up to the holes in one’s nose', '_olla kurkkuaan myöten täynnä jotakin_, to be full of it up to one’s throat.'],
   'mieć węża w kieszeni': ['to be stingy', 'to have a snake in one’s pocket'],

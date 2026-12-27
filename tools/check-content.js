@@ -28,6 +28,12 @@ const warn = msg => warnings.push(msg);
 
 /* ── Extra checks ── */
 
+// A family word whose table is that of an adjective must not count as a noun: it would be offered as a wrong answer for one.
+PL.NESTS.forEach(nest => nest.members.forEach(m => {
+  const L = m.pos === 'n' && PL.lexOf(m.w);
+  if (L && L.forms && L.forms['m.NOM']) warn(`nest ${nest.id}: ${m.w} is an adjective (add pos: 'adj')`);
+}));
+
 const TENSE_OF_RULE = r => r.kind && /^(pres|past|fut|imp|cond|inf)$/.test(r.kind) ? r.kind : null;
 
 PL.ITEMS.forEach(it => {

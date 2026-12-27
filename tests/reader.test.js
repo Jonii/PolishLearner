@@ -343,3 +343,26 @@ test('the only verb a sentence can have is its verb', () => same([
   ['Zamknij oczy i podstaw dłoń.', 'podstaw=podstawić imp.2sg'], ['Jaka myśl przyszła ci do głowy?', 'myśl=myśl NOM', 'przyszła=przyjść past.3sg.f'],
   ['Mam sałatkę z octem i solą.', 'solą=sól INS'], ['Tom to fizyk.', 'fizyk=fizyk NOM'],
 ]));
+
+test('what tkwi, pęka or nadciąga is the one who does it: these verbs have no object', () => same([
+  ['W tym właśnie tkwi problem.', 'problem=problem NOM'], ['Nagle pękło lustro.', 'lustro=lustro NOM'], ['W nocy zamarzło jezioro.', 'jezioro=jezioro NOM'],
+  ['Od wschodu nadciąga mróz.', 'mróz=mróz NOM'], ['Nad morzem świeci słońce.', 'słońce=słońce NOM'], ['Ze strachu biło mu serce.', 'serce=serce NOM'],
+  ['Wieczorem zagra jeszcze jeden zespół.', 'zespół=zespół NOM'], ['Z gałęzi zniknęło gniazdo.', 'gniazdo=gniazdo NOM'],
+]));
+
+test('of two verbs each has its own object', () => same([
+  ['Zasnął w pociągu i przegapił przystanek.', 'przystanek=przystanek ACC'], ['Wstał i otworzył okno.', 'okno=okno ACC'], ['Zadzwonił telefon.', 'telefon=telefon NOM'],
+]));
+
+test('a night on which something happens stands in the genitive', () => same([
+  ['Tej nocy nie zmrużyłam oka.', 'nocy=noc GEN'], ['Zeszłej niedzieli lało od rana.', 'niedzieli=niedziela GEN'], ['Zapobiegli tej tragedii.', 'tragedii=tragedia DAT'],
+]));
+
+test('okazały is grand, okazała się turned out', () => same([
+  ['Ta droga okazała się krótsza.', 'okazała=okazać past.3sg.f'], ['Ratusz to okazały budynek.', 'okazały=okazały NOM'], ['To nasz stały klient.', 'stały=stały NOM'], ['Tom to stały klient.', 'stały=stały NOM', 'klient=klient NOM'],
+]));
+
+test('what has cracked or set can be said of a thing, though nobody can do it to it', () => {
+  ['pęknięty', 'pęknięta', 'zastygnięte', 'zamarznięte', 'spuchnięta'].forEach(w => assert.ok(read(w)[0].readings[0].sure !== false && !read(w)[0].name, w));
+  ['urwisy', 'niedowiarki'].forEach(w => assert.equal(said(read(w)[0]).split(' ')[1], 'NOM', w));
+});

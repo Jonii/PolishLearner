@@ -99,12 +99,19 @@ test('every wrong choice is a word, unless the card is about its spelling', () =
 
 // "to write" and "to write (and finish)" may stand together where one word is made from the other: that is the question then.
 test('two meanings that say the same are not both on offer', () => {
-  const senses = m => m.replace(/\([^)]*\)/g, ' ').split(/[;,]/).map(s => s.trim()).filter(Boolean);
+  const senses = m => m.replace(/\([^)]*\)/g, ' ').split(/[;,]/).map(s => s.trim().replace(/^to /, '')).filter(Boolean);
   all.filter(d => d.it.type === 'decode').forEach(({ it, opts }) => {
     const { members } = PL.NEST[it.nest], me = members[it.member], own = senses(it.a);
     opts.filter(o => o !== it.a && senses(o).some(s => own.includes(s))).forEach(o => {
       const x = members.find(y => y.m === o);
-      assert.ok(x && (x.from === me.w || me.from === x.w), `${me.w}: ${it.a} / ${o}`);
+      const deed = m => /^to /.test(m);      // “bow” and “to bow” can be told apart
+      assert.ok(o === it.trap || deed(o) !== deed(it.a) || (x && (x.from === me.w || me.from === x.w)), `${me.w}: ${it.a} / ${o}`);
     });
   });
+});
+
+// przekonujący once counted as a noun, because its rule is one of the participles, and stood beside zagrożenie.
+test('an adjective is no wrong choice for a noun', () => {
+  const wrong = PL.NESTS.flatMap(nest => nest.members.filter(m => m.pos === 'n' && (PL.lexOf(m.w) || { forms: {} }).forms['m.NOM']).map(m => `${nest.id} ${m.w}`));
+  assert.deepEqual([...wrong], []);
 });

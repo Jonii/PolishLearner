@@ -53,3 +53,15 @@ test('the clue of a family card stops at a word nobody could build', () => {
   assert.equal(cues('kroic').krajowy, 'kraj');
   assert.equal(cues('piac').wspinaczka, 'wspinać się');
 });
+
+test('a partner that has moved on from its perfective has a meaning of its own', () => {
+  assert.match(PL.LEX['poganiać'].m, /^to hurry/);
+  assert.match(PL.bySie(PL.LEX['uwijać'].m).sie, /bustle/);
+  assert.match(PL.LEX['przerywać'].m, /^to interrupt/);      // and one that has not says the same
+});
+
+test('zrywam and zrywasz, not zruję; and a perfective out of the dictionary keeps its table', () => {
+  [['zrywać', 'pres.1sg', 'zrywam'], ['podrywać', 'pres.3pl', 'podrywają'], ['zerwać', 'pres.1sg', 'zerwę'], ['zerwać', 'imp.2sg', 'zerwij'], ['skoczyć', 'pres.1sg', 'skoczę'],
+    ['zaskoczyć', 'imp.2sg', 'zaskocz'], ['dotrzeć', 'pres.1sg', 'dotrę'], ['dotrzeć', 'past.3sg.m', 'dotarł'], ['wywieźć', 'past.3sg.m', 'wywiózł'],
+  ].forEach(([w, key, form]) => has(w, key, form));
+});

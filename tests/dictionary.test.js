@@ -57,15 +57,16 @@ test('every word of the dictionary that changes has a table', () => {
 
 test('the persons of a verb belong to one present tense, and where one can be told to, all of you can', () => {
   let n = 0;
-  PL.rows().filter(r => r.p.kind === 'v').forEach(r => {
-    const L = PL.openWord(r.w) && PL.lexOf(r.w), first = k => L.forms[k] && [].concat(L.forms[k])[0];
+  const family = PL.NESTS.flatMap(nest => nest.members.filter(m => m.pos === 'v').map(m => m.w));
+  [...PL.rows().filter(r => r.p.kind === 'v').map(r => r.w), ...family].forEach(w => {
+    const L = PL.openWord(w) && PL.lexOf(w), first = k => L.forms[k] && [].concat(L.forms[k])[0];
     if (!L) return;
     if (first('pres.2sg')) {        // chichoczę, chichoczesz, chichocze: not chichocesz with chichoczę
       n++;
       const stems = [first('pres.2sg').slice(0, -2), first('pres.3sg'), first('pres.1pl').slice(0, -2), first('pres.2pl').slice(0, -3)];
-      assert.equal(new Set(stems).size, 1, `${r.w}: ${stems.join(', ')}`);
+      assert.equal(new Set(stems).size, 1, `${w}: ${stems.join(', ')}`);
     }
-    if (first('imp.2sg')) assert.ok(first('imp.1pl') && first('imp.2pl'), `${r.w} lacks an order for several`);
+    if (first('imp.2sg')) assert.ok(first('imp.1pl') && first('imp.2pl'), `${w} lacks an order for several`);
   });
   assert.ok(n > 4000, `only ${n} verbs looked at`);
   const form = (w, k) => (PL.openWord(w), [].concat(PL.lexOf(w).forms[k])[0]);

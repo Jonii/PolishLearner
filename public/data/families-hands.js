@@ -387,7 +387,7 @@ PL.nest({
       ex: [['To był zupełnie {zwyczajny|zwykły} dzień.', 'It was a perfectly ordinary day.']] }],
     ['zwyczajnie', 'z-|wycz|-aj|-n|-ie', 'simply; in the ordinary way', 'ADV:o', 'zwyczajny', { gl: ['done', 'used to', '', '(adjective)', '-ly'],
       ex: [['{Zwyczajnie} zapomniałam.', 'I (f.) simply forgot.']] }],
-    ['nadzwyczajny', 'nad-|z-|wycz|-aj|-ny', 'extraordinary, exceptional', 'NPFX:degree', 'zwyczajny', { p: 'beyond', gl: ['beyond', 'done', 'used to', '', '(adjective)'], lit: 'beyond the ordinary',
+    ['nadzwyczajny', 'nad-|z-|wycz|-aj|-ny', 'extraordinary, exceptional', 'NPFX:degree', 'zwyczajny', { pos: 'adj', p: 'beyond', gl: ['beyond', 'done', 'used to', '', '(adjective)'], lit: 'beyond the ordinary',
       ex: [['Film był niezły, ale nic {nadzwyczajnego|niezwykłego|niezwyczajnego}.', 'The film was all right, but nothing special.']],
       n: 'English *extra-ordinary* is put together in the same way.' }],
     ['zwykły', 'z-|wyk|-ły', 'ordinary, plain', 'PART:ly', 'zwyknąć', { fm: 'to be in the habit', p: 'done', lit: 'that one has got used to',

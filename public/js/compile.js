@@ -275,7 +275,7 @@
   // first, and after nie it has to: Czego się pan boi? Nie ma pan psa?
   function politely(it, L, own) {
     const key = own.find(k => /^((pres|fut|imp)\.2sg|(past|cond)\.2sg\.[mf])$/.test(k)), opens = !clauseOf(it.pre);
-    if (!key || (key === 'imp.2sg' && !opens) || /\(to (one|a friend)\b/.test(it.tr)) return [];
+    if (!key || (key === 'imp.2sg' && !opens) || /\((to (one|a friend|a child|a boy|a girl)\b|[^)]*\byou know well)/.test(it.tr)) return [];
     const sie = /(^| )się( |$)/.test(PL.norm(it.a)), denied = /(^|\s)nie\s*$/i.test(it.pre), inside = /(^| )nie /i.test(it.a), base = key === 'imp.2sg' ? 'pres.2sg' : key;
     const form = k => ((L.forms[k] || [])[0] || '').replace(/ się$/, ''), many = base.replace(/2sg(\.[mf])?$/, (all, g) => (g ? '3pl.v' : '3pl'));
     const who = [['pan', base.replace('2sg', '3sg')], ['pani', base.replace('2sg', '3sg')], ['państwo', many]]
@@ -624,7 +624,7 @@
   function memberPos(m) {
     if (m.pos) return m.pos;
     const r = m.rules[0] || '';
-    if (/^ADJ:|^PART:ny/.test(r)) return 'adj';
+    if (/^(ADJ|PART):/.test(r)) return 'adj';
     if (/^ADV:/.test(r)) return 'adv';
     return /^to /.test(m.m) ? 'v' : 'n';
   }

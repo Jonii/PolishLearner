@@ -423,6 +423,7 @@
     if (mostly.some(r => FREE.test(r.word) || (is.counts(r) && !one) || fromVerb(r))) return null;
     if (ALONE.test(norm(x.t)) || caseOf(N.readings[0]) === 'INS' && measures(N) || /^czasy$/.test(norm(N.t))) return null;      // inni autobusem; stare jesienią; ostatnimi czasy
     if (x.had.gov && LANGUAGE.test(x.readings[0].word)) return null;                                                    // w niemieckim: in German
+    if (x.readings[0].word === 'złoty' && P && (P.digits || is.counts(P.readings[0]))) return null;                    // od stu złotych wstęp jest wolny: money
     if (P && norm(P.t) === 'za' && norm(x.t) === 'złe') return null;                                                  // mieć komuś za złe
     if (/(ych|ym|ymi|ich|im|imi)$/.test(norm(x.t)) && ![...cases(N)].some(c => cases(x).has(c))) return null;             // wyślij znajomym zdjęcie: people
     // w dni szkolne wieczorami; sieci informacyjnej i komunikacyjnej świat …

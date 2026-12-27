@@ -230,9 +230,9 @@
         const alike = x => x.pos === me.pos && !/ /.test(bare(x.w)) && proper(x.w) === proper(me.w);
         out = out.concat(pickDistinct(nest.members.filter(x => x.i !== it.member && alike(x)).map(x => bare(x.w)), n - out.length, answers.concat(out)));
         if (out.length < n && !inflected) {
-          const more = [];
-          PL.NESTS.forEach(ns => ns.members.forEach(x => { if (ns !== nest && alike(x)) more.push(bare(x.w)); }));
-          out = out.concat(pickDistinct(more, n - out.length, answers.concat(out)));
+          // from other families: words made the same way first, for zagrożenie zaskoczenie rather than listopad
+          const others = PL.NESTS.filter(ns => ns !== nest).flatMap(ns => ns.members.filter(x => alike(x) && !overlaps(me.m, x.m)));
+          [others.filter(x => x.rules[0] === me.rules[0]), others].forEach(more => { out = out.concat(pickDistinct(more.map(x => bare(x.w)), n - out.length, answers.concat(out))); });
         }
       }
       if (out.length < n) out = out.concat(pickDistinct(otherForms(it, me), n - out.length, answers.concat(out)));
@@ -259,10 +259,10 @@
   }
 
   // The separate glosses of a meaning, without bracketed notes:
-  //   'to put, lay (pf.)' → ['to put', 'lay'];  'to go (on foot), walk — now, one way' → ['to go', 'walk']
+  //   'to put, lay (pf.)' → ['put', 'lay'];  'to go (on foot), walk — now, one way' → ['go', 'walk']
   function glosses(m) {
     return m.toLowerCase().replace(/\s[—–]\s.*$/, '').replace(/\([^)]*\)/g, '')
-      .split(/[;,]/).map(g => g.replace(/[!?.…]+/g, '').trim()).filter(Boolean);
+      .split(/[;,]/).map(g => g.replace(/[!?.…]+/g, '').trim().replace(/^to /, '')).filter(Boolean);
   }
 
   // Two meanings share a gloss: as options, the learner could not tell them apart.

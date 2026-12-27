@@ -61,7 +61,7 @@ WITHOUT = {('iloraz', 'pl:gen', 'ilorazy'), ('chmiel', 'sg:gen', 'chmiela'), ('m
 AS_THINGS = {'chłopak', 'anioł', 'diabeł', 'ziom', 'ziomek', 'głupek', 'dupek', 'typek', 'gigant', 'mięczak', 'błazen', 'cham', 'dziad', 'chłop', 'nierób',
              'obibok', 'snob', 'świr', 'skurwysyn', 'nastolatek', 'bandzior', 'zbir', 'komuch', 'prawak', 'czarnuch', 'gnojek', 'sukinsyn', 'dzikus',
              'palant', 'prostak', 'oszołom', 'chojrak', 'cwaniaczek', 'kujon', 'smutas', 'prawiczek', 'żarłok', 'żółtodziób', 'klaun', 'sobowtór',
-             'krasnolud', 'kopciuszek', 'wodnik', 'niejadek', 'maluszek', 'chłopczyk', 'małolat', 'pięciolatek', 'trzylatek', 'człek', 'chwalipięta'}
+             'krasnolud', 'kopciuszek', 'wodnik', 'niejadek', 'maluszek', 'chłopczyk', 'małolat', 'urwis', 'niedowiarek', 'pięciolatek', 'trzylatek', 'człek', 'chwalipięta'}
 THINGS = {'android', 'klasyk', 'osobnik', 'bliźniak', 'wnuk', 'wampir'}
 warnings = []
 
@@ -465,6 +465,7 @@ def main():
             if pos == 'adv':
                 compare(word, little)
 
+    alone = set()       # verbs that are never done to anything: SGJP knows no passive participle of them
     have = {w for _, w, _, _ in words}
     for word, pos in site['members']:
         pos, *sex = pos.split()
@@ -483,11 +484,12 @@ def main():
         if p:
             families.append((word, number(p)))
             relatives.append((k, [(f, t) for f, t, _ in es] or participle(word)))
+            if k == 'verb' and not passive(es):
+                alone.add(word)
         else:
             warnings.append(f'{word}: family word without a table')
 
-    # Verbs that are never done to anything: SGJP knows no passive participle of them.
-    alone = {word for word, kind, *_ in rows if kind.startswith('verb') and not passive(entries(word.replace(' się', ''), kind))}
+    alone |= {word for word, kind, *_ in rows if kind.startswith('verb') and not passive(entries(word.replace(' się', ''), kind))}
 
     # Participles the site's own verb tables leave out: mieć → mając, mający
     for word, (asp, *cells) in site['verbs'].items():

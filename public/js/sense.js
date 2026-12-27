@@ -307,6 +307,25 @@
   });
   Object.assign(WORDS, { podkreślać: WORDS.podkreślić, dokonywać: WORDS.dokonać, zaczepiać: WORDS.zaczepić, opierać: WORDS.oprzeć });
 
+  const WINDS = /^(wiatr|wicher|wichura|burza|huragan|sztorm|zawierucha|zamieć)$/, LESSONS = /^(szkoła|lekcja|zajęcia|wykład|budowa)$/, JOBS = /^(praca|robota|posada|firma|szkoła|uczelnia|studia)$/;
+  const TIES = /^(umowa|kontakt|kontrakt|stosunek|zaręczyny|rozmowa|negocjacje|współpraca|połączenie|więź|sojusz|układ|relacja|znajomość|przyjaźń|małżeństwo)$/, GROWS = /^(kwiat|kwiatek|jabłko|owoc|gruszka|wiśnia|śliwka|róża|stokrotka|truskawka|liść)$/;
+  const PREMISES = /^(sklep|apteka|muzeum|basen|biuro|urząd|poczta|kasa|restauracja|bar|kawiarnia|bank|galeria|wystawa|winda|infolinia|kino|biblioteka|sekretariat|recepcja|lokal|bufet|toaleta|siłownia|zoo|park|supermarket|market|stacja|punkt|kantor|gabinet|przychodnia|piekarnia|księgarnia|kiosk|klub|pub|bankomat|parking|zakład|hurtownia|stołówka|szatnia|pływalnia|lodowisko|kąpielisko)$/;
+  const TAPES = /^(film|taśma|kaseta|płyta|nagranie|utwór|piosenka|strona|ekran|odcinek|reklama)$/;
+  // the doer is a thing: a noun in the nominative that is no person
+  const thing = c => c.clause.some(y => y !== c.x && !y.had.gov && best(y).pos === 'noun' && inCase(y, 'NOM') && !PL.isPerson(y));
+  Object.assign(WORDS, {
+    // Uczyniłeś mnie szczęśliwą; co ze mnie uczyniło tego, kim jestem. But: uczynił to z uprzejmości
+    uczynić: c => (c.clause.some((y, i) => y !== c.x && ((!y.had.gov && inCase(y, 'INS')) || (isAdj(y) && (!y.with || i > c.clause.indexOf(y.with)) && inCase(y, 'ACC') && !/^(ten|tamten|taki)$/.test(lemma(y))) || (is(y, /^ze?$/) && c.clause[i + 1] && somebody(c.clause[i + 1])))) ? 'make' : 'do'),
+    // Zerwał mi się guzik; zerwał się wiatr; zerwała się z łóżka; zerwał z nią; zerwali umowę; zerwać kwiatek
+    zerwać: c => (c.x.sie ? (among(c, WINDS) ? 'spring up' : among(c, LESSONS) ? 'skive off (informal)' : thing(c) ? '' : 'jump up')
+      : among(c, TIES) ? 'break off' : !c.after.some(y => !y.had.gov && best(y).pos === 'noun' && inCase(y, 'ACC')) && c.clause.some((y, i) => is(y, /^ze?$/) && (!y.had.verb || y.had.verb === c.x) && c.clause[i + 1] && inCase(c.clause[i + 1], 'INS')) ? (c.clause.some(y => y !== c.x && somebody(y) && inCase(y, 'INS')) ? 'break up' : 'break (with)') : among(c, GROWS) ? 'pick' : ''),
+    // Sklep jest czynny od ósmej; brać czynny udział
+    czynny: c => (among(c, PREMISES) || (!c.x.with && has(c.after, /^(od|do|w|całą)$/)) ? 'open' : 'active'),
+    przewinąć: c => (among(c, TAPES) || has(c.clause, /^(przodu|tyłu|dół|górę|wstecz)$/) ? 'rewind, scroll' : ''),
+    wylecieć: c => (c.clause.some((y, i) => is(y, /^ze?$/) && c.clause[i + 1] && c.clause.slice(i + 1, i + 3).some(N => JOBS.test(lemma(N)))) ? 'get fired, get thrown out (informal)' : ''),
+  });
+  Object.assign(WORDS, { zrywać: WORDS.zerwać, przewijać: WORDS.przewinąć, wylatywać: WORDS.wylecieć });
+
   /* ── Prepositions, where only the case has spoken so far ── */
 
   const FEELS = /^(radość|strach|wstyd|zazdrość|złość|ciekawość|miłość|rozpacz|głód|zimno|ból|zmęczenie|szczęście|żal|wściekłość|zachwyt|wdzięczność|przyzwyczajenie|litość|lęk|nuda|śmiech)$/;
