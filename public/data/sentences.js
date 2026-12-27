@@ -16,7 +16,7 @@
 
 PL.module('sentences', {
   t: 'Sentences', pl: 'Zdania',
-  blurb: 'What holds them together: który, żeby, gdyby, swój, word order.',
+  blurb: 'What holds them together: *który*, *żeby*, *gdyby*, *swój*, word order.',
   intro: 'The endings say what each word is doing. This section is about the next step: how one sentence is hung onto another, how to say what somebody else should do and what would happen if, whose things they are, and why the same words stand in another order tomorrow.',
 });
 

@@ -56,7 +56,7 @@ const Rules = (() => {
     return `<section class="module" id="section-${m.id}">
       <h2>${esc(m.t)}</h2>${m.intro || m.blurb ? `<p class="text">${md(m.intro || m.blurb)}</p>` : ''}
       ${groups.map(g => `<section class="group">
-        <header><h3>${esc(g.t)}</h3> <span class="soft" lang="pl">${esc(g.pl)}</span><button class="quiet" type="button" data-practise="group|${esc(g.id)}">Practise these</button></header>
+        <header><h3>${md(g.t)}</h3> <span class="soft" lang="pl">${esc(g.pl)}</span><button class="quiet" type="button" data-practise="group|${esc(g.id)}">Practise these</button></header>
         ${of(r => r.group === g.id).map(r => `<details id="rule-${esc(r.id)}" data-rule="${esc(r.id)}"><summary>${UI.level(r.id)}<span>${md(r.t)}</span></summary><div class="body"></div></details>`).join('')}
       </section>`).join('')}
     </section>`;

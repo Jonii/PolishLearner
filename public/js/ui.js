@@ -167,7 +167,7 @@ const UI = (() => {
     const stem = L.lemma.replace(/[yi]$/, ''), men = (L.forms['v.NOM'] || [''])[0];
     if (stem === L.lemma || Object.entries(L.forms).some(([k, vals]) => PL.ADJ_SLOTS.includes(k[0]) && k !== 'v.NOM' && vals.some(v => !v.startsWith(stem)))) return null;
     const end = v => (v.startsWith(stem) ? `<span class="end">-${esc(v.slice(stem.length))}</span>` : '*');
-    return `<p class="soft">Each ending stands where <span class="end pl" lang="pl">-${esc(L.lemma.slice(stem.length))}</span> does.${men.startsWith(stem) ? '' : ` *About men the word changes: <span class="pl" lang="pl">${esc(men)}</span>.`}</p>
+    return `<p class="soft">Each ending stands where <span class="end pl" lang="pl">-${esc(L.lemma.slice(stem.length))}</span> does.${men.startsWith(stem) ? '' : ` * About men the word changes: <span class="pl" lang="pl">${esc(men)}</span>.`}</p>
       ${table('adj ends-only', [''].concat(slotsOf(L).map(s => ADJ_SHORT[s])),
     PL.CASES.slice(0, 6).map(c => `<tr>${caseHead(c)}${slotsOf(L).map(s => `<td lang="pl">${(L.forms[`${s}.${c}`] || []).map(end).join('<br>')}</td>`).join('')}</tr>`))}`;
   }
@@ -332,7 +332,7 @@ const UI = (() => {
       const eg = examples(r.id, 3, own);
       return !eg.length ? '' : `<tr><th scope="row">${md(r.t)}</th><td>${eg.map(m => `${link(m.w, member(m))} ${esc(PL.brief(m.m))}`).join('<br>')}</td></tr>`;
     });
-    return `<h2>${esc(g.t)}</h2><table class="words affixes"><tbody>${rows.join('')}</tbody></table>`;
+    return `<h2>${md(g.t)}</h2><table class="words affixes"><tbody>${rows.join('')}</tbody></table>`;
   }
 
   // Family words that show a rule, from as many different families as possible. Not from the family of `own`;

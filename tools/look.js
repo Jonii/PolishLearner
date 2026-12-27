@@ -16,6 +16,7 @@
      a field too narrow to write in, a button too small to hit
      anything that sticks out at the side
      text squeezed into a column of single letters
+     marks that should have become letters: *się*, **przy-**, undefined
 
    What is ugly but legible it does not see. Look at a card yourself.
 
@@ -49,7 +50,8 @@ function tools() {
     const out = [], wide = document.documentElement.scrollWidth - innerWidth;
     if (wide > 0) out.push(`something sticks out by ${wide} px`);
     root.querySelectorAll('*').forEach(el => {
-      const text = own(el);
+      const text = own(el), raw = shown(el) && !/^(TEXTAREA|SCRIPT|STYLE)$/.test(el.tagName) && /\*[^\s*]|[^\s*]\*|\bundefined\b|\bNaN\b|\[object|\$\{/.exec(text.replace(/-\p{L}+\*/gu, ''));      // -e* in a table of endings has a footnote
+      if (raw) out.push(`marks in “${text.slice(Math.max(0, raw.index - 20), raw.index + 25)}”`);
       if (text.length < 5 || !shown(el)) return;
       const r = el.getBoundingClientRect(), line = parseFloat(getComputedStyle(el).lineHeight) || 20;
       if (r.width < 22 && r.height > 3 * line) out.push(`“${text.slice(0, 30)}” is squeezed into ${Math.round(r.width)} px`);

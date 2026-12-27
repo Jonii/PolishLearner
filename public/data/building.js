@@ -11,7 +11,7 @@
 
 PL.module('building', {
   t: 'Word building', pl: 'Słowotwórstwo',
-  blurb: 'Suffixes and compounds: kawa → kawiarnia, lód → lodówka.',
+  blurb: 'Suffixes and compounds: *kawa → kawiarnia*, *lód → lodówka*.',
   intro: 'Polish builds most of its vocabulary from a few thousand roots and a few dozen suffixes. *-arnia* is a shop (*kawiarnia*), *-arka* a machine (*zmywarka*), *-ość* turns an adjective into a quality (*młody → młodość*), *-ek / -ka* make things small and dear (*dom → domek*). Root vowels and consonants shift along the way (*ręka → rączka, ręczny*), and the “find the base word” exercises train exactly that. Once you see the pieces, a word like *bezprzewodowy* reads itself: *bez-* without, *przewód* wire, *-owy* adjective ending → wireless.',
 });
 

@@ -173,7 +173,7 @@ const Table = (() => {
       <p class="up-link"><a href="#table">The table</a></p>
       <header class="page-head"><div><h1><span lang="pl">${esc(nest.root)}</span></h1><p class="lead">${esc(nest.gloss)}</p></div></header>
       ${nest.intro ? `<p class="text">${md(nest.intro)}</p>` : ''}
-      ${tales.length ? `<p>A story with these words: ${tales.map(t => `<a href="#stories/${t.id}"><span class="pl" lang="pl">${esc(t.t)}</span></a>`).join(', ')}</p>` : ''}
+      ${tales.length ? `<p>${tales.length > 1 ? 'Stories' : 'A story'} with these words: ${tales.map(t => `<a href="#stories/${t.id}"><span class="pl" lang="pl">${esc(t.t)}</span></a>`).join(', ')}</p>` : ''}
       ${titles.length ? titles.map(t => `<section class="sense"><h2>${md(t)}</h2>${entries(nest.members.filter(m => m.title === t))}</section>`).join('')
     : both ? `<section class="sense"><h2>Verbs</h2>${entries(verbs)}</section><section class="sense"><h2>And what grew from them</h2>${entries(rest)}</section>` : entries(nest.members)}
       ${i >= 0 ? `<p class="foot">${[list[i - 1], list[i + 1]].filter(Boolean).map(r => `<a href="#table/${r.nest.id}"><span class="pl" lang="pl">${esc(UI.cite(r.nest.cue))}</span> ${esc(r.nest.gloss)}</a>`).join('')}</p>` : ''}`;

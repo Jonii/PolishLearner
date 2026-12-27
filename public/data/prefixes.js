@@ -87,7 +87,7 @@ PL.noun('wybór', { g: 'm3', m: 'choice', cls: 'n-m-hard',
 
 PL.module('prefixes', {
   t: 'Prefixes', pl: 'Przedrostki',
-  blurb: 'One verb, many meanings: wy-jść, przy-jść, od-ejść…',
+  blurb: 'One verb, many meanings: *wy-jść*, *przy-jść*, *od-ejść* …',
   intro: 'Polish makes new verbs by putting a **prefix** in front of an old one. The prefix usually adds a direction (*w-* in, *wy-* out, *przy-* arriving, *od-* away), and it almost always makes the verb **perfective**: one finished action. There are about sixteen of them, and once you know them, words you have never seen become guessable: *wyjść* (go out), *wynieść* (carry out), *wypić* (drink up). Meanings drift over the centuries, so that *przepis* is a recipe and *zawód* a profession, but the original picture usually still shows through. Every family in the table is taken apart piece by piece.',
 });
 

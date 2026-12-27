@@ -304,7 +304,7 @@ PL.nest({
       n: '*Wdać się w ojca* = to take after your father.' }],
     ['przydać się', 'przy-|da|-ć', 'to come in handy, be useful', 'PFX:przy', 'dać', { p: 'to', s: 'come in handy', lit: 'give itself to', via: ['come your way'], ipf: 'przydawać się',
       ex: [['Weź parasol, może się {przydać}.', 'Take an umbrella, it might come in handy.']] }],
-    ['zadanie', 'za-|da|-nie', 'task, exercise; *zadanie domowe* = homework', 'NOM:vn', 'zadać'],
+    ['zadanie', 'za-|da|-nie', 'task, exercise', 'NOM:vn', 'zadać', { n: '*Zadanie domowe* is homework.' }],
     ['zdanie', 'z-|da|-nie', 'sentence; opinion', 'NOM:vn', 'zdać', {
       n: '*Moim zdaniem* = in my opinion. Linked to *zdawać się* (to seem): an opinion is how things seem to you. Latin *sententia* made the same jump from “opinion” to “sentence”.' }],
     ['wydanie', 'wy-|da|-nie', 'edition, issue', 'NOM:vn', 'wydać'],

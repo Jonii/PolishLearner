@@ -660,7 +660,7 @@ const Practice = (() => {
     $('scope').innerHTML = `${opt('all|', left.length ? `everything but ${left.join(', ')}` : 'everything')}
       ${scope && scope.kind === 'rule' ? opt(now, PL.RULES[scope.id].t.replace(/\*/g, '')) : ''}
       ${scope && scope.kind === 'mix' ? opt(now, `${PL.mixup(scope.id).t.replace(/\*/g, '')} (mixed up)`) : ''}
-      ${PL.MODULES.map(m => `<optgroup label="${esc(m.t)}">${opt(`module|${m.id}`, `all of ${m.t.toLowerCase()}`)}${PL.GROUPS.filter(g => g.module === m.id && has(r => r.group === g.id)).map(g => opt(`group|${g.id}`, g.t)).join('')}</optgroup>`).join('')}`;
+      ${PL.MODULES.map(m => `<optgroup label="${esc(m.t)}">${opt(`module|${m.id}`, `all of ${m.t.toLowerCase()}`)}${PL.GROUPS.filter(g => g.module === m.id && has(r => r.group === g.id)).map(g => opt(`group|${g.id}`, g.t.replace(/\*/g, ''))).join('')}</optgroup>`).join('')}`;
     const can = SRS.activeRules().some(r => PL.BY_RULE[r.id].some(PL.canWrite));
     $('how').innerHTML = `<option value="gap">one word at a time</option><option value="whole"${can ? '' : ' disabled'}>in whole sentences${can ? '' : ' (none here)'}</option>`;
     $('how').value = can && SRS.state.prefs.whole ? 'whole' : 'gap';

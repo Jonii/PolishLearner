@@ -213,7 +213,7 @@ PL.phrases('SW:ask', [
   ['Co u ciebie?', 'How are you doing?', { lit: 'what (is) at yours?' }],
   ['Jak leci?', 'How’s it going?', { lit: 'how is it flying?' }],
   ['Jak się masz?', 'How are you?', { lit: 'how do you have yourself?' }],
-  ['Co się stało?', 'What happened? What’s wrong?', { lit: 'what has become? (*stać się* = to become, happen)' }],
+  ['Co się stało?', 'What happened? What’s wrong?', { lit: 'what has become?', use: '*Stać się* is to become, and to happen.' }],
   ['O co chodzi?', 'What’s the matter? What’s it about?', { lit: 'what does it walk about?' }],
   ['Która godzina?', 'What time is it?', { lit: 'which hour?' }],
   ['Co to znaczy?', 'What does it mean?'],
@@ -279,10 +279,10 @@ PL.phrases('SW:feel', [
 ]);
 
 PL.phrases('SW:casual', [
-  ['Spoko', 'No worries; cool; OK', { lit: 'from *spokojnie*, calmly' }],
+  ['Spoko', 'No worries; cool; OK', { lit: 'calmly', use: 'Short for *spokojnie*.' }],
   ['Luz', 'Relax; no stress', { lit: 'slack, looseness' }],
-  ['Siema', 'Hi (very casual)', { lit: 'from *(jak) się masz?*, how are you?' }],
-  ['Nara', 'See ya; bye (very casual)', { lit: 'from *na razie*' }],
+  ['Siema', 'Hi (very casual)', { lit: '(how) do you have yourself?', use: 'From *(Jak) się masz?*, how are you?' }],
+  ['Nara', 'See ya; bye (very casual)', { lit: 'for now', use: 'Short for *na razie*.' }],
   ['Masakra', 'A nightmare! Awful!', { lit: 'a massacre' }],
   ['Kurczę!', 'Darn! Damn!', { lit: 'chick (young chicken)', use: 'A polite stand-in for a much ruder word that starts the same way.' }],
   ['Nie ma sprawy', 'No problem', { lit: 'there’s no matter' }],
