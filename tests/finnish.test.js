@@ -31,6 +31,10 @@ test('a note that says the answer is not for this card', () => {
   assert.ok(!PL.tells(note, other), other.a);
   assert.ok(PL.tells('_leipuri_ is *piekarz*.', { type: 'build', a: 'piekarz' }));
   assert.ok(!PL.tells('_leipuri_ is *piekarz*.', { type: 'build', a: 'piekarze' }));
+  // The question is which verb, so its infinitive is the answer, too. But not where the infinitive is the clue.
+  const deaf = PL.BY_RULE['TWIST:mark'].find(it => it.type === 'cloze' && it.lemma === 'przesłyszeć' && it.a !== 'przesłyszeć');
+  assert.ok(PL.tells('_kuulla väärin_ *przesłyszeć się*', deaf));
+  assert.ok(!PL.tells('_puhua_ *mówić*', { type: 'cloze', a: 'mówię', cue: 'mówić', lemma: 'mówić' }));
   assert.ok(PL.tells('*Trudno* is _Minkäs teet_.', { type: 'meaning', word: 'Trudno.', a: 'Tough luck.' }), 'the word it asks about');
 });
 

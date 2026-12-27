@@ -128,7 +128,7 @@ own answer was right, it goes into `alt` or, better, into a rule for all such ca
   tobie* are among them.
 - The reader does not see: a genitive of comparison after a far verb, most appositions, the
   difference between *Mnie na to nie stać* and *stać*, abbreviations that are names (USA, PKP).
-- Eighteen of the 212 rules have no Finnish note, because nothing worth saying came to mind.
+- Eighteen of the 217 rules have no Finnish note, because nothing worth saying came to mind.
 - Nobody has tried the Claude features with a real key in a browser yet; they were tested against
   a stand-in and, for the wording of the questions, by Claude sessions on paper (TUTOR.md).
 - The speech was never heard: there was no Polish voice where it was built.

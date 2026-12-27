@@ -416,6 +416,8 @@
   function tells(text, it) {
     const said = ` ${PL.norm(text.replace(/[*_→]/g, ' '))} `, has = w => !!w && said.includes(` ${PL.norm(w)} `);
     const mine = [it.a, ...(it.alt || []), it.word, wordOf(it)];
+    // The clue is jeść and the gap wants a form of najeść: then najeść is the answer, whatever its ending.
+    if (it.type === 'cloze' && it.lemma && !(it.cue || '').split(' / ').includes(it.lemma)) mine.push(PL.unnumbered(it.lemma).replace(/ się$/, ''));
     if (!mine.some(has)) return false;
     const L = PL.LEX[it.lemma], others = (it.opts || []).concat(it.type === 'cloze' && L && /^(adj|pron)$/.test(L.pos) ? Object.values(L.forms).flat() : []);
     return !others.some(w => has(w) && !mine.some(m => m && PL.norm(m) === PL.norm(w)));
@@ -777,6 +779,12 @@
     return nontrivial(w, mem.from);
   }
 
+  // Where a word comes from in the end: liczebnik ← liczba, and that ← liczyć.
+  function furtherBack(w, seen = []) {
+    const up = (PL.MEMBER[w] || PL.MEMBER[`${w} się`] || []).map(m => m.from).find(f => f && f !== w && !seen.includes(f));
+    return up ? furtherBack(up, [...seen, up]) : seen;
+  }
+
   function genRoots() {
     const rule = PL.RULES['ROOT:base'];
     if (!rule) return;
@@ -789,6 +797,7 @@
         type: 'lemma', fmt: 'type', rule: rule.id, nest: nest.id, member: mem.i, root: true,
         pre: '', word: mem.w, post: '', tr: mem.m,
         a: mem.from, alt: mem.rootAlt || [], lemma: mem.from,
+        also: furtherBack(mem.from).filter(w => !(mem.rootAlt || []).includes(w)), wants: 'the word it is made from directly',
         q: `Which word is *${mem.w}* built from?`,
         note: mem.n || '', seg: mem.seg,
       });

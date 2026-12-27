@@ -87,7 +87,7 @@ lexicon (words with all forms) · families · phrases · dictionary
 
 A **rule** is the unit of progress: “after a denied verb: the genitive”, “*wy-*: out”.
 Sentences are fresh examples of it. `PL.compile()` runs once when the page opens and
-makes about 11,500 exercises out of some 3,600 sentences and 1,900 family words:
+makes about 12,000 exercises out of some 3,800 sentences and 2,000 family words:
 
 | Card | Made from | Asks for |
 |---|---|---|

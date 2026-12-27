@@ -165,7 +165,7 @@ PL.nest({
     ['przenieść', 'prze-|nieść', 'to move, transfer (elsewhere)', 'PFX:prze', 'nieść', { p: 'across', ipf: 'przenosić',
       ex: [['Firma {przeniosła} biuro do Krakowa.', 'The company moved its office to Kraków.']] }],
     ['podnieść', 'pod-|nieść', 'to lift, pick up; to raise', 'PFX:pod', 'nieść', { p: 'up', ipf: 'podnosić',
-      ex: [['{Podnieś} rękę, jeśli wiesz.', 'Raise your hand if you know.']] }],
+      ex: [['{Podnieś|Unieś} rękę, jeśli wiesz.', 'Raise your hand if you know.']] }],
     ['znieść', 'z-|nieść', 'to bear, stand (something); to abolish; to carry down', 'PFX:z', 'nieść', { p: 'down', s: 'bear; abolish', lit: 'carry down', ipf: 'znosić',
       ex: [['Nie mogę tego {znieść}!', 'I can’t stand it!']],
       n: 'Three pictures: bearing a load (*nie znoszę poniedziałków* = I can’t stand Mondays), carrying something off for good (*znieść wizy* = to abolish visas), and plainly carrying it down. Hens do it too: *znosić jajka* = to lay eggs.' }],

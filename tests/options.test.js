@@ -26,6 +26,29 @@ test('no wrong choice would have been accepted', () => {
   });
 });
 
+// Zgadnij and odgadnij are both "guess": neither can be the wrong one beside the other.
+test('two words of a family that mean the same never stand against each other', () => {
+  let looked = 0;
+  all.filter(d => d.it.nest != null && d.it.type === 'cloze').forEach(({ it, opts }) => {
+    const { members } = PL.NEST[it.nest], me = members[it.member];
+    members.filter(x => x !== me && x.m === me.m).forEach(x => {
+      const L = PL.openWord(x.w), forms = ((L && L.forms) || {})[PL.cellOf(it)] || [];
+      looked++;
+      assert.deepEqual([...opts.filter(o => forms.some(f => PL.norm(f) === PL.norm(o)))], [], text(it));
+    });
+  });
+  assert.ok(looked > 10, `${looked} pairs`);
+});
+
+test('a second prefix that is right is told from a wrong one', () => {
+  const card = w => PL.ITEMS.find(it => it.type === 'stamp' && it.a + it.word === w), other = (w, key) => { const x = PL.otherPrefix(card(w), key); return x && (x.own ? 'own' : `${x.w} ${x.same ? 'same' : 'near'}`); };
+  assert.equal(other('zasnąć', 'u'), 'usnąć same');
+  assert.equal(other('usnąć', 'za'), 'zasnąć same');
+  assert.equal(other('podnieść', 'u'), 'unieść near');
+  assert.equal(other('wstać', 'w'), 'own');
+  assert.equal(other('wyjść', 'przy'), null);
+});
+
 test('of two verbs to choose from, both are there, in the same form', () => {
   const cards = all.filter(d => d.it.type === 'cloze' && /^\p{L}+ \/ \p{L}+$/u.test(d.it.cue) && /^(ASP:choice|MOT:|SIGN:order)/.test(d.it.rule));
   assert.ok(cards.length > 75, `${cards.length} cards`);

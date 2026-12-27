@@ -136,6 +136,25 @@ test('what the rules on prefix and preposition say does not answer their own car
   assert.deepEqual([...new Set(told)], ['ROAD:go: obejść']);      // the one prefix that needs no preposition
 });
 
+// najeść się, zaczytać się: the prefix is the question, so nothing above the card may name a verb that is asked for.
+test('prefix and się: the same verb with other prefixes, and what each of them would say', () => {
+  const rules = PL.RULE_LIST.filter(r => /^TWIST:/.test(r.id)), typed = r => PL.BY_RULE[r.id].filter(it => it.type === 'cloze'), told = [];
+  assert.equal(rules.length, 5);
+  const verbs = new Set(rules.flatMap(r => typed(r).map(it => (it.nest == null ? it.lemma : PL.NEST[it.nest].members[it.member].w).replace(/ się$/, ''))));
+  rules.forEach(r => {
+    const said = [r.t, r.x, ...PL.PATTERNS[r.pattern].rows.map(([pl]) => pl)].join(' ').match(/\*[^*]+\*/g);
+    said.flatMap(s => s.match(/\p{L}+/gu)).filter(w => verbs.has(w)).forEach(w => told.push(`${r.id}: ${w}`));
+    typed(r).filter(it => it.nest == null).forEach(it => {      // the others come from the families
+      const o = [...PL.optionsFor(it)], bare = it.cue.replace(/ się$/, '');
+      assert.ok(o.length >= 3, it.a);
+      assert.deepEqual(o.filter(x => x !== it.a && !it.whyNot[x]), [], it.a);
+      assert.ok(!/(^| )się( |$)/.test(it.a) && /(^| )się(?= |[.,!?]|$)/.test(it.pre + it.a + it.post), `${it.a}: się is given`);
+      assert.ok(it.lemma.replace(/ się$/, '') !== bare, it.a);
+    });
+  });
+  assert.deepEqual(told, []);
+});
+
 test('which verb goes with this noun: four to pick from, and a word on every wrong one', () => {
   const cards = ['PAIR:hand', 'PAIR:hold'].flatMap(id => PL.BY_RULE[id]).filter(it => it.type === 'cloze');
   assert.ok(cards.length >= 40);

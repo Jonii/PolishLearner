@@ -7,7 +7,7 @@
    same family. Meanings that overlap are never offered together.
 
    Depends on: PL (core.js, compile.js), at run time after compile()
-   Adds to PL: optionsFor(), shuffle()
+   Adds to PL: optionsFor(), otherPrefix(), shuffle()
    ═══════════════════════════════════════════════════════════════ */
 
 (() => {
@@ -132,6 +132,23 @@
     });
   }
 
+  const formAt = (w, key) => { const L = PL.openWord(w); return (L && L.forms && key && L.forms[key]) || []; };
+
+  // "Which prefix?" may have two answers: zasnąć and usnąć are both to fall asleep. And podnieść and unieść both begin
+  // with "to lift", but only one of them goes on "to raise".
+  // → the word the other prefix makes, { w, m, same }, if its first meaning is the card's as well; otherwise null.
+  // { own: true }: it makes the very same word. The w- of wstać is a short wz-, but it is a w-.
+  function otherPrefix(it, key) {
+    if (it.type !== 'stamp' || key === it.stamp) return null;
+    if (PL.PREFIX_FAMILY[key][0] === it.a) return { own: true };
+    const me = PL.NEST[it.nest].members[it.member], first = m => PL.norm(PL.brief(m));
+    for (const p of PL.PREFIX_FAMILY[key]) {
+      const w = p + it.word, m = ((PL.MEMBER[w] || [])[0] || PL.rowOf(w) || {}).m;
+      if (p !== it.a && m && first(m) === first(me.m)) return { w, m, same: m === me.m };
+    }
+    return null;
+  }
+
   // Other forms of the word itself: krajowych, krajowa for loty krajowe; of a noun only those of the same number.
   function otherForms(it, me) {
     const L = PL.openWord(me.w), key = PL.cellOf(it) || '';
@@ -182,6 +199,11 @@
     const two = ofTwo(it, answers);
     if (two.length === n) return two;
     const L = PL.LEX[it.lemma] || (it.nest == null ? PL.lexOf(it.lemma) : null);
+    // Zgadnij, odgadnij: two words of a family that mean the same are not right and wrong.
+    if (it.nest != null) {
+      const { members } = PL.NEST[it.nest], me = members[it.member];
+      members.filter(x => x !== me && x.m === me.m).forEach(x => answers.push(...formAt(x.w, PL.cellOf(it))));
+    }
     // Derived (prefixed) verb in a nest: offer the same form with sibling prefixes.
     if (it.nest != null && L && L.base) {
       const keys = PL.keysOf(L.lemma, it.a);
@@ -289,5 +311,5 @@
     return shuffle(near).slice(0, n).map(x => `_${x}_`);
   }
 
-  Object.assign(PL, { optionsFor, shuffle });
+  Object.assign(PL, { optionsFor, otherPrefix, shuffle });
 })();

@@ -182,6 +182,11 @@ th { font-weight: 400; text-align: left; }
 abbr { text-decoration: none; }
 .changes td { font: 400 16px/1.4 var(--plain); }
 .changes tbody th { width: 1%; padding-right: 20px; color: var(--ink); font-size: 18px; white-space: nowrap; }
+/* Whole phrases beside a card: the meaning goes under them. */
+.margin .changes.phrases tr { display: block; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.margin .changes.phrases tr:last-child { border-bottom: 0; }
+.margin .changes.phrases th, .margin .changes.phrases td { display: block; width: auto; padding: 0; border: 0; white-space: normal; }
+.margin .changes.phrases td { color: var(--soft); }
 
 .words { width: 100%; max-width: 720px; margin-bottom: 12px; }
 .words th, .words td { padding: 7px 14px 7px 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }

@@ -113,7 +113,7 @@
       });
       if (pf) {
         if (!PL.LEX[bare(pf)]) PL.verb(bare(pf), { from: onKnownBase(bare(pf)), m, asp: 'pf' });
-        PL.LEX[w].ipfOf = pf;
+        if (PL.LEX[w]) PL.LEX[w].ipfOf = pf;      // the others get theirs with their tables, in dictionary.js
       }
     }));
     // Pairs written out in the lexicon only: "(impf. of …)".
@@ -136,5 +136,5 @@
     if (!I.m || /^\(impf/.test(I.m)) I.m = m;
   }
 
-  Object.assign(PL, { regular, familyVerbs, sie, bySie, onlyPeople });
+  Object.assign(PL, { regular, familyVerbs, sie, bySie, bothWays: meanings, onlyPeople });
 })();

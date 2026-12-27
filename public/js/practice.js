@@ -181,6 +181,7 @@ const Practice = (() => {
       if (!b || b.disabled || cur.state !== 'ask') return;
       if (b.dataset.k === cur.it.stamp) { finish(); return; }
       b.disabled = true;
+      if (thisPrefixToo(b.dataset.k)) return;
       wrong(PL.PREFIX_FAMILY[b.dataset.k][0]);
       miss(notThisPrefix(b.dataset.k));
     };
@@ -247,8 +248,18 @@ const Practice = (() => {
     if (typed === norm(it.a) || v === whole || v === bare(whole)) { finish(); return; }
     const key = PL.stampOf(typed);
     if (key === it.stamp && !cur.near) { almost('The right prefix, but it changes its spelling before this verb.'); return; }
+    if (key && thisPrefixToo(key)) { if (cur.state === 'ask') $('answer').select(); return; }
     wrong(typed);
     miss(key && key !== it.stamp ? notThisPrefix(key) : 'Not this time.', true);
+  }
+
+  // Another prefix that makes a word with the same meaning, or one that begins the same: no mistake, but the card goes on.
+  function thisPrefixToo(key) {
+    const x = PL.otherPrefix(cur.it, key);
+    if (!x) return false;
+    if (x.own) { finish(); return true; }
+    say(x.same ? 'Też dobrze.' : 'Prawie!', `${UI.link(x.w)} is ‘${esc(x.m)}’. ${x.same ? 'Which other prefix does it?' : `This one is ‘${esc(PL.NEST[cur.it.nest].members[cur.it.member].m)}’.`}`);
+    return true;
   }
 
   // Right idea, wrong letters: one free correction.
@@ -470,7 +481,7 @@ const Practice = (() => {
   // The right stamp and three that also make a real verb here, in their usual order.
   function fourStamps(right) {
     const exists = k => PL.PREFIX_FAMILY[k].some(p => PL.MEMBER[p + cur.it.word]);
-    const others = PL.shuffle(Stamps.ORDER.filter(k => k !== right)).sort((a, b) => exists(b) - exists(a)).slice(0, 3);
+    const others = PL.shuffle(Stamps.ORDER.filter(k => k !== right && !PL.otherPrefix(cur.it, k))).sort((a, b) => exists(b) - exists(a)).slice(0, 3);
     return Stamps.ORDER.filter(k => k === right || others.includes(k));
   }
 

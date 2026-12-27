@@ -38,6 +38,16 @@ test('an imperfective partner keeps the prefix of its perfective', () => {
   has('przywykać', 'pres.1sg', 'przywykam');
 });
 
+test('a family tells one half of the meaning, the word has both', () => {
+  const m = w => PL.LEX[w].m;
+  assert.match(m('rozgadać'), /^to blab, tell everybody; \(się\) to get talking/);
+  assert.match(m('objeść'), /^to eat .*; \(się\) to eat too much/);
+  assert.match(m('najeść'), /^\(się\) to eat/);
+  // The imperfective partner says the same, unless it has a meaning of its own.
+  assert.match(m('rozgadywać'), /\(się\)/);
+  assert.equal(PL.bySie(m('zdawać')).sie.split(/[,;]/)[0], 'to seem');
+});
+
 test('the clue of a family card stops at a word nobody could build', () => {
   const cues = id => Object.fromEntries(PL.ITEMS.filter(it => it.nest === id && it.type === 'cloze').map(it => [PL.NEST[id].members[it.member].w, it.cue]));
   assert.equal(cues('kroic').krajowy, 'kraj');

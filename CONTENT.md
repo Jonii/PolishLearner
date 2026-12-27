@@ -21,8 +21,8 @@ share. A new file has to be added to `public/index.html`, among the others.
 | File | |
 |---|---|
 | `cases.js`, `verbs.js`, `prefixes.js`, `building.js`, `sentences.js`, `smallwords.js` | the six sections: rules, sentences, phrases |
-| `partners.js`, `numbers.js`, `reflexive.js`, `questions.js`, `building-more.js`, `international.js`, `stories.js`, `signs.js`, `roads.js`, `pairs.js` | more rules for them, each with a theme of its own |
-| `families.js`, `families-more.js`, `families-hands.js` | verb families: one root, every prefix |
+| `partners.js`, `numbers.js`, `reflexive.js`, `questions.js`, `building-more.js`, `international.js`, `stories.js`, `signs.js`, `roads.js`, `pairs.js`, `twists.js` | more rules for them, each with a theme of its own |
+| `families.js`, `families-more.js`, `families-hands.js`, `families-senses.js` | verb families: one root, every prefix |
 | `lex-nouns.js`, `lex-adjectives.js`, `lex-verbs.js` | words with all their forms, written by hand |
 | `dictionary.js` | generated from `tools/dictionary/words.tsv`; never edit it |
 | `little.js`, `governs.js`, `idioms.js` | for the reader: small words, what verbs bring along, set expressions |
@@ -89,7 +89,7 @@ one of its forms. `{a|b}`: both are right, the first is shown.
 | `also` | right as well, but not what the card is after: costs nothing, and the card goes on. Needs `wants`, here or on the rule |
 | `o` | your own wrong choices. `['wrong', 'why not']` says something when it is picked or typed |
 | `pick: true` | four to pick from, nothing to type |
-| `lem` | the word the answer belongs to, where it is not the clue (`iść` → `wejść`); with an empty clue nothing is shown under the gap |
+| `lem` | the word the answer belongs to, where it is not the clue (`iść` → `wejść`; without *się*, which stands outside the braces); with an empty clue nothing is shown under the gap |
 | `free: true` | do not check that the answer is a form of the clue |
 | `q` | the question over this card |
 | `c`, `cell`, `num` | the case, the exact form or the number, where it differs from the rule's |

@@ -245,7 +245,7 @@ const UI = (() => {
     } else if (p.kind === 'adj') body = `<p class="soft">On ${link(models[0].lemma)}:</p>${adjEndings(models[0])}`;
     else if (p.kind === 'pron') body = pronouns(models);
     else if (p.kind === 'grid') body = grid(p, avoid, rule, own);
-    else if (p.kind === 'list') body = table('changes', null, p.rows.map(([a, b]) => `<tr><th scope="row"${p.en ? '' : ' class="pl"'}>${p.en ? md(a) : esc(a)}</th><td>${md(b)}</td></tr>`));
+    else if (p.kind === 'list') body = table(`changes${p.rows.some(([a]) => a.length > 18) ? ' phrases' : ''}`, null, p.rows.map(([a, b]) => `<tr><th scope="row"${p.en ? '' : ' class="pl"'}>${p.en ? md(a) : esc(a)}</th><td>${md(b)}</td></tr>`));
     return title + body + (p.note ? `<p class="note">${md(p.note)}</p>` : '');
   }
 

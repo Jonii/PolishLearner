@@ -109,11 +109,13 @@
   // Called by PL.compile(), before the forms are indexed.
   function siteTables() {
     if (!data) return;
-    const meaning = {}, pair = {};
-    PL.NESTS.forEach(n => n.m.forEach(([w, , m, , , x]) => { meaning[bare(w)] = meaning[bare(w)] || m; if (x && x.pair) pair[bare(w)] = x.pair; }));
+    const meaning = {}, more = {}, both = PL.bothWays();
+    PL.NESTS.forEach(n => n.m.forEach(([w, , m, , , x]) => { meaning[bare(w)] = meaning[bare(w)] || m; more[bare(w)] = { ...x, ...more[bare(w)] }; }));
     lines(data.families).forEach(line => {
-      const [w, n] = line.split(' ');
-      if (meaning[w]) enter({ w, p: PATTERNS[+n], m: meaning[w] }, { pair: pair[w] || null });
+      const [w, n] = line.split(' '), { pair = null, pf } = more[w] || {};
+      if (!meaning[w]) return;
+      const L = enter({ w, p: PATTERNS[+n], m: both(w) || meaning[w] }, { pair });
+      if (pf && L.pos === 'verb') L.ipfOf = pf;
     });
     lines(data.verbs).forEach(line => {
       const [w, ...cells] = line.split(' ');

@@ -1096,7 +1096,7 @@ PL.nest({
       ex: [['{Oznacz|Zaznacz} mnie na tym zdjęciu.', 'Tag me in this photo.']],
       n: 'The imperfective also means “to stand for”: *Co oznacza ten symbol?* (What does this symbol mean?)' }],
     ['zaznaczyć', 'za-|znacz|-yć', 'to mark, tick, select; to point out', 'PFX:za', 'znaczyć', { p: 'for keeps', s: 'tick', ipf: 'zaznaczać',
-      ex: [['{Zaznacz} właściwą odpowiedź.', 'Tick the right answer.']] }],
+      ex: [['{Zaznacz|Oznacz} właściwą odpowiedź.', 'Tick the right answer.']] }],
     ['wyznaczyć', 'wy-|znacz|-yć', 'to set (a date), appoint', 'PFX:wy', 'znaczyć', { p: 'out', s: 'set, appoint', lit: 'mark out', ipf: 'wyznaczać',
       ex: [['{Wyznaczyli|Wyznaczono|Ustalili|Ustalono} termin na piątek.', 'They set the date for Friday.']] }],
     ['przeznaczyć', 'prze-|znacz|-yć', 'to intend, set aside (for a purpose)', 'PFX:prze', 'znaczyć', { p: 'beforehand', s: 'set aside', lit: 'mark beforehand', ipf: 'przeznaczać',
