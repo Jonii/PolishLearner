@@ -22,7 +22,9 @@
    A genitive follows (GEN), a noun (NOUN), a name (NAME), an adverb or
    an adjective (ADV); there is an infinitive (INF) or a dative (DAT) in
    the clause; its noun has an adjective (ADJ); it opens a question (?);
-   its verb is about I, you or we (I).
+   its verb is about I, you or we (I); its subject is something that
+   happens (EVENT); there is a participle or an adjective in the
+   nominative (PART).
    With words, any of which will do: 'next jak|nie', the next word;
    'before z|ze', the one before it; 'after kroić', somewhere before it;
    'with zegarek', anywhere in the clause. The first that fits decides.
@@ -188,7 +190,7 @@ PL.idioms({
   'trzymać na wodzy': ['to keep under control', 'to hold on a rein'],
   'popuścić/puścić wodze fantazji/wyobraźni': ['to give free play to one’s imagination', 'to loosen the reins of fantasy'],
   'mieć pietra': 'to be scared, to have the jitters (informal)',
-  'mieć miejsce': { I: '', 'with ktoś|nikt|każdy|siedzący|na|dla|przy|obok|wolny|dość|dosyć|dużo|mało|swój|ten|jeden|dobry|pierwszy|stały|gdzieś': '', else: 'to take place (of an event)' },
+  'mieć miejsce': { EVENT: 'to take place (of an event)' },
   'nie mieć nic wspólnego (z czymś)': 'to have nothing to do (with), nothing in common',
   'mieć żal do': 'to hold it against',
   'mieć wolne': { NOUN: '', 'with czas|pokój|miejsce|stolik|ręka|dzień|chwila|krzesło': '', else: 'to have time off' },
@@ -224,7 +226,7 @@ PL.idioms({
   'być w_kropce': 'to be in a fix',
   'puścić bąka': 'to fart (informal)',
   'zbijać bąki': 'to loaf about, to do nothing',
-  'być sobą': { 'with z|ze|nad|pod|przed|za|między|zachwycić|zachwycony|zafascynowany|oczarowany|rozczarować|rozczarowany|zmęczony|znudzony|zdumiony|zdziwiony|zająć|zajęty|zainteresować|zainteresowany': '', else: 'to be oneself' },
+  'być sobą': { PART: '', 'with z|ze|nad|pod|przed|za|między': '', else: 'to be oneself' },
   'padać deszcz': 'to rain',
   'padać śnieg': 'to snow',
   'padać grad': 'to hail',
@@ -241,11 +243,11 @@ PL.idioms({
   'wydać/wydawać wyrok/wyroki/wyroku': 'to give a verdict, pass sentence',
   'wyrazić/wyrażać zgodę/zgody (na coś)': 'to agree (to), give one’s consent',
   'wypowiedzieć/wypowiadać wojnę/wojny (komuś)': 'to declare war (on)',
-  'oddać/oddawać głos (na kogoś)': { DAT: 'to hand over to (the next speaker)', else: 'to vote (for)' },
-  'odebrać/odbierać telefon/telefonu/telefony': { 'with naprawa|serwis|sklep|salon|poczta|dziecko|syn|córka|uczeń': '', else: 'to answer the phone' },
+  'oddać/oddawać głos': { 'next do': 'to hand over to', 'with swój|wybory': 'to vote (for: na)', DAT: 'to hand over to (the next speaker)', else: 'to vote (for: na)' },
+  'odebrać/odbierać telefon/telefonu/telefony': { DAT: 'to take the phone away from', 'with naprawa|serwis|sklep|salon|poczta|paczkomat|punkt|paczka|kurier|szatnia|nowy|dziecko|syn|córka|uczeń': '', else: 'to answer the phone' },
   'zachować/zachowywać spokój/spokoju': 'to stay calm',
   'odbyć/odbywać rozmowę/rozmowy': 'to have a talk',
-  'zapaść/zapadać w sen': 'to fall asleep',
+  'zapaść/zapadać w sen': { 'next zimowy': 'to go into hibernation', else: 'to fall asleep' },
   'nabrać/nabierać ochoty (na coś)': 'to begin to feel like',
   'stracić/tracić panowanie (nad czymś)': 'to lose control (of)',
   'cieszyć się popularnością': 'to be popular',
@@ -600,7 +602,7 @@ PL.sayings({
 PL.sayings(Object.fromEntries([['mnie', 'I'], ['cię', 'you'], ['go', 'he'], ['ją', 'she'], ['nas', 'we'], ['was', 'you'], ['ich', 'they'], ['kogoś', 'somebody'], ['pana', 'you'], ['panią', 'you'], ['państwa', 'you']]
   .flatMap(([whom, who]) => [`stać ${whom} na`, `${whom} stać na`, `${whom} stać`].map(k => [k, `${who} can afford; ${who} can manage`]).concat([[`nie stać ${whom} na`, `${who} cannot afford`], [`${whom} nie stać na`, `${who} cannot afford`], [`nie stać ${whom}`, `${who} cannot afford (it)`], [`${whom} nie stać`, `${who} cannot afford (it)`]]))));
 PL.sayings(Object.fromEntries([['mi', 'me'], ['ci', 'you'], ['mu', 'him'], ['jej', 'her'], ['wam', 'you'], ['im', 'them'], ['panu', 'you'], ['pani', 'you'], ['państwu', 'you']]
-  .map(([whom, who]) => [`co ${whom} jest`, { 'next potrzebny|potrzebne|potrzebna|winny|winien|winna|wiadomo|pisany|pisane|drogi|drogie|bliski|bliskie|obcy|obce|znane|dane|do': '', else: `what is the matter with ${who}` }])));
+  .map(([whom, who]) => [`co ${whom} jest`, { 'next potrzebny|potrzebne|potrzebna|winny|winien|winna|wiadomo|wiadome|pisany|pisane|drogi|drogie|bliski|bliskie|obcy|obce|znane|dane|przeznaczone|niezbędne|konieczne|obojętne|nakazane|zadane|dłużny|miłe|najbardziej|najbliższe|najdroższe|do': '', else: `what is the matter with ${who}` }])));
 
 PL.compounds({
   'straż pożarna': 'fire brigade',

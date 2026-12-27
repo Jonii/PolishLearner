@@ -35,7 +35,7 @@ PL.rules('building', 'ABSTR', {
   'SFX:ba': { o: 15.3, f: 2, t: 'More nouns from verbs: *-ba, -twa, -unek*',
     x: 'Besides *-anie* there are other ways to turn a verb into a noun, each good for a handful of words. *-ba*: *prosić → prośba* (request), *grozić → groźba* (threat), *liczyć → liczba* (number). *-twa*: *modlić się → modlitwa* (prayer), *bić się → bitwa* (battle). *-unek* came in with German words in *-ung* and caught on: *rachować → rachunek* (bill, German *Rechnung*), *ratować → ratunek* (rescue), *kierować → kierunek* (direction).' },
   'SFX:ina': { o: 18.3, f: 2, t: 'Pork, Polishness, homeland: *-ina, -yzna*',
-    x: '*-ina* turns an animal into meat: *wół → wołowina* (beef), *wieprz → wieprzowina* (pork). *-yzna* and *-izna* gather up everything of a kind: *polski → polszczyzna* (the Polish language), *ojciec → ojczyzna* (fatherland), *drogi → drożyzna* (when everything is expensive), *biały → bielizna* (linen and underwear: once, “the whites”).' },
+    x: '*-ina* turns an animal into meat: *wół → wołowina* (beef), *wieprz → wieprzowina* (pork). *-yzna* and *-izna* gather up everything of a kind: *polski → polszczyzna* (the Polish language), *ojciec → ojczyzna* (fatherland), *drogi → drożyzna* (when everything is expensive), *biały → bielizna* (linen and underwear: once, “the whites”). And the lie of the land gives a stretch of it: *dół* (the bottom) → *dolina* (valley).' },
 });
 
 PL.rules('building', 'DIM', {

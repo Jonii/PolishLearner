@@ -4353,6 +4353,8 @@ obsługa	noun f	service, staff; operation (of a machine)	obsługiwać	-	-
 obsługiwać	verb ipf	to serve (customers); to operate (a machine)	obsłużyć	obsłużyć	-
 obsłużyć	verb pf	to serve (customers)	służyć	obsługiwać	:all around
 obstawiać	verb ipf	to bet on; to surround, line	stawiać	-	:around
+obsunąć	verb pf	to let down, to lower; (się) to slip down, to slide down	sunąć	obsuwać	:(faded)
+obsuwać	verb ipf	to let down, to lower; (się) to slip down, to slide down	obsunąć	obsunąć	:(faded)
 obszar	noun m3	area, territory	-	-	-
 obszernie	adv	at length, extensively	obszerny	-	-
 obszerny	adj	extensive, spacious	-	-	-
@@ -4872,6 +4874,7 @@ pachnieć	verb ipf	to smell (of something), to smell nice	-	-	-
 pacjent	noun m1	patient	-	-	-
 Pacyfik	noun m3	the Pacific	-	-	-
 paczka	noun f	packet; parcel; group of friends	paka	-	-
+paczkomat	noun m3	parcel locker	paczka	-	-
 padlina	noun f	carrion	paść	-	pad:fall dead|-l:that has …|-ina:(noun)~-
 pagórek	noun m3	hillock	góra	-	-
 pająk	noun m2	spider	-	-	-
@@ -5326,6 +5329,8 @@ podstępnie	adv	by trickery, slyly	podstępny	-	-
 podsumować	verb pf	to sum up, to summarise	sumować	podsumowywać	:under
 podsumowanie	noun n	summary	podsumować	-	-
 podsumowywać	verb ipf	to sum up, to summarise	podsumować	podsumować	-
+podsypać	verb pf	to sprinkle a little underneath, to add a little more	sypać	podsypywać	:under
+podsypywać	verb ipf	to sprinkle a little underneath, to add a little more	podsypać	podsypać	:under
 podszyć	verb pf	to line (a garment); (się) to pass oneself off as (somebody: pod)	szyć	podszywać	:under
 podszywać	verb ipf	to line (a garment); (się) to pass oneself off as (somebody: pod)	podszyć	podszyć	pod-:under|szy:sew|-wać:keep …ing
 poduszka	noun f	pillow, cushion	-	-	-
@@ -5412,6 +5417,7 @@ pokolenie	noun n	generation	-	-	-
 pokonać	verb pf	to defeat, to beat, to overcome	-	pokonywać	-
 pokonywać	verb ipf	to defeat, to beat, to overcome	pokonać	pokonać	-
 pokora	noun f	humility	-	-	-
+pokrajać	verb pf	to cut up, to slice (less common than pokroić)	krajać	-	:done
 pokrewny	adj	related, akin	krewny	-	po-:along|krew:blood|-ny:of …~-
 pokrój	noun m3	kind, sort, ilk (of person)	-	-	-
 pokrótce	adv	briefly	-	-	!
@@ -5602,6 +5608,7 @@ posilać	verb ipf	(się) to have a bite, to refresh oneself	posilić	posilić	-
 posilić	verb pf	(się) to have a bite, to refresh oneself	siła	posilać	:make
 posiłek	noun m3	meal	posilić	-	-
 poskarżyć	verb pf	(się) to complain	skarżyć	skarżyć	:done
+posklejać	verb pf	to stick back together (piece by piece)	sklejać	-	:one by one
 poskutkować	verb pf	to work, to have an effect	skutkować	skutkować	-
 posłanka	noun f	member of parliament (a woman)	poseł	-	-
 posługiwać	verb ipf	(się) to use, to make use of	posłużyć	posłużyć	-
@@ -6050,6 +6057,7 @@ przekonujący	adj	convincing	przekonywać	-	-
 przekonywać	verb ipf	to persuade, to try to convince	przekonać	przekonać	-
 przekora	noun f	contrariness, defiance	-	-	-
 przekraczać	verb ipf	to cross, to exceed, to go beyond	przekroczyć	przekroczyć	-
+przekrajać	verb pf	to cut in two (less common than przekroić)	krajać	-	:through
 przekroczyć	verb pf	to cross, to exceed, to go beyond	kroczyć	przekraczać	:across
 przekształcać	verb ipf	to transform, to convert, to turn (into: w)	przekształcić	przekształcić	-
 przekształcenie	noun n	transformation	przekształcić	-	-
@@ -6293,6 +6301,8 @@ przystosować	verb pf	to adapt, to adjust (to: do)	stosować	przystosowywać	prz
 przystosowywać	verb ipf	to adapt, to adjust (to: do)	przystosować	przystosować	przy-:to|stosow:fit|-ywać
 przyswajać	verb ipf	to absorb, master	przyswoić	przyswoić	:to
 przyswoić	verb pf	to absorb, master	swój	przyswajać	:to
+przysypać	verb pf	to cover, to bury (with something loose)	sypać	przysypywać	:onto
+przysypywać	verb ipf	to cover, to bury (with something loose)	przysypać	przysypać	:onto
 przyszłoroczny	adj	next year’s	rok	-	przyszł:coming|-o-|rocz:year|-ny~CMP:compound
 przyszyć	verb pf	to sew on	szyć	przyszywać	:onto
 przyszykować	verb pf	to prepare, to get ready	szykować	szykować	-
@@ -7126,6 +7136,7 @@ skracać	verb ipf	to shorten, to cut short	skrócić	skrócić	-
 skrajnie	adv	extremely	skrajny	-	-
 skrajny	adj	extreme; outermost	skraj	-	-
 skraść	verb pf	to steal	kraść	kraść	:off
+skrawać	verb ipf	to shave off, to cut off (in thin layers)	krajać	-	s-:off|kraw:cut|-ać
 skreślać	verb ipf	to cross out	-	skreślić	:off
 skreślić	verb pf	to cross out	-	skreślać	:off
 skrępować	verb pf	to tie up; to hamper	krępować	krępować	s-:done|krępować:tie up
@@ -7634,6 +7645,7 @@ synek	noun m1	little son, sonny	syn	-	-
 synonim	noun m3	synonym	-	-	-
 synoptyk	noun m1	weather forecaster	-	-	-
 synowa	noun f	daughter-in-law	syn	-	-
+sypnąć	verb pf	to toss in (a handful); to rat on somebody (informal)	sypać	sypać	-
 syrena	noun f	mermaid; siren	-	-	-
 syrenka	noun f	little mermaid	syrena	-	-
 Syria	noun f	Syria	-	-	-
@@ -8390,6 +8402,7 @@ Ukraina	noun f	Ukraine	-	-	-
 Ukrainiec	noun m1	Ukrainian (a man)	Ukraina	-	-
 Ukrainka	noun f	Ukrainian (woman)	Ukrainiec	-	-
 ukraiński	adj	Ukrainian	Ukraina	-	-
+ukrajać	verb pf	to cut off a slice (less common than ukroić)	krajać	-	:away
 ukraść	verb pf	to steal	kraść	kraść	-
 ukrycie	noun n	hiding, concealment	ukryć	-	-
 ukształtować	verb pf	to shape, form	kształtować	kształtować	-
@@ -9172,6 +9185,8 @@ wyjrzeć	verb pf	to look out	-	-	:out
 wykańczać	verb ipf	to finish off; to wear out	wykończyć	wykończyć	-
 wykąpać	verb pf	to bath, to bathe; (się) to have a bath	kąpać	kąpać	-
 wykląć	verb pf	to curse, to disown	kląć	wyklinać	:out
+wykleić	verb pf	to line, to paper (with something stuck on)	kleić	wyklejać	:done
+wyklejać	verb ipf	to line, to paper (with something stuck on)	wykleić	wykleić	:done
 wyklinać	verb ipf	to curse, to disown	wykląć	wykląć	wy-:out|klin:curse|-ać
 wykluczać	verb ipf	to exclude, to rule out	wykluczyć	wykluczyć	-
 wykluczyć	verb pf	to exclude, to rule out	klucz	wykluczać	:out
@@ -9863,6 +9878,7 @@ zastrzelić	verb pf	to shoot dead	strzelić	-	:to death
 zastrzeżenie	noun n	reservation, objection	zastrzec	-	-
 zastrzyk	noun m3	injection	strzykać	-	za-:in|strzyk
 zasugerować	verb pf	to suggest, to hint	sugerować	sugerować	-
+zasuwka	noun f	small bolt (on a door)	zasuwa	-	-
 zasygnalizować	verb pf	to signal	sygnalizować	sygnalizować	-
 zasypiać	verb ipf	to fall asleep	zasnąć	zasnąć	!
 zaszczekać	verb pf	to bark, give a bark	szczekać	szczekać	-

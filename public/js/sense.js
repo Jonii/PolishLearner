@@ -402,6 +402,12 @@
     return { pl, en, lit, fi, when };
   }
 
+  // Does it happen, or is it there? Of what happens Polish says that it “has place”: wypadek miał miejsce.
+  const HAPPENS = new RegExp('^(to|co|nic|coś|wypadek|zdarzenie|wydarzenie|katastrofa|pożar|wybuch|eksplozja|trzęsienie|protest|zamieszki|pokaz|rozmowa|zmiana|początek|koniec|bitwa|wojna|walka|atak|zamach|napad|kradzież|'
+    + 'morderstwo|zabójstwo|przestępstwo|incydent|sytuacja|proces|historia|przypadek|uroczystość|ceremonia|ślub|premiera|wystawa|turniej|rewolucja|powstanie|strajk|demonstracja|kolizja|awaria|burza|powódź|zjawisko|akcja|'
+    + 'dyskusja|debata|wybory|rozprawa|narada|cud|odkrycie|podróż|wizyta|obrady|kongres|zawody|igrzyska|finał|rekonstrukcja|egzekucja|inwazja|operacja|dostawa|awantura|bójka|kłótnia|zderzenie)$');
+  const happens = y => !!y && (HAPPENS.test(lemma(y)) || /^vn/.test(best(y).key || '') || PL.placeSort(y) === 'event');
+
   // What the words of an expression (list) mean here; '' where they only stand together by chance.
   function meaningHere(e, words, list) {
     if (!e.when) return e.en;
@@ -413,6 +419,8 @@
       DAT: () => c.clause.some(y => !list.includes(y) && !y.had.gov && inCase(y, 'DAT')),
       ADJ: () => [words[from - 1], ...list, up].some((y, k, all) => y && isAdj(y) && all.some(n => n && best(n).pos === 'noun' && list.includes(n) && caseOf(best(n)) === caseOf(best(y)))),
       NOUN: () => best(up).pos === 'noun',
+      EVENT: () => c.clause.some(y => !list.includes(y) && (!y.had.gov || y.had.many) && (happens(y) || (lemma(y) === 'który' && happens(((y.joint || {}).to || [])[0])))),
+      PART: () => c.clause.some(y => !list.includes(y) && (isAdj(y) || /^pp/.test(best(y).key || '')) && inCase(y, 'NOM')),
       I: () => list.some(y => /^(pres|past|fut|cond)\.[12]/.test(best(y).key || '')),
       NAME: () => !!up && /^\p{Lu}/u.test(up.t),
       ADV: () => (isAdj(up) && !inCase(up, 'NOM')) || best(up).key === 'adv' || (/^(little|family)$/.test(best(up).kind) && /[oe]$/.test(t(up))),

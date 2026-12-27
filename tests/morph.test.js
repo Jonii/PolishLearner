@@ -16,6 +16,28 @@ test('the pieces of every form in the lexicon add up to the word', () => {
   assert.ok(n > 15000, `only ${n} forms checked`);
 });
 
+test('and so do the pieces shown with a card', () => {
+  let n = 0;
+  PL.ITEMS.forEach(it => {
+    const parts = PL.cardParts(it);
+    if (!parts) return;
+    n++;
+    assert.equal(parts.map(p => p.t).join(''), PL.wordOf(it), `${it.id} ${it.rule}`);
+  });
+  assert.ok(n > 10000, `only ${n} cards`);
+});
+
+test('what stands between the root and the suffix is not given the meaning of the suffix', () => {
+  const pieces = w => PL.wordParts(PL.MEMBER[w][0]).filter(p => p.r === 'sfx').map(p => `${p.t}:${p.g}`).join(' ');
+  assert.equal(pieces('zwyczajnie'), 'aj: n:(adjective) ie:-ly');
+  assert.equal(pieces('zwykle'), 'l:(adjective) e:-ly');
+  assert.equal(pieces('obowiązkowy'), 'k:thing ow:of …');
+  PL.NESTS.forEach(nest => nest.members.forEach(m => {
+    const g = PL.wordParts(m).filter(p => p.r === 'sfx' && p.g).map(p => p.g);
+    assert.equal(new Set(g).size, g.length, `${m.w}: ${g.join(' + ')}`);
+  }));
+});
+
 test('every family word is cut into parts that spell it', () => {
   PL.NESTS.forEach(nest => nest.members.forEach(m => {
     assert.equal(PL.wordParts(m).map(p => p.t).join(''), PL.unnumbered(m.w).replace(/ się$/, ''), `${nest.id}: ${m.w}`);

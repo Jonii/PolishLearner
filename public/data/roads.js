@@ -16,7 +16,7 @@
 
   PL.groups('prefixes', [
     { id: 'ROAD', before: 'ASP', t: 'The prefix and its preposition', pl: 'przedrostek i przyimek', pattern: 'road',
-      intro: 'Most prefixes are prepositions as well: *od-* and *od*, *do-* and *do*, *prze-* and *przez*. So Polish often says the way twice, once on the verb and once before the noun: *odejść od okna*. Know one half and you can guess the other. The names of the two say where they stand: *przedrostek* is what has grown (*rosnąć*) in front, *przyimek* is what stands beside a noun (*imię*, as old grammars called it).' },
+      intro: 'Most prefixes are prepositions as well: *od-* and *od*, *do-* and *do*, *prze-* and *przez*. So Polish often says the way twice, once on the verb and once before the noun: *odejść od okna*. Know one half and you can often guess the other. The names of the two say where they stand: *przedrostek* is what has grown (*rosnąć*) in front, *przyimek* is what stands beside a noun (*imię*, as old grammars called it).' },
   ]);
 
   PL.pattern('road', {
@@ -40,7 +40,7 @@
 
   PL.rules('prefixes', 'ROAD', {
     'ROAD:go': { o: 7.2, f: 3, pattern: 'road', q: 'Which prefix belongs to this preposition?', t: 'On the move: *wskoczyć do, wyskoczyć z, przeskoczyć przez*',
-      x: 'With a verb of motion the prefix says which way, and the preposition says it again. Take *skoczyć*, to jump. **w-** into: *wskoczyć do wody*, but *na* if you end up on top, *wskoczyć na stół*. **wy-** out: *wyskoczyć z wody*. **do-** as far as, **pod-** up to, **przy-** here: all with *do*. **od-** away: *odskoczyć od ognia*; from a stop or a town, *z*. **prze-** over, across, through: *przeskoczyć przez kałużę*. **z-** down: *zeskoczyć z muru*. Only **ob-**, round, needs none: *obejść dom*. And whatever is *na* when you are there is *na* on the way too: *wyskoczyć na pocztę*, to pop out to the post office.' },
+      x: 'With a verb of motion the prefix says which way, and the preposition says it again. Take *skoczyć*, to jump. **w-** into: *wskoczyć do wody*, but *na* if you end up on top, *wskoczyć na stół*. **wy-** out: *wyskoczyć z wody*. **do-** as far as, **pod-** up to, **przy-** here: all with *do*. **od-** away: *odskoczyć od ognia*; from a stop or a town, *z*. **prze-** over, across, through: *przeskoczyć przez kałużę*. **z-** down: *zeskoczyć z muru*. **ob-**, round, needs none: *obejść dom*. **prze-** can do without: *przeskoczyć kałużę* is just as good. And whatever is *na* when you are there is *na* on the way too: *wyskoczyć na pocztę*, to pop out to the post office.' },
     'ROAD:put': { o: 11.2, f: 2, pattern: 'road', q: 'Which prefix belongs to this preposition?', t: 'Moving things: *wrzucić do, wyrzucić z, przymocować do*',
       x: 'What you move takes the same road as you do. Take *rzucić*, to throw. **w-** in: *wrzucić do kosza*. **wy-** out: *wyrzucić z pokoju*. **do-** some more: *dorzucić do ognia*. **z-** down, off: *zrzucić z dachu*. What you fix on goes with **przy-** and *do*: *przymocować do sufitu*. What you lay or stick on goes with **na-** and *na*: *nałożyć na talerz*. And **od-** has two sides. Away is *od*. Back is another matter, there the preposition says where to: *odwieźć do domu*.' },
     'ROAD:mind': { o: 14.2, f: 3, pattern: 'road', q: 'Which prefix belongs to this preposition?', t: 'Nothing moves, and still: *przyczynić się do, wybrnąć z*',
@@ -53,7 +53,7 @@
     R('wyjść', 'Kiedy wyszliśmy {z} kina, było już ciemno.', 'When we came out of the cinema, it was already dark.',
       [['do', '*wyjść do kina* is good Polish, but then you are only setting off for it.'], ['od', '*od* is for a person, or a thing you stood beside. You were inside the cinema, so you leave it with *z*.'], 'na']),
     R('wejść', 'Wejdź {do} środka, nie stój na deszczu!', 'Come inside, don’t stand in the rain! (to a friend)',
-      [['w', 'The twin of the prefix, but *w* says where you are already: *w środku*. On the way in it is *do*.'], 'z', 'od']),
+      [['w', 'The twin of the prefix, but *w środku* says where you are already. On the way in it is *do*.'], 'z', 'od']),
     R('przejść', 'Żeby dojść do plaży, trzeba przejść {przez} las.', 'To get to the beach you have to walk through the forest.', ['do', 'na', 'z']),
     R('dojść', 'Zanim doszłam {do} przystanku, autobus odjechał.', 'By the time I (f.) got to the stop, the bus had left.', ['z', 'przez', ['na', '*na przystanku* is where you wait. As far as it is *do*.']]),
     R('odejść', 'Odejdź {od} drzwi, chcę wyjść!', 'Get away from the door, I want to go out! (to a friend)',
@@ -93,10 +93,10 @@
     ['lecieć', 'Piłka {przeleciała|wyleciała} przez płot i wpadła sąsiadom do basenu.', 'The ball flew over the fence and landed in the neighbours’ pool.', { lem: 'przelecieć', also: ['poleciała'], wants: 'the prefix for *over*', o: ['doleciała', 'odleciała', 'zleciała'] }],
     ['iść', 'Ledwo {zeszliśmy} z góry, zaczęła się burza.', 'We had only just come down the mountain when the storm started.', { lem: 'zejść', o: ['weszliśmy', 'podeszliśmy', 'doszliśmy'] }],
     ['płynąć', 'Zanim {przepłynęła} przez jezioro, zrobił się wieczór.', 'By the time she had swum across the lake, it was evening.', { lem: 'przepłynąć', o: ['odpłynęła', 'dopłynęła', 'podpłynęła'] }],
-    ['chodzić', 'Nie {wchodź} do kuchni, podłoga jest mokra!', 'Don’t go into the kitchen, the floor is wet! (to a friend)',
-      { lem: 'wchodzić', also: ['chodź', 'przychodź'], wants: 'the prefix for *into*', o: ['wychodź', 'odchodź', 'schodź'] }],
+    ['chodzić', 'Nie {wchodź} do wanny, woda jest za gorąca!', 'Don’t get into the bath, the water’s too hot! (to a friend)',
+      { lem: 'wchodzić', o: ['wychodź', 'odchodź', 'schodź'] }],
     ['jechać', 'Musieliśmy {objechać} całe miasto, bo most był zamknięty.', 'We had to drive all the way round the city because the bridge was closed.',
-      { lem: 'objechać', q: 'Which prefix does without a preposition?', o: [['przejechać', '*przejechać całe miasto* is good Polish too, but then you drive right across it.'], 'dojechać', 'wjechać'] }],
+      { lem: 'objechać', q: 'Which prefix fits here, with no preposition?', o: [['przejechać', '*przejechać całe miasto* is good Polish too, but then you drive right across it.'], 'dojechać', 'wjechać'] }],
     ['biec', 'Pies {podbiegł|przybiegł|dobiegł} do mnie i zaczął merdać ogonem.', 'The dog ran up to me and started wagging its tail.', { lem: 'podbiec', o: ['odbiegł', 'wybiegł', 'zbiegł'] }],
   ]);
 
@@ -114,14 +114,14 @@
       [['przy', 'The twin of the prefix, but *przy płocie* is where the dog sits. What you tie it to is *do*.'], 'na', 'od']),
     R('przypiąć', 'Przypnij rower {do} barierki, bo ktoś go ukradnie.', 'Lock your bike to the railing or somebody will steal it. (to a friend)', ['przy', 'z', 'przez']),
     R('przykleić', 'Ktoś przykleił {do} lodówki kartkę z przepisem.', 'Somebody has stuck a note with a recipe on the fridge.', [['na', 'The note is *na lodówce*, and that is another form. What you stick it to is *do*.'], 'w', 'od']),
-    R('przyszyć', 'Przyszyj ten guzik {do} koszuli, zanim go zgubisz.', 'Sew this button onto the shirt before you lose it. (to a friend)', ['przy', 'na', 'z']),
+    R('przyszyć', 'Przyszyj ten guzik {do} płaszcza, zanim go zgubisz.', 'Sew this button onto the coat before you lose it. (to a friend)', [['przy', 'The twin of the prefix. Sewn on, the button is *przy płaszczu*, and that is another form. What you sew it to is *do*.'], 'na', 'przez']),
     R('wsypać', 'Najpierw wsyp {do} garnka ryż, potem wlej wodę.', 'First put the rice in the pot, then pour in the water. (to a friend)', ['w', 'na', 'z']),
     R('wysypać', 'Piasek wysypał się {z} worka na dywan.', 'The sand spilled out of the bag onto the carpet.', ['od', 'do', 'przez']),
     R('nakleić', 'Naklej adres {na} paczkę.', 'Stick the address on the parcel. (to a friend)', ['do', 'w', 'od']),
     R('wpisać', 'Wpisz nazwisko {do} formularza, a imię obok.', 'Write your surname in the form and your first name beside it. (to a friend)', [['w', '*wpisać w formularz* is said too, with the accusative. *Formularza* is the genitive, so here it is *do*.'], 'na', 'z']),
     R('wnieść', 'Pomóż mi wnieść tę szafę {na} trzecie piętro.', 'Help me carry this wardrobe up to the third floor. (to a friend)', [['do', 'A floor is something you get up onto: *na piętro*, as *na górę, na dach*.'], 'przez', 'z']),
     R('odnieść', 'Odniosłeś już tę książkę {do} biblioteki?', 'Have you taken that book back to the library yet? (to a man)',
-      [['od', 'Here *od-* is “back”, and the preposition says where to.'], 'z', 'przez']),
+      [['od', 'Here *od-* is “back”, and the preposition says where to.'], 'na', 'przez']),
     R('wyciągnąć', 'Kot wyciągnął {z} kosza kości po kurczaku.', 'The cat has pulled the chicken bones out of the bin.', ['od', 'do', 'przez']),
     R('zetrzeć', 'Zetrzyj kurz {z} półek.', 'Wipe the dust off the shelves. (to a friend)', ['od', 'do', 'przez']),
 
@@ -129,7 +129,7 @@
     ['pisać', '{Wypisz|Przepisz|Spisz} z tekstu wszystkie czasowniki.', 'Write out all the verbs from the text. (to a friend)', { lem: 'wypisać', o: ['Dopisz', 'Wpisz', 'Podpisz'] }],
     ['pisać', '{Dopisz|Wpisz} jajka do listy zakupów.', 'Add eggs to the shopping list. (to a friend)', { lem: 'dopisać', o: ['Wypisz', 'Opisz', 'Odpisz'] }],
     ['ciąć', '{Wytnij} z gazety ten przepis.', 'Cut that recipe out of the paper. (to a friend)', { lem: 'wyciąć', o: ['Przytnij', 'Przetnij', 'Dotnij'] }],
-    ['lać', '{Przelej|Wlej|Nalej} sok z kartonu do dzbanka.', 'Pour the juice from the carton into a jug. (to a friend)', { lem: 'przelać', o: ['Wylej', 'Zalej', 'Rozlej'], n: 'Two places, out of one and into the other: *prze-* sees to both.' }],
+    ['lać', '{Przelej|Wlej|Nalej|Wylej} sok z kartonu do dzbanka.', 'Pour the juice from the carton into a jug. (to a friend)', { lem: 'przelać', o: ['Podlej', 'Zalej', 'Rozlej'], n: 'Two places, out of one and into the other: *prze-* sees to both.' }],
     ['sunąć', '{Przysuń|Dosuń|Podsuń|Przesuń} się do mnie, zimno mi.', 'Move closer to me, I’m cold. (to a friend)', { lem: 'przysunąć', o: [['Odsuń', '*od-* is away, and away goes with *od*: *odsuń się ode mnie*.'], 'Zsuń', 'Rozsuń'] }],
     ['ciągnąć', 'Nie mogę {wyciągnąć|ściągnąć} korka z butelki.', 'I can’t get the cork out of the bottle.', { lem: 'wyciągnąć', o: ['wciągnąć', 'przyciągnąć', 'dociągnąć'] }],
     ['bić', '{Przybij} tę deskę do ściany.', 'Nail this board to the wall. (to a friend)', { lem: 'przybić', o: ['Wybij', 'Odbij', 'Rozbij'] }],

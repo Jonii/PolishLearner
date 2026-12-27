@@ -111,7 +111,7 @@ PL.little({
   se: 'for oneself (very informal for sobie; many call it a mistake)', tyś: 'you (ty, with the ending of the verb: tyś był = ty byłeś)', myśmy: 'we (my, with the ending of the verb: myśmy byli = my byliśmy)', sir: 'sir (to an Englishman)',
   hehe: 'ha ha', haha: 'ha ha', cha: 'ha', oj: 'oh; ouch', ej: 'hey', oh: 'oh', ach: 'oh, ah',
   aj: 'ouch; oh no', au: 'ouch', ha: 'ha', hm: 'hm', ba: 'indeed, what is more', hurra: 'hooray', łał: 'wow', phi: 'pooh', tfu: 'ugh (the sound of spitting)',
-  puk: 'knock (puk, puk: knock, knock)', bum: 'bang, boom', hop: 'hop, up you go', pozdro: 'cheers, bye (slang, for pozdrowienia)',
+  puk: 'knock (puk, puk: knock, knock)', bum: 'bang, boom', hop: 'hop, up you go', pozdro: 'greetings (from, to); cheers, bye (slang, for pozdrowienia)',
   // whose: before a noun; otherwise these are the pronouns her, him, them
   jej: 'her', jego: 'his', ich: 'their',
   // the verb's little companion

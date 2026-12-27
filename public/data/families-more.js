@@ -123,7 +123,7 @@ PL.nest({
       n: 'What you sit on is yours. Latin *possidere* (possess) and German *besitzen* have a “sit” in them too. It is a word for offices; at home people say *mam*.' }],
     ['posiedzieć', 'po-|siedz|-ieć', 'to sit for a while', 'PFX:po', 'siedzieć', { p: 'a while',
       ex: [['{Posiedźmy} tu jeszcze chwilę.', 'Let’s sit here a little longer.']] }],
-    ['przesiadka', 'prze-|siad|-ka', 'change (of trains, buses)', 'NOM:ek', 'przesiąść się', {
+    ['przesiadka', 'prze-|siad|-ka', 'change (of trains, buses)', 'NOM:ek', 'przesiąść się', { gl: ['across', 'sit', '…-ing'],
       ex: [['Czy jest pociąg bez {przesiadki|przesiadek}?', 'Is there a train without a change?']] }],
     ['osiedle', 'o-|siedl|-e', 'housing estate', 'NOM:zero', null, { gl: ['around', 'village', ''], lit: 'what lies around a village', via: ['a farmstead', 'a settlement'],
       ex: [['Mieszkamy na spokojnym {osiedlu}.', 'We live on a quiet estate.']] }],
@@ -481,7 +481,7 @@ PL.nest({
       ex: [['Dostał dom w {spadku}.', 'He inherited a house. (lit. got it as an inheritance)']],
       n: 'An inheritance falls down to you from whoever had it before.' }],
     ['upadek', 'u-|pad|-ek', 'fall, downfall', 'NOM:ek', 'upaść', { n: '*upadek Rzymu* = the fall of Rome.' }],
-    ['wpadka', 'w-|pad|-ka', 'slip-up, blunder (informal)', 'NOM:ek', 'wpaść', { lit: 'a falling-in' }],
+    ['wpadka', 'w-|pad|-ka', 'slip-up, blunder (informal)', 'NOM:ek', 'wpaść', { gl: ['in', 'fall', '…-ing'], lit: 'a falling-in' }],
     ['napad', 'na-|pad', 'robbery, raid; fit', 'NOM:zero', 'napaść', {
       ex: [['Był {napad} na bank.', 'There’s been a bank robbery.']] }],
     ['odpady', 'od-|pad|-y', 'waste', 'NOM:zero', 'odpaść', { lit: 'what falls off',
@@ -860,7 +860,7 @@ PL.nest({
     ['obowiązek', 'obo-|wiąz|-ek', 'duty, obligation', 'NOM:ek', null, { gl: ['all around', 'tie', 'thing'], lit: 'something that ties you round',
       ex: [['To mój {obowiązek}.', 'It’s my duty.']],
       n: 'Latin *ob-ligatio* was “a binding” too. *obo-* is the same prefix twice: *ob-* + *o-*.' }],
-    ['obowiązkowy', 'obo-|wiąz|-k|-owy', 'compulsory', 'ADJ:owy', 'obowiązek', {
+    ['obowiązkowy', 'obo-|wiąz|-k|-owy', 'compulsory', 'ADJ:owy', 'obowiązek', { gl: ['all around', 'tie', 'thing', 'of …'],
       ex: [['Kask jest {obowiązkowy}.', 'Helmets must be worn.']] }],
     ['obowiązywać', 'obo-|wiąz|-ywać', 'to be in force, apply', null, null, { asp: 'impf', gl: ['all around', 'tie', ''], lit: 'tie round, bind',
       n: '*Od jutra obowiązują nowe ceny* = new prices apply from tomorrow.' }],
@@ -1288,8 +1288,8 @@ PL.nest({
     ['nagranie', 'na-|gra|-nie', 'recording', 'NOM:vn', 'nagrać', {
       ex: [['Policja ma {nagranie|nagrania} z kamery.', 'The police have the camera footage.']] }],
     ['wygrana', 'wy-|gra|-na', 'win; winnings', null, 'wygrać', { gl: ['out', 'play', '…-ed'], lit: 'the thing won' }],
-    ['rozgrywka', 'roz-|gryw|-ka', 'game, contest; (pl.) league matches', 'NOM:ek', 'rozegrać'],
-    ['dogrywka', 'do-|gryw|-ka', 'extra time', 'NOM:ek', 'dograć', { lit: 'a playing to the end',
+    ['rozgrywka', 'roz-|gryw|-ka', 'game, contest; (pl.) league matches', 'NOM:ek', 'rozegrać', { gl: ['to and fro', 'play', '…-ing'] }],
+    ['dogrywka', 'do-|gryw|-ka', 'extra time', 'NOM:ek', 'dograć', { gl: ['to the end', 'play', '…-ing'], lit: 'a playing to the end',
       ex: [['O wyniku zadecydowała {dogrywka}.', 'The match was decided in extra time.']] }],
   ],
 });

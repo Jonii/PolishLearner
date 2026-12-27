@@ -60,8 +60,8 @@ PL.affixes({
 PL.rules('building', 'NOUNV', {
   'NOM:vn': { o: 1, f: 3, t: '*-nie / -cie*: the action as a noun',
     x: 'Almost every verb has a noun for the action: *czytać → czytanie* (reading), *pić → picie*, *wyjść → wyjście* (exit). Many of these have turned into ordinary things: *mieszkanie* (a “living” = flat), *zadanie* (task), *zdanie* (sentence), *ubranie* (clothes).' },
-  'NOM:zero': { o: 2, f: 3, t: 'Short nouns from prefixed verbs: wyjazd, podpis',
-    x: 'Prefixed verbs give nouns with no suffix at all, just the prefix and the root, often with a vowel change: *wyjechać → wyjazd*, *podpisać → podpis*, *wybrać → wybór* (the root shows up as *bór*), *wschodzić → wschód*. If you know the verb, you can read the noun.' },
+  'NOM:zero': { o: 2, f: 3, t: 'Short nouns from verbs: wyjazd, podpis',
+    x: 'Verbs, above all the prefixed ones, give nouns with no suffix at all, just the prefix and the root, often with a vowel change: *wyjechać → wyjazd*, *podpisać → podpis*, *wybrać → wybór* (the root shows up as *bór*), *wschodzić → wschód*. If you know the verb, you can read the noun.' },
   'NOM:ek': { o: 7, f: 2, t: 'Nouns in *-ek, -tek, -ka* from verbs',
     x: 'A result or an event: *wydać → wydatek* (expense), *dodać → dodatek* (supplement), *wnieść → wniosek*, *przystanąć → przystanek* (stop), *przesyłać → przesyłka* (parcel), *przeprowadzić się → przeprowadzka* (a move).' },
 });
@@ -150,7 +150,7 @@ PL.rules('building', 'PART', {
 
 PL.rules('building', 'CMP', {
   'CMP:compound': { o: 33, f: 1, t: 'Compounds: two roots joined by *-o-*',
-    x: 'Two roots joined with a linking *-o-*: *długopis* (“long-writer” → pen), *listonosz* (“letter-carrier” → postman), *śrubokręt* (“screw-turner” → screwdriver), *korkociąg* (“cork-puller” → corkscrew).' },
+    x: 'Two roots joined with a linking *-o-*: *długopis* (“long-writer” → pen), *listonosz* (“letter-carrier” → postman), *śrubokręt* (“screw-turner” → screwdriver), *korkociąg* (“cork-puller” → corkscrew). Now and then another vowel joins them, or nothing at all.' },
   'CMP:calque': { o: 34, f: 1, t: 'Calques: foreign words rebuilt in Polish',
     x: 'Many learned words copy a Latin, Greek or German original piece by piece: *światopogląd* (German *Welt-anschauung*, world view), *przenośnia* (meta-phor), *przypadek* (casus, “a falling” → a case). Even the case names are calques: *mianownik* (“naming”) = nominative, *narzędnik* (“tool”) = instrumental, *miejscownik* (“place”) = locative.' },
 });

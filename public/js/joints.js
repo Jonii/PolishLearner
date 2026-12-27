@@ -285,15 +285,36 @@
   // odszedł od okna: what the prefix says is said once more before the noun. prefix → what it has to mean → preposition → in English
   const TWICE = {
     w: [/^in(to)?$/, { 'do GEN': 'into', 'w ACC': 'into', 'na ACC': 'onto' }],
-    wy: [/^out$/, { 'z GEN': 'out of' }],
+    wy: [/^out$/, { 'z GEN': 'out of, from' }],
     przy: [/^(arriving|on(to)?|to|to, onto|close( by)?|to somebody|towards)$/, { 'do GEN': 'to' }],
-    od: [/^(away|away, back|off|apart|un-)$/, { 'od GEN': 'away from', 'z GEN': 'away from' }],
-    do: [/^(as far as|up to|extra|to fit)$/, { 'do GEN': 'to, as far as' }],
+    od: [/^(away|away, back|off|apart|un-)$/, { 'od GEN': (g, verb) => (PL.isMotion(verb) || HANDS.test(verb) ? 'away from' : 'from'), 'z GEN': 'away from' }],
+    do: [/^(as far as|up to|extra|to fit)$/, { 'do GEN': g => (/^(extra|to fit)$/.test(g) ? 'to' : 'to, as far as') }],
     prze: [/^(across|through|over|past)$/, { 'przez ACC': 'across, through' }],
     z: [/^(down|off)$/, { 'z GEN': 'down from, off' }],
     pod: [/^(up to|under|under, up to)$/, { 'do GEN': 'up to', 'pod ACC': 'right up to' }],
     na: [/^onto$/, { 'na ACC': 'onto' }],
   };
+  // Where English takes another word, or where the two only look alike ('')
+  const OTHERWISE = {
+    w: { 'wpatrywać, wpatrzyć, wgapiać': 'at', 'wsłuchiwać, wsłuchać': 'to', 'wtrącać, wtrącić': 'in, into' },
+    na: {
+      'wpływać, wpłynąć, nacisnąć, naciskać, nadepnąć': 'on', 'napaść, napadać, natknąć, natykać, natrafić, natrafiać': 'on, upon', 'włamać, włamywać, namówić, namawiać': 'into',
+      'narazić, narażać, nawrócić, nawracać': 'to', 'nadać, nadawać, nakryć, nakrywać, naciągnąć, naciągać, nakrzyczeć, najechać, najeżdżać': '',
+    },
+    do: { 'podwieźć, podwozić, podrzucić, podrzucać, podłączyć, podłączać': 'to' },
+    przez: { 'przechadzać, przemawiać': '' },
+    z: { 'wyśmiewać, wyśmiać, wyzywać, wydawać': '' },
+  };
+  const HOUSE = /^(wpaść|wpadać|wstąpić|wstępować|wejść|wchodzić|wskoczyć|wprowadzić|wprowadzać|wprosić)$/, UP = /^(piętro|poddasze|strych|szczyt)$/, CLIMB = /^(góra|schody|drabina|drzewo|wieża)$/;
+  function inEnglish(verb, prep, N, usual) {
+    const row = Object.entries(OTHERWISE[prep] || {}).find(([verbs]) => verbs.split(', ').includes(verb)), n = lemma(N);
+    if (row) return row[1];
+    if (prep === 'do' && HOUSE.test(verb) && (isPerson(N) || /^(ja|ty|on|ona|my|wy|oni|one|kto|ktoś|nikt)$/.test(n))) return 'in, to somebody’s place';
+    if (prep === 'na' && /^wpa(ść|dać)$/.test(verb)) return /^(pomysł|trop|ślad|to|rozwiązanie)$/.test(n) ? 'on, upon (an idea hits you)' : 'into (by chance)';
+    if (prep === 'na' && UP.test(n)) return 'up to';
+    if (prep === 'na' && CLIMB.test(n)) return 'up';
+    return usual;
+  }
   const HANDS = /(jąć|jmować|łożyć|kładać|lać|lewać|sypać|sypywać|sunąć|suwać|wiązać|wiązywać|piąć|pinać|kleić|klejać|szyć|szywać|pisać|pisywać|nieść|nosić|ciągnąć|ciągać|trzeć|cierać|ciąć|cinać|bić|bijać|rzucić|rzucać|wieźć|wozić|stawić|stawiać|wiesić|wieszać|kręcić|kręcać|drapać|puścić|puszczać|mocować|dać|dawać|brać|bierać|kroić|krajać|łączyć|łączać|kopać|pchnąć|pychać|rwać|rywać)$/;
   const ONE_OF = /^(każd|jed[ne]|któr|niektór|żad[ne]|inn|wiel|kilk|nikt|ktoś|częś|większość|razem|wraz|dw[aóiu]|trz[ey]|trój|obaj|obie|oba)/;
   const WHY = /^(powód|przyczyna|wzgląd|okazja|zazdrość|radość|strach|ciekawość|zimno|złość|nuda|głód|miłość|rozpacz|wrażenie)$/;
@@ -306,7 +327,8 @@
     const V = x.had && x.had.verb, r = V && best(V), N = c.next && c.next.with ? c.next.with : c.next;
     if (!V || !r.word || r.kind === 'prefixed' || !N || N.breaks || PL.is.time(best(N)) || PL.is.counts(best(N)) || x.breaks) return null;
     const verb = r.word.replace(/ się$/, ''), { stamp, g, shape } = firstPiece(verb), prep = t(x).replace(/^(z|od|pod)e$/, '$1').replace(/^we$/, 'w');
-    const [means, says] = TWICE[stamp] || [], said = says && says[`${prep} ${caseOf(best(c.next))}`], between = c.before.slice(c.before.indexOf(V) + 1);
+    const [means, says] = TWICE[stamp] || [], usual = says && says[`${prep} ${caseOf(best(c.next))}`], between = c.before.slice(c.before.indexOf(V) + 1);
+    const said = usual && inEnglish(verb, prep, N, typeof usual === 'function' ? usual(g, verb) : usual);
     if (!said || !means.test(g) || (stamp === 'od' && prep === 'z' && !PL.isMotion(verb)) || (stamp === 'prze' && /^pp/.test(r.key || ''))) return null;
     if (stamp === 'z' && /^(zdać|zdawać|sprowadzić|sprowadzać|złożyć|składać)$/.test(verb)) return null;      // zdała egzamin z fizyki
     if (between.some(y => action(best(y)) || isInf(y) || /^p[ap](\.|$)/.test(best(y).key || '')) || t(c.prev) === 'co') return null;      // podejmują wysiłki zmierzające do, co do

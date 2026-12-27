@@ -117,6 +117,19 @@ in connection with, because of
 in your opinion`);
 });
 
+test('only what happens takes place, and only without company is one oneself', () => {
+  const cases = {
+    'Ten wypadek miał miejsce wczoraj.': 'to take place (of an event)', 'Nic takiego nie miało miejsca.': 'to take place (of an event)', 'Spotkanie, które miało miejsce w maju, było krótkie.': 'to take place (of an event)',
+    'Nie ma tutaj miejsca.': '', 'Hotel ma miejsce parkingowe.': '', 'Dom, który ma miejsce na dwa samochody, jest duży.': '',
+    'Nie jesteś dziś sobą.': 'to be oneself', 'Jestem sobą zaskoczony.': '', 'Byli sobą znudzeni.': '',
+    'Oddaję głos do studia.': 'to hand over to', 'Oddałem mu swój głos.': 'to vote (for: na)',
+    'Nikt nie odebrał telefonu.': 'to answer the phone', 'Mama odebrała mi telefon.': 'to take the phone away from', 'Muszę odebrać telefon z paczkomatu.': '',
+    'Niedźwiedzie zapadają w sen zimowy.': 'to go into hibernation', 'Zapadł w głęboki sen.': 'to fall asleep',
+    'Co ci jest?': 'what is the matter with you', 'Zrobi, co mu jest przeznaczone.': '',
+  };
+  assert.equal(Object.keys(cases).map(s => `${s} ${told(s).join()}`).join('\n'), Object.entries(cases).map(e => e.join(' ')).join('\n'));
+});
+
 test('an abbreviation that stands for two things, and a unit after its number', () => same([
   ['Widziałem film pt. Ida.', 'pt', 'entitled'], ['Czynne od pn. do pt.', 'pt', 'Friday'],
   ['Czynne od pn. do pt.', 'pn', 'Monday'],

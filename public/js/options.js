@@ -262,7 +262,7 @@
   function fairSibling(me, x) {
     if (!overlaps(me.m, x.m)) return true;
     if (me.pos !== x.pos && (me.pos === 'v' || x.pos === 'v')) return true;
-    if ((x.w !== me.from && me.w !== x.from) || /\((rare|bookish|old-fashioned)/.test(x.m)) return false;
+    if ((x.w !== me.from && me.w !== x.from) || /\((rare|less common|bookish|old-fashioned)/.test(x.m)) return false;
     return glosses(me.m).join('|') === glosses(x.m).join('|') || [me, x].some(y => /^ASP:/.test(y.rules[0] || ''));
   }
 

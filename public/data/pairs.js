@@ -17,7 +17,7 @@
   const V = (noun, lem, s, t, o, n) => ['', s, t, { lem, pick: true, q: `Which verb goes with *${noun}*?`, o, n }];
 
   PL.groups('prefixes', [
-    { id: 'PAIR', before: 'ASP', t: 'The verb a noun asks for', pl: 'związki wyrazowe',
+    { id: 'PAIR', before: 'ASP', t: 'The verb a noun asks for', pl: 'związki łączliwe',
       intro: 'English *makes* a decision, *asks* a question and *pays* a visit. Nobody can work those verbs out, one has to know them. Polish has its own, and most of them have a prefix. That helps: once you see what the verb literally does with the noun, the pair stays in your head.' },
   ]);
 
@@ -85,7 +85,7 @@
       [['zapytać', 'That alone is “to ask”. It takes the person and no *pytanie*: *zapytać panią*.'], ['podać', '*podać* is to hand over: *podać sól*.'], ['wydać', '*wydać* is to give out: money, a book, an order.']],
       'What you *zadajesz* lands on someone, who then has to deal with it. Homework does so too.'),
     V('wizyta', 'złożyć', 'W maju prezydent {złoży} wizytę w Finlandii.', 'In May the president will pay a visit to Finland.',
-      [['zapłaci', 'English *pays* visits. *zapłacić* is for bills only.'], ['położy', '*położyć* is to lay something flat, or to put a child to bed.'], ['włoży', '*włożyć* is to put in, or to put on: *włożyć płaszcz*.']],
+      [['zapłaci', 'English *pays* visits. *zapłacić* is about money only.'], ['położy', '*położyć* is to lay something flat, or to put a child to bed.'], ['włoży', '*włożyć* is to put in, or to put on: *włożyć płaszcz*.']],
       'A visit is laid before someone. So are an order (*zamówienie*) and an application (*podanie*). For friends and family *odwiedzić* is enough.'),
     V('wniosek', 'wyciągnąć', 'Z tej historii każdy może {wyciągnąć} własne wnioski.', 'Everyone can draw their own conclusions from this story.',
       [['narysować', 'English *draws* conclusions. *narysować* is to draw with a pencil.'], ['przyciągnąć', '*przyciągnąć* is to pull towards you, to attract.'], ['rozciągnąć', '*rozciągnąć* is to stretch something out.']],
@@ -94,8 +94,8 @@
       [['przywiązałam', '*przywiązać* is to tie to something: *przywiązać konia do płotu*.'], ['związałam', '*związać* is to tie up, or to tie together.'], ['rozwiązałam', '*rozwiązać* is to untie.']],
       'A thread is tied on, *na-*, and now it leads from you to the other person.'),
     V('uwaga', 'zwrócić', '{Zwróć} uwagę na jej buty!', 'Notice her shoes! (to a friend)',
-      [['Zapłać', 'English *pays* attention. *zapłacić* is for bills only.'], ['Odwróć', '*odwrócić uwagę* is the opposite: to turn attention away, to distract.'], ['Obróć', '*obrócić* is to turn a thing round.']],
-      'Attention is turned to something. With a person in the dative it is a telling-off: *zwrócić komuś uwagę*.'),
+      [['Zapłać', 'English *pays* attention. *zapłacić* is about money only.'], ['Odwróć', '*odwrócić uwagę* is the opposite: to turn attention away, to distract.'], ['Obróć', '*obrócić* is to turn a thing round.']],
+      'Attention is turned to something. With a person in the dative and no *na* it is a telling-off: *zwrócić komuś uwagę*.'),
     V('problem', 'rozwiązać', 'Wreszcie {rozwiązaliśmy} ten problem.', 'We’ve finally solved this problem.',
       [['związaliśmy', '*związać* is to tie up. That would make it worse.'], ['nawiązaliśmy', '*nawiązać* is to tie on. It is said of contacts and conversations.'], ['przywiązaliśmy', '*przywiązać* is to tie to something.']],
       'A problem is a knot. English *solve* was that picture too: Latin *solvere*, to loosen.'),
@@ -159,7 +159,7 @@
       [['wypełnia', '*wypełniać* is to fill, or to fill in: *wypełniać formularz*.'], ['spełnia', '*spełniać* is to fulfil: a wish, a condition.'], ['uzupełnia', '*uzupełniać* is to add what is missing.']],
       'The root is *pełny*, full. In old Polish *popełnić* could also be to fulfil something good. Today it is said of mistakes and crimes.'),
     V('marzenie', 'spełnić', 'Życzę ci, żeby {spełniły} się twoje marzenia.', 'I hope your dreams come true. (to a friend)',
-      [['wypełniły', '*wypełnić* is to fill, or to fill in: *wypełnić formularz*.'], ['popełniły', '*popełnić* is said of mistakes and crimes.'], ['uzupełniły', '*uzupełnić* is to add what is missing.']],
+      [['wypełniły', '*wypełnić* is to fill, or to fill in. *Wypełnić się* is said of a prophecy that comes true, hardly ever of a dream.'], ['popełniły', '*popełnić* is said of mistakes and crimes.'], ['uzupełniły', '*uzupełnić* is to add what is missing.']],
       'A dream is filled, and then it is real. English *ful-fil* is the same picture twice.'),
     V('słowo', 'dotrzymywać', 'On zawsze {dotrzymuje} słowa.', 'He always keeps his word.',
       [['zatrzymuje', '*zatrzymywać* is to stop something, or to keep it for oneself.'], ['utrzymuje', '*utrzymywać* is to keep up, to support: *utrzymywać rodzinę*.'], ['otrzymuje', '*otrzymywać* is to receive.']],
@@ -172,7 +172,7 @@
       'You bear what is laid on you: a defeat, the costs, the consequences.'),
     V('szczęście', 'przynosić', 'Czterolistna koniczyna {przynosi} szczęście.', 'A four-leaf clover brings luck.',
       [['odnosi', '*odnosić* is to take back, or to win: a success, a victory.'], ['wynosi', '*wynosić* is also to amount to: *cena wynosi sto złotych*.'], ['donosi', '*donosić* is to report something, or to inform on someone.']],
-      'This one can be guessed. The other three have drifted much further from *nosić*, to carry.'),
+      'This one can be guessed. The other three also have meanings that have drifted much further from *nosić*, to carry.'),
     V('spokój', 'zachować', '{Zachowaj} spokój, zaraz ktoś przyjdzie.', 'Stay calm, someone will be here in a moment. (to a friend)',
       [['Wychowaj', '*wychować* is to bring up a child.'], ['Schowaj', '*schować* is to put away, to hide.'], ['Pochowaj', '*pochować* is to bury.']],
       '*za-* is for keeps: what you *zachowasz*, you will still have later.'),
@@ -203,7 +203,7 @@
     V('sen', 'zapaść', 'Dziecko {zapadło} w głęboki sen.', 'The child fell into a deep sleep.',
       [['opadło', '*opaść* is to sink, to drop off: *liście opadły*.'], ['napadło', '*napaść na kogoś* is to attack someone.'], ['spadło', '*spaść* is to fall down, off something.']],
       'Whoever *zapada w coś* is lost in it for a while. Night and silence fall with the same verb: *zapadła noc*.'),
-    V('sprawa', 'załatwić', 'Muszę jeszcze {załatwić} parę spraw w urzędzie.', 'I still have a few things to sort out at the office.',
+    V('sprawa', 'załatwić', 'Muszę jeszcze {załatwić} parę spraw w urzędzie.', 'I still have a few things to sort out at the council offices.',
       [['zrobić', '*zrobić* goes with *rzeczy*. Matters, *sprawy*, have a verb of their own.'], ['ułatwić', '*ułatwić* is to make something easier for someone.'], ['utrudnić', '*utrudnić* is to make something difficult.']],
       'From *łatwy*, easy: made easy, and out of the way.'),
     V('waga', 'przywiązywać', 'Nie {przywiązuję} wagi do ubrań.', 'I don’t attach much importance to clothes.',

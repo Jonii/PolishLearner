@@ -146,6 +146,37 @@ test('of two words with the same form the commoner one, unless its neighbours sa
   ['Jestem uczulony na kurz.', 'uczulony=uczulony NOM'],
 ]));
 
+test('everyday sentences in which a word could be two', () => same([
+  ['Rano budzą mnie dzwony.', 'dzwony=dzwon NOM'],
+  ['To film o miłości i nienawiści.', 'nienawiści=nienawiść LOC'],
+  ['Je zupę.', 'Je=jeść pres.3sg'], ['Widzę je codziennie.', 'je=one ACC'],
+  ['Jadę metrem, bo metro jest szybkie.', 'metrem=metro INS'],
+  ['Potrzebna jest znajomość prawa.', 'prawa=prawo GEN'], ['To jest strona prawa.', 'prawa=prawy NOM'],
+  ['To gra dla czterech graczy.', 'gra=gra NOM'], ['To gra ważną rolę.', 'gra=grać pres.3sg'],
+  ['Studenci dostaną zniżkę.', 'dostaną=dostać pres.3pl'],
+  ['Na stole stały ciastka.', 'stały=stać past.3pl.p', 'ciastka=ciastko NOM'],
+  ['Cały ubiegły tydzień padało.', 'Cały=cały ACC', 'tydzień=tydzień ACC'],
+  ['Nieupoważnionym wstęp wzbroniony.', 'Nieupoważnionym=nieupoważniony DAT'],
+  ['Został oskarżony o kradzież.', 'kradzież=kradzież ACC'],
+  ['Produkcja stali rośnie.', 'stali=stal GEN'],
+  ['W sobotę robimy grilla.', 'grilla=grill ACC'],
+]));
+
+test('się belongs to the participle or the noun of action it stands after, and that changes what they mean', () => {
+  const whose = s => PL.analyze(s).tokens.filter(x => x.sie).map(x => `${x.t}: ${x.readings[0].m}`).join(' | ');
+  const cases = {
+    'Lubię patrzeć na bawiące się dzieci.': 'bawiące: to play',
+    'Każdy kończący się dzień przybliża nas do lata.': 'kończący: to end',
+    'Osoby uczące się polskiego często mylą te słowa.': 'uczące: to learn',
+    'Znam wszystkie rzeki znajdujące się w Polsce.': 'znajdujące: to be located',
+    'Uczenie się języków sprawia mi radość.': 'Uczenie: to learn',
+    'Pranie się suszy.': 'suszy: to dry',
+  };
+  const got = Object.keys(cases).map(s => `${s} ${whose(s).split(' | ')[0].replace(/[,;(].*/, '').trim()}`);
+  assert.equal(got.join('\n'), Object.entries(cases).map(([s, w]) => `${s} ${w.replace(/[,;(].*/, '').trim()}`).join('\n'));
+  assert.equal(PL.analyze('Mijanie się z prawdą weszło mu w krew.').tokens.find(x => x.t === 'weszło').sie, undefined);
+});
+
 test('a novel is a novel, and powiodło się is a success', () => same([
   ['Czytam nową powieść.', 'powieść=powieść ACC'],
   ['Plan się nie powiódł.', 'powiódł=powieść się past.3sg.m'],

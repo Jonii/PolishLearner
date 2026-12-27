@@ -1099,9 +1099,11 @@
       const inside = j => words.slice(Math.min(i, j) + 1, Math.max(i, j) + 1).every(y => !y.breaks);
       const some = [i - 1, i + 1, i - 2, i + 2, i + 3].filter(j => words[j] && isVerb(words[j].readings[0])), here = some.filter(inside);
       const verbs = (here.some(j => !/^(być|mieć)$/.test(words[j].readings[0].word)) ? here : some).map(j => words[j]);      // Nie było się czym chwalić
-      // bez przykładania się, po zalogowaniu się: a noun of action keeps its się. But: Pranie się suszy
-      const P = words[i - 1], N = words[i + 1];
-      if (P && !x.breaks && /^vn/.test(P.readings[0].key || '') && P.had.gov && !(N && !N.breaks && isVerb(N.readings[0])) && !here.some(j => withSie(words[j].readings[0]) && !withSie(P.readings[0]))) {
+      // bez przykładania się, po zalogowaniu się: a noun of action keeps its się, and so does a participle: kończący się dzień. But: Pranie się suszy
+      const P = words[i - 1], N = words[i + 1], part = P && /^(pa|vn)(\.|$)/.exec(P.readings[0].key || ''), then = N && !N.breaks ? N.readings[0] : {};
+      const itsOwn = part && !x.breaks && !isVerb(then) && (part[1] === 'pa' || (P.had.gov ? !here.some(j => withSie(words[j].readings[0]) && !withSie(P.readings[0]))
+        : (then.kind === 'prep' || /^(GEN|INS|DAT)$/.test(caseIn(then) || '')) && (withSie(P.readings[0]) || !clauseAt(words, i).some(y => isVerb(y.readings[0]) && withSie(y.readings[0])))));
+      if (itsOwn) {
         P.sie = true;
         x.readings.unshift({ kind: 'little', word: 'się', m: `goes with ${PL.norm(P.t)}`, does: null, beside: P.t, sure: true, score: 50 });
         const its = PL.bySie(P.readings[0].m).sie; if (its) P.readings[0].m = its;

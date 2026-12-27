@@ -116,10 +116,23 @@ test('the preposition says again what the prefix has said', () => {
   assert.equal(lines(cases.map(([s, w]) => `${s} ${said(s, w)}`)), lines(cases.map(([s, , want]) => `${s} ${want}`)));
 });
 
+test('and in English it is what an Englishman would say', () => {
+  const says = (s, w) => { const x = word(s, w); return x.joint && /^ROAD:/.test(x.joint.rule) ? x.joint.why.replace(/^.*: /, '') : '-'; };
+  const cases = [
+    ['Wpadnij do mnie jutro.', 'do', 'in, to somebody’s place'], ['Wpadł do biura.', 'do', 'into'], ['Wpadłam na dawnego sąsiada.', 'na', 'into (by chance)'], ['Wpadł na genialny pomysł.', 'na', 'on, upon (an idea hits you)'],
+    ['Wniósł walizkę na drugie piętro.', 'na', 'up to'], ['Kot wszedł na drzewo.', 'na', 'up'], ['Dołączę do was później.', 'do', 'to'], ['Dojechaliśmy do granicy.', 'do', 'to, as far as'],
+    ['Palenie wpływa na zdrowie.', 'na', 'on'], ['Włamali się na mój komputer.', 'na', 'into'], ['Podrzucę cię do domu.', 'do', 'to'], ['Wpatrywał się w ekran.', 'w', 'at'],
+    ['Trudno odróżnić kruka od wrony.', 'od', 'from'], ['Odsuń się od okna.', 'od', 'away from'],
+    // two that only look alike
+    ['Nie nadaje się na nauczyciela.', 'na', '-'], ['Nakrzyczała na syna.', 'na', '-'], ['Nie wyśmiewaj się z niego!', 'z', '-'],
+  ];
+  assert.equal(lines(cases.map(([s, w]) => `${s} ${says(s, w)}`)), lines(cases.map(([s, , want]) => `${s} ${want}`)));
+});
+
 test('the cards about prefix and preposition say so as well, whichever half was asked for', () => {
   const why = s => { const it = PL.ITEMS.find(y => /^ROAD:/.test(y.rule) && y.type === 'cloze' && y.pre + y.a + y.post === s); assert.ok(it, s); return (PL.jointIn(it) || {}).why; };
   assert.equal(why('Odejdź od drzwi, chcę wyjść!'), '*od* goes with the *od-* of *odejdź*: away from');
-  assert.equal(why('Wyjdź z wanny, woda już zimna!'), '*z* goes with the *wy-* of *wyjdź*: out of');
+  assert.equal(why('Wyjdź z wanny, woda już zimna!'), '*z* goes with the *wy-* of *wyjdź*: out of, from');
   const of = PL.ITEMS.filter(it => /^ROAD:/.test(it.rule) && it.type === 'cloze'), some = of.filter(it => PL.jointIn(it));
   assert.ok(some.length / of.length > 0.8, `${some.length} of ${of.length}`);
 });
