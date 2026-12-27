@@ -166,12 +166,13 @@ const Table = (() => {
   function familyPage(el, nest) {
     const verbs = nest.members.filter(m => m.pos === 'v'), rest = nest.members.filter(m => m.pos !== 'v');
     const both = verbs.length && rest.length && nest.cue;
-    const list = grid(), i = list.findIndex(r => r.nest === nest);
+    const list = grid(), i = list.findIndex(r => r.nest === nest), titles = [...new Set(nest.members.map(m => m.title))].filter(Boolean);
     el.innerHTML = `
       <p class="up-link"><a href="#table">The table</a></p>
       <header class="page-head"><div><h1><span lang="pl">${esc(nest.root)}</span></h1><p class="lead">${esc(nest.gloss)}</p></div></header>
       ${nest.intro ? `<p class="text">${md(nest.intro)}</p>` : ''}
-      ${both ? `<section class="sense"><h2>Verbs</h2>${entries(verbs)}</section><section class="sense"><h2>And what grew from them</h2>${entries(rest)}</section>` : entries(nest.members)}
+      ${titles.length ? titles.map(t => `<section class="sense"><h2>${md(t)}</h2>${entries(nest.members.filter(m => m.title === t))}</section>`).join('')
+    : both ? `<section class="sense"><h2>Verbs</h2>${entries(verbs)}</section><section class="sense"><h2>And what grew from them</h2>${entries(rest)}</section>` : entries(nest.members)}
       ${i >= 0 ? `<p class="foot">${[list[i - 1], list[i + 1]].filter(Boolean).map(r => `<a href="#table/${r.nest.id}"><span class="pl" lang="pl">${esc(UI.cite(r.nest.cue))}</span> ${esc(r.nest.gloss)}</a>`).join('')}</p>` : ''}`;
     wire(el);
   }
@@ -180,9 +181,9 @@ const Table = (() => {
   function entries(list) {
     return `<ul class="entries">${list.map(m => {
       const sum = PL.wordParts(m).filter(p => p.g && p.r !== 'end').map(p => `<span class="${p.r}">${esc(p.g)}</span>`);
-      const from = [m.fi ? md(m.like) : sum.length > 1 ? sum.join(' + ') : '', UI.way(m)].filter(Boolean).join(', ');
+      const from = [sum.length > 1 ? sum.join(' + ') : '', UI.way(m)].filter(Boolean).join(', '), fi = m.fi ? '' : UI.inFinnish(m.w, / się$/.test(m.w));
       return `<li><p class="head">${UI.link(m.w, UI.member(m))}${m.ipf || m.pf ? `<span class="soft pl" lang="pl">, ${esc(m.ipf || m.pf)}</span>` : ''}</p>
-        <div><p>${UI.drifted(m.m, m)}</p>${from ? `<p class="sum">${from}</p>` : ''}${m.n ? `<p class="how">${md(m.n)}</p>` : ''}</div></li>`;
+        <div><p>${m.fi ? `${md(UI.inOneWord(m))}: ` : ''}${UI.drifted(m.m, m)}</p>${from ? `<p class="sum">${from}</p>` : ''}${fi}${m.n ? `<p class="how">${md(m.n)}</p>` : ''}</div></li>`;
     }).join('')}</ul>`;
   }
 

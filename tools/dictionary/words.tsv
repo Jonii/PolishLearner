@@ -685,6 +685,7 @@ bezsensowny	adj	senseless, pointless	bezsens	-	-
 bezsilność	noun f	helplessness, powerlessness	bezsilny	-	-
 bezsilny	adj	powerless, helpless	siła	-	-
 bezskutecznie	adv	without success, in vain	-	-	-
+bezsporny	adj	indisputable	sporny	-	bez-:without|spor:dispute|-ny
 bezsprzecznie	adv	indisputably	bezsprzeczny	-	-
 bezsprzeczny	adj	indisputable	-	-	!
 bezstronnie	adv	impartially	bezstronny	-	-
@@ -731,6 +732,7 @@ biceps	noun m3	biceps	-	-	-
 bicz	noun m3	whip	bić	-	-
 bieda	noun f	poverty; trouble	-	-	-
 biedactwo	noun n	poor thing	biedak	-	bieda:poor|-ctwo
+biednieć	verb ipf	to become poor	biedny	zbiednieć	biedn:poor|-ieć:become~VRB:eć
 biedronka	noun f	ladybird; (Biedronka) a supermarket chain	-	-	-
 biegaczka	noun f	runner (woman)	biegacz	-	-
 biegowy	adj	running; cross-country (of skis)	bieg	-	-
@@ -1375,7 +1377,7 @@ cukiernica	noun f	sugar bowl	cukier	-	-
 cukiernik	noun m1	confectioner, pastry cook	cukier	-	-
 cukinia	noun f	courgette, zucchini	-	-	-
 cukrowy	adj	sugar	cukier	-	-
-cukrzyca	noun f	diabetes	cukier	-	cukrz:sugar|-yca
+cukrzyca	noun f	diabetes	cukier	-	cukrz:sugar|-yca:(an illness)
 cukrzyk	noun m1	diabetic	cukrzyca	-	cukrz:sugar|-yk
 curry	noun n	curry	-	-	-
 cwaniaczek	noun m1	sly one, chancer (informal)	cwaniak	-	cwani:crafty|-acz:one who is|-ek:little~DIM:m
@@ -1729,6 +1731,7 @@ dobrobyt	noun m3	prosperity	byt	-	dobr:good|-o-|byt:being
 dobroczynność	noun f	charity, philanthropy	dobroczynny	-	-
 dobroczyńca	noun m1	benefactor	czynić	-	dobr:good|-o-|czyń:do|-ca:one who~CMP:compound
 dobroć	noun f	kindness, goodness	dobry	-	dobr|-oć:-ness
+dobroduszny	adj	good-natured	dusza	-	dobr:good|-o-|dusz:soul|-ny~CMP:compound
 dobrowolnie	adv	voluntarily, of one’s own free will	dobrowolny	-	-
 dobrowolny	adj	voluntary	wola	-	dobr:good|-o-|wol:will|-ny
 dobudzić	verb pf	to wake up (somebody fast asleep); (się) to wake up properly	budzić	-	:to the end
@@ -2043,7 +2046,7 @@ dwudziestka	noun f	(number) twenty	dwadzieścia	-	dwu:two|-dziest:tens|-ka:thing
 dwudziestolecie	noun n	twenty years; twentieth anniversary	rok	-	dwudziest:twenty|-o-|leci:year|-e
 dwudziestoletni	adj	twenty-year-old; lasting twenty years	dwadzieścia	-	dwudziesto:twenty|let:year|-ni~CMP:number
 dwukrotnie	adv	twice, twofold	dwukrotny	-	-
-dwukrotny	adj	double, twofold	-	-	-
+dwukrotny	adj	double, twofold	dwa	-	dw:two|-u-|krot:times|-n|-y
 dwumecz	noun m3	two-legged tie (home and away)	mecz	-	dwu:two|mecz:match
 dwunastoletni	adj	twelve-year-old, twelve-year	dwanaście	-	dwunasto:twelve|let:year|-ni~CMP:number
 dwuosobowy	adj	for two, double (of a room)	osoba	-	dwu:two|osob:person|-owy~CMP:number
@@ -2809,6 +2812,7 @@ ginąć	verb ipf	to perish, to be killed; to get lost	-	zginąć	-
 ginekolog	noun m1	gynaecologist	-	-	-
 ginekologia	noun f	gynaecology	-	-	-
 gips	noun m3	plaster (cast)	-	-	-
+gipsowy	adj	plaster, (made of) plaster	gips	-	-
 gitara	noun f	guitar	-	-	-
 gitarowy	adj	guitar	gitara	-	-
 gleba	noun f	soil	-	-	-
@@ -2851,9 +2855,11 @@ głowica	noun f	warhead; head (of a machine)	głowa	-	-
 głód	noun m3	hunger, famine	-	-	-
 głóg	noun m3	hawthorn	-	-	-
 główkować	verb ipf	to rack one’s brains (informal)	główka	-	-
+głuchnąć	verb ipf	to go deaf	głuchy	ogłuchnąć	głuch:deaf|-nąć:become~VRB:eć
 głuchy	adj	deaf; dull (of a sound)	-	-	-
 głupek	noun m1	fool, idiot (informal)	głupi	-	-
 głupiec	noun m1	fool	głupi	-	głup:stupid|-iec:one who~-
+głupieć	verb ipf	to grow stupid, to lose one’s wits	głupi	zgłupieć	głupi:stupid|-eć:become~VRB:eć
 głupio	adv	stupidly; awkwardly	głupi	-	-
 głupota	noun f	stupidity, foolishness	głupi	-	-
 głupstwo	noun n	silly thing, nonsense, trifle	głupi	-	-
@@ -2991,6 +2997,7 @@ groźnie	adv	dangerously, menacingly	groźny	-	-
 grób	noun m3	grave, tomb	-	-	-
 gród	noun m3	stronghold, fortified town (long ago)	-	-	-
 grubo	adv	thickly; (grubo ponad) well over	gruby	-	-
+gruboskórny	adj	thick-skinned, insensitive	skóra	-	grub:thick|-o-|skór:skin|-ny~CMP:compound
 grubość	noun f	thickness	gruby	-	-
 gruby	adj	thick, fat	-	-	-
 gruczoł	noun m3	gland	-	-	-
@@ -4986,6 +4993,7 @@ ludność	noun f	population	ludny	-	lud|-n|-ość
 ludny	adj	populous, crowded	lud	-	-
 ludobójstwo	noun n	genocide	lud	-	lud:people|-o-|bój:killing|-stwo
 ludowy	adj	folk, people’s	lud	-	-
+ludożerca	noun m1	cannibal, man-eater	-	-	lud:people|-o-|żer:devour|-ca:one who~CMP:compound
 Ludwik	noun m1	a man’s name	-	-	-
 ludzik	noun m2	little figure, little man	-	-	ludz:people|-ik
 ludzkość	noun f	humanity, mankind	ludzki	-	-
@@ -5326,6 +5334,7 @@ mazurek	noun m3	mazurka (a dance); flat Easter cake with icing	-	-	-
 mazurski	adj	of Masuria (the lake region)	Mazury	-	-
 Mazury	noun pt	Masuria (the lake region)	-	-	-
 mądrość	noun f	wisdom	mądry	-	-
+mądrzeć	verb ipf	to grow wiser	mądry	zmądrzeć	mądrz:wise|-eć:become~VRB:eć
 mąka	noun f	flour	-	-	-
 mdleć	verb ipf	to faint, to feel faint	mdły	zemdleć	mdl:faint, weak|-eć
 mdłości	noun n plural only	nausea	-	-	-
@@ -5471,6 +5480,7 @@ mieścić	verb ipf	to have room for; (się) to fit, be located	-	zmieścić	-
 mieść	verb ipf	to sweep (rare)	-	-	-
 mięczak	noun m1	weakling, softie; mollusc	miękki	-	mięcz:soft|-ak:one who~SFX:trait
 międzyczas	noun m3	(w międzyczasie) in the meantime	czas	-	między-:between|czas
+międzylądowanie	noun n	stopover	lądowanie	-	między-:between|ląd:land|-owanie
 międzyludzki	adj	interpersonal	ludzki	-	między-:between|ludz:people|-ki
 międzynarodowo	adv	internationally	międzynarodowy	-	-
 międzynarodowy	adj	international	narodowy	-	między-:between|narod:nation|-owy
@@ -5577,6 +5587,7 @@ mit	noun m3	myth	-	-	-
 mitologia	noun f	mythology	mit	-	mit|-o-|logia:study
 mityczny	adj	mythical	mit	-	-
 mix	noun m3	mix, mixture	-	-	-
+mleczak	noun m3	milk tooth	mleko	-	mlecz:milk|-ak:thing~-
 mleczko	noun n	cleansing milk, lotion; (ptasie mleczko) chocolate-covered marshmallow	mleko	-	-
 mleć	verb ipf	to grind, to mince (in everyday speech often mielić)	-	zemleć	-
 młodo	adv	young (as in to look young)	młody	-	-
@@ -5817,9 +5828,11 @@ nadęty	adj	puffed-up, pompous	-	-	-
 nadganiać	verb ipf	to catch up on	-	nadgonić	:(faded)
 nadgarstek	noun m3	wrist	garść	-	nad-:above|garst:cupped hand|-ek:thing
 nadgonić	verb pf	to catch up on	gonić	nadganiać	:(faded)
+nadgorliwy	adj	overzealous	gorliwy	-	nad-:over|gorliw:zealous|-y
 nadleśnictwo	noun n	forest district (and its office)	leśnictwo	-	nad-:over|leś:forest|-nictwo
 nadludzki	adj	superhuman	ludzki	-	nad-:beyond|ludz:people|-ki
 nadmiernie	adv	excessively, too much	nadmierny	-	-
+nadprodukcja	noun f	overproduction	produkcja	-	nad-:over|produk:produce|-cja
 nadprzyrodzony	adj	supernatural	-	-	nad-:beyond|przyrodz:nature|-ony
 nadrzędny	adj	overriding, superior	-	-	nad-:over|rzęd:rank|-ny
 nadstawiać	verb ipf	to hold out; (uszu) to prick up (one’s ears)	nadstawić	nadstawić	:(faded)
@@ -5829,6 +5842,7 @@ nadużycie	noun n	abuse	nadużyć	-	nad-:too much|u-:(faded)|ży:use|-cie
 nadużyć	verb pf	to abuse, misuse	użyć	nadużywać	nad-:too much|u-:(faded)|ży:use|-ć
 nadużywać	verb ipf	to abuse, misuse	nadużyć	nadużyć	nad-:too much|u-:(faded)|żywać:use
 nadwozie	noun n	bodywork (of a vehicle)	wóz	-	nad-:over|woz:cart|-ie:(noun)
+nadwrażliwy	adj	oversensitive, hypersensitive	wrażliwy	-	-
 nadwyrężać	verb ipf	to strain, to overtax	nadwyrężyć	nadwyrężyć	!
 nadwyrężyć	verb pf	to strain, to overtax	-	nadwyrężać	!
 nadwyżka	noun f	surplus	-	-	nad-:over|wyż:high|-ka
@@ -6116,6 +6130,7 @@ niebezpieczeństwo	noun n	danger	niebezpieczny	-	-
 niebezpiecznie	adv	dangerously; (it’s) dangerous	niebezpieczny	-	-
 niebiański	adj	heavenly	niebo	-	-
 niebiesko	adv	in blue; blue	niebieski	-	-
+niebieskooki	adj	blue-eyed	oko	-	niebiesk:blue|-o-|ok:eye|-i~CMP:compound
 niebinarny	adj	non-binary	-	-	-
 niebiosa	noun n plural only	the heavens	niebo	-	-
 niebo	noun n	sky, heaven	-	-	-
@@ -6172,7 +6187,7 @@ niedostatek	noun m3	shortage; poverty	dostatek	-	-
 niedostępny	adj	inaccessible, unavailable	dostępny	-	-
 niedoświadczony	adj	inexperienced	doświadczyć	-	nie-:not|do-:(faded)|świadcz:bear witness|-ony:…-ed~ADJ:neg
 niedouczony	adj	ill-educated	uczony	-	nie-:not|do-:to the end|ucz:learn|-ony~ADJ:neg
-niedowaga	noun f	underweight, being too light	waga	-	niedo-:not enough|waga:weight~NPFX:degree
+niedowaga	noun f	underweight, being too light	waga	-	niedo-:not enough|wag:weight|-a:(noun)~NPFX:degree
 niedowidzieć	verb ipf	to have poor eyesight	widzieć	-	nie-:not|do-:to the end|widz:see|-ieć:(verb)~-
 niedozwolony	adj	forbidden, prohibited	dozwolony	-	-
 niedożywienie	noun n	malnutrition	żywić	-	nie-:not|do-:to the end|żyw:feed|-ienie
@@ -6555,7 +6570,7 @@ niższość	noun f	inferiority	niższy	-	niższ:lower|-ość
 Nobel	noun m1	Nobel (Nagroda Nobla: the Nobel Prize)	-	-	-
 noblista	noun m1	Nobel prize winner	-	-	-
 nocka	noun f	night; night shift (informal)	noc	-	-
-nocleg	noun m3	a night’s lodging	noc	-	-
+nocleg	noun m3	a night’s lodging	noc	-	noc:night|leg:lie
 noclegowy	adj	overnight, with beds for the night	nocleg	-	-
 nocnik	noun m3	chamber pot, potty	noc	-	-
 nokaut	noun m3	knockout	-	-	-
@@ -6860,7 +6875,7 @@ oczyszczać	verb ipf	to clean, to purify; to clear (of blame)	oczyścić	oczyśc
 oczyszczalnia	noun f	sewage works	oczyszczać	-	-
 oczyścić	verb pf	to clean, to purify; to clear (of blame)	czyścić	oczyszczać	:all over
 oczywistość	noun f	something obvious	oczywisty	-	-
-oczywisty	adj	obvious, evident	-	-	-
+oczywisty	adj	obvious, evident	oko	-	oczy:eyes|wist:seen|-y
 odbiorczy	adj	receiving	odbiorca	-	-
 odbiornik	noun m3	receiver, set (a radio, a TV)	odbierać	-	-
 odbitka	noun f	print (of a photo)	odbić	-	-
@@ -7094,6 +7109,7 @@ oględziny	noun n plural only	inspection, examination	-	-	o-:all around|ględz:l
 ogłaszać	verb ipf	to announce, to declare	ogłosić	ogłosić	-
 ogłosić	verb pf	to announce, to declare	głosić	ogłaszać	:all around
 ogłoszenie	noun n	announcement, advertisement	ogłosić	-	-
+ogłuchnąć	verb pf	to go deaf	głuchnąć	głuchnąć	o-:done|głuch:deaf|-nąć:become~VRB:eć
 ogłupiać	verb ipf	to make stupid, to dull	ogłupić	ogłupić	:make
 ogłupić	verb pf	to make stupid, to dull	głupi	ogłupiać	:make
 ogniowy	adj	fire (as in fire door)	ogień	-	-
@@ -7508,6 +7524,7 @@ owalny	adj	oval	-	-	-
 owca	noun f	sheep	-	-	-
 owczarek	noun m2	sheepdog; (owczarek niemiecki) German shepherd	owca	-	owcz:sheep|-ar:one who|-ek:little~DIM:m
 owczy	adj	sheep’s	owca	-	owcz:sheep|-y:of …~ADJ:animal
+owdowieć	verb pf	to be widowed	wdowa	-	o-:done|wdow:widow|-ieć:become~VRB:eć
 owiać	verb pf	to blow round; (tajemnicą) to shroud (in mystery)	wiać	owiewać	:all around
 owieczka	noun f	little sheep, lamb	owca	-	owiecz:sheep|-ka:little~DIM:fn
 owies	noun m3	oats	-	-	-
@@ -7548,7 +7565,7 @@ paczka	noun f	packet; parcel; group of friends	paka	-	-
 paczkomat	noun m3	parcel locker	paczka	-	-
 paczuszka	noun f	little packet	paczka	-	pacz:packet|-uszka:little~DIM:fn
 pad	noun m3	gamepad, controller (informal)	-	-	-
-padaczka	noun f	epilepsy	padać	-	pad:fall|-aczka:(noun)
+padaczka	noun f	epilepsy	padać	-	pad:fall|-aczka:(an illness)
 padlina	noun f	carrion	paść	-	pad:fall dead|-l:that has …|-ina:(noun)~-
 pagoda	noun f	pagoda	-	-	-
 pagórek	noun m3	hillock	góra	-	-
@@ -7762,6 +7779,7 @@ pełno	adv	plenty, lots (of); full	pełny	-	-
 pełnoletni	adj	of age	lato	-	pełn:full|-o-|let:year|-ni~CMP:compound
 pełnomocnik	noun m1	plenipotentiary, representative	moc	-	pełn:full|-o-|moc:power|-nik
 pełnosprawny	adj	able-bodied	sprawny	-	pełn:full|-o-|sprawn:able|-y
+pełnowartościowy	adj	of full value; wholesome (food)	wartość	-	pełn:full|-o-|wartości:value|-owy~CMP:compound
 pełny	adj	full; complete	-	-	-
 pełzać	verb ipf	to crawl, to creep	-	-	-
 pełznąć	verb ipf	to crawl, to creep	-	-	-
@@ -8157,6 +8175,7 @@ poderżnąć	verb pf	(gardło) to slit	-	podrzynać	!
 podeszły	adj	advanced (podeszły wiek: old age)	-	-	!
 podeszwa	noun f	sole (of a shoe)	-	-	!
 podgląd	noun m3	preview	-	-	pod-:(faded)|gląd:look
+podgrupa	noun f	subgroup	grupa	-	pod-:under|grup:group|-a
 podgrzać	verb pf	to heat up	grzać	podgrzewać	:up
 podgrzewać	verb ipf	to heat up	podgrzać	podgrzać	-
 podium	noun n	podium, platform	-	-	-
@@ -8222,6 +8241,7 @@ podróżny	noun m1	traveller, passenger	podróż	-	-
 podrzeć	verb pf	to tear up	drzeć	drzeć	-
 podrzynać	verb ipf	(gardło) to slit	poderżnąć	poderżnąć	!
 podsekretarz	noun m1	undersecretary	sekretarz	-	pod-:under|sekretarz:secretary
+podskórny	adj	under the skin, subcutaneous	skóra	-	pod-:under|skór:skin|-ny~NPFX:place
 podstawka	noun f	stand, coaster	podstawić	-	-
 podstępnie	adv	by trickery, slyly	podstępny	-	-
 podsumować	verb pf	to sum up, to summarise	sumować	podsumowywać	:under
@@ -8236,6 +8256,7 @@ podszywać	verb ipf	to line (a garment); (się) to pass oneself off as (somebody
 podświadomie	adv	subconsciously	podświadomy	-	-
 podświadomy	adj	subconscious	świadomy	-	pod-:under|świadom:conscious|-y
 podtekst	noun m3	subtext, hidden meaning	tekst	-	pod-:under|tekst:text
+podtytuł	noun m3	subtitle, subheading	tytuł	-	pod-:under|tytuł:title
 poducha	noun f	big pillow, cushion	poduszka	-	-
 poduszka	noun f	pillow, cushion	-	-	-
 poduszkowiec	noun m3	hovercraft	poduszka	-	poduszk:cushion|-owiec:the … one~-
@@ -8348,7 +8369,7 @@ pokoik	noun m3	little room	pokój	-	-
 pokojowo	adv	peacefully	pokojowy	-	pokoj:peace|-ow|-o
 pokojowy	adj	peace, peaceful; room (temperature)	pokój	-	pokoj:peace; room|-owy
 pokojówka	noun f	chambermaid	pokój	-	-
-pokolenie	noun n	generation	-	-	-
+pokolenie	noun n	generation	kolano	-	po-:(faded)|kolen:knee|-ie:(noun)
 pokolorować	verb pf	to colour in	kolorować	kolorować	-
 pokora	noun f	humility	-	-	-
 pokornie	adv	humbly	pokorny	-	-
@@ -8692,9 +8713,9 @@ pośpieszny	adj	fast (of a train); hurried	pośpiech	-	-
 pośpieszyć	verb pf	to hurry, to make haste; (się) to hurry up	śpieszyć	śpieszyć	:done
 pośpiewać	verb pf	to sing for a while	śpiewać	-	:a while
 pośredni	adj	indirect; intermediate	średni	-	po-:(faded)|średni:middle
-pośrednictwo	noun n	mediation, agency; (za pośrednictwem) via	pośrednik	-	-
+pośrednictwo	noun n	mediation, agency; (za pośrednictwem) via	pośrednik	-	po-:(faded)|średn:middle|-ictwo
 pośredniczyć	verb ipf	to mediate, to act as a go-between	pośrednik	-	-
-pośrednik	noun m1	middleman, agent	-	-	-
+pośrednik	noun m1	middleman, agent	pośredni	-	po-:(faded)|średn:middle|-ik:one who is
 pośrednio	adv	indirectly	pośredni	-	po-:(faded)|średni:middle|-o
 pośrodku	adv	in the middle	środek	-	po-:in|środk:middle|-u
 pośród	prep	among, amid	-	-	-
@@ -8724,7 +8745,7 @@ potocznie	adv	colloquially	potoczny	-	-
 potoczny	adj	colloquial, everyday	potoczyć	-	po-:along|tocz:roll|-ny
 potoczyć	verb pf	(się) to roll; to go (of events)	toczyć	toczyć	-
 potok	noun m3	stream, torrent	tok	-	po-:along|tok:flow
-potomek	noun m1	descendant	-	-	-
+potomek	noun m1	descendant	potem	-	potom:after that|-ek:(noun)
 potomny	adj	(dla potomnych) for posterity; (komórka potomna) daughter cell	potem	-	!
 potomstwo	noun n	offspring	potomek	-	-
 potop	noun m3	flood, deluge	topić	-	po-:(faded)|top:sink
@@ -8756,6 +8777,7 @@ powalić	verb pf	to knock down, to floor	walić	powalać	po-:down|walić:topple
 poważać	verb ipf	to respect, to hold in esteem (bookish)	-	-	-
 poważanie	noun n	respect, esteem; (Z poważaniem) Yours sincerely	poważać	-	-
 poważnie	adv	seriously	poważny	-	-
+poważnieć	verb ipf	to become serious	poważny	spoważnieć	poważn:serious|-ieć:become~VRB:eć
 powąchać	verb pf	to smell, take a sniff	wąchać	wąchać	:a little
 powędrować	verb pf	to wander, to hike	wędrować	wędrować	-
 powiać	verb pf	to blow (of the wind)	wiać	wiać	-
@@ -8883,6 +8905,7 @@ pożywienie	noun n	food, nourishment	żywić	-	:(faded)
 pożywny	adj	nutritious	-	-	-
 póki	conj	as long as, while; (nie) until	-	-	-
 półfinał	noun m3	semi-final	finał	-	pół:half|finał:final
+półgłosem	adv	in an undertone	głos	-	pół-:half|głos:voice|-em:(as an adverb)~-
 półka	noun f	shelf	-	-	-
 półksiężyc	noun m3	crescent	księżyc	-	pół:half|księżyc:moon
 półkula	noun f	hemisphere	kula	-	pół:half|kula:sphere~CMP:number
@@ -8891,7 +8914,7 @@ północno	adv	north- (as in north-eastern)	północny	-	pół|noc|-n|-o~ADV:o
 północny	adj	northern, north	północ	-	pół|noc|-ny~ADJ:ny
 półrocze	noun n	half-year, six months	rok	-	pół:half|rocz:year|-e
 półroczny	adj	half-yearly, six-month	półrocze	-	-
-półtora	num	one and a half	pół	-	-
+półtora	num	one and a half	pół	-	pół:half|tora:the second
 półwiecze	noun n	half a century	wiek	-	pół-:half|wiecz:century|-e
 póty	adv	so long, until then (póki … póty)	-	-	-
 późny	adj	late	-	-	-
@@ -9178,6 +9201,7 @@ przeciwsłoneczny	adj	sun (as in sunglasses, sun cream)	słoneczny	-	przeciw-|s�
 przeciwstawiać	verb ipf	to set against, to contrast; (się) to oppose, to stand up to	przeciwstawić	przeciwstawić	-
 przeciwstawić	verb pf	to set against, to contrast; (się) to oppose, to stand up to	stawić	przeciwstawiać	-
 przeciwstawny	adj	opposing, contrary	przeciwstawić	-	-
+przeciwwaga	noun f	counterweight, counterbalance	waga	-	przeciw-:against|wag:weight|-a
 przeciwwskazanie	noun n	contraindication, reason against	-	-	przeciw-:against|wskaza:point to|-nie
 przeczesać	verb pf	to comb; to search thoroughly	czesać	przeczesywać	:through
 przeczesywać	verb ipf	to comb; to search thoroughly	przeczesać	przeczesać	:through
@@ -9213,6 +9237,7 @@ przedsiębiorstwo	noun n	company, business, enterprise	przedsiębiorca	-	-
 przedsięwziąć	verb pf	to undertake	wziąć	-	przed-:before|się:self|wziąć:take~-
 przedsięwzięcie	noun n	undertaking, venture	przedsięwziąć	-	-
 przedsionek	noun m3	vestibule, porch	-	-	!
+przedsprzedaż	noun f	advance sale	sprzedaż	-	przed-:before|sprzedaż:sale
 przedstawicielka	noun f	representative (a woman)	przedstawiciel	-	-
 przedstawicielstwo	noun n	agency, representation	przedstawiciel	-	-
 przedszkolak	noun m1	nursery-school child	przedszkole	-	-
@@ -9286,6 +9311,7 @@ przełącznik	noun m3	switch	przełączać	-	-
 przełęcz	noun f	mountain pass	-	-	-
 przełknąć	verb pf	to swallow	-	przełykać	-
 przełomowy	adj	groundbreaking	przełom	-	-
+przełożony	noun m1	superior, boss	przełożyć	-	prze-:over|łoż:lay|-ony
 przełyk	noun m3	gullet, oesophagus	przełykać	-	prze-:through|łyk:swallow
 przełykać	verb ipf	to swallow	-	przełknąć	-
 przemagać	verb ipf	to overcome; (się) to force oneself	przemóc	przemóc	:over
@@ -9445,15 +9471,15 @@ przewrażliwiony	adj	oversensitive	wrażliwy	-	prze-:too much|wrażliw:sensitive
 przewyższać	verb ipf	to exceed, surpass	-	przewyższyć	:over
 przewyższyć	verb pf	to exceed, surpass	-	przewyższać	:over
 przeziębiać	verb ipf	(się) to catch a cold	przeziębić	przeziębić	-
-przeziębić	verb pf	(się) to catch a cold	-	przeziębiać	-
+przeziębić	verb pf	(się) to catch a cold	-	przeziębiać	prze-:through|zięb:cold|-ić
 przeziębienie	noun n	cold (the illness)	przeziębić	-	-
-przezroczysty	adj	transparent, see-through	-	-	-
+przezroczysty	adj	transparent, see-through	wzrok	-	prze-:through|zrocz:look|-ysty:(adjective)~ADJ:aty
 przezwać	verb pf	to call names, to nickname	zwać	przezywać	:over again
 przezwisko	noun n	nickname (mostly unkind)	-	-	-
 przezwyciężać	verb ipf	to overcome	-	przezwyciężyć	:through
 przezwyciężyć	verb pf	to overcome	zwyciężyć	przezwyciężać	:through
 przezywać	verb ipf	to call names	przezwać	przezwać	prze-:over again|zyw:call|-ać:keep …ing~ASP:ipf
-przeźroczysty	adj	transparent, see-through (another spelling of przezroczysty)	-	-	-
+przeźroczysty	adj	transparent, see-through (another spelling of przezroczysty)	wzrok	-	prze-:through|źrocz:look|-ysty:(adjective)~ADJ:aty
 przeżegnać	verb pf	(się) to cross oneself	żegnać	-	:(faded)
 przeżuć	verb pf	to chew	żuć	przeżuwać	:through
 przeżuwać	verb ipf	to chew; to ruminate	przeżuć	przeżuć	:through
@@ -9753,7 +9779,7 @@ raczyć	verb ipf	to deign, to be so kind (as to); to treat (somebody to: INS)	-	
 rad	adj0	glad (bookish; a woman is rada, several people radzi)	-	-	-
 rada	noun f	advice; council, board	-	-	-
 radar	noun m3	radar	-	-	-
-radca	noun m1	counsellor (radca prawny: legal adviser)	radzić	-	-
+radca	noun m1	counsellor (radca prawny: legal adviser)	radzić	-	rad:advise|-ca:one who~SFX:agent
 radioaktywny	adj	radioactive	-	-	-
 radiofonia	noun f	(radio) broadcasting	radio	-	-
 radiostacja	noun f	radio station	stacja	-	radi:radio|-o-|stacj:station|-a
@@ -10009,6 +10035,7 @@ reżyserka	noun f	director (a woman); control room	reżyser	-	-
 reżyserować	verb ipf	to direct (a film, a play)	reżyser	wyreżyserować	-
 ręczyć	verb ipf	to vouch (for: za)	ręka	poręczyć	-
 rękawica	noun f	heavy glove (for work, for boxing); mitten	rękaw	-	rękaw:sleeve|-ica
+rękodzieło	noun n	handicraft	dzieło	-	ręk:hand|-o-|dzieł:work|-o~CMP:compound
 rękojeść	noun f	handle, hilt	-	-	!
 ring	noun m3	boxing ring	-	-	-
 riposta	noun f	retort, comeback	-	-	-
@@ -10102,6 +10129,7 @@ rozbudowywać	verb ipf	to extend, to expand, to develop	rozbudować	rozbudować	
 rozbudzać	verb ipf	to wake (somebody) up fully; to arouse, to stir; (się) to wake up fully	rozbudzić	rozbudzić	:getting going
 rozbudzić	verb pf	to wake (somebody) up fully; to arouse, to stir; (się) to wake up fully	budzić	rozbudzać	:getting going
 rozchmurzyć	verb pf	(się) to clear up (of the sky); to cheer up	chmurzyć	-	:un-
+rozchód	noun m3	(mostly rozchody) expenses, outgoings	-	-	roz-:apart|chód:go
 rozczarować	verb pf	to disappoint; (się) to be disappointed	czarować	rozczarowywać	:un-
 rozczarowanie	noun n	disappointment	rozczarować	-	-
 rozczarowywać	verb ipf	to disappoint; (się) to be disappointed	rozczarować	rozczarować	-
@@ -10500,6 +10528,7 @@ samobójczy	adj	suicidal, suicide	samobójca	-	-
 samobójstwo	noun n	suicide	samobójca	-	-
 samochodowy	adj	car, motor, automotive	samochód	-	-
 samochodzik	noun m3	toy car, little car	samochód	-	-
+samodyscyplina	noun f	self-discipline	dyscyplina	-	sam:self|-o-|dyscyplin:discipline|-a
 samodzielnie	adv	independently, on one’s own	samodzielny	-	-
 samodzielność	noun f	independence, self-reliance	samodzielny	-	-
 samodzielny	adj	independent, self-reliant	sam	-	sam:self|-o-|dziel:do|-ny
@@ -10509,7 +10538,7 @@ samoistny	adj	spontaneous, arising by itself	-	-	-
 samolotowy	adj	plane, air	samolot	-	-
 samolubny	adj	selfish	lubić	-	sam:oneself|-o-|lub:like|-ny~CMP:compound
 samoobrona	noun f	self-defence	obrona	-	sam:self|-o-|obron:defence|-a
-samoobsługa	noun f	self-service	obsługa	-	-
+samoobsługa	noun f	self-service	obsługa	-	sam:self|-o-|obsług:service|-a
 samoobsługowy	adj	self-service	obsługa	-	sam:self|-o-|obsług:service|-owy~CMP:compound
 samoocena	noun f	self-esteem; self-assessment	ocena	-	sam:self|-o-|ocen:judge|-a
 samorząd	noun m3	local government, self-government	rząd	-	sam:self|-o-|rząd:government
@@ -11193,6 +11222,7 @@ spotęgować	verb pf	to intensify; (się) to grow, to intensify	potęgować	pot�
 spotkanie	noun n	meeting	spotkać	-	-
 spotykać	verb ipf	to meet, to come across; (się) to meet up	spotkać	spotkać	-
 spowalniać	verb ipf	to slow (something) down	spowolnić	spowolnić	s-:make|powaln:slow|-iać:keep …ing
+spoważnieć	verb pf	to become serious	poważnieć	poważnieć	s-:done|poważn:serious|-ieć:become~VRB:eć
 spowiadać	verb ipf	to hear confession; (się) to confess	-	wyspowiadać	-
 spowić	verb pf	to shroud, to swathe (literary)	-	spowijać	!
 spowiedź	noun f	confession (in church)	spowiadać	-	-
@@ -11215,7 +11245,7 @@ spójny	adj	coherent, consistent	-	-	-
 spółdzielczy	adj	cooperative (of a bank, of housing)	spółdzielnia	-	-
 spółdzielnia	noun f	cooperative, housing cooperative	-	-	-
 spółgłoska	noun f	consonant	głos	-	spół:together|głos:voice|-ka:thing~NPFX:degree
-spółka	noun f	company, partnership	-	-	-
+spółka	noun f	company, partnership	-	-	spół:together|-ka:(noun)
 spóźniać	verb ipf	(się) to be late (for: na)	spóźnić	spóźnić	-
 spóźnić	verb pf	(się) to be late (for: na)	późny	spóźniać	:make
 spóźniony	adj	late, delayed	spóźnić	-	-
@@ -11826,6 +11856,7 @@ szturchnąć	verb pf	to poke, to nudge	szturchać	szturchać	szturch:poke|-nąć
 szturm	noun m3	storming, assault	-	-	-
 szturmowy	adj	assault (as in assault rifle)	szturm	-	-
 sztylet	noun m3	dagger	-	-	-
+sztywnieć	verb ipf	to stiffen, to go stiff	sztywny	zesztywnieć	sztywn:stiff|-ieć:become~VRB:eć
 sztywno	adv	stiffly	sztywny	-	-
 sztywny	adj	stiff, rigid	-	-	-
 szubienica	noun f	gallows	-	-	-
@@ -11952,6 +11983,7 @@ szyszka	noun f	cone (of a pine)	-	-	-
 śpiewająco	adv	with flying colours, easily (informal); singing	śpiewać	-	śpiew:sing|-ając:…-ing|-o:-ly~-
 śpiewak	noun m1	singer	śpiewać	-	-
 średni	adj	average, medium, middle; secondary (school)	-	-	-
+średnia	noun f	average, mean	średni	-	średni:middle|-a
 średnica	noun f	diameter	średni	-	średn:middle|-ica
 średnik	noun m3	semicolon	średni	-	średn:middle|-ik
 średnio	adv	on average; moderately, so-so	średni	-	-
@@ -11984,7 +12016,7 @@ szyszka	noun f	cone (of a pine)	-	-	-
 świetlny	adj	light (signal, year), of light	światło	-	-
 świetnie	adv	excellently, very well; great	świetny	-	-
 świetność	noun f	splendour	świetny	-	-
-świetny	adj	great, excellent, brilliant	-	-	-
+świetny	adj	great, excellent, brilliant	światło	-	świet:light|-ny
 świeżo	adv	freshly, newly	świeży	-	-
 świeżość	noun f	freshness	świeży	-	-
 świeży	adj	fresh, recent	-	-	-
@@ -12349,7 +12381,7 @@ trója	noun f	a three at school, a C (informal)	trzy	-	trój:three|-a:(noun)~-
 trójca	noun f	trinity	-	-	trój:three|-ca:(noun)~-
 trójka	noun f	three, number three; group of three	trzy	-	trój|-ka
 trójkątny	adj	triangular	trójkąt	-	-
-Trójmiasto	noun n	the Tricity (Gdańsk, Gdynia and Sopot)	miasto	-	Trój:three|miast:town|-o~CMP:number
+Trójmiasto	noun n	the Tricity (Gdańsk, Gdynia and Sopot)	miasto	-	Trój:three|miast:town|-o:(noun)~CMP:number
 trójwymiarowy	adj	three-dimensional	wymiar	-	trój:three|wymiar:dimension|-owy
 trucizna	noun f	poison	truć	-	-
 truć	verb ipf	to poison	-	otruć	-
@@ -12385,6 +12417,7 @@ trząść	verb ipf	to shake; (się) to shiver, to tremble	-	zatrząść	-
 trzcina	noun f	reed, cane	-	-	-
 trzepać	verb ipf	to beat (a carpet), to shake (out)	-	wytrzepać	-
 trzepotać	verb ipf	to flutter, to flap	trzepać	-	trzep:beat|-otać:(verb)~-
+trzeźwieć	verb ipf	to sober up	trzeźwy	wytrzeźwieć	trzeźw:sober|-ieć:become~VRB:eć
 trzeźwo	adv	soberly	trzeźwy	-	-
 trzeźwość	noun f	sobriety	trzeźwy	-	-
 trzeźwy	adj	sober; clear-headed	-	-	-
@@ -12743,6 +12776,7 @@ upokarzać	verb ipf	to humiliate	upokorzyć	upokorzyć	-
 upokorzenie	noun n	humiliation	upokorzyć	-	-
 upokorzyć	verb pf	to humiliate	pokora	upokarzać	:make
 upolować	verb pf	to hunt down, to catch, to bag	polować	polować	-
+upomnienie	noun n	reprimand, warning; reminder (to pay)	upomnieć	-	-
 uporać	verb pf	(się) to deal with, to cope with	-	-	-
 uporczywie	adv	persistently	uporczywy	-	-
 uporczywy	adj	persistent	upór	-	u-:(faded)|por:push|-czywy:(adjective)
@@ -13220,6 +13254,7 @@ widłowy	adj	(wózek widłowy) forklift truck	widły	-	-
 widły	noun pt	pitchfork	-	-	-
 widmo	noun n	spectre, ghost; spectrum	-	-	-
 widnieć	verb ipf	to be visible, to appear	widny	-	wid:see|-n:-able|-ieć:(verb)
+widnokrąg	noun m3	(literary) horizon	krąg	-	widn:visible|-o-|krąg:circle~CMP:compound
 widny	adj	bright, well lit	-	-	-
 widocznie	adv	apparently, evidently; visibly	widoczny	-	-
 widoczność	noun f	visibility	widoczny	-	-
@@ -13245,7 +13280,7 @@ wieczysty	adj	perpetual; (księga wieczysta) land register	wiek	-	-
 Wiedeń	noun m3	Vienna	-	-	-
 wiedeński	adj	Viennese	Wiedeń	-	-
 wiedza	noun f	knowledge	wiedzieć	-	-
-wiedźma	noun f	witch	-	-	-
+wiedźma	noun f	witch	wiedzieć	-	wiedź:know|-ma:(noun)
 wiedźmin	noun m1	witcher (in the books of Andrzej Sapkowski)	wiedźma	-	wiedźm:witch|-in:one who~-
 wiek	noun m3	age; century	-	-	-
 wieko	noun n	lid (of a box or coffin)	-	-	-
@@ -13267,7 +13302,7 @@ wielobranżowy	adj	multi-trade; general (store)	branża	-	wielo-:many|branż:tra
 wielofunkcyjny	adj	multi-purpose, multifunctional	funkcja	-	wiel:many|-o-|funkcyj:function|-ny
 wielojęzyczny	adj	multilingual	język	-	wiel:many|-o-|języcz:language|-ny
 wielokrotnie	adv	repeatedly, many times	wielokrotny	-	-
-wielokrotny	adj	multiple, repeated	-	-	-
+wielokrotny	adj	multiple, repeated	wiele	-	wiel:many|-o-|krot:times|-n|-y
 wieloletni	adj	long-standing, of many years	wiele	-	wiel:many|-o-|let:years|-ni
 wieloryb	noun m2	whale	ryba	-	wiel:great|-o-|ryb:fish~CMP:compound
 wieloznaczny	adj	ambiguous, with several meanings	znaczyć	-	wiel:many|-o-|znacz:mean|-ny
@@ -13428,6 +13463,7 @@ wodociągowy	adj	water supply, water (pipe)	wodociąg	-	-
 wodolot	noun m3	hydrofoil (a boat)	woda	-	wod:water|-o-|lot:flight~CMP:compound
 wodoodporny	adj	waterproof	odporny	-	wod:water|-o-|odporn:resistant|-y~CMP:compound
 wodorost	noun m3	seaweed	woda	-	wod:water|-o-|rost:grow~CMP:compound
+wodoszczelny	adj	watertight, waterproof	szczelny	-	wod:water|-o-|szczeln:tight|-y~CMP:compound
 wodór	noun m3	hydrogen	woda	-	wod:water|-ór:(short for ród, birth)~-
 wodza	noun f	command (pod wodzą: led by); (mostly plural) rein (na wodzy: in check)	-	-	-
 woj	noun m1	warrior (long ago)	-	-	-
@@ -13541,7 +13577,7 @@ wspomóc	verb pf	to support, to aid	pomóc	wspomagać	:up
 wspólnie	adv	together, jointly	wspólny	-	-
 wspólnik	noun m1	business partner; accomplice	wspólny	-	-
 wspólnota	noun f	community, commonwealth	wspólny	-	-
-wspólny	adj	common, shared, joint	-	-	-
+wspólny	adj	common, shared, joint	-	-	wspól:together|-ny
 współautor	noun m1	co-author	autor	-	współ-:together|autor:author
 współczesność	noun f	the present day	współczesny	-	-
 współczesny	adj	contemporary, modern, present-day	czas	-	:together
@@ -13574,6 +13610,7 @@ wstręt	noun m3	disgust	-	-	-
 wstrętny	adj	disgusting, nasty	wstręt	-	-
 wstrząs	noun m3	shock, tremor	wstrząsnąć	-	ws-|trząs
 wstrząsać	verb ipf	to shake, to shock	wstrząsnąć	wstrząsnąć	-
+wstrząsający	adj	shocking, harrowing	wstrząsać	-	-
 wstrząsnąć	verb pf	to shake, to shock	trząść	wstrząsać	ws-|trząs|-nąć
 wstrzemięźliwość	noun f	abstinence, moderation	wstrzemięźliwy	-	-
 wstrzemięźliwy	adj	moderate, abstemious	-	-	-
@@ -13587,6 +13624,7 @@ wszczepiać	verb ipf	to implant; to instil	wszczepić	wszczepić	w-:into|szczepi
 wszczepić	verb pf	to implant; to instil	szczepić	wszczepiać	w-:into|szczepić:graft
 wszechmocny	adj	almighty	moc	-	wszech-:all|moc:power|-ny
 wszechobecny	adj	omnipresent	obecny	-	wszech:all|obec:present|-ny
+wszechwiedzący	adj	all-knowing, omniscient	wiedzieć	-	wszech-:all|wiedz:know|-ący
 wszelaki	adj	all sorts of	-	-	wszel:all|-aki:of … kind~-
 wszerz	adv	across, widthwise; (wzdłuż i wszerz) the length and breadth of	szeroki	-	!
 wszystkożerca	noun m1	omnivore	-	-	wszystk:everything|-o-|żer:devour|-ca
@@ -14054,6 +14092,7 @@ wytrwale	adv	persistently, steadfastly	wytrwały	-	-
 wytrwałość	noun f	perseverance	wytrwały	-	wy-:to the end|trwa:last|-ł:that has …|-ość~SFX:osc
 wytrwały	adj	persistent, steadfast	wytrwać	-	wy-:to the end|trwa:last|-ły:that has …~PART:ly
 wytrzepać	verb pf	to beat (a carpet), to shake out	trzepać	trzepać	:out
+wytrzeźwieć	verb pf	to sober up	trzeźwieć	trzeźwieć	wy-:done|trzeźw:sober|-ieć:become~VRB:eć
 wytrzymałość	noun f	endurance, strength	wytrzymały	-	-
 wytrzymały	adj	tough, durable	wytrzymać	-	-
 wytwór	noun m3	product, creation	wytworzyć	-	-
@@ -14853,6 +14892,7 @@ zbawiciel	noun m1	saviour	-	-	-
 zbawić	verb pf	to save, to redeem	-	zbawiać	-
 zbawienie	noun n	salvation	zbawić	-	-
 zbędny	adj	unnecessary, superfluous	-	-	-
+zbiednieć	verb pf	to become poor	biednieć	biednieć	z-:done|biedn:poor|-ieć:become~VRB:eć
 zbiegły	adj	runaway, escaped	zbiec	-	z-:off|bieg:run|-ły:…-ed~-
 zbieracz	noun m1	gatherer, collector	zbierać	-	-
 zbieżność	noun f	coincidence, convergence	zbieżny	-	-
@@ -15002,6 +15042,7 @@ zestresować	verb pf	to stress somebody out; (się) to get stressed	stresować	s
 zestrzelić	verb pf	to shoot down	strzelić	-	ze-:down|strzelić:shoot
 zeszczupleć	verb pf	to slim down, to grow slimmer	szczupleć	szczupleć	:done
 zeszłoroczny	adj	last year’s	rok	-	zeszł:past|-o-|rocz:year|-ny
+zesztywnieć	verb pf	to stiffen, to go stiff	sztywnieć	sztywnieć	ze-:done|sztywn:stiff|-ieć:become~VRB:eć
 zeszyt	noun m3	exercise book, notebook	-	-	-
 ześwirować	verb pf	to go crazy, to freak out (informal)	świrować	świrować	:done
 Zeus	noun m1 singular only	Zeus	-	-	-
@@ -15036,6 +15077,7 @@ zgłodnieć	verb pf	to get hungry	głodnieć	głodnieć	z-:done|głodn:hungry|-i
 zgłosić	verb pf	to report, to submit; (się) to come forward	głosić	zgłaszać	:done
 zgłoszenie	noun n	application, report	zgłosić	-	-
 zgłośnić	verb pf	to turn up (the sound)	głośny	-	:make
+zgłupieć	verb pf	to lose one’s wits, to be baffled	głupieć	głupieć	z-:done|głupi:stupid|-eć:become~VRB:eć
 zgnić	verb pf	to rot	gnić	gnić	:done
 zgnieść	verb pf	to crush	gnieść	gnieść	:done
 zgnilizna	noun f	rot, decay	zgniły	-	-
@@ -15078,6 +15120,7 @@ zięć	noun m1	son-in-law	-	-	-
 zignorować	verb pf	to ignore	ignorować	ignorować	-
 zilustrować	verb pf	to illustrate	ilustrować	ilustrować	-
 zima	noun f	winter	-	-	-
+zimnokrwisty	adj	cold-blooded	krew	-	zimn:cold|-o-|krw:blood|-isty~CMP:compound
 zintegrować	verb pf	to integrate	integrować	integrować	-
 zinterpretować	verb pf	to interpret	interpretować	interpretować	-
 zioło	noun n	herb	-	-	-
@@ -15141,6 +15184,7 @@ zmartwychwstać	verb pf	to rise from the dead	wstać	-	z:from|martwych:the dead|
 zmartwychwstanie	noun n	resurrection	zmartwychwstać	-	z:from|martwych:the dead|w-:up|sta:stand|-nie~NOM:vn
 zmarznąć	verb pf	to get cold, to freeze	marznąć	marznąć	:done
 zmasakrować	verb pf	to massacre, to mangle	masakrować	masakrować	:done
+zmądrzeć	verb pf	to grow wiser, to see sense	mądrzeć	mądrzeć	z-:done|mądrz:wise|-eć:become~VRB:eć
 zmęczenie	noun n	tiredness	zmęczyć	-	-
 zmęczyć	verb pf	to tire; (się) to get tired	męczyć	męczyć	-
 zmiażdżyć	verb pf	to crush	miażdżyć	miażdżyć	:done
@@ -15288,7 +15332,7 @@ zuchwale	adv	boldly, impudently	zuchwały	-	-
 zuchwały	adj	bold, impudent	-	-	!
 zupa	noun f	soup	-	-	-
 zupełność	noun f	completeness (bookish); (w zupełności) entirely	zupełny	-	-
-zupełny	adj	complete, total	-	-	-
+zupełny	adj	complete, total	pełny	-	z-:(faded)|u-:(faded)|pełn:full|-y
 zupka	noun f	soup (affectionate); (zupka chińska) instant noodles	zupa	-	-
 Zurych	noun m3	Zurich	-	-	-
 Zuzanna	noun f	a woman’s name	-	-	-
@@ -15419,7 +15463,7 @@ zżerać	verb ipf	to eat away, to consume	zeżreć	zeżreć	z-:done|żer:gobble|
 żonaty	adj	married (of a man)	żona	-	żon:wife|-aty:having …~ADJ:aty
 żonglować	verb ipf	to juggle	-	-	-
 żółknąć	verb ipf	to turn yellow	żółty	pożółknąć	żółk:yellow|-nąć:become~VRB:eć
-żółtaczka	noun f	jaundice	żółty	-	żółt:yellow|-aczka:(noun)
+żółtaczka	noun f	jaundice	żółty	-	żółt:yellow|-aczka:(an illness)
 żółtko	noun n	(egg) yolk	żółty	-	-
 żółto	adv	in yellow; yellow	żółty	-	-
 żółtodziób	noun m1	greenhorn	dziób	-	żółt:yellow|-o-|dziób:beak~CMP:compound

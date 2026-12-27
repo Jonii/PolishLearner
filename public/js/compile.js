@@ -30,6 +30,7 @@
   const FORM_INDEX = {};     // norm(form) → [{ lemma, key }]
   const NEST = {};           // nest id → nest
   const MEMBER = {};         // word → [{ nest, member }]
+  const KIN = {};            // word → how Finnish has it: the members of the nests that hang on the comparison
 
   const RECOGNITION = new Set(['decode', 'why', 'sense', 'meaning', 'respond', 'read']);
 
@@ -529,10 +530,12 @@
   function cardParts(it) {
     const form = wordOf(it);
     if (!form || /^(say|meaning|respond|read)$/.test(it.type)) return null;
-    if (memberOf(it)) return PL.parts(form, { nest: it.nest, member: it.member, lemma: lemmaOf(it), key: cellOf(it) });
+    const own = memberOf(it) && { nest: it.nest, member: it.member, lemma: lemmaOf(it), key: cellOf(it) };
+    if (own && it.type !== 'cloze') return PL.parts(form, own);
     const [, before = '', w, after = ''] = /^((?:się|sobie) (?:nie )?|byle )?(.+?)( (?:się|sobie))?$/.exec(form);
     const rule = PL.RULES[it.rule];
     const aside = t => (t ? [{ t, r: 'aside', g: t === 'byle ' ? PL.AFFIX.byle : rule.about && /się/.test(t) ? it.sie || rule.eg : '' }] : []);
+    if (own) return aside(before).concat(PL.parts(w, own), aside(after));
     const here = /^SEN:(ktory|swoj|to-ze)$/.test(it.rule) && tokenOf(it), root = here && here.root;      // whose, his own, that
     const parts = PL.parts(w, { lemma: lemmaOf(it), key: it.ipf ? null : cellOf(it), eg: rule.about ? '' : endingSense(it), moved: movedIn(it) });
     return aside(before).concat(root ? parts.map(p => (p.r === 'root' ? { ...p, g: root } : p)) : parts, aside(after));
@@ -641,11 +644,28 @@
     return /^to /.test(m.m) ? 'v' : 'n';
   }
 
+  // A nest that only says how Finnish has the words: fi: [['Over and under', { nadmiar: 'yli|määrä', … }], …], and after
+  // a < what the Finnish word is made from: przystanek: 'pysäkki < pysähtyä'. The words themselves stand in their families
+  // or in the dictionary. That is where they are cut and explained (`home`).
+  function finnishRows(nest) {
+    return nest.fi.flatMap(([title, words]) => Object.entries(words).map(([w, d]) => {
+      const { fi, ...more } = typeof d === 'string' ? { fi: d } : d, [said, made] = fi.split(' < '), sie = / się$/.test(w);
+      const own = (MEMBER[w] || [])[0], L = PL.openWord(w);
+      const home = own || (MEMBER[sie ? bare(w) : `${w} się`] || [])[0] || PL.wordRow(w);
+      if (!L && !home && !PL.LITTLE[w]) { PL.warn(`nest ${nest.id}: "${w}" is not a word of the site`); return null; }
+      const { seg, from, fm, pos } = home || { seg: w, pos: { noun: 'n', verb: 'v', adj: 'adj' }[L && L.pos] || 'adv' };
+      const halves = PL.bySie(L ? L.m : home ? home.m : PL.LITTLE[w]);      // zatrzymać and zatrzymać się mean two things
+      const m = own ? own.m : sie ? halves.sie : halves.own;
+      return [w, seg, m, nest.rule, from, { home, fm, pos, ...(own ? { lit: own.lit, via: own.via } : {}),
+        title, fi: said.replace(/\|/g, ''), bits: said.split('|'), pieces: said.replace(/\|/g, '·').replace('-·', '-'), made, ...more }];
+    })).filter(Boolean);
+  }
+
   function compileNests() {
     const every = PL.NESTS.concat(PL.SIDE_NESTS);
     every.forEach(nest => {
       NEST[nest.id] = nest;
-      nest.members = nest.m.map((row, i) => {
+      nest.members = (nest.m || finnishRows(nest)).map((row, i) => {
         const [w, seg, m, rule, from, extra] = row;
         const mem = Object.assign({ w, seg, m, from: from || null, i }, nest.pos ? { pos: nest.pos } : {}, extra || {});
         if (mem.fi && !mem.like) mem.like = `Finnish _${mem.fi}_`;
@@ -654,6 +674,7 @@
         mem.nest = nest.id;
         mem.way = [mem.lit].concat(mem.via || []).filter(Boolean);   // from the sum of the parts to today’s meaning
         if (!nest.only) (MEMBER[w] = MEMBER[w] || []).push(mem);
+        else if (mem.fi) (KIN[bare(w)] = KIN[bare(w)] || []).push(mem);
         mem.rules.forEach(r => { if (!PL.RULES[r]) PL.warn(`nest ${nest.id}: unknown rule "${r}" for ${w}`); });
         return mem;
       });
@@ -661,10 +682,10 @@
     prefixSenses();
     every.forEach(nest => {
       nest.members.forEach(mem => {
-        if (mem.from && !mem.fm && !meaningOf(mem.from, nest)) PL.warn(`nest ${nest.id}: base "${mem.from}" of ${mem.w} has no meaning (add fm, or add it to the nest or the lexicon)`);
+        if (mem.from && !mem.fm && !mem.fi && !meaningOf(mem.from, nest)) PL.warn(`nest ${nest.id}: base "${mem.from}" of ${mem.w} has no meaning (add fm, or add it to the nest or the lexicon)`);
         const rule = mem.rules[0], word = PL.unnumbered(mem.w);
         if (!rule || !PL.RULES[rule]) return;
-        if (mem.from && !mem.nobuild) {
+        if (mem.from && !mem.nobuild && !mem.fi) {
           const made = {
             fmt: 'type', rule, nest: nest.id, member: mem.i, cue: mem.from, cueM: mem.fm || meaningOf(mem.from, nest) || '',
             tr: mem.m, lit: mem.lit || '', note: mem.n || '', seg: mem.seg,
@@ -687,8 +708,15 @@
         if (mem.fi) {
           addItem({
             type: 'decode', fmt: 'choice', rule, nest: nest.id, member: mem.i, kin: true,
-            word, seg: mem.seg, a: `_${mem.fi}_`, tr: mem.m, q: 'Which Finnish word is its relative?', note: mem.n || '',
+            word, seg: mem.seg, a: `_${mem.fi}_`, tr: mem.m, q: nest.ask || 'Which Finnish word is its relative?', note: mem.n || '',
           });
+          // tasa·paino: and the Polish word from the same parts
+          if (nest.build) {
+            addItem({
+              type: 'build', fmt: 'type', rule, nest: nest.id, member: mem.i, cue: '', like: `_${mem.pieces}_`,
+              tr: mem.m, a: word, alt: mem.alt || [], also: mem.also || [], q: nest.build, note: mem.n || '', seg: mem.seg,
+            });
+          }
         } else if (!mem.nodecode) {
           addItem({
             type: 'decode', fmt: 'choice', rule, nest: nest.id, member: mem.i,
@@ -697,7 +725,8 @@
           });
         }
         const exs = !mem.ex ? [] : Array.isArray(mem.ex[0]) ? mem.ex : [mem.ex];
-        exs.forEach(([text, tr, cell]) => {
+        exs.forEach(([text, tr, more]) => {
+          const { cell, o: opts } = typeof more === 'string' ? { cell: more } : more || {};
           const b = parseBlank(text);
           if (!b) { PL.warn(`nest ${nest.id}: example without {blank}: ${text}`); return; }
           // in context, read it …
@@ -712,10 +741,11 @@
             const it = {
               type: 'cloze', fmt: 'type', rule, nest: nest.id, member: mem.i,
               cue: mem.like || nest.like ? '' : cue, like: mem.like || nest.like || '', lemma: mem.w,
-              pre: b.pre, a: b.a, alt: b.alt, post: b.post, tr, cell, note: mem.n || '', seg: mem.seg, q: nest.q || '',
+              pre: b.pre, a: b.a, alt: b.alt, post: b.post, tr, cell, note: mem.n || '', seg: mem.seg, q: nest.q || '', ...(opts ? { opts } : {}),
             };
             if (lemmasOf(b.a).length) validateCloze(it, {});
             otherReadings(it);
+            bothOrders(it);
             if (nest.only) kinOnly(it);
             addItem(it);
           }
@@ -860,14 +890,27 @@
   /* ── Hint data ── */
 
   // The declension / conjugation pattern table for an item's word, if any.
+  // The present-tense class of a verb. One written by hand names it; of the others “I” and “you” tell.
+  function classOf(L) {
+    if (L.cls || L.pos !== 'verb') return L.cls;
+    const [me, you] = ['pres.1sg', 'pres.2sg'].map(k => (L.forms[k] || [])[0] || ''), inf = bare(L.lemma);
+    const hit = [['v-am', /am$/, me], ['v-em', /em$/, me], ['v-uje', /[oiy]wać .*uję$/, `${inf} ${me}`], ['v-aje', /awać .*aję$/, `${inf} ${me}`], ['v-isz', /isz$/, you], ['v-ysz', /ysz$/, you], ['v-esz', /esz$/, you]].find(([, end, w]) => end.test(w));
+    return hit ? hit[0] : null;
+  }
+
   function patternFor(it) {
     const L = PL.LEX[it.lemma];
     const r = PL.RULES[it.rule];
     const g = r && PL.GROUP[r.group];
-    const table = id => (id && PL.PATTERNS[id]) || null;
+    // The table of być is no help where być is asked for, it is the answer. `instead` names one that is, and where all
+    // its models are the word itself there is none.
+    const table = id => {
+      const p = id && PL.PATTERNS[id], other = p && p.instead && p.instead[it.lemma];
+      return other ? table(other) : p && (!p.models || p.models.some(m => m !== it.lemma && PL.LEX[m])) ? p : null;
+    };
     // Past, future, imperative, conditional: the tense's table, not the verb's present-tense class.
     const tense = r && /^(past|fut|imp|cond)$/.test(r.kind || '');
-    return table(r && r.pattern) || (tense && table(g && g.pattern)) || table(L && L.cls) || table(g && g.pattern);
+    return table(r && r.pattern) || (tense && table(g && g.pattern)) || table(L && classOf(L)) || table(g && g.pattern);
   }
 
   /* ── Compile ── */
@@ -889,8 +932,8 @@
   }
 
   Object.assign(PL, {
-    compile, ITEMS, ITEM, BY_RULE, FORM_INDEX, NEST, MEMBER, indexForms,
+    compile, ITEMS, ITEM, BY_RULE, FORM_INDEX, NEST, MEMBER, KIN, indexForms,
     patternFor, formsOf, keysOf, lemmasOf, ownerOf, verbIn, derivesFrom, parseBlank, nontrivial, meaningOf,
-    caseOf, cellOf, wordOf, partnerIn, tells, cardParts, movedIn, jointIn, brief, addOwn, dropOwn, clearOwn,
+    caseOf, cellOf, wordOf, partnerIn, tells, cardParts, movedIn, jointIn, tokenOf, brief, addOwn, dropOwn, clearOwn,
   });
 })();

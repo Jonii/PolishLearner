@@ -291,7 +291,7 @@ const Practice = (() => {
   const hasSie = s => /(^| )się( |$)/.test(norm(s));
 
   const colour = (form, lemma, key) => UI.word(PL.parts(form, { lemma, key }));
-  const meansLine = m => `${UI.member(m)} is ‘${esc(PL.brief(m.m))}’.`;
+  const meansLine = m => `${UI.member(m)} is ‘${esc(PL.brief(m.m))}’${m.fi ? `, ${md(`_${m.fi}_`)}` : ''}.`;
 
   function whyNot(value, picked) {
     const { it } = cur, v = norm(value);
@@ -322,10 +322,11 @@ const Practice = (() => {
       if (PL.LEX[v] || PL.MEMBER[v]) return `${pl(value)} is a word, but not the one behind ${pl(it.word)}.`;
       return it.root ? 'Look for a shorter word inside it. Sounds may have changed.' : 'The dictionary has verbs in <span class="pl">-ć</span> and nouns in the singular, as the subject of a sentence.';
     }
+    PL.meet(v);      // the dictionary may know the word
+    const hits = PL.FORM_INDEX[v.replace(/^się | się$/, '')] || [], L = lexOf(it), beside = it.nest != null && besides(it, value, hits);
+    if (beside) return meansLine(beside);
     const relative = (PL.MEMBER[value] || PL.MEMBER[v] || [])[0];
     if (it.nest != null && relative) return meansLine(relative);
-    PL.meet(v);      // the dictionary may know the word
-    const hits = PL.FORM_INDEX[v] || [], L = lexOf(it);
     const own = L && hits.filter(h => h.lemma === L.lemma);
     const j = own && own.length && joinedWrong(it, own, value.trim());
     if (j) return j;
@@ -341,6 +342,12 @@ const Practice = (() => {
       return `${colour(value.trim(), H.lemma, hits[0].key)} is a form of ${UI.link(H.lemma)}, ${esc(PL.brief(H.m))}.`;
     }
     return picked ? 'Not this one.' : 'Not a form I know.';
+  }
+
+  // Wiem for znam, _tietää_ for _tuntea_: another word of the same comparison with Finnish.
+  function besides(it, value, hits) {
+    const nest = PL.NEST[it.nest], me = nest.members[it.member], own = w => w === value || hits.some(h => h.lemma === bare(w));
+    return me.fi && !own(me.w) ? nest.members.find(m => own(m.w) && hasSie(m.w) === hasSie(value)) : null;
   }
 
   // The right word in the wrong form, where the reason lies in another part of the sentence.
@@ -385,7 +392,7 @@ const Practice = (() => {
     if (isPhrase(it)) return it.type !== 'meaning' && PL.PHRASES.some(p => p.rule === it.rule) ? (it.type === 'say' ? 'among' : 'phrases') : null;
     if (it.type === 'lemma') return 'alternations';
     if (isGrid(cur.rule)) return 'grid';
-    if (it.nest != null) return /:STORY$/.test(cur.rule.group) ? null : 'affixes';      // no pattern to show there
+    if (it.nest != null) return cur.rule.pattern ? 'pattern' : /:STORY$/.test(cur.rule.group) ? null : 'affixes';      // no pattern to show there
     return PL.patternFor(it) ? 'pattern' : null;
   }
 
@@ -420,6 +427,9 @@ const Practice = (() => {
     return way.length > 0 && !way.some(w => norm(w).includes(a));
   };
 
+  // Which Finnish word is built like it: the pieces, but not yet the meaning.
+  const piecesHelp = it => !!it.kin && !!memberOf(it).pieces && !memberOf(it).set && PL.cardParts(it).length > 1;
+
   // The noun a który stands for gives its gender and number; the case is left to find.
   const standsFor = it => { const j = it.rule === 'SEN:ktory' && it.fmt === 'type' ? PL.jointIn(it) : null; return j && j.stands ? j.stands.to : null; };
 
@@ -442,6 +452,7 @@ const Practice = (() => {
       !isNew && it.type !== 'why' && it.type !== 'stamp' && ['rule', 'Rule', 'what to look for'],
       kind && ['table', 'Table', tableIs(it, kind)],
       (it.type === 'why' || it.type === 'sense') && ['tr', 'Translation', 'what the sentence says'],
+      piecesHelp(it) && ['pieces', 'Pieces', 'what the parts of the word say'],
       it.kin && ['tr', 'Meaning', 'what the Polish word means'],
       it.fmt === 'type' && (it.type === 'stamp' || choicesOf(cur)) && ['choices', 'Choices', `pick one of ${it.type === 'stamp' ? 'four' : NUMBER[choicesOf(cur).length]}`],
       ['answer', 'Answer', 'counts as a miss'],
@@ -456,6 +467,7 @@ const Practice = (() => {
       ${used.words && cur.whole ? `<section><h2>The words</h2>${Whole.words(it)}<label class="pin"><input type="checkbox" id="pinWords"${SRS.state.prefs.words ? ' checked' : ''}> Always show the words</label></section>` : ''}
       ${used.prefix ? `<section><h2>What the prefix adds here</h2><p><b class="pfx">${esc(memberOf(it).p)}</b></p></section>` : ''}
       ${used.road ? `<section><h2>Literally</h2><p>${roadOf(it).map(w => `‘${esc(w)}’`).join(', then ')}</p></section>` : ''}
+      ${used.pieces ? `<section><h2>The pieces</h2><p class="opened">${UI.apart(PL.cardParts(it))}</p></section>` : ''}
       ${used.stands ? `<section><h2>Stands for</h2><p>${standsFor(it).map(x => pl(x.t)).join(' and ')}</p></section>` : ''}
       ${used.rule ? `<section><h2>${md(rule.t)}</h2><p>${md(rule.x)}</p>${UI.finnish(rule, it)}</section>` : ''}
       ${used.table ? `<section class="hint-table">${tableHTML(it)}${pinnable ? `<label class="pin"><input type="checkbox" id="pin"${SRS.state.prefs.table ? ' checked' : ''}> Keep tables like this open</label>` : ''}</section>` : ''}
@@ -586,11 +598,19 @@ const Practice = (() => {
     const joint = PL.jointIn(it);
     if (joint) lines.push(`<p>${md(joint.why)}.</p>`);
     if (it.note) lines.push(`<p>${md(it.note)}</p>`);
+    lines.push(inFinnish(it, m));
     if (it.own) lines.push(`<p class="soft">${it.own.from === 'claude' ? 'Claude wrote this sentence for you. The site has checked the form and nothing else.' : `From a text of yours${it.own.by === 'claude' ? ', corrected by Claude' : ''}.${it.own.was ? ` You had written <span class="pl" lang="pl">${esc(it.own.was)}</span>.` : ''}`}</p>`);
     const full = !isNew && !used.rule && (result === 'wrong' || level <= 1);
     const title = `<a href="#rules/${encodeURIComponent(rule.id)}">${md(rule.t)}</a>`;
     lines.push(full ? `<div class="therule"><p>${title}</p><p>${md(rule.x)}</p>${UI.finnish(rule)}</div>` : `<p class="soft">Rule: ${title}</p>`);
     return lines.join('');
+  }
+
+  // How Finnish has the word, unless the card has just told. On a card of the comparison itself, that one word alone.
+  function inFinnish(it, m) {
+    if (isPhrase(it)) return '';
+    const w = m ? m.w : (lexOf(it) || {}).lemma || '', x = it.pre || it.post ? PL.tokenOf(it) : null;
+    return UI.inFinnish(w, hasSie(w) || !!(x && x.sie), k => (m && m.fi ? k === m : !(it.note || '').includes(`_${k.fi}_`)));
   }
 
   // The same two things have changed places before. Said the third time, and now and then after that.

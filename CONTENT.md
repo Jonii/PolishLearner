@@ -26,7 +26,8 @@ share. A new file has to be added to `public/index.html`, among the others.
 | `lex-nouns.js`, `lex-adjectives.js`, `lex-verbs.js` | words with all their forms, written by hand |
 | `dictionary.js` | generated from `tools/dictionary/words.tsv`; never edit it |
 | `little.js`, `governs.js`, `idioms.js` | for the reader: small words, what verbs bring along, set expressions |
-| `finnish.js` | how Finnish does it, a note for each rule |
+| `finnish.js` | how Finnish does it, a note for each rule; words that both have from somewhere else |
+| `alike.js` | words that Finnish builds the same way, or draws the same line around |
 | `scenes.js` | where a conversation with Claude can take place |
 
 ## Style
@@ -143,9 +144,12 @@ ex n gl` are described at the top of `families.js`. Besides those:
 | `fm` | what the base means, if the base has no entry |
 | `like` | a clue under the gap where there is no Polish word to start from |
 | `alt` | more right answers to “build it” |
-| `fi` | the Finnish word it shares |
+| `fi` | the Finnish word it shares (in `finnish.js`; for whole lists see “Words that Finnish builds alike”) |
 | `pos`, `g` | `n v adj adv` where the rule does not say (without `ADJ:` or `PART:` an adjective would count as a noun); the gender of a noun (`m1` for a person) |
 | `nobuild`, `nodecode`, `noroot` | leave this kind of card out |
+
+`ex` is `[sentence, translation, cell]`: name the cell (`'sg.GEN'`) where one form stands in several. With
+`{ cell, o: ['wrong', …] }` in its place you choose the wrong answers yourself.
 
 Good to know:
 
@@ -161,6 +165,34 @@ Good to know:
 - A family word replaces its row in the dictionary: delete that row and build again.
 - Bases that exist only with a prefix (*-jąć, -kładać*) are verbs with `hidden: 'bound'`.
   `lends: ['pp']` is for a form that only the prefixed ones have.
+
+## Words that Finnish builds alike
+
+```js
+PL.nest({
+  id: 'alike', root: 'równowaga · tasapaino', gloss: '…', kind: 'pattern', only: 'finnish', rule: 'STORY:parts',
+  build: 'Build the Polish word from the same parts',
+  fi: [
+    ['Over and under', {
+      równowaga: 'tasa|paino',
+      przystanek: 'pysäkki < pysähtyä',
+      ostry: { fi: 'tulinen', set: 'hot', m: 'hot, spicy; sharp', n: 'Shown with the answer.', ex: [['Ten sos jest {ostry|pikantny}.', 'This sauce is hot.']] },
+    }],
+  ],
+});
+```
+
+A nest with `only` is no family. Its words need neither pieces nor a meaning, for they stand in the site
+already, in a family or in the dictionary. `|` divides the Finnish word where the Polish one is divided; after
+`<` stands what it is made from.
+
+| | |
+|---|---|
+| `m` | the meaning, if the one that the Finnish word has is not the first |
+| `set` | words that English does not keep apart: they are each other’s wrong answers |
+| `build` | (of the nest) also a card that asks for the Polish word |
+
+Look up the Finnish word and its origin before you write it down. Whoever reads this knows Finnish.
 
 ## Phrases
 

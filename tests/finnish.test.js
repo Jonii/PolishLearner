@@ -71,12 +71,13 @@ test('they are cards and nothing more: no family, and a table for each that chan
 test('who does not speak Finnish never sees any of it', () => {
   const has = () => SRS.rulesIn({ kind: 'group', id: 'building:STORY' }).some(r => r.id === 'STORY:finnish');
   assert.ok(has());
-  const all = SRS.counts(PL.RULE_LIST.filter(SRS.shown).map(r => r.id)).total;
+  const all = SRS.counts(PL.RULE_LIST.filter(SRS.shown).map(r => r.id)).total, its = PL.RULE_LIST.filter(r => r.only === 'finnish').length;
+  assert.ok(its >= 4, 'words from Germanic and Baltic, the same parts, the same thought, two words for one in English');
   SRS.setScope('rule', 'STORY:finnish');
   SRS.setPref('finnish', false);
   assert.ok(!has());
   assert.equal(SRS.state.scope, null, 'no longer practising it alone');
-  assert.equal(SRS.counts(PL.RULE_LIST.filter(SRS.shown).map(r => r.id)).total, all - 1);
+  assert.equal(SRS.counts(PL.RULE_LIST.filter(SRS.shown).map(r => r.id)).total, all - its);
   for (let i = 0; i < 150; i++) { const c = SRS.next(); assert.notEqual(c.rule.only, 'finnish'); SRS.record(c.item, 'clean'); }
   SRS.setPref('finnish', true);
   assert.ok(has());

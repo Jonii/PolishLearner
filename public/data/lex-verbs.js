@@ -57,10 +57,14 @@ PL.pattern('v-esz', {
   note: 'The stem often changes: it is one shape in “I / they” and another in the other persons: pisać → piszę / piszesz (s → sz everywhere), jechać → jadę / jedziesz, brać → biorę / bierzesz, móc → mogę / możesz, iść → idę / idziesz.',
 });
 PL.pattern('v-byc', {
-  t: '*być*, to be (irregular)', kind: 'verb', tense: 'pres',
-  rows: ['jestem', 'jesteś', 'jest', 'jesteśmy', 'jesteście', 'są'],
-  models: ['mieć'],
-  note: 'Unique, so it simply has to be learned. Future: będę, będziesz, będzie, będziemy, będziecie, będą. Past: był, była, było, byli, były.',
+  t: '*być* and *mieć*', kind: 'verb', tense: 'pres',
+  models: ['być', 'mieć'], instead: { być: 'v-jest', mieć: 'v-am' },
+  note: '*być* is like no other verb. *mieć* goes like *czytać*, in spite of its *-eć*.',
+});
+PL.pattern('v-jest', {
+  t: '*jest* with endings added', kind: 'list',
+  rows: [['ja', '*-em*'], ['ty', '*-eś*'], ['on, ona, ono', 'nothing'], ['my', '*-eśmy*'], ['wy', '*-eście*'], ['oni, one', 'a short word of its own']],
+  note: 'The past tense has the same endings: *byłem, byłeś, byliśmy, byliście*.',
 });
 PL.pattern('v-past', {
   t: 'Past tense: -ł + person ending', kind: 'verb', tense: 'past',
@@ -81,8 +85,13 @@ PL.pattern('v-imp', {
 PL.pattern('v-fut', {
   t: 'Future of być + compound future', kind: 'verb', tense: 'fut',
   rows: ['będę', 'będziesz', 'będzie', 'będziemy', 'będziecie', 'będą'],
-  models: ['być'],
+  models: ['być'], instead: { być: 'v-bede' },
   note: 'Imperfective verbs form the future with *będę* + infinitive (*będę czytać*) or + the past-tense form (*będę czytał / czytała*). Perfective verbs need no helper: their present-tense forms already mean the future (*przeczytam* = I will read).',
+});
+PL.pattern('v-bede', {
+  t: 'The present of *iść* and *jechać*, which it follows', kind: 'verb', tense: 'pres',
+  models: ['iść', 'jechać'],
+  note: 'In both of them, and in *być*, the *d* turns into *dzi* in the four forms between “I” and “they”.',
 });
 
 /* ── -am, -asz ── */

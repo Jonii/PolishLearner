@@ -545,6 +545,7 @@ PL.nest({
     ['ciemność', 'ciemn|-ość', 'darkness', 'SFX:osc', 'ciemny', { fm: 'dark' }],
     ['samotność', 'samotn|-ość', 'loneliness', 'SFX:osc', 'samotny', { fm: 'lonely' }],
     ['przeszłość', 'prze-|szł|-ość', 'the past', 'SFX:osc', 'przeszły', { p: 'past', lit: 'gone-past-ness', fm: 'past, former' }],
+    ['przyszłość', 'przy-|szł|-ość', 'the future', 'SFX:osc', 'przyszły', { p: 'arriving', lit: 'coming-ness', fm: 'future, next', ex: [['Nikt nie zna swojej {przyszłości}.', 'Nobody knows their own future.']] }],
     ['wiadomość', 'wiadom|-ość', 'message; (piece of) news', 'SFX:osc', 'wiadomy', { fm: 'known', lit: 'known-ness', n: '*wiadomości* = the news. From the *wiedzieć* (know) family.' }],
     ['bogactwo', 'boga|-ctwo', 'wealth, riches', 'SFX:stwo', 'bogaty'],
     ['dzieciństwo', 'dzieciń|-stwo', 'childhood', 'SFX:stwo', 'dziecko'],

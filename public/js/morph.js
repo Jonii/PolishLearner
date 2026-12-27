@@ -354,8 +354,9 @@
     if (none && PL.keysOf(none, rest).length) return [{ t: form.slice(0, 2), r: 'pfx', g: PL.AFFIX['ni-'] }].concat(parts(rest, { key: ctx.key, eg: ctx.eg, lemma: none }));
     const nest = ctx.nest != null ? PL.NEST[ctx.nest] : null;
     let mem = nest && ctx.member != null ? nest.members[ctx.member] : null;
+    if (mem && mem.home) mem = mem.home;      // it only visits that nest
     if (!mem && ctx.lemma) mem = memberOf(ctx.lemma);
-    const home = nest || (mem && PL.NEST[mem.nest]) || null;
+    const home = (mem && PL.NEST[mem.nest]) || nest || null;
     let out = null;
 
     if (mem && PL.norm(bare(mem.w)) === PL.norm(form)) out = recase(segParts(mem.seg, home, mem), form);
@@ -558,7 +559,8 @@
 
   // A family word in its dictionary form.
   function wordParts(mem) {
-    return segParts(mem.seg, PL.NEST[mem.nest], mem);
+    const m = mem.home || mem;
+    return segParts(m.seg, PL.NEST[m.nest], m);
   }
 
   Object.assign(PL, { parts, wordParts, segParts, pronounGloss, gloss1, glossIn, stampOf, prefixAt, wordDistance: distance, PREFIX_FAMILY, PREFIX_SHAPES: PREFIXES });

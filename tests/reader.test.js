@@ -129,6 +129,17 @@ test('an adjective belongs to the noun it agrees with, and one that asks for a c
   ['Są pewne sprawy, o których nie mówimy.', 'sprawy=sprawa NOM'],
 ]));
 
+test('an adjective behind its noun stands in the case that the preposition gave it', () => same([
+  ['Tom uczy francuskiego w szkole średniej.', 'średniej=średni LOC'],
+  ['Mieszka w Ameryce Południowej.', 'Południowej=południowy LOC'],
+  ['Zginęli w wypadku samochodowym.', 'samochodowym=samochodowy LOC'],
+  ['Prace są w językach obcych.', 'obcych=obcy LOC'],
+  ['Pracuję w szkole mojej siostry.', 'mojej=mój GEN', 'siostry=siostra GEN'],
+  // of others, of the adults
+  ['Uczymy się na błędach innych.', 'innych=inny GEN'],
+  ['Wynik był znacznie powyżej średniej.', 'średniej=średnia GEN'],
+]));
+
 test('a participle keeps the object of its verb', () => same([
   ['Zobaczyłam kota goniącego mysz.', 'kota=kot ACC', 'mysz=mysz ACC'],
   ['Zdam zbliżający się egzamin.', 'zbliżający=zbliżać ACC', 'egzamin=egzamin ACC'],

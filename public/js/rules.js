@@ -135,7 +135,7 @@ const Rules = (() => {
     const stamp = UI.stampOfRule(r);
     const sentences = (PL.BY_RULE[r.id] || []).filter(it => (it.type === 'cloze' && (it.hand || !PL.NEST[it.nest])) || (it.type === 'respond' && it.pre)).slice(0, 4);
     const family = UI.examples(r.id, 8), phrases = PL.PHRASES.filter(p => p.rule === r.id);
-    const pattern = PL.PATTERNS[r.pattern] || PL.PATTERNS[g.pattern];
+    const pattern = PL.PATTERNS[r.pattern] || PL.PATTERNS[g.pattern], list = PL.SIDE_NESTS.find(n => n.members[0].rules[0] === r.id);
     return `
       ${stamp ? Stamps.svg(stamp, 'big') : ''}<p>${md(r.x)}</p>${UI.finnish(r)}
       ${sentences.length ? `<ul class="examples">${sentences.map(it => `<li><span class="pl" lang="pl">${UI.sentence(it, answerIn(it))}</span> <span class="soft">${esc(it.tr)}</span></li>`).join('')}</ul>` : ''}
@@ -143,7 +143,7 @@ const Rules = (() => {
       ${phrases.length ? UI.phrases(phrases) : ''}
       ${pattern ? `<details class="more"><summary>${md(pattern.t)}</summary><div class="narrow">${UI.pattern(pattern, null, r.id).replace(/^<h2>.*?<\/h2>/, '')}</div></details>` : ''}
       <p class="foot"><button class="btn" type="button" data-practise="rule|${esc(r.id)}">Practise this rule</button>
-        ${stamp ? `<a href="#table/${stamp}">All verbs with <span lang="pl">${PL.PREFIX_FAMILY[stamp][0]}-</span></a>` : ''}
+        ${stamp ? `<a href="#table/${stamp}">All verbs with <span lang="pl">${PL.PREFIX_FAMILY[stamp][0]}-</span></a>` : ''}${list ? `<a href="#table/${list.id}">All ${list.members.length} words</a>` : ''}
         <span class="soft">${s && s.n ? `Answered ${s.n} time${s.n > 1 ? 's' : ''}, ${s.ok} right` : `${r.count} exercises`}</span></p>
       ${Claude.ready() && Tutor.canGrow(r) ? `<div class="grown"><p><button class="quiet" type="button" data-more="${esc(r.id)}">New sentences from Claude</button></p></div>` : ''}`;
   }

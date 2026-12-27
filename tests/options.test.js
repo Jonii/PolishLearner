@@ -31,7 +31,8 @@ test('no wrong choice would have been accepted', () => {
 test('two words of a family that mean the same never stand against each other', () => {
   let looked = 0;
   const first = x => PL.norm(PL.brief(x.m));
-  all.filter(d => d.it.nest != null && d.it.type === 'cloze').forEach(({ it, opts }) => {
+  // where the Finnish word stands under the gap they may: it says which of the two is meant
+  all.filter(d => d.it.nest != null && d.it.type === 'cloze' && !PL.NEST[d.it.nest].only).forEach(({ it, opts }) => {
     const { members } = PL.NEST[it.nest], me = members[it.member];
     members.filter(x => x !== me && (x.m === me.m || (first(x) === first(me) && x.w !== me.from && me.w !== x.from))).forEach(x => {
       const L = PL.openWord(x.w), forms = ((L && L.forms) || {})[PL.cellOf(it)] || [];

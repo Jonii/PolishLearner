@@ -417,7 +417,7 @@ const Apart = (() => {
     }
     const mem = r.member || (PL.MEMBER[r.word] || PL.MEMBER[`${r.word} się`] || [])[0];
     const typed = r.typed ? `<p>Typed without its marks. In full: <span class="pl" lang="pl">${esc(r.typed)}</span>.</p>` : '';
-    return `${joint(res, x)}<p>${because(res, x)}<span class="soft">${label(r)}.</span></p>${typed}${mem && mem.way.length ? `<p>${UI.cap(UI.way(mem))}.</p>` : ''}
+    return `${joint(res, x)}<p>${because(res, x)}<span class="soft">${label(r)}.</span></p>${typed}${mem && mem.way.length ? `<p>${UI.cap(UI.way(mem))}.</p>` : ''}${UI.inFinnish(r.word, !!x.sie)}
       ${rules(res, x)}
       ${r.word && r.kind !== 'prep' && r.kind !== 'little' ? everything(r.word) : ''}`;
   }
@@ -528,10 +528,10 @@ const Apart = (() => {
     $('again').addEventListener('click', () => { Ask.forgetAnswer('word', w); unknownWord(el, w); });
   }
 
-  // The word's relative in Finnish, for those who want to know (data/finnish.js).
+  // How Finnish has the word, for those who want to know (data/finnish.js, data/alike.js).
   function cousin(w) {
-    const m = PL.SIDE_NESTS.filter(SRS.wanted).flatMap(n => n.members).find(x => x.w === w && x.fi);
-    return m ? `<section class="sense"><h2>In Finnish too</h2><p class="text">${md(`${m.like}. ${m.n || ''}`)}</p></section>` : '';
+    const all = UI.cousins(w);
+    return all.length ? `<section class="sense"><h2>In Finnish</h2>${all.map(({ m, text }) => `<p class="text">${md(`${UI.cap(text)}. ${m.n || ''}`)} <a class="soft" href="#table/${m.nest}">More like it</a></p>`).join('')}</section>` : '';
   }
 
   const plainText = s => s.replace(/\*/g, '');
@@ -581,7 +581,7 @@ const Apart = (() => {
     const row = PL.wordRow(w);
     el.innerHTML = `<p class="up-link"><a href="#apart">Take apart</a></p>${row ? `<h1 class="big-word">${UI.apart(PL.wordParts(row))}</h1>` : `<h1 lang="pl">${esc(w)}</h1>`}
       ${cases(w)}
-      ${PL.LITTLE[w] ? `<p class="lead">${esc(PL.LITTLE[w])}</p>` : ''}<p class="soft">${/a woman is/.test(PL.LITTLE[w]) ? '' : 'It never changes its form.'}${row && row.from ? ` ${from(row.from)}.` : ''}</p>${row ? way(null, row, null) : ''}${built(w)}`;
+      ${PL.LITTLE[w] ? `<p class="lead">${esc(PL.LITTLE[w])}</p>` : ''}<p class="soft">${/a woman is/.test(PL.LITTLE[w]) ? '' : 'It never changes its form.'}${row && row.from ? ` ${from(row.from)}.` : ''}</p>${row ? way(null, row, null) : ''}${cousin(w)}${built(w)}`;
   }
 
   // What kind of word it is, in a few plain facts.

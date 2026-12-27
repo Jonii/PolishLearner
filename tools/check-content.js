@@ -41,6 +41,10 @@ PL.NESTS.forEach(nest => nest.members.forEach(m => {
   if (L && L.forms && L.forms['m.NOM']) warn(`nest ${nest.id}: ${m.w} is an adjective (add pos: 'adj')`);
 }));
 
+// tasa|paino and równowaga: if the Polish word is not cut, nothing shows what the two have in common.
+PL.SIDE_NESTS.forEach(nest => nest.members.filter(m => (m.made || (m.bits || []).length > 1) && !m.seg.includes('|') && !m.n)
+  .forEach(m => warn(`nest ${nest.id}: ${m.w} is not cut into pieces, so it needs a note that says what it shares with ${m.fi}`)));
+
 const TENSE_OF_RULE = r => r.kind && /^(pres|past|fut|imp|cond|inf)$/.test(r.kind) ? r.kind : null;
 
 PL.ITEMS.forEach(it => {

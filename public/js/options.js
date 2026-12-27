@@ -84,7 +84,8 @@
       const nest = PL.NEST[it.nest];
       const me = nest.members[it.member];
       const alike = x => x.pos === me.pos && x.w !== it.cue && cap(x.w) === cap(me.w) && !bound(x);
-      wrong = pickDistinct(nest.members.filter(x => x.i !== it.member && alike(x)).map(x => x.w), n, answers.concat([it.cue]));
+      wrong = nest.build ? pickDistinct(lookalikes(nest, me, n, 'w'), n, answers)
+        : pickDistinct(nest.members.filter(x => x.i !== it.member && alike(x)).map(x => x.w), n, answers.concat([it.cue]));
       if (wrong.length < n) {
         // words built by the same rule in other families, then any word of the same kind
         const same = [], any = [];
@@ -126,14 +127,15 @@
   // The siblings of a family word in the form the sentence asks for: położyłeś → włożyłeś,
   // przedmieściach → przedszkolach. Names only among names.
   const proper = w => /^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(w);
-  function siblingForms(it, me, nest) {
+  function siblingForms(it, me, nest, which = () => true) {
     // zapiera, on the card of zaprzeć: next to it opiera and wspiera, not oprze and wesprze
     const partner = PL.partnerIn(it), word = x => (partner ? x.ipf || x.w : x.w);
-    const L = PL.openWord(word(me)), key = PL.cellOf(it);
+    const L = PL.openWord(word(me)), key = PL.cellOf(it), others = nest.members.filter(x => x.i !== it.member && proper(x.w) === proper(me.w) && which(x));
+    if (!L && me.fi) return others.filter(x => !PL.openWord(x.w)).map(x => x.w);      // też: zbyt, czy, albo
     if (!L || !key) return [];
-    return nest.members.filter(x => x.i !== it.member && proper(x.w) === proper(me.w)).flatMap(x => {
-      const X = PL.openWord(word(x));
-      return X && X.pos === L.pos && X.forms && !bound(x) ? (X.forms[key] || []).slice(0, 1) : [];
+    return others.flatMap(x => {
+      const X = PL.openWord(word(x)), sie = me.fi && / się$/.test(x.w);      // the się is part of the answer there, and it stands where it stands in the answer
+      return X && X.pos === L.pos && X.forms && !bound(x) ? (X.forms[key] || []).slice(0, 1).map(f => (!sie ? f : /^się /i.test(it.a) ? `się ${f}` : `${f} się`)) : [];
     });
   }
 
@@ -203,6 +205,16 @@
     }
     const two = ofTwo(it, answers);
     if (two.length === n) return two;
+    // znać, wiedzieć, umieć: English has one word for them, and the Finnish one says which it is
+    const group = it.nest != null && PL.NEST[it.nest].members[it.member].set;
+    if (group) {
+      const nest = PL.NEST[it.nest], me = nest.members[it.member], sie = w => /(^| )się( |$)/i.test(w);
+      let out = pickDistinct(siblingForms(it, me, nest, x => x.set === group), n, answers);
+      const add = (count, which) => { out = out.concat(pickDistinct(siblingForms(it, me, nest, which), count, answers.concat(out))); };
+      if (sie(it.a) && !out.some(sie)) { out = out.slice(0, n - 1); add(1, x => sie(x.w)); }      // zatrzymał się is not to be the only one with się
+      add(n - out.length);
+      return out;
+    }
     const L = PL.LEX[it.lemma] || (it.nest == null ? PL.lexOf(it.lemma) : null);
     // Zgadnij, odgadnij: two words of a family that mean the same are not right and wrong. Nor are poparcie and wsparcie,
     // both “support” first of all. A word and the one it is made from may stand together: mierzyć, zmierzyć.
@@ -312,13 +324,20 @@
     return out;
   }
 
-  // Which Finnish word goes with chleb? Not three at random, but those that sound most like leipä.
-  function kinDistractors(it, n) {
-    const members = PL.NEST[it.nest].members, { fi } = members[it.member];
-    const unlike = x => PL.wordDistance(x, fi) + (x[0].toLowerCase() === fi[0].toLowerCase() ? 0 : 2);
-    const near = members.map(m => m.fi).filter(x => x !== fi).sort((x, y) => unlike(x) - unlike(y)).slice(0, 2 * n);
-    return shuffle(near).slice(0, n).map(x => `_${x}_`);
+  // Which Finnish word goes with chleb? Not three at random, but those that sound most like leipä. First come the words of
+  // its own group, if it has one (znać: wiedzieć, umieć), and one or two that share a part (tasa|paino: tasa|arvo, yli|paino).
+  // Never a word that would do as well: one that means the same, or that Finnish has from the same word.
+  function lookalikes(nest, me, n, what) {
+    const same = (a, b) => a === b || (a && b && a.slice(0, Math.ceil(0.75 * Math.min(a.length, b.length))) === b.slice(0, Math.ceil(0.75 * Math.min(a.length, b.length))));
+    const group = nest.members.filter(x => x !== me && me.set && x.set === me.set);
+    const rest = nest.members.filter(x => x !== me && !group.includes(x) && !same(x.fi, me.fi) && !(me.made && x.made === me.made) && !overlaps(me.m, x.m));
+    const kind = rest.filter(x => x.pos === me.pos), pool = kind.length > n ? kind : rest;
+    const unlike = x => PL.wordDistance(x[what], me[what]) + (x[what][0].toLowerCase() === me[what][0].toLowerCase() ? 0 : 2);
+    const near = pool.map(x => [unlike(x), x]).sort((a, b) => a[0] - b[0]).slice(0, 2 * n).map(([, x]) => x);
+    const share = pool.filter(x => me.bits && me.bits.length > 1 && x.bits.some(b => me.bits.includes(b)));
+    return [...new Set([...shuffle(group.slice()), ...shuffle(share).slice(0, n - 1), ...shuffle(near)].map(x => x[what]))].slice(0, n);
   }
+  const kinDistractors = (it, n) => lookalikes(PL.NEST[it.nest], PL.NEST[it.nest].members[it.member], n, 'fi').map(x => `_${x}_`);
 
   Object.assign(PL, { optionsFor, otherPrefix, shuffle });
 })();

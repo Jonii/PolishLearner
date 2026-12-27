@@ -827,6 +827,8 @@
 
   const genderOf = n => (PL.LEX[n.word] || {}).g || 'n';      // a noun of action has none of its own
   const slotFor = n => { const [num] = (n.slot || n.key).split('.'), g = genderOf(n); return num === 'sg' ? SLOT[g] : !n.things && PL.LEX[n.word] && PL.menOf(PL.LEX[n.word]) ? 'v' : 'p'; };
+  // na błędach innych, w oczach dorosłych: of other people, of the adults
+  const AS_PEOPLE = /^(inny|wszyscy|dorosły|mądry|chory|zmarły|umarły|starszy|biedny|bogaty|niewidomy|głuchy|niewinny|głodny|bezdomny)$/;
   function agree(words) {
     const isAdj = r => r.pos === 'adj' && !!(r.slot || r.key), isNoun = r => r.pos === 'noun';
     // na łasce srogiej burzy: an adjective with a noun after it belongs there
@@ -861,11 +863,14 @@
         A.readings.filter(isAdj).forEach(a => N.readings.filter(isNoun).forEach(n => {
           const [slot, c] = (a.slot || a.key).split('.'), s = a.score + n.score;
           if (slot === 'm' && c === 'ACC' && /ego$/.test(PL.norm(A.t)) !== /^m[12]$/.test(genderOf(n))) return;      // mojego brata, but mój dom
+          if (slot === 'p' && c === 'LOC' && at > i && AS_PEOPLE.test(a.word || '')) return;
           if (c === caseIn(n) && slot === slotFor(n) && (!best || s > best.s)) best = { a, n, s };
         }));
         if (!best) return;
         A.with = N;
-        best.a.score += 5;
+        // w szkole średniej: it has no preposition of its own, but that of its noun, so it is neither “of” nor what the verb asks for
+        if (caseIn(best.a) === 'LOC' && !A.had.gov && N.had.gov) best.a.score = Math.max(best.a.score + 9, A.readings[0].score + 1);
+        else best.a.score += 5;
         best.n.score += 5;
         best.a.paired = true;
         rank(A);

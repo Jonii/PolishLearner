@@ -282,7 +282,7 @@ const UI = (() => {
   };
 
   // Words with their meanings; `now` marks the one the card is about.
-  const words = (members, now) => `<table class="words"><tbody>${members.map(m => `<tr${m === now ? ' class="here"' : ''}><th scope="row">${link(m.w, member(m))}</th><td>${m.fi ? `${md(`_${m.fi}_`)}, ` : ''}${esc(PL.brief(m.m))}</td></tr>`).join('')}</tbody></table>`;
+  const words = (members, now) => `<table class="words"><tbody>${members.map(m => `<tr${m === now ? ' class="here"' : ''}><th scope="row">${link(m.w, member(m))}</th><td>${m.fi ? `${md(`_${m.pieces || m.fi}_`)}, ` : ''}${esc(PL.brief(m.m))}</td></tr>`).join('')}</tbody></table>`;
 
   const phrases = (list, now) => `<table class="words phrases"><tbody>${list.map(p => `<tr${p === now ? ' class="here"' : ''}><th scope="row" lang="pl">${esc(p.pl)}</th><td>${esc(p.en)}${p.lit ? `<small>literally: ${esc(p.lit)}</small>` : ''}${p.fi && SRS.state.prefs.finnish ? `<small>in Finnish: ${md(p.fi)}</small>` : ''}</td></tr>`).join('')}</tbody></table>`;
 
@@ -294,6 +294,19 @@ const UI = (() => {
     const rows = f.rows ? table('suomi', f.head.map(esc), f.rows.map(r => `<tr>${r.map(c => `<td>${md(c.replace('_ *', '_\n*'))}</td>`).join('')}</tr>`)) : '';     // the Polish on a line of its own
     return `<div class="fi"><p>${md(f.x)}</p>${rows}</div>`;
   }
+
+  // What Finnish has for a word, and how far the two agree (data/finnish.js, data/alike.js): _tasa·paino_, from the same
+  // parts. A verb and its partner share one Finnish word. `sie`: only what holds with się, or without it; left out: both, and
+  // which is which (zatrzymać is _pidättää_, zatrzymać się _pysähtyä_). Nothing for those who have switched it off.
+  const inOneWord = m => (m.made ? `_${m.fi}_, from _${m.made}_` : PL.NEST[m.nest].build ? `_${m.pieces}_` : m.like.replace('Finnish ', ''));
+  const cousin = m => inOneWord(m) + (PL.NEST[m.nest].build ? ', from the same parts' : m.pieces ? '' : ', the same word');
+  function cousins(w, sie) {
+    if (!w || !SRS.state.prefs.finnish) return [];
+    const bare = v => v.replace(/ się$/, ''), has = m => / się$/.test(m.w), L = PL.LEX[bare(w)] || PL.LEX[w] || {};
+    const all = [w, L.ipfOf, L.pair].filter(Boolean).map(v => PL.KIN[bare(v)]).find(Boolean) || [];
+    return all.filter(m => sie === undefined || has(m) === sie).map(m => ({ m, text: `${sie === undefined && has(m) !== / się$/.test(w) ? `${has(m) ? 'with' : 'without'} *się*: ` : ''}${cousin(m)}` }));
+  }
+  const inFinnish = (w, sie, which = () => true) => { const all = cousins(w, sie).filter(x => which(x.m)); return all.length ? `<p class="fi">In Finnish ${md(all.map(x => x.text).join('; '))}.</p>` : ''; };
 
   // What each prefix does, with its stamp.
   const stampOfRule = r => (/^PFX:/.test(r.id) ? r.id.slice(4) : null);
@@ -316,7 +329,7 @@ const UI = (() => {
   function examples(ruleId, n, own) {
     const kin = m => own && m.nest === own.nest && (PL.NEST[m.nest].kind !== 'pattern' || [m.w, m.from].some(w => w && (w === own.w || w === own.from)));
     const byNest = {};
-    PL.NESTS.forEach(ns => ns.members.forEach(m => { if (m.rules[0] === ruleId && !kin(m)) (byNest[ns.id] = byNest[ns.id] || []).push(m); }));
+    PL.NESTS.concat(PL.SIDE_NESTS).forEach(ns => ns.members.forEach(m => { if (m.rules[0] === ruleId && !kin(m)) (byNest[ns.id] = byNest[ns.id] || []).push(m); }));
     const lists = PL.shuffle(Object.values(byNest)).map(l => PL.shuffle(l));
     const out = [];
     for (let i = 0; out.length < n && lists.some(l => l[i]); i++) lists.forEach(l => { if (l[i] && out.length < n) out.push(l[i]); });
@@ -336,7 +349,7 @@ const UI = (() => {
 
   return {
     cap, nl, word, apart, comeApart, member, lemmaWord, cite, link, wordHref, sentence, read, level, LEVELS,
-    paradigm, compact, around, pattern, finnish, way, drift, drifted, words, phrases, prefixes, affixes, examples, stampOfRule, ruleSense, toast,
+    paradigm, compact, around, pattern, finnish, cousins, inFinnish, inOneWord, way, drift, drifted, words, phrases, prefixes, affixes, examples, stampOfRule, ruleSense, toast,
   };
 })();
 
