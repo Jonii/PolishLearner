@@ -423,3 +423,46 @@ test('an adjective on its own cannot be what several do: debts, not “long”',
   ['Jego długi wynoszą tysiąc złotych.', 'długi=dług NOM', 'złotych=złoty GEN'], ['Długi stół stoi w kuchni.', 'Długi=długi NOM'], ['Języki takie jak francuski, włoski i hiszpański pochodzą od łaciny.', 'włoski=włoski NOM'],
   ['Mam tysiąc pytań.', 'pytań=pytanie GEN'],
 ]));
+
+test('może is “maybe”, unless an infinitive of its own hangs on it', () => same([
+  ['Może kawy?', 'Może=może little', 'kawy=kawa GEN'],
+  ['A może jutro?', 'może=może little'],
+  ['Może lepiej zadzwoń do niego.', 'Może=może little'],
+  ['Może warto spróbować?', 'Może=może little'],
+  ['Chcesz może iść z nami?', 'może=może little'],
+  ['Czy może mi pani pokazać tę drugą świecę?', 'może=móc pres.3sg'],
+  ['W zupie nie może zabraknąć soli.', 'może=móc pres.3sg'],
+  ['Tata też może.', 'może=móc pres.3sg'],
+  ['Robi, co może.', 'może=móc pres.3sg'],
+  ['To wina Tomka.', 'wina=wina NOM'],
+]));
+
+test('what several do: a word on its own is of several too, and a thing in the singular is what they do it to', () => same([
+  ['Niektóre są czerwone, inne żółte.', 'Niektóre=niektóry NOM', 'czerwone=czerwony NOM'], ['Ten sklep otwierają jutro.', 'sklep=sklep ACC'], ['Staw otaczały drzewa.', 'Staw=staw ACC', 'drzewa=drzewo NOM'],
+  ['Tę górę przez cały rok pokrywa śnieg.', 'śnieg=śnieg NOM'], ['Samochód zatrzymało dziecko.', 'dziecko=dziecko NOM'], ['Dom kupili Niemcy.', 'Niemcy=Niemiec NOM'], ['Jaką głębokość ma jezioro?', 'jezioro=jezioro NOM'],
+  ['Cały czas się kłócą.', 'czas=czas ACC'], ['Jak oni to zrobili?', 'to=ten ACC'], ['Zamknięte są drogi.', 'drogi=droga NOM'],
+  ['Czy państwo piszą listy?', 'państwo=państwo NOM', 'listy=list ACC'], ['Wbił gwóźdź i powiesił obraz.', 'obraz=obraz ACC'], ['Wiatr i deszcz zniszczyły dach.', 'deszcz=deszcz NOM', 'dach=dach ACC'],
+]));
+
+test('uczniowie piszący egzamin: the exam is what they write', () => {
+  same([
+    ['Uczniowie piszący list siedzą w klasie.', 'list=list ACC'], ['Dziecko jedzące czerwone jabłko śpiewa.', 'czerwone=czerwony ACC', 'jabłko=jabłko ACC'], ['Śpiący pies szczeka.', 'pies=pies NOM'],
+  ]);
+  const slot = (text, form) => { const x = read(text).find(y => y.t === form); return x.readings[0].slot || x.readings[0].key; };
+  assert.equal(slot('Uczniowie piszący list siedzą w klasie.', 'piszący'), 'v.NOM');
+  assert.equal(slot('Zwiedzający mogą robić zdjęcia.', 'Zwiedzający'), 'v.NOM');
+  assert.equal(slot('Kupujący płaci za przesyłkę.', 'Kupujący'), 'm.NOM');
+  assert.equal(slot('Ważne są tylko wyniki.', 'Ważne'), 'p.NOM');
+});
+
+test('numbers in -u, ci and miejscami', () => same([
+  ['Zmarł w wieku osiemdziesięciu lat.', 'osiemdziesięciu=osiemdziesiąt GEN'], ['Spotkałem dwudziestu studentów.', 'dwudziestu=dwadzieścia ACC'], ['Wielu myśli, że to prawda.', 'Wielu=wiele NOM', 'myśli=myśleć pres.3sg'],
+  ['Przelałem ci pieniądze.', 'ci=ty DAT'], ['Ci panowie są mili.', 'Ci=ten NOM'],
+  ['Nad Polską przeszły gwałtowne burze.', 'burze=burza NOM'], ['Dzieci przeszły ulicę.', 'ulicę=ulica ACC'],
+  ['Miejscami pada.', 'Miejscami=miejscami little'], ['Zamieńmy się miejscami.', 'miejscami=miejsce INS'],
+]));
+
+test('zdecydowanie: by far, and with an owner the noun', () => same([
+  ['To zdecydowanie zły pomysł.', 'zdecydowanie=zdecydowanie little'],
+  ['Podziwiam jego zdecydowanie.', 'zdecydowanie=zdecydować ACC'],
+]));

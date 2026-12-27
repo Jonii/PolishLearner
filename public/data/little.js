@@ -118,6 +118,12 @@ PL.little({
   hehe: 'ha ha', haha: 'ha ha', cha: 'ha', oj: 'oh; ouch', ej: 'hey', oh: 'oh', ach: 'oh, ah',
   aj: 'ouch; oh no', au: 'ouch', ha: 'ha', hm: 'hm', ba: 'indeed, what is more', hurra: 'hooray', łał: 'wow', phi: 'pooh', tfu: 'ugh (the sound of spitting)',
   puk: 'knock (puk, puk: knock, knock)', bum: 'bang, boom', hop: 'hop, up you go', pozdro: 'greetings (from, to); cheers, bye (slang, for pozdrowienia)',
+  // the way people type to each other
+  sorki: 'sorry (informal)', siemka: 'hi (slang)', hejka: 'hi (informal)', elo: 'hi, yo (slang)', narka: 'see you (slang)', plis: 'please (slang, from English)', thx: 'thanks (in messages)',
+  nwm: 'I don’t know (nie wiem, in messages)', wgl: 'at all; actually, altogether (w ogóle, in messages)', wsm: 'all in all, actually (w sumie, in messages)', zw: 'be right back (zaraz wracam, in messages)', jj: 'I’m back (już jestem, in messages)',
+  kc: 'I love you (kocham cię, in messages)', nmzc: 'you’re welcome (nie ma za co, in messages)', dzk: 'thanks (dzięki, in messages)', spox: 'no worries (spoko, in messages)', pzdr: 'best wishes (pozdrawiam, at the end of a message)',
+  bd: 'will be (będę, będzie, in messages)', cb: 'you (ciebie, in messages)', tb: 'you (tobie, ciebie, in messages)', czm: 'why (czemu, in messages)', pw: 'private message (prywatna wiadomość)',
+  miejscami: 'in places',
   // whose: before a noun; otherwise these are the pronouns her, him, them
   jej: 'her', jego: 'his', ich: 'their',
   // the verb's little companion

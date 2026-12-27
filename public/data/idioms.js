@@ -465,6 +465,8 @@ PL.sayings({
 
   // because of, instead of
   'z powodu': 'because of',
+  'z okazji': { 'with skorzystać|korzystać|rezygnować|zrezygnować|cieszyć|ucieszyć': '', GEN: 'on the occasion of, for (a birthday, a holiday)' },
+  'ale jaja': 'what a laugh, you couldn’t make it up (slang)',
   'z tego powodu': 'for that reason',
   'ze względu na': 'because of, in view of',
   'bez względu na': 'regardless of',

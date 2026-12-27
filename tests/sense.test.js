@@ -321,3 +321,17 @@ test('it comes to so much; it did not turn out; what am I supposed to do', () =>
   ['Nie wiem, co mam robić.', 'mam', 'be supposed to'], ['Gdzie mam usiąść?', 'mam', 'be supposed to'], ['Nie mam co robić.', 'mam', 'have'], ['Mam gdzie spać.', 'Mam', 'have'],
   ['Masz coś do picia?', 'do', 'for'], ['Dostałem mandat za złe parkowanie.', 'za', 'for'], ['Jak dostać się na lotnisko?', 'na', 'to'],
 ]));
+
+test('jeszcze: some more of it, another one; and otherwise still', () => same([
+  ['Jeszcze herbaty?', 'Jeszcze', 'some more'], ['Może jeszcze kawałek ciasta?', 'jeszcze', 'another'], ['To jeszcze dziecko.', 'jeszcze', 'still'], ['Nie ma jeszcze chleba.', 'jeszcze', 'still'],
+  ['Może kawy?', 'Może', 'maybe'], ['Może mi pan pomóc?', 'Może', 'can'],
+]));
+
+test('to come to blows, to sack, to owe, to say thanks', () => same([
+  ['Do wypadku doszło we wtorek.', 'doszło', 'come to'], ['Doszliśmy do dworca.', 'Doszliśmy', 'get to'],
+  ['Firma zwolni stu pracowników.', 'zwolni', 'sack'], ['Szef mnie zwolnił.', 'zwolnił', 'sack'], ['Kierowca zwolnił przed szkołą.', 'zwolnił', 'slow down'], ['Zwolnij miejsce.', 'Zwolnij', 'free'],
+  ['Ile ci wiszę za bilety?', 'wiszę', 'owe'], ['Obraz wisi na ścianie.', 'wisi', 'hang'],
+  ['Dzięki za pomoc!', 'Dzięki', 'thanks'], ['Dzięki tobie wygrałem.', 'Dzięki', 'thanks to'],
+  ['Wszystko ok?', 'ok', 'OK'], ['To kosztuje ok. 20 złotych.', 'ok', 'about'], ['Dobra, idę.', 'Dobra', 'OK'], ['Dobra zupa!', 'Dobra', 'good'],
+  ['Od poniedziałku będę pracować w banku.', 'Od', 'from'], ['Od poniedziałku pracuję w banku.', 'Od', 'since'],
+]));

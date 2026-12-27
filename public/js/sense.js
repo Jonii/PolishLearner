@@ -95,6 +95,7 @@
       c.r.whole = true;
       return 'one is allowed';
     },
+    ok: c => (digit(c.words[c.i + 1]) || (c.next && counts(best(c.next))) ? 'about (około)' : 'OK'),
     trzeba: c => (!c.clause.some(isInf) && c.clause.some(y => y !== c.x && inCase(y, 'GEN') && !y.had.gov) ? 'one needs, is needed' : ''),      // Reszty nie trzeba
     tak: c => (c.next ? 'so' : c.prev && !is(c.prev, /^(że|chyba|pewnie|raczej|może|i|albo|czy)$/) ? 'like this' : 'yes'),
     nie: c => (!c.prev && !c.next ? 'no' : ''),
@@ -146,6 +147,7 @@
       if (is(c.prev, /^nie$/) || is(c.next, /^nie$/)) return 'yet';
       if (more(c.next)) return 'even';
       if (!c.next && c.prev && /^imp/.test(best(c.prev).key || '')) return 'some more';      // Popatrz jeszcze.
+      if (c.next && best(c.next).pos === 'noun' && !isTime(best(c.next)) && !verbIn(c.clause) && (inCase(c.next, 'GEN') || is(c.prev, /^może$/))) return inCase(c.next, 'GEN') ? 'some more' : 'another';      // Jeszcze herbaty? Może jeszcze kawałek?
       if ([c.prev, c.next].some(y => is(y, /^(kto|co|kogo|komu|gdzie|kiedy)$|^(kto|kogo|komu|kim|co|czego|czym|gdzie|jaki|jakie|jakaś|jakiś)(ś|kolwiek)?$/))) return 'else';
       return is(c.next, /^(raz|jeden|jedna|jedno|jedną|jednego|jednej|dwa|dwie|trzy|trochę|chwilę|chwilkę|kilka|parę|minutę)$/) || (c.words[c.i + 1] || {}).digits ? 'more' : 'still';
     },
@@ -235,6 +237,20 @@
     return next && is(next, /^(młody|domu|młoda)$/) ? '' : YOU[w];
   }
 
+  // What there can be, without anybody having done it: do wypadku doszło, jak do tego doszło
+  const COMES_TO = /^(wypadek|kolizja|zderzenie|pożar|wybuch|eksplozja|awaria|katastrofa|tragedia|zdarzenie|bójka|kłótnia|sprzeczka|starcie|zamieszki|porozumienie|ugoda|zgoda|spotkanie|rozmowa|wojna|konflikt|incydent|zabójstwo|morderstwo|kradzież|napad|włamanie|sytuacja|ślub|małżeństwo|rozwód|transakcja|zakażenie|infekcja|strzelanina|pomyłka|utrata|zmiana|wymiana|zerwanie|przerwanie|uszkodzenie|przestępstwo|tego|to|co|ten)$/;
+  function comesAbout(c) {
+    if (c.x.sie || !/3sg(\.n)?$|^inf$/.test(best(c.x).key || '') || c.clause.some(y => y !== c.x && !y.had.gov && nominal(best(y)) && !isAdj(y) && inCase(y, 'NOM'))) return '';
+    return c.clause.some(y => y.had.gov && y.had.gov.word === 'do' && COMES_TO.test(lemma(y))) ? 'come to (do: a crash, an agreement), happen' : '';
+  }
+  // Firma zwolniła stu pracowników: sacked them; zwolnić z opłaty, pokój: from a fee, a room. And with nobody to let go it is to slow down
+  function letsGo(c) {
+    if (c.x.sie || (c.x.with && /^(tempo|film|ruch|tętno|oddech)$/.test(lemma(c.x.with)))) return '';      // w zwolnionym tempie
+    const whom = c.clause.some(y => y !== c.x && !y.had.gov && /ACC|GEN/.test(caseOf(best(y)) || '') && (somebody(y) || /^(załoga|personel|ekipa|kadra|zespół|osoba|dyrekcja|część|połowa)$/.test(lemma(y)))), hers = /^pp/.test(best(c.x).key || '');
+    if (c.clause.some(y => y.had.gov && /^ze?$/.test(y.had.gov.word || '') && /^(opłata|podatek|obowiązek|areszt|więzienie|lekcja|egzamin|szpital|wf|służba|tajemnica|cło|czynsz)$/.test(lemma(y)))) return 'release, let off, exempt (from: z)';
+    return whom || hers || c.clause.some(y => y.had.gov && /^ze?$/.test(y.had.gov.word || '') && JOBS.test(lemma(y))) ? 'sack, dismiss' : c.clause.some(y => y !== c.x && !y.had.gov && best(y).pos === 'noun' && inCase(y, 'ACC') && !isTime(best(y)) && !/^(tempo|krok|bieg|trochę|nieco|odrobina)$/.test(lemma(y))) ? 'free, vacate, let go of' : '';
+  }
+
   const SUMS = /^(czynsz|cena|koszt|kwota|suma|opłata|dług|kara|grzywna|zysk|strata|podatek|dochód|pensja|płaca|zarobek|wynagrodzenie|rachunek|temperatura|odległość|długość|szerokość|wysokość|głębokość|powierzchnia|waga|masa|prędkość|liczba|ilość|średnia|różnica|wiek|pojemność|napięcie|wartość|populacja|ludność|inflacja|procent|wynik|frekwencja|bezrobocie|zapas|zadłużenie|budżet|rata)$/;
   const isSum = y => y.digits || counts(best(y)) || /^(tysiąc|milion|miliard|zero|połowa|tyle|ile|kilka|kilkaset|kilkanaście)$/.test(lemma(y)) || /^(tyle|ile)$/.test(t(y));
   const amounts = c => (c.clause.some(isSum) && (c.clause.some(y => SUMS.test(lemma(y)) && inCase(y, 'NOM')) || c.after.some(y => (isSum(y) && c.clause.some(z => MONEY.test(lemma(z)) || /^(stopień|procent|metr|kilometr|centymetr|litr|kilogram|gram|tona|hektar)$/.test(lemma(z)))))) ? 'come to, amount to' : '');
@@ -309,6 +325,12 @@
       const key = best(c.x).key || '';
       return c.x.sie || is(c.prev, /^nie$/) || has(c.clause, /^(codziennie|zawsze|często|częściej|nigdy|regularnie|do szkoły)$/) ? '' : /^imp\.2/.test(key) ? 'come (on), come (here)' : key === 'imp.1pl' ? 'let’s go' : '';
     },
+    // Doszło do wypadku. But: doszło do nas, że …
+    dojść: comesAbout, dochodzić: comesAbout,
+    zwolnić: letsGo, zwalniać: letsGo,
+    // Ile ci wiszę za bilety? Wisi mi stówę
+    wisieć: c => (c.clause.some(y => y !== c.x && !y.had.gov && inCase(y, 'DAT')) && c.clause.some(y => y !== c.x && (y.digits || counts(best(y)) || /^(ile|pieniądze|kasa|stówa|dycha|piwo|obiad|przysługa|złoty)$/.test(lemma(y)))) ? 'owe (informal)' : ''),
+    dobry: c => (t(c.x) === 'dobra' && !c.next && ((!c.prev && c.words[c.i + 1]) || is(c.prev, /^(no|a|ok)$/)) ? 'OK, all right (informal)' : ''),      // Dobra, to pa!
     // Czynsz wynosi dwa tysiące złotych. But: wynosi dwa krzesła do ogrodu
     wynosić: amounts, wynieść: amounts,
     // Ciasto mi nie wyszło. Zdjęcia wyszły świetnie
