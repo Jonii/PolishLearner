@@ -329,8 +329,9 @@
   // Never a word that would do as well: one that means the same, or that Finnish has from the same word.
   function lookalikes(nest, me, n, what) {
     const same = (a, b) => a === b || (a && b && a.slice(0, Math.ceil(0.75 * Math.min(a.length, b.length))) === b.slice(0, Math.ceil(0.75 * Math.min(a.length, b.length))));
-    const group = nest.members.filter(x => x !== me && me.set && x.set === me.set);
-    const rest = nest.members.filter(x => x !== me && !group.includes(x) && !same(x.fi, me.fi) && !(me.made && x.made === me.made) && !overlaps(me.m, x.m));
+    const fits = x => !!me.not && me.not.split(' ').includes(x[what]);      // znać: a Finn says osata too, of a language
+    const group = nest.members.filter(x => x !== me && me.set && x.set === me.set && !fits(x));
+    const rest = nest.members.filter(x => x !== me && !group.includes(x) && !fits(x) && !same(x.fi, me.fi) && !(me.made && x.made === me.made) && !overlaps(me.m, x.m));
     const kind = rest.filter(x => x.pos === me.pos), pool = kind.length > n ? kind : rest;
     const unlike = x => PL.wordDistance(x[what], me[what]) + (x[what][0].toLowerCase() === me[what][0].toLowerCase() ? 0 : 2);
     const near = pool.map(x => [unlike(x), x]).sort((a, b) => a[0] - b[0]).slice(0, 2 * n).map(([, x]) => x);

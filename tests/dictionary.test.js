@@ -37,12 +37,22 @@ test('two adjectives in one: each says what it means beside another', () => {
 
 test('dictionary words are cut where they were put together', () => {
   assert.equal(cutOf('unieważnić'), 'u|nie|waż|n|i|ć');
-  assert.equal(sensesOf('unieważnić'), 'make + not + weigh + (adjective) + make');
+  assert.equal(sensesOf('unieważnić'), 'make + not + weigh + of … + make');
   assert.equal(cutOf('rekonstrukcja'), 'rekonstruk|cj|a');
   assert.equal(cutOf('szczególnie'), 'szczegól|n|ie');
   // not a small sailor, not a place
   assert.ok(!PL.wordRow('marynarka').rules.includes('DIM:fn'));
   assert.ok(!PL.wordRow('kłótnia').rules.includes('SFX:place'));
+});
+
+// The rule of a word speaks for its last piece, but the rule of schudnąć is about its s-.
+test('behind a prefix a word ends as it did before', () => {
+  const says = w => PL.wordParts(PL.wordRow(w)).filter(p => p.g).map(p => `${p.t} ${p.g}`).join(', ');
+  assert.equal(says('schudnąć'), 's done, chud thin, ną become, ć to');
+  assert.equal(says('wysuszyć'), 'wy done, susz dry, y make, ć to');
+  assert.equal(says('nieżonaty'), 'nie not, żon wife, at having …');
+  assert.equal(says('niezadowolony'), 'nie not, zadowol satisfy, on …-ed');
+  assert.equal(says('zblednąć'), 'z done, bled pale, ną become, ć to');
 });
 
 test('every word of the dictionary that changes has a table', () => {

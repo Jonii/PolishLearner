@@ -40,7 +40,7 @@ test('znać: the wrong answers are the words that English does not keep apart fr
   cards.forEach(it => {
     const { members } = PL.NEST.guide, me = members[it.member], opts = PL.optionsFor(it), name = `${it.pre || ''}{${it.a}}${it.post || ''} ${opts.join(' / ')}`;
     assert.equal(opts.length, 4, name);
-    const others = members.filter(m => m !== me && me.set && m.set === me.set);
+    const others = members.filter(m => m !== me && me.set && m.set === me.set && !(me.not || '').split(' ').includes(m.fi));
     if (it.type === 'decode') {
       others.slice(0, 3).forEach(m => assert.ok(others.length > 3 || opts.includes(`_${m.fi}_`), `${name}: without ${m.fi}`));
       assert.equal(opts.filter(o => o === it.a).length, 1, name);
@@ -50,6 +50,16 @@ test('znać: the wrong answers are the words that English does not keep apart fr
   assert.deepEqual([...PL.optionsFor(card('znam'))].sort(), ['mogę', 'umiem', 'wiem', 'znam']);
   assert.ok([...PL.optionsFor(card('zbyt'))].includes('też'), 'small words have choices as well');
   assert.ok([...PL.optionsFor(card('Kto'))].includes('Który'));
+});
+
+// A Finn can osata a language as well, and stracić czas is hukata aikaa.
+test('a Finnish word that fits too is no wrong answer', () => {
+  const kinOf = it => PL.NEST[it.nest].members[it.member], cards = PL.ITEMS.filter(it => it.fmt === 'choice' || it.type === 'build').filter(it => it.nest != null && kinOf(it).not);
+  assert.ok(cards.some(it => kinOf(it).w === 'znać') && cards.length > 10);
+  cards.forEach(it => {
+    const never = kinOf(it).not.split(' ');
+    for (let i = 0; i < 12; i++) PL.optionsFor(it).forEach(o => assert.ok(!never.includes(o.replace(/_/g, '')), `${kinOf(it).w}: ${o}`));
+  });
 });
 
 // się is part of the answer there, so it must not stand in one choice alone, and it stands where it stands in the answer.

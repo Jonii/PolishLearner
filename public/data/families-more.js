@@ -240,7 +240,7 @@ PL.nest({
       ex: [['Poproszę {zestaw} numer trzy.', 'I’ll have set meal number three, please.']] }],
     ['przystawka', 'przy-|staw|-ka', 'starter, appetiser', 'NOM:ek', 'przystawić', { lit: 'something set beside',
       ex: [['Na {przystawkę} wezmę śledzia.', 'I’ll have the herring as a starter.']] }],
-    ['stawka', 'staw|-ka', 'stake; rate (of pay)', 'NOM:ek', 'stawiać', { lit: 'what is put down',
+    ['stawka', 'staw|-ka', 'rate (of pay, of tax); stake', 'NOM:ek', 'stawiać', { lit: 'what is put down',
       ex: [['Jaka jest {stawka} za godzinę?', 'What’s the hourly rate?']],
       n: 'First the money put down in a game, then the price of an hour.' }],
   ],
@@ -503,7 +503,7 @@ PL.nest({
     ['zwrócić', 'z-|wróc|-ić', 'to give back; (się) to turn (to someone)', 'PFX:z', 'wrócić', { p: 'done', s: 'give back', ipf: 'zwracać',
       ex: [['Kiedy mi {zwrócisz} pieniądze?', 'When will you give me my money back?']],
       n: '*Zwrócić uwagę na coś* = to turn your attention to something. *Zwrócić komuś uwagę* = to tell someone off.' }],
-    ['przywrócić', 'przy-|wróc|-ić', 'to restore, bring back', 'PFX:przy', 'wrócić', { p: 'to', s: 'restore', lit: 'turn back to', ipf: 'przywracać',
+    ['przywrócić', 'przy-|wróc|-ić', 'to restore, bring back', 'PFX:przy', 'wrócić', { p: 'to', gl: ['to', 'turn back', ''], s: 'restore', lit: 'turn back to', ipf: 'przywracać',
       ex: [['Policja {przywróciła} porządek.', 'The police restored order.']] }],
     ['odwrócić', 'od-|wróc|-ić', 'to turn over, turn round', 'PFX:od', 'wrócić', { p: 'back', ipf: 'odwracać',
       ex: [['{Odwróć|Przewróć|Obróć} kartkę.', 'Turn the page over.']],
@@ -946,7 +946,7 @@ PL.nest({
     ['przedział', 'prze-|dział', 'compartment; range', 'NOM:zero', 'przedzielić', { lit: 'a part partitioned off',
       ex: [['W tym {przedziale} nie ma już miejsc.', 'There are no seats left in this compartment.']] }],
     ['przydział', 'przy-|dział', 'allocation, ration', 'NOM:zero', 'przydzielić'],
-    ['udział', 'u-|dział', 'share; part (in something)', 'NOM:zero', 'udzielić', {
+    ['udział', 'u-|dział', 'part (in something); share', 'NOM:zero', 'udzielić', {
       ex: [['W biegu wzięło {udział} tysiąc osób.', 'A thousand people took part in the race.']],
       n: '*Brać udział* is “to take part” word for word, like Latin *parti-cipare*.' }],
     ['dział', 'dział', 'section, department', null, 'dzielić'],

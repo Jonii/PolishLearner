@@ -355,7 +355,7 @@ PL.nest({
   m: [
     ['dorosły', 'do-|ros|-ły', 'grown-up, adult', 'PART:ly', 'dorosnąć', { pos: 'adj', p: 'fully', fm: 'to grow up', ex: [['To film tylko dla {dorosłych}.', 'This film is for adults only.']] }],
     ['zmarły', 'z-|mar|-ły', 'dead, deceased', 'PART:ly', 'umrzeć', { pos: 'adj', p: 'done', fm: 'to die', n: 'From *zemrzeć*, an old twin of *umrzeć*. *umarły* exists too and is blunter.', ex: [['Pierwszego listopada odwiedzamy groby {zmarłych|umarłych}.', 'On the first of November we visit the graves of the dead.']] }],
-    ['przyszły', 'przy-|sz|-ły', 'next, future', 'PART:ly', 'przyjść', { pos: 'adj', p: 'near', lit: 'that has come', ex: [['Widzimy się w {przyszłym} tygodniu.', 'See you next week.']] }],
+    ['przyszły', 'przy-|sz|-ły', 'next, future', 'PART:ly', 'przyjść', { pos: 'adj', p: 'arriving', lit: 'that has come', ex: [['Widzimy się w {przyszłym} tygodniu.', 'See you next week.']] }],
     ['zeszły', 'ze-|sz|-ły', 'last (week, year)', 'PART:ly', 'zejść', { pos: 'adj', p: 'away', fm: 'to go down; to go by (of time)', lit: 'that has gone by', n: 'This *z-* is an old “out, away”, not the one for “down”.', trap: 'next, coming', ex: [['W {zeszłym|ubiegłym} roku byliśmy w Grecji.', 'Last year we were in Greece.']] }],
     ['ubiegły', 'u-|bieg|-ły', 'last, past (a bit formal)', 'PART:ly', 'ubiec', { pos: 'adj', p: 'away', fm: 'to run by, pass (of time)', lit: 'that has run off', trap: 'next, coming', ex: [['W {ubiegły|zeszły} piątek padał śnieg.', 'Last Friday it snowed.']] }],
     ['były', 'by|-ły', 'former, ex-', 'PART:ly', 'być', { pos: 'adj', lit: 'that has been', ex: [['Spotkałam {byłego} męża.', 'I (f.) ran into my ex-husband.']] }],

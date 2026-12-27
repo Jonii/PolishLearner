@@ -324,6 +324,8 @@
 
   // What each piece says. The list has it where it is not obvious; otherwise a piece says what it
   // says in the word this one is built from: roz- and wiąz- in rozwiązanie as in rozwiązać.
+  // The rule of a word speaks for its last piece, unless it is about the prefix: schudnąć ends as chudnąć does.
+  const ABOUT_THE_PREFIX = /^(ASP:pf|ADJ:neg)$/;
   function meanings(row, raw) {
     const own = (row.says || '').split('|'), base = bare(row.from || '');
     const theirs = base ? piecesOf(base) : [], has = r => theirs.filter(p => p.r === r);
@@ -335,7 +337,7 @@
       const r = role(p);
       if (own[i]) return own[i];
       if (r === 'link') return '';
-      const q = same[r][at[r].indexOf(i)], last = i === raw.length - 1;
+      const q = same[r][at[r].indexOf(i)], last = i === raw.length - 1 && !(row.p && ABOUT_THE_PREFIX.test(row.rule || ''));
       if (r === 'root') return q ? q.g : senseOf(row.w);
       if (r === 'pfx') return q && PL.stampOf(q.t) === PL.stampOf(p) ? q.g : twin && row.p && row.p.kind === 'v' ? 'done' : PL.AFFIX[p] || '';
       if (q && q.g && !(last && row.rule) && !/^-[aeiouy]$/.test(p) && alike(q.t, p.slice(1))) return q.g;      // -a in odnowa is no -ić

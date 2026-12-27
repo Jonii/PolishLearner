@@ -65,10 +65,10 @@ PL.nest({
       n: 'In Old Polish an *obraz* could still be a statue. Behind it is an older *obrazić*, to give shape to: the same two parts as the insult, but another blow.' }],
     ['obrazek', 'ob-|raz|-ek', 'small picture, illustration', 'DIM:m', 'obraz', { gl: ['all around', 'strike', 'little'],
       ex: [['Co widzisz na {obrazku|obrazie}?', 'What can you see in the picture? (to a friend)']] }],
-    ['wyobrazić', 'wy-|ob-|raz|-ić', 'to imagine (with: sobie)', 'PFX:wy', 'obraz', { p: 'out', s: 'imagine', gl: ['out', 'all around', 'strike', ''], lit: 'picture out', ipf: 'wyobrażać',
+    ['wyobrazić', 'wy-|obraz|-ić', 'to imagine (with: sobie)', 'PFX:wy', 'obraz', { p: 'out', s: 'imagine', gl: ['out', 'picture', ''], lit: 'picture out', ipf: 'wyobrażać',
       ex: [['Nie mogę sobie {wyobrazić} życia bez kawy.', 'I can’t imagine life without coffee.']],
       n: 'With *sobie*: you picture a thing to yourself.' }],
-    ['wyobraźnia', 'wy-|ob-|raź|-nia', 'imagination', null, 'wyobrazić', { gl: ['out', 'all around', 'strike', ''] }],
+    ['wyobraźnia', 'wy-|obraź|-nia', 'imagination', null, 'wyobrazić', { gl: ['out', 'picture', ''] }],
     ['urazić', 'u-|raz|-ić', 'to hurt (a sore spot, somebody’s feelings)', 'PFX:u', 'razić', { p: '(faded)', s: 'hurt (feelings)', ipf: 'urażać',
       ex: [['{Uraziłem|Obraziłem} ją tym pytaniem.', 'I (m.) hurt her feelings with that question.']] }],
     ['uraz', 'u-|raz', 'injury; trauma', 'NOM:zero', 'urazić', {
@@ -323,10 +323,10 @@ PL.nest({
       ex: [['Notariusz {poświadczył} mój podpis.', 'The notary certified my signature.']] }],
     ['wyświadczyć', 'wy-|świadcz|-yć', 'to do (somebody a favour)', 'PFX:wy', 'świadczyć', { p: 'done', s: 'do (a favour)', ipf: 'wyświadczać',
       ex: [['{Wyświadcz} mi przysługę i nic nie mów.', 'Do me a favour and don’t say anything. (to a friend)']] }],
-    ['świadomy', 'świadom|-y', 'aware, conscious; deliberate', null, null, { pos: 'adj' }],
+    ['świadomy', 'świad|-om|-y', 'aware, conscious; deliberate', null, null, { pos: 'adj', gl: ['know', '(adjective)', ''] }],
     ['nieświadomy', 'nie-|świadom|-y', 'unaware', 'ADJ:neg', 'świadomy', {
       ex: [['Był {nieświadomy|nieświadom} zagrożenia.', 'He was unaware of the danger.']] }],
-    ['świadomość', 'świadom|-ość', 'awareness, consciousness', 'SFX:osc', 'świadomy', {
+    ['świadomość', 'świad|-om|-ość', 'awareness, consciousness', 'SFX:osc', 'świadomy', { gl: ['know', '(adjective)', '-ness'],
       ex: [['Miała pełną {świadomość} ryzyka.', 'She was fully aware of the risk.']] }],
     ['podświadomość', 'pod-|świadom|-ość', 'the subconscious', 'NPFX:place', 'świadomość', { p: 'under', lit: 'what is under consciousness' }],
     ['uświadomić', 'u-|świadom|-ić', 'to make (somebody) aware; (sobie) to realise', 'PFX:u', 'świadomy', { p: 'make', s: 'make aware', ipf: 'uświadamiać',
@@ -467,10 +467,10 @@ PL.nest({
     ['zniknięcie', 'z-|nik|-nięcie', 'disappearance', 'NOM:vn', 'zniknąć', {
       ex: [['Policja bada {zniknięcie} obrazu.', 'The police are looking into the disappearance of the painting.']] }],
     ['znikomy', 'z-|nik|-omy', 'negligible (of a chance, an amount)', null, 'znikać', { pos: 'adj', fm: 'to disappear' }],
-    ['uniknąć', 'u-|nik|-nąć', 'to avoid, escape', 'PFX:u', 'niknąć', { p: 'away', ipf: 'unikać',
+    ['uniknąć', 'u-|nik|-nąć', 'to avoid, escape', 'PFX:u', 'niknąć', { p: 'away', gl: ['away', 'vanish', ''], ipf: 'unikać',
       ex: [['Dlaczego mnie {unikasz}?', 'Why are you avoiding me? (to a friend)']],
       n: 'With the genitive: *unikać tłoku*, avoid the crowds.' }],
-    ['nieunikniony', 'nie-|u-|nik|-niony', 'inevitable', 'ADJ:neg', 'uniknąć', { gl: ['not', 'away', 'fade', '-ed'],
+    ['nieunikniony', 'nie-|u-|nik|-niony', 'inevitable', 'ADJ:neg', 'uniknąć', { gl: ['not', 'away', 'vanish', '-ed'],
       ex: [['Wojna była {nieunikniona}.', 'War was inevitable.']] }],
     ['wyniknąć', 'wy-|nik|-nąć', 'to result, follow (from: z)', 'PFX:wy', 'niknąć', { p: 'out', gl: ['out', 'come', ''], s: 'result, follow', lit: 'come out', ipf: 'wynikać',
       ex: [['Co z tego {wynika}?', 'What follows from that?']] }],
@@ -650,7 +650,7 @@ PL.nest({
     ['wykreślić', 'wy-|kreśl|-ić', 'to cross out, delete; to plot (a curve)', 'PFX:wy', 'kreślić', { p: 'out', s: 'cross out; plot', ipf: 'wykreślać' }],
     ['wykres', 'wy-|kres', 'graph, chart', 'NOM:zero', 'wykreślić', {
       ex: [['Ten {wykres} pokazuje, jak rosły ceny.', 'This graph shows how prices rose.']] }],
-    ['przekreślić', 'prze-|kreśl|-ić', 'to cross out, strike through; to ruin (a chance)', 'PFX:prze', 'kreślić', { p: 'through', s: 'strike through', ipf: 'przekreślać',
+    ['przekreślić', 'prze-|kreśl|-ić', 'to cross out, strike through; to ruin (a chance)', 'PFX:prze', 'kreślić', { p: 'across', s: 'strike through', ipf: 'przekreślać',
       ex: [['{Przekreśl|Skreśl|Wykreśl} to słowo i napisz je jeszcze raz.', 'Cross out this word and write it again. (to a friend)']] }],
     ['zakreślić', 'za-|kreśl|-ić', 'to mark, circle, highlight', 'PFX:za', 'kreślić', { p: 'over', s: 'mark, highlight', ipf: 'zakreślać',
       ex: [['{Zakreśl|Zaznacz} właściwą odpowiedź.', 'Circle the correct answer. (to a friend)']] }],

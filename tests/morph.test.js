@@ -57,7 +57,7 @@ test('a prefix means the same in a word and in the words built on it', () => {
   assert.equal(pre('odpowiedzieć'), 'back + done');
   assert.equal(pre('podpis'), pre('podpisać'));
   assert.notEqual(pre('przepis'), pre('przepisać'));   // written beforehand; write over again
-  assert.equal(pre('bezprzewodowy'), 'without + through');
+  assert.equal(pre('nieunikniony'), 'not + ' + pre('uniknąć'));
 });
 
 test('no form is left without a root', () => {

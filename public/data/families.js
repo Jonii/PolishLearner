@@ -78,7 +78,7 @@ PL.nest({
       n: 'Imperfective only: where you come from is not a single event. (There is also a perfective *pochodzić*: to walk around for a while.)' }],
     ['wyjście', 'wy-|jś|-cie', 'exit, way out', 'NOM:vn', 'wyjść', { ex: [['Gdzie jest {wyjście}?', 'Where is the exit?']] }],
     ['wejście', 'we-|jś|-cie', 'entrance', 'NOM:vn', 'wejść'],
-    ['przejście', 'prze-|jś|-cie', 'passage; crossing', 'NOM:vn', 'przejść', {
+    ['przejście', 'prze-|jś|-cie', 'passage; crossing', 'NOM:vn', 'przejść', { p: 'through',
       n: '*przejście dla pieszych* = pedestrian crossing (“passage for walkers”).' }],
     ['podejście', 'pode-|jś|-cie', 'approach; attitude', 'NOM:vn', 'podejść', {
       n: '*Ma dobre podejście do dzieci* = he is good with children (“has a good approach”).' }],
@@ -141,7 +141,7 @@ PL.nest({
       ex: [['Czekamy na {przyjazd} gości.', 'We’re waiting for the guests to arrive.']] }],
     ['odjazd', 'od-|jazd', 'departure (of a vehicle)', 'NOM:zero', 'odjechać', { ex: [['{Odjazd} pociągu: 10:15.', 'Train departure: 10:15.']] }],
     ['dojazd', 'do-|jazd', 'access (by road); the commute', 'NOM:zero', 'dojechać'],
-    ['przejazd', 'prze-|jazd', 'crossing (road or rail); passage, ride', 'NOM:zero', 'przejechać', { n: '*przejazd kolejowy* = level crossing.' }],
+    ['przejazd', 'prze-|jazd', 'passage, way through; level crossing; ride', 'NOM:zero', 'przejechać', { p: 'through', n: '*przejazd kolejowy* = level crossing.' }],
     ['zjazd', 'z-|jazd', 'exit (off a motorway); descent; reunion, congress', 'NOM:zero', 'zjechać', {
       n: 'Two pictures: going **down** (a slope, off the motorway) and coming **together** (*zjazd absolwentów* = alumni reunion).' }],
     ['wjazd', 'w-|jazd', 'entrance (for vehicles), driveway', 'NOM:zero', 'wjechać', { n: '*Zakaz wjazdu* = no entry (for vehicles).' }],
@@ -736,7 +736,7 @@ PL.nest({
     ['przewód', 'prze-|wód', 'wire, cable; duct, pipe', 'NOM:zero', 'przewodzić', { lit: 'what leads through',
       n: '*przewód pokarmowy* = digestive tract.' }],
     ['przewodnik', 'prze-|wod|-nik', 'guide', 'SFX:nik', 'przewodzić', { lit: 'one who leads through', n: 'The book that does it, the guidebook, is a *przewodnik* too. It is declined like a thing: *kupić przewodnik*, *dwa przewodniki*.' }],
-    ['bezprzewodowy', 'bez-|prze-|wod|-owy', 'wireless', 'ADJ:neg', 'przewód', { lit: 'without-wire-ish', pos: 'adj' }],
+    ['bezprzewodowy', 'bez-|przewod|-owy', 'wireless', 'ADJ:neg', 'przewód', { gl: ['without', 'wire', '(adjective)'], pos: 'adj' }],
     ['rozwieść się', 'roz-|wieść', 'to get divorced', 'PFX:roz', 'wodzić', { p: 'apart', lit: 'lead apart', ipf: 'rozwodzić się' }],
     ['rozwód', 'roz-|wód', 'divorce', 'NOM:zero', 'rozwieść się', { lit: 'a leading-apart' }],
     ['zawieść', 'za-|wieść', 'to let down, disappoint', 'PFX:za', 'wodzić', { p: 'astray', lit: 'lead astray', via: ['deceive'], ipf: 'zawodzić',

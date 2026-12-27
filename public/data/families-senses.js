@@ -189,7 +189,7 @@ PL.nest({
     ['wygadany', 'wy-|gad|-any', 'never lost for words (informal)', 'PART:ny', 'wygadać się', {
       ex: [['Ich córka ma cztery lata i jest bardzo {wygadana}.', 'Their daughter is four and never lost for words.']] }],
     ['gaduła', 'gad|-uła', 'chatterbox', null, 'gadać'],
-    ['gadatliwy', 'gad|-atliwy', 'talkative', null, 'gadać', { pos: 'adj' }],
+    ['gadatliwy', 'gad|-atliwy', 'talkative', null, 'gadać', { pos: 'adj', gl: ['chat', 'given to …'] }],
   ],
 });
 
@@ -229,7 +229,7 @@ PL.nest({
     ['jadłospis', 'jadł|-o-|spis', 'menu', 'CMP:compound', 'jeść', {
       ex: [['W {jadłospisie} nie ma nic bez mięsa.', 'There’s nothing without meat on the menu.']],
       n: 'From *jadło*, an old word for food, and *spis*, a list. In a restaurant one mostly asks for *menu* or *karta*.' }],
-    ['jadalnia', 'jad|-alnia', 'dining room', null, 'jadać'],
+    ['jadalnia', 'jad|-alnia', 'dining room', null, 'jadać', { gl: ['eat', 'place for'] }],
     ['jadalny', 'jad|-alny', 'edible', null, 'jadać', { pos: 'adj' }],
     ['obiad', 'ob-|iad', 'lunch, dinner (the main meal)', null, null, { gl: ['(faded)', 'eat'] }],
     ['śniadanie', 'śn-|iad|-anie', 'breakfast', null, null, { gl: ['(faded)', 'eat', '…-ing'],

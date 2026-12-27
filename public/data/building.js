@@ -179,7 +179,7 @@ PL.nest({
     ['domek', 'dom|-ek', 'little house, cottage', 'DIM:m', 'dom', { ex: [['Mamy mały {domek} nad jeziorem.', 'We have a little cottage by the lake.']] }],
     ['domowy', 'dom|-owy', 'domestic, household; home-made', 'ADJ:owy', 'dom', { n: '*ciasto domowe* = home-made cake; *zadanie domowe* = homework.' }],
     ['domownik', 'dom|-ownik', 'member of the household', 'SFX:nik', 'dom'],
-    ['bezdomny', 'bez-|dom|-ny', 'homeless', 'ADJ:neg', 'dom', { pos: 'adj' }],
+    ['bezdomny', 'bez-|dom|-ny', 'homeless', 'ADJ:neg', 'dom', { pos: 'adj', gl: ['without', 'home', '(adjective)'] }],
     ['domator', 'dom|-ator', 'homebody', 'SFX:agent', 'dom', { n: 'Someone who prefers to stay at home.' }],
   ],
 });
@@ -362,7 +362,7 @@ PL.nest({
     ['ziemniak', 'ziem|-niak', 'potato', 'SFX:nik', 'ziemia', { g: 'm3', lit: 'the earth-thing', n: 'Modelled on German *Erdapfel*, “earth apple”. French *pomme de terre* is the same picture.' }],
     ['ziemski', 'ziem|-ski', 'earthly, of the Earth', 'ADJ:ski', 'ziemia', { pos: 'adj' }],
     ['podziemny', 'pod-|ziem|-ny', 'underground', 'ADJ:ny', 'ziemia', { p: 'under', pos: 'adj', n: '*przejście podziemne* = underpass.' }],
-    ['cudzoziemiec', 'cudz|-o-|ziem|-iec', 'foreigner', 'CMP:compound', null, { lit: 'one from another’s land', n: '*cudzy* = someone else’s.' }],
+    ['cudzoziemiec', 'cudz|-o-|ziem|-iec', 'foreigner', 'CMP:compound', null, { gl: ['another’s', '', 'land', 'one who'], lit: 'one from another’s land', n: '*cudzy* = someone else’s.' }],
   ],
 });
 
